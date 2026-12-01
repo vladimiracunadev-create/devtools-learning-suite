@@ -79,8 +79,10 @@ jobs:
     - name: PHP CS Fixer (Dry Run)
       # PHP CS Fixer aun no soporta la sintaxis de PHP 8.6
       if: matrix.php == '8.2'
-      run: vendor/bin/php-cs-fixer fix --dry-run --diff
-      continue-on-error: true
+      # Informativo: reporta diferencias de estilo sin bloquear el job
+      run: |
+        vendor/bin/php-cs-fixer fix --dry-run --diff \
+          || echo "::warning title=PHP CS Fixer::Hay diferencias de estilo PSR-12 pendientes (ver log)"
     - name: PHPStan
       run: vendor/bin/phpstan analyze --no-progress
     - name: Regresion de PhpMigrator
@@ -274,7 +276,7 @@ jobs:
         with:
           image: ghcr.io/${{ github.repository_owner }}/microsistemas-suite:latest
           artifact-name: sbom-suite.json
-          output-format: 'spdx-json'
+          format: spdx-json
 
   # Job opcional para micro-apps con Dockerfile
   # Se puede extender con una matriz si se detectan más Dockerfiles
