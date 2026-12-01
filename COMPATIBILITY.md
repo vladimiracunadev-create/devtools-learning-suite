@@ -18,9 +18,9 @@ A continuacion se detalla el nivel de compatibilidad documentado y evidenciado a
 
 | Componente | Versiones Soportadas | Notas |
 | :--- | :--- | :--- |
-| **PHP** | `8.2.35+`, `8.3.36+`, `8.4.27+`, `8.5.12+` (dentro de cada rama) | Niveles minimos corregidos para CVE-2026-109618 y CVE-2026-109619. PHP 8.1 y anteriores estan **No Soportados**. |
+| **PHP** | `8.2.36+`, `8.3.37+`, `8.4.28+`, `8.5.13+`, `8.6.0+` (dentro de cada rama) | Niveles minimos con las correcciones de [noviembre de 2026](docs/SECURITY_CVE_2026-12.md). Docker usa `8.6.0`; la rama 8.2 termina su soporte el 31-12-2026. PHP 8.1 y anteriores estan **No Soportados**. |
 | **Node.js / npm** | N/A | Frontends operan mediante Vanilla JS, eliminando Node.js del runtime list. |
-| **Base de Datos** | MySQL `8.0+`, MariaDB `10.5+` | Para las tools que persistan estado. Las herramientas *stateless* (ej. Conversor) funcionan sin conectividad SQL. |
+| **Base de Datos** | MySQL `8.4 LTS` (Docker usa `8.4.13`), MariaDB `10.11+` | Para las tools que persistan estado. Las herramientas *stateless* (ej. Conversor) funcionan sin conectividad SQL. |
 
 ## 3. Infraestructura Operativa
 

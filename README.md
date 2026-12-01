@@ -15,7 +15,7 @@
 
 <br>
 
-Suite modular de **12 herramientas web** para diagnostico, soporte, DevOps, aprendizaje y modernizacion PHP.<br>
+Suite modular de **13 herramientas web** para diagnostico, soporte, DevOps, aprendizaje y modernizacion PHP.<br>
 Unifica microapps, Hub CLI, Docker, PHP CLI y servidor MCP local en una sola base de codigo.
 
 <br>
@@ -94,7 +94,7 @@ make up
 
 ### Con PHP CLI oficial
 
-Requiere PHP `8.2.35+`, `8.3.36+`, `8.4.27+` o `8.5.12+` dentro de la rama elegida.
+Requiere PHP `8.2.36+`, `8.3.37+`, `8.4.28+`, `8.5.13+` u `8.6.0+` dentro de la rama elegida.
 XAMPP ya no es una dependencia ni un modo soportado del proyecto.
 
 ```powershell
@@ -160,6 +160,16 @@ make help                      # Todos los comandos disponibles
 
 > **Solo uso local.** Este stack no esta disenado para exposicion publica sin proxy inverso, HTTPS y autenticacion. Ver [SECURITY.md](SECURITY.md).
 
+### Revision de CVE (diciembre de 2026)
+
+La version `v4.0.0` actualiza PHP a `8.6.0` sobre Debian `trixie`, Composer a
+`2.11.3`, MySQL a `8.4 LTS` y las librerias con avisos conocidos. El detalle,
+las mediciones y los riesgos que permanecen estan en
+[docs/SECURITY_CVE_2026-12.md](docs/SECURITY_CVE_2026-12.md).
+
+Versiones minimas admitidas: `8.2.36`, `8.3.37`, `8.4.28`, `8.5.13` y `8.6.0`,
+dentro de cada rama. PHP 8.1 y anteriores no estan soportados.
+
 ### CVE criticos de PHP corregidos (octubre de 2026)
 
 El 21 de octubre de 2026, PHP publico correcciones para dos vulnerabilidades
@@ -173,10 +183,8 @@ vulnerable.
 | [CVE-2026-109618](https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w) | Corrupcion durante condiciones de falta de memoria; el cierre de la solicitud puede procesar estado invalido. | PHP `8.5.12` en Docker; pisos corregidos bloqueados por Composer. |
 | [CVE-2026-109619](https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp) | Estado global obsoleto puede sobrevivir entre solicitudes y terminar en RCE. | PHP corregido y `session.upload_progress.enabled=0`. |
 
-Versiones minimas admitidas: `8.2.35`, `8.3.36`, `8.4.27` y `8.5.12`, dentro
-de cada rama. PHP 8.1 y anteriores no estan soportados. El aviso oficial indica
-que Apache `mod_php`, PHP-FPM, CGI y otros SAPI web estaban en alcance, incluso
-antes de ejecutar codigo de la aplicacion:
+El aviso oficial de octubre indica que Apache `mod_php`, PHP-FPM, CGI y otros
+SAPI web estaban en alcance, incluso antes de ejecutar codigo de la aplicacion:
 [aviso de seguridad de PHP](https://www.php.net/archive/2026.php#2026-10-21-1).
 
 Como parte de la remediacion, XAMPP dejo de ser un runtime soportado. El proyecto
@@ -273,9 +281,10 @@ Pagina estatica en `landing/` publicada en GitHub Pages.
 | [Skills / Playbooks](skills/integrar-microsistema/skill.md) | Flujos reutilizables para automatizar tareas |
 | [Servidor MCP Local](mcp/README.md) | Configuracion del servidor de contexto para IA |
 | [Landing del Producto](docs/LANDING_PAGE.md) | Documentacion de la pagina de presentacion |
-| [Remediacion PHP CVE 2026](docs/PHP_SECURITY_2026-10.md) | Versiones afectadas, cambios y referencias oficiales |
+| [Revision de CVE, diciembre 2026](docs/SECURITY_CVE_2026-12.md) | Estado vigente por tecnologia y riesgos pendientes |
+| [Remediacion PHP, octubre 2026](docs/PHP_SECURITY_2026-10.md) | Registro historico de la remediacion anterior |
 | [Pruebas funcionales PHP CLI](docs/FUNCTIONAL_TEST_REPORT_2026-10-27.md) | Flujos ejecutados y capturas visibles |
-| [Prueba visual de toda la suite](docs/FULL_SUITE_FUNCTIONAL_TEST_2026-10-27.md) | Las 12 microaplicaciones, fallos y evidencia por pantalla |
+| [Prueba visual de toda la suite](docs/FULL_SUITE_FUNCTIONAL_TEST_2026-10-27.md) | Las 12 microaplicaciones de esa fecha, fallos y evidencia por pantalla |
 
 ---
 

@@ -4,7 +4,7 @@
 
 ## Key Information
 - **Type**: Modular Web Toolkit / PHP Package Core
-- **Architecture**: PHP 8.2+ (Core) + Independent Micro-Apps (apps/*)
+- **Architecture**: PHP 8.2 - 8.6 (Core) + Independent Micro-Apps (apps/*)
 - **Infrastructure**: Dockerized (Apache/PHP/MySQL)
 - **Primary Access**: Dashboard (index.php) or CLI Hub (make hub-*)
 
@@ -17,6 +17,7 @@
 ## Critical Documentation
 - [Architecture](docs/ARCHITECTURE.md): Global structure and integration flows.
 - [Technical Specs](docs/TECHNICAL_SPECS.md): Technology stack, health standards, and security policies.
+- [Security CVE Review](docs/SECURITY_CVE_2026-12.md): Current runtime floors and known risks.
 - [Systems Catalog](docs/SYSTEMS_CATALOG.md): Detailed purpose of each micro-app.
 - [Hub Guide](docs/HUB.md): Centralized CLI management instructions.
 - [Recruiter Guide](docs/RECRUITER.md): High-level overview of decisions and patterns.

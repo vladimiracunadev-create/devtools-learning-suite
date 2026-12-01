@@ -5,7 +5,7 @@
 ### Guía completa de despliegue en la nube de Amazon Web Services
 
 [![AWS](https://img.shields.io/badge/AWS-Cloud-FF9900?logo=amazonaws&logoColor=white)](https://aws.amazon.com)
-[![PHP](https://img.shields.io/badge/PHP-8.5.12-777BB4?logo=php&logoColor=white)](https://php.net)
+[![PHP](https://img.shields.io/badge/PHP-8.6.0-777BB4?logo=php&logoColor=white)](https://php.net)
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://docker.com)
 [![Terraform](https://img.shields.io/badge/IaC-Terraform-7B42BC?logo=terraform&logoColor=white)](https://terraform.io)
 [![Status](https://img.shields.io/badge/status-reference%20guide-0ea5e9)](https://aws.amazon.com/architecture/well-architected/)
@@ -47,7 +47,7 @@ Incluye **3 estrategias** de despliegue, comparativas de costos, diagramas de ar
 
 ## 🎯 Resumen ejecutivo
 
-**Microsistemas Suite** es un monolito modular PHP 8.5.12 + MySQL 8.0 servido por Apache, con 12 microapps independientes,
+**Microsistemas Suite** es un monolito modular PHP 8.6.0 + MySQL 8.4 servido por Apache, con 13 microapps independientes,
 landing estática, servidor MCP local y un stack Docker reproducible. La arquitectura *12-Factor* y la separación
 limpia entre `apps/`, `src/Core` y assets estáticos lo hacen **altamente portable a la nube**.
 
@@ -76,8 +76,8 @@ graph LR
 
 | Componente local | Tecnología | Equivalente AWS sugerido |
 | :--- | :--- | :--- |
-| Apache 2.4 + PHP 8.5.12 | Imagen Docker `php:8.5.12-apache-bookworm` | EC2 / Fargate / Beanstalk / App Runner |
-| MySQL 8.0.40 | Contenedor Docker | **RDS for MySQL** o **Aurora MySQL** |
+| Apache 2.4 + PHP 8.6.0 | Imagen Docker `php:8.6.0-apache-trixie` | EC2 / Fargate / Beanstalk / App Runner |
+| MySQL 8.4.13 | Contenedor Docker | **RDS for MySQL** o **Aurora MySQL** |
 | Volumen `db-data` | Docker volume local | **EBS gp3** (EC2) o **RDS storage** |
 | Landing estática (`landing/`) | HTML/CSS/JS plano | **S3 + CloudFront** |
 | Assets de microapps | Estáticos por app | **S3** detrás de CloudFront |
@@ -97,8 +97,8 @@ graph TB
         MCP["🤖 MCP server<br/>(stdio)"]
     end
     subgraph Docker["🐳 Docker Compose"]
-        Apache["Apache + PHP 8.5.12<br/>:8080"]
-        MySQL["MySQL 8.0<br/>:3306"]
+        Apache["Apache + PHP 8.6.0<br/>:8080"]
+        MySQL["MySQL 8.4<br/>:3306"]
         Vol[("📦 db-data")]
     end
     Browser --> Apache
@@ -135,8 +135,8 @@ Existen tres rutas principales para llevar el stack a AWS, con distintos niveles
 
 | Servicio | Rol |
 | :--- | :--- |
-| **Amazon EC2** (t3.small / t3.medium) | Servidor Apache + PHP 8.5.12 |
-| **Amazon RDS for MySQL 8.0** | Base de datos gestionada con backups automáticos |
+| **Amazon EC2** (t3.small / t3.medium) | Servidor Apache + PHP 8.6.0 |
+| **Amazon RDS for MySQL 8.4** | Base de datos gestionada con backups automáticos |
 | **Application Load Balancer (ALB)** | TLS, healthchecks, routing |
 | **Amazon Route 53** | DNS público |
 | **AWS Certificate Manager (ACM)** | Certificado TLS gratuito |
@@ -159,8 +159,8 @@ graph TB
             NAT["NAT Gateway"]
         end
         subgraph Priv["Subnet privada"]
-            EC2["EC2<br/>Apache + PHP 8.5.12"]
-            RDS[("RDS<br/>MySQL 8.0")]
+            EC2["EC2<br/>Apache + PHP 8.6.0"]
+            RDS[("RDS<br/>MySQL 8.4")]
         end
         ALB --> EC2
         EC2 --> RDS
@@ -181,11 +181,11 @@ aws configure
 # 1. Crear VPC con subnets pública y privada (CloudFormation o Terraform)
 #    — 2 AZ para alta disponibilidad de RDS
 
-# 2. Crear RDS MySQL 8.0
+# 2. Crear RDS MySQL 8.4
 aws rds create-db-instance \
   --db-instance-identifier microsistemas-db \
   --db-instance-class db.t3.micro \
-  --engine mysql --engine-version 8.0.40 \
+  --engine mysql --engine-version 8.4 \
   --allocated-storage 20 --storage-type gp3 \
   --master-username admin \
   --master-user-password "$(aws secretsmanager get-random-password --query RandomPassword --output text)" \
@@ -193,7 +193,7 @@ aws rds create-db-instance \
   --backup-retention-period 7 --deletion-protection
 
 # 3. Lanzar EC2 t3.small con Amazon Linux 2023
-#    user-data: instala Apache, PHP 8.5.12, composer, clona repo y arranca
+#    user-data: instala Apache, PHP 8.6.0, composer, clona repo y arranca
 
 # 4. Asociar IAM Role con permisos a Secrets Manager + CloudWatch
 
@@ -233,7 +233,7 @@ curl https://microsistemas.tu-dominio.com/
 | **Amazon ECR** | Registro privado de imágenes Docker |
 | **Amazon ECS** con **Fargate** | Orquestación serverless de contenedores |
 | **Application Load Balancer** | Frente HTTPS al servicio Fargate |
-| **Amazon RDS for MySQL 8.0** | Base de datos gestionada |
+| **Amazon RDS for MySQL 8.4** | Base de datos gestionada |
 | **AWS Secrets Manager** | Inyecta `DB_PASS` al contenedor en runtime |
 | **Amazon EFS** *(opcional)* | Almacenamiento compartido si una app lo requiere |
 | **CloudFront + S3** | CDN para landing y assets |
@@ -254,7 +254,7 @@ graph TB
             T2["Task 2<br/>microsistemas:tag"]
             T3["Task N<br/>autoscaling"]
         end
-        RDS[("RDS MySQL 8.0<br/>Multi-AZ")]
+        RDS[("RDS MySQL 8.4<br/>Multi-AZ")]
     end
     ALB --> T1 & T2 & T3
     T1 & T2 & T3 --> RDS
@@ -376,7 +376,7 @@ graph LR
 
 - **Refactor importante:** sesiones PHP, archivos temporales, `.htaccess`, MCP local.
 - Cold starts (mitigables con Provisioned Concurrency).
-- 12 microapps → 12 Lambdas → más complejidad operativa.
+- 13 microapps → 13 Lambdas → más complejidad operativa.
 - Algunas apps con assets pesados (PythonEval3000, KatasMultiLang) requieren EFS o S3.
 
 > ⚠️ **Recomendación honesta:** Estrategia C **no es la mejor opción inicial** para Microsistemas porque el proyecto está pensado como suite local/Docker. Considérala si en el futuro algunas apps tienen tráfico esporádico y quieres bajar el costo idle a casi cero.
@@ -609,7 +609,7 @@ gantt
 #### ✅ Fase 2 — Datos
 
 - [ ] Dump local: `mysqldump portal_portafolio > backup.sql`.
-- [ ] RDS MySQL 8.0.40 creado en subnet privada.
+- [ ] RDS MySQL 8.4.13 creado en subnet privada.
 - [ ] Restore: `mysql -h <rds> < backup.sql`.
 - [ ] Usuario aplicación creado con permisos mínimos (`docker/init-db.sh` portado).
 - [ ] Secrets Manager con `DB_PASS` y `DB_APP_PASS`.
@@ -715,7 +715,7 @@ module "vpc" {
 resource "aws_db_instance" "mysql" {
   identifier         = "microsistemas-db"
   engine             = "mysql"
-  engine_version     = "8.0.40"
+  engine_version     = "8.4"
   instance_class     = "db.t3.micro"
   allocated_storage  = 20
   storage_type       = "gp3"

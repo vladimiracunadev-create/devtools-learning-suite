@@ -11,6 +11,7 @@ Este documento traza el camino evolutivo de **Microsistemas Suite**. Nuestra vis
 - [x] **Publicacion Automatica (CI/CD)**: Despliegue automatico a GitHub Packages (v1.0.1).
 - [x] **Documentacion Nivel Enterprise**: Diagramas de arquitectura y manuales avanzados.
 - [x] **DevOps Intelligence**: Implementacion de `CicdLibrary` con 192 patrones de automatizacion.
+- [x] **Release v4.0.0 (diciembre 2026)**: System Architect Studio, retiro de XAMPP, PHP 8.6.0, MySQL 8.4 LTS y revision de CVE por tecnologia.
 
 ---
 

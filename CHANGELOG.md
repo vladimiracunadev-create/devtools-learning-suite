@@ -4,6 +4,42 @@ Todos los cambios notables en este proyecto seran documentados en este archivo. 
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-01
+
+### 🚨 BREAKING CHANGES
+
+- XAMPP deja de ser un runtime soportado.
+- Los pisos de PHP suben a `8.2.36`, `8.3.37`, `8.4.28`, `8.5.13` u `8.6.0`;
+  una version anterior ya no instala las dependencias.
+- MySQL pasa de `8.0.40` a `8.4.13` LTS. El volumen se actualiza en el primer
+  arranque y no admite volver a 8.0: respalde antes (ver `docs/INSTALL.md`).
+
+### Actualizaciones de diciembre de 2026
+
+- Dependabot: PHP `8.5.12` a `8.6.0`, PHPStan `2.3.7`, PHP CS Fixer `3.95.32`,
+  phpdotenv `5.8.1`, TruffleHog `3.100.1`, `actions/setup-python` v7 y
+  `markdownlint-cli2-action` v25.
+- Imagen base Debian `trixie` con `apt-get upgrade` y Composer `2.11.3`.
+- Acciones de Docker a `login-action` v4, `build-push-action` v7 y
+  `metadata-action` v6; `github-wiki-action` v5; `pre-commit-hooks` v6.
+- Font Awesome `6.7.2`, PrismJS `1.30.0`, js-yaml `4.3.2`, marked `18.4.0` y
+  Chart.js `4.6.2` con version fija.
+- CI ejecuta el analisis PHP en 8.2 y 8.6, construye la imagen Docker en los Pull
+  Request y corre las pruebas de System Architect Studio y PhpMigrator.
+
+### Seguridad de diciembre de 2026
+
+- Correcciones de PHP publicadas el 19-11-2026, avisos de `symfony/filesystem`,
+  Composer, `mcp`, `pydantic`, PrismJS y js-yaml. Detalle y riesgos pendientes
+  en `docs/SECURITY_CVE_2026-12.md`.
+
+### Correcciones de diciembre de 2026
+
+- `Database::getPDO()` ya no usa la constante deprecada
+  `PDO::MYSQL_ATTR_FOUND_ROWS` en PHP 8.5 y posteriores.
+- Katas MultiLang carga los componentes de Prism en orden de dependencias, lo
+  que elimina dos errores de consola y habilita el resaltado de C++ y PHP.
+
 ### Agregado
 
 - Nueva microaplicacion **System Architect Studio** en

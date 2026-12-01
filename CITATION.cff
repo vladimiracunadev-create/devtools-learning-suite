@@ -23,5 +23,5 @@ keywords:
   - monorepo
   - kubernetes
 license: MIT
-# version: "1.4.0" # REPLACE: Actualizar con versión de release si corresponde
-# date-released: "2026-03-09" # REPLACE: Actualizar con la fecha de la última release
+version: "4.0.0"
+date-released: "2026-12-01"

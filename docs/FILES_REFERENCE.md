@@ -25,7 +25,7 @@ Es la **pagina principal** de la suite. Cuando un usuario accede a `http://local
 **Como funciona internamente?**
 
 1. Carga el autoloader de Composer (`vendor/autoload.php`) para habilitar las clases del Core.
-2. Renderiza un **grid responsivo** con tarjetas (cards) para cada una de las 12 micro-aplicaciones.
+2. Renderiza un **grid responsivo** con tarjetas (cards) para cada una de las 13 micro-aplicaciones.
 3. Usa un **diseno Dark Mode** con variables CSS personalizadas (`--bg-color`, `--card-bg`, `--accent`).
 4. Cada tarjeta muestra: badge de tecnologia (PHP/JS/DevOps), nombre, descripcion y un boton "Abrir Herramienta".
 5. Incluye enlaces en el header a la documentacion del usuario y la guia de instalacion via `doc.php`.
@@ -120,7 +120,7 @@ Es la puerta de entrada a cualquier operacion de base de datos en las micro-apps
 | Atributo       | Valor                            |
 | :------------- | :------------------------------- |
 | **Ubicacion**  | `/Dockerfile`                    |
-| **Base**       | `php:8.5.12-apache-bookworm`     |
+| **Base**       | `php:8.6.0-apache-trixie`     |
 | **Importancia**| 🔴 Critico                       |
 
 **Que hace?**
@@ -155,7 +155,7 @@ Levanta el ecosistema completo (web + base de datos) con un solo comando `docker
 **Detalles tecnicos:**
 
 - **Servicio `web`**: Mapea `127.0.0.1:8080:8080`, monta el codigo fuente como volumen y depende de `db` con `service_healthy`.
-- **Servicio `db`**: MySQL 8.0.40, con volumen persistente `db-data`, healthcheck con `mysqladmin ping`.
+- **Servicio `db`**: MySQL 8.4.13, con volumen persistente `db-data`, healthcheck con `mysqladmin ping`.
 - **Limites de recursos**: Cada servicio esta limitado a 1 CPU y 512MB RAM.
 - **Red**: Red bridge aislada `microsistemas-net`.
 - **Variables**: Lee credenciales desde `.env`; `DB_PASS` es obligatoria y no tiene fallback.
@@ -310,8 +310,8 @@ Script PowerShell auxiliar para mantener los README individuales de cada micro-a
 **Contenido clave:**
 
 - **Nombre**: `vladimir/microsistemas`
-- **PHP requerido**: `~8.2.35 || ~8.3.36 || ~8.4.27 || ~8.5.12`
-- **Dependencias de produccion**: `vlucas/phpdotenv ^5.6` (carga de `.env`).
+- **PHP requerido**: `~8.2.36 || ~8.3.37 || ~8.4.28 || ~8.5.13 || ~8.6.0`
+- **Dependencias de produccion**: `vlucas/phpdotenv ^5.8` (carga de `.env`).
 - **Dependencias de desarrollo**: `php-cs-fixer ^3.0` (formateo), `phpstan ^2.1` (analisis estatico).
 - **Autoloading PSR-4**: Mapea `Microsistemas\` al directorio `src/`.
 - **Optimizaciones**: `optimize-autoloader: true`, `sort-packages: true`.
@@ -515,7 +515,7 @@ Microsistemas/
 │   ├── 🔴 Config.php         ← Singleton de configuracion
 │   └── 🔴 Database.php       ← Singleton de conexion a BD
 │
-├── apps/                      ← 12 micro-aplicaciones
+├── apps/                      ← 13 micro-aplicaciones
 │   ├── AwsGenerator/
 │   ├── CapacitySim/
 │   ├── CicdLibrary/

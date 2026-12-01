@@ -32,7 +32,7 @@ Este documento define las especificaciones tecnicas de hardware y software neces
 
 ### Stack de Servidor (Backend)
 
-- **PHP**: Una rama corregida: **8.2.35+**, **8.3.36+**, **8.4.27+** o **8.5.12+**.
+- **PHP**: Una rama corregida: **8.2.36+**, **8.3.37+**, **8.4.28+**, **8.5.13+** u **8.6.0+**.
   Versiones inferiores quedan bloqueadas por Composer debido a
   CVE-2026-109618 y CVE-2026-109619.
   - Extensiones requeridas: `bcmath`, `ctype`, `fileinfo`, `json`, `mbstring`, `pdo`, `xml`.
@@ -40,7 +40,7 @@ Este documento define las especificaciones tecnicas de hardware y software neces
   - **Apache 2.4+** (con `mod_rewrite` habilitado).
   - **Nginx 1.18+**.
 - **Base de Datos**:
-  - **MySQL 8.0+** o **MariaDB 10.5+**.
+  - **MySQL 8.4 LTS** o **MariaDB 10.11+**.
 - **Composer**: Version **2.0+**.
 
 ### Herramientas de Desarrollo (Opcionales)
