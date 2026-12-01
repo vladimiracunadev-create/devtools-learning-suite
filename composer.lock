@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3fcaff99620c278fa226b09f9817db1d",
+    "content-hash": "406ea06c49a773ca321cd7533a3a87d0",
     "packages": [
         {
             "name": "graham-campbell/result-type",
@@ -1107,7 +1107,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-19T10:31:11+00:00"
+            "time": "2026-11-19T10:31:11+00:00",
+            "published-time": "2026-11-19T10:31:27+00:00"
         },
         {
             "name": "psr/container",
@@ -3041,8 +3042,8 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": "~8.2.35 || ~8.3.36 || ~8.4.27 || ~8.5.12"
+        "php": "~8.2.36 || ~8.3.37 || ~8.4.28 || ~8.5.13 || ~8.6.0"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

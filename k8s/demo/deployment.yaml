@@ -20,7 +20,7 @@ spec:
         fsGroup: 2000
       containers:
       - name: web
-        image: php:8.2.35-apache-bookworm
+        image: php:8.6.0-apache-trixie
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: false # Apache needs to write to some logs/dirs normally

@@ -33,7 +33,7 @@ $documentBasePath = $appBasePath . ($isDocsDocument ? 'docs/' : '');
     </title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap"
         rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@18.4.0/lib/marked.umd.js"></script>
     <style>
         :root {
             --bg: #0f172a;

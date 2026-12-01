@@ -97,8 +97,13 @@ class Database
 
                 // MYSQL_ATTR_FOUND_ROWS: Asegura que rowCount() retorne filas encontradas/afectadas
                 // incluso si no cambiaron valores en un UPDATE.
+                // PHP 8.5 deprecó PDO::MYSQL_ATTR_FOUND_ROWS en favor de
+                // Pdo\Mysql::ATTR_FOUND_ROWS, que no existe antes de PHP 8.4.
                 if ($driver === 'mysql') {
-                    self::$pdo->setAttribute(\PDO::MYSQL_ATTR_FOUND_ROWS, true);
+                    $foundRows = defined('Pdo\\Mysql::ATTR_FOUND_ROWS')
+                        ? constant('Pdo\\Mysql::ATTR_FOUND_ROWS')
+                        : constant('PDO::MYSQL_ATTR_FOUND_ROWS');
+                    self::$pdo->setAttribute($foundRows, true);
                 }
             } catch (\PDOException $e) {
                 // Relanzamos excepción genérica para no exponer detalles internos del driver si no es deseado

@@ -1,11 +1,14 @@
 # Use a specific version for supply chain security
-FROM php:8.6.0-apache-bookworm
+FROM php:8.6.0-apache-trixie
 
 # Security: Set working directory
 WORKDIR /var/www/html
 
-# Install system dependencies and PHP extensions
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Install system dependencies and PHP extensions.
+# apt-get upgrade aplica los parches de seguridad de Debian publicados despues
+# de construirse la imagen base.
+RUN apt-get update && apt-get upgrade -y \
+    && apt-get install -y --no-install-recommends \
     libpng-dev \
     libjpeg-dev \
     libfreetype6-dev \
@@ -32,7 +35,7 @@ COPY docker/php-security.ini "$PHP_INI_DIR/conf.d/zz-security.ini"
 COPY --chown=www-data:www-data . /var/www/html/
 
 # Install Composer securely
-COPY --from=composer:2.8 /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2.11.3 /usr/bin/composer /usr/bin/composer
 
 # Install PHP dependencies as non-root (if possible)
 USER www-data
