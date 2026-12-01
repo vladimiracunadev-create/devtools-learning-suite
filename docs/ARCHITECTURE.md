@@ -102,7 +102,7 @@ Toda la infraestructura esta definida como codigo versionado:
 
 | Archivo/Directorio    | Que define                                             |
 | :-------------------- | :----------------------------------------------------- |
-| `Dockerfile`          | Imagen de produccion (PHP 8.5.12 + Apache + extensiones). |
+| `Dockerfile`          | Imagen de produccion (PHP 8.6.0 + Apache + extensiones). |
 | `docker-compose.yml`  | Orquestacion local (web + MySQL + red + volumenes).    |
 | `k8s/demo/`           | Manifiestos Kubernetes (Deployment, Service, NetworkPolicy). |
 | `.github/workflows/`  | Pipelines CI/CD (build, test, publish, scan).          |
@@ -195,7 +195,7 @@ Gestiona el ciclo de vida de las conexiones a base de datos.
 
 ## 🐳 Imagen Docker de Produccion
 
-La imagen oficial se basa en `php:8.5.12-apache-bookworm`, corregida contra
+La imagen oficial se basa en `php:8.6.0-apache-trixie`, corregida contra
 CVE-2026-109618 y CVE-2026-109619:
 
 1. **Base**: Debian Bookworm + Apache.

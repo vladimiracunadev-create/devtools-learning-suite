@@ -1,7 +1,7 @@
 # Modos de operacion
 
 Microsistemas ofrece dos modos soportados y una opcion de servidor administrado.
-Todos deben usar PHP `8.2.35+`, `8.3.36+`, `8.4.27+` o `8.5.12+`.
+Todos deben usar PHP `8.2.36+`, `8.3.37+`, `8.4.28+`, `8.5.13+` u `8.6.0+`.
 
 ## 1. Docker (recomendado)
 

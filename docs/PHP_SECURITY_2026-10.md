@@ -1,5 +1,8 @@
 # Actualizacion de seguridad PHP — octubre 2026
 
+> **Documento historico.** La referencia vigente es
+> [SECURITY_CVE_2026-12.md](SECURITY_CVE_2026-12.md).
+
 Fecha de revision: **2026-10-26**.
 
 ## Resumen

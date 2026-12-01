@@ -40,6 +40,14 @@ git tag -a v1.4.0 -m "Release v1.4.0: Anadida nueva app de monitoreo y mejoras e
 git push origin main --tags
 ```
 
+Actualiza tambien `version` y `date-released` en `CITATION.cff` y el historial de
+`docs/wiki/Home.md`. Despues del push, publica la release en GitHub usando como
+notas la seccion correspondiente del `CHANGELOG.md`:
+
+```bash
+gh release create vX.Y.Z --title "Microsistemas vX.Y.Z" --notes-file notas.md
+```
+
 ### 2.4. Automatizacion CI/CD
 
 Tras empujar un Tag a `main`, GitHub Actions (`.github/workflows/docker-publish.yml`) interceptara el evento asumiendo la responsabilidad de:

@@ -100,16 +100,18 @@ El runtime debe cumplir uno de estos pisos de seguridad:
 
 | Rama PHP | Version minima |
 | :--- | :--- |
-| 8.2 | `8.2.35` |
-| 8.3 | `8.3.36` |
-| 8.4 | `8.4.27` |
-| 8.5 | `8.5.12` |
+| 8.2 (soporte hasta 31-12-2026) | `8.2.36` |
+| 8.3 | `8.3.37` |
+| 8.4 | `8.4.28` |
+| 8.5 | `8.5.13` |
+| 8.6 | `8.6.0` |
 
 PHP 8.1 y anteriores no tienen soporte regular del proyecto PHP y no estan
 soportados por esta aplicacion. La restriccion de `composer.json` impide instalar
-el proyecto con versiones afectadas por CVE-2026-109618 o CVE-2026-109619.
-El detalle de la remediacion se mantiene en
-[`docs/PHP_SECURITY_2026-10.md`](docs/PHP_SECURITY_2026-10.md).
+el proyecto con versiones anteriores a los parches de seguridad de noviembre de
+2026. El detalle vigente se mantiene en
+[`docs/SECURITY_CVE_2026-12.md`](docs/SECURITY_CVE_2026-12.md) y la remediacion
+anterior en [`docs/PHP_SECURITY_2026-10.md`](docs/PHP_SECURITY_2026-10.md).
 
 ---
 
@@ -169,10 +171,10 @@ Usar variables de entorno (`.env`) y archivos fuera del repo.
 ### Docker y contenedores
 
 - **Versiones fijas**: No se usan tags `latest`; produccion fija
-  `php:8.5.12-apache-bookworm` y la demo Kubernetes fija
-  `php:8.2.35-apache-bookworm`.
-- **PHP RCE octubre 2026**: Las imagenes base estan en versiones corregidas para
-  CVE-2026-109618 y CVE-2026-109619.
+  `php:8.6.0-apache-trixie` (igual que la demo Kubernetes), `composer:2.11.3`
+  y `mysql:8.4.13`.
+- **CVE de PHP**: Las imagenes incluyen las correcciones de octubre y noviembre
+  de 2026. El build aplica ademas los parches Debian disponibles.
 - **Sesiones**: `session.upload_progress.enabled=0` se carga desde
   `docker/php-security.ini` antes de procesar solicitudes.
 - **Puertos restringidos**: MySQL y web vinculados a `127.0.0.1` (loopback).

@@ -2,9 +2,8 @@
 
 La seguridad es el pilar fundamental de **Microsistemas Suite**. Este documento define nuestra postura oficial y los protocolos de proteccion de datos.
 
-La matriz vigente de versiones PHP y la remediacion de CVE-2026-109618 y
-CVE-2026-109619 se documentan en
-[`PHP_SECURITY_2026-10.md`](PHP_SECURITY_2026-10.md). La politica tecnica
+La matriz vigente de versiones PHP y la revision de CVE por tecnologia se
+documentan en [`SECURITY_CVE_2026-12.md`](SECURITY_CVE_2026-12.md). La politica tecnica
 completa esta en [`../SECURITY.md`](../SECURITY.md).
 
 ---

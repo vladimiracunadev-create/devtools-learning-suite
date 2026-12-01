@@ -44,7 +44,7 @@ services:
           memory: 512M
 
   db:
-    image: mysql:8.0.40
+    image: mysql:8.4.13
     container_name: microsistemas-db
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_PASS:?Copia .env.example a .env y define DB_PASS antes de levantar}

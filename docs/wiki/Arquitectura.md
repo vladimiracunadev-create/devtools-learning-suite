@@ -61,7 +61,7 @@ graph TD
 
 ## 🐳 Capas del Contenedor (Dockerfile)
 
-La imagen oficial se basa en `php:8.5.12-apache-bookworm`, corregida contra
+La imagen oficial se basa en `php:8.6.0-apache-trixie`, corregida contra
 CVE-2026-109618 y CVE-2026-109619:
 
 1. **Base**: Debian Bookworm + Apache.

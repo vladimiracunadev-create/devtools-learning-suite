@@ -13,6 +13,7 @@ jobs:
       apps: ${{ steps.filter.outputs.changes }}
       any_app: ${{ steps.filter.outputs.apps }}
       docs: ${{ steps.filter.outputs.docs }}
+      php: ${{ steps.filter.outputs.php }}
     steps:
     - uses: actions/checkout@v7
     - uses: dorny/paths-filter@v4
@@ -24,6 +25,16 @@ jobs:
           docs:
             - '**.md'
             - 'docs/**'
+            - '.markdownlint.json'
+            - '.github/workflows/ci.yml'
+          php:
+            - 'composer.json'
+            - 'composer.lock'
+            - 'Dockerfile'
+            - 'docker/**'
+            - 'src/**'
+            - 'scripts/**'
+            - '.github/workflows/ci.yml'
           CapacitySim: 'apps/CapacitySim/**'
           Conversor: 'apps/Conversor/**'
           GitTrainer: 'apps/GitTrainer/**'
@@ -31,6 +42,7 @@ jobs:
           LogViewer: 'apps/LogViewer/**'
           PhpMigrator: 'apps/PhpMigrator/**'
           SqlViewer: 'apps/SqlViewer/**'
+          SystemArchitectStudio: 'apps/SystemArchitectStudio/**'
           YmlGenerator: 'apps/YmlGenerator/**'
 
   lint-docs:
@@ -40,29 +52,39 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - name: Markdown Lint
-      uses: davidanson/markdownlint-cli2-action@v23
+      uses: davidanson/markdownlint-cli2-action@v25
       with:
         config: .markdownlint.json
         globs: "**/*.md"
 
   lint-php:
     needs: [changes]
-    if: ${{ needs.changes.outputs.any_app == 'true' }}
+    if: ${{ needs.changes.outputs.any_app == 'true' || needs.changes.outputs.php == 'true' }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Rama minima y rama mas reciente admitidas por composer.json
+        php: [ '8.2', '8.6' ]
     steps:
     - uses: actions/checkout@v7
     - name: Setup PHP
       uses: shivammathur/setup-php@v2
       with:
-        php-version: '8.2.35'
-        tools: php-cs-fixer, phpstan
+        php-version: ${{ matrix.php }}
+    - name: Verificar piso de seguridad del runtime PHP
+      run: php scripts/check_php_runtime.php
     - name: Install Dependencies
       run: composer install --no-interaction --prefer-dist
     - name: PHP CS Fixer (Dry Run)
-      run: php-cs-fixer fix --dry-run --diff
+      # PHP CS Fixer aun no soporta la sintaxis de PHP 8.6
+      if: matrix.php == '8.2'
+      run: vendor/bin/php-cs-fixer fix --dry-run --diff
       continue-on-error: true
     - name: PHPStan
-      run: phpstan analyze
+      run: vendor/bin/phpstan analyze --no-progress
+    - name: Regresion de PhpMigrator
+      run: php tests/php_migrator_regression.php
     # --- Seguridad de dependencias PHP ----------------------------------------
     - name: Composer Audit (CVE scan de dependencias PHP)
       run: composer audit --no-interaction
@@ -158,7 +180,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - name: Setup Python
-      uses: actions/setup-python@v6
+      uses: actions/setup-python@v7
       with:
         python-version: '3.11'
     - name: Install Ruff
@@ -177,6 +199,28 @@ jobs:
     - name: Ejecutar regresion de JsTools
       run: node tests/jstools_regression.js
 
+  test-system-architect:
+    needs: [changes]
+    if: contains(needs.changes.outputs.apps, 'SystemArchitectStudio')
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - name: Pruebas de System Architect Studio
+      working-directory: apps/SystemArchitectStudio
+      run: node --test tests/*.test.mjs
+
+  # Valida en cada PR que la imagen de produccion construya (sin publicarla)
+  verify-docker:
+    needs: [changes]
+    if: ${{ github.event_name == 'pull_request' && needs.changes.outputs.php == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - name: Construir imagen
+      run: docker build -t microsistemas-suite:pr .
+    - name: Verificar runtime dentro de la imagen
+      run: docker run --rm microsistemas-suite:pr php scripts/check_php_runtime.php
+
   build-docker:
     needs: [changes]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -188,14 +232,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Log in to GHCR
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build local image for scanning
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: .
           load: true
@@ -217,7 +261,7 @@ jobs:
           sarif_file: 'trivy-results.sarif'
 
       - name: Build and push suite (Root)
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: .
           push: true

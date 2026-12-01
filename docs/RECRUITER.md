@@ -50,7 +50,7 @@ Una suite unificada de micro-aplicaciones que:
 
 | Capa | Tecnologia | Justificacion |
 | :--- | :--- | :--- |
-| **Backend** | PHP 8.2.35+ por rama soportada | Compatibilidad con infraestructura existente y pisos de parche seguros |
+| **Backend** | PHP 8.2.36+ por rama soportada | Compatibilidad con infraestructura existente y pisos de parche seguros |
 | **Frontend** | HTML5, CSS3, JavaScript Vanilla | Cero dependencias, carga ultrarrapida |
 | **Gestion de Dependencias** | Composer (PSR-4) | Autoloading estandar, facil mantenimiento |
 | **Containerizacion** | Docker, Docker Compose | Portabilidad, reproducibilidad de entornos |
@@ -388,12 +388,12 @@ def list():
 
 ```dockerfile
 # Stage 1: Build
-FROM php:8.5.12-apache-bookworm AS builder
+FROM php:8.6.0-apache-trixie AS builder
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --optimize-autoloader
 
 # Stage 2: Production
-FROM php:8.5.12-apache-bookworm
+FROM php:8.6.0-apache-trixie
 COPY --from=builder /var/www/html/vendor ./vendor
 ```
 

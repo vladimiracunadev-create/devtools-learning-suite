@@ -10,13 +10,14 @@ Use una de estas ramas con, al menos, la version indicada:
 
 | Rama | Version minima segura |
 |---|---:|
-| PHP 8.2 | 8.2.35 |
-| PHP 8.3 | 8.3.36 |
-| PHP 8.4 | 8.4.27 |
-| PHP 8.5 | 8.5.12 |
+| PHP 8.2 (soporte hasta 31-12-2026) | 8.2.36 |
+| PHP 8.3 | 8.3.37 |
+| PHP 8.4 | 8.4.28 |
+| PHP 8.5 | 8.5.13 |
+| PHP 8.6 | 8.6.0 |
 
 El comando `scripts/check_php_runtime.php` impide iniciar el servidor local con
-una version anterior. Consulte el detalle en [PHP_SECURITY_2026-10.md](PHP_SECURITY_2026-10.md).
+una version anterior. Consulte el detalle en [SECURITY_CVE_2026-12.md](SECURITY_CVE_2026-12.md).
 
 ## Opcion 1: Docker (recomendada)
 
@@ -35,6 +36,22 @@ En Linux o macOS, sustituya `Copy-Item` por `cp`. Abra
 ```bash
 docker compose down
 ```
+
+### Actualizar desde v3.x (MySQL 8.0 a 8.4)
+
+`v4.0.0` cambia la base de datos a MySQL `8.4 LTS`. El volumen `db-data` se
+actualiza solo en el primer arranque y **no se puede volver a 8.0** despues.
+Respalde con la version anterior en marcha:
+
+```bash
+docker compose exec db sh -c 'mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --all-databases' > respaldo.sql
+docker compose down
+git pull
+docker compose up -d --build
+```
+
+MySQL 8.4 trae deshabilitado el plugin `mysql_native_password`. Si creo usuarios
+con ese plugin, cambielos a `caching_sha2_password` antes de actualizar.
 
 ## Opcion 2: PHP CLI oficial (desarrollo local)
 
