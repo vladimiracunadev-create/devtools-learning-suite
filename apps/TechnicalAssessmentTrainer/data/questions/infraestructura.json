@@ -1,0 +1,3000 @@
+{
+ "schemaVersion": 1,
+ "area": "infraestructura",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "chmod",
+   "title": "chmod(1) - Linux manual page",
+   "url": "https://man7.org/linux/man-pages/man1/chmod.1.html"
+  },
+  {
+   "id": "systemctl",
+   "title": "systemctl(1) - Linux manual page",
+   "url": "https://man7.org/linux/man-pages/man1/systemctl.1.html"
+  },
+  {
+   "id": "journalctl",
+   "title": "journalctl(1) - Linux manual page",
+   "url": "https://man7.org/linux/man-pages/man1/journalctl.1.html"
+  },
+  {
+   "id": "ss",
+   "title": "ss(8) - Linux manual page",
+   "url": "https://man7.org/linux/man-pages/man8/ss.8.html"
+  },
+  {
+   "id": "df",
+   "title": "df(1) - Linux manual page",
+   "url": "https://man7.org/linux/man-pages/man1/df.1.html"
+  },
+  {
+   "id": "bash",
+   "title": "Bash Reference Manual",
+   "url": "https://www.gnu.org/software/bash/manual/bash.html"
+  },
+  {
+   "id": "winevent",
+   "title": "Get-WinEvent",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent"
+  },
+  {
+   "id": "getservice",
+   "title": "Get-Service",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-service"
+  },
+  {
+   "id": "tnc",
+   "title": "Test-NetConnection",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection"
+  },
+  {
+   "id": "adds",
+   "title": "Active Directory Domain Services Overview",
+   "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"
+  },
+  {
+   "id": "gpresult",
+   "title": "gpresult",
+   "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpresult"
+  },
+  {
+   "id": "launchd",
+   "title": "Script management with launchd",
+   "url": "https://support.apple.com/guide/terminal/script-management-with-launchd-apdc6c1077b/mac"
+  },
+  {
+   "id": "vhosts",
+   "title": "Apache Virtual Host documentation",
+   "url": "https://httpd.apache.org/docs/2.4/vhosts/"
+  },
+  {
+   "id": "modproxy",
+   "title": "Apache mod_proxy",
+   "url": "https://httpd.apache.org/docs/2.4/mod/mod_proxy.html"
+  },
+  {
+   "id": "htlogs",
+   "title": "Apache Log Files",
+   "url": "https://httpd.apache.org/docs/2.4/logs.html"
+  },
+  {
+   "id": "htconf",
+   "title": "Apache: Stopping and Restarting",
+   "url": "https://httpd.apache.org/docs/2.4/stopping.html"
+  },
+  {
+   "id": "tcdeploy",
+   "title": "Tomcat 10.1 Deployer How-To",
+   "url": "https://tomcat.apache.org/tomcat-10.1-doc/deployer-howto.html"
+  },
+  {
+   "id": "tcproxy",
+   "title": "Tomcat 10.1 Proxy Support How-To",
+   "url": "https://tomcat.apache.org/tomcat-10.1-doc/proxy-howto.html"
+  },
+  {
+   "id": "ngproxy",
+   "title": "nginx ngx_http_proxy_module",
+   "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+  },
+  {
+   "id": "ngfcgi",
+   "title": "nginx ngx_http_fastcgi_module",
+   "url": "https://nginx.org/en/docs/http/ngx_http_fastcgi_module.html"
+  },
+  {
+   "id": "ngctl",
+   "title": "Controlling nginx",
+   "url": "https://nginx.org/en/docs/control.html"
+  },
+  {
+   "id": "fpm",
+   "title": "PHP-FPM configuration",
+   "url": "https://www.php.net/manual/en/install.fpm.configuration.php"
+  },
+  {
+   "id": "dns",
+   "title": "RFC 1034 - Domain Names: Concepts and Facilities",
+   "url": "https://www.rfc-editor.org/rfc/rfc1034"
+  },
+  {
+   "id": "tcp",
+   "title": "RFC 9293 - Transmission Control Protocol",
+   "url": "https://www.rfc-editor.org/rfc/rfc9293"
+  },
+  {
+   "id": "priv",
+   "title": "RFC 1918 - Address Allocation for Private Internets",
+   "url": "https://www.rfc-editor.org/rfc/rfc1918"
+  },
+  {
+   "id": "http",
+   "title": "RFC 9110 - HTTP Semantics",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110"
+  },
+  {
+   "id": "tls",
+   "title": "RFC 8446 - TLS 1.3",
+   "url": "https://www.rfc-editor.org/rfc/rfc8446"
+  },
+  {
+   "id": "ldap",
+   "title": "RFC 4511 - LDAP: The Protocol",
+   "url": "https://www.rfc-editor.org/rfc/rfc4511"
+  },
+  {
+   "id": "contingency",
+   "title": "NIST SP 800-34 Rev. 1 - Contingency Planning Guide",
+   "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
+  },
+  {
+   "id": "sre",
+   "title": "Google SRE Book - Monitoring Distributed Systems",
+   "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+  },
+  {
+   "id": "signal",
+   "title": "signal(7) - Linux manual page",
+   "url": "https://man7.org/linux/man-pages/man7/signal.7.html"
+  },
+  {
+   "id": "crontab",
+   "title": "crontab(5) - Linux manual page",
+   "url": "https://man7.org/linux/man-pages/man5/crontab.5.html"
+  },
+  {
+   "id": "logrotate",
+   "title": "logrotate(8) - Linux manual page",
+   "url": "https://man7.org/linux/man-pages/man8/logrotate.8.html"
+  },
+  {
+   "id": "lsof",
+   "title": "lsof(8) - Linux manual page",
+   "url": "https://man7.org/linux/man-pages/man8/lsof.8.html"
+  },
+  {
+   "id": "find",
+   "title": "find(1) - Linux manual page",
+   "url": "https://man7.org/linux/man-pages/man1/find.1.html"
+  },
+  {
+   "id": "sshkeygen",
+   "title": "ssh-keygen(1) - Linux manual page",
+   "url": "https://man7.org/linux/man-pages/man1/ssh-keygen.1.html"
+  },
+  {
+   "id": "rsync",
+   "title": "rsync(1) - rsync manual",
+   "url": "https://download.samba.org/pub/rsync/rsync.1"
+  },
+  {
+   "id": "trycatch",
+   "title": "about_Try_Catch_Finally",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_try_catch_finally"
+  },
+  {
+   "id": "exitps",
+   "title": "about_Execution_Policies",
+   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies"
+  },
+  {
+   "id": "ipconfig",
+   "title": "ipconfig",
+   "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"
+  },
+  {
+   "id": "ntfs",
+   "title": "Access Control Overview",
+   "url": "https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/access-control"
+  },
+  {
+   "id": "sched",
+   "title": "Task Scheduler for developers",
+   "url": "https://learn.microsoft.com/en-us/windows/win32/taskschd/task-scheduler-start-page"
+  },
+  {
+   "id": "kerberos",
+   "title": "Kerberos Authentication Overview",
+   "url": "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview"
+  },
+  {
+   "id": "ntp",
+   "title": "RFC 5905 - Network Time Protocol Version 4",
+   "url": "https://www.rfc-editor.org/rfc/rfc5905"
+  },
+  {
+   "id": "ldapfilter",
+   "title": "RFC 4515 - LDAP String Representation of Search Filters",
+   "url": "https://www.rfc-editor.org/rfc/rfc4515"
+  },
+  {
+   "id": "filevault",
+   "title": "Protect data on your Mac with FileVault",
+   "url": "https://support.apple.com/guide/mac-help/protect-data-on-your-mac-with-filevault-mh11785/mac"
+  },
+  {
+   "id": "htrewrite",
+   "title": "Apache mod_rewrite",
+   "url": "https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html"
+  },
+  {
+   "id": "htaccess",
+   "title": "Apache .htaccess files",
+   "url": "https://httpd.apache.org/docs/2.4/howto/htaccess.html"
+  },
+  {
+   "id": "nglocation",
+   "title": "nginx ngx_http_core_module",
+   "url": "https://nginx.org/en/docs/http/ngx_http_core_module.html"
+  },
+  {
+   "id": "ngupstream",
+   "title": "nginx ngx_http_upstream_module",
+   "url": "https://nginx.org/en/docs/http/ngx_http_upstream_module.html"
+  },
+  {
+   "id": "jvm",
+   "title": "The java Command (Java SE 17)",
+   "url": "https://docs.oracle.com/en/java/javase/17/docs/specs/man/java.html"
+  },
+  {
+   "id": "tchttp",
+   "title": "Tomcat 10.1 HTTP Connector",
+   "url": "https://tomcat.apache.org/tomcat-10.1-doc/config/http.html"
+  },
+  {
+   "id": "dhcp",
+   "title": "RFC 2131 - Dynamic Host Configuration Protocol",
+   "url": "https://www.rfc-editor.org/rfc/rfc2131"
+  },
+  {
+   "id": "spf",
+   "title": "RFC 7208 - Sender Policy Framework",
+   "url": "https://www.rfc-editor.org/rfc/rfc7208"
+  },
+  {
+   "id": "httpcache",
+   "title": "RFC 9111 - HTTP Caching",
+   "url": "https://www.rfc-editor.org/rfc/rfc9111"
+  },
+  {
+   "id": "openssl",
+   "title": "openssl s_client",
+   "url": "https://docs.openssl.org/master/man1/openssl-s_client/"
+  },
+  {
+   "id": "curl",
+   "title": "curl man page",
+   "url": "https://curl.se/docs/manpage.html"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Reverse proxy",
+   "def": "Servidor que recibe las peticiones de los clientes y las reenvía a uno o más servidores internos."
+  },
+  {
+   "term": "PHP-FPM",
+   "def": "Gestor de procesos FastCGI que ejecuta PHP separado del servidor web."
+  },
+  {
+   "term": "TTL",
+   "def": "Tiempo que un resolutor puede conservar en caché un registro DNS."
+  },
+  {
+   "term": "RTO",
+   "def": "Tiempo máximo aceptable para restablecer un servicio tras una interrupción."
+  },
+  {
+   "term": "RPO",
+   "def": "Antigüedad máxima aceptable de los datos recuperados; define cuánta información se puede perder."
+  },
+  {
+   "term": "LDAP",
+   "def": "Protocolo para consultar y modificar servicios de directorio."
+  },
+  {
+   "term": "Inodo",
+   "def": "Estructura del sistema de archivos que guarda los metadatos de un archivo."
+  }
+ ],
+ "questions": [
+  {
+   "id": "infraestructura-001",
+   "sub": "Linux",
+   "comp": "Interpretar permisos de archivos",
+   "level": 1,
+   "type": "single",
+   "stem": "Un archivo en Linux tiene permisos 640. ¿Qué puede hacer cada tipo de usuario?",
+   "options": [
+    {
+     "t": "El propietario lee y ejecuta, el grupo solo lee y el resto no accede",
+     "ok": false,
+     "why": "Leer y ejecutar sería 5 (4+1), no 6."
+    },
+    {
+     "t": "El propietario lee y escribe, el grupo solo lee y el resto no accede",
+     "ok": true,
+     "why": "6 = lectura (4) + escritura (2); 4 = solo lectura; 0 = sin permisos."
+    },
+    {
+     "t": "El propietario tiene control total, el grupo lee y el resto no accede",
+     "ok": false,
+     "why": "El control total es 7, e incluye ejecución."
+    },
+    {
+     "t": "El propietario lee y escribe, el grupo solo escribe y el resto lee",
+     "ok": false,
+     "why": "El grupo tiene 4, que es lectura; el resto tiene 0."
+    }
+   ],
+   "concept": "Cada dígito octal suma lectura (4), escritura (2) y ejecución (1), en el orden propietario, grupo y otros.",
+   "pitfall": "Resolver un problema de acceso con 777 en vez de ajustar propietario y grupo.",
+   "sec": 45,
+   "refs": [
+    "chmod"
+   ],
+   "tags": [
+    "linux"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-002",
+   "sub": "Linux",
+   "comp": "Diferenciar arranque inmediato y persistente de un servicio",
+   "level": 1,
+   "type": "single",
+   "stem": "Ejecutaste \"systemctl start nginx\" y el servicio funciona, pero tras reiniciar el servidor no arranca. ¿Qué faltó?",
+   "options": [
+    {
+     "t": "Consultar \"systemctl status nginx\" para confirmar y fijar la ejecución",
+     "ok": false,
+     "why": "status solo informa."
+    },
+    {
+     "t": "Ejecutar \"systemctl daemon-reload\" para registrar el inicio automático",
+     "ok": false,
+     "why": "daemon-reload relee las definiciones de unidades, no las habilita."
+    },
+    {
+     "t": "Habilitarlo con \"systemctl enable nginx\" para que inicie en el arranque",
+     "ok": true,
+     "why": "enable crea los enlaces que hacen que la unidad se active al arrancar."
+    },
+    {
+     "t": "Recargarlo con \"systemctl reload nginx\" para guardar su estado actual",
+     "ok": false,
+     "why": "reload relee la configuración; no cambia el comportamiento de arranque."
+    }
+   ],
+   "concept": "start actúa sobre la sesión actual; enable define si la unidad se activa en cada arranque.",
+   "pitfall": "Suponer que un servicio iniciado manualmente quedará activo para siempre.",
+   "sec": 45,
+   "refs": [
+    "systemctl"
+   ],
+   "tags": [
+    "linux"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-003",
+   "sub": "Logs",
+   "comp": "Consultar el registro de un servicio con systemd",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué comando muestra las entradas del journal de la unidad nginx de la última hora?",
+   "options": [
+    {
+     "t": "systemctl log nginx --since \"1 hour ago\"",
+     "ok": false,
+     "why": "systemctl no tiene el subcomando log."
+    },
+    {
+     "t": "journalctl -k nginx --since \"1 hour ago\"",
+     "ok": false,
+     "why": "-k muestra mensajes del kernel, no de una unidad."
+    },
+    {
+     "t": "journalctl -u nginx --since \"1 hour ago\"",
+     "ok": true,
+     "why": "-u filtra por unidad y --since acota el período."
+    },
+    {
+     "t": "journalctl -f nginx --lines \"1 hour ago\"",
+     "ok": false,
+     "why": "-f sigue la salida en vivo y --lines espera una cantidad de líneas."
+    }
+   ],
+   "concept": "journalctl permite filtrar el journal por unidad, prioridad y tiempo.",
+   "pitfall": "Leer el log completo sin acotar unidad ni horario del incidente.",
+   "sec": 60,
+   "refs": [
+    "journalctl"
+   ],
+   "tags": [
+    "logs"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-004",
+   "sub": "Linux",
+   "comp": "Diagnosticar falta de espacio por inodos",
+   "level": 3,
+   "type": "single",
+   "stem": "Una aplicación falla con \"No space left on device\", pero \"df -h\" muestra 40 % libre en la partición. ¿Qué conviene revisar primero?",
+   "options": [
+    {
+     "t": "Los permisos con \"ls -l\", porque un permiso denegado produce ese error",
+     "ok": false,
+     "why": "La falta de permisos produce \"Permission denied\"."
+    },
+    {
+     "t": "El uso de inodos con \"df -i\", por posible exceso de archivos pequeños",
+     "ok": true,
+     "why": "Se pueden agotar los inodos aunque queden bloques libres."
+    },
+    {
+     "t": "La carga con \"uptime\", porque una CPU saturada reduce el espacio útil",
+     "ok": false,
+     "why": "La carga no consume espacio en disco."
+    },
+    {
+     "t": "El uso de memoria con \"free -h\", porque df oculta el espacio en RAM",
+     "ok": false,
+     "why": "El error es del sistema de archivos; la RAM disponible no lo explica por sí sola."
+    }
+   ],
+   "concept": "Cada archivo consume un inodo; su cantidad puede ser limitada según el sistema de archivos.",
+   "pitfall": "Mirar solo los gigabytes libres.",
+   "sec": 75,
+   "refs": [
+    "df"
+   ],
+   "tags": [
+    "linux"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-005",
+   "sub": "Bash",
+   "comp": "Entender los códigos de salida en una tubería",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este script de Bash?",
+   "code": {
+    "lang": "bash",
+    "text": "false | true\necho $?\nset -o pipefail\nfalse | true\necho $?"
+   },
+   "options": [
+    {
+     "t": "1 y luego 1",
+     "ok": false,
+     "why": "Sin pipefail el fallo de false se ignora."
+    },
+    {
+     "t": "0 y luego 1",
+     "ok": true,
+     "why": "Sin pipefail el estado de la tubería es el del último comando (true, 0); con pipefail es el del último que falla (false, 1)."
+    },
+    {
+     "t": "0 y luego 0",
+     "ok": false,
+     "why": "Con pipefail el fallo de false se propaga."
+    },
+    {
+     "t": "1 y luego 0",
+     "ok": false,
+     "why": "Es el comportamiento inverso al real."
+    }
+   ],
+   "concept": "$? contiene el estado de salida de la última tubería; pipefail cambia cómo se calcula.",
+   "pitfall": "Confiar en que un script detecta errores intermedios de una tubería sin pipefail.",
+   "sec": 75,
+   "refs": [
+    "bash"
+   ],
+   "tags": [
+    "bash"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "infraestructura-006",
+   "sub": "Bash",
+   "comp": "Entrecomillar variables correctamente",
+   "level": 2,
+   "type": "single",
+   "stem": "La variable archivo vale \"informe final.txt\". ¿Qué instrucción elimina exactamente ese archivo?",
+   "options": [
+    {
+     "t": "rm -- $archivo",
+     "ok": false,
+     "why": "Sin comillas se divide en dos argumentos: \"informe\" y \"final.txt\"."
+    },
+    {
+     "t": "rm -- ${archivo}",
+     "ok": false,
+     "why": "Las llaves delimitan el nombre, pero no evitan la división en palabras."
+    },
+    {
+     "t": "rm -- \"$archivo\"",
+     "ok": true,
+     "why": "Las comillas dobles expanden la variable como un solo argumento y -- cierra las opciones."
+    },
+    {
+     "t": "rm -- '$archivo'",
+     "ok": false,
+     "why": "Las comillas simples impiden la expansión y buscan un archivo llamado $archivo."
+    }
+   ],
+   "concept": "La expansión sin comillas sufre división en palabras y expansión de comodines.",
+   "pitfall": "Probar scripts solo con nombres sin espacios.",
+   "sec": 60,
+   "refs": [
+    "bash"
+   ],
+   "tags": [
+    "bash"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-007",
+   "sub": "Windows",
+   "comp": "Consultar eventos recientes de error",
+   "level": 2,
+   "type": "single",
+   "stem": "En un servidor Windows necesitas los últimos 20 eventos de nivel error del registro System desde PowerShell. ¿Cuál usas?",
+   "options": [
+    {
+     "t": "Get-Service -FilterHashtable @{LogName='System'; Level=2} -MaxEvents 20",
+     "ok": false,
+     "why": "Get-Service consulta servicios y no admite esos parámetros."
+    },
+    {
+     "t": "Get-WinEvent -FilterHashtable @{LogName='System'; Level=2} -MaxEvents 20",
+     "ok": true,
+     "why": "Level 2 corresponde a Error y MaxEvents limita la cantidad."
+    },
+    {
+     "t": "Get-Process -FilterHashtable @{LogName='System'; Level=2} -MaxEvents 20",
+     "ok": false,
+     "why": "Get-Process lista procesos, no eventos."
+    },
+    {
+     "t": "Get-WinEvent -FilterHashtable @{LogName='System'; Level=4} -MaxEvents 20",
+     "ok": false,
+     "why": "Level 4 corresponde a eventos informativos."
+    }
+   ],
+   "concept": "Get-WinEvent lee los registros de eventos y permite filtrar en origen.",
+   "pitfall": "Traer todo el registro y filtrar después, lo que es mucho más lento.",
+   "sec": 60,
+   "refs": [
+    "winevent"
+   ],
+   "tags": [
+    "windows"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-008",
+   "sub": "PowerShell",
+   "comp": "Filtrar objetos en la canalización",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué hace este comando?",
+   "code": {
+    "lang": "powershell",
+    "text": "Get-Service |\n  Where-Object { $_.StartType -eq 'Automatic' -and $_.Status -ne 'Running' }"
+   },
+   "options": [
+    {
+     "t": "Inicia los servicios con inicio automático que estaban detenidos",
+     "ok": false,
+     "why": "No hay ningún cmdlet que modifique servicios."
+    },
+    {
+     "t": "Lista los servicios en ejecución que tienen inicio automático",
+     "ok": false,
+     "why": "El operador -ne excluye justamente los que están en ejecución."
+    },
+    {
+     "t": "Lista los servicios con inicio automático que no están en ejecución",
+     "ok": true,
+     "why": "Where-Object conserva los objetos cuyo StartType es Automatic y cuyo Status no es Running."
+    },
+    {
+     "t": "Cambia a automático el inicio de todos los servicios detenidos",
+     "ok": false,
+     "why": "El comando solo consulta y filtra."
+    }
+   ],
+   "concept": "PowerShell canaliza objetos con propiedades, no texto.",
+   "pitfall": "Confundir los operadores -eq y -ne.",
+   "sec": 60,
+   "refs": [
+    "getservice"
+   ],
+   "tags": [
+    "powershell"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-009",
+   "sub": "Puertos",
+   "comp": "Probar conectividad a un puerto TCP",
+   "level": 1,
+   "type": "single",
+   "stem": "Un usuario no logra usar una aplicación en srv01, puerto 443. El ping por nombre responde. ¿Qué prueba aporta más desde su equipo Windows?",
+   "options": [
+    {
+     "t": "Resolve-DnsName srv01 -Type A",
+     "ok": false,
+     "why": "Verifica resolución de nombres, que ya funciona si el ping por nombre respondió."
+    },
+    {
+     "t": "Test-NetConnection srv01 -Port 443",
+     "ok": true,
+     "why": "Intenta una conexión TCP al puerto específico del servicio."
+    },
+    {
+     "t": "Test-Connection srv01 -Count 20",
+     "ok": false,
+     "why": "Repite pruebas ICMP; no verifica el puerto."
+    },
+    {
+     "t": "Get-NetIPAddress -AddressFamily IPv4",
+     "ok": false,
+     "why": "Muestra direcciones locales, no el acceso al servicio."
+    }
+   ],
+   "concept": "Que un host responda ICMP no implica que un puerto esté abierto.",
+   "pitfall": "Dar por sano un servicio porque el servidor responde ping.",
+   "sec": 45,
+   "refs": [
+    "tnc"
+   ],
+   "tags": [
+    "puertos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-010",
+   "sub": "Active Directory",
+   "comp": "Diagnosticar la aplicación de directivas de grupo",
+   "level": 2,
+   "type": "single",
+   "stem": "Una GPO nueva no se refleja en el equipo de un usuario del dominio. ¿Qué comando muestra qué directivas se aplicaron y cuáles se filtraron?",
+   "options": [
+    {
+     "t": "gpupdate /force",
+     "ok": false,
+     "why": "Vuelve a aplicar las directivas, pero no informa el detalle del resultado."
+    },
+    {
+     "t": "gpresult /r",
+     "ok": true,
+     "why": "Muestra el conjunto resultante de directivas para usuario y equipo."
+    },
+    {
+     "t": "net user /domain",
+     "ok": false,
+     "why": "Lista cuentas del dominio, no directivas aplicadas."
+    },
+    {
+     "t": "ipconfig /all",
+     "ok": false,
+     "why": "Muestra configuración de red."
+    }
+   ],
+   "concept": "El resultado efectivo depende de enlaces, unidad organizativa, herencia y filtros de seguridad.",
+   "pitfall": "Repetir gpupdate sin revisar si la GPO alcanza al usuario o equipo.",
+   "sec": 60,
+   "refs": [
+    "gpresult"
+   ],
+   "tags": [
+    "active directory"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-011",
+   "sub": "Active Directory",
+   "comp": "Administrar accesos mediante grupos",
+   "level": 2,
+   "type": "single",
+   "stem": "Cinco personas del área de soporte necesitan acceso a una carpeta compartida. ¿Cuál es la forma más mantenible de otorgarlo?",
+   "options": [
+    {
+     "t": "Compartir una cuenta genérica de soporte con permiso sobre la carpeta",
+     "ok": false,
+     "why": "Se pierde la trazabilidad individual."
+    },
+    {
+     "t": "Asignar el permiso a un grupo de seguridad y agregar allí a las cinco",
+     "ok": true,
+     "why": "Altas y bajas se gestionan en la membresía, sin tocar la carpeta."
+    },
+    {
+     "t": "Asignar el permiso a cada cuenta por separado en la misma carpeta",
+     "ok": false,
+     "why": "Funciona, pero es difícil de auditar y deja permisos huérfanos."
+    },
+    {
+     "t": "Agregar a las cinco personas al grupo de administradores del dominio",
+     "ok": false,
+     "why": "Otorga privilegios enormemente superiores a los necesarios."
+    }
+   ],
+   "concept": "El control de acceso basado en grupos aplica mínimo privilegio y simplifica la administración.",
+   "pitfall": "Dar permisos directos a usuarios individuales.",
+   "sec": 60,
+   "refs": [
+    "adds"
+   ],
+   "tags": [
+    "active directory"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-012",
+   "sub": "LDAP",
+   "comp": "Reconocer la estructura de un DN",
+   "level": 2,
+   "type": "single",
+   "stem": "En el DN \"CN=Ana Soto,OU=Soporte,DC=empresa,DC=cl\", ¿qué representa \"OU=Soporte\"?",
+   "options": [
+    {
+     "t": "El nombre común con que se identifica la entrada",
+     "ok": false,
+     "why": "El nombre común es el componente CN."
+    },
+    {
+     "t": "La unidad organizativa que contiene a la entrada",
+     "ok": true,
+     "why": "OU significa Organizational Unit, un contenedor del árbol del directorio."
+    },
+    {
+     "t": "El dominio DNS en que se registra la entrada",
+     "ok": false,
+     "why": "El dominio se expresa con los componentes DC."
+    },
+    {
+     "t": "El grupo de seguridad al que pertenece la entrada",
+     "ok": false,
+     "why": "La pertenencia a grupos se expresa en atributos, no en la ruta del DN."
+    }
+   ],
+   "concept": "El Distinguished Name identifica una entrada por su ruta en el árbol.",
+   "pitfall": "Confundir unidades organizativas con grupos.",
+   "sec": 60,
+   "refs": [
+    "ldap"
+   ],
+   "tags": [
+    "ldap"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-013",
+   "sub": "LDAP",
+   "comp": "Proteger la autenticación contra el directorio",
+   "level": 3,
+   "type": "single",
+   "stem": "Una intranet autentica contra el directorio con un simple bind al puerto 389 sin protección. ¿Qué corrección corresponde?",
+   "options": [
+    {
+     "t": "Usar LDAPS o StartTLS y validar el certificado del servidor",
+     "ok": true,
+     "why": "El simple bind envía la contraseña legible si el canal no está cifrado."
+    },
+    {
+     "t": "Cambiar el puerto 389 por uno alto no documentado",
+     "ok": false,
+     "why": "Ocultar el puerto no cifra el tráfico."
+    },
+    {
+     "t": "Codificar la contraseña en Base64 antes de enviar el bind",
+     "ok": false,
+     "why": "Base64 es reversible y no protege nada."
+    },
+    {
+     "t": "Usar una cuenta administradora para hacer todos los bind",
+     "ok": false,
+     "why": "Aumenta el impacto de una filtración y no cifra."
+    }
+   ],
+   "concept": "LDAPS (puerto 636) y StartTLS cifran el canal LDAP.",
+   "pitfall": "Creer que estar en la red interna hace innecesario el cifrado.",
+   "sec": 75,
+   "refs": [
+    "ldap",
+    "tls"
+   ],
+   "tags": [
+    "ldap"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-014",
+   "sub": "macOS",
+   "comp": "Reconocer el gestor de servicios de macOS",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué mecanismo usa macOS para iniciar y supervisar servicios en segundo plano, equivalente al rol de systemd en muchas distribuciones Linux?",
+   "options": [
+    {
+     "t": "systemd, configurado con archivos unit y gestionado con systemctl",
+     "ok": false,
+     "why": "macOS no usa systemd."
+    },
+    {
+     "t": "El script rc.local, gestionado con el comando chkconfig de Apple",
+     "ok": false,
+     "why": "No es el mecanismo de macOS."
+    },
+    {
+     "t": "El Programador de tareas, gestionado desde la consola services.msc",
+     "ok": false,
+     "why": "Son herramientas de Windows."
+    },
+    {
+     "t": "launchd, configurado con archivos plist y gestionado con launchctl",
+     "ok": true,
+     "why": "Los daemons y agentes se describen en archivos de propiedades."
+    }
+   ],
+   "concept": "launchd distingue daemons del sistema y agentes por usuario.",
+   "pitfall": "Aplicar comandos de Linux a un equipo macOS.",
+   "sec": 60,
+   "refs": [
+    "launchd"
+   ],
+   "tags": [
+    "macos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-015",
+   "sub": "Apache HTTPD",
+   "comp": "Entender la selección de VirtualHost por nombre",
+   "level": 2,
+   "type": "single",
+   "stem": "En Apache hay dos VirtualHost en el puerto 80 con distinto ServerName. Llega una petición cuyo Host no coincide con ninguno. ¿Cuál la atiende?",
+   "options": [
+    {
+     "t": "El último VirtualHost definido para esa dirección y puerto",
+     "ok": false,
+     "why": "El orden favorece al primero, no al último."
+    },
+    {
+     "t": "Ninguno, y Apache responde siempre con un error 404",
+     "ok": false,
+     "why": "La petición se sirve con el host predeterminado."
+    },
+    {
+     "t": "Ambos se alternan para repartir las peticiones sin nombre",
+     "ok": false,
+     "why": "No hay balanceo entre VirtualHost."
+    },
+    {
+     "t": "El primer VirtualHost definido para esa dirección y puerto",
+     "ok": true,
+     "why": "En hosts virtuales por nombre, el primero actúa como predeterminado."
+    }
+   ],
+   "concept": "Apache compara el encabezado Host con ServerName y ServerAlias.",
+   "pitfall": "Dejar como primer host un sitio que no debería ser el predeterminado.",
+   "sec": 60,
+   "refs": [
+    "vhosts"
+   ],
+   "tags": [
+    "apache httpd"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-016",
+   "sub": "Apache HTTPD",
+   "comp": "Aplicar cambios de configuración sin interrumpir",
+   "level": 2,
+   "type": "order",
+   "stem": "Ordena los pasos para aplicar un cambio de configuración en Apache en producción.",
+   "items": [
+    "Respaldar la configuración vigente",
+    "Editar el archivo de configuración",
+    "Validar la sintaxis con \"apachectl configtest\"",
+    "Recargar con \"apachectl graceful\"",
+    "Verificar el sitio y revisar el log de errores"
+   ],
+   "why": "Primero se asegura la vuelta atrás, se valida antes de recargar y se comprueba el resultado. graceful deja terminar las peticiones en curso.",
+   "concept": "Una recarga ordenada aplica configuración sin cortar conexiones activas.",
+   "pitfall": "Reiniciar sin validar la sintaxis y dejar el servicio caído.",
+   "sec": 60,
+   "refs": [
+    "htconf"
+   ],
+   "tags": [
+    "apache httpd"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-017",
+   "sub": "Logs",
+   "comp": "Elegir el registro adecuado de Apache",
+   "level": 1,
+   "type": "single",
+   "stem": "Un sitio en Apache devuelve error 500. ¿Dónde esperas encontrar la causa descrita?",
+   "options": [
+    {
+     "t": "En el log de errores definido por ErrorLog",
+     "ok": true,
+     "why": "Registra los diagnósticos del servidor y de los módulos."
+    },
+    {
+     "t": "En la caché del navegador del usuario final",
+     "ok": false,
+     "why": "El navegador solo recibe la respuesta genérica."
+    },
+    {
+     "t": "En el archivo .htaccess de la raíz del sitio",
+     "ok": false,
+     "why": "Es configuración, no un registro."
+    },
+    {
+     "t": "En el log de acceso definido por CustomLog",
+     "ok": false,
+     "why": "Registra que hubo un 500, pero normalmente no la causa."
+    }
+   ],
+   "concept": "El log de acceso dice qué se pidió; el de errores, qué falló.",
+   "pitfall": "Mirar solo el log de acceso.",
+   "sec": 45,
+   "refs": [
+    "htlogs"
+   ],
+   "tags": [
+    "logs"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-018",
+   "sub": "Reverse proxy",
+   "comp": "Configurar proxy inverso en Apache sin abrir un proxy público",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué configuración publica una aplicación interna a través de Apache como reverse proxy, sin convertirlo en proxy abierto?",
+   "options": [
+    {
+     "t": "ProxyRequests Off, junto con Redirect permanente hacia la IP interna",
+     "ok": false,
+     "why": "Un redirect expone la dirección interna y el cliente no podría alcanzarla."
+    },
+    {
+     "t": "ProxyRequests On, junto con DocumentRoot apuntando a la aplicación interna",
+     "ok": false,
+     "why": "DocumentRoot sirve archivos locales y no reenvía peticiones."
+    },
+    {
+     "t": "ProxyRequests Off, junto con ProxyPass y ProxyPassReverse hacia la aplicación",
+     "ok": true,
+     "why": "ProxyPass define el reenvío, ProxyPassReverse corrige encabezados de redirección y ProxyRequests Off impide el proxy directo."
+    },
+    {
+     "t": "ProxyRequests On, junto con ProxyPass y ProxyPassReverse hacia la aplicación",
+     "ok": false,
+     "why": "ProxyRequests On habilita proxy directo y puede quedar abierto a terceros."
+    }
+   ],
+   "concept": "Un reverse proxy no requiere ProxyRequests On.",
+   "pitfall": "Activar ProxyRequests creyendo que habilita el reverse proxy.",
+   "sec": 75,
+   "refs": [
+    "modproxy"
+   ],
+   "tags": [
+    "reverse proxy"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-019",
+   "sub": "NGINX",
+   "comp": "Entender el efecto de la barra final en proxy_pass",
+   "level": 4,
+   "type": "single",
+   "stem": "Con la configuración mostrada, ¿qué ruta recibe el backend ante una petición a /app/usuarios?",
+   "code": {
+    "lang": "nginx",
+    "text": "location /app/ {\n    proxy_pass http://127.0.0.1:8080/;\n}"
+   },
+   "options": [
+    {
+     "t": "/usuarios",
+     "ok": true,
+     "why": "proxy_pass incluye una URI (\"/\"), por lo que reemplaza el prefijo /app/ de la location."
+    },
+    {
+     "t": "//app/usuarios",
+     "ok": false,
+     "why": "No se concatena la barra con la ruta original."
+    },
+    {
+     "t": "/app/",
+     "ok": false,
+     "why": "El resto de la ruta se conserva y el prefijo se reemplaza."
+    },
+    {
+     "t": "/app/usuarios",
+     "ok": false,
+     "why": "Ocurriría si proxy_pass no tuviera URI, es decir, sin la barra final."
+    }
+   ],
+   "concept": "Si proxy_pass lleva URI, la parte que coincide con la location se sustituye por ella.",
+   "pitfall": "Agregar o quitar la barra final sin comprobar las rutas que llegan al backend.",
+   "sec": 90,
+   "refs": [
+    "ngproxy"
+   ],
+   "tags": [
+    "nginx"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-020",
+   "sub": "NGINX",
+   "comp": "Recargar NGINX de forma segura",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué secuencia valida y aplica un cambio de configuración de NGINX sin cortar las conexiones en curso?",
+   "options": [
+    {
+     "t": "nginx -s reopen y, después, nginx -v",
+     "ok": false,
+     "why": "reopen reabre los archivos de log; no recarga la configuración."
+    },
+    {
+     "t": "nginx -s quit y, después, nginx -t",
+     "ok": false,
+     "why": "Detiene el servicio antes de saber si la configuración es válida."
+    },
+    {
+     "t": "nginx -v y, si es correcto, nginx -s stop",
+     "ok": false,
+     "why": "-v muestra la versión y stop detiene de inmediato."
+    },
+    {
+     "t": "nginx -t y, si es correcto, nginx -s reload",
+     "ok": true,
+     "why": "-t prueba la configuración y reload levanta nuevos workers mientras los antiguos terminan."
+    }
+   ],
+   "concept": "La recarga mantiene el servicio y rechaza configuraciones inválidas.",
+   "pitfall": "Usar un reinicio completo para cada cambio.",
+   "sec": 45,
+   "refs": [
+    "ngctl"
+   ],
+   "tags": [
+    "nginx"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-021",
+   "sub": "PHP-FPM",
+   "comp": "Diagnosticar un 502 entre NGINX y PHP-FPM",
+   "level": 2,
+   "type": "single",
+   "stem": "NGINX responde 502 Bad Gateway en las páginas PHP y los archivos estáticos cargan bien. ¿Qué revisas primero?",
+   "options": [
+    {
+     "t": "Que el DNS público del sitio apunte a la dirección IP correcta",
+     "ok": false,
+     "why": "Los estáticos cargan, así que el DNS y NGINX están bien."
+    },
+    {
+     "t": "Que el certificado TLS del sitio no haya expirado todavía",
+     "ok": false,
+     "why": "Un certificado vencido afectaría también a los estáticos."
+    },
+    {
+     "t": "Que el navegador del usuario no tenga la caché desactualizada",
+     "ok": false,
+     "why": "El 502 lo genera el servidor."
+    },
+    {
+     "t": "Que PHP-FPM esté activo y que fastcgi_pass apunte a su socket o puerto",
+     "ok": true,
+     "why": "El 502 indica que NGINX no obtuvo respuesta válida del servidor de aplicación."
+    }
+   ],
+   "concept": "NGINX no ejecuta PHP: delega por FastCGI.",
+   "pitfall": "Reiniciar solo NGINX cuando el problema está en PHP-FPM.",
+   "sec": 60,
+   "refs": [
+    "ngfcgi",
+    "fpm"
+   ],
+   "tags": [
+    "php-fpm"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-022",
+   "sub": "PHP-FPM",
+   "comp": "Interpretar el límite de procesos de un pool",
+   "level": 3,
+   "type": "single",
+   "stem": "El log de PHP-FPM avisa que se alcanzó pm.max_children y hay peticiones lentas. ¿Cuál es la respuesta correcta?",
+   "options": [
+    {
+     "t": "Bajar pm.max_children para que las peticiones terminen más rápido",
+     "ok": false,
+     "why": "Reduce la concurrencia y empeora la cola."
+    },
+    {
+     "t": "Revisar las peticiones lentas y la memoria antes de ajustar el límite",
+     "ok": true,
+     "why": "Subir el límite sin medir puede agotar la memoria; la causa puede ser código o base de datos lentos."
+    },
+    {
+     "t": "Cambiar el puerto del pool para repartir mejor las peticiones",
+     "ok": false,
+     "why": "El puerto no influye en la capacidad."
+    },
+    {
+     "t": "Subir pm.max_children al máximo posible para no volver a ver avisos",
+     "ok": false,
+     "why": "Puede provocar swapping o que el sistema mate procesos."
+    }
+   ],
+   "concept": "pm.max_children limita los procesos hijos simultáneos del pool.",
+   "pitfall": "Dimensionar sin considerar el consumo de memoria por proceso.",
+   "sec": 75,
+   "refs": [
+    "fpm"
+   ],
+   "tags": [
+    "php-fpm"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-023",
+   "sub": "Tomcat",
+   "comp": "Desplegar una aplicación WAR",
+   "level": 1,
+   "type": "single",
+   "stem": "Con el despliegue automático habilitado, ¿dónde se copia normalmente un archivo app.war en Tomcat?",
+   "options": [
+    {
+     "t": "En el directorio work de la instancia",
+     "ok": false,
+     "why": "Es un área de trabajo para archivos generados, como JSP compiladas."
+    },
+    {
+     "t": "En el directorio conf de la instancia",
+     "ok": false,
+     "why": "Contiene la configuración, como server.xml."
+    },
+    {
+     "t": "En el directorio webapps de la instancia",
+     "ok": true,
+     "why": "Es el appBase predeterminado del host."
+    },
+    {
+     "t": "En el directorio logs de la instancia",
+     "ok": false,
+     "why": "Contiene registros."
+    }
+   ],
+   "concept": "Tomcat puede desplegar automáticamente lo que aparece en el appBase.",
+   "pitfall": "Copiar el WAR a work o conf y esperar que se publique.",
+   "sec": 45,
+   "refs": [
+    "tcdeploy"
+   ],
+   "tags": [
+    "tomcat"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-024",
+   "sub": "Tomcat",
+   "comp": "Hacer que Tomcat reconozca el esquema original tras un proxy",
+   "level": 4,
+   "type": "single",
+   "stem": "Un proxy termina TLS y reenvía por HTTP a Tomcat. La aplicación genera redirecciones \"http://\". ¿Qué solución es adecuada?",
+   "options": [
+    {
+     "t": "Desactivar HTTPS en el proxy para que ambos tramos usen el mismo esquema",
+     "ok": false,
+     "why": "Elimina la protección del tráfico público."
+    },
+    {
+     "t": "Configurar RemoteIpValve o los atributos scheme y proxyPort del conector",
+     "ok": true,
+     "why": "Así Tomcat construye las URL según la petición pública; los encabezados reenviados solo deben aceptarse del proxy de confianza."
+    },
+    {
+     "t": "Aumentar maxThreads en el conector para procesar las redirecciones",
+     "ok": false,
+     "why": "maxThreads afecta la concurrencia, no las URL."
+    },
+    {
+     "t": "Instalar en Tomcat el mismo certificado sin cambiar el conector HTTP",
+     "ok": false,
+     "why": "Un certificado sin uso en el conector no cambia el esquema percibido."
+    }
+   ],
+   "concept": "Tras una terminación TLS, la aplicación necesita saber el esquema y puerto originales.",
+   "pitfall": "Corregir las URL a mano en el código de la aplicación.",
+   "sec": 90,
+   "refs": [
+    "tcproxy"
+   ],
+   "tags": [
+    "tomcat"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-025",
+   "sub": "DNS",
+   "comp": "Distinguir tipos de registros DNS",
+   "level": 1,
+   "type": "match",
+   "stem": "Relaciona cada registro DNS con su función.",
+   "pairs": [
+    [
+     "A",
+     "Asocia un nombre con una dirección IPv4"
+    ],
+    [
+     "AAAA",
+     "Asocia un nombre con una dirección IPv6"
+    ],
+    [
+     "CNAME",
+     "Define un alias hacia otro nombre"
+    ],
+    [
+     "MX",
+     "Indica el servidor que recibe el correo del dominio"
+    ]
+   ],
+   "why": "A y AAAA entregan direcciones, CNAME apunta a un nombre canónico y MX señala los servidores de correo.",
+   "concept": "El DNS almacena distintos tipos de registros por nombre.",
+   "pitfall": "Usar un CNAME apuntando a una dirección IP.",
+   "sec": 45,
+   "refs": [
+    "dns"
+   ],
+   "tags": [
+    "dns"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-026",
+   "sub": "DNS",
+   "comp": "Planificar un cambio de IP considerando la caché",
+   "level": 2,
+   "type": "single",
+   "stem": "Migrarás un sitio a otra IP la próxima semana. ¿Qué preparación reduce el tiempo en que algunos usuarios siguen llegando al servidor antiguo?",
+   "options": [
+    {
+     "t": "Subir el TTL del registro justo antes de cambiar la dirección",
+     "ok": false,
+     "why": "Prolonga la permanencia en caché."
+    },
+    {
+     "t": "Bajar el TTL del registro con anticipación mayor al TTL vigente",
+     "ok": true,
+     "why": "Las cachés deben expirar el valor con el TTL antiguo antes de que rija el nuevo."
+    },
+    {
+     "t": "Borrar el registro un día antes y crearlo de nuevo al migrar",
+     "ok": false,
+     "why": "Dejaría el sitio sin resolución."
+    },
+    {
+     "t": "Bajar el TTL del registro justo después de cambiar la dirección",
+     "ok": false,
+     "why": "Las cachés ya guardaron el valor con el TTL antiguo."
+    }
+   ],
+   "concept": "El TTL controla cuánto se cachea una respuesta DNS.",
+   "pitfall": "Esperar propagación instantánea.",
+   "sec": 60,
+   "refs": [
+    "dns"
+   ],
+   "tags": [
+    "dns"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-027",
+   "sub": "TCP/IP",
+   "comp": "Identificar direcciones privadas",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Cuál de estas direcciones IPv4 pertenece a un rango privado según RFC 1918?",
+   "options": [
+    {
+     "t": "172.20.10.5",
+     "ok": true,
+     "why": "Está dentro de 172.16.0.0/12 (172.16 a 172.31)."
+    },
+    {
+     "t": "192.169.10.5",
+     "ok": false,
+     "why": "El rango privado es 192.168.0.0/16."
+    },
+    {
+     "t": "172.32.10.5",
+     "ok": false,
+     "why": "Queda fuera del rango, que termina en 172.31.255.255."
+    },
+    {
+     "t": "11.20.10.5",
+     "ok": false,
+     "why": "El rango privado es 10.0.0.0/8."
+    }
+   ],
+   "concept": "Rangos privados: 10/8, 172.16/12 y 192.168/16.",
+   "pitfall": "Creer que todo lo que empieza con 172 es privado.",
+   "sec": 45,
+   "refs": [
+    "priv"
+   ],
+   "tags": [
+    "tcp/ip"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-028",
+   "sub": "TCP/IP",
+   "comp": "Calcular hosts utilizables en una subred",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Cuántas direcciones de host utilizables tiene una subred IPv4 /26 tradicional?",
+   "answer": 62,
+   "tol": 0,
+   "why": "Quedan 32 - 26 = 6 bits de host: 2^6 = 64 direcciones, menos la de red y la de broadcast = 62.",
+   "concept": "En una subred tradicional, hosts = 2^(32 - prefijo) - 2.",
+   "pitfall": "Olvidar restar las direcciones de red y broadcast.",
+   "sec": 60,
+   "refs": [
+    "priv"
+   ],
+   "tags": [
+    "tcp/ip"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "infraestructura-029",
+   "sub": "TCP/IP",
+   "comp": "Distinguir rechazo de conexión y tiempo agotado",
+   "level": 3,
+   "type": "single",
+   "stem": "Al conectar a un puerto TCP obtienes de inmediato \"connection refused\". ¿Qué es lo más probable?",
+   "options": [
+    {
+     "t": "El certificado TLS no es válido y el servidor corta antes de conectar",
+     "ok": false,
+     "why": "TLS se negocia después de establecida la conexión TCP."
+    },
+    {
+     "t": "Un firewall descarta en silencio los paquetes antes de llegar al host",
+     "ok": false,
+     "why": "El descarte silencioso produce tiempo de espera agotado."
+    },
+    {
+     "t": "El nombre no se resuelve y el cliente nunca obtiene una dirección",
+     "ok": false,
+     "why": "Daría un error de resolución de nombres."
+    },
+    {
+     "t": "El host es alcanzable, pero nada escucha en el puerto o se rechaza activamente",
+     "ok": true,
+     "why": "Se recibió un RST u otro rechazo explícito."
+    }
+   ],
+   "concept": "Refused y timeout apuntan a puntos de falla distintos.",
+   "pitfall": "Tratar ambos errores como \"el servidor está caído\".",
+   "sec": 75,
+   "refs": [
+    "tcp"
+   ],
+   "tags": [
+    "tcp/ip"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-030",
+   "sub": "Puertos",
+   "comp": "Identificar qué proceso escucha un puerto",
+   "level": 2,
+   "type": "single",
+   "stem": "En Linux, un servicio no arranca porque el puerto 8080 está ocupado. ¿Qué comando muestra los sockets TCP en escucha con su proceso?",
+   "options": [
+    {
+     "t": "ip route show",
+     "ok": false,
+     "why": "Muestra la tabla de rutas."
+    },
+    {
+     "t": "ss -s",
+     "ok": false,
+     "why": "Entrega solo un resumen estadístico."
+    },
+    {
+     "t": "ping -c 4 localhost",
+     "ok": false,
+     "why": "Comprueba conectividad ICMP local."
+    },
+    {
+     "t": "ss -ltnp",
+     "ok": true,
+     "why": "l: en escucha, t: TCP, n: numérico, p: proceso (puede requerir privilegios)."
+    }
+   ],
+   "concept": "Dos procesos normalmente no pueden escuchar en la misma dirección y puerto.",
+   "pitfall": "Matar procesos sin identificar cuál usa el puerto.",
+   "sec": 60,
+   "refs": [
+    "ss"
+   ],
+   "tags": [
+    "puertos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-031",
+   "sub": "HTTP/TLS",
+   "comp": "Interpretar códigos de estado",
+   "level": 1,
+   "type": "single",
+   "stem": "Un usuario autenticado intenta abrir un recurso para el que no tiene permiso. ¿Qué código HTTP describe mejor la respuesta?",
+   "options": [
+    {
+     "t": "503 Service Unavailable",
+     "ok": false,
+     "why": "Indica indisponibilidad temporal del servicio."
+    },
+    {
+     "t": "401 Unauthorized",
+     "ok": false,
+     "why": "Indica que faltan credenciales válidas de autenticación."
+    },
+    {
+     "t": "404 Not Found",
+     "ok": false,
+     "why": "Indica que no se encontró el recurso; solo se usa así si se quiere ocultar su existencia."
+    },
+    {
+     "t": "403 Forbidden",
+     "ok": true,
+     "why": "El servidor entendió la petición y se niega a autorizarla."
+    }
+   ],
+   "concept": "401 se refiere a autenticación y 403 a autorización.",
+   "pitfall": "Intercambiar 401 y 403.",
+   "sec": 45,
+   "refs": [
+    "http"
+   ],
+   "tags": [
+    "http/tls"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-032",
+   "sub": "HTTP/TLS",
+   "comp": "Diagnosticar errores de certificado",
+   "level": 2,
+   "type": "multi",
+   "stem": "El navegador advierte que el certificado de un sitio no es confiable. ¿Qué causas pueden producirlo?",
+   "options": [
+    {
+     "t": "El sitio no define una cookie de sesión",
+     "ok": false,
+     "why": "Las cookies no intervienen en la validación del certificado."
+    },
+    {
+     "t": "El servidor responde con un código 500",
+     "ok": false,
+     "why": "Es un error de aplicación, posterior al establecimiento de TLS."
+    },
+    {
+     "t": "El nombre del sitio no figura en el certificado",
+     "ok": true,
+     "why": "El nombre solicitado debe coincidir con los nombres alternativos."
+    },
+    {
+     "t": "El certificado está vencido",
+     "ok": true,
+     "why": "Fuera de su vigencia no se acepta."
+    },
+    {
+     "t": "El servidor no envía el certificado intermedio",
+     "ok": true,
+     "why": "El cliente puede no lograr construir la cadena hasta una raíz confiable."
+    }
+   ],
+   "concept": "La validación revisa vigencia, nombre y cadena de confianza.",
+   "pitfall": "Indicar al usuario que ignore la advertencia.",
+   "sec": 60,
+   "refs": [
+    "tls"
+   ],
+   "tags": [
+    "http/tls"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-033",
+   "sub": "Monitoreo",
+   "comp": "Traducir un objetivo de disponibilidad a tiempo",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Un servicio tiene un objetivo de disponibilidad de 99,9 % en un mes de 30 días. ¿Cuántos minutos de indisponibilidad permite?",
+   "answer": 43.2,
+   "tol": 0.1,
+   "why": "30 días x 24 h x 60 min = 43.200 minutos. El margen es 0,1 %: 43.200 x 0,001 = 43,2 minutos.",
+   "concept": "Margen de indisponibilidad = tiempo total x (1 - disponibilidad).",
+   "pitfall": "Confundir 0,1 % con la fracción 0,1 (10 %).",
+   "sec": 60,
+   "refs": [
+    "sre"
+   ],
+   "tags": [
+    "monitoreo"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "infraestructura-034",
+   "sub": "Continuidad",
+   "comp": "Aplicar RPO y RTO",
+   "level": 3,
+   "type": "single",
+   "stem": "Un sistema tiene RPO de 1 hora y RTO de 4 horas. ¿Qué plan cumple ambos?",
+   "options": [
+    {
+     "t": "Copia en el mismo disco y reinstalación manual sin ensayo",
+     "ok": false,
+     "why": "No protege ante la falla del disco ni demuestra el tiempo."
+    },
+    {
+     "t": "Respaldos cada 30 minutos y restauración estimada en 6 horas",
+     "ok": false,
+     "why": "La restauración excede el RTO."
+    },
+    {
+     "t": "Respaldos cada 30 minutos y restauración probada en 3 horas",
+     "ok": true,
+     "why": "Se pierden a lo sumo 30 minutos de datos y se recupera antes de 4 horas."
+    },
+    {
+     "t": "Respaldos cada 4 horas y restauración probada en 1 hora",
+     "ok": false,
+     "why": "Puede perder hasta 4 horas de datos: incumple el RPO."
+    }
+   ],
+   "concept": "RPO limita la pérdida de datos; RTO, el tiempo de recuperación.",
+   "pitfall": "Considerar válido un respaldo que nunca se ha restaurado.",
+   "sec": 75,
+   "refs": [
+    "contingency"
+   ],
+   "tags": [
+    "continuidad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-035",
+   "sub": "Linux",
+   "comp": "Terminar un proceso de forma ordenada",
+   "level": 2,
+   "type": "single",
+   "stem": "Un proceso propio quedó colgado. ¿Por qué conviene enviar SIGTERM antes que SIGKILL?",
+   "options": [
+    {
+     "t": "SIGKILL solo funciona sobre procesos iniciados por el usuario root",
+     "ok": false,
+     "why": "Un usuario puede enviar SIGKILL a sus propios procesos."
+    },
+    {
+     "t": "SIGTERM puede capturarse y permite cerrar recursos",
+     "ok": true,
+     "why": "El proceso puede manejar la señal, guardar estado y salir; SIGKILL no se puede capturar."
+    },
+    {
+     "t": "SIGTERM actúa más rápido porque el kernel no consulta al proceso",
+     "ok": false,
+     "why": "Eso describe a SIGKILL."
+    },
+    {
+     "t": "SIGKILL reinicia el proceso automáticamente después de detenerlo",
+     "ok": false,
+     "why": "Ninguna señal reinicia un proceso por sí misma."
+    }
+   ],
+   "concept": "SIGTERM solicita la terminación; SIGKILL la impone.",
+   "pitfall": "Usar kill -9 como primera opción.",
+   "sec": 60,
+   "refs": [
+    "signal"
+   ],
+   "tags": [
+    "linux"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-036",
+   "sub": "Linux",
+   "comp": "Leer una programación de cron",
+   "level": 2,
+   "type": "single",
+   "stem": "En un crontab de usuario, ¿cuándo se ejecuta la línea mostrada?",
+   "code": {
+    "lang": "bash",
+    "text": "30 2 * * 1-5 /opt/scripts/respaldo.sh"
+   },
+   "options": [
+    {
+     "t": "A las 02:30 de lunes a viernes",
+     "ok": true,
+     "why": "Los campos son minuto 30, hora 2, cualquier día del mes y mes, y días de semana 1 a 5."
+    },
+    {
+     "t": "A las 02:30 los días 1 al 5 de cada mes",
+     "ok": false,
+     "why": "El rango está en el campo de día de la semana."
+    },
+    {
+     "t": "Cada 30 minutos entre las 02:00 y las 05:00",
+     "ok": false,
+     "why": "No hay paso ni rango en minutos u horas."
+    },
+    {
+     "t": "A las 30:02 los primeros cinco días del mes",
+     "ok": false,
+     "why": "El primer campo es el minuto y el quinto es el día de la semana."
+    }
+   ],
+   "concept": "Orden de campos: minuto, hora, día del mes, mes, día de la semana.",
+   "pitfall": "Invertir minuto y hora.",
+   "sec": 60,
+   "refs": [
+    "crontab"
+   ],
+   "tags": [
+    "linux"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-037",
+   "sub": "Logs",
+   "comp": "Rotar logs sin perder escritura",
+   "level": 3,
+   "type": "single",
+   "stem": "Se rotó un log renombrándolo, pero el servicio sigue escribiendo en el archivo antiguo. ¿Cuál es la causa?",
+   "options": [
+    {
+     "t": "El proceso conserva abierto el descriptor del archivo original",
+     "ok": true,
+     "why": "Renombrar no cambia el descriptor; hay que pedir al servicio que reabra sus logs."
+    },
+    {
+     "t": "La rotación cambió los permisos y el servicio usa memoria temporal",
+     "ok": false,
+     "why": "Los permisos no redirigen un descriptor ya abierto."
+    },
+    {
+     "t": "El nombre del log queda guardado en la caché del servidor DNS",
+     "ok": false,
+     "why": "El DNS no interviene en archivos locales."
+    },
+    {
+     "t": "El sistema de archivos copia los datos nuevos al nombre anterior",
+     "ok": false,
+     "why": "No existe esa copia automática."
+    }
+   ],
+   "concept": "Un descriptor abierto apunta al archivo, no a su nombre.",
+   "pitfall": "Rotar sin postrotate que avise al servicio.",
+   "sec": 75,
+   "refs": [
+    "logrotate"
+   ],
+   "tags": [
+    "logs"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-038",
+   "sub": "Linux",
+   "comp": "Recuperar espacio de archivos eliminados aún abiertos",
+   "level": 3,
+   "type": "single",
+   "stem": "Borraste un log enorme, pero df sigue mostrando el disco lleno. ¿Qué permite identificar la causa?",
+   "options": [
+    {
+     "t": "find /var/log -empty",
+     "ok": false,
+     "why": "Busca archivos vacíos presentes."
+    },
+    {
+     "t": "du -sh /var/log",
+     "ok": false,
+     "why": "du recorre nombres existentes y no ve el archivo borrado."
+    },
+    {
+     "t": "ls -la /var/log",
+     "ok": false,
+     "why": "No muestra archivos ya eliminados."
+    },
+    {
+     "t": "lsof +L1",
+     "ok": true,
+     "why": "Lista archivos abiertos con menos de un enlace, es decir, eliminados pero retenidos por un proceso."
+    }
+   ],
+   "concept": "El espacio se libera cuando se cierra el último descriptor.",
+   "pitfall": "Seguir borrando archivos sin reiniciar o recargar el proceso que los retiene.",
+   "sec": 75,
+   "refs": [
+    "lsof",
+    "df"
+   ],
+   "tags": [
+    "linux"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-039",
+   "sub": "Bash",
+   "comp": "Buscar archivos antiguos antes de depurar",
+   "level": 2,
+   "type": "single",
+   "stem": "Quieres revisar qué archivos .log bajo /var/app tienen más de 30 días, sin borrarlos. ¿Qué comando usas?",
+   "options": [
+    {
+     "t": "find /var/app -type f -name '*.log' -mtime -30",
+     "ok": false,
+     "why": "-30 selecciona los modificados hace menos de 30 días."
+    },
+    {
+     "t": "find /var/app -type f -name '*.log' -mtime +30",
+     "ok": true,
+     "why": "Filtra archivos regulares por nombre y antigüedad, y solo los lista."
+    },
+    {
+     "t": "find /var/app -type f -name '*.log' -size +30",
+     "ok": false,
+     "why": "-size filtra por tamaño, no por antigüedad."
+    },
+    {
+     "t": "find /var/app -type d -name '*.log' -mtime +30",
+     "ok": false,
+     "why": "-type d busca directorios."
+    }
+   ],
+   "concept": "Primero se lista y revisa; después se decide la acción.",
+   "pitfall": "Agregar -delete sin haber verificado la selección.",
+   "sec": 60,
+   "refs": [
+    "find"
+   ],
+   "tags": [
+    "bash"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-040",
+   "sub": "Bash",
+   "comp": "Proteger un script ante variables no definidas",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué opción hace que Bash falle al usar una variable no definida, evitando rutas incompletas?",
+   "options": [
+    {
+     "t": "set -f",
+     "ok": false,
+     "why": "Desactiva la expansión de comodines."
+    },
+    {
+     "t": "set -x",
+     "ok": false,
+     "why": "Imprime las órdenes ejecutadas para depurar."
+    },
+    {
+     "t": "set -u",
+     "ok": true,
+     "why": "Trata la expansión de una variable sin definir como error."
+    },
+    {
+     "t": "set -b",
+     "ok": false,
+     "why": "Notifica de inmediato el término de trabajos en segundo plano."
+    }
+   ],
+   "concept": "Las opciones estrictas detectan errores antes de que causen daño.",
+   "pitfall": "Construir rutas con variables que pueden venir vacías.",
+   "sec": 60,
+   "refs": [
+    "bash"
+   ],
+   "tags": [
+    "bash"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-041",
+   "sub": "Linux",
+   "comp": "Configurar acceso SSH con claves",
+   "level": 1,
+   "type": "single",
+   "stem": "Para acceder por SSH con par de claves, ¿qué se copia al servidor?",
+   "options": [
+    {
+     "t": "La clave privada, al archivo authorized_keys de la cuenta",
+     "ok": false,
+     "why": "Copiar la privada la expone."
+    },
+    {
+     "t": "La clave pública, al archivo authorized_keys de la cuenta",
+     "ok": true,
+     "why": "La clave privada permanece en el equipo del usuario."
+    },
+    {
+     "t": "Ambas claves, a la carpeta pública del servidor web",
+     "ok": false,
+     "why": "Publicarlas comprometería el acceso."
+    },
+    {
+     "t": "La frase de paso, al archivo de configuración del servicio",
+     "ok": false,
+     "why": "La frase de paso protege la clave privada localmente."
+    }
+   ],
+   "concept": "El servidor verifica con la pública que el cliente posee la privada.",
+   "pitfall": "Compartir la clave privada entre varias personas.",
+   "sec": 45,
+   "refs": [
+    "sshkeygen"
+   ],
+   "tags": [
+    "linux"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-042",
+   "sub": "Continuidad",
+   "comp": "Anticipar el efecto de una sincronización destructiva",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué conviene hacer antes de ejecutar un rsync con --delete hacia el destino de respaldo?",
+   "options": [
+    {
+     "t": "Usar --compress para que los borrados sean reversibles",
+     "ok": false,
+     "why": "La compresión solo afecta la transferencia."
+    },
+    {
+     "t": "Agregar --force para evitar preguntas durante la copia",
+     "ok": false,
+     "why": "No muestra nada previo y no reduce el riesgo."
+    },
+    {
+     "t": "Probar con --dry-run y revisar la lista de cambios",
+     "ok": true,
+     "why": "Muestra lo que se copiaría y borraría sin modificar nada."
+    },
+    {
+     "t": "Ejecutar la copia como root para no omitir archivos",
+     "ok": false,
+     "why": "Aumenta el alcance de un error."
+    }
+   ],
+   "concept": "Una réplica con --delete propaga borrados; no reemplaza a un respaldo con versiones.",
+   "pitfall": "Invertir origen y destino con --delete.",
+   "sec": 75,
+   "refs": [
+    "rsync"
+   ],
+   "tags": [
+    "continuidad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-043",
+   "sub": "PowerShell",
+   "comp": "Capturar errores no terminantes",
+   "level": 3,
+   "type": "single",
+   "stem": "Un bloque try/catch no captura el error de un cmdlet que no encuentra un archivo. ¿Qué cambio lo resuelve?",
+   "options": [
+    {
+     "t": "Agregar -ErrorAction SilentlyContinue",
+     "ok": false,
+     "why": "Oculta el mensaje y tampoco entra en catch."
+    },
+    {
+     "t": "Cambiar catch por un segundo bloque try",
+     "ok": false,
+     "why": "Un try no maneja errores sin catch o finally."
+    },
+    {
+     "t": "Agregar -ErrorAction Stop al cmdlet",
+     "ok": true,
+     "why": "Convierte el error no terminante en terminante, que sí entra en catch."
+    },
+    {
+     "t": "Mover el cmdlet al bloque finally",
+     "ok": false,
+     "why": "finally se ejecuta siempre y no captura errores."
+    }
+   ],
+   "concept": "catch solo atiende errores terminantes.",
+   "pitfall": "Suponer que try/catch intercepta cualquier mensaje en rojo.",
+   "sec": 75,
+   "refs": [
+    "trycatch"
+   ],
+   "tags": [
+    "powershell"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-044",
+   "sub": "PowerShell",
+   "comp": "Entender el alcance de la política de ejecución",
+   "level": 2,
+   "type": "tf",
+   "stem": "La política de ejecución de PowerShell es una barrera de seguridad que impide por completo ejecutar código no autorizado.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "No: puede eludirse y está pensada para evitar ejecuciones accidentales."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "La documentación la describe como una medida de resguardo, no como un límite de seguridad."
+    }
+   ],
+   "concept": "El control de aplicaciones y los permisos son los que restringen la ejecución.",
+   "pitfall": "Fijar Unrestricted de forma permanente para salir del paso.",
+   "sec": 60,
+   "refs": [
+    "exitps"
+   ],
+   "tags": [
+    "powershell"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-045",
+   "sub": "Windows",
+   "comp": "Resolver un cambio DNS retenido en un equipo",
+   "level": 1,
+   "type": "single",
+   "stem": "Cambió la IP de un servidor interno y un equipo Windows sigue usando la anterior, mientras otros ya usan la nueva. ¿Qué pruebas primero?",
+   "options": [
+    {
+     "t": "netstat -an",
+     "ok": false,
+     "why": "Lista conexiones y puertos."
+    },
+    {
+     "t": "ipconfig /release",
+     "ok": false,
+     "why": "Libera la concesión DHCP y deja sin red al adaptador."
+    },
+    {
+     "t": "ipconfig /all",
+     "ok": false,
+     "why": "Muestra la configuración, sin limpiar la caché."
+    },
+    {
+     "t": "ipconfig /flushdns",
+     "ok": true,
+     "why": "Vacía la caché de resolución del equipo."
+    }
+   ],
+   "concept": "La resolución puede quedar en caché local hasta que expire.",
+   "pitfall": "Reinstalar la aplicación antes de revisar la resolución.",
+   "sec": 45,
+   "refs": [
+    "ipconfig"
+   ],
+   "tags": [
+    "windows"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-046",
+   "sub": "Windows",
+   "comp": "Combinar permisos de recurso compartido y NTFS",
+   "level": 3,
+   "type": "single",
+   "stem": "Al acceder por red, un usuario tiene Control total en el recurso compartido y solo Lectura en NTFS. ¿Cuál es el acceso efectivo?",
+   "options": [
+    {
+     "t": "Modificación",
+     "ok": false,
+     "why": "No existe un promedio entre ambos permisos."
+    },
+    {
+     "t": "Control total",
+     "ok": false,
+     "why": "El permiso del recurso no amplía lo que NTFS limita."
+    },
+    {
+     "t": "Sin acceso",
+     "ok": false,
+     "why": "La lectura está permitida en las dos capas."
+    },
+    {
+     "t": "Solo lectura",
+     "ok": true,
+     "why": "Por red se aplican ambas capas y prevalece el resultado más restrictivo."
+    }
+   ],
+   "concept": "El acceso por red es la intersección de permisos de recurso compartido y NTFS.",
+   "pitfall": "Revisar solo una de las dos capas.",
+   "sec": 75,
+   "refs": [
+    "ntfs"
+   ],
+   "tags": [
+    "windows"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-047",
+   "sub": "Windows",
+   "comp": "Diagnosticar una tarea programada",
+   "level": 2,
+   "type": "single",
+   "stem": "Una tarea programada funciona al ejecutarla el administrador en consola, pero falla programada. ¿Qué es lo más pertinente revisar?",
+   "options": [
+    {
+     "t": "La cuenta de ejecución, sus permisos y el directorio de inicio",
+     "ok": true,
+     "why": "El contexto programado puede diferir en identidad, rutas y unidades de red."
+    },
+    {
+     "t": "La versión del navegador instalada en el servidor",
+     "ok": false,
+     "why": "No se relaciona salvo que la tarea lo use."
+    },
+    {
+     "t": "El tamaño del archivo de paginación del equipo cliente",
+     "ok": false,
+     "why": "No explica la diferencia entre ambas ejecuciones."
+    },
+    {
+     "t": "La resolución de pantalla configurada para el administrador",
+     "ok": false,
+     "why": "No afecta a un proceso sin interfaz."
+    }
+   ],
+   "concept": "Una tarea hereda el contexto de su cuenta, no el de la sesión interactiva.",
+   "pitfall": "Usar rutas relativas o unidades mapeadas.",
+   "sec": 60,
+   "refs": [
+    "sched"
+   ],
+   "tags": [
+    "windows"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-048",
+   "sub": "Active Directory",
+   "comp": "Entender la dependencia horaria de Kerberos",
+   "level": 3,
+   "type": "single",
+   "stem": "Varios equipos de un dominio dejan de autenticar y su reloj difiere 20 minutos del controlador. ¿Qué corresponde?",
+   "options": [
+    {
+     "t": "Reinstalar el certificado del sitio de intranet",
+     "ok": false,
+     "why": "Kerberos no depende de ese certificado."
+    },
+    {
+     "t": "Aumentar el largo mínimo de las contraseñas",
+     "ok": false,
+     "why": "No cambia la validez temporal de los tickets."
+    },
+    {
+     "t": "Quitar los equipos de sus grupos de seguridad",
+     "ok": false,
+     "why": "No corrige el reloj y rompe accesos."
+    },
+    {
+     "t": "Corregir la sincronización horaria",
+     "ok": true,
+     "why": "Kerberos rechaza solicitudes con desfase mayor al tolerado, por defecto 5 minutos."
+    }
+   ],
+   "concept": "Kerberos usa marcas de tiempo para evitar la reutilización de mensajes.",
+   "pitfall": "Reunir los equipos al dominio sin mirar la hora.",
+   "sec": 75,
+   "refs": [
+    "kerberos",
+    "ntp"
+   ],
+   "tags": [
+    "active directory"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-049",
+   "sub": "LDAP",
+   "comp": "Construir un filtro de búsqueda compuesto",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué filtro LDAP selecciona entradas que son personas Y pertenecen al departamento Soporte?",
+   "options": [
+    {
+     "t": "(objectClass=person&&department=Soporte)",
+     "ok": false,
+     "why": "No es la sintaxis de filtros LDAP."
+    },
+    {
+     "t": "(|(objectClass=person)(department=Soporte))",
+     "ok": false,
+     "why": "| devuelve las que cumplan cualquiera de las dos."
+    },
+    {
+     "t": "(!(objectClass=person)(department=Soporte))",
+     "ok": false,
+     "why": "! niega un solo filtro."
+    },
+    {
+     "t": "(&(objectClass=person)(department=Soporte))",
+     "ok": true,
+     "why": "El operador & exige ambas condiciones, en notación prefija."
+    }
+   ],
+   "concept": "Los filtros LDAP anteponen el operador a las condiciones.",
+   "pitfall": "Escribir operadores entre las condiciones como en un lenguaje de programación.",
+   "sec": 75,
+   "refs": [
+    "ldapfilter"
+   ],
+   "tags": [
+    "ldap"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-050",
+   "sub": "macOS",
+   "comp": "Proteger los datos de un equipo portátil",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué función de macOS protege los datos del disco ante la pérdida del equipo?",
+   "options": [
+    {
+     "t": "Time Machine",
+     "ok": false,
+     "why": "Realiza respaldos."
+    },
+    {
+     "t": "Gatekeeper",
+     "ok": false,
+     "why": "Controla qué aplicaciones se pueden ejecutar."
+    },
+    {
+     "t": "Spotlight",
+     "ok": false,
+     "why": "Busca archivos y contenido."
+    },
+    {
+     "t": "FileVault",
+     "ok": true,
+     "why": "Cifra el volumen y exige credenciales o clave de recuperación."
+    }
+   ],
+   "concept": "El cifrado de disco protege la confidencialidad en reposo.",
+   "pitfall": "No resguardar la clave de recuperación.",
+   "sec": 45,
+   "refs": [
+    "filevault"
+   ],
+   "tags": [
+    "macos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-051",
+   "sub": "Apache HTTPD",
+   "comp": "Redirigir de HTTP a HTTPS",
+   "level": 2,
+   "type": "single",
+   "stem": "En un VirtualHost del puerto 80, ¿cuál es la forma más simple de enviar todo el sitio a HTTPS de forma permanente?",
+   "options": [
+    {
+     "t": "DocumentRoot https://www.ejemplo.cl/",
+     "ok": false,
+     "why": "DocumentRoot es una ruta del sistema de archivos."
+    },
+    {
+     "t": "ServerAlias https://www.ejemplo.cl/",
+     "ok": false,
+     "why": "ServerAlias declara nombres alternativos del host."
+    },
+    {
+     "t": "Redirect permanent / https://www.ejemplo.cl/",
+     "ok": true,
+     "why": "mod_alias resuelve la redirección completa conservando la ruta, sin reglas de reescritura."
+    },
+    {
+     "t": "ProxyPass / https://www.ejemplo.cl/",
+     "ok": false,
+     "why": "Reenvía por detrás; el navegador sigue usando HTTP."
+    }
+   ],
+   "concept": "Redirect responde al cliente con la nueva dirección.",
+   "pitfall": "Crear un bucle aplicando la misma redirección en el host 443.",
+   "sec": 60,
+   "refs": [
+    "htrewrite",
+    "vhosts"
+   ],
+   "tags": [
+    "apache httpd"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-052",
+   "sub": "Apache HTTPD",
+   "comp": "Decidir cuándo usar .htaccess",
+   "level": 2,
+   "type": "single",
+   "stem": "Un .htaccess parece ignorado por completo en un directorio. ¿Qué directiva del servidor revisas?",
+   "options": [
+    {
+     "t": "AllowOverride",
+     "ok": true,
+     "why": "Si está en None para ese directorio, Apache no lee los archivos .htaccess."
+    },
+    {
+     "t": "KeepAlive",
+     "ok": false,
+     "why": "Controla conexiones persistentes."
+    },
+    {
+     "t": "ServerTokens",
+     "ok": false,
+     "why": "Controla la información de versión en las respuestas."
+    },
+    {
+     "t": "LogLevel",
+     "ok": false,
+     "why": "Define el detalle del log de errores."
+    }
+   ],
+   "concept": "AllowOverride determina qué puede cambiar un .htaccess.",
+   "pitfall": "Usar .htaccess cuando se tiene acceso a la configuración principal.",
+   "sec": 60,
+   "refs": [
+    "htaccess"
+   ],
+   "tags": [
+    "apache httpd"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-053",
+   "sub": "NGINX",
+   "comp": "Predecir qué location atiende una petición",
+   "level": 4,
+   "type": "single",
+   "stem": "Con esta configuración, ¿qué location atiende la petición /img/logo.png?",
+   "code": {
+    "lang": "nginx",
+    "text": "location / { }\nlocation ^~ /img/ { }\nlocation ~ \\.png$ { }"
+   },
+   "options": [
+    {
+     "t": "La de la expresión regular",
+     "ok": false,
+     "why": "Las regex no se revisan cuando gana un prefijo con ^~."
+    },
+    {
+     "t": "La de /",
+     "ok": false,
+     "why": "Hay un prefijo más específico."
+    },
+    {
+     "t": "Las dos primeras, en orden",
+     "ok": false,
+     "why": "Una petición se atiende en una sola location."
+    },
+    {
+     "t": "La de ^~ /img/",
+     "ok": true,
+     "why": "^~ indica que, si ese es el prefijo más largo, no se evalúan las expresiones regulares."
+    }
+   ],
+   "concept": "NGINX elige el prefijo más largo y luego evalúa regex, salvo con ^~ o coincidencia exacta.",
+   "pitfall": "Creer que se aplica la primera location escrita.",
+   "sec": 90,
+   "refs": [
+    "nglocation"
+   ],
+   "tags": [
+    "nginx"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-054",
+   "sub": "Reverse proxy",
+   "comp": "Repartir carga entre varios backends",
+   "level": 2,
+   "type": "single",
+   "stem": "En un bloque upstream de NGINX sin directivas de balanceo, ¿cómo se distribuyen las peticiones?",
+   "options": [
+    {
+     "t": "Al que tenga menos conexiones",
+     "ok": false,
+     "why": "Eso requiere least_conn."
+    },
+    {
+     "t": "Según la IP del cliente",
+     "ok": false,
+     "why": "Eso requiere ip_hash."
+    },
+    {
+     "t": "Por turnos, considerando el peso",
+     "ok": true,
+     "why": "El método por defecto es round-robin ponderado."
+    },
+    {
+     "t": "Siempre al primer servidor",
+     "ok": false,
+     "why": "Solo ocurriría si los demás no estuvieran disponibles y fueran respaldo."
+    }
+   ],
+   "concept": "El método de balanceo determina la afinidad y el reparto.",
+   "pitfall": "Guardar sesiones en memoria local de un backend sin afinidad.",
+   "sec": 60,
+   "refs": [
+    "ngupstream"
+   ],
+   "tags": [
+    "reverse proxy"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-055",
+   "sub": "Reverse proxy",
+   "comp": "Distinguir un 504 de un 502",
+   "level": 3,
+   "type": "single",
+   "stem": "Un proxy devuelve 504 en un reporte que tarda varios minutos. ¿Qué indica?",
+   "options": [
+    {
+     "t": "El usuario no tiene permiso para ver el reporte",
+     "ok": false,
+     "why": "Sería un 403."
+    },
+    {
+     "t": "El proxy recibió una respuesta inválida del origen",
+     "ok": false,
+     "why": "Eso corresponde a un 502."
+    },
+    {
+     "t": "El servidor de origen no respondió dentro del plazo",
+     "ok": true,
+     "why": "504 Gateway Timeout señala que el intermediario agotó la espera."
+    },
+    {
+     "t": "El cliente envió una petición con formato inválido",
+     "ok": false,
+     "why": "Sería un 400."
+    }
+   ],
+   "concept": "Los códigos 5xx del proxy orientan sobre qué tramo falló.",
+   "pitfall": "Subir el timeout sin revisar por qué el reporte es lento.",
+   "sec": 75,
+   "refs": [
+    "http",
+    "ngproxy"
+   ],
+   "tags": [
+    "reverse proxy"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-056",
+   "sub": "Tomcat",
+   "comp": "Interpretar un agotamiento de memoria de la JVM",
+   "level": 3,
+   "type": "single",
+   "stem": "Tomcat registra OutOfMemoryError: Java heap space. ¿Qué opción define el máximo del heap?",
+   "options": [
+    {
+     "t": "-Xint",
+     "ok": false,
+     "why": "Ejecuta en modo solo intérprete."
+    },
+    {
+     "t": "-Xss",
+     "ok": false,
+     "why": "Fija el tamaño de la pila de cada hilo."
+    },
+    {
+     "t": "-Xms",
+     "ok": false,
+     "why": "Fija el tamaño inicial del heap."
+    },
+    {
+     "t": "-Xmx",
+     "ok": true,
+     "why": "Fija el tamaño máximo del heap."
+    }
+   ],
+   "concept": "Ampliar el heap alivia, pero una fuga requiere analizar el consumo.",
+   "pitfall": "Subir -Xmx indefinidamente sin investigar.",
+   "sec": 75,
+   "refs": [
+    "jvm"
+   ],
+   "tags": [
+    "tomcat"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-057",
+   "sub": "Tomcat",
+   "comp": "Identificar el límite de concurrencia de un conector",
+   "level": 3,
+   "type": "single",
+   "stem": "En el conector HTTP de Tomcat, ¿qué atributo limita los hilos que procesan peticiones?",
+   "options": [
+    {
+     "t": "redirectPort",
+     "ok": false,
+     "why": "Indica el puerto al que redirigir cuando se exige SSL."
+    },
+    {
+     "t": "maxThreads",
+     "ok": true,
+     "why": "Define el máximo de hilos de trabajo del conector."
+    },
+    {
+     "t": "maxPostSize",
+     "ok": false,
+     "why": "Limita el tamaño de datos de formularios analizados."
+    },
+    {
+     "t": "connectionTimeout",
+     "ok": false,
+     "why": "Define la espera de la línea de petición."
+    }
+   ],
+   "concept": "Si todos los hilos están ocupados, las nuevas peticiones esperan.",
+   "pitfall": "Subir hilos cuando el cuello está en la base de datos.",
+   "sec": 75,
+   "refs": [
+    "tchttp"
+   ],
+   "tags": [
+    "tomcat"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-058",
+   "sub": "TCP/IP",
+   "comp": "Reconocer una falla de DHCP",
+   "level": 1,
+   "type": "single",
+   "stem": "Un equipo configurado para DHCP muestra la dirección 169.254.23.10. ¿Qué indica?",
+   "options": [
+    {
+     "t": "No obtuvo dirección de un servidor DHCP",
+     "ok": true,
+     "why": "169.254.0.0/16 es autoconfiguración de enlace local."
+    },
+    {
+     "t": "Tiene una IP pública entregada por el proveedor",
+     "ok": false,
+     "why": "Es un rango de enlace local, no público."
+    },
+    {
+     "t": "La puerta de enlace bloqueó su dirección MAC fija",
+     "ok": false,
+     "why": "La dirección no informa un bloqueo de ese tipo."
+    },
+    {
+     "t": "El servidor DNS rechazó su nombre de equipo",
+     "ok": false,
+     "why": "El DNS no asigna direcciones."
+    }
+   ],
+   "concept": "La dirección de enlace local solo sirve dentro del segmento.",
+   "pitfall": "Revisar el navegador antes que el cable, la red inalámbrica o el DHCP.",
+   "sec": 45,
+   "refs": [
+    "dhcp"
+   ],
+   "tags": [
+    "tcp/ip"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-059",
+   "sub": "TCP/IP",
+   "comp": "Diagnosticar conectividad por capas",
+   "level": 2,
+   "type": "order",
+   "stem": "Ordena un diagnóstico de red desde lo más local hasta la aplicación.",
+   "items": [
+    "Verificar enlace y configuración IP del equipo",
+    "Probar la puerta de enlace",
+    "Probar conectividad a una dirección IP remota",
+    "Resolver el nombre del servidor",
+    "Probar el puerto y la respuesta de la aplicación"
+   ],
+   "why": "Se avanza desde el equipo hacia afuera, aislando en qué tramo aparece la falla.",
+   "concept": "El diagnóstico por capas acota el problema.",
+   "pitfall": "Saltar a reinstalar la aplicación sin comprobar la red.",
+   "sec": 60,
+   "refs": [
+    "tcp",
+    "tnc"
+   ],
+   "tags": [
+    "tcp/ip"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-060",
+   "sub": "DNS",
+   "comp": "Autorizar servidores de envío de correo",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué mecanismo publica en DNS qué servidores pueden enviar correo en nombre de un dominio?",
+   "options": [
+    {
+     "t": "Un registro MX con prioridad alta",
+     "ok": false,
+     "why": "MX indica quién recibe, no quién envía."
+    },
+    {
+     "t": "Un registro TXT con política SPF",
+     "ok": true,
+     "why": "SPF declara los emisores autorizados del dominio usado en el envío."
+    },
+    {
+     "t": "Un registro PTR del dominio",
+     "ok": false,
+     "why": "PTR resuelve de IP a nombre."
+    },
+    {
+     "t": "Un registro CNAME hacia el relay",
+     "ok": false,
+     "why": "CNAME define un alias."
+    }
+   ],
+   "concept": "SPF se complementa con DKIM y DMARC.",
+   "pitfall": "Publicar dos registros SPF para el mismo nombre.",
+   "sec": 75,
+   "refs": [
+    "spf"
+   ],
+   "tags": [
+    "dns"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-061",
+   "sub": "HTTP/TLS",
+   "comp": "Controlar el almacenamiento en caché",
+   "level": 3,
+   "type": "single",
+   "stem": "Una página con datos personales no debe quedar guardada en ninguna caché. ¿Qué directiva de Cache-Control usas?",
+   "options": [
+    {
+     "t": "no-cache",
+     "ok": false,
+     "why": "Permite almacenar, pero exige revalidar antes de reutilizar."
+    },
+    {
+     "t": "public",
+     "ok": false,
+     "why": "Autoriza el almacenamiento en cachés compartidas."
+    },
+    {
+     "t": "no-store",
+     "ok": true,
+     "why": "Prohíbe almacenar la respuesta."
+    },
+    {
+     "t": "max-age=0",
+     "ok": false,
+     "why": "La marca como vencida, sin prohibir su almacenamiento."
+    }
+   ],
+   "concept": "no-cache y no-store resuelven problemas distintos.",
+   "pitfall": "Creer que no-cache impide guardar.",
+   "sec": 75,
+   "refs": [
+    "httpcache"
+   ],
+   "tags": [
+    "http/tls"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-062",
+   "sub": "HTTP/TLS",
+   "comp": "Inspeccionar el certificado que entrega un servidor",
+   "level": 3,
+   "type": "single",
+   "stem": "Quieres ver la cadena de certificados que presenta intranet.ejemplo.cl usando SNI. ¿Qué comando sirve?",
+   "options": [
+    {
+     "t": "openssl req -new -servername intranet.ejemplo.cl",
+     "ok": false,
+     "why": "req genera solicitudes de certificado."
+    },
+    {
+     "t": "openssl x509 -connect intranet.ejemplo.cl:443 -showcerts",
+     "ok": false,
+     "why": "x509 procesa archivos de certificado, no abre conexiones."
+    },
+    {
+     "t": "openssl s_server -accept 443 -servername intranet.ejemplo.cl",
+     "ok": false,
+     "why": "s_server levanta un servidor de prueba."
+    },
+    {
+     "t": "openssl s_client -connect intranet.ejemplo.cl:443 -servername intranet.ejemplo.cl -showcerts",
+     "ok": true,
+     "why": "Abre la conexión TLS, indica el nombre por SNI y muestra los certificados enviados."
+    }
+   ],
+   "concept": "Con SNI un mismo servidor puede entregar certificados distintos según el nombre.",
+   "pitfall": "Probar sin -servername en servidores con varios sitios y ver otro certificado.",
+   "sec": 75,
+   "refs": [
+    "openssl"
+   ],
+   "tags": [
+    "http/tls"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-063",
+   "sub": "HTTP/TLS",
+   "comp": "Probar un sitio en un servidor antes del cambio DNS",
+   "level": 4,
+   "type": "single",
+   "stem": "Debes probar https://www.ejemplo.cl en un servidor nuevo (203.0.113.10) antes de cambiar el DNS, validando el certificado. ¿Qué comando usas?",
+   "options": [
+    {
+     "t": "curl -k https://203.0.113.10/",
+     "ok": false,
+     "why": "Omite la validación y no envía el nombre correcto."
+    },
+    {
+     "t": "curl --resolve www.ejemplo.cl:443:203.0.113.10 https://www.ejemplo.cl/",
+     "ok": true,
+     "why": "Fuerza la dirección conservando el nombre para Host, SNI y validación."
+    },
+    {
+     "t": "curl -H \"Host: www.ejemplo.cl\" https://203.0.113.10/",
+     "ok": false,
+     "why": "Cambia el encabezado, pero SNI y la validación siguen usando la IP."
+    },
+    {
+     "t": "curl --dns-cache www.ejemplo.cl https://203.0.113.10/",
+     "ok": false,
+     "why": "Esa opción no existe en curl."
+    }
+   ],
+   "concept": "--resolve sustituye la resolución para un nombre y puerto.",
+   "pitfall": "Validar con -k y descubrir el error de certificado después del cambio.",
+   "sec": 90,
+   "refs": [
+    "curl"
+   ],
+   "tags": [
+    "http/tls"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "infraestructura-064",
+   "sub": "Monitoreo",
+   "comp": "Calcular disponibilidad de componentes en serie",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Un servicio depende en serie de un servidor web (99 %) y una base de datos (99,5 %) con fallas independientes. ¿Cuál es la disponibilidad total, en porcentaje?",
+   "answer": 98.505,
+   "tol": 0.01,
+   "why": "En serie ambos deben funcionar: 0,99 x 0,995 = 0,98505, es decir, 98,505 %.",
+   "concept": "La disponibilidad en serie es el producto de las disponibilidades.",
+   "pitfall": "Promediar o tomar la menor de las dos.",
+   "sec": 75,
+   "refs": [
+    "sre"
+   ],
+   "tags": [
+    "monitoreo"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "infraestructura-065",
+   "sub": "Monitoreo",
+   "comp": "Elegir señales útiles de un servicio web",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Cuáles son las llamadas señales doradas de monitoreo descritas en la guía SRE de Google?",
+   "options": [
+    {
+     "t": "Latencia",
+     "ok": true,
+     "why": "Tiempo en atender peticiones."
+    },
+    {
+     "t": "Saturación",
+     "ok": true,
+     "why": "Qué tan lleno está el servicio."
+    },
+    {
+     "t": "Errores",
+     "ok": true,
+     "why": "Tasa de peticiones fallidas."
+    },
+    {
+     "t": "Tráfico",
+     "ok": true,
+     "why": "Demanda sobre el sistema."
+    },
+    {
+     "t": "Antigüedad del servidor",
+     "ok": false,
+     "why": "No es una de las señales."
+    },
+    {
+     "t": "Líneas de código",
+     "ok": false,
+     "why": "No describe el comportamiento en operación."
+    }
+   ],
+   "concept": "Las cuatro señales resumen la salud percibida de un servicio.",
+   "pitfall": "Alertar solo por CPU y no por errores o latencia.",
+   "sec": 60,
+   "refs": [
+    "sre"
+   ],
+   "tags": [
+    "monitoreo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  }
+ ],
+ "mixed": [
+  "infraestructura-001",
+  "infraestructura-002",
+  "infraestructura-003",
+  "infraestructura-004",
+  "infraestructura-005",
+  "infraestructura-006",
+  "infraestructura-007",
+  "infraestructura-008",
+  "infraestructura-009",
+  "infraestructura-010",
+  "infraestructura-011",
+  "infraestructura-012",
+  "infraestructura-013",
+  "infraestructura-014",
+  "infraestructura-015",
+  "infraestructura-016",
+  "infraestructura-017",
+  "infraestructura-018",
+  "infraestructura-019",
+  "infraestructura-020",
+  "infraestructura-021",
+  "infraestructura-022",
+  "infraestructura-023",
+  "infraestructura-024",
+  "infraestructura-025",
+  "infraestructura-026",
+  "infraestructura-027",
+  "infraestructura-028",
+  "infraestructura-029",
+  "infraestructura-030",
+  "infraestructura-031",
+  "infraestructura-032",
+  "infraestructura-033",
+  "infraestructura-034",
+  "infraestructura-035",
+  "infraestructura-036",
+  "infraestructura-037",
+  "infraestructura-038",
+  "infraestructura-039",
+  "infraestructura-040",
+  "infraestructura-041",
+  "infraestructura-042",
+  "infraestructura-043",
+  "infraestructura-044",
+  "infraestructura-045",
+  "infraestructura-046",
+  "infraestructura-047",
+  "infraestructura-048",
+  "infraestructura-049",
+  "infraestructura-050",
+  "infraestructura-051",
+  "infraestructura-052",
+  "infraestructura-053",
+  "infraestructura-054",
+  "infraestructura-055",
+  "infraestructura-056",
+  "infraestructura-057",
+  "infraestructura-058",
+  "infraestructura-059",
+  "infraestructura-060",
+  "infraestructura-061",
+  "infraestructura-062",
+  "infraestructura-063",
+  "infraestructura-064",
+  "infraestructura-065"
+ ]
+}

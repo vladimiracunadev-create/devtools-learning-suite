@@ -207,6 +207,16 @@
             <a href="apps/PythonEval3000/" class="btn">Abrir Herramienta</a>
         </div>
 
+        <!-- Tarjeta TechnicalAssessmentTrainer (capa: aprendizaje y preparación profesional) -->
+        <div class="card">
+          <div>
+            <span class="badge js">HTML + JS</span>
+            <h2>Technical Assessment Trainer — Preparación y Evaluación Profesional</h2>
+            <p>Preparación y evaluación profesional: simulaciones de 15 minutos, estudio, diagnóstico y planes por convocatoria con preguntas explicadas.</p>
+          </div>
+          <a href="apps/TechnicalAssessmentTrainer/" class="btn">Abrir Herramienta</a>
+        </div>
+
         <!-- Tarjeta 5 -->
         <div class="card">
             <div>

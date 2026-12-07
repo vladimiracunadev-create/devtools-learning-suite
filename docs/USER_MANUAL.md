@@ -111,6 +111,17 @@ La suite se organiza en un **Dashboard Central** que actua como puerta de enlace
   4. Valide con el **Modo Simulado** antes de ejecutar acciones reales.
 * **Seguridad**: Bloqueo automatico en perfiles de produccion y alertas visuales para comandos criticos.
 
+#### Technical Assessment Trainer
+
+* **Proposito**: Prepararse para evaluaciones tecnicas de procesos de seleccion. Es material independiente: no contiene preguntas oficiales de ninguna institucion.
+* **Workflow Pro**:
+  1. Elija el **perfil activo** (convocatoria) en la cabecera.
+  2. Haga un **Diagnostico rapido** y revise las areas debiles en **Inicio**.
+  3. Use **Estudiar** (practica, tarjetas, fichas) y **Repasar errores**.
+  4. Practique la **Simulacion estandar** de 15 minutos; el reloj sigue aunque recargue la pagina.
+  5. Exporte un **respaldo** desde Convocatorias: el progreso vive solo en su navegador.
+* **Nota tecnica**: requiere servidor web (`http://`). Con PHP CLI use `http://127.0.0.1:8000/apps/TechnicalAssessmentTrainer/`; con Docker `http://localhost:8080/apps/TechnicalAssessmentTrainer/`. Guia completa en `apps/TechnicalAssessmentTrainer/docs/`.
+
 #### Python Eval 3000
 
 * **Proposito**: Evaluacion y estudio de Python y Data Science con banco de 3000 preguntas JSON.

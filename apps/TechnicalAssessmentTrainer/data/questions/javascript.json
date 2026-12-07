@@ -1,0 +1,2724 @@
+{
+ "schemaVersion": 1,
+ "area": "javascript",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "let",
+   "title": "MDN: let",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let"
+  },
+  {
+   "id": "igualdad",
+   "title": "MDN: Equality comparisons and sameness",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness"
+  },
+  {
+   "id": "nullish",
+   "title": "MDN: Nullish coalescing",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing"
+  },
+  {
+   "id": "optional",
+   "title": "MDN: Optional chaining",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining"
+  },
+  {
+   "id": "destructuring",
+   "title": "MDN: Destructuring",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring"
+  },
+  {
+   "id": "spread",
+   "title": "MDN: Spread syntax",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax"
+  },
+  {
+   "id": "closures",
+   "title": "MDN: Closures",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+  },
+  {
+   "id": "this",
+   "title": "MDN: Arrow functions",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions"
+  },
+  {
+   "id": "array",
+   "title": "MDN: Array",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+   "id": "sort",
+   "title": "MDN: Array.prototype.sort()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort"
+  },
+  {
+   "id": "promise",
+   "title": "MDN: Using promises",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+  },
+  {
+   "id": "async",
+   "title": "MDN: async function",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function"
+  },
+  {
+   "id": "all",
+   "title": "MDN: Promise.all()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all"
+  },
+  {
+   "id": "allsettled",
+   "title": "MDN: Promise.allSettled()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled"
+  },
+  {
+   "id": "eventloop",
+   "title": "MDN: Microtask guide",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide"
+  },
+  {
+   "id": "fetch",
+   "title": "MDN: Using the Fetch API",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+  },
+  {
+   "id": "abort",
+   "title": "MDN: AbortController",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
+  },
+  {
+   "id": "cors",
+   "title": "MDN: CORS",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+  },
+  {
+   "id": "qsa",
+   "title": "MDN: querySelectorAll()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll"
+  },
+  {
+   "id": "text",
+   "title": "MDN: textContent",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent"
+  },
+  {
+   "id": "listener",
+   "title": "MDN: addEventListener()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener"
+  },
+  {
+   "id": "bubbling",
+   "title": "MDN: Event bubbling",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling"
+  },
+  {
+   "id": "prevent",
+   "title": "MDN: preventDefault()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault"
+  },
+  {
+   "id": "storage",
+   "title": "MDN: Web Storage API",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API"
+  },
+  {
+   "id": "cookies",
+   "title": "MDN: Using HTTP cookies",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+  },
+  {
+   "id": "modules",
+   "title": "MDN: JavaScript modules",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+  },
+  {
+   "id": "script",
+   "title": "MDN: elemento script",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script"
+  },
+  {
+   "id": "hoisting",
+   "title": "MDN: Hoisting",
+   "url": "https://developer.mozilla.org/en-US/docs/Glossary/Hoisting"
+  },
+  {
+   "id": "const",
+   "title": "MDN: const",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const"
+  },
+  {
+   "id": "typeof",
+   "title": "MDN: typeof",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof"
+  },
+  {
+   "id": "falsy",
+   "title": "MDN: Falsy",
+   "url": "https://developer.mozilla.org/en-US/docs/Glossary/Falsy"
+  },
+  {
+   "id": "number",
+   "title": "MDN: Number",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number"
+  },
+  {
+   "id": "parseint",
+   "title": "MDN: parseInt()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseInt"
+  },
+  {
+   "id": "classes",
+   "title": "MDN: Classes",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes"
+  },
+  {
+   "id": "proto",
+   "title": "MDN: Inheritance and the prototype chain",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain"
+  },
+  {
+   "id": "bind",
+   "title": "MDN: Function.prototype.bind()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind"
+  },
+  {
+   "id": "rest",
+   "title": "MDN: Rest parameters",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters"
+  },
+  {
+   "id": "entries",
+   "title": "MDN: Object.entries()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries"
+  },
+  {
+   "id": "set",
+   "title": "MDN: Set",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set"
+  },
+  {
+   "id": "find",
+   "title": "MDN: Array.prototype.find()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find"
+  },
+  {
+   "id": "splice",
+   "title": "MDN: Array.prototype.splice()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice"
+  },
+  {
+   "id": "finally",
+   "title": "MDN: try...catch",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch"
+  },
+  {
+   "id": "race",
+   "title": "MDN: Promise.race()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race"
+  },
+  {
+   "id": "json",
+   "title": "MDN: JSON.stringify()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify"
+  },
+  {
+   "id": "date",
+   "title": "MDN: Date",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date"
+  },
+  {
+   "id": "intl",
+   "title": "MDN: Intl.NumberFormat",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat"
+  },
+  {
+   "id": "dynimport",
+   "title": "MDN: import()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import"
+  },
+  {
+   "id": "urlsp",
+   "title": "MDN: URLSearchParams",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams"
+  },
+  {
+   "id": "dataset",
+   "title": "MDN: dataset",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset"
+  },
+  {
+   "id": "formdata",
+   "title": "MDN: FormData",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/FormData"
+  },
+  {
+   "id": "classlist",
+   "title": "MDN: classList",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/classList"
+  },
+  {
+   "id": "observer",
+   "title": "MDN: Intersection Observer API",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API"
+  },
+  {
+   "id": "timeout",
+   "title": "MDN: setTimeout()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Closure",
+   "def": "Función que conserva acceso a las variables del ámbito donde fue creada."
+  },
+  {
+   "term": "Microtarea",
+   "def": "Tarea de alta prioridad, como las reacciones de promesas, que se ejecuta antes del siguiente temporizador."
+  },
+  {
+   "term": "Delegación de eventos",
+   "def": "Escuchar en un ancestro común y distinguir el origen del evento."
+  },
+  {
+   "term": "CORS",
+   "def": "Mecanismo por el que un servidor autoriza que otros orígenes lean sus respuestas."
+  }
+ ],
+ "questions": [
+  {
+   "id": "javascript-001",
+   "sub": "Ámbito",
+   "comp": "Distinguir el alcance de var y let en bucles",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "for (var i = 0; i < 3; i++) setTimeout(() => console.log(i), 0);\nfor (let j = 0; j < 3; j++) setTimeout(() => console.log(j), 0);"
+   },
+   "options": [
+    {
+     "t": "2 | 2 | 2 | 0 | 1 | 2",
+     "ok": false,
+     "why": "Al terminar el bucle i vale 3, no 2."
+    },
+    {
+     "t": "3 | 3 | 3 | 0 | 1 | 2",
+     "ok": true,
+     "why": "var tiene una sola i que ya vale 3 cuando corren los temporizadores; let captura cada j."
+    },
+    {
+     "t": "0 | 1 | 2 | 0 | 1 | 2",
+     "ok": false,
+     "why": "var no crea un enlace por iteración: las tres funciones comparten i."
+    },
+    {
+     "t": "3 | 3 | 3 | 3 | 3 | 3",
+     "ok": false,
+     "why": "let sí crea un enlace nuevo en cada vuelta."
+    }
+   ],
+   "concept": "let en un for crea un enlace por iteración.",
+   "pitfall": "Creer que setTimeout captura el valor del momento.",
+   "sec": 50,
+   "refs": [
+    "let",
+    "closures"
+   ],
+   "tags": [
+    "ámbito"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-002",
+   "sub": "Closures",
+   "comp": "Predecir el estado privado de una función",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "function contador() {\n  let n = 0;\n  return () => ++n;\n}\nconst a = contador();\nconst b = contador();\nconsole.log(a(), a(), b());"
+   },
+   "options": [
+    {
+     "t": "1 2 3",
+     "ok": false,
+     "why": "Cada llamada a contador() crea una variable n distinta."
+    },
+    {
+     "t": "0 1 0",
+     "ok": false,
+     "why": "++n incrementa antes de devolver."
+    },
+    {
+     "t": "1 2 1",
+     "ok": true,
+     "why": "a conserva su propio n (1 y luego 2) y b tiene otro independiente."
+    },
+    {
+     "t": "1 1 1",
+     "ok": false,
+     "why": "n persiste entre llamadas de la misma función."
+    }
+   ],
+   "concept": "Un closure mantiene vivas las variables de su ámbito de creación.",
+   "pitfall": "Pensar que todas las instancias comparten estado.",
+   "sec": 50,
+   "refs": [
+    "closures"
+   ],
+   "tags": [
+    "closures"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-003",
+   "sub": "Fundamentos",
+   "comp": "Diferenciar ?? de ||",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "const cfg = { reintentos: 0 };\nconsole.log(cfg.reintentos || 3, cfg.reintentos ?? 3);"
+   },
+   "options": [
+    {
+     "t": "0 0",
+     "ok": false,
+     "why": "|| trata 0 como falso y entrega el valor de la derecha."
+    },
+    {
+     "t": "3 0",
+     "ok": true,
+     "why": "|| reemplaza cualquier valor falsy; ?? conserva el 0."
+    },
+    {
+     "t": "0 3",
+     "ok": false,
+     "why": "Invierte el comportamiento de ambos operadores."
+    },
+    {
+     "t": "3 3",
+     "ok": false,
+     "why": "?? solo reemplaza null o undefined."
+    }
+   ],
+   "concept": "?? actúa solo ante null o undefined.",
+   "pitfall": "Usar || para valores por defecto cuando 0 o \"\" son válidos.",
+   "sec": 50,
+   "refs": [
+    "nullish"
+   ],
+   "tags": [
+    "fundamentos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-004",
+   "sub": "Fundamentos",
+   "comp": "Usar encadenamiento opcional",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "const u = { perfil: null };\nconsole.log(u.perfil?.nombre, u.perfil?.nombre ?? 'anónimo');"
+   },
+   "options": [
+    {
+     "t": "TypeError",
+     "ok": false,
+     "why": "El operador ?. evita precisamente el error de acceso."
+    },
+    {
+     "t": "undefined undefined",
+     "ok": false,
+     "why": "?? reemplaza undefined por el texto."
+    },
+    {
+     "t": "undefined anónimo",
+     "ok": true,
+     "why": "?. corta la evaluación con undefined y ?? aporta el valor por defecto."
+    },
+    {
+     "t": "null anónimo",
+     "ok": false,
+     "why": "?. devuelve undefined cuando la base es null o undefined."
+    }
+   ],
+   "concept": "El encadenamiento opcional evita errores al leer sobre valores nulos.",
+   "pitfall": "Esperar que ?. devuelva null.",
+   "sec": 40,
+   "refs": [
+    "optional",
+    "nullish"
+   ],
+   "tags": [
+    "fundamentos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-005",
+   "sub": "Fundamentos",
+   "comp": "Comprender la comparación estricta",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "console.log(0 == '', 0 === '', null == undefined, NaN === NaN);"
+   },
+   "options": [
+    {
+     "t": "true false true true",
+     "ok": false,
+     "why": "NaN no es igual a ningún valor, incluido él mismo."
+    },
+    {
+     "t": "false false true false",
+     "ok": false,
+     "why": "== convierte la cadena vacía a 0."
+    },
+    {
+     "t": "true false false false",
+     "ok": false,
+     "why": "null y undefined son iguales entre sí con ==."
+    },
+    {
+     "t": "true false true false",
+     "ok": true,
+     "why": "== aplica conversión de tipos; === no. Para detectar NaN se usa Number.isNaN()."
+    }
+   ],
+   "concept": "=== compara sin conversión de tipos.",
+   "pitfall": "Comparar con NaN usando ===.",
+   "sec": 40,
+   "refs": [
+    "igualdad"
+   ],
+   "tags": [
+    "fundamentos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-006",
+   "sub": "Objetos",
+   "comp": "Reconocer la copia superficial",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "const a = { nombre: 'x', tags: ['js'] };\nconst b = { ...a };\nb.nombre = 'y';\nb.tags.push('css');\nconsole.log(a.nombre, a.tags.length);"
+   },
+   "options": [
+    {
+     "t": "y 1",
+     "ok": false,
+     "why": "Invierte lo que se copia y lo que se comparte."
+    },
+    {
+     "t": "x 2",
+     "ok": true,
+     "why": "El spread copia el primer nivel: nombre queda independiente y tags es el mismo arreglo."
+    },
+    {
+     "t": "x 1",
+     "ok": false,
+     "why": "El arreglo anidado se comparte por referencia."
+    },
+    {
+     "t": "y 2",
+     "ok": false,
+     "why": "Las propiedades primitivas de la copia son independientes."
+    }
+   ],
+   "concept": "El spread hace una copia superficial; structuredClone() copia en profundidad.",
+   "pitfall": "Suponer que {...obj} clona todo.",
+   "sec": 50,
+   "refs": [
+    "spread"
+   ],
+   "tags": [
+    "objetos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-007",
+   "sub": "Fundamentos",
+   "comp": "Desestructurar con renombre y valor por defecto",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "const resp = { status: 200, data: undefined };\nconst { status: codigo, data = [], error = null } = resp;\nconsole.log(codigo, data.length, error);"
+   },
+   "options": [
+    {
+     "t": "200 0 null",
+     "ok": true,
+     "why": "codigo recibe 200, data usa [] y error usa null."
+    },
+    {
+     "t": "200 0 undefined",
+     "ok": false,
+     "why": "error no existe en el objeto y toma su valor por defecto."
+    },
+    {
+     "t": "undefined 0 null",
+     "ok": false,
+     "why": "status: codigo asigna el valor de status a codigo."
+    },
+    {
+     "t": "200 undefined null",
+     "ok": false,
+     "why": "El valor por defecto se aplica cuando la propiedad es undefined."
+    }
+   ],
+   "concept": "La desestructuración permite renombrar y definir valores por defecto.",
+   "pitfall": "Creer que el valor por defecto también reemplaza a null.",
+   "sec": 50,
+   "refs": [
+    "destructuring"
+   ],
+   "tags": [
+    "fundamentos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-008",
+   "sub": "Arreglos",
+   "comp": "Encadenar métodos de arreglo",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "const precios = [1000, 2500, 4000];\nconst total = precios.filter(p => p > 1000).map(p => p / 100).reduce((s, p) => s + p, 0);\nconsole.log(total, precios.length);"
+   },
+   "options": [
+    {
+     "t": "75 3",
+     "ok": false,
+     "why": "filter excluye 1000 porque la condición es estrictamente mayor."
+    },
+    {
+     "t": "6500 3",
+     "ok": false,
+     "why": "map divide cada precio por 100 antes de sumar."
+    },
+    {
+     "t": "65 2",
+     "ok": false,
+     "why": "filter devuelve un arreglo nuevo y no modifica precios."
+    },
+    {
+     "t": "65 3",
+     "ok": true,
+     "why": "Quedan 2500 y 4000; divididos son 25 y 40, suma 65. El original no cambia."
+    }
+   ],
+   "concept": "filter, map y reduce no mutan el arreglo original.",
+   "pitfall": "Omitir el valor inicial de reduce en arreglos que pueden quedar vacíos.",
+   "sec": 50,
+   "refs": [
+    "array"
+   ],
+   "tags": [
+    "arreglos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-009",
+   "sub": "Arreglos",
+   "comp": "Ordenar números correctamente",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "const n = [10, 1, 5, 100];\nconsole.log([...n].sort().join(','));\nconsole.log([...n].sort((a, b) => a - b).join(','));"
+   },
+   "options": [
+    {
+     "t": "1,5,10,100 | 1,5,10,100",
+     "ok": false,
+     "why": "Sin comparador, sort ordena como texto."
+    },
+    {
+     "t": "10,1,5,100 | 1,5,10,100",
+     "ok": false,
+     "why": "sort() sin argumentos sí reordena."
+    },
+    {
+     "t": "1,10,100,5 | 1,5,10,100",
+     "ok": true,
+     "why": "Por defecto los elementos se comparan como cadenas; con a - b se ordenan numéricamente."
+    },
+    {
+     "t": "100,10,5,1 | 1,5,10,100",
+     "ok": false,
+     "why": "El orden por defecto es ascendente, comparando cadenas."
+    }
+   ],
+   "concept": "sort() necesita un comparador para ordenar números.",
+   "pitfall": "Confiar en el orden por defecto.",
+   "sec": 50,
+   "refs": [
+    "sort"
+   ],
+   "tags": [
+    "arreglos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-010",
+   "sub": "this",
+   "comp": "Distinguir this en funciones flecha",
+   "level": 3,
+   "type": "single",
+   "stem": "Este código se ejecuta como módulo ES. ¿Qué imprime?",
+   "code": {
+    "lang": "javascript",
+    "text": "const obj = {\n  n: 7,\n  normal() { return [1].map(() => this.n)[0]; },\n  flecha: () => typeof this?.n\n};\nconsole.log(obj.normal(), obj.flecha());"
+   },
+   "options": [
+    {
+     "t": "7 number",
+     "ok": false,
+     "why": "La flecha no toma obj como this."
+    },
+    {
+     "t": "7 undefined",
+     "ok": true,
+     "why": "La flecha usa el this léxico: dentro de normal es obj; en flecha es el del módulo (undefined)."
+    },
+    {
+     "t": "undefined undefined",
+     "ok": false,
+     "why": "La flecha dentro de normal hereda el this del método."
+    },
+    {
+     "t": "undefined number",
+     "ok": false,
+     "why": "Invierte qué función hereda el this de obj."
+    }
+   ],
+   "concept": "Las funciones flecha no tienen this propio.",
+   "pitfall": "Definir métodos con flecha y esperar que this sea el objeto.",
+   "sec": 70,
+   "refs": [
+    "this"
+   ],
+   "tags": [
+    "this"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-011",
+   "sub": "Event loop",
+   "comp": "Ordenar código síncrono, microtareas y temporizadores",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "console.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');"
+   },
+   "options": [
+    {
+     "t": "A | B | C | D",
+     "ok": false,
+     "why": "El código síncrono termina antes de cualquier callback."
+    },
+    {
+     "t": "A | D | C | B",
+     "ok": true,
+     "why": "Primero lo síncrono (A, D), luego la microtarea (C) y por último el temporizador (B)."
+    },
+    {
+     "t": "A | D | B | C",
+     "ok": false,
+     "why": "Las microtareas se ejecutan antes que los temporizadores."
+    },
+    {
+     "t": "A | C | D | B",
+     "ok": false,
+     "why": "then nunca se ejecuta de forma síncrona."
+    }
+   ],
+   "concept": "La cola de microtareas se vacía antes de la siguiente tarea.",
+   "pitfall": "Creer que setTimeout con 0 es inmediato.",
+   "sec": 70,
+   "refs": [
+    "eventloop"
+   ],
+   "tags": [
+    "event loop"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-012",
+   "sub": "Async",
+   "comp": "Seguir la ejecución de una función async",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "async function f() {\n  console.log(1);\n  await null;\n  console.log(2);\n}\nf();\nconsole.log(3);"
+   },
+   "options": [
+    {
+     "t": "3 | 1 | 2",
+     "ok": false,
+     "why": "La función async corre de forma síncrona hasta el primer await."
+    },
+    {
+     "t": "1 | 2 | 3",
+     "ok": false,
+     "why": "await suspende f y devuelve el control al código que la llamó."
+    },
+    {
+     "t": "1 | 3",
+     "ok": false,
+     "why": "El resto de f se reanuda después; no se descarta."
+    },
+    {
+     "t": "1 | 3 | 2",
+     "ok": true,
+     "why": "f imprime 1, se suspende, se imprime 3 y luego f continúa."
+    }
+   ],
+   "concept": "await pausa solo la función async actual.",
+   "pitfall": "Pensar que await bloquea todo el programa.",
+   "sec": 70,
+   "refs": [
+    "async"
+   ],
+   "tags": [
+    "async"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-013",
+   "sub": "Promesas",
+   "comp": "Predecir la propagación de errores",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "Promise.resolve(1)\n  .then(v => { throw new Error('x' + v); })\n  .then(() => console.log('ok'))\n  .catch(e => { console.log(e.message); return 5; })\n  .then(v => console.log(v));"
+   },
+   "options": [
+    {
+     "t": "x1",
+     "ok": false,
+     "why": "Tras un catch que devuelve un valor, la cadena continúa resuelta."
+    },
+    {
+     "t": "x1 | undefined",
+     "ok": false,
+     "why": "catch devuelve 5, que recibe el siguiente then."
+    },
+    {
+     "t": "x1 | 5",
+     "ok": true,
+     "why": "El error salta al catch, que recupera la cadena devolviendo 5."
+    },
+    {
+     "t": "ok | x1",
+     "ok": false,
+     "why": "El then posterior al error se salta."
+    }
+   ],
+   "concept": "Un catch que no relanza deja la promesa cumplida.",
+   "pitfall": "Creer que catch termina la cadena.",
+   "sec": 70,
+   "refs": [
+    "promise"
+   ],
+   "tags": [
+    "promesas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-014",
+   "sub": "Async",
+   "comp": "Detectar await omitido",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "async function leer() { return 'dato'; }\nconst r = leer();\nconsole.log(r instanceof Promise, typeof r);"
+   },
+   "options": [
+    {
+     "t": "true object",
+     "ok": true,
+     "why": "Sin await se obtiene la promesa, no el texto."
+    },
+    {
+     "t": "true string",
+     "ok": false,
+     "why": "typeof de una promesa es \"object\"."
+    },
+    {
+     "t": "false object",
+     "ok": false,
+     "why": "El valor devuelto es una instancia de Promise."
+    },
+    {
+     "t": "false string",
+     "ok": false,
+     "why": "Una función async siempre devuelve una promesa, aunque retorne un texto."
+    }
+   ],
+   "concept": "Toda función async retorna una promesa.",
+   "pitfall": "Usar el resultado sin esperarlo.",
+   "sec": 70,
+   "refs": [
+    "async"
+   ],
+   "tags": [
+    "async"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-015",
+   "sub": "Promesas",
+   "comp": "Elegir el combinador adecuado",
+   "level": 3,
+   "type": "single",
+   "stem": "Un panel consulta tres servicios independientes y debe mostrar los que respondan aunque alguno falle. ¿Qué conviene usar?",
+   "options": [
+    {
+     "t": "Promise.race()",
+     "ok": false,
+     "why": "Se resuelve con la primera que termine, sea éxito o error."
+    },
+    {
+     "t": "Promise.all()",
+     "ok": false,
+     "why": "Se rechaza apenas una falla y se pierden los demás resultados."
+    },
+    {
+     "t": "Promise.any()",
+     "ok": false,
+     "why": "Entrega solo el primer éxito, no los tres resultados."
+    },
+    {
+     "t": "Promise.allSettled()",
+     "ok": true,
+     "why": "Espera a todas e informa el estado y resultado de cada una."
+    }
+   ],
+   "concept": "Cada combinador tiene una política distinta ante fallos.",
+   "pitfall": "Usar Promise.all cuando se toleran errores parciales.",
+   "sec": 70,
+   "refs": [
+    "allsettled",
+    "all"
+   ],
+   "tags": [
+    "promesas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-016",
+   "sub": "Async",
+   "comp": "Paralelizar operaciones independientes",
+   "level": 3,
+   "type": "single",
+   "stem": "Estas dos peticiones no dependen entre sí y se ejecutan una después de la otra. ¿Cómo se reducen los tiempos de espera?",
+   "code": {
+    "lang": "javascript",
+    "text": "async function cargar(urlA, urlB) {\n  const a = await fetch(urlA);\n  const b = await fetch(urlB);\n  return [a, b];\n}"
+   },
+   "options": [
+    {
+     "t": "Quitar async de la función que las contiene",
+     "ok": false,
+     "why": "Sin async no se puede usar await dentro de la función."
+    },
+    {
+     "t": "Envolver cada await en un setTimeout",
+     "ok": false,
+     "why": "Solo agrega demoras y complica el control de errores."
+    },
+    {
+     "t": "Reemplazar const por let en ambas líneas",
+     "ok": false,
+     "why": "El tipo de declaración no cambia la ejecución."
+    },
+    {
+     "t": "Iniciar ambas y esperarlas con await Promise.all([...])",
+     "ok": true,
+     "why": "Las dos quedan en curso a la vez; se espera aproximadamente la más lenta."
+    }
+   ],
+   "concept": "Las promesas comienzan al crearse; await secuencial retrasa la creación de la siguiente.",
+   "pitfall": "Encadenar await sin que haya dependencia.",
+   "sec": 70,
+   "refs": [
+    "all",
+    "async"
+   ],
+   "tags": [
+    "async"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-017",
+   "sub": "Fetch",
+   "comp": "Manejar respuestas HTTP de error",
+   "level": 2,
+   "type": "single",
+   "stem": "Una API responde 404 a esta llamada. ¿Qué ocurre?",
+   "code": {
+    "lang": "javascript",
+    "text": "async function ver(url) {\n  try {\n    const res = await fetch(url);\n    return res;\n  } catch (e) {\n    return null;\n  }\n}"
+   },
+   "options": [
+    {
+     "t": "fetch reintenta automáticamente hasta obtener un 200",
+     "ok": false,
+     "why": "fetch no implementa reintentos."
+    },
+    {
+     "t": "La promesa se rechaza y se ejecuta el bloque catch",
+     "ok": false,
+     "why": "Un 404 es una respuesta válida recibida del servidor."
+    },
+    {
+     "t": "La promesa se cumple y res.ok es false; hay que comprobarlo",
+     "ok": true,
+     "why": "fetch solo se rechaza ante fallos como red o CORS, no por el estado HTTP."
+    },
+    {
+     "t": "res queda con el valor null y no se puede leer",
+     "ok": false,
+     "why": "Se obtiene un objeto Response con status 404."
+    }
+   ],
+   "concept": "res.ok es true para estados 200 a 299.",
+   "pitfall": "Confiar en catch para errores 4xx y 5xx.",
+   "sec": 50,
+   "refs": [
+    "fetch"
+   ],
+   "tags": [
+    "fetch"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-018",
+   "sub": "Fetch",
+   "comp": "Enviar JSON con POST",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué opciones envían correctamente el objeto datos como JSON con fetch?",
+   "options": [
+    {
+     "t": "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: datos }",
+     "ok": false,
+     "why": "Un objeto plano no se serializa a JSON automáticamente."
+    },
+    {
+     "t": "{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) }",
+     "ok": true,
+     "why": "El cuerpo se serializa y la cabecera declara su formato."
+    },
+    {
+     "t": "{ method: 'POST', headers: { 'Accept': 'application/json' }, data: datos }",
+     "ok": false,
+     "why": "fetch no tiene opción data y Accept describe la respuesta esperada."
+    },
+    {
+     "t": "{ method: 'GET', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) }",
+     "ok": false,
+     "why": "Una petición GET con fetch no admite cuerpo."
+    }
+   ],
+   "concept": "body recibe texto u otros tipos admitidos; JSON requiere serialización.",
+   "pitfall": "Pasar el objeto directo y enviar [object Object].",
+   "sec": 50,
+   "refs": [
+    "fetch"
+   ],
+   "tags": [
+    "fetch"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-019",
+   "sub": "Fetch",
+   "comp": "Cancelar peticiones obsoletas",
+   "level": 4,
+   "type": "single",
+   "stem": "En un buscador con sugerencias, respuestas antiguas a veces llegan después y pisan las nuevas. ¿Qué solución es la más adecuada?",
+   "options": [
+    {
+     "t": "Guardar cada respuesta en localStorage antes de mostrarla",
+     "ok": false,
+     "why": "No define cuál es la respuesta vigente."
+    },
+    {
+     "t": "Abortar la petición anterior con AbortController antes de lanzar otra",
+     "ok": true,
+     "why": "La señal cancela la petición obsoleta y su respuesta no se procesa."
+    },
+    {
+     "t": "Aumentar el número de peticiones simultáneas por cada tecla",
+     "ok": false,
+     "why": "Agrava la carrera entre respuestas."
+    },
+    {
+     "t": "Hacer la petición con XMLHttpRequest síncrono",
+     "ok": false,
+     "why": "Bloquea la interfaz mientras el usuario escribe."
+    }
+   ],
+   "concept": "AbortController permite cancelar un fetch mediante su signal.",
+   "pitfall": "Suponer que las respuestas llegan en el orden de envío.",
+   "sec": 90,
+   "refs": [
+    "abort"
+   ],
+   "tags": [
+    "fetch"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-020",
+   "sub": "Fetch",
+   "comp": "Diagnosticar un error CORS",
+   "level": 3,
+   "type": "single",
+   "stem": "La página en https://sitio.cl llama a https://api.otro.cl y la consola indica que falta Access-Control-Allow-Origin. ¿Dónde se corrige?",
+   "options": [
+    {
+     "t": "En el fetch, usando mode: 'no-cors'",
+     "ok": false,
+     "why": "Produce una respuesta opaca que el script no puede leer."
+    },
+    {
+     "t": "En el servidor de la API, autorizando el origen que consulta",
+     "ok": true,
+     "why": "CORS se concede mediante cabeceras de la respuesta del servidor de destino."
+    },
+    {
+     "t": "En el fetch, agregando la cabecera Access-Control-Allow-Origin",
+     "ok": false,
+     "why": "Es una cabecera de respuesta; enviarla desde el cliente no autoriza nada."
+    },
+    {
+     "t": "En el HTML, con una etiqueta meta en sitio.cl",
+     "ok": false,
+     "why": "El origen que llama no puede autorizarse a sí mismo."
+    }
+   ],
+   "concept": "El navegador aplica la política del mismo origen salvo que el destino la relaje.",
+   "pitfall": "Intentar resolver CORS solo desde el cliente.",
+   "sec": 70,
+   "refs": [
+    "cors"
+   ],
+   "tags": [
+    "fetch"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-021",
+   "sub": "DOM",
+   "comp": "Insertar texto de usuario sin riesgo",
+   "level": 2,
+   "type": "single",
+   "stem": "Hay que mostrar en la página un comentario escrito por un usuario. ¿Qué opción evita que se interprete como HTML?",
+   "options": [
+    {
+     "t": "el.outerHTML = comentario;",
+     "ok": false,
+     "why": "Reemplaza el elemento interpretando el marcado."
+    },
+    {
+     "t": "el.insertAdjacentHTML(\"beforeend\", comentario);",
+     "ok": false,
+     "why": "También analiza la cadena como HTML."
+    },
+    {
+     "t": "el.innerHTML = comentario;",
+     "ok": false,
+     "why": "Interpreta el marcado y permite inyección (XSS)."
+    },
+    {
+     "t": "el.textContent = comentario;",
+     "ok": true,
+     "why": "Asigna texto literal; las etiquetas no se interpretan."
+    }
+   ],
+   "concept": "textContent trata el contenido como datos, no como código.",
+   "pitfall": "Creer que innerHTML es seguro porque no ejecuta etiquetas script: otros atributos de evento sí se ejecutan.",
+   "sec": 50,
+   "refs": [
+    "text"
+   ],
+   "tags": [
+    "dom"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-022",
+   "sub": "DOM",
+   "comp": "Iterar los resultados de querySelectorAll",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué devuelve document.querySelectorAll(\".item\")?",
+   "options": [
+    {
+     "t": "Una colección viva que se actualiza sola",
+     "ok": false,
+     "why": "Eso ocurre con getElementsByClassName, no con querySelectorAll."
+    },
+    {
+     "t": "Un Array con todos los métodos como map y filter",
+     "ok": false,
+     "why": "NodeList no es un Array; se convierte con Array.from()."
+    },
+    {
+     "t": "Solo el primer elemento que coincide",
+     "ok": false,
+     "why": "Ese es el comportamiento de querySelector."
+    },
+    {
+     "t": "Una NodeList estática con todas las coincidencias",
+     "ok": true,
+     "why": "Es una colección fija del momento de la consulta e iterable con forEach."
+    }
+   ],
+   "concept": "querySelectorAll entrega una NodeList no viva.",
+   "pitfall": "Llamar map directamente sobre una NodeList.",
+   "sec": 40,
+   "refs": [
+    "qsa"
+   ],
+   "tags": [
+    "dom"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-023",
+   "sub": "Eventos",
+   "comp": "Aplicar delegación de eventos",
+   "level": 3,
+   "type": "single",
+   "stem": "Una lista agrega filas dinámicamente y cada fila tiene un botón \"Eliminar\" con clase .borrar. ¿Cuál es el enfoque más robusto?",
+   "options": [
+    {
+     "t": "Un listener en la lista que use event.target.closest(\".borrar\")",
+     "ok": true,
+     "why": "El clic burbujea hasta la lista, incluso desde filas creadas después."
+    },
+    {
+     "t": "Un listener en cada botón existente al cargar la página",
+     "ok": false,
+     "why": "Los botones agregados después no tendrían manejador."
+    },
+    {
+     "t": "Un atributo onclick en el elemento body sin filtrar",
+     "ok": false,
+     "why": "Se activaría con cualquier clic de la página."
+    },
+    {
+     "t": "Un setInterval que vuelva a registrar los botones",
+     "ok": false,
+     "why": "Consume recursos y es frágil frente a duplicados."
+    }
+   ],
+   "concept": "La delegación aprovecha la propagación en burbuja.",
+   "pitfall": "Comparar event.target directamente cuando el botón tiene hijos.",
+   "sec": 70,
+   "refs": [
+    "bubbling"
+   ],
+   "tags": [
+    "eventos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-024",
+   "sub": "Eventos",
+   "comp": "Controlar el envío de un formulario",
+   "level": 1,
+   "type": "single",
+   "stem": "Se quiere enviar un formulario con fetch sin que la página se recargue. ¿Qué se debe hacer en el manejador de submit?",
+   "options": [
+    {
+     "t": "Eliminar el listener con removeEventListener",
+     "ok": false,
+     "why": "No impide el envío nativo."
+    },
+    {
+     "t": "Llamar a event.preventDefault()",
+     "ok": true,
+     "why": "Cancela la acción por defecto, que es navegar al enviar."
+    },
+    {
+     "t": "Retornar true desde el listener",
+     "ok": false,
+     "why": "El valor de retorno de un listener de addEventListener no cancela nada."
+    },
+    {
+     "t": "Llamar a event.stopPropagation()",
+     "ok": false,
+     "why": "Detiene la propagación, pero el formulario se envía igual."
+    }
+   ],
+   "concept": "preventDefault cancela el comportamiento nativo del evento.",
+   "pitfall": "Confundir preventDefault con stopPropagation.",
+   "sec": 40,
+   "refs": [
+    "prevent"
+   ],
+   "tags": [
+    "eventos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-025",
+   "sub": "Eventos",
+   "comp": "Reconocer la identidad de los listeners",
+   "level": 3,
+   "type": "tf",
+   "stem": "Con el.removeEventListener(\"click\", () => guardar()) se elimina un listener registrado antes como el.addEventListener(\"click\", () => guardar()).",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "Incorrecto: son dos funciones distintas aunque el código sea igual."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: hay que pasar la misma referencia de función usada al registrar, o abortar con una signal."
+    }
+   ],
+   "concept": "removeEventListener identifica el manejador por referencia.",
+   "pitfall": "Registrar funciones anónimas que luego se quieren quitar.",
+   "sec": 70,
+   "refs": [
+    "listener"
+   ],
+   "tags": [
+    "eventos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-026",
+   "sub": "Almacenamiento",
+   "comp": "Serializar datos en Web Storage",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "// localStorage convierte los valores a texto, igual que String()\nconst guardado = String({ tema: 'oscuro' });\nconsole.log(guardado);\nconsole.log(JSON.parse(JSON.stringify({ tema: 'oscuro' })).tema);"
+   },
+   "options": [
+    {
+     "t": "{\"tema\":\"oscuro\"} | oscuro",
+     "ok": false,
+     "why": "La conversión a texto de un objeto no genera JSON."
+    },
+    {
+     "t": "oscuro | oscuro",
+     "ok": false,
+     "why": "Un objeto convertido a texto no entrega el valor de su propiedad."
+    },
+    {
+     "t": "[object Object] | oscuro",
+     "ok": true,
+     "why": "Por eso se guarda con JSON.stringify y se lee con JSON.parse."
+    },
+    {
+     "t": "[object Object] | undefined",
+     "ok": false,
+     "why": "stringify seguido de parse conserva la propiedad."
+    }
+   ],
+   "concept": "Web Storage solo almacena cadenas.",
+   "pitfall": "Hacer setItem con un objeto sin serializarlo.",
+   "sec": 50,
+   "refs": [
+    "storage"
+   ],
+   "tags": [
+    "almacenamiento"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-027",
+   "sub": "Almacenamiento",
+   "comp": "Elegir el mecanismo de almacenamiento",
+   "level": 2,
+   "type": "match",
+   "stem": "Relacione cada mecanismo con su característica.",
+   "pairs": [
+    [
+     "localStorage",
+     "Persiste al cerrar el navegador, por origen"
+    ],
+    [
+     "sessionStorage",
+     "Dura mientras viva la sesión de la pestaña"
+    ],
+    [
+     "Cookie HttpOnly",
+     "Viaja en las peticiones y JavaScript no puede leerla"
+    ],
+    [
+     "Variable en memoria",
+     "Se pierde al recargar la página"
+    ]
+   ],
+   "why": "Para identificadores de sesión se prefiere una cookie HttpOnly (con Secure y SameSite), inaccesible ante un XSS de lectura.",
+   "concept": "Cada mecanismo difiere en duración y exposición.",
+   "pitfall": "Guardar credenciales de sesión en localStorage.",
+   "sec": 50,
+   "refs": [
+    "storage",
+    "cookies"
+   ],
+   "tags": [
+    "almacenamiento"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-028",
+   "sub": "Módulos",
+   "comp": "Importar y exportar correctamente",
+   "level": 2,
+   "type": "single",
+   "stem": "util.js contiene export default function formato() {} y export const IVA = 19;. ¿Qué importación es correcta?",
+   "options": [
+    {
+     "t": "import { formato, IVA } from './util.js';",
+     "ok": false,
+     "why": "formato es la exportación por defecto, no una nombrada llamada así."
+    },
+    {
+     "t": "import formato, IVA from './util.js';",
+     "ok": false,
+     "why": "La sintaxis no admite dos nombres por defecto."
+    },
+    {
+     "t": "import formato, { IVA } from './util.js';",
+     "ok": true,
+     "why": "La exportación por defecto va sin llaves y la nombrada con llaves."
+    },
+    {
+     "t": "const { formato, IVA } = import './util.js';",
+     "ok": false,
+     "why": "No es sintaxis válida de módulos."
+    }
+   ],
+   "concept": "Un módulo puede tener una exportación default y varias nombradas.",
+   "pitfall": "Usar llaves con la exportación por defecto.",
+   "sec": 50,
+   "refs": [
+    "modules"
+   ],
+   "tags": [
+    "módulos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-029",
+   "sub": "Módulos",
+   "comp": "Conocer el comportamiento de los scripts de módulo",
+   "level": 3,
+   "type": "multi",
+   "stem": "Sobre <script type=\"module\" src=\"app.js\">, seleccione las afirmaciones correctas.",
+   "options": [
+    {
+     "t": "Puede cargarse desde file:// sin restricciones",
+     "ok": false,
+     "why": "Los navegadores aplican CORS a los módulos y suele fallar desde file://."
+    },
+    {
+     "t": "Su código se ejecuta en modo estricto",
+     "ok": true,
+     "why": "Los módulos ES son estrictos siempre."
+    },
+    {
+     "t": "Sus variables de nivel superior quedan en window",
+     "ok": false,
+     "why": "Cada módulo tiene su propio ámbito."
+    },
+    {
+     "t": "Se difiere por defecto y se ejecuta tras analizar el documento",
+     "ok": true,
+     "why": "Los módulos se comportan como si tuvieran defer, salvo que lleven async."
+    }
+   ],
+   "concept": "Los módulos tienen ámbito propio, modo estricto y carga diferida.",
+   "pitfall": "Esperar globales accesibles desde atributos onclick.",
+   "sec": 70,
+   "refs": [
+    "modules",
+    "script"
+   ],
+   "tags": [
+    "módulos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-030",
+   "sub": "Fetch",
+   "comp": "Ordenar un flujo de consumo de API",
+   "level": 2,
+   "type": "order",
+   "stem": "Ordene los pasos para cargar y mostrar datos desde una API de forma robusta.",
+   "items": [
+    "Mostrar un indicador de carga",
+    "Ejecutar await fetch(url)",
+    "Comprobar response.ok y lanzar error si es false",
+    "Leer el cuerpo con await response.json()",
+    "Renderizar los datos en el DOM"
+   ],
+   "why": "El estado de la respuesta se valida antes de interpretar el cuerpo. El indicador se retira en un bloque finally.",
+   "concept": "Un flujo robusto contempla carga, éxito y error.",
+   "pitfall": "Interpretar como datos el cuerpo de una respuesta de error.",
+   "sec": 50,
+   "refs": [
+    "fetch"
+   ],
+   "tags": [
+    "fetch"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-031",
+   "sub": "Ámbito",
+   "comp": "Reconocer el hoisting y la zona muerta temporal",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "console.log(typeof a, typeof f);\ntry { b; } catch (e) { console.log(e.name); }\nvar a = 1;\nfunction f() {}\nlet b = 2;"
+   },
+   "options": [
+    {
+     "t": "undefined function | TypeError",
+     "ok": false,
+     "why": "Acceder a let antes de declararlo lanza ReferenceError."
+    },
+    {
+     "t": "undefined undefined | ReferenceError",
+     "ok": false,
+     "why": "Las declaraciones de función se elevan completas."
+    },
+    {
+     "t": "undefined function | ReferenceError",
+     "ok": true,
+     "why": "var existe con undefined, la función ya está disponible y b está en la zona muerta temporal."
+    },
+    {
+     "t": "number function | ReferenceError",
+     "ok": false,
+     "why": "La asignación de var no se eleva, solo la declaración."
+    }
+   ],
+   "concept": "Cada tipo de declaración se eleva de forma distinta.",
+   "pitfall": "Creer que let no se eleva en absoluto y que b sería global.",
+   "sec": 70,
+   "refs": [
+    "hoisting"
+   ],
+   "tags": [
+    "ámbito"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-032",
+   "sub": "Fundamentos",
+   "comp": "Comprender el alcance de const",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "const u = { rol: 'a' };\nu.rol = 'b';\ntry { u = {}; } catch (e) { console.log(e.name, u.rol); }"
+   },
+   "options": [
+    {
+     "t": "TypeError b",
+     "ok": true,
+     "why": "const impide reasignar la referencia, no mutar el objeto."
+    },
+    {
+     "t": "ReferenceError b",
+     "ok": false,
+     "why": "u está declarada; el problema es reasignarla."
+    },
+    {
+     "t": "TypeError a",
+     "ok": false,
+     "why": "La propiedad sí se modificó antes del intento de reasignar."
+    },
+    {
+     "t": "SyntaxError b",
+     "ok": false,
+     "why": "Reasignar una constante falla al ejecutar con TypeError."
+    }
+   ],
+   "concept": "const crea un enlace de solo lectura.",
+   "pitfall": "Creer que congela el objeto; para eso existe Object.freeze (superficial).",
+   "sec": 50,
+   "refs": [
+    "const"
+   ],
+   "tags": [
+    "fundamentos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-033",
+   "sub": "Fundamentos",
+   "comp": "Identificar tipos con typeof",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "console.log(typeof null, typeof [], Array.isArray([]));"
+   },
+   "options": [
+    {
+     "t": "object array true",
+     "ok": false,
+     "why": "typeof no distingue arreglos."
+    },
+    {
+     "t": "null object true",
+     "ok": false,
+     "why": "typeof null devuelve \"object\" por razones históricas."
+    },
+    {
+     "t": "object object true",
+     "ok": true,
+     "why": "Para arreglos se usa Array.isArray y para null una comparación estricta."
+    },
+    {
+     "t": "undefined object false",
+     "ok": false,
+     "why": "Array.isArray reconoce el arreglo."
+    }
+   ],
+   "concept": "typeof es limitado para objetos.",
+   "pitfall": "Validar objetos solo con typeof x === \"object\".",
+   "sec": 50,
+   "refs": [
+    "typeof"
+   ],
+   "tags": [
+    "fundamentos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-034",
+   "sub": "Fundamentos",
+   "comp": "Filtrar valores falsy",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "console.log([0, '', '0', [], null, NaN, {}].filter(Boolean).length);"
+   },
+   "options": [
+    {
+     "t": "4",
+     "ok": false,
+     "why": "0, \"\", null y NaN son falsos."
+    },
+    {
+     "t": "3",
+     "ok": true,
+     "why": "Quedan \"0\", [] y {}."
+    },
+    {
+     "t": "5",
+     "ok": false,
+     "why": "Cuatro de los siete valores se descartan."
+    },
+    {
+     "t": "2",
+     "ok": false,
+     "why": "\"0\", [] y {} son verdaderos: son tres."
+    }
+   ],
+   "concept": "Una cadena no vacía y cualquier objeto son truthy.",
+   "pitfall": "Creer que \"0\" o un arreglo vacío son falsos.",
+   "sec": 50,
+   "refs": [
+    "falsy"
+   ],
+   "tags": [
+    "fundamentos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-035",
+   "sub": "Números",
+   "comp": "Anticipar la precisión decimal",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "console.log(0.1 + 0.2 === 0.3, Math.abs(0.1 + 0.2 - 0.3) < Number.EPSILON);"
+   },
+   "options": [
+    {
+     "t": "false true",
+     "ok": true,
+     "why": "Los números de punto flotante requieren comparar con tolerancia; el dinero suele manejarse en enteros."
+    },
+    {
+     "t": "true false",
+     "ok": false,
+     "why": "Invierte ambos resultados."
+    },
+    {
+     "t": "false false",
+     "ok": false,
+     "why": "La diferencia es menor que EPSILON."
+    },
+    {
+     "t": "true true",
+     "ok": false,
+     "why": "La suma en binario no da exactamente 0.3."
+    }
+   ],
+   "concept": "Number usa punto flotante binario de doble precisión.",
+   "pitfall": "Comparar decimales con ===.",
+   "sec": 50,
+   "refs": [
+    "number"
+   ],
+   "tags": [
+    "números"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-036",
+   "sub": "Números",
+   "comp": "Convertir cadenas a números",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "console.log(Number('12px'), parseInt('12px', 10), Number(''));"
+   },
+   "options": [
+    {
+     "t": "NaN NaN NaN",
+     "ok": false,
+     "why": "parseInt lee los dígitos iniciales y Number(\"\") da 0."
+    },
+    {
+     "t": "NaN 12 NaN",
+     "ok": false,
+     "why": "La cadena vacía se convierte en 0."
+    },
+    {
+     "t": "12 12 0",
+     "ok": false,
+     "why": "Number exige que toda la cadena sea numérica."
+    },
+    {
+     "t": "NaN 12 0",
+     "ok": true,
+     "why": "parseInt se detiene en el primer carácter no válido; Number no."
+    }
+   ],
+   "concept": "Las funciones de conversión tienen reglas distintas.",
+   "pitfall": "Tratar un campo vacío como inválido confiando en Number.",
+   "sec": 50,
+   "refs": [
+    "parseint",
+    "number"
+   ],
+   "tags": [
+    "números"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-037",
+   "sub": "Objetos",
+   "comp": "Usar herencia con clases",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "class A { saludar() { return 'A'; } }\nclass B extends A { saludar() { return super.saludar() + 'B'; } }\nconst b = new B();\nconsole.log(b.saludar(), b instanceof A, Object.hasOwn(b, 'saludar'));"
+   },
+   "options": [
+    {
+     "t": "B true false",
+     "ok": false,
+     "why": "super.saludar() ejecuta el método de la clase base."
+    },
+    {
+     "t": "AB true false",
+     "ok": true,
+     "why": "El método está en B.prototype y la cadena de prototipos incluye A.prototype."
+    },
+    {
+     "t": "AB false false",
+     "ok": false,
+     "why": "Una instancia de B también lo es de A."
+    },
+    {
+     "t": "AB true true",
+     "ok": false,
+     "why": "Los métodos de clase viven en el prototipo, no en la instancia."
+    }
+   ],
+   "concept": "class es una sintaxis sobre prototipos.",
+   "pitfall": "Pensar que cada instancia copia los métodos.",
+   "sec": 70,
+   "refs": [
+    "classes",
+    "proto"
+   ],
+   "tags": [
+    "objetos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-038",
+   "sub": "this",
+   "comp": "Fijar el contexto con bind",
+   "level": 3,
+   "type": "single",
+   "stem": "Este código se ejecuta como módulo ES. ¿Qué imprime?",
+   "code": {
+    "lang": "javascript",
+    "text": "const o = { n: 5, ver() { return this?.n; } };\nconst suelta = o.ver;\nconst atada = o.ver.bind(o);\nconsole.log(suelta(), atada(), atada.call({ n: 9 }));"
+   },
+   "options": [
+    {
+     "t": "undefined 5 9",
+     "ok": false,
+     "why": "Una función ligada no cambia su this con call."
+    },
+    {
+     "t": "5 5 9",
+     "ok": false,
+     "why": "Al extraer el método se pierde el objeto."
+    },
+    {
+     "t": "undefined 5 5",
+     "ok": true,
+     "why": "El this depende de cómo se llama; bind lo deja fijo."
+    },
+    {
+     "t": "5 5 5",
+     "ok": false,
+     "why": "suelta se invoca sin objeto delante."
+    }
+   ],
+   "concept": "bind devuelve una función con this permanente.",
+   "pitfall": "Pasar obj.metodo como callback y perder this.",
+   "sec": 70,
+   "refs": [
+    "bind"
+   ],
+   "tags": [
+    "this"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-039",
+   "sub": "Funciones",
+   "comp": "Aplicar parámetros rest y por defecto",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "function f(a, b = a * 2, ...r) { return [a, b, r.length].join(); }\nconsole.log(f(1));\nconsole.log(f(1, null, 3, 4));"
+   },
+   "options": [
+    {
+     "t": "1,2,0 | 1,2,2",
+     "ok": false,
+     "why": "null no activa el valor por defecto."
+    },
+    {
+     "t": "1,2,0 | 1,,4",
+     "ok": false,
+     "why": "rest solo recibe los argumentos sobrantes: 3 y 4."
+    },
+    {
+     "t": "1,2,0 | 1,,2",
+     "ok": true,
+     "why": "Solo undefined activa el valor por defecto, y join representa null como vacío."
+    },
+    {
+     "t": "1,,0 | 1,,2",
+     "ok": false,
+     "why": "Al omitir b se calcula a * 2."
+    }
+   ],
+   "concept": "rest agrupa los argumentos restantes en un arreglo.",
+   "pitfall": "Creer que null equivale a omitir el argumento.",
+   "sec": 50,
+   "refs": [
+    "rest"
+   ],
+   "tags": [
+    "funciones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-040",
+   "sub": "Objetos",
+   "comp": "Transformar objetos con entries",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "const stock = { a: 0, b: 3, c: 5 };\nconst r = Object.fromEntries(Object.entries(stock).filter(([, v]) => v > 0));\nconsole.log(JSON.stringify(r));"
+   },
+   "options": [
+    {
+     "t": "[3,5]",
+     "ok": false,
+     "why": "Se conservan las claves junto con los valores."
+    },
+    {
+     "t": "{\"a\":0,\"b\":3,\"c\":5}",
+     "ok": false,
+     "why": "El filtro excluye el valor 0."
+    },
+    {
+     "t": "{\"b\":3,\"c\":5}",
+     "ok": true,
+     "why": "entries entrega pares, filter selecciona y fromEntries arma el objeto."
+    },
+    {
+     "t": "[[\"b\",3],[\"c\",5]]",
+     "ok": false,
+     "why": "fromEntries reconstruye un objeto."
+    }
+   ],
+   "concept": "Los pares clave-valor permiten usar métodos de arreglo sobre objetos.",
+   "pitfall": "Llamar filter directamente a un objeto.",
+   "sec": 70,
+   "refs": [
+    "entries"
+   ],
+   "tags": [
+    "objetos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-041",
+   "sub": "Arreglos",
+   "comp": "Eliminar duplicados con Set",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "const x = [1, '1', 1, { id: 1 }, { id: 1 }];\nconsole.log([...new Set(x)].length);"
+   },
+   "options": [
+    {
+     "t": "2",
+     "ok": false,
+     "why": "1 y \"1\" son valores de distinto tipo."
+    },
+    {
+     "t": "3",
+     "ok": false,
+     "why": "Los dos objetos son referencias distintas."
+    },
+    {
+     "t": "5",
+     "ok": false,
+     "why": "El número 1 repetido se elimina."
+    },
+    {
+     "t": "4",
+     "ok": true,
+     "why": "Quedan 1, \"1\" y dos objetos."
+    }
+   ],
+   "concept": "Set compara por identidad, sin conversión de tipos.",
+   "pitfall": "Esperar que deduplique objetos por contenido.",
+   "sec": 50,
+   "refs": [
+    "set"
+   ],
+   "tags": [
+    "arreglos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-042",
+   "sub": "Arreglos",
+   "comp": "Elegir el método de búsqueda",
+   "level": 2,
+   "type": "match",
+   "stem": "Relacione cada método de arreglo con lo que devuelve.",
+   "pairs": [
+    [
+     "find",
+     "El primer elemento que cumple, o undefined"
+    ],
+    [
+     "findIndex",
+     "La posición del primero que cumple, o -1"
+    ],
+    [
+     "some",
+     "true si al menos uno cumple"
+    ],
+    [
+     "every",
+     "true si todos cumplen"
+    ],
+    [
+     "filter",
+     "Un arreglo con todos los que cumplen"
+    ]
+   ],
+   "why": "Elegir el método según el resultado evita recorridos y conversiones innecesarias.",
+   "concept": "Cada método expresa una intención distinta.",
+   "pitfall": "Usar filter(...)[0] cuando basta find.",
+   "sec": 50,
+   "refs": [
+    "find"
+   ],
+   "tags": [
+    "arreglos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-043",
+   "sub": "Arreglos",
+   "comp": "Distinguir slice de splice",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "const a = [1, 2, 3, 4];\nconst b = a.slice(1, 3);\nconst c = a.splice(1, 1);\nconsole.log(b.join(), c.join(), a.join());"
+   },
+   "options": [
+    {
+     "t": "2,3 2 1,3,4",
+     "ok": true,
+     "why": "slice copia sin mutar; splice quita elementos del original y los devuelve."
+    },
+    {
+     "t": "2,3,4 2 1,3,4",
+     "ok": false,
+     "why": "El segundo índice de slice queda excluido."
+    },
+    {
+     "t": "2,3 3,4 1,2",
+     "ok": false,
+     "why": "El segundo argumento de splice es la cantidad a quitar."
+    },
+    {
+     "t": "2,3 2 1,2,3,4",
+     "ok": false,
+     "why": "splice modifica el arreglo original."
+    }
+   ],
+   "concept": "Hay métodos que mutan y otros que copian.",
+   "pitfall": "Confundirlos por el nombre parecido.",
+   "sec": 50,
+   "refs": [
+    "splice"
+   ],
+   "tags": [
+    "arreglos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-044",
+   "sub": "Errores",
+   "comp": "Predecir el flujo con finally",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "function f() {\n  try { throw new Error('x'); }\n  catch { return 'catch'; }\n  finally { console.log('finally'); }\n}\nconsole.log(f());"
+   },
+   "options": [
+    {
+     "t": "finally | catch",
+     "ok": true,
+     "why": "finally corre siempre, antes de devolver el control."
+    },
+    {
+     "t": "finally | undefined",
+     "ok": false,
+     "why": "finally no tiene return, así que se conserva el de catch."
+    },
+    {
+     "t": "catch",
+     "ok": false,
+     "why": "El return no impide la ejecución de finally."
+    },
+    {
+     "t": "catch | finally",
+     "ok": false,
+     "why": "finally se ejecuta antes de que la función entregue el valor."
+    }
+   ],
+   "concept": "finally sirve para liberar recursos o estados de carga.",
+   "pitfall": "Poner return en finally y anular el resultado o el error.",
+   "sec": 70,
+   "refs": [
+    "finally"
+   ],
+   "tags": [
+    "errores"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-045",
+   "sub": "Async",
+   "comp": "Capturar errores de promesas",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "async function falla() { throw new Error('boom'); }\nasync function f() {\n  try { return falla(); }\n  catch { return 'capturado'; }\n}\nf().then(v => console.log(v), e => console.log('fuera', e.message));"
+   },
+   "options": [
+    {
+     "t": "fuera capturado",
+     "ok": false,
+     "why": "El catch interno nunca se ejecuta."
+    },
+    {
+     "t": "fuera boom",
+     "ok": true,
+     "why": "return sin await entrega la promesa tal cual; con return await el catch la capturaría."
+    },
+    {
+     "t": "capturado",
+     "ok": false,
+     "why": "Sin await, el rechazo ocurre fuera del try."
+    },
+    {
+     "t": "undefined",
+     "ok": false,
+     "why": "La promesa devuelta se rechaza; no se cumple vacía."
+    }
+   ],
+   "concept": "try/catch solo atrapa rechazos que se esperan dentro del bloque.",
+   "pitfall": "Suponer que todo lo escrito dentro del try queda protegido.",
+   "sec": 70,
+   "refs": [
+    "async",
+    "finally"
+   ],
+   "tags": [
+    "async"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-046",
+   "sub": "Async",
+   "comp": "Evitar forEach con async",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "const log = [];\n[1, 2].forEach(async n => { await null; log.push(n); });\nlog.push('fin');\nsetTimeout(() => console.log(log.join()), 0);"
+   },
+   "options": [
+    {
+     "t": "1,fin,2",
+     "ok": false,
+     "why": "Ambas se suspenden antes de agregar su número."
+    },
+    {
+     "t": "fin",
+     "ok": false,
+     "why": "Al ejecutarse el temporizador las funciones ya terminaron."
+    },
+    {
+     "t": "fin,1,2",
+     "ok": true,
+     "why": "Para esperar se usa for...of con await o Promise.all con map."
+    },
+    {
+     "t": "1,2,fin",
+     "ok": false,
+     "why": "forEach no espera las promesas que devuelve el callback."
+    }
+   ],
+   "concept": "forEach ignora el valor devuelto por el callback.",
+   "pitfall": "Usar await dentro de forEach esperando orden secuencial.",
+   "sec": 90,
+   "refs": [
+    "async",
+    "array"
+   ],
+   "tags": [
+    "async"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-047",
+   "sub": "Promesas",
+   "comp": "Aplicar un límite de tiempo con race",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "const espera = (ms, v) => new Promise(r => setTimeout(r, ms, v));\nPromise.race([espera(50, 'datos'), espera(10, 'timeout')]).then(console.log);"
+   },
+   "options": [
+    {
+     "t": "undefined",
+     "ok": false,
+     "why": "El tercer argumento de setTimeout se pasa a resolve."
+    },
+    {
+     "t": "datos",
+     "ok": false,
+     "why": "Gana la primera promesa que termina, no la primera del arreglo."
+    },
+    {
+     "t": "datos,timeout",
+     "ok": false,
+     "why": "race entrega un solo resultado."
+    },
+    {
+     "t": "timeout",
+     "ok": true,
+     "why": "race adopta el resultado de la primera en finalizar; la otra sigue su curso sin cancelarse."
+    }
+   ],
+   "concept": "Promise.race no cancela las promesas perdedoras.",
+   "pitfall": "Creer que la petición lenta se aborta.",
+   "sec": 70,
+   "refs": [
+    "race",
+    "timeout"
+   ],
+   "tags": [
+    "promesas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-048",
+   "sub": "JSON",
+   "comp": "Conocer lo que se pierde al serializar",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "console.log(JSON.stringify({ a: undefined, b: () => 1, c: NaN, d: new Date(0) }));"
+   },
+   "options": [
+    {
+     "t": "{\"c\":null,\"d\":\"1970-01-01T00:00:00.000Z\"}",
+     "ok": true,
+     "why": "Se omiten a y b, NaN pasa a null y la fecha a cadena ISO."
+    },
+    {
+     "t": "{\"c\":null,\"d\":{}}",
+     "ok": false,
+     "why": "Date define toJSON y se serializa como texto ISO."
+    },
+    {
+     "t": "{\"a\":null,\"b\":null,\"c\":null,\"d\":0}",
+     "ok": false,
+     "why": "Las propiedades undefined y las funciones se omiten."
+    },
+    {
+     "t": "{\"c\":NaN,\"d\":\"1970-01-01T00:00:00.000Z\"}",
+     "ok": false,
+     "why": "JSON no admite NaN; se escribe null."
+    }
+   ],
+   "concept": "JSON representa un subconjunto de los valores de JavaScript.",
+   "pitfall": "Esperar que al leer la fecha vuelva a ser un objeto Date.",
+   "sec": 70,
+   "refs": [
+    "json"
+   ],
+   "tags": [
+    "json"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-049",
+   "sub": "Fechas",
+   "comp": "Interpretar el índice de mes",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "const d = new Date(2026, 0, 31);\nd.setMonth(1);\nconsole.log(d.getMonth(), d.getDate());"
+   },
+   "options": [
+    {
+     "t": "1 28",
+     "ok": false,
+     "why": "JavaScript no recorta al último día: desborda al mes siguiente."
+    },
+    {
+     "t": "2 31",
+     "ok": false,
+     "why": "El día excedente se convierte en días de marzo."
+    },
+    {
+     "t": "2 3",
+     "ok": true,
+     "why": "Los meses parten en 0; 31 de febrero de 2026 equivale al 3 de marzo."
+    },
+    {
+     "t": "1 31",
+     "ok": false,
+     "why": "Febrero no tiene día 31."
+    }
+   ],
+   "concept": "Date normaliza valores fuera de rango.",
+   "pitfall": "Sumar meses sin considerar el largo de cada uno.",
+   "sec": 50,
+   "refs": [
+    "date"
+   ],
+   "tags": [
+    "fechas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-050",
+   "sub": "URL",
+   "comp": "Construir parámetros de consulta",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código? (las líneas de salida se separan con |)",
+   "code": {
+    "lang": "javascript",
+    "text": "const p = new URLSearchParams({ q: 'a&b c' });\np.append('tag', '1');\np.append('tag', '2');\nconsole.log(p.toString());\nconsole.log(p.get('tag'), p.getAll('tag').length);"
+   },
+   "options": [
+    {
+     "t": "q=a%26b+c&tag=1&tag=2 | 1 2",
+     "ok": true,
+     "why": "La clase codifica la consulta y admite claves repetidas."
+    },
+    {
+     "t": "q=a&b c&tag=1&tag=2 | 1 2",
+     "ok": false,
+     "why": "URLSearchParams codifica los caracteres especiales."
+    },
+    {
+     "t": "q=a%26b+c&tag=1&tag=2 | 2 2",
+     "ok": false,
+     "why": "get devuelve el primer valor."
+    },
+    {
+     "t": "q=a%26b+c&tag=2 | 2 1",
+     "ok": false,
+     "why": "append agrega valores; set reemplazaría."
+    }
+   ],
+   "concept": "Construir URL concatenando cadenas puede romper parámetros.",
+   "pitfall": "No codificar el carácter &.",
+   "sec": 50,
+   "refs": [
+    "urlsp"
+   ],
+   "tags": [
+    "url"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "javascript-051",
+   "sub": "DOM",
+   "comp": "Leer atributos data",
+   "level": 2,
+   "type": "single",
+   "stem": "El HTML es <button data-user-id=\"7\">. ¿Cómo se lee ese valor desde el elemento btn?",
+   "options": [
+    {
+     "t": "btn.dataset.userId",
+     "ok": true,
+     "why": "El nombre con guiones se expone en camelCase dentro de dataset."
+    },
+    {
+     "t": "btn.dataset.dataUserId",
+     "ok": false,
+     "why": "El prefijo data- se omite."
+    },
+    {
+     "t": "btn.data.userId",
+     "ok": false,
+     "why": "Los elementos no tienen la propiedad data para esto."
+    },
+    {
+     "t": "btn.dataset[\"user-id\"]",
+     "ok": false,
+     "why": "La clave con guion no existe en dataset."
+    }
+   ],
+   "concept": "data-* guarda datos propios en el elemento; se leen como cadenas.",
+   "pitfall": "Esperar un número sin convertirlo.",
+   "sec": 50,
+   "refs": [
+    "dataset"
+   ],
+   "tags": [
+    "dom"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-052",
+   "sub": "Formularios",
+   "comp": "Enviar un formulario con archivos",
+   "level": 3,
+   "type": "single",
+   "stem": "Se envía un formulario con un archivo usando fetch y new FormData(form). ¿Qué debe hacerse con la cabecera Content-Type?",
+   "options": [
+    {
+     "t": "Fijarla como multipart/form-data a mano",
+     "ok": false,
+     "why": "Sin el boundary el servidor no puede separar las partes."
+    },
+    {
+     "t": "Fijarla como text/plain para evitar CORS",
+     "ok": false,
+     "why": "El servidor no interpretaría el formulario."
+    },
+    {
+     "t": "No fijarla; el navegador la genera",
+     "ok": true,
+     "why": "El navegador agrega multipart/form-data con el límite (boundary) correcto."
+    },
+    {
+     "t": "Fijarla como application/json",
+     "ok": false,
+     "why": "El cuerpo no es JSON."
+    }
+   ],
+   "concept": "FormData produce un cuerpo multipart.",
+   "pitfall": "Copiar las cabeceras de un envío JSON.",
+   "sec": 70,
+   "refs": [
+    "formdata",
+    "fetch"
+   ],
+   "tags": [
+    "formularios"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-053",
+   "sub": "DOM",
+   "comp": "Usar classList",
+   "level": 1,
+   "type": "tf",
+   "stem": "el.classList.toggle(\"activo\") agrega la clase si el elemento no la tiene y la quita si la tiene.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": true,
+     "why": "Correcto: alterna la presencia de la clase sin afectar a las demás."
+    },
+    {
+     "t": "Falso",
+     "ok": false,
+     "why": "Incorrecto: toggle alterna; add solo agrega y remove solo quita."
+    }
+   ],
+   "concept": "classList manipula clases individualmente.",
+   "pitfall": "Asignar className y borrar las otras clases.",
+   "sec": 40,
+   "refs": [
+    "classlist"
+   ],
+   "tags": [
+    "dom"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-054",
+   "sub": "DOM",
+   "comp": "Cargar contenido al hacerse visible",
+   "level": 3,
+   "type": "single",
+   "stem": "Se quiere cargar más noticias cuando el usuario se acerque al final de la lista, evitando cálculos en cada evento de scroll. ¿Qué API conviene?",
+   "options": [
+    {
+     "t": "El evento load de window",
+     "ok": false,
+     "why": "Se dispara una vez, al cargar la página."
+    },
+    {
+     "t": "MutationObserver",
+     "ok": false,
+     "why": "Avisa de cambios en el árbol, no de visibilidad."
+    },
+    {
+     "t": "IntersectionObserver",
+     "ok": true,
+     "why": "Notifica cuando un elemento centinela entra en el área observada."
+    },
+    {
+     "t": "setInterval con offsetTop",
+     "ok": false,
+     "why": "Sondea sin parar y fuerza cálculos de diseño."
+    }
+   ],
+   "concept": "IntersectionObserver detecta intersecciones de forma asíncrona.",
+   "pitfall": "Disparar varias cargas sin controlar la que está en curso.",
+   "sec": 70,
+   "refs": [
+    "observer"
+   ],
+   "tags": [
+    "dom"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "javascript-055",
+   "sub": "Módulos",
+   "comp": "Cargar código bajo demanda",
+   "level": 3,
+   "type": "single",
+   "stem": "Un editor pesado solo se usa si el usuario pulsa \"Editar\". ¿Cómo se carga el módulo en ese momento?",
+   "options": [
+    {
+     "t": "export * from './editor.js'",
+     "ok": false,
+     "why": "Reexporta el módulo; no lo carga bajo demanda."
+    },
+    {
+     "t": "if (editar) { import m from './editor.js' }",
+     "ok": false,
+     "why": "La declaración import estática no puede ir dentro de un bloque."
+    },
+    {
+     "t": "const m = require('./editor.js')",
+     "ok": false,
+     "why": "require no existe en los módulos del navegador."
+    },
+    {
+     "t": "const m = await import('./editor.js')",
+     "ok": true,
+     "why": "import() devuelve una promesa con el espacio de nombres del módulo."
+    }
+   ],
+   "concept": "La importación dinámica permite dividir el código.",
+   "pitfall": "Olvidar que el resultado es asíncrono.",
+   "sec": 70,
+   "refs": [
+    "dynimport"
+   ],
+   "tags": [
+    "módulos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  }
+ ],
+ "mixed": [
+  "javascript-001",
+  "javascript-002",
+  "javascript-003",
+  "javascript-004",
+  "javascript-005",
+  "javascript-006",
+  "javascript-007",
+  "javascript-008",
+  "javascript-009",
+  "javascript-010",
+  "javascript-011",
+  "javascript-012",
+  "javascript-013",
+  "javascript-014",
+  "javascript-015",
+  "javascript-016",
+  "javascript-017",
+  "javascript-018",
+  "javascript-019",
+  "javascript-020",
+  "javascript-021",
+  "javascript-022",
+  "javascript-023",
+  "javascript-024",
+  "javascript-025",
+  "javascript-026",
+  "javascript-027",
+  "javascript-028",
+  "javascript-029",
+  "javascript-030",
+  "javascript-031",
+  "javascript-032",
+  "javascript-033",
+  "javascript-034",
+  "javascript-035",
+  "javascript-036",
+  "javascript-037",
+  "javascript-038",
+  "javascript-039",
+  "javascript-040",
+  "javascript-041",
+  "javascript-042",
+  "javascript-043",
+  "javascript-044",
+  "javascript-045",
+  "javascript-046",
+  "javascript-047",
+  "javascript-048",
+  "javascript-049",
+  "javascript-050",
+  "javascript-051",
+  "javascript-052",
+  "javascript-053",
+  "javascript-054",
+  "javascript-055"
+ ]
+}

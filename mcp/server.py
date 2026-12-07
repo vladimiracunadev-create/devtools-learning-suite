@@ -40,6 +40,7 @@ mcp.resource("repo://catalog")(resource_map.get_resource_catalog)
 mcp.resource("repo://maintainers")(resource_map.get_resource_maintainers)
 mcp.resource("repo://api-reference")(resource_map.get_resource_api)
 mcp.resource("repo://apps/manifests")(resource_map.get_resource_manifests)
+mcp.resource("repo://apps/technical-assessment-trainer/catalog")(resource_map.get_resource_assessment_catalog)
 mcp.resource("repo://skills/integrar-microsistema")(resource_map.get_resource_skill_integrar)
 
 

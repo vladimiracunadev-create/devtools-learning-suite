@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Technical Assessment Trainer</title>
+  <meta name="description" content="Preparación y evaluación profesional: simulaciones cronometradas, estudio y diagnóstico con banco local.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="top">
+    <a class="back" href="../../index.php">← Volver al Dashboard</a>
+    <div class="brand">
+      <h1>Technical Assessment Trainer</h1>
+      <p>Preparación y evaluación profesional. Material independiente: no son preguntas oficiales de ninguna institución.</p>
+    </div>
+    <div class="controls">
+      <label>Perfil activo <select id="profileSelect"></select></label>
+      <button type="button" id="themeBtn">Tema claro/oscuro</button>
+    </div>
+    <nav id="nav" aria-label="Secciones"></nav>
+  </header>
+  <p id="notice" class="notice" role="alert" hidden></p>
+  <main id="main" tabindex="-1">
+    <p>Cargando banco local… Si no avanza, abre la app desde un servidor (http://), no con file://.</p>
+  </main>
+  <p id="live" class="sr-only" aria-live="assertive"></p>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Banco de preguntas (también formato de importación)",
+  "type": "object",
+  "required": ["schemaVersion", "area", "questions"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "area": { "type": "string" },
+    "reviewedAt": { "type": "string", "format": "date" },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+    "glossary": { "type": "array", "items": { "type": "object", "required": ["term", "def"] } },
+    "questions": { "type": "array", "items": { "$ref": "#/$defs/question" } }
+  },
+  "$defs": {
+    "source": { "type": "object", "required": ["id", "title", "url"], "properties": { "url": { "type": "string", "pattern": "^https?://" } } },
+    "option": { "type": "object", "required": ["t", "ok", "why"], "properties": { "id": { "type": "string" }, "t": { "type": "string" }, "ok": { "type": "boolean" }, "why": { "type": "string" } } },
+    "question": {
+      "type": "object",
+      "required": ["id", "sub", "comp", "level", "type", "stem", "concept", "pitfall", "sec", "refs", "evidence", "verified"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,60}$" },
+        "level": { "enum": [1, 2, 3, 4] },
+        "type": { "enum": ["single", "tf", "multi", "numeric", "order", "match", "open"] },
+        "options": { "type": "array", "items": { "$ref": "#/$defs/option" } },
+        "evidence": { "enum": ["requisito", "funcion", "complementario", "institucional", "hipotesis"] },
+        "verified": { "enum": ["exec", "doc", "razonado"] },
+        "review": { "enum": ["exec", "doc", "razonado"] }
+      }
+    }
+  }
+}

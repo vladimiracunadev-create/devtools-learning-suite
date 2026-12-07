@@ -43,6 +43,8 @@ jobs:
           PhpMigrator: 'apps/PhpMigrator/**'
           SqlViewer: 'apps/SqlViewer/**'
           SystemArchitectStudio: 'apps/SystemArchitectStudio/**'
+          TechnicalAssessmentTrainer: 'apps/TechnicalAssessmentTrainer/**'
+          PythonEval3000: 'apps/PythonEval3000/**'
           YmlGenerator: 'apps/YmlGenerator/**'
 
   lint-docs:
@@ -210,6 +212,19 @@ jobs:
     - name: Pruebas de System Architect Studio
       working-directory: apps/SystemArchitectStudio
       run: node --test tests/*.test.mjs
+
+  test-assessment-trainer:
+    needs: [changes]
+    # Incluye PythonEval3000 porque el adaptador lee su dataset
+    if: contains(needs.changes.outputs.apps, 'TechnicalAssessmentTrainer') || contains(needs.changes.outputs.apps, 'PythonEval3000')
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - name: Pruebas y validacion del banco
+      working-directory: apps/TechnicalAssessmentTrainer
+      run: |
+        node --test tests/*.test.mjs
+        node scripts/validate-bank.mjs
 
   # Valida en cada PR que la imagen de produccion construya (sin publicarla)
   verify-docker:

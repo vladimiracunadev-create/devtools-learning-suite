@@ -43,3 +43,15 @@ def get_resource_manifests() -> str:
     if not output:
         return "No manifests found."
     return "\n".join(output)
+
+def get_resource_assessment_catalog() -> str:
+    """Catalogo publico del entrenador: perfiles, areas y conteos. Nunca datos del navegador."""
+    data_dir = REPO_ROOT / "apps" / "TechnicalAssessmentTrainer" / "data"
+    profiles = data_dir / "profiles.json"
+    index = data_dir / "questions" / "index.json"
+    if not profiles.exists() or not index.exists():
+        return "Technical Assessment Trainer no esta disponible."
+    return (
+        f"--- profiles.json ---\n{profiles.read_text(encoding='utf-8')}\n"
+        f"--- index.json ---\n{index.read_text(encoding='utf-8')}"
+    )

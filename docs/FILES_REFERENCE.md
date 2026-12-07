@@ -494,6 +494,7 @@ Cada subdirectorio dentro de `apps/` es una **micro-aplicacion independiente** c
 | `PhpMigrator/`     | PHP        | Guia de migracion de PHP 5.x a 8.x con deteccion de obsoletos.  |
 | `PythonEval3000/`  | JS         | Evaluador y explorador de 3000 preguntas de Python y Data Science. |
 | `SqlViewer/`       | PHP        | Inspector de bases de datos desde el navegador.                  |
+| `TechnicalAssessmentTrainer/` | JS | Preparacion y evaluacion profesional con simulaciones cronometradas. |
 | `YmlGenerator/`    | JS         | Generador visual de YAML para Docker y Kubernetes.               |
 
 ---
@@ -515,7 +516,7 @@ Microsistemas/
 │   ├── 🔴 Config.php         ← Singleton de configuracion
 │   └── 🔴 Database.php       ← Singleton de conexion a BD
 │
-├── apps/                      ← 13 micro-aplicaciones
+├── apps/                      ← 14 micro-aplicaciones
 │   ├── AwsGenerator/
 │   ├── CapacitySim/
 │   ├── CicdLibrary/
@@ -527,6 +528,7 @@ Microsistemas/
 │   ├── PhpMigrator/
 │   ├── PythonEval3000/
 │   ├── SqlViewer/
+│   ├── TechnicalAssessmentTrainer/
 │   └── YmlGenerator/
 │
 ├── scripts/                   ← Automatizacion

@@ -1,0 +1,1461 @@
+{
+ "schemaVersion": 1,
+ "area": "analitica",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "ga4-eventos",
+   "title": "Events and key events",
+   "url": "https://support.google.com/analytics/answer/13965727"
+  },
+  {
+   "id": "ga4-utm",
+   "title": "[GA4] URL builders: collect campaign data with custom URLs",
+   "url": "https://support.google.com/analytics/answer/10917952"
+  },
+  {
+   "id": "ga4-ua",
+   "title": "Universal Analytics versus Google Analytics 4 data",
+   "url": "https://support.google.com/analytics/answer/9964640"
+  },
+  {
+   "id": "ga4-recomendados",
+   "title": "Recommended events (GA4)",
+   "url": "https://developers.google.com/analytics/devguides/collection/ga4/reference/events"
+  },
+  {
+   "id": "ga4-embudo",
+   "title": "[GA4] Funnel exploration",
+   "url": "https://support.google.com/analytics/answer/9327974"
+  },
+  {
+   "id": "gtm-intro",
+   "title": "Tag Manager overview",
+   "url": "https://support.google.com/tagmanager/answer/6102821"
+  },
+  {
+   "id": "gtm-datalayer",
+   "title": "The data layer (Tag Platform)",
+   "url": "https://developers.google.com/tag-platform/tag-manager/datalayer"
+  },
+  {
+   "id": "data-studio-nombre",
+   "title": "Looker Studio is Data Studio (Google Cloud, 10-04-2026)",
+   "url": "https://cloud.google.com/blog/products/data-analytics/looker-studio-is-data-studio"
+  },
+  {
+   "id": "ga4-mejorada",
+   "title": "[GA4] Enhanced measurement events",
+   "url": "https://support.google.com/analytics/answer/9216061"
+  },
+  {
+   "id": "ga4-retencion",
+   "title": "[GA4] Data retention",
+   "url": "https://support.google.com/analytics/answer/7667196"
+  },
+  {
+   "id": "ga4-sesiones",
+   "title": "[GA4] About Analytics sessions",
+   "url": "https://support.google.com/analytics/answer/9191807"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Evento",
+   "def": "Registro de una interacción o suceso medido en GA4."
+  },
+  {
+   "term": "Evento clave",
+   "def": "Evento marcado en GA4 como especialmente importante para la organización."
+  },
+  {
+   "term": "Conversión",
+   "def": "Acción creada a partir de un evento para medir y optimizar publicidad, de forma consistente con Google Ads."
+  },
+  {
+   "term": "UTM",
+   "def": "Parámetros añadidos a una URL para identificar la campaña que originó la visita."
+  },
+  {
+   "term": "Capa de datos",
+   "def": "Objeto JavaScript (dataLayer) con el que el sitio entrega información a Tag Manager."
+  },
+  {
+   "term": "Data Studio",
+   "def": "Herramienta de informes de Google; se llamó Looker Studio entre 2022 y abril de 2026."
+  }
+ ],
+ "questions": [
+  {
+   "id": "analitica-001",
+   "sub": "GA4",
+   "comp": "Distinguir el modelo de datos de GA4 y de Universal Analytics",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Cuál es la diferencia central entre el modelo de medición de Google Analytics 4 (GA4) y el de Universal Analytics (UA)?",
+   "options": [
+    {
+     "t": "GA4 mide todo como eventos con parámetros; UA se organizaba en sesiones con distintos tipos de hit",
+     "ok": true,
+     "why": "En GA4 una página vista es el evento page_view; UA separaba páginas vistas, eventos y transacciones como tipos de hit."
+    },
+    {
+     "t": "GA4 solo mide páginas vistas; UA medía eventos, transacciones y también interacciones sociales",
+     "ok": false,
+     "why": "Es al revés en lo esencial: GA4 está centrado en eventos."
+    },
+    {
+     "t": "GA4 agrupa todo en sesiones sin eventos; UA registraba cada interacción como evento independiente",
+     "ok": false,
+     "why": "Invierte los modelos."
+    },
+    {
+     "t": "GA4 y UA usan el mismo modelo; la diferencia se limita al diseño de la interfaz de informes",
+     "ok": false,
+     "why": "El modelo de datos cambió, no solo la interfaz."
+    }
+   ],
+   "concept": "GA4 usa un modelo basado en eventos y parámetros para web y apps.",
+   "pitfall": "Comparar cifras de UA y GA4 como si se calcularan igual.",
+   "sec": 35,
+   "refs": [
+    "ga4-ua"
+   ],
+   "tags": [
+    "ga4"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-002",
+   "sub": "Universal Analytics",
+   "comp": "Reconocer el estado de Universal Analytics",
+   "level": 1,
+   "type": "tf",
+   "stem": "Una propiedad estándar de Universal Analytics sigue procesando visitas nuevas, por lo que se puede usar en paralelo con GA4 para un sitio que se lanza hoy.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "Las propiedades estándar de UA dejaron de procesar datos nuevos en julio de 2023."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: UA estándar dejó de procesar hits en julio de 2023; un sitio nuevo se mide con GA4."
+    }
+   ],
+   "concept": "Universal Analytics está descontinuado.",
+   "pitfall": "Seguir instalando identificadores UA- creyendo que registran datos.",
+   "sec": 35,
+   "refs": [
+    "ga4-ua"
+   ],
+   "tags": [
+    "universal analytics"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-003",
+   "sub": "Eventos clave",
+   "comp": "Marcar acciones importantes en GA4",
+   "level": 1,
+   "type": "single",
+   "stem": "El departamento quiere que cada envío del formulario de contacto aparezca en GA4 como una acción importante para la organización. ¿Qué corresponde hacer?",
+   "options": [
+    {
+     "t": "Activar la medición mejorada, que marca todo formulario como evento clave",
+     "ok": false,
+     "why": "La medición mejorada recopila eventos, pero no decide cuáles son clave para la organización."
+    },
+    {
+     "t": "Registrar el envío como evento y marcar ese evento como evento clave",
+     "ok": true,
+     "why": "Cualquier evento recopilado puede marcarse como evento clave."
+    },
+    {
+     "t": "Agregar parámetros UTM al botón que envía el formulario de contacto",
+     "ok": false,
+     "why": "Las UTM identifican campañas de llegada, no acciones dentro del sitio."
+    },
+    {
+     "t": "Crear una vista filtrada con un objetivo de destino para el formulario",
+     "ok": false,
+     "why": "Vistas y objetivos pertenecen a Universal Analytics."
+    }
+   ],
+   "concept": "Un evento clave es un evento que señala una acción especialmente importante.",
+   "pitfall": "Buscar \"Objetivos\" en GA4 como en UA.",
+   "sec": 35,
+   "refs": [
+    "ga4-eventos"
+   ],
+   "tags": [
+    "eventos clave"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "analitica-004",
+   "sub": "Eventos clave",
+   "comp": "Diferenciar evento clave y conversión",
+   "level": 2,
+   "type": "single",
+   "stem": "En la terminología vigente, ¿qué relación hay entre \"evento clave\" en GA4 y \"conversión\"?",
+   "options": [
+    {
+     "t": "El evento clave mide la acción en Analytics; la conversión se crea desde un evento para usarla en publicidad",
+     "ok": true,
+     "why": "La conversión permite contar la acción de forma consistente entre Analytics y Google Ads."
+    },
+    {
+     "t": "El evento clave solo existe en Universal Analytics y la conversión lo reemplazó en GA4",
+     "ok": false,
+     "why": "Los eventos clave son un concepto de GA4."
+    },
+    {
+     "t": "Son dos nombres para un mismo objeto y Google Ads lo crea sin intervención del usuario",
+     "ok": false,
+     "why": "Son conceptos distintos y no se crean solos."
+    },
+    {
+     "t": "La conversión es el dato bruto y el evento clave es su copia exclusiva para campañas pagadas",
+     "ok": false,
+     "why": "Invierte los roles."
+    }
+   ],
+   "concept": "GA4 renombró en 2024 sus \"conversiones\" a \"eventos clave\".",
+   "pitfall": "Usar ambos términos como sinónimos al informar.",
+   "sec": 50,
+   "refs": [
+    "ga4-eventos"
+   ],
+   "tags": [
+    "eventos clave"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "analitica-005",
+   "sub": "Eventos",
+   "comp": "Nombrar eventos con criterio",
+   "level": 2,
+   "type": "single",
+   "stem": "Se quiere medir las descargas de comunicados en PDF. La medición mejorada ya está activa. ¿Qué conviene revisar primero?",
+   "options": [
+    {
+     "t": "Reemplazar la medición mejorada por una vista de Universal Analytics",
+     "ok": false,
+     "why": "UA ya no procesa datos."
+    },
+    {
+     "t": "Crear un evento distinto por cada PDF publicado en el sitio",
+     "ok": false,
+     "why": "Multiplica nombres de eventos; el archivo se distingue con parámetros."
+    },
+    {
+     "t": "Si el evento automático file_download ya registra esos archivos",
+     "ok": true,
+     "why": "La medición mejorada incluye descargas de archivos con extensiones comunes como PDF; así se evita duplicar."
+    },
+    {
+     "t": "Contar las páginas vistas del PDF con el script de GA4 dentro del archivo",
+     "ok": false,
+     "why": "Un PDF no ejecuta la etiqueta de GA4."
+    }
+   ],
+   "concept": "Antes de crear un evento, revisar los automáticos, de medición mejorada y recomendados.",
+   "pitfall": "Duplicar el conteo con un evento propio y el automático.",
+   "sec": 50,
+   "refs": [
+    "ga4-recomendados"
+   ],
+   "tags": [
+    "eventos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-006",
+   "sub": "Eventos",
+   "comp": "Distinguir buenas prácticas de datos en GA4",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Cuáles de estas prácticas son adecuadas al instrumentar eventos en GA4? Marca todas las correctas.",
+   "options": [
+    {
+     "t": "Incluir el RUT en el nombre del evento para segmentar mejor",
+     "ok": false,
+     "why": "Es un dato personal y además genera nombres ilimitados."
+    },
+    {
+     "t": "Preferir un evento recomendado cuando describe la acción",
+     "ok": true,
+     "why": "Habilita informes y funciones previstas para ese nombre."
+    },
+    {
+     "t": "Usar nombres consistentes en minúsculas con guion bajo",
+     "ok": true,
+     "why": "Los nombres distinguen mayúsculas; la convención evita duplicados."
+    },
+    {
+     "t": "Enviar el correo del usuario como parámetro para identificarlo",
+     "ok": false,
+     "why": "Las políticas de Google Analytics prohíben enviar información que identifique personalmente."
+    },
+    {
+     "t": "Describir variantes con parámetros en lugar de crear muchos nombres",
+     "ok": true,
+     "why": "Ejemplo: un evento con el parámetro del formulario."
+    }
+   ],
+   "concept": "Un buen plan de medición define nombres, parámetros y propósito.",
+   "pitfall": "Registrar datos personales en parámetros o URL.",
+   "sec": 50,
+   "refs": [
+    "ga4-recomendados"
+   ],
+   "tags": [
+    "eventos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-007",
+   "sub": "UTM",
+   "comp": "Etiquetar una campaña correctamente",
+   "level": 1,
+   "type": "single",
+   "stem": "En el boletín mensual por correo se enlaza una noticia. ¿Qué combinación de parámetros UTM está mejor construida?",
+   "options": [
+    {
+     "t": "utm_source=admision_2027&utm_medium=noticia&utm_campaign=email",
+     "ok": false,
+     "why": "Usa la campaña como origen y el canal como campaña."
+    },
+    {
+     "t": "utm_term=boletin&utm_content=email&utm_id=admision_2027",
+     "ok": false,
+     "why": "term es para palabra clave pagada y content para variantes; faltan source y medium."
+    },
+    {
+     "t": "utm_source=boletin&utm_medium=email&utm_campaign=admision_2027",
+     "ok": true,
+     "why": "source indica el origen, medium el canal y campaign la iniciativa."
+    },
+    {
+     "t": "utm_source=email&utm_medium=boletin&utm_campaign=admision_2027",
+     "ok": false,
+     "why": "Intercambia origen y medio, lo que afecta la clasificación por canal."
+    }
+   ],
+   "concept": "utm_source, utm_medium y utm_campaign describen de dónde, por qué canal y para qué.",
+   "pitfall": "Intercambiar source y medium.",
+   "sec": 35,
+   "refs": [
+    "ga4-utm"
+   ],
+   "tags": [
+    "utm"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "analitica-008",
+   "sub": "UTM",
+   "comp": "Evitar fragmentación y atribución errónea",
+   "level": 3,
+   "type": "single",
+   "stem": "Un informe muestra \"Facebook\" y \"facebook\" como orígenes separados y, además, visitas internas atribuidas a una campaña llamada \"banner_portada\". ¿Qué reglas lo corrigen?",
+   "options": [
+    {
+     "t": "Eliminar utm_source de las campañas externas y conservarlo en los enlaces internos",
+     "ok": false,
+     "why": "Es justo lo contrario de lo necesario."
+    },
+    {
+     "t": "Normalizar los valores en minúsculas y no usar UTM en enlaces internos del propio sitio",
+     "ok": true,
+     "why": "Los valores distinguen mayúsculas; las UTM internas sobrescriben el origen real de la visita."
+    },
+    {
+     "t": "Crear una propiedad GA4 distinta por cada variante de escritura del origen",
+     "ok": false,
+     "why": "Fragmenta aún más los datos."
+    },
+    {
+     "t": "Escribir los valores con mayúscula inicial y poner UTM en todos los enlaces internos",
+     "ok": false,
+     "why": "Las UTM internas distorsionan la atribución."
+    }
+   ],
+   "concept": "Las UTM se reservan para tráfico que llega desde fuera y siguen una convención.",
+   "pitfall": "Medir clics de un banner interno con UTM en vez de con un evento.",
+   "sec": 70,
+   "refs": [
+    "ga4-utm"
+   ],
+   "tags": [
+    "utm"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-009",
+   "sub": "Métricas",
+   "comp": "Calcular una tasa de conversión",
+   "level": 1,
+   "type": "numeric",
+   "stem": "Una landing registró 2.400 sesiones y 84 de ellas incluyeron el envío del formulario. ¿Cuál es la tasa de eventos clave por sesión, en porcentaje?",
+   "answer": 3.5,
+   "tol": 0.01,
+   "why": "Tasa = sesiones con evento clave / sesiones totales x 100 = 84 / 2400 x 100 = 3,5 %.",
+   "concept": "La tasa por sesión relaciona sesiones que lograron la acción con el total.",
+   "pitfall": "Dividir por usuarios cuando se pide por sesión.",
+   "sec": 35,
+   "refs": [],
+   "tags": [
+    "métricas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "analitica-010",
+   "sub": "Métricas",
+   "comp": "Interpretar la tasa de interacción",
+   "level": 2,
+   "type": "single",
+   "stem": "En GA4, ¿qué representa el porcentaje de rebote?",
+   "options": [
+    {
+     "t": "El porcentaje de sesiones que no fueron sesiones con interacción",
+     "ok": true,
+     "why": "Es el complemento de la tasa de interacción."
+    },
+    {
+     "t": "El porcentaje de sesiones con una sola página, sin importar su duración",
+     "ok": false,
+     "why": "Esa es la idea de rebote en Universal Analytics."
+    },
+    {
+     "t": "El porcentaje de usuarios nuevos que no volvieron al sitio en un mes",
+     "ok": false,
+     "why": "Eso se relaciona con retención."
+    },
+    {
+     "t": "El porcentaje de correos de campaña que no llegaron a su destinatario",
+     "ok": false,
+     "why": "Eso es rebote de correo, otra métrica."
+    }
+   ],
+   "concept": "Sesión con interacción: dura más de 10 s, tiene un evento clave o al menos 2 vistas de página o pantalla.",
+   "pitfall": "Comparar el rebote de GA4 con el de UA como equivalentes.",
+   "sec": 50,
+   "refs": [
+    "ga4-ua"
+   ],
+   "tags": [
+    "métricas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-011",
+   "sub": "Embudos",
+   "comp": "Detectar el punto de abandono",
+   "level": 2,
+   "type": "single",
+   "stem": "Un embudo de inscripción muestra: ver página 1.000, iniciar formulario 600, completar datos 480, enviar 120. ¿Dónde se produce la mayor pérdida relativa entre pasos consecutivos?",
+   "options": [
+    {
+     "t": "Entre iniciar formulario y completar datos",
+     "ok": false,
+     "why": "Se pierde 20 % (120 de 600)."
+    },
+    {
+     "t": "Entre ver página e iniciar formulario",
+     "ok": false,
+     "why": "Se pierde 40 % (400 de 1.000), aunque en personas es la mayor cifra."
+    },
+    {
+     "t": "La pérdida es igual en las tres transiciones",
+     "ok": false,
+     "why": "Las pérdidas son 40 %, 20 % y 75 %."
+    },
+    {
+     "t": "Entre completar datos y enviar",
+     "ok": true,
+     "why": "Se pierde 75 % (360 de 480)."
+    }
+   ],
+   "concept": "La pérdida relativa se calcula sobre quienes llegaron al paso anterior.",
+   "pitfall": "Mirar solo la cantidad absoluta.",
+   "sec": 50,
+   "refs": [
+    "ga4-embudo"
+   ],
+   "tags": [
+    "embudos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "analitica-012",
+   "sub": "Embudos",
+   "comp": "Elegir la herramienta de análisis de embudo",
+   "level": 3,
+   "type": "single",
+   "stem": "En GA4 se necesita un embudo personalizado, con pasos definidos por eventos y la opción de que sea abierto o cerrado. ¿Dónde se construye?",
+   "options": [
+    {
+     "t": "En Explorar, con la técnica de exploración de embudo",
+     "ok": true,
+     "why": "Permite definir pasos y elegir embudo abierto o cerrado."
+    },
+    {
+     "t": "En Tiempo real, ordenando los eventos por su hora de llegada",
+     "ok": false,
+     "why": "Tiempo real muestra actividad reciente, no embudos configurables."
+    },
+    {
+     "t": "En Tag Manager, encadenando activadores dentro del contenedor",
+     "ok": false,
+     "why": "GTM dispara etiquetas; no analiza embudos."
+    },
+    {
+     "t": "En Administrar, creando una vista con objetivos de varios pasos",
+     "ok": false,
+     "why": "Corresponde a la lógica de Universal Analytics."
+    }
+   ],
+   "concept": "En un embudo cerrado se debe entrar por el primer paso; en uno abierto se puede entrar en cualquiera.",
+   "pitfall": "Interpretar un embudo abierto como si fuera cerrado.",
+   "sec": 70,
+   "refs": [
+    "ga4-embudo"
+   ],
+   "tags": [
+    "embudos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-013",
+   "sub": "Tag Manager",
+   "comp": "Reconocer los componentes de Tag Manager",
+   "level": 1,
+   "type": "match",
+   "stem": "Relaciona cada componente de Google Tag Manager con su función.",
+   "pairs": [
+    [
+     "Etiqueta",
+     "Código o configuración que envía datos a una herramienta"
+    ],
+    [
+     "Activador",
+     "Condición que decide cuándo se dispara"
+    ],
+    [
+     "Variable",
+     "Valor reutilizable, como la URL o el texto del clic"
+    ],
+    [
+     "Contenedor",
+     "Conjunto publicado que se instala en el sitio"
+    ]
+   ],
+   "why": "La etiqueta hace, el activador decide cuándo, la variable aporta valores y el contenedor reúne todo.",
+   "concept": "Tag Manager administra etiquetas sin editar el código del sitio en cada cambio.",
+   "pitfall": "Creer que una etiqueta se ejecuta sin activador.",
+   "sec": 35,
+   "refs": [
+    "gtm-intro"
+   ],
+   "tags": [
+    "tag manager"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-014",
+   "sub": "Tag Manager",
+   "comp": "Publicar cambios de medición de forma segura",
+   "level": 2,
+   "type": "order",
+   "stem": "Ordena los pasos para incorporar un nuevo evento mediante Google Tag Manager.",
+   "items": [
+    "Definir qué acción se medirá y con qué nombre y parámetros",
+    "Configurar la etiqueta y su activador en el contenedor",
+    "Probar en modo de vista previa y comprobar la llegada en DebugView",
+    "Publicar una versión del contenedor con una descripción"
+   ],
+   "why": "Primero se planifica, luego se configura, se valida y recién después se publica.",
+   "concept": "La vista previa permite depurar sin afectar a los visitantes.",
+   "pitfall": "Publicar sin probar y descubrir eventos duplicados en los informes.",
+   "sec": 50,
+   "refs": [
+    "gtm-intro"
+   ],
+   "tags": [
+    "tag manager"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-015",
+   "sub": "Tag Manager",
+   "comp": "Usar la capa de datos",
+   "level": 3,
+   "type": "single",
+   "stem": "El sitio envía un formulario por AJAX, sin recargar la página. Se quiere disparar la medición solo cuando el servidor confirma el éxito. ¿Qué solución es más robusta?",
+   "code": {
+    "lang": "javascript",
+    "text": "window.dataLayer = window.dataLayer || [];\n// ejecutar solo cuando el servidor responde con éxito\nwindow.dataLayer.push({ event: 'formulario_enviado', formulario: 'contacto' });"
+   },
+   "options": [
+    {
+     "t": "Hacer dataLayer.push de un evento tras la confirmación y usar un activador de evento personalizado",
+     "ok": true,
+     "why": "El disparo depende del éxito real, no del clic ni del diseño de la página."
+    },
+    {
+     "t": "Poner un temporizador de diez segundos después de que se abra el formulario",
+     "ok": false,
+     "why": "El tiempo no demuestra que se haya enviado."
+    },
+    {
+     "t": "Usar un activador de vista de página sobre la URL actual del formulario de contacto",
+     "ok": false,
+     "why": "No hay página nueva y se contarían visitas, no envíos."
+    },
+    {
+     "t": "Usar un activador de clic sobre el botón Enviar, sin esperar la respuesta del servidor",
+     "ok": false,
+     "why": "Contaría intentos fallidos o inválidos."
+    }
+   ],
+   "concept": "El código del sitio comunica sucesos a GTM mediante la capa de datos.",
+   "pitfall": "Confundir clic en el botón con envío exitoso.",
+   "example": "El activador de evento personalizado usa el nombre formulario_enviado.",
+   "sec": 70,
+   "refs": [
+    "gtm-datalayer"
+   ],
+   "tags": [
+    "tag manager"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-016",
+   "sub": "Tag Manager",
+   "comp": "Evitar doble medición",
+   "level": 3,
+   "type": "single",
+   "stem": "Tras instalar Tag Manager con una etiqueta de GA4, las páginas vistas se duplicaron. El sitio ya tenía el código gtag.js de la misma propiedad en la plantilla. ¿Cuál es la corrección adecuada?",
+   "options": [
+    {
+     "t": "Dejar una sola implementación de la etiqueta de Google para esa propiedad",
+     "ok": true,
+     "why": "Dos instalaciones envían cada vista dos veces."
+    },
+    {
+     "t": "Dividir por dos las cifras en los informes a partir de la fecha de instalación",
+     "ok": false,
+     "why": "Oculta el error y no sirve para todos los eventos."
+    },
+    {
+     "t": "Cambiar la zona horaria de la propiedad para separar ambos registros",
+     "ok": false,
+     "why": "La zona horaria no afecta la duplicación."
+    },
+    {
+     "t": "Crear un segundo flujo de datos y mantener ambas instalaciones activas",
+     "ok": false,
+     "why": "Reparte o duplica datos sin resolver la causa."
+    }
+   ],
+   "concept": "Cada interacción debe medirse por una única vía.",
+   "pitfall": "Agregar GTM sin retirar el código anterior.",
+   "sec": 70,
+   "refs": [
+    "gtm-intro"
+   ],
+   "tags": [
+    "tag manager"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-017",
+   "sub": "Data Studio",
+   "comp": "Conocer el nombre vigente de la herramienta de informes",
+   "level": 1,
+   "type": "single",
+   "stem": "La convocatoria menciona \"Looker Studio\". ¿Cuál es la situación vigente de ese producto de Google?",
+   "options": [
+    {
+     "t": "Conserva el nombre Looker Studio y Data Studio es solo la denominación usada antes del año 2020",
+     "ok": false,
+     "why": "El nombre actual es nuevamente Data Studio."
+    },
+    {
+     "t": "En abril de 2026 volvió a llamarse Data Studio; los informes existentes se traspasaron sin acciones del usuario",
+     "ok": true,
+     "why": "Google Cloud anunció el cambio el 10 de abril de 2026."
+    },
+    {
+     "t": "En abril de 2026 pasó a llamarse Looker y la versión gratuita se retiró en favor de la licencia empresarial",
+     "ok": false,
+     "why": "Looker es una plataforma distinta y la edición gratuita continúa."
+    },
+    {
+     "t": "En abril de 2026 se fusionó con Google Analytics y los informes existentes se deben rehacer en Explorar",
+     "ok": false,
+     "why": "No hubo fusión y no es necesario rehacerlos."
+    }
+   ],
+   "concept": "Data Studio (ex Looker Studio) se complementa con Looker, la plataforma de BI empresarial.",
+   "pitfall": "Confundir Data Studio con Looker.",
+   "example": "En una entrevista: \"Looker Studio, que desde abril de 2026 vuelve a llamarse Data Studio\".",
+   "sec": 35,
+   "refs": [
+    "data-studio-nombre"
+   ],
+   "tags": [
+    "data studio"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "analitica-018",
+   "sub": "Data Studio",
+   "comp": "Diseñar un tablero útil",
+   "level": 3,
+   "type": "single",
+   "stem": "La jefatura pide en Data Studio (ex Looker Studio) un tablero mensual sobre el desempeño de las noticias. ¿Qué enfoque es el más adecuado?",
+   "options": [
+    {
+     "t": "Mostrar solo el total histórico de usuarios, sin filtros ni rango de fechas seleccionable",
+     "ok": false,
+     "why": "Un acumulado no permite evaluar el mes."
+    },
+    {
+     "t": "Partir de las preguntas a responder y mostrar pocas métricas con comparación del período anterior",
+     "ok": true,
+     "why": "Un tablero útil apoya decisiones y entrega contexto."
+    },
+    {
+     "t": "Incluir todas las métricas disponibles en GA4 para que cada lector elija las que le sirvan",
+     "ok": false,
+     "why": "La saturación dificulta decidir."
+    },
+    {
+     "t": "Exportar capturas de los informes de GA4 y pegarlas en un documento cada fin de mes",
+     "ok": false,
+     "why": "Pierde actualización e interactividad."
+    }
+   ],
+   "concept": "Un tablero conecta objetivos, métricas, dimensiones y comparación temporal.",
+   "pitfall": "Priorizar la cantidad de gráficos sobre la pregunta.",
+   "sec": 70,
+   "refs": [],
+   "tags": [
+    "data studio"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-019",
+   "sub": "Medición mejorada",
+   "comp": "Interpretar el evento de desplazamiento",
+   "level": 2,
+   "type": "single",
+   "stem": "Con la medición mejorada de GA4, ¿cuándo se registra el evento scroll?",
+   "options": [
+    {
+     "t": "Cuando la página permanece abierta más de treinta segundos seguidos",
+     "ok": false,
+     "why": "El evento no depende del tiempo."
+    },
+    {
+     "t": "La primera vez que se ve el 90 % del alto de la página",
+     "ok": true,
+     "why": "El umbral predefinido es 90 % de profundidad vertical."
+    },
+    {
+     "t": "Al llegar al 25 %, 50 %, 75 % y 100 % del alto de cada página visitada",
+     "ok": false,
+     "why": "Esos umbrales requieren una configuración propia, por ejemplo en Tag Manager."
+    },
+    {
+     "t": "Cada vez que la persona mueve la rueda del mouse o desliza el dedo",
+     "ok": false,
+     "why": "No registra cada movimiento."
+    }
+   ],
+   "concept": "La medición mejorada recopila interacciones comunes sin código adicional.",
+   "pitfall": "Leer scroll como lectura completa del contenido.",
+   "sec": 50,
+   "refs": [
+    "ga4-mejorada"
+   ],
+   "tags": [
+    "medición mejorada"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "analitica-020",
+   "sub": "Medición mejorada",
+   "comp": "Medir el buscador interno",
+   "level": 3,
+   "type": "single",
+   "stem": "El buscador del sitio genera URL como /resultados?texto=becas y GA4 no registra los términos. ¿Qué corresponde configurar?",
+   "options": [
+    {
+     "t": "Agregar \"texto\" a los parámetros de búsqueda en la medición mejorada",
+     "ok": true,
+     "why": "Por defecto se revisan q, s, search, query y keyword."
+    },
+    {
+     "t": "Marcar page_view como evento clave para las páginas de resultados",
+     "ok": false,
+     "why": "No captura el término."
+    },
+    {
+     "t": "Bloquear /resultados en robots.txt para que GA4 lea el parámetro",
+     "ok": false,
+     "why": "robots.txt no afecta la etiqueta de Analytics."
+    },
+    {
+     "t": "Agregar utm_term=texto a cada resultado que entrega el buscador del sitio",
+     "ok": false,
+     "why": "Las UTM describen campañas externas."
+    }
+   ],
+   "concept": "view_search_results envía el término en search_term.",
+   "pitfall": "Suponer que cualquier nombre de parámetro se detecta.",
+   "sec": 70,
+   "refs": [
+    "ga4-mejorada"
+   ],
+   "tags": [
+    "medición mejorada"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "analitica-021",
+   "sub": "Medición mejorada",
+   "comp": "Identificar clics salientes",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál de estos clics registra automáticamente la medición mejorada como clic saliente?",
+   "options": [
+    {
+     "t": "Un botón que despliega las preguntas frecuentes en la misma página",
+     "ok": false,
+     "why": "No sale del dominio."
+    },
+    {
+     "t": "Un enlace desde una noticia hacia el sitio de otra organización",
+     "ok": true,
+     "why": "Lleva fuera del dominio actual."
+    },
+    {
+     "t": "Un enlace a un dominio propio configurado en medición entre dominios",
+     "ok": false,
+     "why": "Esos dominios se excluyen."
+    },
+    {
+     "t": "Un enlace desde la portada hacia una noticia del mismo dominio",
+     "ok": false,
+     "why": "Es navegación interna."
+    }
+   ],
+   "concept": "El clic saliente se registra con el evento click.",
+   "pitfall": "Esperar que mida todos los clics de la interfaz.",
+   "sec": 50,
+   "refs": [
+    "ga4-mejorada"
+   ],
+   "tags": [
+    "medición mejorada"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "analitica-022",
+   "sub": "Sesiones",
+   "comp": "Entender el tiempo de espera de sesión",
+   "level": 2,
+   "type": "single",
+   "stem": "Una persona lee una noticia, deja la pestaña sin actividad 45 minutos y luego abre otra. Con la configuración predeterminada de GA4, ¿qué ocurre?",
+   "options": [
+    {
+     "t": "Se crea un usuario nuevo con otro identificador",
+     "ok": false,
+     "why": "La inactividad no cambia el identificador."
+    },
+    {
+     "t": "La segunda página no se registra en la propiedad",
+     "ok": false,
+     "why": "Se registra normalmente."
+    },
+    {
+     "t": "Continúa la misma sesión durante 24 horas",
+     "ok": false,
+     "why": "No existe esa ventana de sesión."
+    },
+    {
+     "t": "Comienza una nueva sesión",
+     "ok": true,
+     "why": "El tiempo de inactividad predeterminado es de 30 minutos."
+    }
+   ],
+   "concept": "El tiempo de espera se puede ajustar en el flujo de datos web.",
+   "pitfall": "Confundir sesiones con usuarios.",
+   "sec": 50,
+   "refs": [
+    "ga4-sesiones"
+   ],
+   "tags": [
+    "sesiones"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "analitica-023",
+   "sub": "Retención",
+   "comp": "Reconocer el efecto de la retención de datos",
+   "level": 4,
+   "type": "single",
+   "stem": "En una propiedad GA4 estándar con retención de 2 meses, se quiere comparar un embudo de Explorar con el mismo mes del año anterior. ¿Qué ocurre?",
+   "options": [
+    {
+     "t": "La retención solo rige para Google Ads y no para las exploraciones",
+     "ok": false,
+     "why": "Rige para las exploraciones."
+    },
+    {
+     "t": "Basta subir a 14 meses para recuperar el detalle que ya fue eliminado",
+     "ok": false,
+     "why": "Lo ya borrado no vuelve."
+    },
+    {
+     "t": "Se eliminan además todos los informes estándar agregados que superen los dos meses de antigüedad",
+     "ok": false,
+     "why": "Los informes agregados estándar no se ven afectados."
+    },
+    {
+     "t": "Explorar no dispondrá de ese detalle, aunque los informes estándar agregados no se limitan",
+     "ok": true,
+     "why": "La retención afecta a exploraciones y embudos."
+    }
+   ],
+   "concept": "En propiedades estándar las opciones son 2 o 14 meses.",
+   "pitfall": "Descubrir la configuración cuando ya se necesitan los datos.",
+   "sec": 90,
+   "refs": [
+    "ga4-retencion"
+   ],
+   "tags": [
+    "retención"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "analitica-024",
+   "sub": "Depuración",
+   "comp": "Elegir el informe para validar en vivo",
+   "level": 2,
+   "type": "single",
+   "stem": "Se está probando un evento nuevo desde el propio teléfono y se quiere ver cada evento con sus parámetros a medida que llega. ¿Qué vista de GA4 conviene?",
+   "options": [
+    {
+     "t": "DebugView",
+     "ok": true,
+     "why": "Muestra la secuencia de eventos de un dispositivo en modo de depuración."
+    },
+    {
+     "t": "Informe de datos demográficos",
+     "ok": false,
+     "why": "Describe características agregadas."
+    },
+    {
+     "t": "Exploración de cohortes",
+     "ok": false,
+     "why": "Analiza retención de grupos."
+    },
+    {
+     "t": "Informe de adquisición de tráfico",
+     "ok": false,
+     "why": "Resume canales y tarda en procesar."
+    }
+   ],
+   "concept": "La depuración valida la implementación antes de confiar en los informes.",
+   "pitfall": "Concluir que no funciona porque el informe estándar aún no lo muestra.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "depuración"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-025",
+   "sub": "Dimensiones",
+   "comp": "Distinguir dimensión y métrica",
+   "level": 1,
+   "type": "single",
+   "stem": "En un informe que muestra \"usuarios por ciudad\", ¿qué es cada elemento?",
+   "options": [
+    {
+     "t": "Ambos son métricas porque aparecen en la misma tabla",
+     "ok": false,
+     "why": "Ciudad es un atributo, no una cantidad."
+    },
+    {
+     "t": "Ambos son dimensiones porque describen a las visitas",
+     "ok": false,
+     "why": "Usuarios es un conteo."
+    },
+    {
+     "t": "Ciudad es la dimensión y usuarios es la métrica",
+     "ok": true,
+     "why": "La dimensión describe y la métrica cuantifica."
+    },
+    {
+     "t": "Ciudad es la métrica y usuarios es la dimensión",
+     "ok": false,
+     "why": "Está invertido."
+    }
+   ],
+   "concept": "Dimensiones agrupan; métricas miden.",
+   "pitfall": "Sumar valores de dimensiones.",
+   "sec": 35,
+   "refs": [],
+   "tags": [
+    "dimensiones"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-026",
+   "sub": "Dimensiones",
+   "comp": "Hacer reportables los parámetros propios",
+   "level": 3,
+   "type": "single",
+   "stem": "Un evento envía el parámetro \"facultad\", pero ese dato no se puede elegir en los informes de GA4. ¿Qué falta?",
+   "options": [
+    {
+     "t": "Marcar el evento correspondiente como evento clave",
+     "ok": false,
+     "why": "No expone el parámetro como dimensión."
+    },
+    {
+     "t": "Registrarlo como dimensión personalizada",
+     "ok": true,
+     "why": "Así queda disponible en informes y exploraciones desde que se procesa."
+    },
+    {
+     "t": "Agregar el parámetro como utm_content en la URL",
+     "ok": false,
+     "why": "Es para variantes de campaña."
+    },
+    {
+     "t": "Crear un flujo de datos distinto para cada facultad",
+     "ok": false,
+     "why": "Fragmenta la medición."
+    }
+   ],
+   "concept": "Los parámetros propios se registran como definiciones personalizadas.",
+   "pitfall": "Esperar que el registro sea retroactivo sin límite.",
+   "sec": 70,
+   "refs": [
+    "ga4-recomendados"
+   ],
+   "tags": [
+    "dimensiones"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-027",
+   "sub": "Filtros",
+   "comp": "Excluir tráfico interno",
+   "level": 3,
+   "type": "single",
+   "stem": "Las visitas del propio equipo editorial distorsionan las cifras de GA4. ¿Cuál es el enfoque adecuado?",
+   "options": [
+    {
+     "t": "Restar manualmente un porcentaje fijo a todas las cifras mensuales",
+     "ok": false,
+     "why": "Es arbitrario."
+    },
+    {
+     "t": "Pedir al equipo que no visite el sitio institucional durante la jornada",
+     "ok": false,
+     "why": "No es viable ni controlable."
+    },
+    {
+     "t": "Bloquear las direcciones IP de la oficina en el archivo robots.txt",
+     "ok": false,
+     "why": "robots.txt no filtra personas ni IP."
+    },
+    {
+     "t": "Definir el tráfico interno y activar un filtro de datos tras probarlo",
+     "ok": true,
+     "why": "El filtro activo excluye datos de forma permanente, por eso se prueba antes."
+    }
+   ],
+   "concept": "Los filtros de datos no son retroactivos.",
+   "pitfall": "Activar el filtro sin probar y perder datos válidos.",
+   "sec": 70,
+   "refs": [],
+   "tags": [
+    "filtros"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-028",
+   "sub": "Privacidad",
+   "comp": "Entender el modo de consentimiento",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué función cumple el modo de consentimiento (Consent Mode) de Google?",
+   "options": [
+    {
+     "t": "Cifrar la base de datos del sitio web institucional",
+     "ok": false,
+     "why": "No tiene relación."
+    },
+    {
+     "t": "Aceptar las cookies en nombre de quienes no responden",
+     "ok": false,
+     "why": "El silencio no se convierte en consentimiento."
+    },
+    {
+     "t": "Mostrar y redactar automáticamente el aviso legal de cookies",
+     "ok": false,
+     "why": "No reemplaza el aviso ni la plataforma de consentimiento."
+    },
+    {
+     "t": "Comunicar a las etiquetas la elección de la persona para que ajusten su comportamiento",
+     "ok": true,
+     "why": "Funciona junto a un aviso o gestor de consentimiento."
+    }
+   ],
+   "concept": "El consentimiento condiciona el uso de almacenamiento de analítica y publicidad.",
+   "pitfall": "Creer que instalarlo basta para cumplir la normativa.",
+   "sec": 70,
+   "refs": [],
+   "tags": [
+    "privacidad"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-029",
+   "sub": "Canales",
+   "comp": "Interpretar el tráfico directo",
+   "level": 2,
+   "type": "single",
+   "stem": "Aumentan las visitas \"Direct\" justo después de enviar un boletín cuyos enlaces no tenían parámetros. ¿Cuál es la explicación más probable?",
+   "options": [
+    {
+     "t": "Las personas escribieron la dirección completa de cada noticia",
+     "ok": false,
+     "why": "Es muy improbable."
+    },
+    {
+     "t": "El boletín generó de inmediato muchos resultados orgánicos nuevos en el buscador",
+     "ok": false,
+     "why": "Un correo no produce tráfico orgánico de inmediato."
+    },
+    {
+     "t": "Parte de los clics del correo llegó sin información de origen",
+     "ok": true,
+     "why": "Sin UTM ni referencia, GA4 puede clasificarlos como directos."
+    },
+    {
+     "t": "GA4 clasifica todo correo electrónico como tráfico de pago",
+     "ok": false,
+     "why": "No existe esa regla."
+    }
+   ],
+   "concept": "\"Direct\" agrupa visitas sin fuente identificable.",
+   "pitfall": "Interpretar todo lo directo como recuerdo de marca.",
+   "sec": 50,
+   "refs": [
+    "ga4-utm"
+   ],
+   "tags": [
+    "canales"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-030",
+   "sub": "Métricas",
+   "comp": "Calcular la tasa de interacción",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Un mes hubo 5.000 sesiones, de las cuales 3.100 fueron con interacción. ¿Cuál es el porcentaje de rebote?",
+   "answer": 38,
+   "tol": 0.01,
+   "why": "Tasa de interacción = 3100 / 5000 = 62 %. Rebote = 100 - 62 = 38 %.",
+   "concept": "En GA4 rebote y tasa de interacción son complementarios.",
+   "pitfall": "Responder 62 % confundiendo ambas métricas.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "métricas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "analitica-031",
+   "sub": "Métricas",
+   "comp": "Calcular variación porcentual",
+   "level": 1,
+   "type": "numeric",
+   "stem": "Los usuarios del sitio pasaron de 8.000 en abril a 9.200 en mayo. ¿Cuál fue la variación porcentual?",
+   "answer": 15,
+   "tol": 0.01,
+   "why": "Variación = (9200 - 8000) / 8000 x 100 = 15 %.",
+   "concept": "La variación se calcula sobre el valor inicial.",
+   "pitfall": "Dividir por el valor final.",
+   "sec": 35,
+   "refs": [],
+   "tags": [
+    "métricas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "analitica-032",
+   "sub": "Análisis",
+   "comp": "Segmentar antes de concluir",
+   "level": 4,
+   "type": "single",
+   "stem": "La tasa de envío del formulario cayó. En escritorio se mantiene en 6 % y en móvil bajó de 4 % a 1 % tras un rediseño. ¿Cuál es el siguiente paso más razonable?",
+   "options": [
+    {
+     "t": "Probar el formulario en móviles y revisar los pasos y errores de ese recorrido",
+     "ok": true,
+     "why": "La caída está localizada y coincide con un cambio."
+    },
+    {
+     "t": "Aumentar la inversión publicitaria para compensar los envíos perdidos",
+     "ok": false,
+     "why": "No corrige el problema."
+    },
+    {
+     "t": "Concluir que el público perdió interés y reducir las publicaciones",
+     "ok": false,
+     "why": "Los datos apuntan a un segmento, no a desinterés general."
+    },
+    {
+     "t": "Eliminar el tráfico móvil de los informes para estabilizar la tasa",
+     "ok": false,
+     "why": "Oculta el problema."
+    }
+   ],
+   "concept": "Segmentar permite localizar causas; la coincidencia temporal se debe verificar.",
+   "pitfall": "Mirar solo el promedio.",
+   "sec": 90,
+   "refs": [],
+   "tags": [
+    "análisis"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-033",
+   "sub": "Data Studio",
+   "comp": "Compartir informes con el alcance correcto",
+   "level": 3,
+   "type": "single",
+   "stem": "En Data Studio, un informe usa una fuente con \"credenciales del propietario\". ¿Qué implica al compartirlo?",
+   "options": [
+    {
+     "t": "Quienes lo ven deben contar con permiso propio sobre cada una de las fuentes de datos usadas",
+     "ok": false,
+     "why": "Eso ocurre con las credenciales del lector."
+    },
+    {
+     "t": "El propietario entrega su contraseña a cada persona invitada",
+     "ok": false,
+     "why": "Nunca se comparte la contraseña."
+    },
+    {
+     "t": "El informe queda convertido en un PDF sin actualización posterior",
+     "ok": false,
+     "why": "Sigue conectado a la fuente."
+    },
+    {
+     "t": "Quienes lo ven consultan los datos con el acceso del propietario de la fuente",
+     "ok": true,
+     "why": "No necesitan acceso propio a los datos subyacentes."
+    }
+   ],
+   "concept": "Las credenciales de datos definen con qué identidad se consulta.",
+   "pitfall": "Publicar un enlace abierto de un informe con datos reservados.",
+   "sec": 70,
+   "refs": [],
+   "tags": [
+    "data studio"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-034",
+   "sub": "Data Studio",
+   "comp": "Combinar fuentes de datos",
+   "level": 3,
+   "type": "single",
+   "stem": "Se quiere mostrar en una misma tabla de Data Studio las sesiones de GA4 y, desde una hoja de cálculo, el responsable editorial de cada URL. ¿Qué función corresponde?",
+   "options": [
+    {
+     "t": "Duplicar la página del informe y superponer visualmente las tablas de ambas fuentes",
+     "ok": false,
+     "why": "No relaciona filas."
+    },
+    {
+     "t": "Aplicar un control de período a ambas fuentes por separado",
+     "ok": false,
+     "why": "Solo filtra fechas."
+    },
+    {
+     "t": "Combinar datos (blend) usando la URL como clave de unión",
+     "ok": true,
+     "why": "Une fuentes mediante un campo común con valores compatibles."
+    },
+    {
+     "t": "Crear un evento clave en GA4 por cada responsable editorial",
+     "ok": false,
+     "why": "Mezcla medición con datos organizativos."
+    }
+   ],
+   "concept": "La clave debe coincidir en formato en ambas fuentes.",
+   "pitfall": "Unir una ruta relativa con una URL completa y obtener filas vacías.",
+   "sec": 70,
+   "refs": [],
+   "tags": [
+    "data studio"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "analitica-035",
+   "sub": "Informes",
+   "comp": "Elegir el gráfico según la pregunta",
+   "level": 1,
+   "type": "match",
+   "stem": "Relaciona cada necesidad de un tablero con la visualización más adecuada.",
+   "pairs": [
+    [
+     "Evolución diaria de usuarios",
+     "Gráfico de líneas"
+    ],
+    [
+     "Comparar visitas entre secciones",
+     "Gráfico de barras"
+    ],
+    [
+     "Mostrar el total del mes de un indicador",
+     "Tarjeta de puntuación"
+    ],
+    [
+     "Listar URL con varias métricas",
+     "Tabla"
+    ]
+   ],
+   "why": "La forma se elige según se busque tendencia, comparación, un valor o detalle.",
+   "concept": "Cada visualización responde mejor a un tipo de pregunta.",
+   "pitfall": "Usar gráficos circulares con muchas categorías.",
+   "sec": 35,
+   "refs": [],
+   "tags": [
+    "informes"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  }
+ ],
+ "mixed": [
+  "analitica-001",
+  "analitica-002",
+  "analitica-003",
+  "analitica-004",
+  "analitica-005",
+  "analitica-006",
+  "analitica-007",
+  "analitica-008",
+  "analitica-009",
+  "analitica-010",
+  "analitica-011",
+  "analitica-012",
+  "analitica-013",
+  "analitica-014",
+  "analitica-015",
+  "analitica-016",
+  "analitica-017",
+  "analitica-018",
+  "analitica-019",
+  "analitica-020",
+  "analitica-021",
+  "analitica-022",
+  "analitica-023",
+  "analitica-024",
+  "analitica-025",
+  "analitica-026",
+  "analitica-027",
+  "analitica-028",
+  "analitica-029",
+  "analitica-030",
+  "analitica-031",
+  "analitica-032",
+  "analitica-033",
+  "analitica-034",
+  "analitica-035"
+ ]
+}

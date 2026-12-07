@@ -1,0 +1,838 @@
+{
+ "schemaVersion": 1,
+ "area": "visualizacion",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "color",
+   "title": "WCAG 2.2: Understanding Use of Color",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+  },
+  {
+   "id": "contrast",
+   "title": "WCAG 2.2: Understanding Contrast (Minimum)",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+  },
+  {
+   "id": "gov",
+   "title": "UK Government Analysis Function: Data visualisation, charts",
+   "url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/"
+  },
+  {
+   "id": "pbi",
+   "title": "Microsoft Learn: Visualization types in Power BI",
+   "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a"
+  },
+  {
+   "id": "nontext",
+   "title": "WCAG 2.2: Understanding Non-text Contrast",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+  },
+  {
+   "id": "complex",
+   "title": "W3C WAI: Complex Images",
+   "url": "https://www.w3.org/WAI/tutorials/images/complex/"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "KPI",
+   "def": "Indicador clave con definición, meta y periodo explícitos."
+  },
+  {
+   "term": "Punto porcentual",
+   "def": "Diferencia aritmética entre dos porcentajes."
+  },
+  {
+   "term": "Mediana",
+   "def": "Valor central de los datos ordenados; resiste valores extremos."
+  }
+ ],
+ "questions": [
+  {
+   "id": "visualizacion-001",
+   "sub": "Elección de gráfico",
+   "comp": "Elegir el gráfico según la pregunta",
+   "level": 1,
+   "type": "match",
+   "stem": "Relaciona cada necesidad con el gráfico más adecuado.",
+   "pairs": [
+    [
+     "Comparar el stock entre ocho bodegas",
+     "Barras ordenadas"
+    ],
+    [
+     "Ver la evolución mensual de pedidos",
+     "Líneas"
+    ],
+    [
+     "Explorar la relación entre distancia y tiempo de entrega",
+     "Dispersión"
+    ],
+    [
+     "Mostrar la distribución de tiempos de espera",
+     "Histograma"
+    ]
+   ],
+   "why": "Comparación, tendencia, relación y distribución piden codificaciones distintas.",
+   "concept": "El gráfico se elige por la pregunta que debe responder.",
+   "pitfall": "Elegir por estética.",
+   "sec": 60,
+   "refs": [
+    "pbi",
+    "gov"
+   ],
+   "tags": [
+    "elección de gráfico"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "visualizacion-002",
+   "sub": "Integridad",
+   "comp": "Detectar ejes engañosos",
+   "level": 1,
+   "type": "single",
+   "stem": "Un gráfico de barras muestra 96 y 98 con el eje vertical comenzando en 95. ¿Cuál es el problema?",
+   "options": [
+    {
+     "t": "Exagera visualmente la diferencia, porque el largo de las barras deja de ser proporcional",
+     "ok": true,
+     "why": "Las barras codifican magnitud por su longitud y deben partir en cero."
+    },
+    {
+     "t": "Obliga a reemplazar las barras por un gráfico circular para poder mostrar las dos cifras",
+     "ok": false,
+     "why": "No obliga a ello y el circular no sería mejor."
+    },
+    {
+     "t": "Convierte los valores absolutos en porcentajes sin indicarlo",
+     "ok": false,
+     "why": "El eje truncado no cambia las unidades."
+    },
+    {
+     "t": "Impide calcular la diferencia numérica entre ambas categorías",
+     "ok": false,
+     "why": "La diferencia sigue siendo calculable; la percepción es la distorsionada."
+    }
+   ],
+   "concept": "En barras, la línea base cero es esencial.",
+   "pitfall": "Aplicar la misma regla de forma rígida a gráficos de líneas.",
+   "sec": 45,
+   "refs": [
+    "gov"
+   ],
+   "tags": [
+    "integridad"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "visualizacion-003",
+   "sub": "Accesibilidad",
+   "comp": "No depender solo del color",
+   "level": 1,
+   "type": "single",
+   "stem": "Un tablero marca el estado de cada entrega solo con círculos verdes o rojos. ¿Qué mejora de accesibilidad corresponde?",
+   "options": [
+    {
+     "t": "Usar un rojo y un verde más saturados",
+     "ok": false,
+     "why": "Sigue dependiendo de distinguir el color."
+    },
+    {
+     "t": "Animar los círculos rojos de forma permanente",
+     "ok": false,
+     "why": "El parpadeo distrae y puede ser un problema de accesibilidad."
+    },
+    {
+     "t": "Agregar texto o formas distintas además del color",
+     "ok": true,
+     "why": "La información no debe transmitirse únicamente mediante color."
+    },
+    {
+     "t": "Aumentar la cantidad de colores para dar matices",
+     "ok": false,
+     "why": "Agrega carga y no resuelve la dependencia."
+    }
+   ],
+   "concept": "WCAG pide que el color no sea el único medio visual para informar.",
+   "pitfall": "Probar solo con la propia visión.",
+   "sec": 45,
+   "refs": [
+    "color"
+   ],
+   "tags": [
+    "accesibilidad"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "visualizacion-004",
+   "sub": "Accesibilidad",
+   "comp": "Aplicar contraste mínimo",
+   "level": 2,
+   "type": "single",
+   "stem": "Según el nivel AA de WCAG 2.2, ¿qué contraste mínimo requiere el texto de tamaño normal?",
+   "options": [
+    {
+     "t": "2 : 1",
+     "ok": false,
+     "why": "Está por debajo de los umbrales de WCAG para texto."
+    },
+    {
+     "t": "7 : 1",
+     "ok": false,
+     "why": "Corresponde al nivel AAA para texto normal."
+    },
+    {
+     "t": "4,5 : 1",
+     "ok": true,
+     "why": "Es el mínimo AA para texto normal."
+    },
+    {
+     "t": "3 : 1",
+     "ok": false,
+     "why": "Es el umbral para texto grande."
+    }
+   ],
+   "concept": "El contraste suficiente facilita la lectura.",
+   "pitfall": "Usar gris claro en etiquetas de ejes.",
+   "sec": 55,
+   "refs": [
+    "contrast"
+   ],
+   "tags": [
+    "accesibilidad"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "visualizacion-005",
+   "sub": "Indicadores",
+   "comp": "Diferenciar variación relativa y puntos porcentuales",
+   "level": 2,
+   "type": "numeric",
+   "stem": "El cumplimiento de entregas pasó de 80 % a 88 %. ¿Cuál es la variación relativa, en porcentaje?",
+   "answer": 10,
+   "tol": 0.01,
+   "why": "(88 − 80) / 80 × 100 = 10 %. La diferencia absoluta es de 8 puntos porcentuales.",
+   "concept": "Variación relativa y diferencia en puntos no son lo mismo.",
+   "pitfall": "Informar \"subió 8 %\".",
+   "sec": 100,
+   "refs": [
+    "gov"
+   ],
+   "tags": [
+    "indicadores"
+   ],
+   "evidence": "funcion",
+   "verified": "exec"
+  },
+  {
+   "id": "visualizacion-006",
+   "sub": "Estadística",
+   "comp": "Elegir un resumen robusto",
+   "level": 2,
+   "type": "single",
+   "stem": "Los tiempos de entrega en días son 2, 3, 3, 4 y 38. ¿Qué medida representa mejor el caso típico?",
+   "options": [
+    {
+     "t": "La media, 10 días",
+     "ok": false,
+     "why": "Está inflada por el extremo y casi todos tardan mucho menos."
+    },
+    {
+     "t": "El rango, 36 días",
+     "ok": false,
+     "why": "Mide dispersión, no tendencia central."
+    },
+    {
+     "t": "El máximo, 38 días",
+     "ok": false,
+     "why": "Describe el peor caso."
+    },
+    {
+     "t": "La mediana, 3 días",
+     "ok": true,
+     "why": "El valor 38 no la arrastra; es el valor central."
+    }
+   ],
+   "concept": "La mediana es robusta a valores extremos.",
+   "pitfall": "Publicar solo la media sin mostrar la distribución.",
+   "sec": 55,
+   "refs": [
+    "gov"
+   ],
+   "tags": [
+    "estadística"
+   ],
+   "evidence": "funcion",
+   "verified": "exec"
+  },
+  {
+   "id": "visualizacion-007",
+   "sub": "Dashboards",
+   "comp": "Diseñar para la decisión",
+   "level": 2,
+   "type": "single",
+   "stem": "Antes de construir un tablero para una jefatura, ¿qué conviene definir primero?",
+   "options": [
+    {
+     "t": "Cuántos gráficos caben en una sola pantalla",
+     "ok": false,
+     "why": "Llenar espacio no es un objetivo."
+    },
+    {
+     "t": "La paleta institucional y la animación de entrada",
+     "ok": false,
+     "why": "La estética viene después del propósito."
+    },
+    {
+     "t": "Qué decisiones apoyará y qué indicadores las informan",
+     "ok": true,
+     "why": "La utilidad se mide por las decisiones que permite tomar."
+    },
+    {
+     "t": "Todas las columnas disponibles para mostrarlas",
+     "ok": false,
+     "why": "El exceso dificulta encontrar lo relevante."
+    }
+   ],
+   "concept": "Un tablero responde preguntas de usuarios concretos.",
+   "pitfall": "Partir por los datos disponibles y no por la necesidad.",
+   "sec": 55,
+   "refs": [
+    "gov",
+    "pbi"
+   ],
+   "tags": [
+    "dashboards"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "visualizacion-008",
+   "sub": "Dashboards",
+   "comp": "Documentar un indicador",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Qué elementos ayudan a interpretar correctamente un KPI en un tablero?",
+   "options": [
+    {
+     "t": "Más decimales de los que permite la medición",
+     "ok": false,
+     "why": "Sugiere una precisión inexistente."
+    },
+    {
+     "t": "Definición y fórmula del indicador",
+     "ok": true,
+     "why": "Evita que cada lector entienda algo distinto."
+    },
+    {
+     "t": "Periodo y unidad de medida",
+     "ok": true,
+     "why": "Sin ellos el número no es comparable."
+    },
+    {
+     "t": "Efectos tridimensionales en las barras",
+     "ok": false,
+     "why": "Distorsionan la comparación."
+    },
+    {
+     "t": "Fecha de última actualización",
+     "ok": true,
+     "why": "Permite saber si la cifra está vigente."
+    }
+   ],
+   "concept": "Contexto y definición forman parte del dato publicado.",
+   "pitfall": "Mostrar cifras grandes sin referencia.",
+   "sec": 70,
+   "refs": [
+    "gov"
+   ],
+   "tags": [
+    "dashboards"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "visualizacion-009",
+   "sub": "Elección de gráfico",
+   "comp": "Evitar gráficos circulares sobrecargados",
+   "level": 2,
+   "type": "single",
+   "stem": "Se deben comparar participaciones de 14 categorías con valores similares. ¿Qué opción es más legible?",
+   "options": [
+    {
+     "t": "Un gráfico circular con 14 sectores y leyenda",
+     "ok": false,
+     "why": "Los ángulos similares y la leyenda dificultan la comparación."
+    },
+    {
+     "t": "Barras horizontales ordenadas con etiquetas",
+     "ok": true,
+     "why": "Comparar longitudes sobre una base común es más preciso que comparar ángulos."
+    },
+    {
+     "t": "Un circular tridimensional con sectores separados",
+     "ok": false,
+     "why": "La perspectiva distorsiona las áreas."
+    },
+    {
+     "t": "Catorce velocímetros, uno por categoría",
+     "ok": false,
+     "why": "Ocupan mucho espacio y dificultan comparar."
+    }
+   ],
+   "concept": "La posición y la longitud se comparan mejor que ángulos o áreas.",
+   "pitfall": "Usar un circular para cualquier composición.",
+   "sec": 55,
+   "refs": [
+    "gov"
+   ],
+   "tags": [
+    "elección de gráfico"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "visualizacion-010",
+   "sub": "Integridad",
+   "comp": "Interpretar correlación con cautela",
+   "level": 3,
+   "type": "single",
+   "stem": "Un tablero muestra que las rutas con más inspecciones registran más incidencias. ¿Qué conclusión es válida?",
+   "options": [
+    {
+     "t": "Las incidencias son falsas porque dependen de la inspección",
+     "ok": false,
+     "why": "No se sigue de los datos."
+    },
+    {
+     "t": "No existe ninguna relación entre ambas, porque se trata de datos observacionales",
+     "ok": false,
+     "why": "La asociación observada existe; lo que no está probado es la causa."
+    },
+    {
+     "t": "Las inspecciones causan las incidencias y deben reducirse",
+     "ok": false,
+     "why": "La asociación no demuestra causalidad."
+    },
+    {
+     "t": "Hay asociación; falta analizar factores como el riesgo o volumen de cada ruta",
+     "ok": true,
+     "why": "Las rutas riesgosas podrían recibir más inspecciones, o inspeccionar permite detectar más."
+    }
+   ],
+   "concept": "Correlación no implica causalidad; hay variables de confusión.",
+   "pitfall": "Redactar títulos causales sobre datos descriptivos.",
+   "sec": 65,
+   "refs": [
+    "gov"
+   ],
+   "tags": [
+    "integridad"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "visualizacion-011",
+   "sub": "Indicadores",
+   "comp": "Ponderar un porcentaje agregado",
+   "level": 3,
+   "type": "numeric",
+   "stem": "La bodega A cumplió 90 de 100 entregas y la B 300 de 500. ¿Cuál es el cumplimiento global, en porcentaje?",
+   "answer": 65,
+   "tol": 0.01,
+   "why": "Global = (90 + 300) / (100 + 500) × 100 = 390 / 600 × 100 = 65 %. Promediar 90 % y 60 % daría 75 %, que ignora el volumen.",
+   "concept": "Los porcentajes agregados se calculan con numeradores y denominadores.",
+   "pitfall": "Promediar porcentajes de grupos de distinto tamaño.",
+   "sec": 110,
+   "refs": [
+    "gov"
+   ],
+   "tags": [
+    "indicadores"
+   ],
+   "evidence": "funcion",
+   "verified": "exec"
+  },
+  {
+   "id": "visualizacion-012",
+   "sub": "Seguridad",
+   "comp": "Aplicar mínimo privilegio en tableros",
+   "level": 3,
+   "type": "single",
+   "stem": "Un tablero con datos de personas debe mostrar a cada jefatura solo su unidad. ¿Qué medida es correcta?",
+   "options": [
+    {
+     "t": "Filtrar por permisos en la capa de datos o con seguridad por fila",
+     "ok": true,
+     "why": "El control se aplica antes de entregar los datos al usuario."
+    },
+    {
+     "t": "Usar letra pequeña para las filas ajenas a la unidad",
+     "ok": false,
+     "why": "No restringe el acceso."
+    },
+    {
+     "t": "Enviar el archivo completo y pedir que no revisen otras unidades",
+     "ok": false,
+     "why": "No hay control efectivo."
+    },
+    {
+     "t": "Ocultar visualmente las otras unidades con un filtro editable",
+     "ok": false,
+     "why": "El usuario puede cambiarlo o exportar los datos."
+    }
+   ],
+   "concept": "La visualización no es un control de acceso.",
+   "pitfall": "Confundir ocultar con proteger.",
+   "sec": 65,
+   "refs": [
+    "pbi"
+   ],
+   "tags": [
+    "seguridad"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "visualizacion-013",
+   "sub": "Accesibilidad",
+   "comp": "Aplicar contraste a objetos gráficos",
+   "level": 3,
+   "type": "single",
+   "stem": "En un gráfico, las líneas necesarias para entender los datos deben contrastar con los colores adyacentes. ¿Cuál es el mínimo de WCAG 2.2 para objetos gráficos?",
+   "options": [
+    {
+     "t": "4,5 : 1",
+     "ok": false,
+     "why": "Es el mínimo AA para texto normal."
+    },
+    {
+     "t": "1,5 : 1",
+     "ok": false,
+     "why": "No alcanza el mínimo."
+    },
+    {
+     "t": "3 : 1",
+     "ok": true,
+     "why": "Es el umbral de contraste no textual."
+    },
+    {
+     "t": "7 : 1",
+     "ok": false,
+     "why": "Es el nivel AAA de texto normal."
+    }
+   ],
+   "concept": "El criterio cubre componentes de interfaz y objetos gráficos.",
+   "pitfall": "Revisar solo el contraste del texto.",
+   "sec": 65,
+   "refs": [
+    "nontext"
+   ],
+   "tags": [
+    "accesibilidad"
+   ],
+   "evidence": "funcion",
+   "verified": "doc"
+  },
+  {
+   "id": "visualizacion-014",
+   "sub": "Accesibilidad",
+   "comp": "Ofrecer alternativa textual a un gráfico",
+   "level": 2,
+   "type": "single",
+   "stem": "Un informe web incluye un gráfico de tendencia. ¿Qué alternativa textual es adecuada?",
+   "options": [
+    {
+     "t": "Una descripción breve y otra extensa con sus datos",
+     "ok": true,
+     "why": "Identifica el gráfico y entrega su información esencial."
+    },
+    {
+     "t": "El nombre del archivo de imagen como texto alternativo del gráfico",
+     "ok": false,
+     "why": "No comunica contenido."
+    },
+    {
+     "t": "Un texto alternativo vacío, porque el gráfico ya se ve en la pantalla",
+     "ok": false,
+     "why": "Lo trataría como decorativo."
+    },
+    {
+     "t": "La palabra \"gráfico\", seguida del programa con que fue generado",
+     "ok": false,
+     "why": "No informa datos ni tendencia."
+    }
+   ],
+   "concept": "Las imágenes complejas requieren dos niveles de descripción.",
+   "pitfall": "Describir la apariencia y omitir los datos.",
+   "sec": 55,
+   "refs": [
+    "complex"
+   ],
+   "tags": [
+    "accesibilidad"
+   ],
+   "evidence": "funcion",
+   "verified": "doc"
+  },
+  {
+   "id": "visualizacion-015",
+   "sub": "Indicadores",
+   "comp": "Dar contexto a una cifra",
+   "level": 2,
+   "type": "single",
+   "stem": "Un tablero muestra \"1.240 pedidos atrasados\" en grande. ¿Qué falta principalmente para juzgar si es malo?",
+   "options": [
+    {
+     "t": "Un tipo de letra todavía más grande y de color rojo intenso",
+     "ok": false,
+     "why": "Enfatiza sin informar."
+    },
+    {
+     "t": "Mostrar la cifra con dos decimales adicionales",
+     "ok": false,
+     "why": "Los pedidos son un conteo."
+    },
+    {
+     "t": "Un icono de camión animado junto a la cifra principal",
+     "ok": false,
+     "why": "Es decorativo."
+    },
+    {
+     "t": "Una referencia: total, meta o periodo previo",
+     "ok": true,
+     "why": "Una cifra absoluta aislada no permite evaluar."
+    }
+   ],
+   "concept": "Comparar convierte un número en información.",
+   "pitfall": "Alarmar con valores absolutos.",
+   "sec": 55,
+   "refs": [
+    "gov"
+   ],
+   "tags": [
+    "indicadores"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "visualizacion-016",
+   "sub": "Indicadores",
+   "comp": "Calcular un índice base 100",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Con base 100 en enero (800 pedidos), ¿qué índice corresponde a marzo con 1.000 pedidos?",
+   "answer": 125,
+   "tol": 0.01,
+   "why": "Índice = 1000 / 800 × 100 = 125.",
+   "concept": "El índice expresa cada valor relativo al periodo base.",
+   "pitfall": "Restar 800 a 1000 y reportar 200.",
+   "sec": 100,
+   "refs": [
+    "gov"
+   ],
+   "tags": [
+    "indicadores"
+   ],
+   "evidence": "funcion",
+   "verified": "exec"
+  },
+  {
+   "id": "visualizacion-017",
+   "sub": "Estadística",
+   "comp": "Leer un diagrama de caja",
+   "level": 3,
+   "type": "single",
+   "stem": "En un diagrama de caja de tiempos de entrega, ¿qué representa la caja en su forma habitual?",
+   "options": [
+    {
+     "t": "El intervalo de confianza del promedio estimado de entrega",
+     "ok": false,
+     "why": "No es lo que dibuja."
+    },
+    {
+     "t": "El rango entre el valor mínimo y el máximo de todas las entregas",
+     "ok": false,
+     "why": "Los extremos se representan con bigotes y puntos."
+    },
+    {
+     "t": "El rango que va desde el primer hasta el tercer cuartil de los datos",
+     "ok": true,
+     "why": "Contiene el 50 % central de las observaciones."
+    },
+    {
+     "t": "El promedio más y menos una desviación estándar de los tiempos",
+     "ok": false,
+     "why": "La caja se basa en cuartiles."
+    }
+   ],
+   "concept": "La línea interior suele marcar la mediana.",
+   "pitfall": "Leer la caja como si incluyera todos los datos.",
+   "sec": 65,
+   "refs": [],
+   "tags": [
+    "estadística"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "visualizacion-018",
+   "sub": "Integridad",
+   "comp": "Reconocer los riesgos del doble eje",
+   "level": 3,
+   "type": "single",
+   "stem": "Un gráfico superpone pedidos y costo con dos ejes verticales de escalas distintas y las líneas \"se cruzan\" en abril. ¿Qué se concluye?",
+   "options": [
+    {
+     "t": "Las dos series pasan a tener correlación negativa desde abril",
+     "ok": false,
+     "why": "El cruce no determina correlación."
+    },
+    {
+     "t": "Que el cruce depende de las escalas elegidas",
+     "ok": true,
+     "why": "No tiene significado por sí mismo; conviene separar paneles o indexar."
+    },
+    {
+     "t": "En abril el costo igualó a la cantidad de pedidos de ese mes",
+     "ok": false,
+     "why": "Son unidades distintas."
+    },
+    {
+     "t": "Desde abril cada pedido empezó a costar más que el anterior",
+     "ok": false,
+     "why": "El cruce no mide costo unitario."
+    }
+   ],
+   "concept": "Los ejes dobles pueden sugerir relaciones artificiales.",
+   "pitfall": "Interpretar intersecciones entre escalas distintas.",
+   "sec": 65,
+   "refs": [
+    "gov"
+   ],
+   "tags": [
+    "integridad"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "visualizacion-019",
+   "sub": "Elección de gráfico",
+   "comp": "Evitar la sobreimpresión",
+   "level": 3,
+   "type": "single",
+   "stem": "Un diagrama de dispersión con 500.000 puntos se ve como una mancha. ¿Qué técnica revela mejor la densidad?",
+   "options": [
+    {
+     "t": "Unir los puntos con líneas siguiendo el orden de la tabla",
+     "ok": false,
+     "why": "El orden no tiene significado."
+    },
+    {
+     "t": "Agrupar los puntos en celdas y colorear cada celda según su conteo",
+     "ok": true,
+     "why": "Un mapa de densidad muestra dónde se concentran."
+    },
+    {
+     "t": "Aumentar el tamaño de cada punto para que todos se distingan",
+     "ok": false,
+     "why": "Empeora la superposición."
+    },
+    {
+     "t": "Convertirlo en un gráfico circular con un sector por punto",
+     "ok": false,
+     "why": "Sería ilegible."
+    }
+   ],
+   "concept": "Agregar o usar transparencia reduce la sobreimpresión.",
+   "pitfall": "Concluir a partir de una mancha uniforme.",
+   "sec": 65,
+   "refs": [],
+   "tags": [
+    "elección de gráfico"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "visualizacion-020",
+   "sub": "Dashboards",
+   "comp": "Diseñar un tablero para decidir",
+   "level": 4,
+   "type": "open",
+   "stem": "Caso ficticio: una jefatura quiere seguir el abastecimiento de cinco bodegas. Propón un tablero.",
+   "model": "Partir por las decisiones y su frecuencia. Pocos indicadores definidos (quiebres, cobertura en días, cumplimiento de reposición) con meta y tendencia; comparación entre bodegas con barras ordenadas; detalle bajo demanda; fecha de actualización y advertencias de calidad; no depender del color; acceso según permisos. Validar con usuarios.",
+   "rubric": [
+    "Parte de decisiones y usuarios",
+    "Indicadores definidos con referencia",
+    "Visualizaciones adecuadas y accesibles",
+    "Actualidad, calidad y control de acceso"
+   ],
+   "concept": "Un tablero útil es breve y accionable.",
+   "pitfall": "Mostrar todo lo disponible.",
+   "sec": 420,
+   "refs": [
+    "gov",
+    "color"
+   ],
+   "tags": [
+    "dashboards"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado",
+   "review": "razonado"
+  }
+ ],
+ "mixed": [
+  "visualizacion-001",
+  "visualizacion-002",
+  "visualizacion-003",
+  "visualizacion-004",
+  "visualizacion-005",
+  "visualizacion-006",
+  "visualizacion-007",
+  "visualizacion-008",
+  "visualizacion-009",
+  "visualizacion-010",
+  "visualizacion-011",
+  "visualizacion-012",
+  "visualizacion-013",
+  "visualizacion-014",
+  "visualizacion-015",
+  "visualizacion-016",
+  "visualizacion-017",
+  "visualizacion-018",
+  "visualizacion-019",
+  "visualizacion-020"
+ ]
+}

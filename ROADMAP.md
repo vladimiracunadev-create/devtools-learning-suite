@@ -25,6 +25,7 @@ Este documento traza el camino evolutivo de **Microsistemas Suite**. Nuestra vis
 - [x] **Guias para Desarrolladores**: `skills/integrar-microsistema/skill.md` incluye tutorial completo de 6 pasos + plantillas listas para usar.
 - [x] **CI/CD Hardening**: Scanner Trivy rebased a instalacion directa APT para mayor confiabilidad en runners GitHub Actions.
 - [ ] **Localizacion (i18n)**: Soporte completo para Ingles y Espanol en todas las herramientas.
+- [ ] **Technical Assessment Trainer**: completar las 30 preguntas de Prontus pendientes y la revision humana del contenido.
 
 ## 📦 Fase 2: Ecosistema Extensible
 

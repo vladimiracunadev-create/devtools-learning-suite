@@ -96,6 +96,12 @@ Antes de detallar las aplicaciones, es fundamental entender los cambios estructu
 - **Para que?**: Para encontrar la sintaxis correcta de un patron en distintos lenguajes, con filtrado, copiado instantaneo y modo paralelo (lado a lado).
 - **Importancia**: Acelera el desarrollo poliglota. Funciona como referencia unificada con diseno inmersivo antifatiga.
 
+### ⏱️ Technical Assessment Trainer (El Preparador de Evaluaciones)
+
+- **Que hace?**: Microsistema estatico que convierte los requisitos de un cargo en un plan de estudio, simulaciones cronometradas y diagnostico, con un banco local de preguntas explicadas.
+- **Para que?**: Para preparar evaluaciones tecnicas de seleccion laboral (primeros perfiles: dos convocatorias publicadas de la Fuerza Aerea de Chile, sin afiliacion institucional).
+- **Importancia**: Declara lo que sabe y lo que no: cada pregunta indica su evidencia y como se verifico, y todo el banco figura como pendiente de revision humana.
+
 ### 🐍 Python Eval 3000 (El Evaluador de Conocimiento)
 
 - **Que hace?**: Microsistema estatico de evaluacion y estudio para Python y Data Science basado en un banco local de 3000 preguntas en JSON con 4 alternativas, modo quiz aleatorio y explorador de preguntas.

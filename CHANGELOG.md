@@ -4,6 +4,16 @@ Todos los cambios notables en este proyecto seran documentados en este archivo. 
 
 ## [Unreleased]
 
+### Nuevo
+
+- Microsistema **Technical Assessment Trainer** `0.1.0` en
+  `apps/TechnicalAssessmentTrainer/`: simulaciones cronometradas, estudio,
+  explorador, analitica, planes, convocatorias locales y documentos imprimibles.
+  Banco de 1.470 preguntas, pendiente de revision humana: ver
+  `docs/ESTADO_Y_RIESGOS.md` dentro de la app.
+- Recurso MCP de solo lectura `repo://apps/technical-assessment-trainer/catalog`.
+- Job de CI con las pruebas y la validacion del banco.
+
 ## [4.0.0] - 2026-12-01
 
 ### 🚨 BREAKING CHANGES

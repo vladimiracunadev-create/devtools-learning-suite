@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Convocatorias, perfiles, categorías y ponderaciones",
+  "type": "object",
+  "required": ["schemaVersion", "areas", "profiles"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "areas": { "type": "object", "additionalProperties": { "type": "string" } },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "weights"],
+        "properties": {
+          "id": { "type": "string" },
+          "role": { "type": "string" },
+          "url": { "type": "string" },
+          "weights": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0 } },
+          "exclude": { "type": "array", "items": { "type": "string" } },
+          "archived": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

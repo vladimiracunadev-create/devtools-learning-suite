@@ -15,7 +15,7 @@
 
 <br>
 
-Suite modular de **13 herramientas web** para diagnostico, soporte, DevOps, aprendizaje y modernizacion PHP.<br>
+Suite modular de **14 herramientas web** para diagnostico, soporte, DevOps, aprendizaje y modernizacion PHP.<br>
 Unifica microapps, Hub CLI, Docker, PHP CLI y servidor MCP local en una sola base de codigo.
 
 <br>
@@ -35,7 +35,7 @@ Unifica microapps, Hub CLI, Docker, PHP CLI y servidor MCP local en una sola bas
 <tr>
 <td width="33%">
 
-**🧩 13 microapps**<br>
+**🧩 14 microapps**<br>
 Arquitectura, soporte, DevOps, aprendizaje y modernizacion PHP agrupadas por capa funcional.
 
 </td>
@@ -153,6 +153,7 @@ make help                      # Todos los comandos disponibles
 | [JsTools](apps/JsTools) | `Aprendizaje` | Utilidades JavaScript locales, sin CDN, con descarga y sandbox aislado |
 | [YmlGenerator](apps/YmlGenerator) | `Aprendizaje` | Generador visual de configuraciones YAML para Docker y Kubernetes |
 | [PythonEval3000](apps/PythonEval3000) | `Aprendizaje` | Evaluador y explorador de 3000 preguntas de Python y Data Science con modo quiz y explorador filtrable |
+| [Technical Assessment Trainer](apps/TechnicalAssessmentTrainer) | `Aprendizaje` | Preparacion y evaluacion profesional: simulaciones cronometradas, estudio, diagnostico y planes por convocatoria |
 
 ---
 

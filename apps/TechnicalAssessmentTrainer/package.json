@@ -1,0 +1,12 @@
+{
+  "name": "technical-assessment-trainer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate-bank.mjs",
+    "build-index": "node scripts/validate-bank.mjs --write"
+  }
+}

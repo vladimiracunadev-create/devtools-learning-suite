@@ -1,0 +1,1420 @@
+{
+ "schemaVersion": 1,
+ "area": "node-mvc",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "event-loop",
+   "title": "Node.js: The Node.js Event Loop",
+   "url": "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick"
+  },
+  {
+   "id": "dont-block",
+   "title": "Node.js: Don't Block the Event Loop",
+   "url": "https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop"
+  },
+  {
+   "id": "promise",
+   "title": "MDN: Promise.all",
+   "url": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Promise/all"
+  },
+  {
+   "id": "mw",
+   "title": "Express: Using middleware",
+   "url": "https://expressjs.com/en/guide/using-middleware.html"
+  },
+  {
+   "id": "errors",
+   "title": "Express: Error handling",
+   "url": "https://expressjs.com/en/guide/error-handling.html"
+  },
+  {
+   "id": "routing",
+   "title": "Express: Routing",
+   "url": "https://expressjs.com/en/guide/routing.html"
+  },
+  {
+   "id": "mvc",
+   "title": "MDN: MVC",
+   "url": "https://developer.mozilla.org/es/docs/Glossary/MVC"
+  },
+  {
+   "id": "eloquent",
+   "title": "Laravel: Eloquent ORM",
+   "url": "https://laravel.com/docs/eloquent"
+  },
+  {
+   "id": "relations",
+   "title": "Laravel: Eloquent Relationships",
+   "url": "https://laravel.com/docs/eloquent-relationships"
+  },
+  {
+   "id": "lmw",
+   "title": "Laravel: Middleware",
+   "url": "https://laravel.com/docs/middleware"
+  },
+  {
+   "id": "modules",
+   "title": "Node.js: Modules (CommonJS)",
+   "url": "https://nodejs.org/api/modules.html"
+  },
+  {
+   "id": "events",
+   "title": "Node.js: Events",
+   "url": "https://nodejs.org/api/events.html"
+  },
+  {
+   "id": "stream",
+   "title": "Node.js: Stream",
+   "url": "https://nodejs.org/api/stream.html"
+  },
+  {
+   "id": "workers",
+   "title": "Node.js: Worker threads",
+   "url": "https://nodejs.org/api/worker_threads.html"
+  },
+  {
+   "id": "process",
+   "title": "Node.js: Process",
+   "url": "https://nodejs.org/api/process.html"
+  },
+  {
+   "id": "npmci",
+   "title": "npm: npm ci",
+   "url": "https://docs.npmjs.com/cli/v11/commands/npm-ci"
+  },
+  {
+   "id": "exapi",
+   "title": "Express 4: API reference",
+   "url": "https://expressjs.com/en/4x/api.html"
+  },
+  {
+   "id": "allsettled",
+   "title": "MDN: Promise.allSettled",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled"
+  },
+  {
+   "id": "let",
+   "title": "MDN: let",
+   "url": "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Statements/let"
+  },
+  {
+   "id": "migrations",
+   "title": "Laravel: Migrations",
+   "url": "https://laravel.com/docs/migrations"
+  },
+  {
+   "id": "blade",
+   "title": "Laravel: Blade",
+   "url": "https://laravel.com/docs/blade"
+  },
+  {
+   "id": "lrouting",
+   "title": "Laravel: Routing",
+   "url": "https://laravel.com/docs/routing"
+  },
+  {
+   "id": "queries",
+   "title": "Laravel: Query Builder",
+   "url": "https://laravel.com/docs/queries"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Event loop",
+   "def": "Mecanismo que despacha callbacks cuando el hilo principal queda libre."
+  },
+  {
+   "term": "Middleware",
+   "def": "Función intermedia que procesa una petición antes o después del manejador final."
+  },
+  {
+   "term": "MVC",
+   "def": "Patrón que separa modelo, vista y controlador."
+  },
+  {
+   "term": "ORM",
+   "def": "Capa que mapea tablas y filas a clases y objetos."
+  },
+  {
+   "term": "Eloquent",
+   "def": "ORM incluido en Laravel (PHP), basado en el patrón Active Record."
+  },
+  {
+   "term": "N+1",
+   "def": "Una consulta inicial seguida de una consulta adicional por cada resultado."
+  }
+ ],
+ "questions": [
+  {
+   "id": "node-mvc-001",
+   "sub": "Event loop",
+   "comp": "Predecir el orden de ejecución asíncrona",
+   "level": 3,
+   "type": "single",
+   "stem": "En un módulo CommonJS, ¿en qué orden se imprimen las letras?",
+   "code": {
+    "lang": "javascript",
+    "text": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nPromise.resolve().then(() => console.log(\"C\"));\nprocess.nextTick(() => console.log(\"D\"));\nconsole.log(\"E\");"
+   },
+   "options": [
+    {
+     "t": "A E C D B",
+     "ok": false,
+     "why": "En CommonJS, nextTick se procesa antes que las promesas."
+    },
+    {
+     "t": "A B C D E",
+     "ok": false,
+     "why": "Ignora que los callbacks se difieren."
+    },
+    {
+     "t": "A E D C B",
+     "ok": true,
+     "why": "Primero el código síncrono; luego la cola de nextTick, las microtareas de promesas y por último el temporizador."
+    },
+    {
+     "t": "A E B D C",
+     "ok": false,
+     "why": "El temporizador no corre antes de las microtareas."
+    }
+   ],
+   "concept": "nextTick y microtareas se vacían antes de avanzar a las fases del event loop.",
+   "pitfall": "Creer que setTimeout con 0 se ejecuta de inmediato.",
+   "sec": 45,
+   "refs": [
+    "event-loop"
+   ],
+   "tags": [
+    "event loop"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "node-mvc-002",
+   "sub": "Asincronía",
+   "comp": "Entender la suspensión de await",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué secuencia imprime este programa?",
+   "code": {
+    "lang": "javascript",
+    "text": "async function f() {\n  console.log(1);\n  await null;\n  console.log(2);\n}\nf();\nconsole.log(3);"
+   },
+   "options": [
+    {
+     "t": "3 1 2",
+     "ok": false,
+     "why": "La parte previa al await se ejecuta al llamar la función."
+    },
+    {
+     "t": "1 2 3",
+     "ok": false,
+     "why": "El llamador no espera porque no usa await sobre f."
+    },
+    {
+     "t": "2 1 3",
+     "ok": false,
+     "why": "El 2 está después del await y no puede ir primero."
+    },
+    {
+     "t": "1 3 2",
+     "ok": true,
+     "why": "f corre de forma síncrona hasta await; luego sigue el código llamador y después se reanuda f."
+    }
+   ],
+   "concept": "await suspende solo la función async actual.",
+   "pitfall": "Pensar que await detiene todo el proceso.",
+   "sec": 45,
+   "refs": [
+    "event-loop"
+   ],
+   "tags": [
+    "asincronía"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "node-mvc-003",
+   "sub": "Asincronía",
+   "comp": "Manejar rechazos con Promise.all",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este programa?",
+   "code": {
+    "lang": "javascript",
+    "text": "async function main() {\n  try {\n    await Promise.all([Promise.resolve(1), Promise.reject(new Error(\"x\")), Promise.resolve(3)]);\n    console.log(\"ok\");\n  } catch (e) {\n    console.log(e.message);\n  }\n}\nmain();"
+   },
+   "options": [
+    {
+     "t": "1,3",
+     "ok": false,
+     "why": "Promise.all no devuelve resultados parciales."
+    },
+    {
+     "t": "undefined",
+     "ok": false,
+     "why": "El error tiene mensaje \"x\"."
+    },
+    {
+     "t": "ok",
+     "ok": false,
+     "why": "Una promesa rechazada impide la resolución del conjunto."
+    },
+    {
+     "t": "x",
+     "ok": true,
+     "why": "Promise.all se rechaza con el primer rechazo y salta al catch."
+    }
+   ],
+   "concept": "Promise.all falla rápido; allSettled informa cada resultado.",
+   "pitfall": "Suponer que las demás operaciones se cancelan.",
+   "sec": 45,
+   "refs": [
+    "promise"
+   ],
+   "tags": [
+    "asincronía"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "node-mvc-004",
+   "sub": "Event loop",
+   "comp": "Reconocer bloqueos del hilo principal",
+   "level": 2,
+   "type": "single",
+   "stem": "Una ruta Express hace un cálculo síncrono de 5 segundos. ¿Qué efecto tiene sobre otras peticiones al mismo proceso?",
+   "options": [
+    {
+     "t": "Se atienden en paralelo en un hilo por petición",
+     "ok": false,
+     "why": "Node no crea un hilo por petición."
+    },
+    {
+     "t": "Se rechazan automáticamente con un estado 503",
+     "ok": false,
+     "why": "No hay rechazo automático."
+    },
+    {
+     "t": "Quedan en espera hasta que el cálculo termine",
+     "ok": true,
+     "why": "El JavaScript corre en un solo hilo y el cálculo bloquea el event loop."
+    },
+    {
+     "t": "Continúan si la ruta se declara como async",
+     "ok": false,
+     "why": "Marcar async no mueve el cálculo a otro hilo."
+    }
+   ],
+   "concept": "El trabajo intensivo en CPU debe ir a worker threads o a otro proceso.",
+   "pitfall": "Creer que async convierte código CPU en no bloqueante.",
+   "sec": 45,
+   "refs": [
+    "dont-block"
+   ],
+   "tags": [
+    "event loop"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-005",
+   "sub": "Node",
+   "comp": "Diferenciar E/S síncrona y asíncrona",
+   "level": 1,
+   "type": "tf",
+   "stem": "Usar fs.readFileSync dentro del manejador de cada petición es recomendable porque Node es no bloqueante.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "No: las funciones Sync bloquean el event loop mientras duran."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: en el camino de las peticiones conviene la API asíncrona."
+    }
+   ],
+   "concept": "No bloqueante depende de usar APIs asíncronas.",
+   "pitfall": "Atribuir al runtime una propiedad que depende de la API usada.",
+   "sec": 30,
+   "refs": [
+    "dont-block"
+   ],
+   "tags": [
+    "node"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-006",
+   "sub": "Express",
+   "comp": "Continuar la cadena de middleware",
+   "level": 1,
+   "type": "single",
+   "stem": "Un middleware de Express no envía respuesta ni llama a next(). ¿Qué ocurre?",
+   "options": [
+    {
+     "t": "Express responde 404 de forma inmediata",
+     "ok": false,
+     "why": "El 404 llega solo si se recorre la cadena sin respuesta."
+    },
+    {
+     "t": "Express pasa solo al siguiente middleware",
+     "ok": false,
+     "why": "El avance requiere llamar a next()."
+    },
+    {
+     "t": "El proceso termina con una excepción fatal",
+     "ok": false,
+     "why": "No se lanza ningún error."
+    },
+    {
+     "t": "La petición queda pendiente sin respuesta",
+     "ok": true,
+     "why": "La cadena se detiene y el cliente espera hasta agotar su tiempo."
+    }
+   ],
+   "concept": "Cada middleware responde o delega con next().",
+   "pitfall": "Olvidar next() en middleware de logging.",
+   "sec": 45,
+   "refs": [
+    "mw"
+   ],
+   "tags": [
+    "express"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-007",
+   "sub": "Express",
+   "comp": "Declarar un manejador de errores",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué distingue a un middleware de manejo de errores en Express?",
+   "options": [
+    {
+     "t": "Declara tres parámetros y su nombre es errorHandler",
+     "ok": false,
+     "why": "El nombre no influye y con tres es middleware normal."
+    },
+    {
+     "t": "Se registra con app.error() antes de las rutas",
+     "ok": false,
+     "why": "No se usa app.error; se registra con app.use."
+    },
+    {
+     "t": "Debe registrarse antes que cualquier otro middleware",
+     "ok": false,
+     "why": "Normalmente se registra al final."
+    },
+    {
+     "t": "Declara cuatro parámetros: err, req, res y next",
+     "ok": true,
+     "why": "Express lo reconoce por su aridad de cuatro."
+    }
+   ],
+   "concept": "El manejador de errores tiene la firma (err, req, res, next).",
+   "pitfall": "Omitir next en la firma y que deje de tratarse como manejador de errores.",
+   "sec": 45,
+   "refs": [
+    "errors"
+   ],
+   "tags": [
+    "express"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-008",
+   "sub": "Express",
+   "comp": "Capturar errores asíncronos",
+   "level": 3,
+   "type": "single",
+   "stem": "En Express 4, un manejador async rechaza una promesa y no hay try/catch. ¿Qué se debe hacer?",
+   "options": [
+    {
+     "t": "Registrar el manejador de errores dos veces",
+     "ok": false,
+     "why": "No resuelve que el rechazo no se capture."
+    },
+    {
+     "t": "Llamar a res.next() desde el bloque finally",
+     "ok": false,
+     "why": "res no tiene un método next."
+    },
+    {
+     "t": "Nada: Express 4 lo envía al manejador de errores",
+     "ok": false,
+     "why": "Ese comportamiento llegó en Express 5."
+    },
+    {
+     "t": "Capturar el error y pasarlo con next(err)",
+     "ok": true,
+     "why": "Express 4 no captura rechazos de promesas; Express 5 sí los reenvía."
+    }
+   ],
+   "concept": "next(err) deriva al manejador de errores.",
+   "pitfall": "No considerar la versión mayor de Express.",
+   "sec": 45,
+   "refs": [
+    "errors"
+   ],
+   "tags": [
+    "express"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-009",
+   "sub": "Express",
+   "comp": "Leer parámetros de ruta y de consulta",
+   "level": 1,
+   "type": "single",
+   "stem": "Para la ruta '/cursos/:id' y la petición GET /cursos/7?pagina=2, ¿qué valores se obtienen?",
+   "options": [
+    {
+     "t": "req.params.id es '7' y req.query.pagina es '2'",
+     "ok": true,
+     "why": "El segmento de ruta va en params y la cadena de consulta en query, como texto."
+    },
+    {
+     "t": "req.body.id es '7' y req.query.pagina es '2'",
+     "ok": false,
+     "why": "El cuerpo no contiene parámetros de ruta."
+    },
+    {
+     "t": "req.query.id es '7' y req.params.pagina es '2'",
+     "ok": false,
+     "why": "Están intercambiados."
+    },
+    {
+     "t": "req.params.id es 7 y req.query.pagina es 2, numéricos",
+     "ok": false,
+     "why": "Express entrega cadenas; hay que convertir."
+    }
+   ],
+   "concept": "params, query y body provienen de partes distintas de la petición.",
+   "pitfall": "Comparar con === contra un número sin convertir.",
+   "sec": 45,
+   "refs": [
+    "routing"
+   ],
+   "tags": [
+    "express"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-010",
+   "sub": "MVC",
+   "comp": "Asignar responsabilidades en MVC",
+   "level": 1,
+   "type": "match",
+   "stem": "Relaciona cada elemento de una aplicación MVC con su responsabilidad.",
+   "pairs": [
+    [
+     "Modelo",
+     "Datos y reglas del dominio"
+    ],
+    [
+     "Vista",
+     "Presentación de la información"
+    ],
+    [
+     "Controlador",
+     "Recibe la entrada y coordina la respuesta"
+    ],
+    [
+     "Router",
+     "Dirige cada URL y método a su manejador"
+    ]
+   ],
+   "why": "El router no es parte de las siglas, pero conecta la petición con el controlador.",
+   "concept": "MVC separa datos, presentación y coordinación.",
+   "pitfall": "Escribir consultas SQL en las vistas.",
+   "sec": 45,
+   "refs": [
+    "mvc"
+   ],
+   "tags": [
+    "mvc"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-011",
+   "sub": "Eloquent",
+   "comp": "Detectar el problema N+1",
+   "level": 3,
+   "type": "single",
+   "stem": "Se listan 50 posts y en un bucle se accede a $post->autor->nombre. ¿Cómo se evita el problema N+1?",
+   "code": {
+    "lang": "php",
+    "text": "$posts = Post::all();\nforeach ($posts as $post) {\n    echo $post->autor->nombre;\n}"
+   },
+   "options": [
+    {
+     "t": "Cargar con Post::all()->take(50)",
+     "ok": false,
+     "why": "Sigue cargando la relación de forma diferida."
+    },
+    {
+     "t": "Cargar con Post::with('autor')->get()",
+     "ok": true,
+     "why": "La carga anticipada obtiene los autores en una consulta adicional, no en una por post."
+    },
+    {
+     "t": "Envolver el bucle en una transacción",
+     "ok": false,
+     "why": "No reduce el número de consultas."
+    },
+    {
+     "t": "Declarar la relación autor como atributo fillable",
+     "ok": false,
+     "why": "fillable controla la asignación masiva."
+    }
+   ],
+   "concept": "Eager loading con with().",
+   "pitfall": "No notar las consultas ocultas tras el acceso a relaciones.",
+   "sec": 45,
+   "refs": [
+    "relations",
+    "eloquent"
+   ],
+   "tags": [
+    "eloquent"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-012",
+   "sub": "Eloquent",
+   "comp": "Proteger la asignación masiva",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Para qué sirve la propiedad $fillable de un modelo Eloquent?",
+   "options": [
+    {
+     "t": "Indica las relaciones que se cargan siempre",
+     "ok": false,
+     "why": "Eso corresponde a $with."
+    },
+    {
+     "t": "Lista las columnas que se ocultan al serializar",
+     "ok": false,
+     "why": "Eso corresponde a $hidden."
+    },
+    {
+     "t": "Define las columnas obligatorias en la base de datos",
+     "ok": false,
+     "why": "La obligatoriedad la fijan la validación y el esquema."
+    },
+    {
+     "t": "Lista los atributos que admiten asignación masiva",
+     "ok": true,
+     "why": "Evita que create() o fill() escriban campos no autorizados enviados por el cliente."
+    }
+   ],
+   "concept": "Protección contra asignación masiva.",
+   "pitfall": "Pasar todo el request a create() con la protección desactivada.",
+   "sec": 45,
+   "refs": [
+    "eloquent"
+   ],
+   "tags": [
+    "eloquent"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-013",
+   "sub": "Eloquent",
+   "comp": "Declarar relaciones",
+   "level": 2,
+   "type": "single",
+   "stem": "La tabla posts tiene la columna user_id. En el modelo Post, ¿qué relación hacia User corresponde?",
+   "options": [
+    {
+     "t": "belongsToMany(User::class)",
+     "ok": false,
+     "why": "Se usa para muchos a muchos con tabla intermedia."
+    },
+    {
+     "t": "belongsTo(User::class)",
+     "ok": true,
+     "why": "El modelo que contiene la clave foránea pertenece al otro."
+    },
+    {
+     "t": "hasMany(User::class)",
+     "ok": false,
+     "why": "Indicaría que varios usuarios referencian a un post."
+    },
+    {
+     "t": "hasOne(User::class)",
+     "ok": false,
+     "why": "Esperaría la clave foránea en la tabla users."
+    }
+   ],
+   "concept": "belongsTo está del lado de la clave foránea; hasMany, del lado opuesto.",
+   "pitfall": "Intercambiar hasOne y belongsTo.",
+   "sec": 45,
+   "refs": [
+    "relations"
+   ],
+   "tags": [
+    "eloquent"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-014",
+   "sub": "Middleware",
+   "comp": "Aplicar middleware en Laravel",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué uso es propio de un middleware en Laravel?",
+   "options": [
+    {
+     "t": "Definir las columnas y los tipos de una tabla",
+     "ok": false,
+     "why": "Es tarea de las migraciones."
+    },
+    {
+     "t": "Renderizar la plantilla HTML de una vista",
+     "ok": false,
+     "why": "Lo hace el motor de vistas Blade."
+    },
+    {
+     "t": "Verificar autenticación antes de llegar al controlador",
+     "ok": true,
+     "why": "El middleware filtra peticiones y puede redirigir o rechazar."
+    },
+    {
+     "t": "Mapear una fila de la base a un objeto",
+     "ok": false,
+     "why": "Es tarea del ORM Eloquent."
+    }
+   ],
+   "concept": "El middleware envuelve la petición y la respuesta.",
+   "pitfall": "Repetir la verificación de acceso en cada método del controlador.",
+   "sec": 45,
+   "refs": [
+    "lmw"
+   ],
+   "tags": [
+    "middleware"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-015",
+   "sub": "Eventos",
+   "comp": "Reconocer que emit es síncrono",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este programa en Node (CommonJS)?",
+   "code": {
+    "lang": "javascript",
+    "text": "const { EventEmitter } = require(\"node:events\");\nconst e = new EventEmitter();\ne.on(\"x\", () => process.stdout.write(\"2\"));\nprocess.stdout.write(\"1\");\ne.emit(\"x\");\nprocess.stdout.write(\"3\");"
+   },
+   "options": [
+    {
+     "t": "132",
+     "ok": false,
+     "why": "El oyente no se difiere a una vuelta posterior."
+    },
+    {
+     "t": "213",
+     "ok": false,
+     "why": "on solo registra; no ejecuta."
+    },
+    {
+     "t": "123",
+     "ok": true,
+     "why": "emit llama a los oyentes de forma síncrona antes de retornar."
+    },
+    {
+     "t": "13",
+     "ok": false,
+     "why": "El evento sí tiene un oyente registrado."
+    }
+   ],
+   "concept": "EventEmitter invoca los oyentes en orden y de inmediato.",
+   "pitfall": "Suponer que todo evento es asíncrono.",
+   "sec": 70,
+   "refs": [
+    "events"
+   ],
+   "tags": [
+    "eventos"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "node-mvc-016",
+   "sub": "JavaScript",
+   "comp": "Distinguir el ámbito de var y let en closures",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este programa en Node (CommonJS)?",
+   "code": {
+    "lang": "javascript",
+    "text": "const f = [], g = [];\nfor (var i = 0; i < 3; i++) f.push(() => i);\nfor (let j = 0; j < 3; j++) g.push(() => j);\nconsole.log(f[0](), g[0]());"
+   },
+   "options": [
+    {
+     "t": "0 3",
+     "ok": false,
+     "why": "Invierte el comportamiento."
+    },
+    {
+     "t": "0 0",
+     "ok": false,
+     "why": "var no crea una copia por iteración."
+    },
+    {
+     "t": "3 3",
+     "ok": false,
+     "why": "let conserva el valor de cada vuelta."
+    },
+    {
+     "t": "3 0",
+     "ok": true,
+     "why": "var comparte una sola variable, que termina en 3; let crea una por iteración."
+    }
+   ],
+   "concept": "let tiene ámbito de bloque.",
+   "pitfall": "Usar var en bucles con callbacks.",
+   "sec": 50,
+   "refs": [
+    "let"
+   ],
+   "tags": [
+    "javascript"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "node-mvc-017",
+   "sub": "Asincronía",
+   "comp": "Leer resultados de allSettled",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este programa en Node (CommonJS)?",
+   "code": {
+    "lang": "javascript",
+    "text": "Promise.allSettled([Promise.resolve(1), Promise.reject(2)])\n  .then(r => console.log(r.map(x => x.status).join(\",\")));"
+   },
+   "options": [
+    {
+     "t": "fulfilled,rejected",
+     "ok": true,
+     "why": "allSettled espera todas las promesas e informa el estado de cada una."
+    },
+    {
+     "t": "fulfilled",
+     "ok": false,
+     "why": "También incluye las rechazadas."
+    },
+    {
+     "t": "resolved,rejected",
+     "ok": false,
+     "why": "El estado se llama fulfilled."
+    },
+    {
+     "t": "rejected",
+     "ok": false,
+     "why": "No se rechaza ante el primer fallo."
+    }
+   ],
+   "concept": "allSettled nunca descarta resultados.",
+   "pitfall": "Usar Promise.all cuando se toleran fallos parciales.",
+   "sec": 50,
+   "refs": [
+    "allsettled"
+   ],
+   "tags": [
+    "asincronía"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "node-mvc-018",
+   "sub": "Módulos",
+   "comp": "Entender la caché de require",
+   "level": 2,
+   "type": "single",
+   "stem": "Dos archivos de la misma aplicación hacen require del mismo módulo local. ¿Qué ocurre normalmente?",
+   "options": [
+    {
+     "t": "Se evalúa en cada require y no comparten estado",
+     "ok": false,
+     "why": "La caché evita la reevaluación."
+    },
+    {
+     "t": "El segundo recibe una copia profunda del export",
+     "ok": false,
+     "why": "Recibe la misma referencia."
+    },
+    {
+     "t": "El segundo require lanza un error de duplicado",
+     "ok": false,
+     "why": "Requerir varias veces es válido."
+    },
+    {
+     "t": "El código se evalúa una vez y comparten el export",
+     "ok": true,
+     "why": "Node cachea el módulo por su ruta resuelta."
+    }
+   ],
+   "concept": "require.cache guarda los módulos cargados.",
+   "pitfall": "Mutar el export sin prever que se comparte.",
+   "sec": 50,
+   "refs": [
+    "modules"
+   ],
+   "tags": [
+    "módulos"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-019",
+   "sub": "Node",
+   "comp": "Delegar trabajo intensivo en CPU",
+   "level": 3,
+   "type": "single",
+   "stem": "Un servidor debe calcular firmas costosas en CPU sin frenar las demás peticiones. ¿Qué opción es adecuada?",
+   "options": [
+    {
+     "t": "Ejecutar el cálculo en worker threads",
+     "ok": true,
+     "why": "Corre JavaScript en hilos separados del principal."
+    },
+    {
+     "t": "Envolver el cálculo en una promesa",
+     "ok": false,
+     "why": "El ejecutor sigue en el hilo principal."
+    },
+    {
+     "t": "Programarlo con process.nextTick",
+     "ok": false,
+     "why": "Solo cambia el momento, en el mismo hilo."
+    },
+    {
+     "t": "Llamarlo desde setTimeout con cero",
+     "ok": false,
+     "why": "Al ejecutarse bloquea igualmente."
+    }
+   ],
+   "concept": "Las promesas no crean paralelismo para código CPU.",
+   "pitfall": "Confundir asíncrono con paralelo.",
+   "sec": 70,
+   "refs": [
+    "workers",
+    "dont-block"
+   ],
+   "tags": [
+    "node"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-020",
+   "sub": "Streams",
+   "comp": "Elegir streams para archivos grandes",
+   "level": 2,
+   "type": "single",
+   "stem": "Hay que enviar un archivo de 2 GB como respuesta. ¿Qué enfoque limita mejor el uso de memoria?",
+   "options": [
+    {
+     "t": "Leerlo con readFileSync antes de escuchar",
+     "ok": false,
+     "why": "Retiene el contenido y además bloquea."
+    },
+    {
+     "t": "Concatenar cada bloque en una cadena",
+     "ok": false,
+     "why": "La cadena crece hasta el tamaño total."
+    },
+    {
+     "t": "Usar pipeline desde un stream de lectura",
+     "ok": true,
+     "why": "Transfiere por bloques, respeta la contrapresión y propaga errores."
+    },
+    {
+     "t": "Leerlo completo con fs.promises.readFile",
+     "ok": false,
+     "why": "Carga todo en memoria."
+    }
+   ],
+   "concept": "Contrapresión: el productor se ajusta al consumidor.",
+   "pitfall": "Usar pipe sin manejar errores.",
+   "sec": 50,
+   "refs": [
+    "stream"
+   ],
+   "tags": [
+    "streams"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-021",
+   "sub": "npm",
+   "comp": "Instalar de forma reproducible",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué comando conviene en CI para instalar exactamente lo indicado en package-lock.json?",
+   "options": [
+    {
+     "t": "npm init",
+     "ok": false,
+     "why": "Crea un package.json."
+    },
+    {
+     "t": "npm audit fix",
+     "ok": false,
+     "why": "Modifica dependencias por seguridad."
+    },
+    {
+     "t": "npm ci",
+     "ok": true,
+     "why": "Instala desde el lock y falla si no concuerda con package.json."
+    },
+    {
+     "t": "npm update",
+     "ok": false,
+     "why": "Busca versiones nuevas dentro de los rangos."
+    }
+   ],
+   "concept": "El lockfile fija el árbol de dependencias.",
+   "pitfall": "No versionar el lockfile.",
+   "sec": 40,
+   "refs": [
+    "npmci"
+   ],
+   "tags": [
+    "npm"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-022",
+   "sub": "Express",
+   "comp": "Interpretar un cuerpo JSON",
+   "level": 1,
+   "type": "single",
+   "stem": "En una ruta POST de Express, req.body es undefined aunque se envía JSON con el tipo correcto. ¿Qué falta?",
+   "options": [
+    {
+     "t": "Registrar app.use(express.static('json'))",
+     "ok": false,
+     "why": "Sirve archivos estáticos."
+    },
+    {
+     "t": "Declarar la ruta con app.get en vez de post",
+     "ok": false,
+     "why": "No coincidiría con la petición."
+    },
+    {
+     "t": "Leer req.query en vez del cuerpo enviado",
+     "ok": false,
+     "why": "query corresponde a la URL."
+    },
+    {
+     "t": "Registrar app.use(express.json()) antes",
+     "ok": true,
+     "why": "Ese middleware analiza el cuerpo y llena req.body."
+    }
+   ],
+   "concept": "El cuerpo requiere un parser.",
+   "pitfall": "Registrar el parser después de las rutas.",
+   "sec": 40,
+   "refs": [
+    "exapi"
+   ],
+   "tags": [
+    "express"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-023",
+   "sub": "Express",
+   "comp": "Razonar sobre el orden de registro",
+   "level": 2,
+   "type": "single",
+   "stem": "app.get('/a', manejador) responde sin llamar a next y después se registra app.use(registrar). ¿Se ejecuta registrar al pedir /a?",
+   "options": [
+    {
+     "t": "No, la respuesta ya terminó la cadena",
+     "ok": true,
+     "why": "El orden de registro determina la ejecución."
+    },
+    {
+     "t": "Sí, app.use siempre se ejecuta primero",
+     "ok": false,
+     "why": "No tiene prioridad sobre el orden."
+    },
+    {
+     "t": "No, porque app.use solo atiende peticiones POST",
+     "ok": false,
+     "why": "app.use atiende cualquier método."
+    },
+    {
+     "t": "Sí, se ejecuta después de enviar la respuesta",
+     "ok": false,
+     "why": "Sin next no se continúa."
+    }
+   ],
+   "concept": "Express recorre la pila en orden.",
+   "pitfall": "Registrar autenticación o logs al final.",
+   "sec": 50,
+   "refs": [
+    "mw"
+   ],
+   "tags": [
+    "express"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-024",
+   "sub": "Express",
+   "comp": "Montar routers",
+   "level": 2,
+   "type": "single",
+   "stem": "Un router define router.get('/:id') y se monta con app.use('/cursos', router). ¿Qué URL atiende?",
+   "options": [
+    {
+     "t": "/cursos/7",
+     "ok": true,
+     "why": "El prefijo de montaje se antepone a la ruta del router."
+    },
+    {
+     "t": "/cursos/id/7",
+     "ok": false,
+     "why": "id es el nombre del parámetro, no un segmento."
+    },
+    {
+     "t": "/7",
+     "ok": false,
+     "why": "El router no queda en la raíz."
+    },
+    {
+     "t": "/router/cursos/7",
+     "ok": false,
+     "why": "El nombre de la variable no forma parte de la URL."
+    }
+   ],
+   "concept": "express.Router agrupa rutas bajo un prefijo.",
+   "pitfall": "Repetir el prefijo dentro del router.",
+   "sec": 50,
+   "refs": [
+    "routing"
+   ],
+   "tags": [
+    "express"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-025",
+   "sub": "Node",
+   "comp": "Manejar configuración por entorno",
+   "level": 2,
+   "type": "single",
+   "stem": "Se define PUERTO=0080 como variable de entorno. ¿Qué tipo tiene process.env.PUERTO?",
+   "options": [
+    {
+     "t": "Número entero",
+     "ok": false,
+     "why": "No hay conversión automática."
+    },
+    {
+     "t": "Booleano",
+     "ok": false,
+     "why": "No se infiere ningún booleano."
+    },
+    {
+     "t": "Cadena de texto",
+     "ok": true,
+     "why": "Las variables de entorno se exponen como strings."
+    },
+    {
+     "t": "Objeto Number",
+     "ok": false,
+     "why": "Tampoco se crea un objeto numérico."
+    }
+   ],
+   "concept": "process.env entrega texto.",
+   "pitfall": "Tratar la cadena 'false' como falsa.",
+   "sec": 50,
+   "refs": [
+    "process"
+   ],
+   "tags": [
+    "node"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-026",
+   "sub": "Laravel",
+   "comp": "Versionar cambios de esquema",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Para qué sirven las migraciones de Laravel?",
+   "options": [
+    {
+     "t": "Trasladar las sesiones entre servidores",
+     "ok": false,
+     "why": "No gestionan sesiones."
+    },
+    {
+     "t": "Versionar los cambios del esquema en código",
+     "ok": true,
+     "why": "Permiten aplicarlos y revertirlos de forma repetible."
+    },
+    {
+     "t": "Copiar los datos de producción al repositorio",
+     "ok": false,
+     "why": "No son respaldos de datos."
+    },
+    {
+     "t": "Convertir controladores a otra versión de PHP",
+     "ok": false,
+     "why": "No transforman código."
+    }
+   ],
+   "concept": "Cada migración define up y down.",
+   "pitfall": "Editar una migración ya aplicada en producción.",
+   "sec": 40,
+   "refs": [
+    "migrations"
+   ],
+   "tags": [
+    "laravel"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-027",
+   "sub": "Laravel",
+   "comp": "Escapar salida en Blade",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué diferencia hay en Blade entre {{ $x }} y {!! $x !!}?",
+   "options": [
+    {
+     "t": "La segunda valida el dato antes de mostrar",
+     "ok": false,
+     "why": "No valida nada."
+    },
+    {
+     "t": "La primera escapa HTML y la segunda no",
+     "ok": true,
+     "why": "{{ }} aplica escape; {!! !!} imprime el contenido crudo."
+    },
+    {
+     "t": "La primera usa caché y la segunda no",
+     "ok": false,
+     "why": "No tiene relación con la caché."
+    },
+    {
+     "t": "La primera es PHP y la segunda JavaScript",
+     "ok": false,
+     "why": "Ambas imprimen valores PHP."
+    }
+   ],
+   "concept": "El escape por defecto protege contra XSS.",
+   "pitfall": "Usar {!! !!} con datos de usuario.",
+   "sec": 50,
+   "refs": [
+    "blade"
+   ],
+   "tags": [
+    "laravel"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-028",
+   "sub": "Laravel",
+   "comp": "Usar route model binding",
+   "level": 3,
+   "type": "single",
+   "stem": "Una ruta /posts/{post} recibe en el controlador el parámetro Post $post. Si el id no existe, ¿qué pasa por defecto?",
+   "options": [
+    {
+     "t": "Se crea un Post vacío",
+     "ok": false,
+     "why": "No se crean modelos."
+    },
+    {
+     "t": "Se redirige a /posts",
+     "ok": false,
+     "why": "No hay redirección por defecto."
+    },
+    {
+     "t": "Laravel responde 404",
+     "ok": true,
+     "why": "El enlace implícito busca el modelo y falla si no existe."
+    },
+    {
+     "t": "$post llega como null",
+     "ok": false,
+     "why": "No se invoca el método con null en este caso."
+    }
+   ],
+   "concept": "Enlace implícito de modelos en rutas.",
+   "pitfall": "Suponer que además comprueba permisos del usuario.",
+   "sec": 70,
+   "refs": [
+    "lrouting"
+   ],
+   "tags": [
+    "laravel"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-029",
+   "sub": "ORM",
+   "comp": "Evitar inyección SQL con un ORM",
+   "level": 3,
+   "type": "multi",
+   "stem": "En Laravel, ¿qué usos pasan de forma segura la entrada del usuario como valor?",
+   "options": [
+    {
+     "t": "where('email', $email)",
+     "ok": true,
+     "why": "El valor se envía como parámetro."
+    },
+    {
+     "t": "whereIn('id', $ids)",
+     "ok": true,
+     "why": "Cada elemento se enlaza como parámetro."
+    },
+    {
+     "t": "orderByRaw($request->input('orden'))",
+     "ok": false,
+     "why": "Inserta SQL controlado por el usuario."
+    },
+    {
+     "t": "whereRaw('email = ?', [$email])",
+     "ok": true,
+     "why": "El SQL crudo usa un marcador."
+    },
+    {
+     "t": "whereRaw(\"email = '$email'\")",
+     "ok": false,
+     "why": "Concatena la entrada en el SQL."
+    }
+   ],
+   "concept": "Un ORM protege los valores enlazados, no el SQL crudo concatenado.",
+   "pitfall": "Creer que usar ORM elimina todo riesgo.",
+   "sec": 70,
+   "refs": [
+    "queries"
+   ],
+   "tags": [
+    "orm"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "node-mvc-030",
+   "sub": "MVC",
+   "comp": "Seguir el ciclo de una petición MVC",
+   "level": 2,
+   "type": "order",
+   "stem": "Ordena el recorrido típico de una petición que muestra un listado en una aplicación MVC web.",
+   "items": [
+    "El router elige el controlador según URL y método",
+    "El controlador solicita los datos al modelo",
+    "El modelo consulta la base y devuelve resultados",
+    "El controlador entrega los datos a la vista",
+    "La vista genera la respuesta HTML"
+   ],
+   "why": "El controlador coordina: obtiene datos del modelo y luego elige la vista que los presenta.",
+   "concept": "Separación de responsabilidades en la petición.",
+   "pitfall": "Consultar la base desde la vista.",
+   "sec": 50,
+   "refs": [
+    "mvc"
+   ],
+   "tags": [
+    "mvc"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  }
+ ],
+ "mixed": [
+  "node-mvc-001",
+  "node-mvc-002",
+  "node-mvc-003",
+  "node-mvc-004",
+  "node-mvc-005",
+  "node-mvc-006",
+  "node-mvc-007",
+  "node-mvc-008",
+  "node-mvc-009",
+  "node-mvc-010",
+  "node-mvc-011",
+  "node-mvc-012",
+  "node-mvc-013",
+  "node-mvc-014",
+  "node-mvc-015",
+  "node-mvc-016",
+  "node-mvc-017",
+  "node-mvc-018",
+  "node-mvc-019",
+  "node-mvc-020",
+  "node-mvc-021",
+  "node-mvc-022",
+  "node-mvc-023",
+  "node-mvc-024",
+  "node-mvc-025",
+  "node-mvc-026",
+  "node-mvc-027",
+  "node-mvc-028",
+  "node-mvc-029",
+  "node-mvc-030"
+ ]
+}
