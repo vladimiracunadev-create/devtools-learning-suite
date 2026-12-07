@@ -107,7 +107,7 @@ Para desarrollo local sin Docker.
 
    ```bash
    cd /var/www/html
-   sudo git clone https://github.com/tu-usuario/microsistemas.git
+   sudo git clone https://github.com/tu-usuario/devtools-learning-suite.git
    ```
 
 3. **Permisos**:

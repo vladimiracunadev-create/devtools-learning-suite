@@ -1,4 +1,4 @@
-# Arquitectura - Microsistemas Suite
+# Arquitectura - DevTools Learning Suite
 
 Este documento describe la estructura del proyecto, el flujo de datos y las decisiones de diseno que permiten que Microsistemas sea una suite robusta y modular.
 

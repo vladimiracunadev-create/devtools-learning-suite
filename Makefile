@@ -1,4 +1,4 @@
-# Makefile for Microsistemas
+# Makefile for DevTools Learning Suite
 
 .PHONY: help install autoload refresh up down serve lint-md install-hooks git-push hub-list hub-run hub-up hub-doctor k8s-apply
 

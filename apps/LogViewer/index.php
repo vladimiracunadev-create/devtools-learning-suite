@@ -62,7 +62,7 @@ if ($selectedLog) {
 
 <head>
     <meta charset="UTF-8">
-    <title>Log Viewer | Microsistemas</title>
+    <title>Log Viewer | DevTools Learning Suite</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;

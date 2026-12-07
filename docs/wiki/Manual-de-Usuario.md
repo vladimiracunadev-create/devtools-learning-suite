@@ -1,6 +1,6 @@
 # Manual de Usuario Final (USER_MANUAL)
 
-Bienvenido a la guia oficial de **Microsistemas Suite**. Este documento le ayudara a dominar cada herramienta para maximizar su productividad.
+Bienvenido a la guia oficial de **DevTools Learning Suite**. Este documento le ayudara a dominar cada herramienta para maximizar su productividad.
 
 ---
 

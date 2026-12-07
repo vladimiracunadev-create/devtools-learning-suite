@@ -1,4 +1,4 @@
-# 📁 Referencia Completa de Archivos - Microsistemas
+# 📁 Referencia Completa de Archivos - DevTools Learning Suite
 
 Guia detallada de **cada archivo y directorio** del proyecto. Cada entrada incluye su proposito, como funciona internamente y su nivel de importancia para el sistema.
 

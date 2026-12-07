@@ -1,4 +1,4 @@
-# Microsistemas MCP Server (V1 - Solo Lectura)
+# DevTools Learning Suite MCP Server (V1 - Solo Lectura)
 
 ## 📌 Que es esto?
 

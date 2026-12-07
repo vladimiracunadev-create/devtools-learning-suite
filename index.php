@@ -1,13 +1,13 @@
 <?php require_once __DIR__ . '/vendor/autoload.php'; ?>
 <!--
-    Dashboard Principal de Microsistemas
+    Dashboard Principal de DevTools Learning Suite
     Punto de entrada para acceder a todas las aplicaciones del sistema.
     Maneja la carga de configuraciones y la presentación visual del menú.
 -->
 <!DOCTYPE html>
 <html lang="es">
 <!--
-    Microsistemas - Dashboard Principal
+    DevTools Learning Suite - Dashboard Principal
     Este archivo sirve como punto de entrada para acceder a todas las herramientas
     disponibles en la suite. Utiliza un diseño moderno y responsive.
 -->
@@ -15,7 +15,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Microsistemas | Dashboard</title>
+    <title>DevTools Learning Suite | Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -134,7 +134,7 @@
 <body>
 
     <header>
-        <h1>Microsistemas</h1>
+        <h1>DevTools Learning Suite</h1>
         <p class="subtitle">Suite de herramientas de desarrollo y productividad</p>
         <div style="margin-top: 20px;">
             <a href="doc.php?file=USER_MANUAL.md"

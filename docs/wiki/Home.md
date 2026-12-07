@@ -1,4 +1,4 @@
-# Bienvenido a la Wiki de Microsistemas Suite 🚀
+# Bienvenido a la Wiki de DevTools Learning Suite 🚀
 
 **Microsistemas** es una suite profesional de herramientas modulares disenadas para ingenieros de software, administradores de sistemas y entusiastas del desarrollo. El proyecto demuestra como transformar una coleccion de scripts en un ecosistema robusto, seguro y **operativamente resiliente** bajo estandares modernos.
 
@@ -33,7 +33,7 @@ Usa el **Sidebar** lateral para navegar por las guias detalladas:
 
 ---
 
-## 🛠️ Microsistemas Hub
+## 🛠️ DevTools Learning Suite Hub
 
 El **Hub** es nuestra herramienta CLI para gestionar todo el ecosistema. Consulta la **[Guia del Hub](Hub-CLI)** para aprender a usar los comandos `list`, `run`, `up` y `doctor`.
 

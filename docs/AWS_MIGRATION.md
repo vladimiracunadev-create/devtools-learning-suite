@@ -1,6 +1,6 @@
 <div align="center">
 
-# ☁️ Migración a AWS — Microsistemas Suite
+# ☁️ Migración a AWS — DevTools Learning Suite
 
 ### Guía completa de despliegue en la nube de Amazon Web Services
 
@@ -12,7 +12,7 @@
 
 <br>
 
-Análisis profundo y plan paso a paso para llevar **Microsistemas Suite** desde PHP CLI/Docker local hasta una infraestructura productiva en AWS.<br>
+Análisis profundo y plan paso a paso para llevar **DevTools Learning Suite** desde PHP CLI/Docker local hasta una infraestructura productiva en AWS.<br>
 Incluye **3 estrategias** de despliegue, comparativas de costos, diagramas de arquitectura y guías ejecutables.
 
 <br>
@@ -47,7 +47,7 @@ Incluye **3 estrategias** de despliegue, comparativas de costos, diagramas de ar
 
 ## 🎯 Resumen ejecutivo
 
-**Microsistemas Suite** es un monolito modular PHP 8.6.0 + MySQL 8.4 servido por Apache, con 13 microapps independientes,
+**DevTools Learning Suite** es un monolito modular PHP 8.6.0 + MySQL 8.4 servido por Apache, con 13 microapps independientes,
 landing estática, servidor MCP local y un stack Docker reproducible. La arquitectura *12-Factor* y la separación
 limpia entre `apps/`, `src/Core` y assets estáticos lo hacen **altamente portable a la nube**.
 

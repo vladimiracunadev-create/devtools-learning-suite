@@ -1,6 +1,6 @@
 # Hoja de Ruta (ROADMAP)
 
-Este documento traza el camino evolutivo de **Microsistemas Suite**. Nuestra vision es crear la navaja suiza definitiva para ingenieros de software.
+Este documento traza el camino evolutivo de **DevTools Learning Suite**. Nuestra vision es crear la navaja suiza definitiva para ingenieros de software.
 
 ## ✅ Hitos Alcanzados (2026)
 

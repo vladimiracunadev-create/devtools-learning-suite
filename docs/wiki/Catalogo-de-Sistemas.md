@@ -28,7 +28,7 @@ Antes de detallar las aplicaciones, es fundamental entender los cambios estructu
 
 ---
 
-## 🛠️ Catalogo de Microsistemas (apps/)
+## 🛠️ Catalogo de DevTools Learning Suite (apps/)
 
 ### 📊 CapacitySim (El Simulador de Carga)
 

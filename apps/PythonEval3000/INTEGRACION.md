@@ -1,4 +1,4 @@
-# Integración sugerida en Microsistemas
+# Integración sugerida en DevTools Learning Suite
 
 ## Carpeta objetivo
 

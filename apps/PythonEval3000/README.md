@@ -25,7 +25,7 @@ Microsistema estático de evaluación y estudio para Python y Data Science basad
 Esta herramienta usa `fetch()` para cargar JSON local.
 **Debe abrirse desde un servidor web** (`http://`), no con `file://`.
 
-## Integración limpia con Microsistemas
+## Integración limpia con DevTools Learning Suite
 
 1. Copia la carpeta `apps/PythonEval3000/` dentro del repositorio.
 2. Agrega una tarjeta al dashboard raíz (`index.php`) usando el snippet en `snippets/dashboard-card-python-eval-3000.html`.

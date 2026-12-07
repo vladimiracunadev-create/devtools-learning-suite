@@ -27,7 +27,7 @@ Si tienes un problema, solicitud o duda y tras haber leido exhaustivamente los d
 ### 🐛 Para Errores (Bugs)
 
 Registra el fallo directamente a traves del gestor de Issues Oficial de Github:
-👉 **[Abrir un Issue por Bug](https://github.com/vladimiracunadev-create/microsistemas/issues/new?template=bug_report.md)**
+👉 **[Abrir un Issue por Bug](https://github.com/vladimiracunadev-create/devtools-learning-suite/issues/new?template=bug_report.md)**
 
 *Informacion requerida minima:*
 
@@ -39,7 +39,7 @@ Registra el fallo directamente a traves del gestor de Issues Oficial de Github:
 ### 💡 Para Sugerencias e Ideas de Modulos
 
 Si quieres proponer una nueva micro-aplicacion o refactor a una existente:
-👉 **[Sugerir una Funcionalidad](https://github.com/vladimiracunadev-create/microsistemas/issues/new?template=feature_request.md)**
+👉 **[Sugerir una Funcionalidad](https://github.com/vladimiracunadev-create/devtools-learning-suite/issues/new?template=feature_request.md)**
 
 ### 🤔 Consultas Estructurales o de Reclutamiento
 

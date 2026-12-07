@@ -1,6 +1,6 @@
 # Arquitectura del Sistema (ARCHITECTURE)
 
-Este documento describe la estructura interna de **Microsistemas Suite**, los patrones arquitectonicos implementados, y el flujo de automatizacion del proyecto.
+Este documento describe la estructura interna de **DevTools Learning Suite**, los patrones arquitectonicos implementados, y el flujo de automatizacion del proyecto.
 
 ---
 

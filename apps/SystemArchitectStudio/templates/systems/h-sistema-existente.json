@@ -8,7 +8,7 @@
     "audience": "Personas que desarrollan y mantienen la suite, y quienes usan sus herramientas",
     "owner": "Mantenedor del repositorio",
     "existingSystem": {
-      "repository": "vladimiracunadev-create/microsistemas",
+      "repository": "vladimiracunadev-create/devtools-learning-suite",
       "currentStack": "PHP para el dashboard y varias aplicaciones, JavaScript sin dependencias para las herramientas estáticas, Python para los scripts de catálogo y el servidor MCP, Docker y Kubernetes para el despliegue, Makefile y Hub CLI para la operación",
       "knownConstraints": "No eliminar aplicaciones ni renombrar productos; no reordenar las tarjetas existentes del dashboard; no agregar dependencias globales sin necesidad; el servidor MCP conserva su política de solo lectura; la documentación de docs/ y docs/wiki debe contar lo mismo con distinta profundidad",
       "hasTests": true,

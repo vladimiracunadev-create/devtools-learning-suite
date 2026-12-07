@@ -24,8 +24,8 @@ una version anterior. Consulte el detalle en [SECURITY_CVE_2026-12.md](SECURITY_
 Requiere Docker Desktop o Docker Engine con Compose.
 
 ```powershell
-git clone https://github.com/vladimiracunadev-create/microsistemas.git
-cd microsistemas
+git clone https://github.com/vladimiracunadev-create/devtools-learning-suite.git
+cd devtools-learning-suite
 Copy-Item .env.example .env
 docker compose up -d --build
 ```

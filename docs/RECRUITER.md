@@ -475,7 +475,7 @@ Si estas evaluando este proyecto como parte de un proceso de seleccion, te recom
 **Desarrollador**: Vladimir Acuna Valdebenito
 **LinkedIn**: [vladimir-acuna-valdebenito](https://www.linkedin.com/in/vladimir-acu%C3%B1a-valdebenito-11924a29/)
 **GitHub**: [vladimiracunadev-create](https://github.com/vladimiracunadev-create)
-**Proyecto**: [Microsistemas Repository](https://github.com/vladimiracunadev-create/microsistemas)
+**Proyecto**: [DevTools Learning Suite](https://github.com/vladimiracunadev-create/devtools-learning-suite)
 
 ---
 

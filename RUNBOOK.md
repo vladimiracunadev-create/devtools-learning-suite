@@ -26,8 +26,8 @@ El metodo mas fiable que garantiza un entorno inmutable.
 
 ```bash
 # 1. Clonar el repositorio y entrar
-git clone https://github.com/vladimiracunadev-create/microsistemas.git
-cd microsistemas
+git clone https://github.com/vladimiracunadev-create/devtools-learning-suite.git
+cd devtools-learning-suite
 
 # 2. Configurar el entorno
 cp .env.example .env

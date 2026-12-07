@@ -1,4 +1,4 @@
-# Especificaciones Tecnicas - Microsistemas Suite
+# Especificaciones Tecnicas - DevTools Learning Suite
 
 Este documento detalla la arquitectura, tecnologias y estandares utilizados en el proyecto para asegurar su escalabilidad y mantenibilidad.
 

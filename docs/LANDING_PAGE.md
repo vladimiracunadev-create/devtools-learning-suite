@@ -1,4 +1,4 @@
-# Landing Page de Microsistemas
+# Landing Page de DevTools Learning Suite
 
 Esta landing se agrego para presentar **Microsistemas** como producto, sin reemplazar ni modificar el dashboard PHP principal del repositorio.
 
@@ -34,7 +34,7 @@ Este workflow publica el contenido de `landing/` como artefacto de GitHub Pages 
 
 URL esperada si GitHub Pages queda habilitado para este repositorio:
 
-- `https://vladimiracunadev-create.github.io/microsistemas/`
+- `https://vladimiracunadev-create.github.io/devtools-learning-suite/`
 
 Si GitHub todavia no activa Pages automaticamente, puede ser necesario dejar en la configuracion del repositorio:
 

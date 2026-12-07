@@ -1,6 +1,6 @@
 # Guia de Contribucion (CONTRIBUTING)
 
-Gracias por querer mejorar **Microsistemas Suite**! Para mantener la calidad de un paquete profesional, seguimos estos estandares.
+Gracias por querer mejorar **DevTools Learning Suite**! Para mantener la calidad de un paquete profesional, seguimos estos estandares.
 
 ## 📋 Proceso de Pull Request
 
