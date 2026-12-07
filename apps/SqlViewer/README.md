@@ -23,7 +23,7 @@ Utiliza las variables de entorno por defecto definidas en el nucleo (`.env`), pe
 ## Detalles Tecnicos
 
 - **Tecnologia**: PHP 8.x, PDO (PHP Data Objects).
-- **Core**: Utiliza `Microsistemas\Core\Database::getPDO()` para una gestion unificada y segura de conexiones.
+- **Core**: Utiliza `DevToolsSuite\Core\Database::getPDO()` para una gestion unificada y segura de conexiones.
 - **Seguridad**: Prevencion de inyeccion SQL mediante el uso de PDO y sanitizacion de salida.
 
 ## Endpoints de Monitoreo

@@ -6,13 +6,51 @@ Todos los cambios notables en este proyecto seran documentados en este archivo. 
 
 ### Nuevo
 
-- Microsistema **Technical Assessment Trainer** `0.1.0` en
+- Microapp **Technical Assessment Trainer** `0.1.0` en
   `apps/TechnicalAssessmentTrainer/`: simulaciones cronometradas, estudio,
   explorador, analitica, planes, convocatorias locales y documentos imprimibles.
   Banco de 1.470 preguntas, pendiente de revision humana: ver
   `docs/ESTADO_Y_RIESGOS.md` dentro de la app.
 - Recurso MCP de solo lectura `repo://apps/technical-assessment-trainer/catalog`.
 - Job de CI con las pruebas y la validacion del banco.
+- Seccion de seguridad de las microapps estaticas en `SECURITY.md`: modelo de
+  amenaza del contenido importado, controles verificados de Technical Assessment
+  Trainer (CSP propia, DOM sin `innerHTML`, tope de 3 MB, enlaces `http`/`https`,
+  sin red externa) y lo que queda sin cubrir.
+- Seccion "Seguridad" en el README de Technical Assessment Trainer.
+- ADR `0003-renombrar-el-proyecto.md` con el alcance del renombre.
+
+### Cambiado
+
+- Renombre completo de `Microsistemas` a `DevTools Learning Suite`, incluidos los
+  identificadores tecnicos que el renombre anterior habia conservado: namespace PHP
+  (`Microsistemas\Core` -> `DevToolsSuite\Core`), paquete Composer
+  (`vladimir/devtools-learning-suite`), contenedores y red de Docker
+  (`devtools-suite-web`, `devtools-suite-db`, `devtools-suite-net`), imagen de CI y
+  GHCR (`devtools-learning-suite`, ahora igual que la de `docker-publish.yml`),
+  nombre del workflow de CI y recursos de ejemplo de AWS.
+- El termino generico pasa de "microsistema" a "microapp", en linea con el README, y
+  la skill `skills/integrar-microsistema/` pasa a `skills/integrar-microapp/` (con su
+  recurso MCP `repo://skills/integrar-microapp`).
+- `About` de GitHub en espanol, con icono, descripcion extendida y 20 topics.
+
+### Corregido
+
+- `SECURITY.md` se contradecia: la Fase 2 declaraba la autenticacion basica
+  "pendiente de evaluacion" cuando la Fase 3 ya la habia resuelto como bloque
+  comentado en `.htaccess`.
+- `SECURITY.md` atribuia a Dependabot una proteccion que el repositorio no tiene:
+  las alertas estan desactivadas; solo hay PR de actualizacion de versiones.
+- Concordancia de genero en la documentacion tras el cambio de termino
+  ("la microapp", "estas microapps").
+
+### Pendiente
+
+- Llevar la CSP propia y el DOM solo-texto al resto de las microapps estaticas:
+  AwsGenerator, CapacitySim, GitTrainer, KatasMultiLang, PythonEval3000 y
+  YmlGenerator usan `innerHTML`. Registrado en `ROADMAP.md`.
+- `AwsGenerator` y `CicdLibrary` no tienen `app.manifest.yml`: el Hub y el generador
+  de catalogo no las detectan. Registrado en `ROADMAP.md`.
 
 ## [4.0.0] - 2026-12-01
 

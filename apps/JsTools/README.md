@@ -62,6 +62,6 @@ CI ejecuta ambas comprobaciones cuando cambia `apps/JsTools/`.
 ## Endpoints de monitoreo
 
 - `/apps/JsTools/health/`: liveness, responde JSON con estado `ok`.
-- `/apps/JsTools/ready/`: readiness del microsistema.
+- `/apps/JsTools/ready/`: readiness de la microapp.
 
 Consulta tambien [las especificaciones tecnicas](../../docs/TECHNICAL_SPECS.md).

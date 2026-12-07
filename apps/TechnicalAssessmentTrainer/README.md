@@ -38,6 +38,23 @@ El banco tiene 1.470 preguntas: 700 de Análisis de Datos, 670 de Computación (
 complementarias. Todas están pendientes de revisión humana.
 Ver [docs/ESTADO_Y_RIESGOS.md](docs/ESTADO_Y_RIESGOS.md).
 
+## Seguridad
+
+- Sin backend y sin red externa: los datos se leen con rutas relativas de la propia
+  carpeta. No hay CDN ni telemetría.
+- CSP propia en `index.html` (`default-src 'self'`, `object-src 'none'`,
+  `base-uri 'none'`, `form-action 'none'`), independiente del `.htaccess` del repo.
+- La interfaz se construye solo con texto (`src/dom.js`): no se usa `innerHTML`.
+- Importación acotada: tope de 3 MB por archivo, versión de respaldo verificada y
+  validación de esquema en `src/validation.js`, la misma que corre en las pruebas y
+  en el validador del banco en CI.
+- Las referencias se muestran solo si el enlace es `http:` o `https:`.
+- **El progreso no está cifrado**: queda en IndexedDB, en el perfil del navegador.
+  No guardes datos sensibles en perfiles, notas ni convocatorias, y en un equipo
+  compartido usa un perfil propio.
+
+Detalle y matriz completa en [SECURITY.md](../../SECURITY.md).
+
 ## Desarrollo
 
 Sin dependencias. Requiere Node 22 o superior solo para pruebas.

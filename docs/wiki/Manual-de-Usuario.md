@@ -111,7 +111,7 @@ La suite se organiza en un **Dashboard Central** que actua como puerta de enlace
   2. **Modo Evaluacion**: preguntas aleatorias con 4 alternativas y retroalimentacion inmediata.
   3. **Modo Explorador**: revision paginada con revelar-respuesta y boton "Llevar a evaluacion".
   4. Teclas **1-4** responden, **Enter** avanza, **/** enfoca la busqueda.
-* **Nota tecnica**: Requiere ser abierta desde un servidor web (`http://`). No funciona con `file://`. Accede via `http://localhost/microsistemas/apps/PythonEval3000/`.
+* **Nota tecnica**: Requiere ser abierta desde un servidor web (`http://`). No funciona con `file://`. Accede via `http://localhost/devtools-learning-suite/apps/PythonEval3000/`.
 
 ---
 
@@ -119,7 +119,7 @@ La suite se organiza en un **Dashboard Central** que actua como puerta de enlace
 
 ### Como anado mis propias herramientas?
 
-Usa el **Skill de Integracion** del repo: `skills/integrar-microsistema/skill.md`.
+Usa el **Skill de Integracion** del repo: `skills/integrar-microapp/skill.md`.
 Flujo de 6 pasos con plantillas. Consulta tambien la [Guia de Contribucion](Guia-de-Contribucion).
 
 ### Es seguro habilitar el SQL Viewer en servidores de produccion?

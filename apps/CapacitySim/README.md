@@ -38,7 +38,7 @@ Para llevarlo "a la vida real", debes **calibrar** con pruebas de carga y metric
 
 ### Opcion A: UI Web (estatica)
 
-1. Abra `index.html` en un navegador (o sirva la carpeta raiz del microsistema con cualquier servidor estatico).
+1. Abra `index.html` en un navegador (o sirva la carpeta raiz de la microapp con cualquier servidor estatico).
 2. Seleccione **stack** y parametros; obtendra:
    - `RPS_cpu`, `RPS_db`, `RPS_red`, `RPS_cap` (minimo entre limites).
    - `Usuarios_concurrentes ≈ RPS_cap × latencia_promedio (s)`.

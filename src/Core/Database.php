@@ -1,6 +1,6 @@
 <?php
 
-namespace Microsistemas\Core;
+namespace DevToolsSuite\Core;
 
 /**
  * Clase Database
@@ -8,7 +8,7 @@ namespace Microsistemas\Core;
  * Centraliza la gestión de conexiones MySQL utilizando el patrón Singleton
  * y la configuración cargada desde el Core.
  * 
- * @package Microsistemas\Core
+ * @package DevToolsSuite\Core
  */
 class Database
 {

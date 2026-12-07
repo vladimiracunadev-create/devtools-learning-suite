@@ -1,6 +1,6 @@
 # Bienvenido a la Wiki de DevTools Learning Suite 🚀
 
-**Microsistemas** es una suite profesional de herramientas modulares disenadas para ingenieros de software, administradores de sistemas y entusiastas del desarrollo. El proyecto demuestra como transformar una coleccion de scripts en un ecosistema robusto, seguro y **operativamente resiliente** bajo estandares modernos.
+**DevTools Learning Suite** es una suite profesional de herramientas modulares disenadas para ingenieros de software, administradores de sistemas y entusiastas del desarrollo. El proyecto demuestra como transformar una coleccion de scripts en un ecosistema robusto, seguro y **operativamente resiliente** bajo estandares modernos.
 
 ---
 
@@ -14,7 +14,7 @@
 - **v2.1.0**: **AWS Assistant Pro** - Guided Flow, semaforo de riesgo, EduIcons.
 - **v1.2.2**: Integracion de **CicdLibrary** y mejoras en el visor de documentacion.
 - **v1.2.1**: Estandar de Salud y Monitoreo.
-- **v1.2.0**: Microsistemas Hub y Escaneo de Secretos.
+- **v1.2.0**: DevTools Learning Suite Hub y Escaneo de Secretos.
 - **v1.1.0**: CapacitySim Pro y Simulacion de Costos Cloud.
 - **v1.0.0**: Lanzamiento Inicial (Arquitectura Modular).
 

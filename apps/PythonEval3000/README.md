@@ -2,7 +2,7 @@
 
 ## Descripción
 
-Microsistema estático de evaluación y estudio para Python y Data Science basado en un banco local de 3000 preguntas en JSON.
+Microapp estática de evaluación y estudio para Python y Data Science basada en un banco local de 3000 preguntas en JSON.
 
 ## Qué resuelve
 
@@ -14,10 +14,10 @@ Microsistema estático de evaluación y estudio para Python y Data Science basad
 ## Estructura
 
 - `index.html`: interfaz principal.
-- `python-eval.css`: estilos del microsistema.
+- `python-eval.css`: estilos de la microapp.
 - `python-eval-app.js`: lógica de evaluación, filtros y explorador.
 - `data/questions.quiz.json`: banco de preguntas y alternativas.
-- `app.manifest.yml`: manifest alineado con otras apps de Microsistemas.
+- `app.manifest.yml`: manifest alineado con otras apps de DevTools Learning Suite.
 - `health/` y `ready/`: endpoints simples de diagnóstico.
 
 ## Requisitos
@@ -44,4 +44,4 @@ Esta herramienta usa `fetch()` para cargar JSON local.
 
 ## Nota
 
-El contenido del cuestionario proviene de un banco previo. Este microsistema se enfoca en la experiencia de evaluación y estudio; si más adelante depuras preguntas concretas, solo necesitas reemplazar el JSON.
+El contenido del cuestionario proviene de un banco previo. Esta microapp se enfoca en la experiencia de evaluación y estudio; si más adelante depuras preguntas concretas, solo necesitas reemplazar el JSON.

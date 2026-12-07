@@ -45,7 +45,7 @@ Carga mínima, foco en los artefactos. Qué muestra:
 
 ### H — Ampliación de un sistema existente (`h-sistema-existente.json`)
 
-Describe la propia integración de este microsistema en Microsistemas. Qué muestra:
+Describe la propia integración de esta microapp en DevTools Learning Suite. Qué muestra:
 
 - Cómo cambia el modo `existing`: todos los prompts incorporan el bloque de inspección
   previa y la prohibición de destruir lo preexistente.

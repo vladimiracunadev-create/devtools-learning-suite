@@ -1,6 +1,6 @@
 # Soporte y Ayuda (SUPPORT)
 
-Gracias por tu interes en **Microsistemas**. Dada la naturaleza de este proyecto, es importante dejar constancia de la forma en que gestionamos la ayuda, los reportes de bugs, y las contribuciones por parte de la comunidad, usuarios, o evaluadores en procesos de portafolio y reclutamiento.
+Gracias por tu interes en **DevTools Learning Suite**. Dada la naturaleza de este proyecto, es importante dejar constancia de la forma en que gestionamos la ayuda, los reportes de bugs, y las contribuciones por parte de la comunidad, usuarios, o evaluadores en procesos de portafolio y reclutamiento.
 
 ## 1. Alcance y Naturaleza del Proyecto
 

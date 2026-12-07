@@ -1,8 +1,8 @@
 # Referencia de la API Core (API.md)
 
-Este documento detalla los metodos y clases disponibles en el paquete `Microsistemas\Core` para desarrolladores que deseen extender la suite.
+Este documento detalla los metodos y clases disponibles en el paquete `DevToolsSuite\Core` para desarrolladores que deseen extender la suite.
 
-## `Microsistemas\Core\Config`
+## `DevToolsSuite\Core\Config`
 
 La clase de configuracion utiliza el patron **Singleton** para asegurar una unica instancia durante la ejecucion.
 
@@ -21,7 +21,7 @@ Recupera un valor de configuracion de las variables de entorno o del archivo `.e
 
 ---
 
-## `Microsistemas\Core\Database`
+## `DevToolsSuite\Core\Database`
 
 Gestiona la conexion centralizada a la base de datos MySQL.
 
@@ -42,7 +42,7 @@ Cierra la conexion activa si existe.
 
 ## 🤖 API de Asistencia IA (Servidor MCP Local)
 
-Ademas de la API Core en PHP, Microsistemas incluye un Servidor Model Context Protocol (MCP) en Python (`/mcp`) que actua como API de Solo Lectura para agentes de IA (ej: Claude Desktop, Cursor).
+Ademas de la API Core en PHP, DevTools Learning Suite incluye un Servidor Model Context Protocol (MCP) en Python (`/mcp`) que actua como API de Solo Lectura para agentes de IA (ej: Claude Desktop, Cursor).
 
 Esta capa estandariza el acceso al "conocimiento tribal" del repositorio (arquitectura documental, manifiestos del Hub, recetas constructivas) sin exponer variables de entorno reales, endpoints sensibles ni ejecucion de comandos mutables.
 
@@ -51,7 +51,7 @@ Esta capa estandariza el acceso al "conocimiento tribal" del repositorio (arquit
 - `repo://architecture`: Detalle arquitectonico.
 - `repo://apps/manifests`: Coleccion de manifiestos unificados.
 - `repo://hub`, `repo://readme`, `repo://maintainers`, `repo://security`.
-- `repo://skills/integrar-microsistema`: Directivas completas para el onboarding de codigo nuevo.
+- `repo://skills/integrar-microapp`: Directivas completas para el onboarding de codigo nuevo.
 
 ### Tools Expuestos (Diagnostico Seguro)
 
@@ -76,10 +76,10 @@ _El Servidor MCP V1 esta estrictamente limitado por diseno para prevenir mutacio
 Si deseas anadir una nueva utilidad global (ej: un sistema de manejo de archivos), sigue estos pasos:
 
 1. Crea la clase en `src/Utils/MiClase.php`.
-2. Asigna el namespace `Microsistemas\Utils`.
+2. Asigna el namespace `DevToolsSuite\Utils`.
 3. Invocala en cualquier modulo mediante:
 
 ```php
-   use Microsistemas\Utils\MiClase;
+   use DevToolsSuite\Utils\MiClase;
    $util = new MiClase();
    ```

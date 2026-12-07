@@ -1,6 +1,6 @@
-# Katas MultiLang (Microsistema)
+# Katas MultiLang (Microapp)
 
-Microsistema para **estudiar y comparar** como se resuelven problemas ("katas/casos") en **muchos lenguajes y frameworks**, desde una sola interfaz `index.html`.
+Microapp para **estudiar y comparar** como se resuelven problemas ("katas/casos") en **muchos lenguajes y frameworks**, desde una sola interfaz `index.html`.
 
 - **195 casos unicos** (catalogo curado y deduplicado, incluyendo pack web **C0683-C0702**)
 - **67 lenguajes/frameworks** con carga dinamica.
@@ -9,10 +9,10 @@ Microsistema para **estudiar y comparar** como se resuelven problemas ("katas/ca
 - **Sidebar de Navegacion:** Acceso rapido a categorias y filtrado avanzado de tecnologias.
 - Cada bloque tiene boton **Copiar** y resaltado de sintaxis (Prism).
 
-## Nombre sugerido para tu repo "microsistemas"
+## Nombre sugerido para el repo "devtools-learning-suite"
 
-- **Nombre del microsistema:** `katas-multilang`
-- **Carpeta simple (dentro de microsistemas):** `katas-multilang/`
+- **Nombre de la microapp:** `katas-multilang`
+- **Carpeta simple (dentro de devtools-learning-suite):** `katas-multilang/`
 
 ## Que hace
 
@@ -42,7 +42,7 @@ Microsistema para **estudiar y comparar** como se resuelven problemas ("katas/ca
 1. Sube esta carpeta a tu repositorio.
 2. En GitHub: **Settings → Pages**
 3. Source: **Deploy from a branch**
-4. Branch: `main` y folder `/ (root)` o el folder donde este el microsistema.
+4. Branch: `main` y folder `/ (root)` o el folder donde este la microapp.
 5. Abre la URL que te entrega Pages.
 
 ## Estructura
@@ -83,4 +83,4 @@ Microsistema para **estudiar y comparar** como se resuelven problemas ("katas/ca
 
 ---
 
-Licencia: puedes agregar la que uses en tu repositorio de microsistemas (MIT recomendado).
+Licencia: puedes agregar la que uses en tu repositorio devtools-learning-suite (MIT recomendado).

@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "microsistemas-mcp"
+name = "devtools-suite-mcp"
 version = "1.0.0"
-description = "MCP Server para proveer contexto arquitectonico y operativo de la Suite Microsistemas a Asistentes de IA (Solo Lectura)"
+description = "MCP Server para proveer contexto arquitectonico y operativo de DevTools Learning Suite a Asistentes de IA (Solo Lectura)"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -14,4 +14,4 @@ dependencies = [
 ]
 
 [project.scripts]
-microsistemas-mcp = "mcp_server:main"
+devtools-suite-mcp = "mcp_server:main"

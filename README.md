@@ -279,7 +279,7 @@ Pagina estatica en `landing/` publicada en GitHub Pages.
 | [Catalogo de Sistemas](docs/SYSTEMS_CATALOG.md) | Detalles tecnicos de cada micro-app |
 | [Referencia de Archivos](docs/FILES_REFERENCE.md) | Explicacion de cada archivo del repositorio |
 | [Referencia de API](docs/API.md) | Como interactuar con el Core y extensiones |
-| [Skills / Playbooks](skills/integrar-microsistema/skill.md) | Flujos reutilizables para automatizar tareas |
+| [Skills / Playbooks](skills/integrar-microapp/skill.md) | Flujos reutilizables para automatizar tareas |
 | [Servidor MCP Local](mcp/README.md) | Configuracion del servidor de contexto para IA |
 | [Landing del Producto](docs/LANDING_PAGE.md) | Documentacion de la pagina de presentacion |
 | [Revision de CVE, diciembre 2026](docs/SECURITY_CVE_2026-12.md) | Estado vigente por tecnologia y riesgos pendientes |
@@ -301,6 +301,7 @@ Pagina estatica en `landing/` publicada en GitHub Pages.
 | [Requisitos del Sistema](docs/REQUIREMENTS.md) | Hardware, software y dependencias |
 | [Modos de Ejecucion](OPERATING-MODES.md) | Docker, PHP CLI, servidor administrado y Hub local |
 | [ADR-0002](docs/adr/0002-retirar-xampp.md) | Retiro de XAMPP y continuidad funcional |
+| [ADR-0003](docs/adr/0003-renombrar-el-proyecto.md) | Renombre a DevTools Learning Suite: alcance, consecuencias y lo que se conserva |
 | [Migracion a AWS ☁️](docs/AWS_MIGRATION.md) | Guia completa de despliegue en la nube AWS: 3 estrategias, costos, diagramas y paso a paso |
 | [Matriz de Compatibilidad](COMPATIBILITY.md) | Entornos y versiones soportadas |
 | [Manual de Operacion](RUNBOOK.md) | Diagnostico, arranque y recuperacion |

@@ -46,7 +46,7 @@ function serve_local() {
 # Muestra ID, Nombre, Tipo y Puertos.
 #
 function list_apps() {
-    echo -e "${CYAN}Aplicaciones en Microsistemas${NC}"
+    echo -e "${CYAN}Aplicaciones en DevTools Learning Suite${NC}"
     printf "%-20s %-30s %-15s %-10s\n" "ID" "Nombre" "Tipo" "Puertos"
     echo "--------------------------------------------------------------------------------"
     

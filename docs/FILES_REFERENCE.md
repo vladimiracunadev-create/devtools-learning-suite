@@ -20,7 +20,7 @@ Guia detallada de **cada archivo y directorio** del proyecto. Cada entrada inclu
 | **Importancia**| 🔴 Critico                     |
 
 **Que hace?**
-Es la **pagina principal** de la suite. Cuando un usuario accede a `http://localhost/microsistemas/` o `http://localhost:8080`, este archivo es lo primero que ve.
+Es la **pagina principal** de la suite. Cuando un usuario accede a `http://localhost/devtools-learning-suite/` o `http://localhost:8080`, este archivo es lo primero que ve.
 
 **Como funciona internamente?**
 
@@ -67,7 +67,7 @@ Permite navegar toda la documentacion directamente desde el navegador sin necesi
 | Atributo       | Valor                            |
 | :------------- | :------------------------------- |
 | **Ubicacion**  | `/src/Core/Config.php`           |
-| **Namespace**  | `Microsistemas\Core`             |
+| **Namespace**  | `DevToolsSuite\Core`             |
 | **Patron**     | Singleton                        |
 | **Importancia**| 🔴 Critico                       |
 
@@ -91,7 +91,7 @@ Toda la configuracion del sistema (credenciales de BD, hosts, drivers) pasa por 
 | Atributo       | Valor                            |
 | :------------- | :------------------------------- |
 | **Ubicacion**  | `/src/Core/Database.php`         |
-| **Namespace**  | `Microsistemas\Core`             |
+| **Namespace**  | `DevToolsSuite\Core`             |
 | **Patron**     | Singleton                        |
 | **Importancia**| 🔴 Critico                       |
 
@@ -157,7 +157,7 @@ Levanta el ecosistema completo (web + base de datos) con un solo comando `docker
 - **Servicio `web`**: Mapea `127.0.0.1:8080:8080`, monta el codigo fuente como volumen y depende de `db` con `service_healthy`.
 - **Servicio `db`**: MySQL 8.4.13, con volumen persistente `db-data`, healthcheck con `mysqladmin ping`.
 - **Limites de recursos**: Cada servicio esta limitado a 1 CPU y 512MB RAM.
-- **Red**: Red bridge aislada `microsistemas-net`.
+- **Red**: Red bridge aislada `devtools-suite-net`.
 - **Variables**: Lee credenciales desde `.env`; `DB_PASS` es obligatoria y no tiene fallback.
 
 ---
@@ -309,11 +309,11 @@ Script PowerShell auxiliar para mantener los README individuales de cada micro-a
 
 **Contenido clave:**
 
-- **Nombre**: `vladimir/microsistemas`
+- **Nombre**: `vladimir/devtools-learning-suite`
 - **PHP requerido**: `~8.2.36 || ~8.3.37 || ~8.4.28 || ~8.5.13 || ~8.6.0`
 - **Dependencias de produccion**: `vlucas/phpdotenv ^5.8` (carga de `.env`).
 - **Dependencias de desarrollo**: `php-cs-fixer ^3.0` (formateo), `phpstan ^2.1` (analisis estatico).
-- **Autoloading PSR-4**: Mapea `Microsistemas\` al directorio `src/`.
+- **Autoloading PSR-4**: Mapea `DevToolsSuite\` al directorio `src/`.
 - **Optimizaciones**: `optimize-autoloader: true`, `sort-packages: true`.
 
 ---
@@ -502,7 +502,7 @@ Cada subdirectorio dentro de `apps/` es una **micro-aplicacion independiente** c
 ## Mapa Visual de la Estructura
 
 ```text
-Microsistemas/
+devtools-learning-suite/
 ├── 🔴 index.php              ← Dashboard principal
 ├── 🔴 doc.php                ← Visor de documentacion
 ├── 🔴 composer.json          ← Dependencias PHP
@@ -569,11 +569,11 @@ Microsistemas/
 
 El directorio `skills/` contiene flujos de trabajo reutilizables (playbooks) que guian la ejecucion de tareas complejas y repetitivas en el repositorio.
 
-### 🟡 `skills/integrar-microsistema/` - Skill de Integracion
+### 🟡 `skills/integrar-microapp/` - Skill de Integracion
 
 | Atributo        | Valor                                        |
 | :-------------- | :------------------------------------------- |
-| **Ubicacion**   | `/skills/integrar-microsistema/`             |
+| **Ubicacion**   | `/skills/integrar-microapp/`             |
 | **Tipo**        | Playbook de 6 pasos                          |
 | **Importancia** | 🟡 Importante                                |
 
@@ -591,4 +591,4 @@ Guia la integracion de cualquier nueva micro-app en el repositorio de forma cohe
 
 ---
 
-*Documento generado para la suite Microsistemas. Para volver al dashboard, visita [index.php](../index.php).*
+*Documento generado para DevTools Learning Suite. Para volver al dashboard, visita [index.php](../index.php).*

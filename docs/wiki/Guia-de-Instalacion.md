@@ -39,7 +39,7 @@ La forma mas rapida y limpia de ejecutar el sistema sin instalar dependencias en
 2. **Abrir Terminal**: Navegue a la carpeta del proyecto.
 
    ```powershell
-   cd camino/a/microsistemas/Microsistemas
+   cd camino/a/devtools-learning-suite
    ```
 
 3. **Levantar Entorno**:
@@ -115,10 +115,10 @@ Para desarrollo local sin Docker.
    Asegurese de que Apache pueda leer los archivos.
 
    ```bash
-   sudo chown -R www-data:www-data /var/www/html/microsistemas
+   sudo chown -R www-data:www-data /var/www/html/devtools-learning-suite
    ```
 
-4. **Acceder**: [http://localhost/microsistemas](http://localhost/microsistemas).
+4. **Acceder**: [http://localhost/devtools-learning-suite](http://localhost/devtools-learning-suite).
 
 ---
 
@@ -145,7 +145,7 @@ Para desarrollo local sin Docker.
 
 1. **Optimizacion de Composer**: En tu servidor final, ejecuta `composer install --no-dev --optimize-autoloader` para una carga de clases ultra-rapida.
 2. **Cache de Apache**: Habilita `mod_expires` en Apache para que los archivos estaticos de herramientas como *Git Trainer* se carguen instantaneamente desde la cache del navegador.
-3. **Seguridad**: Si despliegas en un servidor publico, utiliza un archivo `.htpasswd` para proteger el acceso a la carpeta `microsistemas`.
+3. **Seguridad**: Si despliegas en un servidor publico, utiliza un archivo `.htpasswd` para proteger el acceso a la carpeta del proyecto.
 
 ---
 

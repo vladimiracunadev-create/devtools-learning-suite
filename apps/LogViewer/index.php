@@ -1,10 +1,10 @@
 <?php
 require_once __DIR__ . '/../../vendor/autoload.php';
 
-use Microsistemas\Core\Config;
+use DevToolsSuite\Core\Config;
 
 /**
- * Microsistema: Log Viewer
+ * Microapp: Log Viewer
  * Propósito: Visualización segura de logs del sistema en modo lectura.
  */
 

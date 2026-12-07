@@ -10,7 +10,7 @@
 
 ## Main Components
 - `apps/`: Directory containing independent micro-applications.
-- `src/`: Core logic (Config, Database Singleton) under `Microsistemas\` namespace.
+- `src/`: Core logic (Config, Database Singleton) under `DevToolsSuite\` namespace.
 - `docs/`: Comprehensive technical and user documentation.
 - `scripts/`: Diagnostic and automation utilities.
 

@@ -47,7 +47,7 @@ function Start-LocalServer {
     información básica de la aplicación (ID, Nombre, Tipo, Puertos).
 #>
 function Get-Apps {
-    Write-Host "Aplicaciones en Microsistemas" -ForegroundColor Cyan
+    Write-Host "Aplicaciones en DevTools Learning Suite" -ForegroundColor Cyan
     $formatString = "{0,-20} {1,-30} {2,-15} {3,-10}"
     Write-Host ($formatString -f "ID", "Nombre", "Tipo", "Puertos")
     Write-Host ("-" * 80)

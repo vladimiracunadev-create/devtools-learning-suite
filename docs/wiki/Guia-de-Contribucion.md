@@ -35,7 +35,7 @@ Para asegurar que el proyecto se mantenga profesional y legible:
 
 ### PHP (PSR-12)
 
-- Usa **Namespaces** (`Microsistemas\Core\..`) si anades logica al core.
+- Usa **Namespaces** (`DevToolsSuite\Core\..`) si anades logica al core.
 - Declara tipos en las funciones siempre que sea posible.
 - Evita el uso de `include` manual; utiliza el **Autoloader** de Composer.
 
@@ -52,16 +52,16 @@ Para asegurar que el proyecto se mantenga profesional y legible:
 
 ---
 
-## 🏗️ Como anadir un Nuevo Microsistema
+## 🏗️ Como anadir una nueva microapp
 
 Usa el **Skill de Integracion** incluido en el repo:
 
 ```bash
-cat skills/integrar-microsistema/skill.md
+cat skills/integrar-microapp/skill.md
 ```
 
 El skill cubre 6 pasos: Preflight → Carpeta → Dashboard → Docs → Chequeos → Evidencia.
-Incluye plantillas en `skills/integrar-microsistema/templates/` y un `referencia.txt` con inputs de ejemplo.
+Incluye plantillas en `skills/integrar-microapp/templates/` y un `referencia.txt` con inputs de ejemplo.
 
 > Antes de hacer push, ejecuta `make lint-md` para validar Markdown localmente.
 

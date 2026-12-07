@@ -1,6 +1,6 @@
 # RUNBOOK - Operaciones y Mantenimiento
 
-Este documento detalla los procedimientos operativos estandar para administrar, desplegar y solucionar problemas del ecosistema **Microsistemas**. Esta dirigido a operadores, mantenedores y evaluadores tecnicos que necesiten levantar o limpiar el sistema de forma confiable.
+Este documento detalla los procedimientos operativos estandar para administrar, desplegar y solucionar problemas del ecosistema **DevTools Learning Suite**. Esta dirigido a operadores, mantenedores y evaluadores tecnicos que necesiten levantar o limpiar el sistema de forma confiable.
 
 > **Importante:** Este sistema esta disenado como un laboratorio tecnico, showcase y suite de productividad. Las operaciones procuran ser automatizadas, pero requieren supervision si se conectan credenciales cloud reales a los generadores de la suite.
 
@@ -134,7 +134,7 @@ El contenedor web ya tiene un healthcheck interno hacia `/apps/CapacitySim/healt
 
 ```bash
 docker ps
-# Verificar que el estado del contenedor `microsistemas-web` indique (healthy).
+# Verificar que el estado del contenedor `devtools-suite-web` indique (healthy).
 ```
 
 ---

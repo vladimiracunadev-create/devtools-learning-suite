@@ -23,7 +23,7 @@ def get_resource_maintainers() -> str:
     return sanitize_doc_name("MAINTAINERS.md").read_text(encoding="utf-8")
 
 def get_resource_skill_integrar() -> str:
-    skill_doc = get_skill_path("integrar-microsistema") / "skill.md"
+    skill_doc = get_skill_path("integrar-microapp") / "skill.md"
     return skill_doc.read_text(encoding="utf-8")
     
 def get_resource_manifests() -> str:

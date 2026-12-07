@@ -1,6 +1,6 @@
 # Arquitectura - DevTools Learning Suite
 
-Este documento describe la estructura del proyecto, el flujo de datos y las decisiones de diseno que permiten que Microsistemas sea una suite robusta y modular.
+Este documento describe la estructura del proyecto, el flujo de datos y las decisiones de diseno que permiten que DevTools Learning Suite sea una suite robusta y modular.
 
 ## 🏗️ Estructura del Proyecto
 
@@ -20,16 +20,16 @@ El repositorio esta organizado como un **monorepo**, donde el "Core" gestiona lo
 
 ### El Core (`core/`)
 
-La logica compartida se organiza bajo el namespace `Microsistemas\`.
+La logica compartida se organiza bajo el namespace `DevToolsSuite\`.
 
-### 1. `Microsistemas\Core\Config`
+### 1. `DevToolsSuite\Core\Config`
 
 Centraliza el acceso a la configuracion.
 
 - Utiliza `vlucas/phpdotenv` para cargar archivos `.env`.
 - Metodo `get($key, $default)` para recuperacion segura.
 
-### 2. `Microsistemas\Core\Database`
+### 2. `DevToolsSuite\Core\Database`
 
 Gestiona el ciclo de vida de la conexion MySQL.
 

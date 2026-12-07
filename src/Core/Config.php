@@ -1,6 +1,6 @@
 <?php
 
-namespace Microsistemas\Core;
+namespace DevToolsSuite\Core;
 
 use Dotenv\Dotenv;
 
@@ -10,7 +10,7 @@ use Dotenv\Dotenv;
  * Gestiona la carga y recuperación de variables de entorno del sistema
  * utilizando el patrón Singleton. Integra soporte para archivos .env.
  * 
- * @package Microsistemas\Core
+ * @package DevToolsSuite\Core
  */
 class Config
 {

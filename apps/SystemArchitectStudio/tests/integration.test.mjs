@@ -1,5 +1,5 @@
 /**
- * Integración con Microsistemas y requisitos transversales:
+ * Integración con DevTools Learning Suite y requisitos transversales:
  * manifiesto detectable por el Hub, tarjeta en el dashboard, funcionamiento
  * sin Internet, ausencia de ejecución dinámica de texto e integridad
  * documental.
@@ -63,7 +63,7 @@ test('el CHANGELOG registra la incorporación bajo [Unreleased]', async () => {
 
 test('la aplicación no declara versión propia', async () => {
   const pkg = JSON.parse(await readText(join(APP_ROOT, 'package.json')));
-  assert.equal(pkg.version, undefined, 'el microsistema se versiona con la suite, no por su cuenta');
+  assert.equal(pkg.version, undefined, 'la microapp se versiona con la suite, no por su cuenta');
   assert.equal(pkg.type, 'module', 'el paquete debe declarar módulos ES');
 
   const skill = await readText(join(REPO_ROOT, 'skills', 'system-architect', 'SKILL.md'));
@@ -122,8 +122,8 @@ test('las referencias de la skill existen y no están vacías', async () => {
 });
 
 test('la skill de integración del repositorio sigue intacta', async () => {
-  const skill = await readText(join(REPO_ROOT, 'skills', 'integrar-microsistema', 'skill.md'));
-  assert.ok(skill.includes('Integracion limpia de microsistema'));
+  const skill = await readText(join(REPO_ROOT, 'skills', 'integrar-microapp', 'skill.md'));
+  assert.ok(skill.includes('Integracion limpia de microapp'));
 });
 
 /* --- Funcionamiento sin Internet --------------------------------------- */
@@ -149,8 +149,8 @@ test('el HTML no carga scripts ni hojas de estilo remotas', async () => {
 
 test('el núcleo no depende de paquetes externos', async () => {
   const pkg = JSON.parse(await readText(join(APP_ROOT, 'package.json')));
-  assert.equal(pkg.dependencies, undefined, 'el microsistema no debe declarar dependencias');
-  assert.equal(pkg.devDependencies, undefined, 'el microsistema no debe declarar dependencias de desarrollo');
+  assert.equal(pkg.dependencies, undefined, 'la microapp no debe declarar dependencias');
+  assert.equal(pkg.devDependencies, undefined, 'la microapp no debe declarar dependencias de desarrollo');
 
   const files = await walk(APP_ROOT, (p) => /\.(js|mjs)$/i.test(p));
   for (const file of files) {

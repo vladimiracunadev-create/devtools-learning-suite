@@ -1,4 +1,4 @@
-name: CI Microsistemas
+name: CI DevTools Learning Suite
 
 on:
   push:
@@ -234,9 +234,9 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - name: Construir imagen
-      run: docker build -t microsistemas-suite:pr .
+      run: docker build -t devtools-learning-suite:pr .
     - name: Verificar runtime dentro de la imagen
-      run: docker run --rm microsistemas-suite:pr php scripts/check_php_runtime.php
+      run: docker run --rm devtools-learning-suite:pr php scripts/check_php_runtime.php
 
   build-docker:
     needs: [changes]
@@ -260,12 +260,12 @@ jobs:
         with:
           context: .
           load: true
-          tags: microsistemas-suite:local
+          tags: devtools-learning-suite:local
 
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: microsistemas-suite:local
+          image-ref: devtools-learning-suite:local
           format: sarif
           output: trivy-results.sarif
           severity: CRITICAL,HIGH
@@ -283,13 +283,13 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/microsistemas-suite:latest
-            ghcr.io/${{ github.repository_owner }}/microsistemas-suite:${{ github.sha }}
+            ghcr.io/${{ github.repository_owner }}/devtools-learning-suite:latest
+            ghcr.io/${{ github.repository_owner }}/devtools-learning-suite:${{ github.sha }}
 
       - name: Generate SBOM (Suite)
         uses: anchore/sbom-action@v0
         with:
-          image: ghcr.io/${{ github.repository_owner }}/microsistemas-suite:latest
+          image: ghcr.io/${{ github.repository_owner }}/devtools-learning-suite:latest
           artifact-name: sbom-suite.json
           format: spdx-json
 

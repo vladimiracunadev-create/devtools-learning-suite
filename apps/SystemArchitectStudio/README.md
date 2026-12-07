@@ -1,9 +1,9 @@
 # System Architect Studio
 
 Plataforma modular de ingeniería para **clasificar, dimensionar, especificar y proyectar
-la evolución** de sistemas informáticos. Parte de la suite [Microsistemas](../../README.md).
+la evolución** de sistemas informáticos. Parte de la suite [DevTools Learning Suite](../../README.md).
 
-Microsistema del entorno Microsistemas: **no declara versión propia**, se versiona con la suite.
+Microapp de DevTools Learning Suite: **no declara versión propia**, se versiona con la suite.
 Contrato de configuración: `sas.config.v1`
 
 ## Qué es

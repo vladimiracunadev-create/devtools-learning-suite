@@ -16,9 +16,9 @@
 export const CONFIG_SCHEMA_VERSION = 'sas.config.v1';
 
 /**
- * Este microsistema no declara versión propia ni la de la suite.
+ * Esta microapp no declara versión propia ni la de la suite.
  *
- * System Architect Studio es una aplicación más del entorno Microsistemas y se
+ * System Architect Studio es una aplicación más de DevTools Learning Suite y se
  * versiona con él, igual que el resto de las microapps. La trazabilidad de un
  * artefacto generado se apoya en la huella de la configuración y en la fecha de
  * generación, no en un número de versión del producto.

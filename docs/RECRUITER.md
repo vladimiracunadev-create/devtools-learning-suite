@@ -6,7 +6,7 @@
 
 ## 📊 Resumen Ejecutivo
 
-**Microsistemas** es una suite profesional de herramientas web modulares que resuelve problemas reales de productividad para desarrolladores y administradores de sistemas. El proyecto demuestra capacidades avanzadas en:
+**DevTools Learning Suite** es una suite profesional de herramientas web modulares que resuelve problemas reales de productividad para desarrolladores y administradores de sistemas. El proyecto demuestra capacidades avanzadas en:
 
 - **Arquitectura de Software**: Diseno modular, escalable y mantenible
 - **DevOps y Containerizacion**: Docker, Kubernetes, CI/CD automatizado
@@ -371,7 +371,7 @@ class App {
 # hub.py - CLI centralizado para gestion de apps
 @click.group()
 def cli():
-    """Microsistemas Hub - Gestion centralizada de micro-apps"""
+    """DevTools Learning Suite Hub - Gestion centralizada de micro-apps"""
     pass
 
 @cli.command()
@@ -408,7 +408,7 @@ COPY --from=builder /var/www/html/vendor ./vendor
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: microsistemas
+  name: devtools-learning-suite
 spec:
   replicas: 3
   strategy:
@@ -448,7 +448,7 @@ Proyecto individual con apertura a contribuciones de la comunidad. Demuestra cap
 
 ### Como se compara con proyectos similares?
 
-| Caracteristica | Microsistemas | Proyectos Tipicos |
+| Caracteristica | DevTools Learning Suite | Proyectos Tipicos |
 | :--- | :--- | :--- |
 | Documentacion | ⭐⭐⭐⭐⭐ | ⭐⭐⭐ |
 | Arquitectura | ⭐⭐⭐⭐⭐ | ⭐⭐⭐ |

@@ -2,9 +2,9 @@
 
 ## 📌 Que es esto?
 
-Este modulo integra un Servidor **Model Context Protocol (MCP)** local, construido utilizando `FastMCP`. Su objetivo es actuar como un "sidecar" seguro y desacoplado para exponer la inteligencia arquitectonica, documental y operativa de la *Suite Microsistemas* hacia asistentes de Inteligencia Artificial locales o basados en la nube (como Claude Desktop, Cursor, etc.).
+Este modulo integra un Servidor **Model Context Protocol (MCP)** local, construido utilizando `FastMCP`. Su objetivo es actuar como un "sidecar" seguro y desacoplado para exponer la inteligencia arquitectonica, documental y operativa de *DevTools Learning Suite* hacia asistentes de Inteligencia Artificial locales o basados en la nube (como Claude Desktop, Cursor, etc.).
 
-**No reemplaza al `Microsistemas Hub`**, interactua con el de forma segura y controlada limitandose a diagnosticos visuales.
+**No reemplaza al `DevTools Learning Suite Hub`**, interactua con el de forma segura y controlada limitandose a diagnosticos visuales.
 
 ## 🛡️ Principios de Arquitectura (Security by Design)
 
@@ -52,10 +52,10 @@ Anade esto a tu archivo `claude_desktop_config.json`:
 ```json
 {
   "mcpServers": {
-    "microsistemas_hub": {
+    "devtools_suite_hub": {
       "command": "python",
       "args": ["-m", "mcp.server"],
-      "cwd": "C:\\dev\\microsistemas"
+      "cwd": "C:\\dev\\microapps"
     }
   }
 }
@@ -76,7 +76,7 @@ Anade esto a tu archivo `claude_desktop_config.json`:
 
 ### Resources (Contexto Instantaneo)
 
-El servidor pre-carga un mapa de URI Resources bajo el esquema `repo://` permitiendo al IA devorar bibliografia completa instantaneamente (ej. `repo://architecture`, `repo://hub`, `repo://apps/manifests`, `repo://skills/integrar-microsistema`).
+El servidor pre-carga un mapa de URI Resources bajo el esquema `repo://` permitiendo al IA devorar bibliografia completa instantaneamente (ej. `repo://architecture`, `repo://hub`, `repo://apps/manifests`, `repo://skills/integrar-microapp`).
 
 ### Prompts (Comportamientos Pre-configurados)
 
@@ -87,7 +87,7 @@ El servidor pre-carga un mapa de URI Resources bajo el esquema `repo://` permiti
 ## ⚠️ Troubleshooting Basico
 
 - **"Error: Document is not authorized"**: Si intentas leer un archivo nuevo, debes agregarlo manualmente a la lista `ALLOWED_DOCS` dentro de `mcp/config.py`.
-- **El servidor no arranca**: Verifica que estas posicionado en la raiz de `Microsistemas` al lanzar `python -m mcp.server` para que los Paths relativos funcionen.
+- **El servidor no arranca**: Verifica que estas posicionado en la raiz de `DevTools Learning Suite` al lanzar `python -m mcp.server` para que los Paths relativos funcionen.
 
 ---
 *Este MCP sienta las bases para futuras implementaciones de V2 con mutaciones controladas, pero en la V1 el pacto sagrado es mantener el repositorio 100% inalterado por la Inteligencia Artificial.*

@@ -1,6 +1,6 @@
 # Requisitos del Sistema (System Requirements)
 
-Este documento define las especificaciones tecnicas de hardware y software necesarias para ejecutar **Microsistemas** de manera optima.
+Este documento define las especificaciones tecnicas de hardware y software necesarias para ejecutar **DevTools Learning Suite** de manera optima.
 
 ---
 

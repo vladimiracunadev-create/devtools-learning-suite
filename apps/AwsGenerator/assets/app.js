@@ -198,7 +198,7 @@ function updateDangerBox(r) {
 const GLOSSARY = {
   s3: "<b>S3 (Simple Storage Service)</b>: Es el 'disco duro infinito' de AWS. Se usa para guardar archivos de forma segura y económica.",
   lambda: "<b>Lambda</b>: Bloques de código que se ejecutan solos sin servidores. Ideal para automatizar tareas rápidas.",
-  ecs: "<b>ECS</b>: Ejecuta tus aplicaciones en contenedores (Docker). Es el motor de las apps modernas en Microsistemas.",
+  ecs: "<b>ECS</b>: Ejecuta tus aplicaciones en contenedores (Docker). Es el motor de las apps modernas en DevTools Learning Suite.",
   ec2: "<b>EC2</b>: Servidores virtuales. Son básicamente computadoras completas corriendo en la nube.",
   rds: "<b>RDS</b>: Bases de datos gestionadas. AWS hace los parches y las copias de seguridad por ti.",
   iam: "<b>IAM</b>: El portero de AWS. Controla quién puede entrar y qué llaves (permisos) tiene cada usuario.",
@@ -399,7 +399,7 @@ function showOnboarding() {
   const html = `
     <div style="text-align:center;">
       <div style="font-size:3.5rem; margin-bottom:1.5rem; filter: drop-shadow(0 0 15px var(--accent));">🚀</div>
-      <h3 style="font-size:1.5rem; margin-bottom:1rem; background: linear-gradient(to right, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Bienvenido al Futuro de Microsistemas</h3>
+      <h3 style="font-size:1.5rem; margin-bottom:1rem; background: linear-gradient(to right, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Bienvenido al Futuro de DevTools Learning Suite</h3>
       <p style="color:var(--text-muted); margin-bottom:2.5rem; font-size:1rem;">Domina la infraestructura de AWS en 3 simples pasos, con seguridad y confianza total.</p>
       
       <div class="tour-grid">

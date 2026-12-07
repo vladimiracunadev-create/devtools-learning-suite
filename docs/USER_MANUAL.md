@@ -138,11 +138,11 @@ La suite se organiza en un **Dashboard Central** que actua como puerta de enlace
 
 ### Como anado mis propias herramientas?
 
-Utiliza el **Skill de Integracion** incluido en el repositorio: `skills/integrar-microsistema/skill.md`.
+Utiliza el **Skill de Integracion** incluido en el repositorio: `skills/integrar-microapp/skill.md`.
 
 Es un flujo de 6 pasos que garantiza integracion coherente (dashboard, manifest, docs, wiki, chequeos automaticos). Incluye plantillas listas para copiar y un archivo `referencia.txt` con ejemplo de inputs.
 
-Consulta tambien la [Guia de Contribucion](../CONTRIBUTING.md#como-anadir-un-nuevo-microsistema).
+Consulta tambien la [Guia de Contribucion](../CONTRIBUTING.md#como-anadir-una-nueva-microapp).
 
 ### Es seguro habilitar el SQL Viewer en servidores de produccion?
 

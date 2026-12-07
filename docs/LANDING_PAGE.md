@@ -1,6 +1,6 @@
 # Landing Page de DevTools Learning Suite
 
-Esta landing se agrego para presentar **Microsistemas** como producto, sin reemplazar ni modificar el dashboard PHP principal del repositorio.
+Esta landing se agrego para presentar **DevTools Learning Suite** como producto, sin reemplazar ni modificar el dashboard PHP principal del repositorio.
 
 ## Objetivo
 
@@ -50,7 +50,7 @@ La landing se hizo como pagina estatica para no interferir con:
 
 ## Mensaje que comunica
 
-La pagina presenta a Microsistemas como una suite modular enfocada en:
+La pagina presenta a DevTools Learning Suite como una suite modular enfocada en:
 
 - diagnostico tecnico y soporte,
 - modernizacion de codigo PHP,

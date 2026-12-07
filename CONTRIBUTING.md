@@ -41,7 +41,7 @@ Para asegurar que el proyecto se mantenga profesional y legible:
 
 ### PHP (PSR-12)
 
-- Usa **Namespaces** (`Microsistemas\Core\..`) si anades logica al core.
+- Usa **Namespaces** (`DevToolsSuite\Core\..`) si anades logica al core.
 - Declara tipos en las funciones siempre que sea posible.
 - Evita el uso de `include` manual; utiliza el **Autoloader** de Composer.
 
@@ -58,20 +58,20 @@ Para asegurar que el proyecto se mantenga profesional y legible:
 
 ---
 
-## 🏗️ Como anadir un Nuevo Microsistema
+## 🏗️ Como anadir una nueva microapp
 
 Este repositorio incluye un **Skill de Integracion** que automatiza y estandariza el proceso completo. Es el camino recomendado para cualquier colaborador.
 
 **Usar el playbook:**
 
 ```bash
-cat skills/integrar-microsistema/skill.md
+cat skills/integrar-microapp/skill.md
 ```
 
 El skill cubre 6 pasos con reglas claras y plantillas listas:
 
 1. **Preflight** - verificar estructura del repo.
-2. **Carpeta** - crear `apps/<NombreApp>/` con `app.manifest.yml` (usa `skills/integrar-microsistema/templates/app.manifest.yml.tpl`).
+2. **Carpeta** - crear `apps/<NombreApp>/` con `app.manifest.yml` (usa `skills/integrar-microapp/templates/app.manifest.yml.tpl`).
 3. **Dashboard** - insertar tarjeta en `index.php` (usa `templates/dashboard-card.html.tpl`).
 4. **Docs** - actualizar README, `docs/*` y `docs/wiki/*` segun existan.
 5. **Chequeos** - `make hub-list`, `make catalog`, `make validate`, `make test`.
