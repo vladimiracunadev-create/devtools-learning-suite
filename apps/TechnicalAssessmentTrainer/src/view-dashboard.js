@@ -11,9 +11,11 @@ const stat = (label, value) => h('div', { class: 'card stat' }, h('strong', {}, 
 
 function deadlineText(profile) {
   if (!profile.closes) return null;
-  const days = Math.ceil((new Date(`${profile.closes}T23:59:59`).getTime() - Date.now()) / DAY);
+  // Días de calendario: se comparan las dos medianoches, no la hora actual.
+  const days = Math.round((new Date(`${profile.closes}T00:00:00`).getTime() - new Date().setHours(0, 0, 0, 0)) / DAY);
   if (days < 0) return `Postulación publicada como cerrada el ${profile.closes}.`;
-  return `La postulación publicada cierra el ${profile.closes} (${days <= 1 ? 'hoy o mañana' : `en ${days} días`}). Confírmalo en el aviso.`;
+  const when = ['hoy', 'mañana'][days] ?? `en ${days} días`;
+  return `La postulación publicada cierra el ${profile.closes} (${when}). Confírmalo en el aviso.`;
 }
 
 export async function homeView() {
