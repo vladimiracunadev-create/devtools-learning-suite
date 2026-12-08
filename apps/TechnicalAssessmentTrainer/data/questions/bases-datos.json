@@ -1,0 +1,2901 @@
+{
+ "schemaVersion": 1,
+ "area": "bases-datos",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "join",
+   "title": "MySQL: JOIN Clause",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/join.html"
+  },
+  {
+   "id": "null",
+   "title": "MySQL: Working with NULL Values",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/working-with-null.html"
+  },
+  {
+   "id": "count",
+   "title": "MySQL: Aggregate Function Descriptions",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html"
+  },
+  {
+   "id": "select",
+   "title": "MySQL: SELECT Statement",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/select.html"
+  },
+  {
+   "id": "delete",
+   "title": "MySQL: TRUNCATE TABLE",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/truncate-table.html"
+  },
+  {
+   "id": "fk",
+   "title": "MySQL: FOREIGN KEY Constraints",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/create-table-foreign-keys.html"
+  },
+  {
+   "id": "multi-index",
+   "title": "MySQL: Multiple-Column Indexes",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/multiple-column-indexes.html"
+  },
+  {
+   "id": "indexes",
+   "title": "MySQL: How MySQL Uses Indexes",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/mysql-indexes.html"
+  },
+  {
+   "id": "explain",
+   "title": "MySQL: EXPLAIN Output Format",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/explain-output.html"
+  },
+  {
+   "id": "commit",
+   "title": "MySQL: START TRANSACTION, COMMIT, ROLLBACK",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/commit.html"
+  },
+  {
+   "id": "isolation",
+   "title": "MySQL: Transaction Isolation Levels",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/innodb-transaction-isolation-levels.html"
+  },
+  {
+   "id": "locking-reads",
+   "title": "MySQL: Locking Reads",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/innodb-locking-reads.html"
+  },
+  {
+   "id": "deadlocks",
+   "title": "MySQL: Deadlocks in InnoDB",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/innodb-deadlocks.html"
+  },
+  {
+   "id": "grant",
+   "title": "MySQL: GRANT Statement",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/grant.html"
+  },
+  {
+   "id": "mysqldump",
+   "title": "MySQL: mysqldump",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html"
+  },
+  {
+   "id": "pitr",
+   "title": "MySQL: Point-in-Time Recovery",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/point-in-time-recovery.html"
+  },
+  {
+   "id": "replication",
+   "title": "MySQL: Replication",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/replication.html"
+  },
+  {
+   "id": "utf8mb4",
+   "title": "MySQL: The utf8mb4 Character Set",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/charset-unicode-utf8mb4.html"
+  },
+  {
+   "id": "maria",
+   "title": "MariaDB: MariaDB versus MySQL, compatibility",
+   "url": "https://mariadb.com/kb/en/mariadb-vs-mysql-compatibility/"
+  },
+  {
+   "id": "bson",
+   "title": "MongoDB: BSON Types",
+   "url": "https://www.mongodb.com/docs/manual/reference/bson-types/"
+  },
+  {
+   "id": "documents",
+   "title": "MongoDB: Documents",
+   "url": "https://www.mongodb.com/docs/manual/core/document/"
+  },
+  {
+   "id": "pipeline",
+   "title": "MongoDB: Aggregation Pipeline",
+   "url": "https://www.mongodb.com/docs/manual/core/aggregation-pipeline/"
+  },
+  {
+   "id": "group",
+   "title": "MongoDB: $group",
+   "url": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/group/"
+  },
+  {
+   "id": "lookup",
+   "title": "MongoDB: $lookup",
+   "url": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/"
+  },
+  {
+   "id": "unwind",
+   "title": "MongoDB: $unwind",
+   "url": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/unwind/"
+  },
+  {
+   "id": "modeling",
+   "title": "MongoDB: Data Modeling",
+   "url": "https://www.mongodb.com/docs/manual/data-modeling/"
+  },
+  {
+   "id": "midx",
+   "title": "MongoDB: Indexes",
+   "url": "https://www.mongodb.com/docs/manual/indexes/"
+  },
+  {
+   "id": "rs",
+   "title": "MongoDB: Replication",
+   "url": "https://www.mongodb.com/docs/manual/replication/"
+  },
+  {
+   "id": "update",
+   "title": "MongoDB: Update Documents",
+   "url": "https://www.mongodb.com/docs/manual/tutorial/update-documents/"
+  },
+  {
+   "id": "elem",
+   "title": "MongoDB: $elemMatch (query)",
+   "url": "https://www.mongodb.com/docs/manual/reference/operator/query/elemMatch/"
+  },
+  {
+   "id": "decimal",
+   "title": "MySQL: DECIMAL types",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/fixed-point-types.html"
+  },
+  {
+   "id": "clustered",
+   "title": "MySQL: Clustered and Secondary Indexes",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/innodb-index-types.html"
+  },
+  {
+   "id": "btree",
+   "title": "MySQL: Comparison of B-Tree and Hash Indexes",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/index-btree-hash.html"
+  },
+  {
+   "id": "explain-an",
+   "title": "MySQL: EXPLAIN Statement",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/explain.html"
+  },
+  {
+   "id": "slowlog",
+   "title": "MySQL: The Slow Query Log",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/slow-query-log.html"
+  },
+  {
+   "id": "odku",
+   "title": "MySQL: INSERT ... ON DUPLICATE KEY UPDATE",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/insert-on-duplicate.html"
+  },
+  {
+   "id": "implicit",
+   "title": "MySQL: Statements That Cause an Implicit Commit",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/implicit-commit.html"
+  },
+  {
+   "id": "savepoint",
+   "title": "MySQL: SAVEPOINT",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/savepoint.html"
+  },
+  {
+   "id": "gap",
+   "title": "MySQL: InnoDB Locking",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/innodb-locking.html"
+  },
+  {
+   "id": "accounts",
+   "title": "MySQL: Specifying Account Names",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/account-names.html"
+  },
+  {
+   "id": "processlist",
+   "title": "MySQL: SHOW PROCESSLIST",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/show-processlist.html"
+  },
+  {
+   "id": "backup",
+   "title": "MySQL: Backup and Recovery Types",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/backup-types.html"
+  },
+  {
+   "id": "repthreads",
+   "title": "MySQL: Replication Threads",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/replication-threads.html"
+  },
+  {
+   "id": "views",
+   "title": "MySQL: Using Views",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/views.html"
+  },
+  {
+   "id": "triggers",
+   "title": "MySQL: Using Triggers",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/triggers.html"
+  },
+  {
+   "id": "storage",
+   "title": "MySQL: Alternative Storage Engines",
+   "url": "https://dev.mysql.com/doc/refman/8.0/en/storage-engines.html"
+  },
+  {
+   "id": "objectid",
+   "title": "MongoDB: ObjectId",
+   "url": "https://www.mongodb.com/docs/manual/reference/method/ObjectId/"
+  },
+  {
+   "id": "wc",
+   "title": "MongoDB: Write Concern",
+   "url": "https://www.mongodb.com/docs/manual/reference/write-concern/"
+  },
+  {
+   "id": "rp",
+   "title": "MongoDB: Read Preference",
+   "url": "https://www.mongodb.com/docs/manual/core/read-preference/"
+  },
+  {
+   "id": "esr",
+   "title": "MongoDB: The ESR Guideline",
+   "url": "https://www.mongodb.com/docs/manual/tutorial/equality-sort-range-guideline/"
+  },
+  {
+   "id": "ttl",
+   "title": "MongoDB: TTL Indexes",
+   "url": "https://www.mongodb.com/docs/manual/core/index-ttl/"
+  },
+  {
+   "id": "inc",
+   "title": "MongoDB: $inc",
+   "url": "https://www.mongodb.com/docs/manual/reference/operator/update/inc/"
+  },
+  {
+   "id": "addtoset",
+   "title": "MongoDB: $addToSet",
+   "url": "https://www.mongodb.com/docs/manual/reference/operator/update/addToSet/"
+  },
+  {
+   "id": "shard",
+   "title": "MongoDB: Shard Keys",
+   "url": "https://www.mongodb.com/docs/manual/core/sharding-shard-key/"
+  },
+  {
+   "id": "mtx",
+   "title": "MongoDB: Transactions",
+   "url": "https://www.mongodb.com/docs/manual/core/transactions/"
+  },
+  {
+   "id": "validation",
+   "title": "MongoDB: Schema Validation",
+   "url": "https://www.mongodb.com/docs/manual/core/schema-validation/"
+  },
+  {
+   "id": "project",
+   "title": "MongoDB: Project Fields to Return",
+   "url": "https://www.mongodb.com/docs/manual/tutorial/project-fields-from-query-results/"
+  },
+  {
+   "id": "opt",
+   "title": "MongoDB: Aggregation Pipeline Optimization",
+   "url": "https://www.mongodb.com/docs/manual/core/aggregation-pipeline-optimization/"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Índice",
+   "def": "Estructura auxiliar que acelera búsquedas a costa de espacio y escrituras."
+  },
+  {
+   "term": "Transacción",
+   "def": "Unidad de trabajo que se confirma o revierte por completo."
+  },
+  {
+   "term": "Deadlock",
+   "def": "Situación en que dos o más transacciones esperan bloqueos entre sí."
+  },
+  {
+   "term": "Binary log",
+   "def": "Registro de cambios de MySQL usado en replicación y recuperación."
+  },
+  {
+   "term": "BSON",
+   "def": "Representación binaria de documentos usada por MongoDB."
+  },
+  {
+   "term": "Aggregation pipeline",
+   "def": "Secuencia de etapas que transforma documentos en MongoDB."
+  },
+  {
+   "term": "Réplica",
+   "def": "Copia de los datos mantenida a partir de los cambios de otro servidor."
+  }
+ ],
+ "questions": [
+  {
+   "id": "bases-datos-001",
+   "sub": "JOIN",
+   "comp": "Calcular las filas de un LEFT JOIN",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué valor devuelve la consulta final?",
+   "code": {
+    "lang": "sql",
+    "text": "CREATE TABLE c(id INTEGER, nombre TEXT); CREATE TABLE p(id INTEGER, cliente_id INTEGER, total INTEGER);\nINSERT INTO c VALUES (1,'Ana'),(2,'Beto'),(3,'Caro');\nINSERT INTO p VALUES (10,1,500),(11,1,700),(12,2,300);\n\nSELECT COUNT(*) FROM c LEFT JOIN p ON p.cliente_id = c.id;"
+   },
+   "answer": 4,
+   "tol": 0,
+   "why": "Ana aporta 2 filas (dos pedidos), Beto 1 y Caro 1 con columnas de p en NULL: 2 + 1 + 1 = 4.",
+   "concept": "LEFT JOIN conserva todas las filas de la izquierda.",
+   "pitfall": "Contar clientes en lugar de filas resultantes.",
+   "sec": 60,
+   "refs": [
+    "join"
+   ],
+   "tags": [
+    "join"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "bases-datos-002",
+   "sub": "Agregación",
+   "comp": "Distinguir COUNT(*) de COUNT(columna)",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué valor devuelve la consulta final?",
+   "code": {
+    "lang": "sql",
+    "text": "CREATE TABLE e(id INTEGER, fono TEXT);\nINSERT INTO e VALUES (1,'123'),(2,NULL),(3,'456'),(4,NULL),(5,'123');\n\nSELECT COUNT(fono) FROM e;"
+   },
+   "answer": 3,
+   "tol": 0,
+   "why": "COUNT(columna) ignora los NULL pero cuenta los repetidos: '123', '456' y '123' son 3.",
+   "concept": "COUNT(*) cuenta filas; COUNT(col) cuenta valores no nulos.",
+   "pitfall": "Confundirlo con COUNT(DISTINCT col), que daría 2.",
+   "sec": 60,
+   "refs": [
+    "count"
+   ],
+   "tags": [
+    "agregación"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "bases-datos-003",
+   "sub": "JOIN",
+   "comp": "Encontrar filas sin correspondencia",
+   "level": 2,
+   "type": "single",
+   "stem": "Con las tablas c(id, nombre) y p(id, cliente_id, total), ¿qué consulta lista los clientes sin pedidos?",
+   "options": [
+    {
+     "t": "SELECT c.nombre FROM c LEFT JOIN p ON p.cliente_id = c.id WHERE p.id = NULL",
+     "ok": false,
+     "why": "Una comparación = NULL nunca es verdadera."
+    },
+    {
+     "t": "SELECT c.nombre FROM c INNER JOIN p ON p.cliente_id = c.id WHERE p.id IS NULL",
+     "ok": false,
+     "why": "INNER JOIN ya descartó a los clientes sin pedido."
+    },
+    {
+     "t": "SELECT c.nombre FROM c LEFT JOIN p ON p.cliente_id = c.id AND p.id IS NULL",
+     "ok": false,
+     "why": "El filtro en ON no excluye clientes: devuelve todos."
+    },
+    {
+     "t": "SELECT c.nombre FROM c LEFT JOIN p ON p.cliente_id = c.id WHERE p.id IS NULL",
+     "ok": true,
+     "why": "El LEFT JOIN deja NULL en p cuando no hay pedido, y el filtro conserva esos casos."
+    }
+   ],
+   "concept": "Antijoin con LEFT JOIN e IS NULL (o NOT EXISTS).",
+   "pitfall": "Poner en ON una condición que debía ir en WHERE.",
+   "sec": 45,
+   "refs": [
+    "join",
+    "null"
+   ],
+   "tags": [
+    "join"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "bases-datos-004",
+   "sub": "SQL",
+   "comp": "Diferenciar WHERE de HAVING",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué cláusula filtra grupos según el resultado de SUM(total)?",
+   "options": [
+    {
+     "t": "GROUP BY",
+     "ok": false,
+     "why": "Forma los grupos, pero no los filtra."
+    },
+    {
+     "t": "ORDER BY",
+     "ok": false,
+     "why": "Ordena el resultado, no filtra."
+    },
+    {
+     "t": "HAVING",
+     "ok": true,
+     "why": "Se evalúa después de agrupar y puede usar funciones de agregación."
+    },
+    {
+     "t": "WHERE",
+     "ok": false,
+     "why": "Filtra filas antes de agrupar y no admite agregados."
+    }
+   ],
+   "concept": "WHERE actúa sobre filas; HAVING sobre grupos.",
+   "pitfall": "Escribir WHERE SUM(total) > 100.",
+   "sec": 45,
+   "refs": [
+    "select"
+   ],
+   "tags": [
+    "sql"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-005",
+   "sub": "SQL",
+   "comp": "Prever el efecto de NULL en NOT IN",
+   "level": 3,
+   "type": "single",
+   "stem": "La columna x contiene 1, 2 y NULL. ¿Cuántas filas devuelve SELECT x FROM t WHERE x NOT IN (1, NULL)?",
+   "options": [
+    {
+     "t": "Una: la fila con 2",
+     "ok": false,
+     "why": "Lo sería si la lista no incluyera NULL."
+    },
+    {
+     "t": "Ninguna",
+     "ok": true,
+     "why": "x <> NULL es desconocido, así que la condición nunca llega a ser verdadera."
+    },
+    {
+     "t": "Tres: todas las filas",
+     "ok": false,
+     "why": "El 1 está en la lista y queda excluido."
+    },
+    {
+     "t": "Dos: las filas con 2 y NULL",
+     "ok": false,
+     "why": "NULL no satisface la condición."
+    }
+   ],
+   "concept": "Lógica de tres valores.",
+   "pitfall": "Usar NOT IN con subconsultas que pueden devolver NULL.",
+   "sec": 45,
+   "refs": [
+    "null"
+   ],
+   "tags": [
+    "sql"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "bases-datos-006",
+   "sub": "SQL",
+   "comp": "Conocer el orden lógico de evaluación",
+   "level": 3,
+   "type": "order",
+   "stem": "Ordena las cláusulas según el orden lógico en que se evalúa una consulta.",
+   "items": [
+    "FROM y JOIN",
+    "WHERE",
+    "GROUP BY",
+    "HAVING",
+    "SELECT",
+    "ORDER BY"
+   ],
+   "why": "Se obtienen las filas, se filtran, se agrupan, se filtran grupos, se proyecta y finalmente se ordena. El optimizador puede ejecutar de otra forma sin cambiar el resultado.",
+   "concept": "El orden lógico difiere del orden en que se escribe.",
+   "pitfall": "Usar en WHERE un alias definido en SELECT.",
+   "sec": 60,
+   "refs": [
+    "select"
+   ],
+   "tags": [
+    "sql"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-007",
+   "sub": "SQL",
+   "comp": "Distinguir DELETE de TRUNCATE",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué afirmación sobre TRUNCATE TABLE en MySQL es correcta?",
+   "options": [
+    {
+     "t": "Borra los datos y también la definición de la tabla",
+     "ok": false,
+     "why": "Eso hace DROP TABLE."
+    },
+    {
+     "t": "Elimina filas según WHERE y puede revertirse con ROLLBACK",
+     "ok": false,
+     "why": "Esa descripción corresponde a DELETE."
+    },
+    {
+     "t": "Vacía la tabla, reinicia AUTO_INCREMENT y hace commit implícito",
+     "ok": true,
+     "why": "Se comporta como DDL: no admite WHERE ni se revierte con ROLLBACK."
+    },
+    {
+     "t": "Dispara los triggers ON DELETE por cada fila borrada",
+     "ok": false,
+     "why": "TRUNCATE no activa esos triggers."
+    }
+   ],
+   "concept": "TRUNCATE es una operación de definición de datos.",
+   "pitfall": "Intentar deshacer un TRUNCATE.",
+   "sec": 45,
+   "refs": [
+    "delete"
+   ],
+   "tags": [
+    "sql"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-008",
+   "sub": "Integridad",
+   "comp": "Elegir la acción referencial",
+   "level": 2,
+   "type": "single",
+   "stem": "Una clave foránea pedidos.cliente_id tiene ON DELETE RESTRICT. ¿Qué ocurre al borrar un cliente con pedidos?",
+   "options": [
+    {
+     "t": "El borrado del cliente es rechazado",
+     "ok": true,
+     "why": "RESTRICT impide eliminar una fila referenciada."
+    },
+    {
+     "t": "Los cliente_id de los pedidos quedan en NULL",
+     "ok": false,
+     "why": "Eso corresponde a SET NULL."
+    },
+    {
+     "t": "Se borran también todos sus pedidos",
+     "ok": false,
+     "why": "Eso corresponde a CASCADE."
+    },
+    {
+     "t": "Se borra el cliente y los pedidos quedan huérfanos",
+     "ok": false,
+     "why": "La integridad referencial lo impide."
+    }
+   ],
+   "concept": "Las claves foráneas definen qué ocurre con las filas dependientes.",
+   "pitfall": "Usar CASCADE sin medir cuánto se borra.",
+   "sec": 45,
+   "refs": [
+    "fk"
+   ],
+   "tags": [
+    "integridad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-009",
+   "sub": "Índices",
+   "comp": "Aplicar la regla del prefijo izquierdo",
+   "level": 3,
+   "type": "single",
+   "stem": "Existe un índice (apellido, nombre, edad). ¿Qué condición no puede usarlo para búsqueda por prefijo?",
+   "options": [
+    {
+     "t": "WHERE apellido = 'Soto' AND nombre = 'Ana'",
+     "ok": false,
+     "why": "Usa el prefijo de dos columnas."
+    },
+    {
+     "t": "WHERE apellido = 'Soto'",
+     "ok": false,
+     "why": "Usa el prefijo de una columna."
+    },
+    {
+     "t": "WHERE nombre = 'Ana' AND edad = 30",
+     "ok": true,
+     "why": "Falta la primera columna del índice."
+    },
+    {
+     "t": "WHERE nombre = 'Ana' AND apellido = 'Soto'",
+     "ok": false,
+     "why": "El orden de las condiciones en WHERE no importa."
+    }
+   ],
+   "concept": "Un índice compuesto se aprovecha desde su columna izquierda.",
+   "pitfall": "Creer que el orden escrito en WHERE determina el uso.",
+   "sec": 45,
+   "refs": [
+    "multi-index"
+   ],
+   "tags": [
+    "índices"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-010",
+   "sub": "Índices",
+   "comp": "Escribir condiciones que aprovechen índices",
+   "level": 3,
+   "type": "single",
+   "stem": "La columna creado (DATETIME) está indexada. ¿Qué condición permite un acceso por rango para el año 2025?",
+   "options": [
+    {
+     "t": "creado >= '2025-01-01' AND creado < '2026-01-01'",
+     "ok": true,
+     "why": "La columna queda sin transformar y el índice puede recorrer el rango."
+    },
+    {
+     "t": "DATE_FORMAT(creado, '%Y') = '2025'",
+     "ok": false,
+     "why": "También aplica una función a cada fila."
+    },
+    {
+     "t": "CAST(creado AS CHAR) LIKE '2025%'",
+     "ok": false,
+     "why": "Convierte cada valor antes de comparar."
+    },
+    {
+     "t": "YEAR(creado) = 2025",
+     "ok": false,
+     "why": "La función sobre la columna impide usar el índice normal."
+    }
+   ],
+   "concept": "Condiciones sargables.",
+   "pitfall": "Envolver columnas indexadas en funciones.",
+   "sec": 45,
+   "refs": [
+    "indexes"
+   ],
+   "tags": [
+    "índices"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-011",
+   "sub": "Índices",
+   "comp": "Valorar el costo de los índices",
+   "level": 1,
+   "type": "tf",
+   "stem": "Agregar más índices siempre mejora el rendimiento de todas las operaciones de una tabla.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "No: cada índice debe mantenerse en inserciones, actualizaciones y borrados, y ocupa espacio."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: aceleran ciertas lecturas a costa de escrituras y almacenamiento."
+    }
+   ],
+   "concept": "Un índice es una estructura adicional que hay que mantener.",
+   "pitfall": "Indexar todas las columnas por precaución.",
+   "sec": 30,
+   "refs": [
+    "indexes"
+   ],
+   "tags": [
+    "índices"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-012",
+   "sub": "EXPLAIN",
+   "comp": "Interpretar el tipo de acceso",
+   "level": 2,
+   "type": "single",
+   "stem": "En la salida de EXPLAIN de MySQL, ¿qué indica type = ALL?",
+   "options": [
+    {
+     "t": "Un recorrido completo de la tabla",
+     "ok": true,
+     "why": "Se leen todas las filas; suele motivar revisar índices."
+    },
+    {
+     "t": "Que se usaron todos los índices disponibles",
+     "ok": false,
+     "why": "ALL no se refiere a índices."
+    },
+    {
+     "t": "Un acceso único por la clave primaria",
+     "ok": false,
+     "why": "Ese acceso aparece como const o eq_ref."
+    },
+    {
+     "t": "Que la consulta devuelve todas las columnas",
+     "ok": false,
+     "why": "No describe la proyección."
+    }
+   ],
+   "concept": "type describe cómo se accede a cada tabla.",
+   "pitfall": "Interpretar ALL como algo positivo.",
+   "sec": 45,
+   "refs": [
+    "explain"
+   ],
+   "tags": [
+    "explain"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-013",
+   "sub": "EXPLAIN",
+   "comp": "Leer columnas de EXPLAIN",
+   "level": 3,
+   "type": "multi",
+   "stem": "¿Cuáles afirmaciones sobre la salida de EXPLAIN en MySQL son correctas?",
+   "options": [
+    {
+     "t": "rows es una estimación de filas a examinar",
+     "ok": true,
+     "why": "No es un conteo exacto."
+    },
+    {
+     "t": "Using filesort implica siempre escribir en disco",
+     "ok": false,
+     "why": "El ordenamiento puede resolverse en memoria."
+    },
+    {
+     "t": "Using filesort indica que hace falta un paso de ordenamiento",
+     "ok": true,
+     "why": "El orden no se obtiene directamente de un índice."
+    },
+    {
+     "t": "possible_keys garantiza que esos índices se usan",
+     "ok": false,
+     "why": "Solo son candidatos."
+    },
+    {
+     "t": "key muestra el índice que el optimizador eligió",
+     "ok": true,
+     "why": "possible_keys son candidatos; key es el elegido."
+    }
+   ],
+   "concept": "EXPLAIN describe el plan previsto.",
+   "pitfall": "Leer rows como el número real de resultados.",
+   "sec": 60,
+   "refs": [
+    "explain"
+   ],
+   "tags": [
+    "explain"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-014",
+   "sub": "Transacciones",
+   "comp": "Asociar las propiedades ACID",
+   "level": 1,
+   "type": "match",
+   "stem": "Relaciona cada propiedad ACID con su significado.",
+   "pairs": [
+    [
+     "Atomicidad",
+     "Se aplican todos los cambios o ninguno"
+    ],
+    [
+     "Consistencia",
+     "Se pasa de un estado válido a otro válido"
+    ],
+    [
+     "Aislamiento",
+     "Las transacciones concurrentes no se interfieren indebidamente"
+    ],
+    [
+     "Durabilidad",
+     "Lo confirmado persiste ante una caída"
+    ]
+   ],
+   "why": "Son las cuatro garantías clásicas; InnoDB las soporta.",
+   "concept": "ACID describe las garantías de una transacción.",
+   "pitfall": "Confundir aislamiento con durabilidad.",
+   "sec": 45,
+   "refs": [
+    "commit"
+   ],
+   "tags": [
+    "transacciones"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-015",
+   "sub": "Transacciones",
+   "comp": "Conocer el aislamiento por defecto",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál es el nivel de aislamiento por defecto de InnoDB en MySQL?",
+   "options": [
+    {
+     "t": "READ UNCOMMITTED",
+     "ok": false,
+     "why": "Permite lecturas sucias y no es el predeterminado."
+    },
+    {
+     "t": "READ COMMITTED",
+     "ok": false,
+     "why": "Es habitual en otros motores, pero no es el predeterminado de InnoDB."
+    },
+    {
+     "t": "SERIALIZABLE",
+     "ok": false,
+     "why": "Es el más estricto y debe configurarse."
+    },
+    {
+     "t": "REPEATABLE READ",
+     "ok": true,
+     "why": "Las lecturas consistentes de una transacción usan la misma instantánea."
+    }
+   ],
+   "concept": "El nivel de aislamiento define qué cambios concurrentes se ven.",
+   "pitfall": "Suponer que todos los motores usan el mismo valor.",
+   "sec": 45,
+   "refs": [
+    "isolation"
+   ],
+   "tags": [
+    "transacciones"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-016",
+   "sub": "Bloqueos",
+   "comp": "Evitar actualizaciones perdidas",
+   "level": 3,
+   "type": "single",
+   "stem": "Dos transacciones leen el stock y luego lo descuentan. ¿Qué lectura bloquea la fila hasta el commit para evitar que se pisen?",
+   "options": [
+    {
+     "t": "SELECT DISTINCT stock FROM prod WHERE id = 1",
+     "ok": false,
+     "why": "DISTINCT no bloquea nada."
+    },
+    {
+     "t": "SELECT stock FROM prod WHERE id = 1 FOR SHARE",
+     "ok": false,
+     "why": "El bloqueo compartido permite que ambas lean y puede acabar en interbloqueo."
+    },
+    {
+     "t": "SELECT stock FROM prod WHERE id = 1 LIMIT 1",
+     "ok": false,
+     "why": "Es una lectura consistente sin bloqueo."
+    },
+    {
+     "t": "SELECT stock FROM prod WHERE id = 1 FOR UPDATE",
+     "ok": true,
+     "why": "Toma un bloqueo exclusivo sobre la fila leída dentro de la transacción."
+    }
+   ],
+   "concept": "Lecturas con bloqueo en InnoDB.",
+   "pitfall": "Usar FOR UPDATE con autocommit, sin transacción.",
+   "sec": 45,
+   "refs": [
+    "locking-reads"
+   ],
+   "tags": [
+    "bloqueos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-017",
+   "sub": "Bloqueos",
+   "comp": "Reaccionar ante un interbloqueo",
+   "level": 3,
+   "type": "single",
+   "stem": "InnoDB detecta un deadlock y revierte una de las transacciones. ¿Qué debe hacer la aplicación afectada?",
+   "options": [
+    {
+     "t": "Ejecutar COMMIT para guardar lo ya hecho",
+     "ok": false,
+     "why": "No queda nada que confirmar: fue revertida."
+    },
+    {
+     "t": "Reintentar solo la última sentencia fallida",
+     "ok": false,
+     "why": "Los cambios anteriores también se deshicieron."
+    },
+    {
+     "t": "Reiniciar el servidor de base de datos",
+     "ok": false,
+     "why": "El motor ya resolvió el interbloqueo."
+    },
+    {
+     "t": "Reintentar la transacción completa",
+     "ok": true,
+     "why": "El motor revirtió esa transacción; repetirla es la respuesta esperada."
+    }
+   ],
+   "concept": "Deadlock: transacciones que se esperan mutuamente.",
+   "pitfall": "Tratarlo como corrupción; se reduce accediendo a los recursos en el mismo orden.",
+   "sec": 45,
+   "refs": [
+    "deadlocks"
+   ],
+   "tags": [
+    "bloqueos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-018",
+   "sub": "Usuarios",
+   "comp": "Aplicar privilegio mínimo",
+   "level": 2,
+   "type": "single",
+   "stem": "Una aplicación de reportes solo consulta la base tienda. ¿Qué concesión es la adecuada?",
+   "options": [
+    {
+     "t": "GRANT SELECT ON tienda.* TO 'rep'@'10.0.0.5'",
+     "ok": true,
+     "why": "Concede solo lectura, sobre una base y desde un origen concreto."
+    },
+    {
+     "t": "GRANT SELECT ON *.* TO 'rep'@'%'",
+     "ok": false,
+     "why": "Expone la lectura de todas las bases."
+    },
+    {
+     "t": "GRANT ALL PRIVILEGES ON *.* TO 'rep'@'10.0.0.5'",
+     "ok": false,
+     "why": "Otorga control casi total del servidor."
+    },
+    {
+     "t": "GRANT ALL PRIVILEGES ON tienda.* TO 'rep'@'%'",
+     "ok": false,
+     "why": "Permite escribir y borrar, desde cualquier origen."
+    }
+   ],
+   "concept": "Principio de privilegio mínimo.",
+   "pitfall": "Conectar la aplicación como root.",
+   "sec": 45,
+   "refs": [
+    "grant"
+   ],
+   "tags": [
+    "usuarios"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-019",
+   "sub": "Respaldos",
+   "comp": "Obtener un volcado consistente",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué opción de mysqldump da un volcado consistente de tablas InnoDB sin bloquear las escrituras durante todo el proceso?",
+   "options": [
+    {
+     "t": "--single-transaction",
+     "ok": true,
+     "why": "Vuelca dentro de una transacción con instantánea consistente."
+    },
+    {
+     "t": "--force",
+     "ok": false,
+     "why": "Continúa ante errores; no aporta consistencia."
+    },
+    {
+     "t": "--lock-all-tables",
+     "ok": false,
+     "why": "Logra consistencia, pero bloquea las tablas durante el volcado."
+    },
+    {
+     "t": "--no-data",
+     "ok": false,
+     "why": "Exporta solo la estructura."
+    }
+   ],
+   "concept": "Respaldo lógico consistente.",
+   "pitfall": "Ejecutar DDL concurrente durante el volcado.",
+   "sec": 45,
+   "refs": [
+    "mysqldump"
+   ],
+   "tags": [
+    "respaldos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-020",
+   "sub": "Respaldos",
+   "comp": "Planificar una recuperación a un punto en el tiempo",
+   "level": 4,
+   "type": "order",
+   "stem": "Se borró por error una tabla. Ordena los pasos de una recuperación a un punto en el tiempo en MySQL.",
+   "items": [
+    "Identificar en el binary log el momento o posición del borrado",
+    "Restaurar el último respaldo completo en una instancia de recuperación",
+    "Aplicar el binary log desde el respaldo hasta justo antes del borrado",
+    "Verificar los datos y devolverlos a producción"
+   ],
+   "why": "Primero se acota el incidente, se restaura la base conocida, se reproducen los cambios posteriores sin incluir el error y se valida antes de reponer.",
+   "concept": "Respaldo completo más binary log.",
+   "pitfall": "No tener binary log habilitado o no probar las restauraciones.",
+   "sec": 75,
+   "refs": [
+    "pitr"
+   ],
+   "tags": [
+    "respaldos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-021",
+   "sub": "Replicación",
+   "comp": "Prever el retraso de réplica",
+   "level": 3,
+   "type": "single",
+   "stem": "Con replicación asíncrona, un usuario guarda datos en la fuente y al instante lee desde una réplica sin verlos. ¿Cuál es la causa más probable?",
+   "options": [
+    {
+     "t": "La fuente no confirma hasta que el usuario vuelve a leer",
+     "ok": false,
+     "why": "El commit no depende de lecturas posteriores."
+    },
+    {
+     "t": "La replicación solo copia los datos en el respaldo diario",
+     "ok": false,
+     "why": "Es un flujo continuo basado en el binary log."
+    },
+    {
+     "t": "La réplica rechazó la escritura por ser de solo lectura",
+     "ok": false,
+     "why": "La escritura se hizo en la fuente."
+    },
+    {
+     "t": "La réplica aún no ha aplicado el cambio",
+     "ok": true,
+     "why": "La fuente no espera a las réplicas, así que existe retraso."
+    }
+   ],
+   "concept": "Consistencia eventual entre fuente y réplica.",
+   "pitfall": "Asumir que las réplicas están siempre al día.",
+   "sec": 45,
+   "refs": [
+    "replication"
+   ],
+   "tags": [
+    "replicación"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-022",
+   "sub": "Replicación",
+   "comp": "Diferenciar réplica de respaldo",
+   "level": 2,
+   "type": "tf",
+   "stem": "Tener una réplica hace innecesarios los respaldos, porque los datos ya están duplicados.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "No: un DELETE o DROP erróneo también se replica."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: la réplica aporta disponibilidad, no un punto de recuperación anterior al error."
+    }
+   ],
+   "concept": "Alta disponibilidad y respaldo resuelven problemas distintos.",
+   "pitfall": "Considerar la réplica como copia de seguridad.",
+   "sec": 30,
+   "refs": [
+    "replication",
+    "pitr"
+   ],
+   "tags": [
+    "replicación"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-023",
+   "sub": "MySQL/MariaDB",
+   "comp": "Elegir el juego de caracteres",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué juego de caracteres de MySQL o MariaDB permite almacenar cualquier carácter Unicode, incluidos los de 4 bytes?",
+   "options": [
+    {
+     "t": "latin1",
+     "ok": false,
+     "why": "Es de un byte y cubre un repertorio limitado."
+    },
+    {
+     "t": "utf8mb3",
+     "ok": false,
+     "why": "Admite como máximo 3 bytes."
+    },
+    {
+     "t": "utf8mb4",
+     "ok": true,
+     "why": "Usa hasta 4 bytes por carácter."
+    },
+    {
+     "t": "ascii",
+     "ok": false,
+     "why": "Solo cubre 128 caracteres."
+    }
+   ],
+   "concept": "utf8mb4 es la codificación UTF-8 completa.",
+   "pitfall": "Confundir el alias utf8 antiguo con UTF-8 completo.",
+   "sec": 45,
+   "refs": [
+    "utf8mb4"
+   ],
+   "tags": [
+    "mysql/mariadb"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-024",
+   "sub": "MySQL/MariaDB",
+   "comp": "Reconocer diferencias entre motores",
+   "level": 2,
+   "type": "tf",
+   "stem": "MariaDB y MySQL son idénticos, por lo que cualquier migración entre sus versiones actuales no requiere pruebas.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "No: han divergido en funciones, tipos, autenticación y replicación."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: son similares en gran parte, pero la compatibilidad debe verificarse."
+    }
+   ],
+   "concept": "MariaDB nació como bifurcación de MySQL y evolucionó por separado.",
+   "pitfall": "Tratarlos como intercambiables sin revisar la versión.",
+   "sec": 30,
+   "refs": [
+    "maria"
+   ],
+   "tags": [
+    "mysql/mariadb"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-025",
+   "sub": "BSON",
+   "comp": "Reconocer tipos BSON",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué ofrece BSON frente a JSON en MongoDB?",
+   "options": [
+    {
+     "t": "Documentos sin límite máximo de tamaño",
+     "ok": false,
+     "why": "Un documento BSON está limitado a 16 MB."
+    },
+    {
+     "t": "Un esquema obligatorio definido para cada colección",
+     "ok": false,
+     "why": "El formato no impone esquema."
+    },
+    {
+     "t": "Un formato de texto más fácil de leer a simple vista",
+     "ok": false,
+     "why": "BSON es binario."
+    },
+    {
+     "t": "Tipos adicionales como ObjectId, Date y Decimal128",
+     "ok": true,
+     "why": "BSON es una representación binaria con más tipos."
+    }
+   ],
+   "concept": "BSON: JSON binario con tipos.",
+   "pitfall": "Guardar fechas como cadenas.",
+   "sec": 45,
+   "refs": [
+    "bson",
+    "documents"
+   ],
+   "tags": [
+    "bson"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-026",
+   "sub": "MongoDB",
+   "comp": "Actualizar campos sin reemplazar el documento",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué operación cambia solo el estado de un usuario y conserva sus demás campos?",
+   "options": [
+    {
+     "t": "db.u.replaceOne({_id: 1}, {estado: 'activo'})",
+     "ok": false,
+     "why": "Reemplaza el documento y elimina los otros campos."
+    },
+    {
+     "t": "db.u.updateMany({}, {$set: {estado: 'activo'}})",
+     "ok": false,
+     "why": "Modifica todos los documentos."
+    },
+    {
+     "t": "db.u.insertOne({_id: 1, estado: 'activo'})",
+     "ok": false,
+     "why": "Falla por _id duplicado y no actualiza."
+    },
+    {
+     "t": "db.u.updateOne({_id: 1}, {$set: {estado: 'activo'}})",
+     "ok": true,
+     "why": "$set modifica únicamente los campos indicados."
+    }
+   ],
+   "concept": "Operadores de actualización.",
+   "pitfall": "Usar un filtro vacío en una actualización.",
+   "sec": 45,
+   "refs": [
+    "update"
+   ],
+   "tags": [
+    "mongodb"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-027",
+   "sub": "Aggregation",
+   "comp": "Construir un pipeline de agrupación",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué pipeline suma el total de las ventas pagadas por cliente?",
+   "options": [
+    {
+     "t": "[{$match: {estado: 'pagada'}}, {$project: {cliente: 1, suma: {$sum: '$total'}}}]",
+     "ok": false,
+     "why": "$project no agrupa documentos."
+    },
+    {
+     "t": "[{$match: {estado: 'pagada'}}, {$group: {_id: '$cliente', suma: {$sum: '$total'}}}]",
+     "ok": true,
+     "why": "Filtra primero y luego agrupa por cliente sumando total."
+    },
+    {
+     "t": "[{$group: {_id: '$cliente', suma: {$sum: '$total'}}}, {$match: {estado: 'pagada'}}]",
+     "ok": false,
+     "why": "Tras $group ya no existe el campo estado."
+    },
+    {
+     "t": "[{$match: {estado: 'pagada'}}, {$group: {_id: 'cliente', suma: {$sum: 'total'}}}]",
+     "ok": false,
+     "why": "Sin $ son literales: forma un solo grupo y no suma el campo."
+    }
+   ],
+   "concept": "Cada etapa transforma la salida de la anterior.",
+   "pitfall": "Olvidar el prefijo $ en las referencias a campos.",
+   "sec": 45,
+   "refs": [
+    "pipeline",
+    "group"
+   ],
+   "tags": [
+    "aggregation"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-028",
+   "sub": "Aggregation",
+   "comp": "Calcular el efecto de $unwind",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Una colección tiene tres documentos cuyo campo tags es ['a','b'], ['c'] y []. ¿Cuántos documentos produce {$unwind: '$tags'} sin opciones adicionales?",
+   "answer": 3,
+   "tol": 0,
+   "why": "2 del primero + 1 del segundo + 0 del tercero (los arreglos vacíos se descartan por defecto) = 3.",
+   "concept": "$unwind genera un documento por elemento del arreglo.",
+   "pitfall": "Perder documentos con arreglos vacíos sin usar preserveNullAndEmptyArrays.",
+   "sec": 45,
+   "refs": [
+    "unwind"
+   ],
+   "tags": [
+    "aggregation"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-029",
+   "sub": "Aggregation",
+   "comp": "Relacionar colecciones",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué etapa del aggregation pipeline incorpora documentos de otra colección según un campo común?",
+   "options": [
+    {
+     "t": "$facet",
+     "ok": false,
+     "why": "Ejecuta varios subpipelines sobre la misma entrada."
+    },
+    {
+     "t": "$unwind",
+     "ok": false,
+     "why": "Descompone un arreglo del propio documento."
+    },
+    {
+     "t": "$lookup",
+     "ok": true,
+     "why": "Realiza una unión por la izquierda y deja las coincidencias en un arreglo."
+    },
+    {
+     "t": "$project",
+     "ok": false,
+     "why": "Selecciona o calcula campos."
+    }
+   ],
+   "concept": "$lookup equivale conceptualmente a un LEFT OUTER JOIN.",
+   "pitfall": "Abusar de $lookup en un modelo que debió embeber.",
+   "sec": 45,
+   "refs": [
+    "lookup"
+   ],
+   "tags": [
+    "aggregation"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-030",
+   "sub": "Modelado",
+   "comp": "Decidir entre embeber y referenciar",
+   "level": 3,
+   "type": "single",
+   "stem": "Cada artículo puede acumular comentarios sin límite, que se consultan paginados. ¿Qué modelo es el más adecuado en MongoDB?",
+   "options": [
+    {
+     "t": "Arreglo con todos los comentarios dentro del artículo",
+     "ok": false,
+     "why": "Crece sin límite y puede superar 16 MB."
+    },
+    {
+     "t": "Colección de comentarios que referencia al artículo",
+     "ok": true,
+     "why": "Evita el crecimiento ilimitado del documento y permite paginar con un índice."
+    },
+    {
+     "t": "Comentarios concatenados en un campo de texto",
+     "ok": false,
+     "why": "Impide consultarlos e indexarlos individualmente."
+    },
+    {
+     "t": "Un documento de artículo duplicado por cada comentario",
+     "ok": false,
+     "why": "Multiplica datos y complica las actualizaciones."
+    }
+   ],
+   "concept": "Embeber lo acotado que se lee junto; referenciar lo ilimitado.",
+   "pitfall": "Embeber siempre porque es una base documental.",
+   "sec": 45,
+   "refs": [
+    "modeling",
+    "documents"
+   ],
+   "tags": [
+    "modelado"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-031",
+   "sub": "Modelado",
+   "comp": "Comparar modelos relacional y documental",
+   "level": 2,
+   "type": "single",
+   "stem": "¿En qué caso un modelo relacional suele ser la opción más natural?",
+   "options": [
+    {
+     "t": "Documentos JSON que siempre se leen y escriben completos",
+     "ok": false,
+     "why": "El modelo documental los representa directamente."
+    },
+    {
+     "t": "Fichas autocontenidas con atributos que varían mucho entre sí",
+     "ok": false,
+     "why": "Es un caso favorable al modelo documental."
+    },
+    {
+     "t": "Muchas entidades relacionadas, con integridad referencial y consultas variadas",
+     "ok": true,
+     "why": "Las claves foráneas y los JOIN cubren bien esa necesidad."
+    },
+    {
+     "t": "Configuraciones anidadas sin relaciones con otros datos",
+     "ok": false,
+     "why": "No requiere relaciones y encaja bien como documento."
+    }
+   ],
+   "concept": "La elección depende de los patrones de acceso y de las garantías requeridas.",
+   "pitfall": "Elegir por moda y no por el uso de los datos; MongoDB también tiene transacciones.",
+   "sec": 45,
+   "refs": [
+    "modeling"
+   ],
+   "tags": [
+    "modelado"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-032",
+   "sub": "MongoDB",
+   "comp": "Conocer el conjunto de réplicas",
+   "level": 2,
+   "type": "single",
+   "stem": "En un replica set de MongoDB, ¿qué ocurre si el nodo primario deja de estar disponible y hay mayoría de miembros votantes?",
+   "options": [
+    {
+     "t": "Los datos se redistribuyen entre distintos shards",
+     "ok": false,
+     "why": "El sharding es un mecanismo distinto."
+    },
+    {
+     "t": "Los secundarios aceptan escrituras todos a la vez",
+     "ok": false,
+     "why": "Solo hay un primario que acepta escrituras."
+    },
+    {
+     "t": "Un secundario elegible es elegido primario",
+     "ok": true,
+     "why": "El conjunto realiza una elección automática."
+    },
+    {
+     "t": "El conjunto queda de solo lectura hasta reiniciarlo",
+     "ok": false,
+     "why": "Con mayoría se elige un nuevo primario."
+    }
+   ],
+   "concept": "Replicación con conmutación automática.",
+   "pitfall": "Confundir replicación con sharding.",
+   "sec": 45,
+   "refs": [
+    "rs"
+   ],
+   "tags": [
+    "mongodb"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-033",
+   "sub": "MongoDB",
+   "comp": "Reconocer el uso de índices",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Cuáles afirmaciones sobre índices en MongoDB son correctas?",
+   "options": [
+    {
+     "t": "Cada colección tiene un índice único sobre _id",
+     "ok": true,
+     "why": "Se crea automáticamente."
+    },
+    {
+     "t": "Los índices no agregan costo a las escrituras",
+     "ok": false,
+     "why": "Deben actualizarse en cada escritura afectada."
+    },
+    {
+     "t": "Sin un índice útil, la consulta puede recorrer toda la colección",
+     "ok": true,
+     "why": "Aparece como COLLSCAN en el plan."
+    },
+    {
+     "t": "Un índice compuesto depende del orden de sus campos",
+     "ok": true,
+     "why": "El orden determina qué consultas y ordenamientos aprovecha."
+    },
+    {
+     "t": "No es posible indexar campos de subdocumentos",
+     "ok": false,
+     "why": "Se puede usar notación de punto."
+    }
+   ],
+   "concept": "Los índices en MongoDB siguen compromisos similares a los relacionales.",
+   "pitfall": "No revisar el plan con explain().",
+   "sec": 60,
+   "refs": [
+    "midx"
+   ],
+   "tags": [
+    "mongodb"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-034",
+   "sub": "MongoDB",
+   "comp": "Combinar condiciones sobre elementos de un arreglo",
+   "level": 3,
+   "type": "single",
+   "stem": "Se buscan pedidos con al menos un ítem que tenga a la vez sku 'A' y cantidad mayor que 5. ¿Qué filtro corresponde?",
+   "options": [
+    {
+     "t": "{$or: [{'items.sku': 'A'}, {'items.cantidad': {$gt: 5}}]}",
+     "ok": false,
+     "why": "Basta con una de las dos condiciones."
+    },
+    {
+     "t": "{'items.sku': 'A', 'items.cantidad': {$gt: 5}}",
+     "ok": false,
+     "why": "Cada condición puede cumplirla un elemento distinto."
+    },
+    {
+     "t": "{items: {sku: 'A', cantidad: {$gt: 5}}}",
+     "ok": false,
+     "why": "Compara igualdad con un subdocumento literal."
+    },
+    {
+     "t": "{items: {$elemMatch: {sku: 'A', cantidad: {$gt: 5}}}}",
+     "ok": true,
+     "why": "$elemMatch exige que un mismo elemento cumpla ambas condiciones."
+    }
+   ],
+   "concept": "Consultas sobre arreglos de subdocumentos.",
+   "pitfall": "Usar notación de punto cuando las condiciones deben coincidir en el mismo elemento.",
+   "sec": 45,
+   "refs": [
+    "elem"
+   ],
+   "tags": [
+    "mongodb"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-035",
+   "sub": "Tipos",
+   "comp": "Elegir el tipo para montos",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué tipo conviene para guardar montos que requieren decimales exactos?",
+   "options": [
+    {
+     "t": "DOUBLE",
+     "ok": false,
+     "why": "También es de punto flotante aproximado."
+    },
+    {
+     "t": "DECIMAL",
+     "ok": true,
+     "why": "Almacena valores de punto fijo exactos."
+    },
+    {
+     "t": "FLOAT",
+     "ok": false,
+     "why": "Es aproximado y acumula errores."
+    },
+    {
+     "t": "VARCHAR",
+     "ok": false,
+     "why": "Guarda texto y dificulta calcular y ordenar."
+    }
+   ],
+   "concept": "Punto fijo frente a punto flotante.",
+   "pitfall": "Usar FLOAT para dinero.",
+   "sec": 40,
+   "refs": [
+    "decimal"
+   ],
+   "tags": [
+    "tipos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-036",
+   "sub": "Modelado",
+   "comp": "Reconocer una dependencia transitiva",
+   "level": 3,
+   "type": "single",
+   "stem": "pedidos(id, cliente_id, cliente_comuna) repite la comuna que depende del cliente. ¿Qué cambio normaliza el diseño?",
+   "options": [
+    {
+     "t": "Mover la comuna a la tabla de clientes",
+     "ok": true,
+     "why": "La comuna depende de cliente_id, no directamente del pedido."
+    },
+    {
+     "t": "Incluir la comuna en la clave primaria",
+     "ok": false,
+     "why": "No corresponde a la identidad del pedido."
+    },
+    {
+     "t": "Duplicar la comuna en las líneas del pedido",
+     "ok": false,
+     "why": "Aumenta la redundancia."
+    },
+    {
+     "t": "Agregar un índice sobre cliente_comuna",
+     "ok": false,
+     "why": "No elimina la redundancia."
+    }
+   ],
+   "concept": "La tercera forma normal elimina dependencias transitivas.",
+   "pitfall": "Confundirla con un dato histórico (como la dirección de despacho) que sí debe conservarse.",
+   "sec": 70,
+   "refs": [
+    "fk"
+   ],
+   "tags": [
+    "modelado"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-037",
+   "sub": "Índices",
+   "comp": "Comprender el índice agrupado de InnoDB",
+   "level": 3,
+   "type": "single",
+   "stem": "En InnoDB, ¿qué contiene una entrada de índice secundario para llegar a la fila completa?",
+   "options": [
+    {
+     "t": "El valor de la clave primaria",
+     "ok": true,
+     "why": "Con él se busca la fila en el índice agrupado."
+    },
+    {
+     "t": "El número de orden de inserción",
+     "ok": false,
+     "why": "No es el mecanismo de acceso."
+    },
+    {
+     "t": "La posición física en disco de la fila",
+     "ok": false,
+     "why": "InnoDB no guarda punteros físicos así."
+    },
+    {
+     "t": "Una copia de todas las columnas",
+     "ok": false,
+     "why": "Eso es el índice agrupado."
+    }
+   ],
+   "concept": "Los datos se organizan por la clave primaria.",
+   "pitfall": "Usar claves primarias muy anchas, que agrandan todos los índices.",
+   "sec": 70,
+   "refs": [
+    "clustered"
+   ],
+   "tags": [
+    "índices"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-038",
+   "sub": "EXPLAIN",
+   "comp": "Reconocer un índice cubriente",
+   "level": 3,
+   "type": "single",
+   "stem": "EXPLAIN muestra «Using index» en la columna Extra. ¿Qué significa?",
+   "options": [
+    {
+     "t": "La consulta recorre la tabla y luego indexa",
+     "ok": false,
+     "why": "No describe eso."
+    },
+    {
+     "t": "La consulta se resuelve solo con el índice",
+     "ok": true,
+     "why": "No necesita leer las filas completas."
+    },
+    {
+     "t": "Se creará un índice temporal permanente",
+     "ok": false,
+     "why": "No crea objetos."
+    },
+    {
+     "t": "El índice existe, pero fue descartado",
+     "ok": false,
+     "why": "Indica que sí se usa."
+    }
+   ],
+   "concept": "Índice cubriente.",
+   "pitfall": "Confundirlo con «Using index condition».",
+   "sec": 70,
+   "refs": [
+    "explain"
+   ],
+   "tags": [
+    "explain"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-039",
+   "sub": "Índices",
+   "comp": "Prever el efecto de un comodín inicial",
+   "level": 2,
+   "type": "single",
+   "stem": "Existe un índice B-tree en nombre. ¿Qué patrón puede aprovecharlo como búsqueda por rango?",
+   "options": [
+    {
+     "t": "nombre LIKE 'Mar%'",
+     "ok": true,
+     "why": "El prefijo fijo delimita el rango."
+    },
+    {
+     "t": "nombre LIKE '%ria'",
+     "ok": false,
+     "why": "No hay prefijo conocido."
+    },
+    {
+     "t": "nombre LIKE '%ar%'",
+     "ok": false,
+     "why": "El comodín inicial impide delimitar."
+    },
+    {
+     "t": "nombre LIKE '_aria'",
+     "ok": false,
+     "why": "El primer carácter es desconocido."
+    }
+   ],
+   "concept": "Un B-tree ordena por el comienzo del valor.",
+   "pitfall": "Esperar que un índice normal acelere búsquedas de subcadenas.",
+   "sec": 50,
+   "refs": [
+    "btree"
+   ],
+   "tags": [
+    "índices"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-040",
+   "sub": "EXPLAIN",
+   "comp": "Distinguir EXPLAIN de EXPLAIN ANALYZE",
+   "level": 3,
+   "type": "tf",
+   "stem": "En MySQL 8, EXPLAIN ANALYZE ejecuta la consulta y muestra tiempos y filas reales.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": true,
+     "why": "Sí: mide la ejecución, además de las estimaciones."
+    },
+    {
+     "t": "Falso",
+     "ok": false,
+     "why": "EXPLAIN solo estima, pero la variante ANALYZE sí ejecuta."
+    }
+   ],
+   "concept": "ANALYZE instrumenta la ejecución real.",
+   "pitfall": "Lanzarlo sin pensar sobre una consulta muy costosa.",
+   "sec": 70,
+   "refs": [
+    "explain-an"
+   ],
+   "tags": [
+    "explain"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-041",
+   "sub": "Rendimiento",
+   "comp": "Localizar consultas lentas",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué herramienta de MySQL registra las sentencias que superan long_query_time?",
+   "options": [
+    {
+     "t": "El error log",
+     "ok": false,
+     "why": "Registra problemas del servidor."
+    },
+    {
+     "t": "El binary log",
+     "ok": false,
+     "why": "Registra cambios para replicación y recuperación."
+    },
+    {
+     "t": "El slow query log",
+     "ok": true,
+     "why": "Registra consultas que exceden el umbral."
+    },
+    {
+     "t": "El relay log",
+     "ok": false,
+     "why": "Lo usan las réplicas."
+    }
+   ],
+   "concept": "Medir antes de optimizar.",
+   "pitfall": "Agregar índices sin identificar la consulta problemática.",
+   "sec": 50,
+   "refs": [
+    "slowlog"
+   ],
+   "tags": [
+    "rendimiento"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-042",
+   "sub": "SQL",
+   "comp": "Insertar o actualizar en una sentencia",
+   "level": 2,
+   "type": "single",
+   "stem": "En MySQL, sku es clave única. ¿Qué sentencia inserta el producto o suma 3 al stock si ya existe?",
+   "options": [
+    {
+     "t": "REPLACE INTO s VALUES ('A',3) /* reemplazar o crear */",
+     "ok": false,
+     "why": "Reemplaza la fila: el stock quedaría en 3."
+    },
+    {
+     "t": "UPDATE s SET n = n + 3 WHERE sku = 'A' /* o crear */",
+     "ok": false,
+     "why": "No inserta cuando no existe."
+    },
+    {
+     "t": "INSERT IGNORE INTO s VALUES ('A',3) /* sumar si existe */",
+     "ok": false,
+     "why": "IGNORE descarta la fila y no suma."
+    },
+    {
+     "t": "INSERT INTO s VALUES ('A',3) ON DUPLICATE KEY UPDATE n = n + 3",
+     "ok": true,
+     "why": "Ante la clave repetida ejecuta la actualización."
+    }
+   ],
+   "concept": "Upsert.",
+   "pitfall": "Consultar primero y luego insertar, con condición de carrera.",
+   "sec": 50,
+   "refs": [
+    "odku"
+   ],
+   "tags": [
+    "sql"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-043",
+   "sub": "Transacciones",
+   "comp": "Reconocer commits implícitos",
+   "level": 3,
+   "type": "tf",
+   "stem": "En MySQL, un ALTER TABLE ejecutado dentro de una transacción puede deshacerse después con ROLLBACK junto con los INSERT previos.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "No: ALTER TABLE provoca un commit implícito."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: los INSERT previos quedan confirmados."
+    }
+   ],
+   "concept": "Muchas sentencias DDL confirman la transacción en curso.",
+   "pitfall": "Mezclar migraciones y datos esperando atomicidad.",
+   "sec": 70,
+   "refs": [
+    "implicit"
+   ],
+   "tags": [
+    "transacciones"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-044",
+   "sub": "Transacciones",
+   "comp": "Aplicar puntos de guardado",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué valor devuelve la consulta final?",
+   "code": {
+    "lang": "sql",
+    "text": "CREATE TABLE t(x INTEGER);\nBEGIN;\nINSERT INTO t VALUES (1);\nSAVEPOINT s1;\nINSERT INTO t VALUES (2);\nINSERT INTO t VALUES (3);\nROLLBACK TO SAVEPOINT s1;\nINSERT INTO t VALUES (4);\nCOMMIT;\nSELECT SUM(x) FROM t;"
+   },
+   "answer": 5,
+   "tol": 0,
+   "why": "ROLLBACK TO deshace 2 y 3; quedan 1 y 4, que suman 5.",
+   "concept": "SAVEPOINT permite revertir parcialmente.",
+   "pitfall": "Creer que ROLLBACK TO termina la transacción.",
+   "sec": 50,
+   "refs": [
+    "savepoint"
+   ],
+   "tags": [
+    "transacciones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "bases-datos-045",
+   "sub": "Transacciones",
+   "comp": "Identificar anomalías de concurrencia",
+   "level": 3,
+   "type": "match",
+   "stem": "Relaciona cada anomalía con su descripción.",
+   "pairs": [
+    [
+     "Lectura sucia",
+     "Se lee un cambio aún no confirmado"
+    ],
+    [
+     "Lectura no repetible",
+     "Una fila releída cambió de valor"
+    ],
+    [
+     "Lectura fantasma",
+     "Al repetir una búsqueda aparecen filas nuevas"
+    ],
+    [
+     "Actualización perdida",
+     "Una escritura pisa a otra sin considerarla"
+    ]
+   ],
+   "why": "Cada anomalía describe una interferencia distinta entre transacciones.",
+   "concept": "El aislamiento limita las anomalías visibles.",
+   "pitfall": "Confundir lectura no repetible con fantasma.",
+   "sec": 70,
+   "refs": [
+    "isolation"
+   ],
+   "tags": [
+    "transacciones"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-046",
+   "sub": "Bloqueos",
+   "comp": "Comprender bloqueos de rango",
+   "level": 4,
+   "type": "single",
+   "stem": "Bajo REPEATABLE READ, una transacción hace SELECT ... FOR UPDATE sobre un rango indexado. ¿Qué puede ocurrir con un INSERT ajeno dentro del rango?",
+   "options": [
+    {
+     "t": "Queda esperando por los bloqueos de hueco",
+     "ok": true,
+     "why": "Los next-key locks protegen filas y huecos."
+    },
+    {
+     "t": "Se inserta y revierte la otra transacción",
+     "ok": false,
+     "why": "No hay reversión por ese motivo."
+    },
+    {
+     "t": "Se convierte en una actualización",
+     "ok": false,
+     "why": "Un INSERT no cambia de tipo."
+    },
+    {
+     "t": "Se inserta porque la fila aún no existía",
+     "ok": false,
+     "why": "InnoDB bloquea también los huecos."
+    }
+   ],
+   "concept": "Next-key locking evita fantasmas en lecturas con bloqueo.",
+   "pitfall": "Hacer rangos amplios sin índice, que bloquean más de lo previsto.",
+   "sec": 90,
+   "refs": [
+    "gap"
+   ],
+   "tags": [
+    "bloqueos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-047",
+   "sub": "Usuarios",
+   "comp": "Interpretar el host de una cuenta",
+   "level": 2,
+   "type": "single",
+   "stem": "Existe solo la cuenta 'app'@'localhost'. La aplicación se conecta desde otro servidor. ¿Qué ocurre?",
+   "options": [
+    {
+     "t": "El acceso es rechazado",
+     "ok": true,
+     "why": "La cuenta solo coincide con conexiones locales."
+    },
+    {
+     "t": "Se crea la cuenta remota al conectar",
+     "ok": false,
+     "why": "No se crean cuentas automáticamente."
+    },
+    {
+     "t": "Se acepta con permisos de solo lectura",
+     "ok": false,
+     "why": "No existe esa degradación."
+    },
+    {
+     "t": "Se acepta si la clave es correcta",
+     "ok": false,
+     "why": "El host también forma parte de la cuenta."
+    }
+   ],
+   "concept": "Una cuenta es la combinación usuario y host.",
+   "pitfall": "Resolverlo abriendo '%' con todos los privilegios.",
+   "sec": 50,
+   "refs": [
+    "accounts"
+   ],
+   "tags": [
+    "usuarios"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-048",
+   "sub": "Operación",
+   "comp": "Diagnosticar consultas en curso",
+   "level": 2,
+   "type": "single",
+   "stem": "La base responde lento ahora mismo. ¿Qué comando muestra las conexiones y lo que están ejecutando?",
+   "options": [
+    {
+     "t": "SHOW CREATE TABLE",
+     "ok": false,
+     "why": "Muestra la definición de una tabla."
+    },
+    {
+     "t": "SHOW GRANTS",
+     "ok": false,
+     "why": "Muestra privilegios."
+    },
+    {
+     "t": "SHOW WARNINGS",
+     "ok": false,
+     "why": "Muestra avisos de la última sentencia."
+    },
+    {
+     "t": "SHOW PROCESSLIST",
+     "ok": true,
+     "why": "Lista hilos, estado, tiempo y sentencia."
+    }
+   ],
+   "concept": "Observar la actividad antes de intervenir.",
+   "pitfall": "Reiniciar el servidor sin identificar la causa.",
+   "sec": 50,
+   "refs": [
+    "processlist"
+   ],
+   "tags": [
+    "operación"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-049",
+   "sub": "Respaldos",
+   "comp": "Distinguir respaldo lógico y físico",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué caracteriza a un respaldo lógico como el de mysqldump?",
+   "options": [
+    {
+     "t": "Exporta sentencias o datos reconstruibles",
+     "ok": true,
+     "why": "Es portable, aunque restaurar suele ser más lento."
+    },
+    {
+     "t": "Mantiene un servidor sincronizado",
+     "ok": false,
+     "why": "Eso es replicación."
+    },
+    {
+     "t": "Copia directamente los archivos del motor",
+     "ok": false,
+     "why": "Eso es un respaldo físico."
+    },
+    {
+     "t": "Guarda solo los bloques cambiados en disco",
+     "ok": false,
+     "why": "Describe un incremental físico."
+    }
+   ],
+   "concept": "Lógico frente a físico.",
+   "pitfall": "No medir cuánto demora la restauración.",
+   "sec": 50,
+   "refs": [
+    "backup"
+   ],
+   "tags": [
+    "respaldos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-050",
+   "sub": "Respaldos",
+   "comp": "Calcular la pérdida máxima de datos",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Solo hay un respaldo completo diario a las 02:00, sin binary log. El servidor se pierde a las 23:00. ¿Cuántas horas de cambios se pierden?",
+   "answer": 21,
+   "tol": 0,
+   "why": "De 02:00 a 23:00 transcurren 23 - 2 = 21 horas.",
+   "concept": "El RPO es la pérdida de datos tolerable.",
+   "pitfall": "Confundir RPO con el tiempo de restauración (RTO).",
+   "sec": 70,
+   "refs": [
+    "backup",
+    "pitr"
+   ],
+   "tags": [
+    "respaldos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-051",
+   "sub": "Replicación",
+   "comp": "Conocer el flujo de replicación",
+   "level": 3,
+   "type": "single",
+   "stem": "En la replicación de MySQL, ¿qué hace el hilo receptor (I/O) de la réplica?",
+   "options": [
+    {
+     "t": "Trae el binary log y lo escribe en el relay log",
+     "ok": true,
+     "why": "El hilo SQL aplica después esos eventos."
+    },
+    {
+     "t": "Envía las escrituras de la réplica a la fuente",
+     "ok": false,
+     "why": "El flujo va desde la fuente."
+    },
+    {
+     "t": "Genera un volcado completo cada minuto",
+     "ok": false,
+     "why": "No usa volcados periódicos."
+    },
+    {
+     "t": "Aplica las sentencias sobre las tablas",
+     "ok": false,
+     "why": "Es tarea del hilo aplicador."
+    }
+   ],
+   "concept": "Recepción y aplicación son etapas separadas.",
+   "pitfall": "Diagnosticar retraso sin ver cuál etapa está atrasada.",
+   "sec": 70,
+   "refs": [
+    "repthreads"
+   ],
+   "tags": [
+    "replicación"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-052",
+   "sub": "Objetos",
+   "comp": "Entender las vistas",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué es una vista estándar en MySQL?",
+   "options": [
+    {
+     "t": "Una consulta almacenada con nombre",
+     "ok": true,
+     "why": "Se evalúa sobre las tablas base al usarla."
+    },
+    {
+     "t": "Un respaldo de solo lectura",
+     "ok": false,
+     "why": "No conserva datos."
+    },
+    {
+     "t": "Un índice sobre varias tablas",
+     "ok": false,
+     "why": "No es un índice."
+    },
+    {
+     "t": "Una copia física que se refresca sola",
+     "ok": false,
+     "why": "MySQL no ofrece vistas materializadas nativas."
+    }
+   ],
+   "concept": "La vista abstrae una consulta.",
+   "pitfall": "Esperar que mejore el rendimiento por sí sola.",
+   "sec": 40,
+   "refs": [
+    "views"
+   ],
+   "tags": [
+    "objetos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-053",
+   "sub": "Objetos",
+   "comp": "Usar triggers",
+   "level": 2,
+   "type": "single",
+   "stem": "Se necesita registrar en una tabla de auditoría cada cambio de precio, venga de cualquier aplicación. ¿Qué mecanismo de la base lo permite?",
+   "options": [
+    {
+     "t": "Una vista sobre los precios",
+     "ok": false,
+     "why": "No reacciona a cambios."
+    },
+    {
+     "t": "Un índice único en precio",
+     "ok": false,
+     "why": "Solo restringe duplicados."
+    },
+    {
+     "t": "Un trigger AFTER UPDATE",
+     "ok": true,
+     "why": "Se ejecuta ante cada fila actualizada."
+    },
+    {
+     "t": "Una clave foránea a auditoría",
+     "ok": false,
+     "why": "No inserta registros."
+    }
+   ],
+   "concept": "Los triggers reaccionan a INSERT, UPDATE y DELETE.",
+   "pitfall": "Esconder en ellos lógica de negocio difícil de depurar.",
+   "sec": 50,
+   "refs": [
+    "triggers"
+   ],
+   "tags": [
+    "objetos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-054",
+   "sub": "MySQL/MariaDB",
+   "comp": "Elegir el motor de almacenamiento",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué ofrece InnoDB que MyISAM no proporciona?",
+   "options": [
+    {
+     "t": "Índices sobre columnas de texto",
+     "ok": false,
+     "why": "Ambos permiten indexarlas."
+    },
+    {
+     "t": "Transacciones y claves foráneas",
+     "ok": true,
+     "why": "MyISAM no soporta ninguna de las dos."
+    },
+    {
+     "t": "Conexiones desde PHP con PDO",
+     "ok": false,
+     "why": "El motor no afecta al conector."
+    },
+    {
+     "t": "Consultas SELECT con ORDER BY",
+     "ok": false,
+     "why": "Ambos las soportan."
+    }
+   ],
+   "concept": "El motor determina las garantías de la tabla.",
+   "pitfall": "Mezclar motores y esperar rollback en todos.",
+   "sec": 40,
+   "refs": [
+    "storage"
+   ],
+   "tags": [
+    "mysql/mariadb"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-055",
+   "sub": "Rendimiento",
+   "comp": "Paginar por clave",
+   "level": 3,
+   "type": "single",
+   "stem": "Un listado ordenado por id descendente se vuelve lento en páginas profundas con OFFSET. El último id visto fue 5000. ¿Qué consulta es la alternativa?",
+   "options": [
+    {
+     "t": "WHERE id < 5000 LIMIT 20",
+     "ok": false,
+     "why": "Sin ORDER BY no se garantiza cuáles filas llegan."
+    },
+    {
+     "t": "WHERE id > 5000 ORDER BY id DESC LIMIT 20",
+     "ok": false,
+     "why": "Devuelve filas anteriores en el listado."
+    },
+    {
+     "t": "WHERE id < 5000 ORDER BY id DESC LIMIT 20",
+     "ok": true,
+     "why": "Salta directo a la posición mediante el índice."
+    },
+    {
+     "t": "ORDER BY id DESC LIMIT 20 OFFSET 5000",
+     "ok": false,
+     "why": "Sigue recorriendo y descartando filas."
+    }
+   ],
+   "concept": "Paginación por conjunto de claves.",
+   "pitfall": "Usar OFFSET grande sin medir.",
+   "sec": 70,
+   "refs": [
+    "indexes",
+    "select"
+   ],
+   "tags": [
+    "rendimiento"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-056",
+   "sub": "BSON",
+   "comp": "Aprovechar el ObjectId",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué información incluye un ObjectId generado automáticamente?",
+   "options": [
+    {
+     "t": "El número correlativo sin saltos",
+     "ok": false,
+     "why": "No es un correlativo."
+    },
+    {
+     "t": "El nombre de la colección",
+     "ok": false,
+     "why": "No se codifica."
+    },
+    {
+     "t": "Un hash del contenido",
+     "ok": false,
+     "why": "No depende de los demás campos."
+    },
+    {
+     "t": "Una marca de tiempo de creación",
+     "ok": true,
+     "why": "Sus primeros 4 bytes son segundos desde epoch."
+    }
+   ],
+   "concept": "ObjectId ocupa 12 bytes.",
+   "pitfall": "Usarlo como secuencia estricta.",
+   "sec": 50,
+   "refs": [
+    "objectid"
+   ],
+   "tags": [
+    "bson"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-057",
+   "sub": "Replicación",
+   "comp": "Elegir el write concern",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué confirma una escritura con writeConcern w: \"majority\"?",
+   "options": [
+    {
+     "t": "Que todos los miembros la aplicaron",
+     "ok": false,
+     "why": "Mayoría no significa todos."
+    },
+    {
+     "t": "Que la mayoría requerida de miembros la reconoció",
+     "ok": true,
+     "why": "Reduce el riesgo de que se revierta tras una elección."
+    },
+    {
+     "t": "Que solo el primario la recibió",
+     "ok": false,
+     "why": "Eso corresponde a w: 1."
+    },
+    {
+     "t": "Que existe un respaldo en disco externo",
+     "ok": false,
+     "why": "No genera respaldos."
+    }
+   ],
+   "concept": "Equilibrio entre durabilidad y latencia.",
+   "pitfall": "Usar w: 0 en datos importantes.",
+   "sec": 70,
+   "refs": [
+    "wc"
+   ],
+   "tags": [
+    "replicación"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-058",
+   "sub": "Replicación",
+   "comp": "Usar la preferencia de lectura",
+   "level": 3,
+   "type": "single",
+   "stem": "Una aplicación lee con readPreference secondary. ¿Qué debe asumir?",
+   "options": [
+    {
+     "t": "Escribe en el secundario elegido",
+     "ok": false,
+     "why": "Las escrituras van al primario."
+    },
+    {
+     "t": "Duplica la capacidad de escritura",
+     "ok": false,
+     "why": "No distribuye escrituras."
+    },
+    {
+     "t": "Puede recibir datos algo desactualizados",
+     "ok": true,
+     "why": "La replicación a secundarios es asíncrona."
+    },
+    {
+     "t": "Lee siempre la última escritura",
+     "ok": false,
+     "why": "No está garantizado."
+    }
+   ],
+   "concept": "Read preference decide a qué miembros se lee.",
+   "pitfall": "Leer de secundarios justo después de escribir.",
+   "sec": 70,
+   "refs": [
+    "rp"
+   ],
+   "tags": [
+    "replicación"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-059",
+   "sub": "Índices",
+   "comp": "Ordenar un índice compuesto (ESR)",
+   "level": 4,
+   "type": "single",
+   "stem": "Se filtra estado por igualdad, se ordena por fecha y se filtra monto por rango. Según la guía ESR, ¿qué índice conviene probar?",
+   "options": [
+    {
+     "t": "{estado: 1, monto: 1, fecha: 1}",
+     "ok": false,
+     "why": "El rango antes del orden suele forzar ordenar en memoria."
+    },
+    {
+     "t": "{fecha: 1, monto: 1, estado: 1}",
+     "ok": false,
+     "why": "Deja la igualdad al final."
+    },
+    {
+     "t": "{estado: 1, fecha: 1, monto: 1}",
+     "ok": true,
+     "why": "Igualdad, luego orden y al final rango."
+    },
+    {
+     "t": "{monto: 1, estado: 1, fecha: 1}",
+     "ok": false,
+     "why": "Pone el rango primero."
+    }
+   ],
+   "concept": "ESR: Equality, Sort, Range.",
+   "pitfall": "Aplicarla sin comprobar con explain.",
+   "sec": 90,
+   "refs": [
+    "esr"
+   ],
+   "tags": [
+    "índices"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-060",
+   "sub": "Índices",
+   "comp": "Expirar documentos automáticamente",
+   "level": 2,
+   "type": "single",
+   "stem": "Los tokens temporales deben borrarse solos una hora después de creados. ¿Qué mecanismo corresponde?",
+   "options": [
+    {
+     "t": "Índice único sobre el token",
+     "ok": false,
+     "why": "Solo evita duplicados."
+    },
+    {
+     "t": "Colección con validación de fecha",
+     "ok": false,
+     "why": "La validación no borra."
+    },
+    {
+     "t": "Una etapa $match en cada lectura",
+     "ok": false,
+     "why": "Oculta, pero no elimina."
+    },
+    {
+     "t": "Índice TTL sobre el campo de fecha",
+     "ok": true,
+     "why": "Con expireAfterSeconds: 3600 se eliminan en segundo plano."
+    }
+   ],
+   "concept": "TTL indica la vida útil de documentos.",
+   "pitfall": "Esperar borrado exacto al segundo.",
+   "sec": 50,
+   "refs": [
+    "ttl"
+   ],
+   "tags": [
+    "índices"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-061",
+   "sub": "MongoDB",
+   "comp": "Incrementar de forma atómica",
+   "level": 2,
+   "type": "single",
+   "stem": "Muchas peticiones suman visitas al mismo documento. ¿Qué enfoque evita perder incrementos?",
+   "options": [
+    {
+     "t": "updateOne con $inc",
+     "ok": true,
+     "why": "La operación sobre un documento es atómica."
+    },
+    {
+     "t": "find, sumar y $set del total",
+     "ok": false,
+     "why": "Tiene la misma condición de carrera."
+    },
+    {
+     "t": "deleteOne y luego insertOne",
+     "ok": false,
+     "why": "No es atómico en conjunto."
+    },
+    {
+     "t": "findOne, sumar y replaceOne",
+     "ok": false,
+     "why": "Dos clientes pueden leer el mismo valor."
+    }
+   ],
+   "concept": "Atomicidad a nivel de documento.",
+   "pitfall": "Hacer leer-modificar-escribir en la aplicación.",
+   "sec": 50,
+   "refs": [
+    "inc"
+   ],
+   "tags": [
+    "mongodb"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-062",
+   "sub": "MongoDB",
+   "comp": "Evitar duplicados en arreglos",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué operador agrega una etiqueta a un arreglo solo si todavía no está?",
+   "options": [
+    {
+     "t": "$addToSet",
+     "ok": true,
+     "why": "Trata el arreglo como un conjunto al agregar."
+    },
+    {
+     "t": "$push",
+     "ok": false,
+     "why": "Agrega aunque se repita."
+    },
+    {
+     "t": "$pull",
+     "ok": false,
+     "why": "Quita elementos."
+    },
+    {
+     "t": "$pop",
+     "ok": false,
+     "why": "Elimina el primero o el último."
+    }
+   ],
+   "concept": "Operadores de actualización de arreglos.",
+   "pitfall": "Confundir $push con $addToSet.",
+   "sec": 40,
+   "refs": [
+    "addtoset"
+   ],
+   "tags": [
+    "mongodb"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-063",
+   "sub": "Sharding",
+   "comp": "Elegir una shard key",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué problema produce una shard key por rango que siempre crece, como una fecha de creación?",
+   "options": [
+    {
+     "t": "Las inserciones se concentran en un shard",
+     "ok": true,
+     "why": "Los valores nuevos caen en el último rango."
+    },
+    {
+     "t": "Los documentos pierden su campo _id",
+     "ok": false,
+     "why": "No afecta al _id."
+    },
+    {
+     "t": "Se desactiva la replicación del clúster",
+     "ok": false,
+     "why": "Son mecanismos independientes."
+    },
+    {
+     "t": "Las consultas dejan de admitir índices",
+     "ok": false,
+     "why": "Los índices siguen disponibles."
+    }
+   ],
+   "concept": "La clave define la distribución de datos y carga.",
+   "pitfall": "Elegir sin considerar cardinalidad y patrón de consultas.",
+   "sec": 90,
+   "refs": [
+    "shard"
+   ],
+   "tags": [
+    "sharding"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-064",
+   "sub": "MongoDB",
+   "comp": "Conocer las transacciones multidocumento",
+   "level": 2,
+   "type": "tf",
+   "stem": "MongoDB permite transacciones que abarcan varios documentos y colecciones en un replica set.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": true,
+     "why": "Sí, desde la versión 4.0 en replica sets."
+    },
+    {
+     "t": "Falso",
+     "ok": false,
+     "why": "No es así: además de la atomicidad por documento existen transacciones."
+    }
+   ],
+   "concept": "Transacciones multidocumento.",
+   "pitfall": "Usarlas para compensar un mal modelado.",
+   "sec": 50,
+   "refs": [
+    "mtx"
+   ],
+   "tags": [
+    "mongodb"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "bases-datos-065",
+   "sub": "Modelado",
+   "comp": "Validar el esquema en MongoDB",
+   "level": 2,
+   "type": "single",
+   "stem": "Se quiere que la base rechace documentos de usuarios sin correo. ¿Qué se configura?",
+   "options": [
+    {
+     "t": "Un validador con $jsonSchema",
+     "ok": true,
+     "why": "La colección valida inserciones y actualizaciones."
+    },
+    {
+     "t": "Un índice TTL en correo",
+     "ok": false,
+     "why": "Sirve para expirar documentos."
+    },
+    {
+     "t": "Un readPreference estricto",
+     "ok": false,
+     "why": "Decide dónde leer."
+    },
+    {
+     "t": "Una proyección con correo: 1",
+     "ok": false,
+     "why": "Solo afecta la salida."
+    }
+   ],
+   "concept": "MongoDB admite validación de esquema opcional.",
+   "pitfall": "Asumir que sin esquema no se puede validar.",
+   "sec": 50,
+   "refs": [
+    "validation"
+   ],
+   "tags": [
+    "modelado"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  }
+ ],
+ "mixed": [
+  "bases-datos-001",
+  "bases-datos-002",
+  "bases-datos-003",
+  "bases-datos-004",
+  "bases-datos-005",
+  "bases-datos-006",
+  "bases-datos-007",
+  "bases-datos-008",
+  "bases-datos-009",
+  "bases-datos-010",
+  "bases-datos-011",
+  "bases-datos-012",
+  "bases-datos-013",
+  "bases-datos-014",
+  "bases-datos-015",
+  "bases-datos-016",
+  "bases-datos-017",
+  "bases-datos-018",
+  "bases-datos-019",
+  "bases-datos-020",
+  "bases-datos-021",
+  "bases-datos-022",
+  "bases-datos-023",
+  "bases-datos-024",
+  "bases-datos-025",
+  "bases-datos-026",
+  "bases-datos-027",
+  "bases-datos-028",
+  "bases-datos-029",
+  "bases-datos-030",
+  "bases-datos-031",
+  "bases-datos-032",
+  "bases-datos-033",
+  "bases-datos-034",
+  "bases-datos-035",
+  "bases-datos-036",
+  "bases-datos-037",
+  "bases-datos-038",
+  "bases-datos-039",
+  "bases-datos-040",
+  "bases-datos-041",
+  "bases-datos-042",
+  "bases-datos-043",
+  "bases-datos-044",
+  "bases-datos-045",
+  "bases-datos-046",
+  "bases-datos-047",
+  "bases-datos-048",
+  "bases-datos-049",
+  "bases-datos-050",
+  "bases-datos-051",
+  "bases-datos-052",
+  "bases-datos-053",
+  "bases-datos-054",
+  "bases-datos-055",
+  "bases-datos-056",
+  "bases-datos-057",
+  "bases-datos-058",
+  "bases-datos-059",
+  "bases-datos-060",
+  "bases-datos-061",
+  "bases-datos-062",
+  "bases-datos-063",
+  "bases-datos-064",
+  "bases-datos-065"
+ ]
+}

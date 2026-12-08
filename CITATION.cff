@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "Si este proyecto te ha sido útil para análisis arquitectónico, evaluación técnica o en tu trabajo diario, por favor cítalo como se indica a continuación."
-title: "Microsistemas – Developer Productivity Suite"
+title: "DevTools Learning Suite – Developer Productivity Suite"
 type: software
 authors:
   - given-names: "Vladimir"
     family-names: "Acuña Valdebenito"
     # orcid: "https://orcid.org/0000-0000-0000-0000" # REPLACE: Poner ORCID real si existe
-repository-code: "https://github.com/vladimiracunadev-create/microsistemas"
-url: "https://github.com/vladimiracunadev-create/microsistemas"
+repository-code: "https://github.com/vladimiracunadev-create/devtools-learning-suite"
+url: "https://github.com/vladimiracunadev-create/devtools-learning-suite"
 abstract: >-
   Ecosistema modular de productividad para desarrolladores y plataforma tipo showcase/laboratorio. 
   Contiene micro-aplicaciones integradas para DevOps, utilidades de conversión, simuladores de arquitectura 

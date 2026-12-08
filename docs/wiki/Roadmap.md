@@ -1,6 +1,6 @@
 # Hoja de Ruta (ROADMAP)
 
-Este documento traza el camino evolutivo de **Microsistemas Suite**. Nuestra vision es crear la navaja suiza definitiva para ingenieros de software.
+Este documento traza el camino evolutivo de **DevTools Learning Suite**. Nuestra vision es crear la navaja suiza definitiva para ingenieros de software.
 
 ---
 
@@ -21,8 +21,8 @@ Este documento traza el camino evolutivo de **Microsistemas Suite**. Nuestra vis
 *Enfoque: Refinamiento visual y robustez.*
 
 - [x] **UI Unificada (Blueprint)**: Glassmorphism / Slate Dark implementado en KatasMultiLang como estandar de la suite.
-- [x] **Skills System**: Playbooks reutilizables en `skills/` para integrar microsistemas con coherencia total.
-- [x] **Guias para Desarrolladores**: `skills/integrar-microsistema/skill.md` - tutorial de 6 pasos + plantillas.
+- [x] **Skills System**: Playbooks reutilizables en `skills/` para integrar microapps con coherencia total.
+- [x] **Guias para Desarrolladores**: `skills/integrar-microapp/skill.md` - tutorial de 6 pasos + plantillas.
 - [x] **CI/CD Hardening**: Trivy instalado via APT directo; `make lint-md` + pre-push hook anti-regresion.
 - [ ] **Localizacion (i18n)**: Soporte completo para Ingles y Espanol en todas las herramientas.
 
@@ -30,9 +30,9 @@ Este documento traza el camino evolutivo de **Microsistemas Suite**. Nuestra vis
 
 *Enfoque: Plugins y APIs.*
 
-- [ ] **API Gateway**: Un punto de entrada JSON unico para que los microsistemas se comuniquen entre si.
+- [ ] **API Gateway**: Un punto de entrada JSON unico para que las microapps se comuniquen entre si.
 - [ ] **Modulo de Autenticacion**: Sistema ligero de login para proteger la suite en servidores publicos.
-- [ ] **Marketplace Local**: Facilitar la instalacion de nuevos microsistemas mediante un script de consola.
+- [ ] **Marketplace Local**: Facilitar la instalacion de nuevas microapps mediante un script de consola.
 
 ## 🔭 Fase 3: Inteligencia y Automatizacion
 

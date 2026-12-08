@@ -1,6 +1,6 @@
 # Hoja de Ruta (ROADMAP)
 
-Este documento traza el camino evolutivo de **Microsistemas Suite**. Nuestra vision es crear la navaja suiza definitiva para ingenieros de software.
+Este documento traza el camino evolutivo de **DevTools Learning Suite**. Nuestra vision es crear la navaja suiza definitiva para ingenieros de software.
 
 ## ✅ Hitos Alcanzados (2026)
 
@@ -21,18 +21,26 @@ Este documento traza el camino evolutivo de **Microsistemas Suite**. Nuestra vis
 
 - [x] **Monitoreo y Salud**: Endpoints estandarizados `/health` y `/ready` en todas las apps + diagnostico extendido con `hub-doctor`.
 - [x] **UI Unificada (Blueprint)**: Implementado el estandar **Glassmorphism / Slate Dark** en KatasMultiLang como modelo a seguir para el resto de la suite.
-- [x] **Skills System**: Playbooks reutilizables en `skills/` para integrar microsistemas, actualizar docs y correr chequeos - elimina trabajo manual repetitivo.
-- [x] **Guias para Desarrolladores**: `skills/integrar-microsistema/skill.md` incluye tutorial completo de 6 pasos + plantillas listas para usar.
+- [x] **Skills System**: Playbooks reutilizables en `skills/` para integrar microapps, actualizar docs y correr chequeos - elimina trabajo manual repetitivo.
+- [x] **Guias para Desarrolladores**: `skills/integrar-microapp/skill.md` incluye tutorial completo de 6 pasos + plantillas listas para usar.
 - [x] **CI/CD Hardening**: Scanner Trivy rebased a instalacion directa APT para mayor confiabilidad en runners GitHub Actions.
 - [ ] **Localizacion (i18n)**: Soporte completo para Ingles y Espanol en todas las herramientas.
+- [ ] **Technical Assessment Trainer**: completar las 30 preguntas de Prontus pendientes y la revision humana del contenido.
+- [ ] **Seguridad de las microapps estaticas**: llevar al resto de las apps del
+  navegador el nivel de Technical Assessment Trainer — CSP propia en `<meta>` y
+  construccion del DOM solo con texto. Hoy AwsGenerator, CapacitySim, GitTrainer,
+  KatasMultiLang, PythonEval3000 y YmlGenerator usan `innerHTML` y no declaran CSP
+  propia; la matriz de [SECURITY.md](SECURITY.md) las marca como SIN REVISAR.
+- [ ] **Manifest en todas las apps**: `AwsGenerator` y `CicdLibrary` no tienen
+  `app.manifest.yml`, por lo que el Hub y el generador de catalogo no las detectan.
 
 ## 📦 Fase 2: Ecosistema Extensible
 
 *Enfoque: Plugins y APIs.*
 
-- [ ] **API Gateway**: Un punto de entrada JSON unico para que los microsistemas se comuniquen entre si.
+- [ ] **API Gateway**: Un punto de entrada JSON unico para que las microapps se comuniquen entre si.
 - [ ] **Modulo de Autenticacion**: Sistema ligero de login para proteger la suite en servidores publicos.
-- [ ] **Marketplace Local**: Facilitar la instalacion de nuevos microsistemas mediante un script de consola.
+- [ ] **Marketplace Local**: Facilitar la instalacion de nuevas microapps mediante un script de consola.
 
 ## 🔭 Fase 3: Inteligencia y Automatizacion
 

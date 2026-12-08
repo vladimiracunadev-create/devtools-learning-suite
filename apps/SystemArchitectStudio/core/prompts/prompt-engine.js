@@ -252,7 +252,7 @@ export function renderPrompt(template, ctx) {
   return lines(
     `# ${template.name} — ${ctx.header.systemName}`,
     '',
-    `> Generado por System Architect Studio, microsistema de la suite Microsistemas · huella de configuración \`${ctx.fingerprint}\``,
+    `> Generado por System Architect Studio, microapp de DevTools Learning Suite · huella de configuración \`${ctx.fingerprint}\``,
     `> Disciplina: ${template.discipline}`,
     '',
     '## Repositorio objetivo',

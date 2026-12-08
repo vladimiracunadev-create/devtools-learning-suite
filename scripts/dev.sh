@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Script de Desarrollo Microsistemas (Bash)
+# Script de Desarrollo DevTools Learning Suite (Bash)
 
 function mostrar_ayuda() {
     echo "Uso: ./scripts/dev.sh [comando]"

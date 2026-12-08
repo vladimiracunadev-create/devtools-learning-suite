@@ -1,6 +1,6 @@
 # Manual de Usuario Final (USER_MANUAL)
 
-Bienvenido a la guia oficial de **Microsistemas Suite**. Este documento le ayudara a dominar cada herramienta para maximizar su productividad.
+Bienvenido a la guia oficial de **DevTools Learning Suite**. Este documento le ayudara a dominar cada herramienta para maximizar su productividad.
 
 ---
 
@@ -92,6 +92,17 @@ La suite se organiza en un **Dashboard Central** que actua como puerta de enlace
 * **Proposito**: Comparador visual de 195 katas de codigo en 67 lenguajes/frameworks.
 * **Workflow Pro**: Seleccione dos lenguajes en el panel lateral y active el modo "Comparar Caso" para ver la solucion lado a lado. Use el boton copiar para transferir snippets al instante.
 
+#### Technical Assessment Trainer
+
+* **Proposito**: Prepararse para evaluaciones tecnicas de procesos de seleccion. Es material independiente: no contiene preguntas oficiales de ninguna institucion.
+* **Workflow Pro**:
+  1. Elija el **perfil activo** (convocatoria) en la cabecera.
+  2. Haga un **Diagnostico rapido** y revise las areas debiles en **Inicio**.
+  3. Use **Estudiar** (practica, tarjetas, fichas) y **Repasar errores**.
+  4. Practique la **Simulacion estandar** de 15 minutos; el reloj sigue aunque recargue la pagina.
+  5. Exporte un **respaldo** desde Convocatorias: el progreso vive solo en su navegador.
+* **Nota tecnica**: requiere servidor web (`http://`). Con PHP CLI use `http://127.0.0.1:8000/apps/TechnicalAssessmentTrainer/`; con Docker `http://localhost:8080/apps/TechnicalAssessmentTrainer/`. Guia completa en `apps/TechnicalAssessmentTrainer/docs/`.
+
 #### Python Eval 3000
 
 * **Proposito**: Evaluacion y estudio de Python y Data Science con banco de 3000 preguntas JSON.
@@ -100,7 +111,7 @@ La suite se organiza en un **Dashboard Central** que actua como puerta de enlace
   2. **Modo Evaluacion**: preguntas aleatorias con 4 alternativas y retroalimentacion inmediata.
   3. **Modo Explorador**: revision paginada con revelar-respuesta y boton "Llevar a evaluacion".
   4. Teclas **1-4** responden, **Enter** avanza, **/** enfoca la busqueda.
-* **Nota tecnica**: Requiere ser abierta desde un servidor web (`http://`). No funciona con `file://`. Accede via `http://localhost/microsistemas/apps/PythonEval3000/`.
+* **Nota tecnica**: Requiere ser abierta desde un servidor web (`http://`). No funciona con `file://`. Accede via `http://localhost/devtools-learning-suite/apps/PythonEval3000/`.
 
 ---
 
@@ -108,7 +119,7 @@ La suite se organiza en un **Dashboard Central** que actua como puerta de enlace
 
 ### Como anado mis propias herramientas?
 
-Usa el **Skill de Integracion** del repo: `skills/integrar-microsistema/skill.md`.
+Usa el **Skill de Integracion** del repo: `skills/integrar-microapp/skill.md`.
 Flujo de 6 pasos con plantillas. Consulta tambien la [Guia de Contribucion](Guia-de-Contribucion).
 
 ### Es seguro habilitar el SQL Viewer en servidores de produccion?

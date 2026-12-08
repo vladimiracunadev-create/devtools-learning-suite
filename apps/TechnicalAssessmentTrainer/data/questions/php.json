@@ -1,0 +1,2881 @@
+{
+ "schemaVersion": 1,
+ "area": "php",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "comparison",
+   "title": "PHP: Operadores de comparación",
+   "url": "https://www.php.net/manual/es/language.operators.comparison.php"
+  },
+  {
+   "id": "types",
+   "title": "PHP: Declaraciones de tipo",
+   "url": "https://www.php.net/manual/es/language.types.declarations.php"
+  },
+  {
+   "id": "match",
+   "title": "PHP: match",
+   "url": "https://www.php.net/manual/es/control-structures.match.php"
+  },
+  {
+   "id": "foreach",
+   "title": "PHP: foreach",
+   "url": "https://www.php.net/manual/es/control-structures.foreach.php"
+  },
+  {
+   "id": "arraymerge",
+   "title": "PHP: array_merge",
+   "url": "https://www.php.net/manual/es/function.array-merge.php"
+  },
+  {
+   "id": "arrayfilter",
+   "title": "PHP: array_filter",
+   "url": "https://www.php.net/manual/es/function.array-filter.php"
+  },
+  {
+   "id": "visibility",
+   "title": "PHP: Visibilidad",
+   "url": "https://www.php.net/manual/es/language.oop5.visibility.php"
+  },
+  {
+   "id": "static",
+   "title": "PHP: Enlace estático en tiempo de ejecución",
+   "url": "https://www.php.net/manual/es/language.oop5.late-static-bindings.php"
+  },
+  {
+   "id": "interfaces",
+   "title": "PHP: Interfaces de objetos",
+   "url": "https://www.php.net/manual/es/language.oop5.interfaces.php"
+  },
+  {
+   "id": "traits",
+   "title": "PHP: Traits",
+   "url": "https://www.php.net/manual/es/language.oop5.traits.php"
+  },
+  {
+   "id": "props",
+   "title": "PHP: Propiedades (readonly)",
+   "url": "https://www.php.net/manual/es/language.oop5.properties.php"
+  },
+  {
+   "id": "refs",
+   "title": "PHP: Objetos y referencias",
+   "url": "https://www.php.net/manual/es/language.oop5.references.php"
+  },
+  {
+   "id": "ns",
+   "title": "PHP: Namespaces, reglas de resolución",
+   "url": "https://www.php.net/manual/es/language.namespaces.rules.php"
+  },
+  {
+   "id": "composer-basic",
+   "title": "Composer: Basic usage",
+   "url": "https://getcomposer.org/doc/01-basic-usage.md"
+  },
+  {
+   "id": "composer-versions",
+   "title": "Composer: Versions and constraints",
+   "url": "https://getcomposer.org/doc/articles/versions.md"
+  },
+  {
+   "id": "psr4",
+   "title": "PSR-4: Autoloader",
+   "url": "https://www.php-fig.org/psr/psr-4/"
+  },
+  {
+   "id": "prepared",
+   "title": "PHP: Sentencias preparadas PDO",
+   "url": "https://www.php.net/manual/es/pdo.prepared-statements.php"
+  },
+  {
+   "id": "transactions",
+   "title": "PHP: Transacciones PDO",
+   "url": "https://www.php.net/manual/es/pdo.transactions.php"
+  },
+  {
+   "id": "pdoerr",
+   "title": "PHP: Errores y su manejo en PDO",
+   "url": "https://www.php.net/manual/es/pdo.error-handling.php"
+  },
+  {
+   "id": "sessions",
+   "title": "PHP: session_start",
+   "url": "https://www.php.net/manual/es/function.session-start.php"
+  },
+  {
+   "id": "regen",
+   "title": "PHP: session_regenerate_id",
+   "url": "https://www.php.net/manual/es/function.session-regenerate-id.php"
+  },
+  {
+   "id": "setcookie",
+   "title": "PHP: setcookie",
+   "url": "https://www.php.net/manual/es/function.setcookie.php"
+  },
+  {
+   "id": "exceptions",
+   "title": "PHP: Clase Exception",
+   "url": "https://www.php.net/manual/es/class.exception.php"
+  },
+  {
+   "id": "errorconf",
+   "title": "PHP: Configuración de errores",
+   "url": "https://www.php.net/manual/es/errorfunc.configuration.php"
+  },
+  {
+   "id": "password",
+   "title": "PHP: password_hash",
+   "url": "https://www.php.net/manual/es/function.password-hash.php"
+  },
+  {
+   "id": "rfc9110",
+   "title": "RFC 9110: HTTP Semantics",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+  },
+  {
+   "id": "input",
+   "title": "PHP: Flujos php://",
+   "url": "https://www.php.net/manual/es/wrappers.php.php"
+  },
+  {
+   "id": "generators",
+   "title": "PHP: Generadores",
+   "url": "https://www.php.net/manual/es/language.generators.overview.php"
+  },
+  {
+   "id": "anon",
+   "title": "PHP: Funciones anónimas",
+   "url": "https://www.php.net/manual/es/functions.anonymous.php"
+  },
+  {
+   "id": "scope",
+   "title": "PHP: Ámbito de variables",
+   "url": "https://www.php.net/manual/es/language.variables.scope.php"
+  },
+  {
+   "id": "named",
+   "title": "PHP: Argumentos de funciones",
+   "url": "https://www.php.net/manual/es/functions.arguments.php"
+  },
+  {
+   "id": "akey",
+   "title": "PHP: array_key_exists",
+   "url": "https://www.php.net/manual/es/function.array-key-exists.php"
+  },
+  {
+   "id": "usort",
+   "title": "PHP: usort",
+   "url": "https://www.php.net/manual/es/function.usort.php"
+  },
+  {
+   "id": "jsondec",
+   "title": "PHP: json_decode",
+   "url": "https://www.php.net/manual/es/function.json-decode.php"
+  },
+  {
+   "id": "enums",
+   "title": "PHP: Enumeraciones con valor",
+   "url": "https://www.php.net/manual/es/language.enumerations.backed.php"
+  },
+  {
+   "id": "ctor",
+   "title": "PHP: Constructores y destructores",
+   "url": "https://www.php.net/manual/es/language.oop5.decon.php"
+  },
+  {
+   "id": "sprop",
+   "title": "PHP: Palabra clave static",
+   "url": "https://www.php.net/manual/es/language.oop5.static.php"
+  },
+  {
+   "id": "overload",
+   "title": "PHP: Sobrecarga (métodos mágicos)",
+   "url": "https://www.php.net/manual/es/language.oop5.overloading.php"
+  },
+  {
+   "id": "dti",
+   "title": "PHP: DateTimeImmutable",
+   "url": "https://www.php.net/manual/es/class.datetimeimmutable.php"
+  },
+  {
+   "id": "strlen",
+   "title": "PHP: strlen",
+   "url": "https://www.php.net/manual/es/function.strlen.php"
+  },
+  {
+   "id": "require",
+   "title": "PHP: require",
+   "url": "https://www.php.net/manual/es/function.require.php"
+  },
+  {
+   "id": "hsc",
+   "title": "PHP: htmlspecialchars",
+   "url": "https://www.php.net/manual/es/function.htmlspecialchars.php"
+  },
+  {
+   "id": "upload",
+   "title": "PHP: Subida de archivos",
+   "url": "https://www.php.net/manual/es/features.file-upload.post-method.php"
+  },
+  {
+   "id": "lastid",
+   "title": "PHP: PDO::lastInsertId",
+   "url": "https://www.php.net/manual/es/pdo.lastinsertid.php"
+  },
+  {
+   "id": "header",
+   "title": "PHP: header",
+   "url": "https://www.php.net/manual/es/function.header.php"
+  },
+  {
+   "id": "destroy",
+   "title": "PHP: session_destroy",
+   "url": "https://www.php.net/manual/es/function.session-destroy.php"
+  },
+  {
+   "id": "throwable",
+   "title": "PHP: Interfaz Throwable",
+   "url": "https://www.php.net/manual/es/class.throwable.php"
+  },
+  {
+   "id": "composer-cli",
+   "title": "Composer: Command-line interface",
+   "url": "https://getcomposer.org/doc/03-cli.md"
+  },
+  {
+   "id": "csrf",
+   "title": "OWASP: CSRF Prevention Cheat Sheet",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+  },
+  {
+   "id": "rfc6585",
+   "title": "RFC 6585: Additional HTTP Status Codes",
+   "url": "https://www.rfc-editor.org/rfc/rfc6585.html"
+  },
+  {
+   "id": "amap",
+   "title": "PHP: array_reduce",
+   "url": "https://www.php.net/manual/es/function.array-reduce.php"
+  },
+  {
+   "id": "cors",
+   "title": "MDN: CORS",
+   "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/CORS"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "PDO",
+   "def": "Extensión de PHP que ofrece una interfaz uniforme para acceder a bases de datos."
+  },
+  {
+   "term": "Namespace",
+   "def": "Espacio de nombres que evita colisiones entre clases, funciones y constantes."
+  },
+  {
+   "term": "PSR-4",
+   "def": "Estándar que relaciona namespaces con rutas de archivos para la autocarga."
+  },
+  {
+   "term": "Trait",
+   "def": "Conjunto de métodos reutilizables que se incorpora a clases."
+  },
+  {
+   "term": "Idempotencia",
+   "def": "Propiedad por la que repetir una operación tiene el mismo efecto que hacerla una vez."
+  },
+  {
+   "term": "Sesión",
+   "def": "Estado guardado en el servidor y asociado al cliente mediante un identificador."
+  }
+ ],
+ "questions": [
+  {
+   "id": "php-001",
+   "sub": "Tipos",
+   "comp": "Distinguir comparación débil y estricta en PHP 8",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este script en PHP 8?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\nvar_export([0 == \"a\", \"1\" == \"01\", 100 === \"100\"] === [false, true, false]);"
+   },
+   "options": [
+    {
+     "t": "false",
+     "ok": false,
+     "why": "Supondría que algún elemento difiere; en PHP 7 sí ocurría con 0 == \"a\"."
+    },
+    {
+     "t": "true",
+     "ok": true,
+     "why": "En PHP 8, 0 == \"a\" es false (se comparan como cadenas), \"1\" == \"01\" es true (ambas numéricas) y === exige el mismo tipo; el arreglo coincide."
+    },
+    {
+     "t": "NULL",
+     "ok": false,
+     "why": "El operador === siempre devuelve un booleano."
+    },
+    {
+     "t": "1",
+     "ok": false,
+     "why": "var_export escribe los booleanos como true o false, no como 1."
+    }
+   ],
+   "concept": "Desde PHP 8, un número comparado con una cadena no numérica se convierte a cadena.",
+   "pitfall": "Asumir el comportamiento de PHP 7 al migrar código.",
+   "sec": 45,
+   "refs": [
+    "comparison"
+   ],
+   "tags": [
+    "tipos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-002",
+   "sub": "Operadores",
+   "comp": "Diferenciar ?? de ?:",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este script en PHP 8?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\n$a = 0;\necho ($a ?? 5), \"-\", ($a ?: 5);"
+   },
+   "options": [
+    {
+     "t": "5-0",
+     "ok": false,
+     "why": "Invierte la semántica de ambos operadores."
+    },
+    {
+     "t": "5-5",
+     "ok": false,
+     "why": "?? no reemplaza el 0 porque no es null."
+    },
+    {
+     "t": "0-0",
+     "ok": false,
+     "why": "?: sí reemplaza el 0, que es falsy."
+    },
+    {
+     "t": "0-5",
+     "ok": true,
+     "why": "?? solo usa el valor derecho si la izquierda es null o no existe; ?: lo usa si es falsy, y 0 lo es."
+    }
+   ],
+   "concept": "?? evalúa existencia y null; ?: evalúa veracidad.",
+   "pitfall": "Usar ?: para valores por defecto y perder ceros o cadenas vacías válidas.",
+   "sec": 45,
+   "refs": [
+    "comparison"
+   ],
+   "tags": [
+    "operadores"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-003",
+   "sub": "Arreglos",
+   "comp": "Reconocer el efecto de una referencia en foreach",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este script en PHP 8?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\n$n = [1, 2, 3];\nforeach ($n as &$v) {}\nforeach ($n as $v) {}\necho implode(\",\", $n);"
+   },
+   "options": [
+    {
+     "t": "3,3,3",
+     "ok": false,
+     "why": "Solo se sobrescribe el último elemento, referenciado por $v."
+    },
+    {
+     "t": "1,2,3",
+     "ok": false,
+     "why": "Sería así si se hubiera hecho unset($v) tras el primer bucle."
+    },
+    {
+     "t": "1,2,2",
+     "ok": true,
+     "why": "Tras el primer bucle $v sigue referenciando el último elemento; el segundo bucle le va asignando 1, 2 y finalmente su propio valor, que ya es 2."
+    },
+    {
+     "t": "1,2,1",
+     "ok": false,
+     "why": "El último valor escrito es el del penúltimo elemento, no el primero."
+    }
+   ],
+   "concept": "La referencia de foreach persiste después del bucle.",
+   "pitfall": "Olvidar unset($v) después de iterar por referencia.",
+   "sec": 45,
+   "refs": [
+    "foreach"
+   ],
+   "tags": [
+    "arreglos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-004",
+   "sub": "Arreglos",
+   "comp": "Diferenciar array_merge del operador +",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este script en PHP 8?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\n$a = [5 => \"a\"];\n$b = [5 => \"b\"];\necho count(array_merge($a, $b)), count($a + $b);"
+   },
+   "options": [
+    {
+     "t": "11",
+     "ok": false,
+     "why": "array_merge no sobrescribe claves numéricas."
+    },
+    {
+     "t": "21",
+     "ok": true,
+     "why": "array_merge renumera las claves enteras y conserva ambos valores; + mantiene las claves y ante una repetida conserva la de la izquierda."
+    },
+    {
+     "t": "22",
+     "ok": false,
+     "why": "El operador + no duplica una clave existente."
+    },
+    {
+     "t": "12",
+     "ok": false,
+     "why": "Invierte el comportamiento de ambas operaciones."
+    }
+   ],
+   "concept": "Unión (+) y mezcla (array_merge) tratan distinto las claves.",
+   "pitfall": "Usar array_merge cuando las claves numéricas son identificadores.",
+   "sec": 45,
+   "refs": [
+    "arraymerge"
+   ],
+   "tags": [
+    "arreglos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-005",
+   "sub": "Arreglos",
+   "comp": "Anticipar las claves tras array_filter",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este script en PHP 8?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\n$r = array_filter([1, 2, 3, 4], fn($x) => $x % 2 === 0);\necho json_encode($r);"
+   },
+   "options": [
+    {
+     "t": "[2,4]",
+     "ok": false,
+     "why": "Se obtendría aplicando array_values al resultado."
+    },
+    {
+     "t": "{\"1\":2,\"3\":4}",
+     "ok": true,
+     "why": "array_filter conserva las claves originales (1 y 3); al no ser una lista consecutiva, json_encode produce un objeto."
+    },
+    {
+     "t": "[1,3]",
+     "ok": false,
+     "why": "Esos son los valores descartados, no el resultado."
+    },
+    {
+     "t": "{\"0\":2,\"1\":4}",
+     "ok": false,
+     "why": "array_filter no renumera las claves."
+    }
+   ],
+   "concept": "array_filter preserva claves.",
+   "pitfall": "Entregar un objeto JSON al cliente cuando se esperaba una lista.",
+   "sec": 45,
+   "refs": [
+    "arrayfilter"
+   ],
+   "tags": [
+    "arreglos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-006",
+   "sub": "Control de flujo",
+   "comp": "Aplicar la comparación estricta de match",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este script en PHP 8?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\n$x = \"1\";\necho match ($x) {\n    1 => \"entero\",\n    \"1\" => \"cadena\",\n    default => \"otro\",\n};"
+   },
+   "options": [
+    {
+     "t": "entero",
+     "ok": false,
+     "why": "Eso haría switch, que compara de forma débil."
+    },
+    {
+     "t": "cadena",
+     "ok": true,
+     "why": "match compara con ===, así que la cadena \"1\" solo coincide con el brazo de tipo cadena."
+    },
+    {
+     "t": "enterocadena",
+     "ok": false,
+     "why": "match no tiene fall-through: ejecuta un solo brazo."
+    },
+    {
+     "t": "otro",
+     "ok": false,
+     "why": "Existe un brazo que coincide en tipo y valor."
+    }
+   ],
+   "concept": "match es una expresión con comparación estricta y sin fall-through.",
+   "pitfall": "Tratar match como un switch con otra sintaxis.",
+   "sec": 45,
+   "refs": [
+    "match"
+   ],
+   "tags": [
+    "control de flujo"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-007",
+   "sub": "POO",
+   "comp": "Distinguir self de static",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este script en PHP 8?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\nclass A {\n    public static function s(): string { return (new self)::class; }\n    public static function t(): string { return (new static)::class; }\n}\nclass B extends A {}\necho B::s(), B::t();"
+   },
+   "options": [
+    {
+     "t": "AB",
+     "ok": true,
+     "why": "self se resuelve a la clase donde está escrito el método (A); static, a la clase usada en la llamada (B)."
+    },
+    {
+     "t": "BB",
+     "ok": false,
+     "why": "self no sigue a la clase llamadora."
+    },
+    {
+     "t": "AA",
+     "ok": false,
+     "why": "static usa enlace en tiempo de ejecución y devuelve B."
+    },
+    {
+     "t": "BA",
+     "ok": false,
+     "why": "Intercambia el significado de self y static."
+    }
+   ],
+   "concept": "Late static binding.",
+   "pitfall": "Usar self en métodos fábrica heredables.",
+   "sec": 45,
+   "refs": [
+    "static"
+   ],
+   "tags": [
+    "poo"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-008",
+   "sub": "POO",
+   "comp": "Entender que las variables guardan identificadores de objeto",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este script en PHP 8?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\n$a = new stdClass;\n$a->n = 1;\n$b = $a;\n$c = clone $a;\n$b->n = 2;\necho $a->n, $c->n;"
+   },
+   "options": [
+    {
+     "t": "22",
+     "ok": false,
+     "why": "clone creó un objeto independiente."
+    },
+    {
+     "t": "21",
+     "ok": true,
+     "why": "$b apunta al mismo objeto que $a; $c es una copia hecha antes del cambio."
+    },
+    {
+     "t": "11",
+     "ok": false,
+     "why": "La asignación de objetos no copia sus propiedades."
+    },
+    {
+     "t": "12",
+     "ok": false,
+     "why": "El cambio vía $b afecta a $a, no al clon."
+    }
+   ],
+   "concept": "Asignar un objeto copia su identificador; clone hace una copia superficial.",
+   "pitfall": "Creer que clone copia también los objetos anidados.",
+   "sec": 45,
+   "refs": [
+    "refs"
+   ],
+   "tags": [
+    "poo"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-009",
+   "sub": "Errores",
+   "comp": "Seguir el flujo de try, catch y finally",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este script en PHP 8?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\nfunction f() {\n    try { throw new RuntimeException(\"x\"); }\n    catch (RuntimeException $e) { echo \"C\"; return \"R\"; }\n    finally { echo \"F\"; }\n}\necho f();"
+   },
+   "options": [
+    {
+     "t": "CRF",
+     "ok": false,
+     "why": "finally corre antes de entregar el valor al llamador."
+    },
+    {
+     "t": "FCR",
+     "ok": false,
+     "why": "finally no se ejecuta antes que catch."
+    },
+    {
+     "t": "CFR",
+     "ok": true,
+     "why": "catch imprime C, finally se ejecuta antes de que la función retorne (F) y luego se imprime el valor R."
+    },
+    {
+     "t": "CR",
+     "ok": false,
+     "why": "finally se ejecuta aunque catch haga return."
+    }
+   ],
+   "concept": "finally se ejecuta siempre al salir del bloque try/catch.",
+   "pitfall": "Poner un return en finally y ocultar el valor o la excepción.",
+   "sec": 45,
+   "refs": [
+    "exceptions"
+   ],
+   "tags": [
+    "errores"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-010",
+   "sub": "Tipos",
+   "comp": "Comprender strict_types",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este script en PHP 8?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\ndeclare(strict_types=1);\nfunction d(int $n) { return $n * 2; }\ntry { echo d(\"4\"); }\ncatch (TypeError $e) { echo \"TypeError\"; }"
+   },
+   "options": [
+    {
+     "t": "TypeError",
+     "ok": true,
+     "why": "Con strict_types=1 en el archivo que llama, una cadena no se convierte a int y se lanza TypeError."
+    },
+    {
+     "t": "44",
+     "ok": false,
+     "why": "El operador * no concatena cadenas."
+    },
+    {
+     "t": "0",
+     "ok": false,
+     "why": "PHP no sustituye argumentos inválidos por cero."
+    },
+    {
+     "t": "8",
+     "ok": false,
+     "why": "Ocurriría sin strict_types, por coerción."
+    }
+   ],
+   "concept": "strict_types se aplica según el archivo que realiza la llamada.",
+   "pitfall": "Suponer que la directiva afecta a todo el proyecto.",
+   "sec": 45,
+   "refs": [
+    "types"
+   ],
+   "tags": [
+    "tipos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-011",
+   "sub": "POO",
+   "comp": "Elegir el nivel de visibilidad adecuado",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué visibilidad permite usar una propiedad en la clase y sus subclases, pero no desde código externo?",
+   "options": [
+    {
+     "t": "public",
+     "ok": false,
+     "why": "Es accesible desde cualquier lugar."
+    },
+    {
+     "t": "protected",
+     "ok": true,
+     "why": "Es accesible dentro de la clase y de su jerarquía."
+    },
+    {
+     "t": "private",
+     "ok": false,
+     "why": "Se limita a la clase que la declara; las subclases no la ven."
+    },
+    {
+     "t": "static",
+     "ok": false,
+     "why": "No es un nivel de visibilidad: indica pertenencia a la clase."
+    }
+   ],
+   "concept": "Encapsulamiento mediante public, protected y private.",
+   "pitfall": "Declarar todo public por comodidad.",
+   "sec": 45,
+   "refs": [
+    "visibility"
+   ],
+   "tags": [
+    "poo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-012",
+   "sub": "POO",
+   "comp": "Distinguir interfaz de clase abstracta",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál es una diferencia real entre una interfaz y una clase abstracta en PHP 8?",
+   "options": [
+    {
+     "t": "Una clase puede implementar varias interfaces, pero extender solo una clase",
+     "ok": true,
+     "why": "PHP tiene herencia simple de clases e implementación múltiple de interfaces."
+    },
+    {
+     "t": "Los métodos de una interfaz pueden declararse protected o private",
+     "ok": false,
+     "why": "Todos los métodos de una interfaz deben ser públicos."
+    },
+    {
+     "t": "Una clase abstracta puede instanciarse si no tiene métodos abstractos",
+     "ok": false,
+     "why": "Una clase abstract nunca puede instanciarse."
+    },
+    {
+     "t": "Una interfaz puede declarar propiedades de instancia y una clase abstracta no",
+     "ok": false,
+     "why": "En PHP 8.0 a 8.3 las interfaces no declaran propiedades; las clases abstractas sí."
+    }
+   ],
+   "concept": "La interfaz define un contrato; la clase abstracta puede además compartir implementación y estado.",
+   "pitfall": "Usar herencia solo para reutilizar código.",
+   "sec": 45,
+   "refs": [
+    "interfaces"
+   ],
+   "tags": [
+    "poo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-013",
+   "sub": "POO",
+   "comp": "Resolver conflictos entre traits",
+   "level": 3,
+   "type": "single",
+   "stem": "Dos traits usados por una clase definen el método log(). La clase no define el suyo. ¿Qué se requiere?",
+   "options": [
+    {
+     "t": "Resolver el conflicto con insteadof dentro del bloque use",
+     "ok": true,
+     "why": "Sin resolución explícita PHP lanza un error fatal de composición."
+    },
+    {
+     "t": "Declarar ambos traits como abstract antes de usarlos",
+     "ok": false,
+     "why": "Los traits no se declaran abstract."
+    },
+    {
+     "t": "Nada: se usa el método del último trait declarado en use",
+     "ok": false,
+     "why": "El orden de declaración no resuelve la colisión."
+    },
+    {
+     "t": "Importar uno de ellos con namespace distinto mediante use",
+     "ok": false,
+     "why": "El alias de namespace no cambia los nombres de los métodos."
+    }
+   ],
+   "concept": "insteadof elige la implementación y as permite crear un alias para la otra.",
+   "pitfall": "Pensar que los traits son una forma de herencia múltiple con precedencia automática.",
+   "sec": 45,
+   "refs": [
+    "traits"
+   ],
+   "tags": [
+    "poo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-014",
+   "sub": "POO",
+   "comp": "Conocer las propiedades readonly",
+   "level": 2,
+   "type": "tf",
+   "stem": "En PHP 8.1+, una propiedad readonly ya inicializada puede volver a asignarse desde otro método de la misma clase.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "No: la segunda asignación lanza Error incluso dentro de la clase."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: readonly admite una sola inicialización, hecha desde el ámbito de la clase."
+    }
+   ],
+   "concept": "readonly impide modificar la propiedad tras inicializarla.",
+   "pitfall": "Suponer que readonly solo bloquea escrituras externas.",
+   "sec": 30,
+   "refs": [
+    "props"
+   ],
+   "tags": [
+    "poo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-015",
+   "sub": "Namespaces",
+   "comp": "Resolver nombres de clase dentro de un namespace",
+   "level": 2,
+   "type": "single",
+   "stem": "En un archivo con namespace App\\Servicios; sin sentencias use, se ejecuta new DateTime(). ¿Qué ocurre?",
+   "options": [
+    {
+     "t": "Se busca App\\Servicios\\DateTime y, si no existe, falla",
+     "ok": true,
+     "why": "Las clases no recurren al espacio global; se necesita \\DateTime o use DateTime."
+    },
+    {
+     "t": "Se crea el DateTime global porque es una clase interna",
+     "ok": false,
+     "why": "El recurso al global aplica a funciones y constantes, no a clases."
+    },
+    {
+     "t": "Se busca App\\DateTime y luego el DateTime global",
+     "ok": false,
+     "why": "PHP no sube por los niveles del namespace."
+    },
+    {
+     "t": "Se produce un error de sintaxis al compilar el archivo",
+     "ok": false,
+     "why": "La sintaxis es válida; el fallo ocurre al resolver la clase."
+    }
+   ],
+   "concept": "Funciones y constantes no calificadas caen al global; las clases no.",
+   "pitfall": "Olvidar la barra inicial o el use de clases globales.",
+   "sec": 45,
+   "refs": [
+    "ns"
+   ],
+   "tags": [
+    "namespaces"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-016",
+   "sub": "Composer",
+   "comp": "Distinguir install de update",
+   "level": 1,
+   "type": "single",
+   "stem": "En un despliegue con composer.lock versionado, ¿qué hace composer install?",
+   "options": [
+    {
+     "t": "Busca las versiones más nuevas y reescribe composer.lock",
+     "ok": false,
+     "why": "Eso corresponde a composer update."
+    },
+    {
+     "t": "Instala las versiones exactas registradas en composer.lock",
+     "ok": true,
+     "why": "install respeta el archivo de bloqueo y da instalaciones reproducibles."
+    },
+    {
+     "t": "Ignora el lock y resuelve solo a partir de composer.json",
+     "ok": false,
+     "why": "Solo resuelve desde composer.json si no hay lock."
+    },
+    {
+     "t": "Actualiza únicamente las dependencias de desarrollo",
+     "ok": false,
+     "why": "No existe ese comportamiento en install."
+    }
+   ],
+   "concept": "composer.lock fija las versiones resueltas.",
+   "pitfall": "Ejecutar composer update en producción.",
+   "sec": 45,
+   "refs": [
+    "composer-basic"
+   ],
+   "tags": [
+    "composer"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-017",
+   "sub": "Composer",
+   "comp": "Interpretar restricciones de versión",
+   "level": 3,
+   "type": "multi",
+   "stem": "Con la restricción \"^2.3\", ¿qué versiones son aceptables?",
+   "options": [
+    {
+     "t": "2.9.5",
+     "ok": true,
+     "why": "Es una versión menor posterior dentro de la mayor 2."
+    },
+    {
+     "t": "3.0.0",
+     "ok": false,
+     "why": "Cambia la versión mayor; queda excluida."
+    },
+    {
+     "t": "2.2.9",
+     "ok": false,
+     "why": "Es inferior al mínimo 2.3."
+    },
+    {
+     "t": "2.3.0",
+     "ok": true,
+     "why": "Es el límite inferior."
+    },
+    {
+     "t": "2.4.1",
+     "ok": true,
+     "why": "Está entre 2.3.0 y antes de 3.0.0."
+    }
+   ],
+   "concept": "^2.3 equivale a >=2.3 <3.0.0.",
+   "pitfall": "Confundir ^ con ~: ~2.3.1 se limita a 2.3.x.",
+   "sec": 60,
+   "refs": [
+    "composer-versions"
+   ],
+   "tags": [
+    "composer"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-018",
+   "sub": "Composer",
+   "comp": "Aplicar autoload PSR-4",
+   "level": 2,
+   "type": "single",
+   "stem": "Con \"autoload\": {\"psr-4\": {\"App\\\\\": \"src/\"}}, ¿dónde debe estar la clase App\\Http\\UserController?",
+   "options": [
+    {
+     "t": "src/Http/usercontroller.php",
+     "ok": false,
+     "why": "El nombre del archivo debe respetar mayúsculas y minúsculas."
+    },
+    {
+     "t": "src/App/Http/UserController.php",
+     "ok": false,
+     "why": "El prefijo App no se repite como carpeta."
+    },
+    {
+     "t": "app/Http/UserController.php",
+     "ok": false,
+     "why": "El directorio mapeado es src/, no app/."
+    },
+    {
+     "t": "src/Http/UserController.php",
+     "ok": true,
+     "why": "El prefijo App\\ se reemplaza por src/ y el resto del namespace define las carpetas."
+    }
+   ],
+   "concept": "PSR-4 asocia prefijos de namespace con directorios base.",
+   "pitfall": "Funciona en Windows y falla en Linux por diferencias de mayúsculas.",
+   "sec": 45,
+   "refs": [
+    "psr4",
+    "composer-basic"
+   ],
+   "tags": [
+    "composer"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-019",
+   "sub": "PDO",
+   "comp": "Prevenir inyección SQL",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Cuál es la forma correcta de filtrar por un correo recibido desde un formulario con PDO?",
+   "options": [
+    {
+     "t": "$st = $pdo->prepare(\"SELECT * FROM u WHERE email = '$email'\"); $st->execute();",
+     "ok": false,
+     "why": "Preparar un SQL ya concatenado no protege."
+    },
+    {
+     "t": "$st = $pdo->query(\"SELECT * FROM u WHERE email = '$email'\");",
+     "ok": false,
+     "why": "Interpola la entrada en el SQL: es inyectable."
+    },
+    {
+     "t": "$st = $pdo->prepare('SELECT * FROM u WHERE email = ?'); $st->execute([$email]);",
+     "ok": true,
+     "why": "El valor viaja como parámetro y no se interpreta como SQL."
+    },
+    {
+     "t": "$st = $pdo->query('SELECT * FROM u WHERE email = ' . htmlspecialchars($email));",
+     "ok": false,
+     "why": "htmlspecialchars es para HTML, no para SQL."
+    }
+   ],
+   "concept": "Las sentencias preparadas separan código y datos.",
+   "pitfall": "Creer que usar prepare() basta aunque se concatene.",
+   "sec": 45,
+   "refs": [
+    "prepared"
+   ],
+   "tags": [
+    "pdo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-020",
+   "sub": "PDO",
+   "comp": "Saber qué se puede parametrizar",
+   "level": 3,
+   "type": "tf",
+   "stem": "Un marcador de PDO puede usarse para recibir el nombre de la columna en ORDER BY.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "No: el marcador representa un valor, no un identificador."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: los identificadores deben validarse contra una lista permitida."
+    }
+   ],
+   "concept": "Los parámetros sustituyen valores literales, no nombres de tablas ni columnas.",
+   "pitfall": "Concatenar sin validar el parámetro de ordenamiento.",
+   "sec": 30,
+   "refs": [
+    "prepared"
+   ],
+   "tags": [
+    "pdo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-021",
+   "sub": "PDO",
+   "comp": "Estructurar una transacción con PDO",
+   "level": 2,
+   "type": "order",
+   "stem": "Ordena los pasos para transferir saldo de forma segura con PDO.",
+   "items": [
+    "Llamar a beginTransaction()",
+    "Dentro de try, ejecutar el débito y el abono",
+    "Llamar a commit() al final del try",
+    "En el catch, llamar a rollBack() y relanzar o registrar el error"
+   ],
+   "why": "Se abre la transacción, se ejecutan las operaciones, se confirma solo si todas resultan y se revierte ante una excepción.",
+   "concept": "Una transacción confirma todo o nada.",
+   "pitfall": "No llamar rollBack ante excepciones.",
+   "sec": 60,
+   "refs": [
+    "transactions"
+   ],
+   "tags": [
+    "pdo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-022",
+   "sub": "PDO",
+   "comp": "Conocer el modo de errores de PDO",
+   "level": 2,
+   "type": "single",
+   "stem": "En PHP 8.0+, sin configurar nada, ¿cómo informa PDO un error de SQL?",
+   "options": [
+    {
+     "t": "Lanza una PDOException",
+     "ok": true,
+     "why": "Desde PHP 8.0 el modo por defecto es ERRMODE_EXCEPTION."
+    },
+    {
+     "t": "Emite un warning y continúa",
+     "ok": false,
+     "why": "Corresponde a ERRMODE_WARNING, que debe configurarse."
+    },
+    {
+     "t": "Devuelve false en silencio",
+     "ok": false,
+     "why": "Era el modo por defecto antes de PHP 8.0."
+    },
+    {
+     "t": "Detiene el script con die()",
+     "ok": false,
+     "why": "PDO no llama a die."
+    }
+   ],
+   "concept": "PDO::ATTR_ERRMODE define cómo se reportan los errores.",
+   "pitfall": "Arrastrar chequeos de false de versiones anteriores y no capturar excepciones.",
+   "sec": 45,
+   "refs": [
+    "pdoerr"
+   ],
+   "tags": [
+    "pdo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-023",
+   "sub": "Sesiones",
+   "comp": "Mitigar la fijación de sesión",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué medida mitiga específicamente la fijación de sesión al iniciar sesión un usuario?",
+   "options": [
+    {
+     "t": "Llamar a session_start() dos veces en el login",
+     "ok": false,
+     "why": "No genera un identificador nuevo."
+    },
+    {
+     "t": "Enviar el identificador de sesión en la URL",
+     "ok": false,
+     "why": "Aumenta la exposición del identificador."
+    },
+    {
+     "t": "Guardar la contraseña cifrada dentro de $_SESSION",
+     "ok": false,
+     "why": "No cambia el identificador y expone datos innecesarios."
+    },
+    {
+     "t": "Llamar a session_regenerate_id(true) tras autenticar",
+     "ok": true,
+     "why": "Se emite un identificador nuevo y se elimina el anterior, que el atacante podría conocer."
+    }
+   ],
+   "concept": "Regenerar el ID al cambiar el nivel de privilegio.",
+   "pitfall": "Mantener el mismo ID antes y después del login.",
+   "sec": 45,
+   "refs": [
+    "regen"
+   ],
+   "tags": [
+    "sesiones"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-024",
+   "sub": "Sesiones",
+   "comp": "Ordenar session_start respecto a la salida",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Por qué session_start() debe llamarse antes de enviar salida cuando se usan sesiones con cookie?",
+   "options": [
+    {
+     "t": "Porque $_SESSION se borra al imprimir cualquier texto",
+     "ok": false,
+     "why": "La salida no borra los datos de sesión."
+    },
+    {
+     "t": "Porque necesita enviar cabeceras HTTP antes del cuerpo",
+     "ok": true,
+     "why": "La cookie de sesión viaja en la cabecera Set-Cookie."
+    },
+    {
+     "t": "Porque PHP solo permite funciones antes del HTML",
+     "ok": false,
+     "why": "Se pueden llamar funciones en cualquier punto."
+    },
+    {
+     "t": "Porque la sesión se almacena en el cuerpo de la respuesta",
+     "ok": false,
+     "why": "Los datos quedan en el servidor; el cliente guarda el ID."
+    }
+   ],
+   "concept": "Las cabeceras deben enviarse antes del contenido.",
+   "pitfall": "Dejar espacios o un BOM antes de <?php.",
+   "sec": 45,
+   "refs": [
+    "sessions"
+   ],
+   "tags": [
+    "sesiones"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-025",
+   "sub": "Cookies",
+   "comp": "Asociar atributos de cookie con su efecto",
+   "level": 2,
+   "type": "match",
+   "stem": "Relaciona cada atributo de cookie con su efecto.",
+   "pairs": [
+    [
+     "HttpOnly",
+     "Impide que JavaScript lea la cookie"
+    ],
+    [
+     "Secure",
+     "Se envía solo por conexiones HTTPS"
+    ],
+    [
+     "SameSite",
+     "Restringe el envío en peticiones entre sitios"
+    ],
+    [
+     "Expires / Max-Age",
+     "Define cuánto tiempo persiste la cookie"
+    ]
+   ],
+   "why": "HttpOnly limita el robo vía XSS, Secure evita el envío en claro, SameSite ayuda contra CSRF y Expires/Max-Age fija la duración.",
+   "concept": "Los atributos de cookie reducen distintos riesgos.",
+   "pitfall": "Creer que HttpOnly protege contra CSRF.",
+   "sec": 60,
+   "refs": [
+    "setcookie"
+   ],
+   "tags": [
+    "cookies"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-026",
+   "sub": "Seguridad",
+   "comp": "Almacenar contraseñas correctamente",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál es la práctica adecuada para guardar y verificar contraseñas en PHP?",
+   "options": [
+    {
+     "t": "sha256() al registrar y comparar con == al ingresar",
+     "ok": false,
+     "why": "Un hash rápido facilita la fuerza bruta."
+    },
+    {
+     "t": "password_hash() al registrar y password_verify() al ingresar",
+     "ok": true,
+     "why": "Usa algoritmos lentos con sal aleatoria incorporada."
+    },
+    {
+     "t": "password_hash() al ingresar y comparar ambas cadenas",
+     "ok": false,
+     "why": "Cada hash usa una sal distinta, así que no coinciden."
+    },
+    {
+     "t": "md5() con una sal fija compartida por todos los usuarios",
+     "ok": false,
+     "why": "MD5 es rápido y una sal común debilita la protección."
+    }
+   ],
+   "concept": "El hash de contraseñas debe ser lento y con sal por usuario.",
+   "pitfall": "Comparar hashes generados por separado.",
+   "sec": 45,
+   "refs": [
+    "password"
+   ],
+   "tags": [
+    "seguridad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-027",
+   "sub": "Errores",
+   "comp": "Configurar errores en producción",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué configuración de errores corresponde a un servidor de producción?",
+   "options": [
+    {
+     "t": "error_reporting=0 y log_errors=Off",
+     "ok": false,
+     "why": "Oculta los problemas por completo."
+    },
+    {
+     "t": "display_errors=On y error_reporting=E_ALL",
+     "ok": false,
+     "why": "Es útil en desarrollo, no en producción."
+    },
+    {
+     "t": "display_errors=On y log_errors=Off",
+     "ok": false,
+     "why": "Expone rutas y detalles y no deja registro."
+    },
+    {
+     "t": "display_errors=Off y log_errors=On",
+     "ok": true,
+     "why": "No se filtran detalles al usuario y quedan registrados para diagnóstico."
+    }
+   ],
+   "concept": "Reportar todo al log, no a la respuesta.",
+   "pitfall": "Silenciar errores en vez de registrarlos.",
+   "sec": 45,
+   "refs": [
+    "errorconf"
+   ],
+   "tags": [
+    "errores"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-028",
+   "sub": "REST/HTTP",
+   "comp": "Leer un cuerpo JSON en PHP",
+   "level": 2,
+   "type": "single",
+   "stem": "Un cliente envía POST con Content-Type: application/json. ¿Cómo se obtiene el cuerpo?",
+   "options": [
+    {
+     "t": "json_decode($_POST, true)",
+     "ok": false,
+     "why": "$_POST no se llena con JSON y json_decode espera una cadena."
+    },
+    {
+     "t": "$_POST['json']",
+     "ok": false,
+     "why": "No existe esa clave salvo que se envíe como formulario."
+    },
+    {
+     "t": "json_decode($_SERVER['CONTENT_TYPE'], true)",
+     "ok": false,
+     "why": "Esa variable contiene el tipo de contenido, no el cuerpo."
+    },
+    {
+     "t": "json_decode(file_get_contents('php://input'), true)",
+     "ok": true,
+     "why": "php://input entrega el cuerpo crudo, que luego se decodifica."
+    }
+   ],
+   "concept": "$_POST solo interpreta formularios urlencoded o multipart.",
+   "pitfall": "Concluir que la petición llegó vacía porque $_POST está vacío.",
+   "sec": 45,
+   "refs": [
+    "input"
+   ],
+   "tags": [
+    "rest/http"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-029",
+   "sub": "REST/HTTP",
+   "comp": "Elegir el código de estado",
+   "level": 1,
+   "type": "single",
+   "stem": "Una API crea correctamente un recurso con POST. ¿Qué respuesta es la más apropiada?",
+   "options": [
+    {
+     "t": "302 Found hacia el listado de recursos",
+     "ok": false,
+     "why": "Es una redirección, no una confirmación de creación."
+    },
+    {
+     "t": "201 Created con la cabecera Location del recurso",
+     "ok": true,
+     "why": "201 indica creación y Location identifica el nuevo recurso."
+    },
+    {
+     "t": "202 Accepted con la cabecera Retry-After",
+     "ok": false,
+     "why": "202 es para procesamiento aún no completado."
+    },
+    {
+     "t": "204 No Content con la cabecera Allow",
+     "ok": false,
+     "why": "204 no expresa creación y Allow lista métodos."
+    }
+   ],
+   "concept": "Los códigos de estado comunican el resultado de la operación.",
+   "pitfall": "Responder siempre 200, incluso ante errores.",
+   "sec": 45,
+   "refs": [
+    "rfc9110"
+   ],
+   "tags": [
+    "rest/http"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-030",
+   "sub": "REST/HTTP",
+   "comp": "Identificar métodos idempotentes",
+   "level": 3,
+   "type": "multi",
+   "stem": "Según la semántica de HTTP, ¿cuáles de estos métodos son idempotentes?",
+   "options": [
+    {
+     "t": "DELETE",
+     "ok": true,
+     "why": "Repetirlo no cambia el efecto pretendido."
+    },
+    {
+     "t": "GET",
+     "ok": true,
+     "why": "Es seguro y por tanto idempotente."
+    },
+    {
+     "t": "POST",
+     "ok": false,
+     "why": "Puede crear un recurso nuevo en cada envío."
+    },
+    {
+     "t": "PUT",
+     "ok": true,
+     "why": "Repetir el reemplazo deja el mismo estado."
+    },
+    {
+     "t": "PATCH",
+     "ok": false,
+     "why": "No se garantiza idempotencia; depende de la operación."
+    }
+   ],
+   "concept": "Idempotente: varias peticiones iguales tienen el mismo efecto pretendido que una.",
+   "pitfall": "Exigir que el código de respuesta sea idéntico para considerar idempotencia.",
+   "sec": 60,
+   "refs": [
+    "rfc9110"
+   ],
+   "tags": [
+    "rest/http"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-031",
+   "sub": "Generadores",
+   "comp": "Seguir la ejecución perezosa de un generador",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este script?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\nfunction g() {\n    echo \"A\";\n    yield 1;\n    echo \"B\";\n    yield 2;\n}\n$x = g();\necho \"C\";\nforeach ($x as $v) { echo $v; }"
+   },
+   "options": [
+    {
+     "t": "AC1B2",
+     "ok": false,
+     "why": "La A no se imprime al crear el generador."
+    },
+    {
+     "t": "ABC12",
+     "ok": false,
+     "why": "Eso exigiría ejecutar toda la función al llamarla."
+    },
+    {
+     "t": "CAB12",
+     "ok": false,
+     "why": "El generador se detiene en cada yield antes de continuar."
+    },
+    {
+     "t": "CA1B2",
+     "ok": true,
+     "why": "Llamar a g() no ejecuta el cuerpo; este avanza a medida que foreach pide valores."
+    }
+   ],
+   "concept": "Un generador suspende su ejecución en cada yield.",
+   "pitfall": "Esperar efectos secundarios al solo invocar la función.",
+   "sec": 70,
+   "refs": [
+    "generators"
+   ],
+   "tags": [
+    "generadores"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-032",
+   "sub": "Closures",
+   "comp": "Distinguir captura por valor en closures",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este script?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\n$n = 1;\n$f = function () use ($n) { return $n; };\n$g = fn() => $n;\n$n = 2;\necho $f(), $g(), $n;"
+   },
+   "options": [
+    {
+     "t": "222",
+     "ok": false,
+     "why": "Haría falta capturar por referencia con use (&$n)."
+    },
+    {
+     "t": "122",
+     "ok": false,
+     "why": "La función flecha también captura por valor al definirse."
+    },
+    {
+     "t": "212",
+     "ok": false,
+     "why": "use no captura por referencia."
+    },
+    {
+     "t": "112",
+     "ok": true,
+     "why": "Tanto use como la función flecha capturan el valor al crear la closure."
+    }
+   ],
+   "concept": "Las closures capturan por valor salvo que se indique &.",
+   "pitfall": "Creer que la función flecha lee la variable externa al ejecutarse.",
+   "sec": 50,
+   "refs": [
+    "anon"
+   ],
+   "tags": [
+    "closures"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-033",
+   "sub": "Funciones",
+   "comp": "Reconocer variables estáticas locales",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este script?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\nfunction c() { static $n = 0; return ++$n; }\nc(); c();\necho c();"
+   },
+   "options": [
+    {
+     "t": "3",
+     "ok": true,
+     "why": "La variable static conserva su valor entre llamadas; la tercera devuelve 3."
+    },
+    {
+     "t": "2",
+     "ok": false,
+     "why": "El preincremento devuelve el valor ya aumentado."
+    },
+    {
+     "t": "0",
+     "ok": false,
+     "why": "La inicialización no se repite ni se devuelve antes de incrementar."
+    },
+    {
+     "t": "1",
+     "ok": false,
+     "why": "Sería así con una variable local normal."
+    }
+   ],
+   "concept": "static en una función persiste entre invocaciones.",
+   "pitfall": "Confundirla con una variable global.",
+   "sec": 50,
+   "refs": [
+    "scope"
+   ],
+   "tags": [
+    "funciones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-034",
+   "sub": "Funciones",
+   "comp": "Usar argumentos con nombre",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este script?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\nfunction f($a, $b = 2, $c = 3) { return \"$a$b$c\"; }\necho f(1, c: 9);"
+   },
+   "options": [
+    {
+     "t": "19",
+     "ok": false,
+     "why": "$b mantiene su valor por defecto."
+    },
+    {
+     "t": "923",
+     "ok": false,
+     "why": "El 1 posicional corresponde a $a."
+    },
+    {
+     "t": "193",
+     "ok": false,
+     "why": "9 se asigna por nombre a $c, no a $b."
+    },
+    {
+     "t": "129",
+     "ok": true,
+     "why": "El argumento con nombre asigna solo $c; $b conserva su valor por defecto."
+    }
+   ],
+   "concept": "Los argumentos con nombre permiten omitir opcionales intermedios.",
+   "pitfall": "Asumir que se asignan por posición.",
+   "sec": 50,
+   "refs": [
+    "named"
+   ],
+   "tags": [
+    "funciones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-035",
+   "sub": "Arreglos",
+   "comp": "Distinguir isset de array_key_exists",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este script?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\n$a = [\"k\" => null];\nvar_export([isset($a[\"k\"]), array_key_exists(\"k\", $a)]);"
+   },
+   "options": [
+    {
+     "t": "array (\n  0 => true,\n  1 => true,\n)",
+     "ok": false,
+     "why": "isset considera null como no definido."
+    },
+    {
+     "t": "array (\n  0 => true,\n  1 => false,\n)",
+     "ok": false,
+     "why": "Invierte el comportamiento de ambas."
+    },
+    {
+     "t": "array (\n  0 => false,\n  1 => false,\n)",
+     "ok": false,
+     "why": "La clave existe aunque su valor sea null."
+    },
+    {
+     "t": "array (\n  0 => false,\n  1 => true,\n)",
+     "ok": true,
+     "why": "isset devuelve false si el valor es null; array_key_exists solo mira la clave."
+    }
+   ],
+   "concept": "isset evalúa existencia y valor distinto de null.",
+   "pitfall": "Tratar un campo null como ausente en una actualización parcial.",
+   "sec": 50,
+   "refs": [
+    "akey"
+   ],
+   "tags": [
+    "arreglos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-036",
+   "sub": "Arreglos",
+   "comp": "Ordenar con el operador nave espacial",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este script?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\n$a = [3, 10, 2];\nusort($a, fn($x, $y) => $y <=> $x);\necho implode(\" \", $a);"
+   },
+   "options": [
+    {
+     "t": "2 3 10",
+     "ok": false,
+     "why": "Sería con $x <=> $y."
+    },
+    {
+     "t": "3 2 10",
+     "ok": false,
+     "why": "usort compara numéricamente enteros."
+    },
+    {
+     "t": "10 3 2",
+     "ok": true,
+     "why": "Al comparar $y con $x se invierte el orden y queda descendente."
+    },
+    {
+     "t": "3 10 2",
+     "ok": false,
+     "why": "usort modifica el arreglo recibido."
+    }
+   ],
+   "concept": "<=> devuelve -1, 0 o 1.",
+   "pitfall": "Usar $x > $y como comparador, que no expresa los tres casos.",
+   "sec": 50,
+   "refs": [
+    "usort"
+   ],
+   "tags": [
+    "arreglos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-037",
+   "sub": "Enums",
+   "comp": "Convertir valores a enumeraciones",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este script en PHP 8.1+?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\nenum Estado: string { case Activo = \"A\"; case Baja = \"B\"; }\necho Estado::tryFrom(\"X\")?->name ?? \"ninguno\", \" \", Estado::from(\"B\")->name;"
+   },
+   "options": [
+    {
+     "t": "X Baja",
+     "ok": false,
+     "why": "tryFrom no crea casos nuevos."
+    },
+    {
+     "t": "ninguno B",
+     "ok": false,
+     "why": "name es el nombre del caso; el valor está en value."
+    },
+    {
+     "t": "Activo Baja",
+     "ok": false,
+     "why": "No hay un caso por defecto implícito."
+    },
+    {
+     "t": "ninguno Baja",
+     "ok": true,
+     "why": "tryFrom devuelve null ante un valor desconocido; from devuelve el caso correspondiente."
+    }
+   ],
+   "concept": "Un enum respaldado ofrece from y tryFrom.",
+   "pitfall": "Usar from con entrada de usuario sin capturar ValueError.",
+   "sec": 50,
+   "refs": [
+    "enums"
+   ],
+   "tags": [
+    "enums"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-038",
+   "sub": "POO",
+   "comp": "Entender el constructor padre",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este script?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\nclass A { function __construct() { echo \"A\"; } }\nclass B extends A { function __construct() { echo \"B\"; } }\nnew B;"
+   },
+   "options": [
+    {
+     "t": "BA",
+     "ok": false,
+     "why": "No hay llamada implícita después."
+    },
+    {
+     "t": "A",
+     "ok": false,
+     "why": "El constructor de B reemplaza al heredado."
+    },
+    {
+     "t": "B",
+     "ok": true,
+     "why": "El constructor del padre no se ejecuta solo si la hija define el suyo; haría falta parent::__construct()."
+    },
+    {
+     "t": "AB",
+     "ok": false,
+     "why": "Requeriría llamar a parent::__construct() al inicio."
+    }
+   ],
+   "concept": "Los constructores no se encadenan automáticamente.",
+   "pitfall": "Asumir el comportamiento de otros lenguajes.",
+   "sec": 50,
+   "refs": [
+    "ctor"
+   ],
+   "tags": [
+    "poo"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-039",
+   "sub": "POO",
+   "comp": "Reconocer el estado estático compartido",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este script?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\nclass A { public static $n = 0; }\nclass B extends A {}\nB::$n = 5;\necho A::$n;"
+   },
+   "options": [
+    {
+     "t": "Error de acceso",
+     "ok": false,
+     "why": "La propiedad pública heredada es accesible."
+    },
+    {
+     "t": "05",
+     "ok": false,
+     "why": "Solo se imprime A::$n."
+    },
+    {
+     "t": "0",
+     "ok": false,
+     "why": "Sería así si B redeclarara public static $n."
+    },
+    {
+     "t": "5",
+     "ok": true,
+     "why": "B no redeclara la propiedad, así que comparte el mismo almacenamiento que A."
+    }
+   ],
+   "concept": "Las propiedades estáticas heredadas se comparten salvo redeclaración.",
+   "pitfall": "Usar estado estático como caché por subclase.",
+   "sec": 70,
+   "refs": [
+    "sprop"
+   ],
+   "tags": [
+    "poo"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-040",
+   "sub": "POO",
+   "comp": "Prever métodos mágicos",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este script?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\nclass P {\n    private $secreto = \"s\";\n    public function __get($n) { return \"get:$n\"; }\n}\necho (new P)->secreto;"
+   },
+   "options": [
+    {
+     "t": "s",
+     "ok": false,
+     "why": "La propiedad es privada y no se lee directamente desde fuera."
+    },
+    {
+     "t": "Error fatal",
+     "ok": false,
+     "why": "__get intercepta el acceso."
+    },
+    {
+     "t": "get:secreto",
+     "ok": true,
+     "why": "Al acceder desde fuera a una propiedad inaccesible se invoca __get."
+    },
+    {
+     "t": "get:s",
+     "ok": false,
+     "why": "__get recibe el nombre de la propiedad, no su valor."
+    }
+   ],
+   "concept": "__get atiende lecturas de propiedades inaccesibles o inexistentes.",
+   "pitfall": "Ocultar errores de nombre con métodos mágicos.",
+   "sec": 50,
+   "refs": [
+    "overload"
+   ],
+   "tags": [
+    "poo"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-041",
+   "sub": "Fechas",
+   "comp": "Trabajar con fechas inmutables",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este script?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\n$a = new DateTimeImmutable(\"2026-01-31\", new DateTimeZone(\"UTC\"));\n$a->modify(\"+1 day\");\necho $a->format(\"d-m\");"
+   },
+   "options": [
+    {
+     "t": "31-01",
+     "ok": true,
+     "why": "modify devuelve un objeto nuevo; como no se asigna, $a no cambia."
+    },
+    {
+     "t": "01-02",
+     "ok": false,
+     "why": "Ocurriría con DateTime mutable o al asignar el resultado."
+    },
+    {
+     "t": "28-02",
+     "ok": false,
+     "why": "No se suma un mes."
+    },
+    {
+     "t": "32-01",
+     "ok": false,
+     "why": "El formato nunca produce un día inexistente."
+    }
+   ],
+   "concept": "DateTimeImmutable nunca se modifica a sí mismo.",
+   "pitfall": "Olvidar asignar el valor devuelto.",
+   "sec": 50,
+   "refs": [
+    "dti"
+   ],
+   "tags": [
+    "fechas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-042",
+   "sub": "Cadenas",
+   "comp": "Distinguir bytes de caracteres",
+   "level": 2,
+   "type": "single",
+   "stem": "El archivo está guardado en UTF-8. ¿Qué imprime?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\necho strlen(\"año\");"
+   },
+   "options": [
+    {
+     "t": "6",
+     "ok": false,
+     "why": "UTF-8 no usa 2 bytes para las letras ASCII."
+    },
+    {
+     "t": "4",
+     "ok": true,
+     "why": "strlen cuenta bytes; en UTF-8 la ñ ocupa 2, así que son 1 + 2 + 1."
+    },
+    {
+     "t": "5",
+     "ok": false,
+     "why": "Solo la ñ usa más de un byte."
+    },
+    {
+     "t": "3",
+     "ok": false,
+     "why": "Es el número de caracteres, que entrega mb_strlen con UTF-8."
+    }
+   ],
+   "concept": "Las funciones str* operan sobre bytes.",
+   "pitfall": "Truncar texto con substr y cortar un carácter.",
+   "sec": 50,
+   "refs": [
+    "strlen"
+   ],
+   "tags": [
+    "cadenas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-043",
+   "sub": "Errores",
+   "comp": "Capturar errores del motor",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este script?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\ntry { intdiv(1, 0); }\ncatch (Exception $e) { echo \"Exception\"; }\ncatch (Error $e) { echo get_class($e); }"
+   },
+   "options": [
+    {
+     "t": "Error",
+     "ok": false,
+     "why": "get_class entrega la clase concreta."
+    },
+    {
+     "t": "Exception",
+     "ok": false,
+     "why": "La rama Exception no captura objetos Error."
+    },
+    {
+     "t": "ArithmeticError",
+     "ok": false,
+     "why": "Es la clase padre, no la clase lanzada."
+    },
+    {
+     "t": "DivisionByZeroError",
+     "ok": true,
+     "why": "DivisionByZeroError desciende de Error, no de Exception."
+    }
+   ],
+   "concept": "Throwable se divide en Error y Exception.",
+   "pitfall": "Creer que catch (Exception) atrapa todo.",
+   "sec": 70,
+   "refs": [
+    "throwable"
+   ],
+   "tags": [
+    "errores"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-044",
+   "sub": "Errores",
+   "comp": "Manejar JSON inválido",
+   "level": 2,
+   "type": "single",
+   "stem": "Se decodifica una entrada con json_decode. ¿Cómo lograr que un JSON inválido lance una excepción?",
+   "options": [
+    {
+     "t": "Activar ini_set('json.exceptions', '1')",
+     "ok": false,
+     "why": "No existe esa directiva."
+    },
+    {
+     "t": "Comprobar si el resultado es false",
+     "ok": false,
+     "why": "Ante error devuelve null, y no lanza excepción."
+    },
+    {
+     "t": "Envolverlo en try y capturar TypeError",
+     "ok": false,
+     "why": "Un JSON mal formado no genera TypeError."
+    },
+    {
+     "t": "Pasar la bandera JSON_THROW_ON_ERROR",
+     "ok": true,
+     "why": "Hace que se lance JsonException."
+    }
+   ],
+   "concept": "Sin la bandera, el error se consulta con json_last_error().",
+   "pitfall": "Confundir un null válido con un fallo.",
+   "sec": 50,
+   "refs": [
+    "jsondec"
+   ],
+   "tags": [
+    "errores"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-045",
+   "sub": "Archivos",
+   "comp": "Diferenciar require de include",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué ocurre si el archivo indicado en require no existe?",
+   "options": [
+    {
+     "t": "Se busca de nuevo la clase con el autoload",
+     "ok": false,
+     "why": "require trabaja con rutas, no con autoload."
+    },
+    {
+     "t": "Se emite un warning y el script continúa",
+     "ok": false,
+     "why": "Ese es el comportamiento de include."
+    },
+    {
+     "t": "Devuelve null sin emitir ningún aviso",
+     "ok": false,
+     "why": "El fallo no es silencioso."
+    },
+    {
+     "t": "Se produce un error fatal y el script se detiene",
+     "ok": true,
+     "why": "require es obligatorio para continuar."
+    }
+   ],
+   "concept": "include tolera la ausencia; require no.",
+   "pitfall": "Usar include para configuración indispensable.",
+   "sec": 40,
+   "refs": [
+    "require"
+   ],
+   "tags": [
+    "archivos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-046",
+   "sub": "Seguridad",
+   "comp": "Escapar salida para evitar XSS",
+   "level": 1,
+   "type": "single",
+   "stem": "Un comentario enviado por un usuario se mostrará dentro de un párrafo HTML. ¿Qué corresponde?",
+   "options": [
+    {
+     "t": "htmlspecialchars($c, ENT_QUOTES, 'UTF-8')",
+     "ok": true,
+     "why": "Convierte los caracteres especiales al momento de la salida."
+    },
+    {
+     "t": "urlencode($c)",
+     "ok": false,
+     "why": "Sirve para componentes de una URL."
+    },
+    {
+     "t": "addslashes($c)",
+     "ok": false,
+     "why": "No neutraliza etiquetas HTML."
+    },
+    {
+     "t": "$pdo->quote($c)",
+     "ok": false,
+     "why": "Es escape para SQL, no para HTML."
+    }
+   ],
+   "concept": "El escape depende del contexto de salida.",
+   "pitfall": "Confiar en haber saneado al guardar.",
+   "sec": 40,
+   "refs": [
+    "hsc"
+   ],
+   "tags": [
+    "seguridad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-047",
+   "sub": "Seguridad",
+   "comp": "Proteger formularios contra CSRF",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué defensa principal protege un formulario que cambia datos frente a CSRF?",
+   "options": [
+    {
+     "t": "Escapar con htmlspecialchars la respuesta",
+     "ok": false,
+     "why": "Eso mitiga XSS."
+    },
+    {
+     "t": "Enviar el formulario siempre con POST",
+     "ok": false,
+     "why": "Otro sitio también puede enviar un POST."
+    },
+    {
+     "t": "Un token por sesión validado en el servidor",
+     "ok": true,
+     "why": "Un sitio ajeno no puede conocer ni enviar el token correcto."
+    },
+    {
+     "t": "Usar sentencias preparadas en la consulta",
+     "ok": false,
+     "why": "Eso previene inyección SQL."
+    }
+   ],
+   "concept": "CSRF abusa de las credenciales que el navegador envía solo.",
+   "pitfall": "Creer que POST basta.",
+   "sec": 50,
+   "refs": [
+    "csrf"
+   ],
+   "tags": [
+    "seguridad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-048",
+   "sub": "Archivos",
+   "comp": "Validar archivos subidos",
+   "level": 3,
+   "type": "multi",
+   "stem": "¿Qué medidas son adecuadas al recibir un archivo subido?",
+   "options": [
+    {
+     "t": "Comprobar $_FILES[...]['error']",
+     "ok": true,
+     "why": "Detecta subidas fallidas o incompletas."
+    },
+    {
+     "t": "Confiar en $_FILES[...]['type']",
+     "ok": false,
+     "why": "Lo declara el cliente y puede falsificarse."
+    },
+    {
+     "t": "Generar en el servidor el nombre final",
+     "ok": true,
+     "why": "Evita rutas y nombres maliciosos."
+    },
+    {
+     "t": "Conservar la extensión .php si el usuario la envía",
+     "ok": false,
+     "why": "Permitiría ejecutar código en el servidor."
+    },
+    {
+     "t": "Mover el archivo con move_uploaded_file()",
+     "ok": true,
+     "why": "Verifica que provenga de una subida HTTP."
+    }
+   ],
+   "concept": "Todo dato del archivo enviado por el cliente es no confiable.",
+   "pitfall": "Validar solo por el tipo declarado.",
+   "sec": 70,
+   "refs": [
+    "upload"
+   ],
+   "tags": [
+    "archivos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-049",
+   "sub": "PDO",
+   "comp": "Obtener el identificador insertado",
+   "level": 1,
+   "type": "single",
+   "stem": "Tras un INSERT con PDO en una tabla MySQL con AUTO_INCREMENT, ¿cómo se obtiene el id generado?",
+   "options": [
+    {
+     "t": "$pdo->lastInsertId()",
+     "ok": true,
+     "why": "Devuelve el último id generado en esa conexión."
+    },
+    {
+     "t": "$stmt->rowCount()",
+     "ok": false,
+     "why": "Entrega filas afectadas, no el id."
+    },
+    {
+     "t": "SELECT MAX(id) FROM tabla",
+     "ok": false,
+     "why": "Con concurrencia puede ser el id de otra conexión."
+    },
+    {
+     "t": "$stmt->fetchColumn()",
+     "ok": false,
+     "why": "Un INSERT no devuelve filas aquí."
+    }
+   ],
+   "concept": "El último id es propio de cada conexión.",
+   "pitfall": "Usar MAX(id) en producción.",
+   "sec": 40,
+   "refs": [
+    "lastid"
+   ],
+   "tags": [
+    "pdo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-050",
+   "sub": "HTTP",
+   "comp": "Redirigir correctamente",
+   "level": 2,
+   "type": "single",
+   "stem": "Tras header('Location: /login.php'); ¿por qué se suele llamar a exit?",
+   "options": [
+    {
+     "t": "Porque sin exit se devuelve un error 500",
+     "ok": false,
+     "why": "No genera error."
+    },
+    {
+     "t": "Porque header no detiene el script",
+     "ok": true,
+     "why": "Sin exit se sigue ejecutando el código protegido."
+    },
+    {
+     "t": "Porque header solo se envía al llamar exit",
+     "ok": false,
+     "why": "Se envía con la respuesta aunque no haya exit."
+    },
+    {
+     "t": "Porque exit borra la sesión del usuario",
+     "ok": false,
+     "why": "exit no destruye la sesión."
+    }
+   ],
+   "concept": "header solo agrega una cabecera a la respuesta.",
+   "pitfall": "Proteger una página únicamente con una redirección sin exit.",
+   "sec": 50,
+   "refs": [
+    "header"
+   ],
+   "tags": [
+    "http"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-051",
+   "sub": "Sesiones",
+   "comp": "Cerrar sesión por completo",
+   "level": 3,
+   "type": "single",
+   "stem": "Además de vaciar $_SESSION, ¿qué conviene hacer en un cierre de sesión que usa cookie?",
+   "options": [
+    {
+     "t": "Borrar la variable $_COOKIE y nada más",
+     "ok": false,
+     "why": "Eso no cambia la cookie del navegador."
+    },
+    {
+     "t": "Cambiar display_errors a Off",
+     "ok": false,
+     "why": "No tiene relación con sesiones."
+    },
+    {
+     "t": "Expirar la cookie y llamar a session_destroy()",
+     "ok": true,
+     "why": "Se elimina el dato del servidor y el identificador del cliente."
+    },
+    {
+     "t": "Llamar a session_start() con otro nombre",
+     "ok": false,
+     "why": "No invalida la sesión anterior."
+    }
+   ],
+   "concept": "session_destroy no borra por sí mismo la cookie.",
+   "pitfall": "Hacer solo unset de una variable de sesión.",
+   "sec": 70,
+   "refs": [
+    "destroy"
+   ],
+   "tags": [
+    "sesiones"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-052",
+   "sub": "Composer",
+   "comp": "Preparar dependencias para producción",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué comando instala las dependencias de producción sin las de require-dev?",
+   "options": [
+    {
+     "t": "composer install --no-dev",
+     "ok": true,
+     "why": "Omite el bloque require-dev."
+    },
+    {
+     "t": "composer dump-autoload --dev",
+     "ok": false,
+     "why": "Solo regenera el autoload."
+    },
+    {
+     "t": "composer update --dev-only",
+     "ok": false,
+     "why": "No existe esa opción y update cambia versiones."
+    },
+    {
+     "t": "composer require --no-dev",
+     "ok": false,
+     "why": "require agrega paquetes."
+    }
+   ],
+   "concept": "require-dev contiene herramientas de desarrollo y pruebas.",
+   "pitfall": "Desplegar herramientas de prueba en producción.",
+   "sec": 50,
+   "refs": [
+    "composer-cli",
+    "composer-basic"
+   ],
+   "tags": [
+    "composer"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-053",
+   "sub": "REST/HTTP",
+   "comp": "Distinguir 401 de 403",
+   "level": 1,
+   "type": "single",
+   "stem": "Un usuario ya autenticado pide un recurso para el que no tiene permiso. ¿Qué estado corresponde?",
+   "options": [
+    {
+     "t": "400 Bad Request",
+     "ok": false,
+     "why": "La petición no está mal formada."
+    },
+    {
+     "t": "403 Forbidden",
+     "ok": true,
+     "why": "El servidor sabe quién es y niega el acceso."
+    },
+    {
+     "t": "401 Unauthorized",
+     "ok": false,
+     "why": "Indica que falta autenticación válida."
+    },
+    {
+     "t": "405 Method Not Allowed",
+     "ok": false,
+     "why": "El problema no es el método."
+    }
+   ],
+   "concept": "401 trata de autenticación; 403 de autorización.",
+   "pitfall": "Guiarse por el nombre Unauthorized.",
+   "sec": 40,
+   "refs": [
+    "rfc9110"
+   ],
+   "tags": [
+    "rest/http"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-054",
+   "sub": "REST/HTTP",
+   "comp": "Aprovechar la validación de caché",
+   "level": 3,
+   "type": "single",
+   "stem": "El cliente envía If-None-Match con un ETag que sigue vigente en un GET. ¿Qué responde el servidor?",
+   "options": [
+    {
+     "t": "412 Precondition Failed",
+     "ok": false,
+     "why": "En GET con If-None-Match coincidente se usa 304."
+    },
+    {
+     "t": "204 No Content",
+     "ok": false,
+     "why": "No expresa que la copia siga vigente."
+    },
+    {
+     "t": "304 Not Modified, sin el contenido",
+     "ok": true,
+     "why": "El cliente reutiliza su copia."
+    },
+    {
+     "t": "200 OK con un cuerpo vacío",
+     "ok": false,
+     "why": "Un cuerpo vacío reemplazaría la representación."
+    }
+   ],
+   "concept": "Las peticiones condicionales ahorran transferencia.",
+   "pitfall": "Confundir ETag con una cookie.",
+   "sec": 70,
+   "refs": [
+    "rfc9110"
+   ],
+   "tags": [
+    "rest/http"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-055",
+   "sub": "REST/HTTP",
+   "comp": "Distinguir PUT de PATCH",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué expresa PUT sobre un recurso, a diferencia de PATCH?",
+   "options": [
+    {
+     "t": "Reemplazar su representación completa",
+     "ok": true,
+     "why": "PUT define el estado total del recurso."
+    },
+    {
+     "t": "Consultar sin modificar el recurso",
+     "ok": false,
+     "why": "Eso es GET."
+    },
+    {
+     "t": "Crear siempre un id nuevo en el servidor",
+     "ok": false,
+     "why": "Eso es habitual con POST."
+    },
+    {
+     "t": "Aplicar solo los cambios indicados",
+     "ok": false,
+     "why": "Es la semántica de PATCH."
+    }
+   ],
+   "concept": "PUT reemplaza; PATCH modifica parcialmente.",
+   "pitfall": "Usar PUT enviando solo un campo.",
+   "sec": 50,
+   "refs": [
+    "rfc9110"
+   ],
+   "tags": [
+    "rest/http"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-056",
+   "sub": "REST/HTTP",
+   "comp": "Comprender el alcance de CORS",
+   "level": 3,
+   "type": "tf",
+   "stem": "Configurar CORS en una API impide que clientes como curl u otros servidores la invoquen.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "No: CORS lo aplica el navegador."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: no reemplaza la autenticación ni la autorización."
+    }
+   ],
+   "concept": "CORS controla qué orígenes pueden leer respuestas desde el navegador.",
+   "pitfall": "Usar CORS como control de acceso.",
+   "sec": 70,
+   "refs": [
+    "cors"
+   ],
+   "tags": [
+    "rest/http"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-057",
+   "sub": "POO",
+   "comp": "Aplicar inyección de dependencias",
+   "level": 3,
+   "type": "single",
+   "stem": "Una clase ReporteService crea con new su repositorio MySQL dentro de cada método. ¿Qué cambio facilita probarla?",
+   "options": [
+    {
+     "t": "Recibir una interfaz en el constructor",
+     "ok": true,
+     "why": "Permite entregar un doble en las pruebas."
+    },
+    {
+     "t": "Guardar el repositorio en una variable global",
+     "ok": false,
+     "why": "Oculta la dependencia."
+    },
+    {
+     "t": "Hacer estáticos los métodos del repositorio",
+     "ok": false,
+     "why": "Acopla más y dificulta sustituirlo."
+    },
+    {
+     "t": "Heredar ReporteService del repositorio",
+     "ok": false,
+     "why": "Mezcla responsabilidades."
+    }
+   ],
+   "concept": "Inyección de dependencias contra una abstracción.",
+   "pitfall": "Confundirla con usar un contenedor.",
+   "sec": 70,
+   "refs": [
+    "interfaces",
+    "ctor"
+   ],
+   "tags": [
+    "poo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-058",
+   "sub": "Arreglos",
+   "comp": "Combinar array_map y array_reduce",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este script?",
+   "code": {
+    "lang": "php",
+    "text": "<?php\n$p = [2, 3, 4];\n$c = array_map(fn($x) => $x * $x, $p);\necho array_reduce($c, fn($s, $x) => $s + $x, 1);"
+   },
+   "options": [
+    {
+     "t": "29",
+     "ok": false,
+     "why": "Omite el valor inicial 1."
+    },
+    {
+     "t": "10",
+     "ok": false,
+     "why": "Suma los valores sin elevarlos al cuadrado."
+    },
+    {
+     "t": "30",
+     "ok": true,
+     "why": "Los cuadrados son 4, 9 y 16; la suma parte desde el valor inicial 1: 1 + 4 + 9 + 16 = 30."
+    },
+    {
+     "t": "576",
+     "ok": false,
+     "why": "Multiplica en lugar de sumar."
+    }
+   ],
+   "concept": "array_reduce acumula a partir de un valor inicial.",
+   "pitfall": "Olvidar el valor inicial.",
+   "sec": 50,
+   "refs": [
+    "amap",
+    "anon"
+   ],
+   "tags": [
+    "arreglos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "php-059",
+   "sub": "REST/HTTP",
+   "comp": "Responder ante límite de peticiones",
+   "level": 2,
+   "type": "single",
+   "stem": "Una API quiere indicar que el cliente superó su cuota de peticiones. ¿Qué estado es el específico?",
+   "options": [
+    {
+     "t": "429 Too Many Requests",
+     "ok": true,
+     "why": "Señala limitación de tasa y puede acompañarse de Retry-After."
+    },
+    {
+     "t": "409 Conflict",
+     "ok": false,
+     "why": "Indica conflicto con el estado del recurso."
+    },
+    {
+     "t": "503 Service Unavailable",
+     "ok": false,
+     "why": "Indica indisponibilidad del servidor."
+    },
+    {
+     "t": "413 Content Too Large",
+     "ok": false,
+     "why": "Se refiere al tamaño del contenido."
+    }
+   ],
+   "concept": "Limitación de tasa.",
+   "pitfall": "Responder 500 ante un límite intencional.",
+   "sec": 50,
+   "refs": [
+    "rfc6585"
+   ],
+   "tags": [
+    "rest/http"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "php-060",
+   "sub": "REST/HTTP",
+   "comp": "Asociar cabeceras HTTP con su función",
+   "level": 2,
+   "type": "match",
+   "stem": "Relaciona cada cabecera HTTP con su función.",
+   "pairs": [
+    [
+     "Content-Type",
+     "Formato del contenido que se envía"
+    ],
+    [
+     "Accept",
+     "Formatos que el cliente prefiere recibir"
+    ],
+    [
+     "Authorization",
+     "Credenciales de la petición"
+    ],
+    [
+     "Location",
+     "URI de un recurso creado o de destino"
+    ]
+   ],
+   "why": "Content-Type describe el cuerpo, Accept negocia la respuesta, Authorization autentica y Location apunta a otra URI.",
+   "concept": "Las cabeceras transportan metadatos.",
+   "pitfall": "Confundir Accept con Content-Type.",
+   "sec": 50,
+   "refs": [
+    "rfc9110"
+   ],
+   "tags": [
+    "rest/http"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  }
+ ],
+ "mixed": [
+  "php-001",
+  "php-002",
+  "php-003",
+  "php-004",
+  "php-005",
+  "php-006",
+  "php-007",
+  "php-008",
+  "php-009",
+  "php-010",
+  "php-011",
+  "php-012",
+  "php-013",
+  "php-014",
+  "php-015",
+  "php-016",
+  "php-017",
+  "php-018",
+  "php-019",
+  "php-020",
+  "php-021",
+  "php-022",
+  "php-023",
+  "php-024",
+  "php-025",
+  "php-026",
+  "php-027",
+  "php-028",
+  "php-029",
+  "php-030",
+  "php-031",
+  "php-032",
+  "php-033",
+  "php-034",
+  "php-035",
+  "php-036",
+  "php-037",
+  "php-038",
+  "php-039",
+  "php-040",
+  "php-041",
+  "php-042",
+  "php-043",
+  "php-044",
+  "php-045",
+  "php-046",
+  "php-047",
+  "php-048",
+  "php-049",
+  "php-050",
+  "php-051",
+  "php-052",
+  "php-053",
+  "php-054",
+  "php-055",
+  "php-056",
+  "php-057",
+  "php-058",
+  "php-059",
+  "php-060"
+ ]
+}

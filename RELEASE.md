@@ -1,6 +1,6 @@
 # Estrategia de Versionado y Entrega (RELEASE)
 
-Este documento define el proceso para empacar, versionar y publicar cambios en la suite **Microsistemas**. Dada su naturaleza de "Ecosistema / Showcase", el versionado ayuda a reclutadores, desarrolladores y operadores a visualizar la madurez y trazabilidad de la plataforma.
+Este documento define el proceso para empacar, versionar y publicar cambios en la suite **DevTools Learning Suite**. Dada su naturaleza de "Ecosistema / Showcase", el versionado ayuda a reclutadores, desarrolladores y operadores a visualizar la madurez y trazabilidad de la plataforma.
 
 ## 1. Patron de Versionado
 
@@ -45,7 +45,7 @@ Actualiza tambien `version` y `date-released` en `CITATION.cff` y el historial d
 notas la seccion correspondiente del `CHANGELOG.md`:
 
 ```bash
-gh release create vX.Y.Z --title "Microsistemas vX.Y.Z" --notes-file notas.md
+gh release create vX.Y.Z --title "DevTools Learning Suite vX.Y.Z" --notes-file notas.md
 ```
 
 ### 2.4. Automatizacion CI/CD

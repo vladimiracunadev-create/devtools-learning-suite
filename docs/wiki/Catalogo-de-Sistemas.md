@@ -1,6 +1,6 @@
 # Catalogo General de Sistemas y Arquitectura
 
-Este manual proporciona una vision profunda de cada componente de la suite **Microsistemas**, explicando su proposito, importancia y la justificacion tecnica detras de su creacion.
+Este manual proporciona una vision profunda de cada componente de la suite **DevTools Learning Suite**, explicando su proposito, importancia y la justificacion tecnica detras de su creacion.
 
 ---
 
@@ -28,7 +28,7 @@ Antes de detallar las aplicaciones, es fundamental entender los cambios estructu
 
 ---
 
-## 🛠️ Catalogo de Microsistemas (apps/)
+## 🛠️ Catalogo de DevTools Learning Suite (apps/)
 
 ### 📊 CapacitySim (El Simulador de Carga)
 
@@ -96,9 +96,15 @@ Antes de detallar las aplicaciones, es fundamental entender los cambios estructu
 - **Para que?**: Para encontrar la sintaxis correcta de un patron en distintos lenguajes, con filtrado, copiado instantaneo y modo paralelo (lado a lado).
 - **Importancia**: Acelera el desarrollo poliglota. Funciona como referencia unificada con diseno inmersivo antifatiga.
 
+### ⏱️ Technical Assessment Trainer (El Preparador de Evaluaciones)
+
+- **Que hace?**: Microapp estatica que convierte los requisitos de un cargo en un plan de estudio, simulaciones cronometradas y diagnostico, con un banco local de preguntas explicadas.
+- **Para que?**: Para preparar evaluaciones tecnicas de seleccion laboral (primeros perfiles: dos convocatorias publicadas de la Fuerza Aerea de Chile, sin afiliacion institucional).
+- **Importancia**: Declara lo que sabe y lo que no: cada pregunta indica su evidencia y como se verifico, y todo el banco figura como pendiente de revision humana.
+
 ### 🐍 Python Eval 3000 (El Evaluador de Conocimiento)
 
-- **Que hace?**: Microsistema estatico de evaluacion y estudio para Python y Data Science basado en un banco local de 3000 preguntas en JSON con 4 alternativas, modo quiz aleatorio y explorador de preguntas.
+- **Que hace?**: Microapp estatica de evaluacion y estudio para Python y Data Science basada en un banco local de 3000 preguntas en JSON con 4 alternativas, modo quiz aleatorio y explorador de preguntas.
 - **Para que?**: Para autoevaluar el dominio de Python, pandas, NumPy, ML y Data Science con preguntas organizadas por seccion, nivel (Basica/Intermedia/Avanzada) y tipo, sin necesidad de backend ni registro.
 - **Importancia**: Acelera el ciclo de preparacion tecnica. Funciona 100% en el navegador con JSON local, persiste el progreso en `localStorage` y permite reemplazar el dataset sin tocar la UI.
 
@@ -115,4 +121,4 @@ Antes de detallar las aplicaciones, es fundamental entender los cambios estructu
 Este proyecto nacio para convertir el desarrollo individual en un **proceso industrial**.
 
 - Cada sistema creado resuelve un **"dolor de cabeza"** especifico del dia a dia de un programador.
-- La union de todos estos microsistemas bajo una arquitectura profesional (**Composer + Docker + CI/CD**) significa que ahora tienes una herramienta que no solo es util, sino que es **robusta, escalable y digna de un entorno de ingenieria senior**.
+- La union de todas estas microapps bajo una arquitectura profesional (**Composer + Docker + CI/CD**) significa que ahora tienes una herramienta que no solo es util, sino que es **robusta, escalable y digna de un entorno de ingenieria senior**.

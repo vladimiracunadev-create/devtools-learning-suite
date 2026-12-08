@@ -1,6 +1,6 @@
 <div align="center">
 
-# ☁️ Migración a AWS — Microsistemas Suite
+# ☁️ Migración a AWS — DevTools Learning Suite
 
 ### Guía completa de despliegue en la nube de Amazon Web Services
 
@@ -12,7 +12,7 @@
 
 <br>
 
-Análisis profundo y plan paso a paso para llevar **Microsistemas Suite** desde PHP CLI/Docker local hasta una infraestructura productiva en AWS.<br>
+Análisis profundo y plan paso a paso para llevar **DevTools Learning Suite** desde PHP CLI/Docker local hasta una infraestructura productiva en AWS.<br>
 Incluye **3 estrategias** de despliegue, comparativas de costos, diagramas de arquitectura y guías ejecutables.
 
 <br>
@@ -47,7 +47,7 @@ Incluye **3 estrategias** de despliegue, comparativas de costos, diagramas de ar
 
 ## 🎯 Resumen ejecutivo
 
-**Microsistemas Suite** es un monolito modular PHP 8.6.0 + MySQL 8.4 servido por Apache, con 13 microapps independientes,
+**DevTools Learning Suite** es un monolito modular PHP 8.6.0 + MySQL 8.4 servido por Apache, con 13 microapps independientes,
 landing estática, servidor MCP local y un stack Docker reproducible. La arquitectura *12-Factor* y la separación
 limpia entre `apps/`, `src/Core` y assets estáticos lo hacen **altamente portable a la nube**.
 
@@ -183,13 +183,13 @@ aws configure
 
 # 2. Crear RDS MySQL 8.4
 aws rds create-db-instance \
-  --db-instance-identifier microsistemas-db \
+  --db-instance-identifier devtools-suite-db \
   --db-instance-class db.t3.micro \
   --engine mysql --engine-version 8.4 \
   --allocated-storage 20 --storage-type gp3 \
   --master-username admin \
   --master-user-password "$(aws secretsmanager get-random-password --query RandomPassword --output text)" \
-  --vpc-security-group-ids sg-xxx --db-subnet-group-name microsistemas-priv \
+  --vpc-security-group-ids sg-xxx --db-subnet-group-name devtools-suite-priv \
   --backup-retention-period 7 --deletion-protection
 
 # 3. Lanzar EC2 t3.small con Amazon Linux 2023
@@ -204,7 +204,7 @@ aws rds create-db-instance \
 # 7. S3 + CloudFront: subir landing/ y configurar OAC
 
 # 8. Smoke test
-curl https://microsistemas.tu-dominio.com/
+curl https://devtools.tu-dominio.com/
 ```
 
 ### ✅ Ventajas
@@ -224,7 +224,7 @@ curl https://microsistemas.tu-dominio.com/
 ## 🅱 Estrategia B — Contenedores ECS Fargate
 
 > **Filosofía:** aprovechar el `Dockerfile` existente. AWS corre el contenedor; tú no gestionas servidores.
-> **Es la opción recomendada** para Microsistemas.
+> **Es la opción recomendada** para DevTools Learning Suite.
 
 ### 🧩 Componentes principales
 
@@ -250,8 +250,8 @@ graph TB
     CF --> ALB["ALB + WAF"]
     subgraph VPC["VPC privada"]
         subgraph ECS["ECS Cluster (Fargate)"]
-            T1["Task 1<br/>microsistemas:tag"]
-            T2["Task 2<br/>microsistemas:tag"]
+            T1["Task 1<br/>devtools-learning-suite:tag"]
+            T2["Task 2<br/>devtools-learning-suite:tag"]
             T3["Task N<br/>autoscaling"]
         end
         RDS[("RDS MySQL 8.4<br/>Multi-AZ")]
@@ -270,21 +270,21 @@ graph TB
 
 ```bash
 # 1. Crear repositorio en ECR
-aws ecr create-repository --repository-name microsistemas
+aws ecr create-repository --repository-name devtools-learning-suite
 
 # 2. Build + push de la imagen (mismo Dockerfile del repo)
 ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
 REGION=us-east-1
 aws ecr get-login-password --region $REGION | \
   docker login --username AWS --password-stdin $ACCOUNT.dkr.ecr.$REGION.amazonaws.com
-docker build -t microsistemas:1.0.0 .
-docker tag  microsistemas:1.0.0 $ACCOUNT.dkr.ecr.$REGION.amazonaws.com/microsistemas:1.0.0
-docker push                     $ACCOUNT.dkr.ecr.$REGION.amazonaws.com/microsistemas:1.0.0
+docker build -t devtools-learning-suite:1.0.0 .
+docker tag  devtools-learning-suite:1.0.0 $ACCOUNT.dkr.ecr.$REGION.amazonaws.com/devtools-learning-suite:1.0.0
+docker push                     $ACCOUNT.dkr.ecr.$REGION.amazonaws.com/devtools-learning-suite:1.0.0
 
 # 3. Crear RDS MySQL (igual que Estrategia A)
 
 # 4. Guardar secretos
-aws secretsmanager create-secret --name microsistemas/db --secret-string \
+aws secretsmanager create-secret --name devtools-learning-suite/db --secret-string \
   '{"DB_PASS":"...","DB_APP_PASS":"..."}'
 
 # 5. Definir Task Definition (Fargate, 0.5 vCPU / 1 GB)
@@ -316,7 +316,7 @@ Si quieres saltarte ALB, VPC y task definitions:
 
 ```bash
 aws apprunner create-service \
-  --service-name microsistemas \
+  --service-name devtools-learning-suite \
   --source-configuration '{"ImageRepository":{...ECR...}}' \
   --instance-configuration "Cpu=1 vCPU,Memory=2 GB"
 ```
@@ -379,7 +379,7 @@ graph LR
 - 13 microapps → 13 Lambdas → más complejidad operativa.
 - Algunas apps con assets pesados (PythonEval3000, KatasMultiLang) requieren EFS o S3.
 
-> ⚠️ **Recomendación honesta:** Estrategia C **no es la mejor opción inicial** para Microsistemas porque el proyecto está pensado como suite local/Docker. Considérala si en el futuro algunas apps tienen tráfico esporádico y quieres bajar el costo idle a casi cero.
+> ⚠️ **Recomendación honesta:** Estrategia C **no es la mejor opción inicial** para DevTools Learning Suite porque el proyecto está pensado como suite local/Docker. Considérala si en el futuro algunas apps tienen tráfico esporádico y quieres bajar el costo idle a casi cero.
 
 ---
 
@@ -492,7 +492,7 @@ Mapea las 3 fases de hardening del [SECURITY.md](../SECURITY.md) al modelo cloud
 
 ## 🤖 CI/CD hacia AWS
 
-Microsistemas ya tiene CI con GitHub Actions. Solo añade un job de despliegue:
+DevTools Learning Suite ya tiene CI con GitHub Actions. Solo añade un job de despliegue:
 
 ```mermaid
 flowchart LR
@@ -528,7 +528,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::123456789012:role/gha-microsistemas
+          role-to-assume: arn:aws:iam::123456789012:role/gha-devtools-suite
           aws-region: us-east-1
       - uses: aws-actions/amazon-ecr-login@v2
       - name: Build & push
@@ -537,7 +537,7 @@ jobs:
           docker push   $ECR_URI:${{ github.sha }}
       - name: Update ECS service
         run: |
-          aws ecs update-service --cluster microsistemas \
+          aws ecs update-service --cluster devtools-learning-suite \
             --service web --force-new-deployment
 ```
 
@@ -569,7 +569,7 @@ jobs:
 
 ## 🗺 Plan de migración paso a paso
 
-Ruta recomendada para llevar Microsistemas a AWS de forma segura, **en ~2 semanas a tiempo parcial**.
+Ruta recomendada para llevar DevTools Learning Suite a AWS de forma segura, **en ~2 semanas a tiempo parcial**.
 
 ```mermaid
 gantt
@@ -667,15 +667,15 @@ gantt
 ```json
 {
   "environment": [
-    { "name": "DB_HOST", "value": "microsistemas-db.xxx.us-east-1.rds.amazonaws.com" },
+    { "name": "DB_HOST", "value": "devtools-suite-db.xxx.us-east-1.rds.amazonaws.com" },
     { "name": "DB_USER", "value": "appuser" },
     { "name": "SQLVIEWER_READONLY", "value": "true" },
-    { "name": "SQLVIEWER_ALLOWED_HOSTS", "value": "microsistemas-db.xxx.rds.amazonaws.com" },
+    { "name": "SQLVIEWER_ALLOWED_HOSTS", "value": "devtools-suite-db.xxx.rds.amazonaws.com" },
     { "name": "SQLVIEWER_RATE_LIMIT", "value": "30" }
   ],
   "secrets": [
-    { "name": "DB_PASS",     "valueFrom": "arn:aws:secretsmanager:...:secret:microsistemas/db:DB_PASS::" },
-    { "name": "DB_APP_PASS", "valueFrom": "arn:aws:secretsmanager:...:secret:microsistemas/db:DB_APP_PASS::" }
+    { "name": "DB_PASS",     "valueFrom": "arn:aws:secretsmanager:...:secret:devtools-learning-suite/db:DB_PASS::" },
+    { "name": "DB_APP_PASS", "valueFrom": "arn:aws:secretsmanager:...:secret:devtools-learning-suite/db:DB_APP_PASS::" }
   ]
 }
 ```
@@ -689,12 +689,12 @@ gantt
     {
       "Effect": "Allow",
       "Action": ["secretsmanager:GetSecretValue"],
-      "Resource": "arn:aws:secretsmanager:*:*:secret:microsistemas/*"
+      "Resource": "arn:aws:secretsmanager:*:*:secret:devtools-learning-suite/*"
     },
     {
       "Effect": "Allow",
       "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
-      "Resource": "arn:aws:logs:*:*:log-group:/ecs/microsistemas:*"
+      "Resource": "arn:aws:logs:*:*:log-group:/ecs/devtools-learning-suite:*"
     }
   ]
 }
@@ -713,7 +713,7 @@ module "vpc" {
 }
 
 resource "aws_db_instance" "mysql" {
-  identifier         = "microsistemas-db"
+  identifier         = "devtools-suite-db"
   engine             = "mysql"
   engine_version     = "8.4"
   instance_class     = "db.t3.micro"

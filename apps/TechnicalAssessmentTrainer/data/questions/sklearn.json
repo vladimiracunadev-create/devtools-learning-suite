@@ -1,0 +1,2101 @@
+{
+ "schemaVersion": 1,
+ "area": "sklearn",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "pitfalls",
+   "title": "scikit-learn: Common pitfalls",
+   "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+  },
+  {
+   "id": "compose",
+   "title": "scikit-learn: Pipelines and composite estimators",
+   "url": "https://scikit-learn.org/stable/modules/compose.html"
+  },
+  {
+   "id": "prep",
+   "title": "scikit-learn: Preprocessing data",
+   "url": "https://scikit-learn.org/stable/modules/preprocessing.html"
+  },
+  {
+   "id": "impute",
+   "title": "scikit-learn: Imputation",
+   "url": "https://scikit-learn.org/stable/modules/impute.html"
+  },
+  {
+   "id": "grid",
+   "title": "scikit-learn: Tuning hyper-parameters",
+   "url": "https://scikit-learn.org/stable/modules/grid_search.html"
+  },
+  {
+   "id": "eval",
+   "title": "scikit-learn: Model evaluation",
+   "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+  },
+  {
+   "id": "tts",
+   "title": "API train_test_split",
+   "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html"
+  },
+  {
+   "id": "cm",
+   "title": "API confusion_matrix",
+   "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html"
+  },
+  {
+   "id": "ohe",
+   "title": "API OneHotEncoder",
+   "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html"
+  },
+  {
+   "id": "logreg",
+   "title": "API LogisticRegression",
+   "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html"
+  },
+  {
+   "id": "persist",
+   "title": "scikit-learn: Model persistence",
+   "url": "https://scikit-learn.org/stable/model_persistence.html"
+  },
+  {
+   "id": "cv",
+   "title": "scikit-learn: Cross-validation",
+   "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+  },
+  {
+   "id": "ensemble",
+   "title": "scikit-learn: Ensembles",
+   "url": "https://scikit-learn.org/stable/modules/ensemble.html"
+  },
+  {
+   "id": "cluster",
+   "title": "scikit-learn: Clustering",
+   "url": "https://scikit-learn.org/stable/modules/clustering.html"
+  },
+  {
+   "id": "pca",
+   "title": "scikit-learn: Decomposition",
+   "url": "https://scikit-learn.org/stable/modules/decomposition.html"
+  },
+  {
+   "id": "linear",
+   "title": "scikit-learn: Linear models",
+   "url": "https://scikit-learn.org/stable/modules/linear_model.html"
+  },
+  {
+   "id": "outlier",
+   "title": "scikit-learn: Outlier detection",
+   "url": "https://scikit-learn.org/stable/modules/outlier_detection.html"
+  },
+  {
+   "id": "neighbors",
+   "title": "scikit-learn: Nearest neighbors",
+   "url": "https://scikit-learn.org/stable/modules/neighbors.html"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Estimador",
+   "def": "Objeto con fit que aprende de datos."
+  },
+  {
+   "term": "Transformador",
+   "def": "Estimador con transform que modifica los datos."
+  },
+  {
+   "term": "Pipeline",
+   "def": "Cadena de transformadores con un estimador final."
+  },
+  {
+   "term": "ColumnTransformer",
+   "def": "Aplica transformaciones distintas a grupos de columnas."
+  },
+  {
+   "term": "Matriz de confusión",
+   "def": "En scikit-learn, filas = clase real y columnas = clase predicha."
+  }
+ ],
+ "questions": [
+  {
+   "id": "sklearn-001",
+   "sub": "API",
+   "comp": "Distinguir fit y transform",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.preprocessing import StandardScaler\nX_train = [[0], [2], [4]]\nX_test = [[6]]\nscaler = StandardScaler().fit(X_train)\nprint(scaler.mean_[0], round(scaler.transform(X_test)[0, 0], 2))"
+   },
+   "options": [
+    {
+     "t": "2.0 0.0",
+     "ok": false,
+     "why": "Daría 0 si se ajustara de nuevo con el único dato de prueba."
+    },
+    {
+     "t": "2.0 2.45",
+     "ok": true,
+     "why": "La media 2 y la desviación 1,633 se aprenden del entrenamiento: (6 - 2) / 1,633 = 2,45."
+    },
+    {
+     "t": "2.0 2.0",
+     "ok": false,
+     "why": "Usaría la desviación muestral 2; StandardScaler usa la poblacional."
+    },
+    {
+     "t": "3.0 1.34",
+     "ok": false,
+     "why": "Incluiría el dato de prueba al calcular media y desviación."
+    }
+   ],
+   "concept": "fit aprende parámetros; transform los aplica.",
+   "pitfall": "Llamar fit_transform sobre el conjunto de prueba.",
+   "sec": 60,
+   "refs": [
+    "prep",
+    "pitfalls"
+   ],
+   "tags": [
+    "scaler",
+    "fit"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-002",
+   "sub": "API",
+   "comp": "Estratificar una partición",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.model_selection import train_test_split\nX = list(range(100))\ny = [1] * 10 + [0] * 90\n_, _, _, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=0)\nprint(len(y_test), sum(y_test))"
+   },
+   "options": [
+    {
+     "t": "80 8",
+     "ok": false,
+     "why": "Corresponde al entrenamiento, no a la prueba."
+    },
+    {
+     "t": "20 4",
+     "ok": false,
+     "why": "Implicaría 20 % de positivos, que no es la proporción original."
+    },
+    {
+     "t": "20 2",
+     "ok": true,
+     "why": "El 20 % de 100 son 20 filas y stratify conserva 10 % de positivos."
+    },
+    {
+     "t": "20 10",
+     "ok": false,
+     "why": "Pondría todos los positivos en prueba."
+    }
+   ],
+   "concept": "stratify mantiene la proporción de clases en ambas partes.",
+   "pitfall": "Omitir stratify con clases raras.",
+   "sec": 45,
+   "refs": [
+    "tts"
+   ],
+   "tags": [
+    "split",
+    "stratify"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-003",
+   "sub": "Pipeline",
+   "comp": "Conocer los nombres automáticos",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\npipe = make_pipeline(StandardScaler(), LogisticRegression())\nprint(list(pipe.named_steps))"
+   },
+   "options": [
+    {
+     "t": "['standardscaler', 'logisticregression']",
+     "ok": true,
+     "why": "make_pipeline nombra cada paso con la clase en minúsculas."
+    },
+    {
+     "t": "['StandardScaler', 'LogisticRegression']",
+     "ok": false,
+     "why": "Los nombres automáticos van en minúsculas."
+    },
+    {
+     "t": "['scaler', 'model']",
+     "ok": false,
+     "why": "Esos nombres habría que darlos con Pipeline."
+    },
+    {
+     "t": "['step_0', 'step_1']",
+     "ok": false,
+     "why": "No se usan índices como nombre."
+    }
+   ],
+   "concept": "Esos nombres se usan al definir hiperparámetros con doble guion bajo.",
+   "pitfall": "Escribir 'model__C' sin haber nombrado así el paso.",
+   "sec": 40,
+   "refs": [
+    "compose"
+   ],
+   "tags": [
+    "pipeline"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-004",
+   "sub": "Pipeline",
+   "comp": "Justificar el uso de Pipeline",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál es la principal ventaja metodológica de poner el preprocesamiento dentro de un Pipeline evaluado con cross_val_score?",
+   "options": [
+    {
+     "t": "El modelo final obtiene siempre una métrica más alta que antes",
+     "ok": false,
+     "why": "No garantiza mejores métricas; da métricas honestas."
+    },
+    {
+     "t": "Cada partición ajusta el preprocesamiento solo con su entrenamiento",
+     "ok": true,
+     "why": "Se evita que la validación influya en los parámetros aprendidos."
+    },
+    {
+     "t": "La validación cruzada deja de necesitar particiones separadas",
+     "ok": false,
+     "why": "Sigue particionando los datos."
+    },
+    {
+     "t": "El preprocesamiento se ajusta una sola vez con todas las filas",
+     "ok": false,
+     "why": "Eso es justamente la fuga que se evita."
+    }
+   ],
+   "concept": "El pipeline completo se clona y ajusta en cada partición.",
+   "pitfall": "Escalar fuera y validar después.",
+   "sec": 60,
+   "refs": [
+    "compose",
+    "pitfalls"
+   ],
+   "tags": [
+    "pipeline",
+    "cv"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "sklearn-005",
+   "sub": "ColumnTransformer",
+   "comp": "Predecir la forma de salida",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\ndf = pd.DataFrame({\"edad\": [30, 40, 50], \"region\": [\"RM\", \"V\", \"VIII\"], \"id\": [1, 2, 3]})\nct = ColumnTransformer([\n    (\"num\", StandardScaler(), [\"edad\"]),\n    (\"cat\", OneHotEncoder(), [\"region\"]),\n])\nprint(ct.fit_transform(df).shape)"
+   },
+   "options": [
+    {
+     "t": "(3, 3)",
+     "ok": false,
+     "why": "Faltaría la columna numérica o una categoría."
+    },
+    {
+     "t": "(3, 5)",
+     "ok": false,
+     "why": "Sería así con remainder='passthrough', que conserva 'id'."
+    },
+    {
+     "t": "(3, 2)",
+     "ok": false,
+     "why": "OneHotEncoder genera una columna por categoría, no una sola."
+    },
+    {
+     "t": "(3, 4)",
+     "ok": true,
+     "why": "Una columna escalada más tres indicadoras; 'id' se descarta porque remainder='drop' por defecto."
+    }
+   ],
+   "concept": "ColumnTransformer descarta por defecto las columnas no mencionadas.",
+   "pitfall": "Perder columnas sin darse cuenta.",
+   "sec": 75,
+   "refs": [
+    "compose",
+    "ohe"
+   ],
+   "tags": [
+    "columntransformer"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-006",
+   "sub": "ColumnTransformer",
+   "comp": "Manejar categorías nuevas",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.preprocessing import OneHotEncoder\nenc = OneHotEncoder(handle_unknown=\"ignore\", sparse_output=False)\nenc.fit([[\"RM\"], [\"V\"]])\nprint(enc.transform([[\"XV\"]]).tolist())"
+   },
+   "options": [
+    {
+     "t": "[[0.0, 0.0, 1.0]]",
+     "ok": false,
+     "why": "No se crean columnas nuevas al transformar."
+    },
+    {
+     "t": "[[nan, nan]]",
+     "ok": false,
+     "why": "No se rellena con valores faltantes."
+    },
+    {
+     "t": "[[0.0, 0.0]]",
+     "ok": true,
+     "why": "Con handle_unknown='ignore', una categoría no vista queda con todas las indicadoras en cero."
+    },
+    {
+     "t": "Un ValueError por categoría desconocida",
+     "ok": false,
+     "why": "Ese es el comportamiento por defecto, handle_unknown='error'."
+    }
+   ],
+   "concept": "El número de columnas queda fijado en fit.",
+   "pitfall": "Descubrir categorías nuevas recién en producción.",
+   "sec": 45,
+   "refs": [
+    "ohe"
+   ],
+   "tags": [
+    "onehot"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-007",
+   "sub": "Escaladores",
+   "comp": "Elegir transformación numérica",
+   "level": 2,
+   "type": "match",
+   "stem": "Asocia cada escalador con su comportamiento.",
+   "pairs": [
+    [
+     "StandardScaler",
+     "Resta la media y divide por la desviación estándar"
+    ],
+    [
+     "MinMaxScaler",
+     "Lleva cada variable a un rango, por defecto de 0 a 1"
+    ],
+    [
+     "RobustScaler",
+     "Usa la mediana y el rango intercuartil"
+    ],
+    [
+     "Normalizer",
+     "Reescala cada fila para que tenga norma unitaria"
+    ]
+   ],
+   "why": "Los tres primeros operan por columna; Normalizer opera por fila.",
+   "concept": "La elección depende de atípicos y del algoritmo.",
+   "pitfall": "Confundir Normalizer con una normalización de columnas.",
+   "sec": 60,
+   "refs": [
+    "prep"
+   ],
+   "tags": [
+    "escaladores"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "sklearn-008",
+   "sub": "Escaladores",
+   "comp": "Calcular MinMax fuera de rango",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué valor imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.preprocessing import MinMaxScaler\nsc = MinMaxScaler().fit([[10], [20]])\nprint(sc.transform([[25]])[0, 0])"
+   },
+   "answer": 1.5,
+   "tol": 0.001,
+   "why": "(25 - 10) / (20 - 10) = 1,5. El rango se aprendió en fit y por defecto no se recorta.",
+   "concept": "MinMaxScaler aplica el mínimo y máximo del entrenamiento.",
+   "pitfall": "Suponer que la salida siempre queda entre 0 y 1.",
+   "sec": 45,
+   "refs": [
+    "prep"
+   ],
+   "tags": [
+    "minmax"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-009",
+   "sub": "Escaladores",
+   "comp": "Imputar con la mediana",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\nfrom sklearn.impute import SimpleImputer\nimp = SimpleImputer(strategy=\"median\")\nprint(imp.fit_transform([[1], [2], [np.nan], [100]]).ravel().tolist())"
+   },
+   "options": [
+    {
+     "t": "[1.0, 2.0, 2.0, 100.0]",
+     "ok": true,
+     "why": "La mediana de 1, 2 y 100 es 2."
+    },
+    {
+     "t": "[1.0, 2.0, 34.333333333333336, 100.0]",
+     "ok": false,
+     "why": "Ese sería el resultado con strategy='mean'."
+    },
+    {
+     "t": "[1.0, 2.0, 0.0, 100.0]",
+     "ok": false,
+     "why": "No se rellena con cero."
+    },
+    {
+     "t": "[1.0, 2.0, 100.0]",
+     "ok": false,
+     "why": "Imputar no elimina filas."
+    }
+   ],
+   "concept": "La mediana es robusta a valores extremos.",
+   "pitfall": "Imputar con la media en variables muy asimétricas sin revisarlo.",
+   "sec": 35,
+   "refs": [
+    "impute"
+   ],
+   "tags": [
+    "imputacion"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-010",
+   "sub": "Búsqueda",
+   "comp": "Escribir la grilla de un pipeline",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué valor de param_grid permite buscar el parámetro C del clasificador?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import GridSearchCV\npipe = Pipeline([(\"sc\", StandardScaler()), (\"clf\", LogisticRegression())])\ngrid = GridSearchCV(pipe, param_grid=____, cv=5)"
+   },
+   "options": [
+    {
+     "t": "{\"LogisticRegression__C\": [0.1, 1]}",
+     "ok": false,
+     "why": "Se usa el nombre del paso, que aquí es 'clf'."
+    },
+    {
+     "t": "{\"clf.C\": [0.1, 1]}",
+     "ok": false,
+     "why": "El separador no es el punto."
+    },
+    {
+     "t": "{\"C\": [0.1, 1]}",
+     "ok": false,
+     "why": "El Pipeline no tiene un parámetro C propio."
+    },
+    {
+     "t": "{\"clf__C\": [0.1, 1]}",
+     "ok": true,
+     "why": "La sintaxis es nombre_del_paso, doble guion bajo y parámetro."
+    }
+   ],
+   "concept": "Los parámetros anidados se direccionan con doble guion bajo.",
+   "pitfall": "Usar un solo guion bajo.",
+   "sec": 45,
+   "refs": [
+    "grid",
+    "compose"
+   ],
+   "tags": [
+    "gridsearch"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-011",
+   "sub": "Búsqueda",
+   "comp": "Contar ajustes de una búsqueda",
+   "level": 2,
+   "type": "numeric",
+   "stem": "GridSearchCV recibe C con 4 valores y class_weight con 2, con cv=5 y refit=True. ¿Cuántas veces se ajusta el estimador en total?",
+   "answer": 41,
+   "tol": 0,
+   "why": "4 × 2 = 8 combinaciones; 8 × 5 = 40 ajustes, más 1 reajuste final con todos los datos.",
+   "concept": "El costo crece con el producto de las grillas y las particiones.",
+   "pitfall": "Olvidar el reajuste final.",
+   "sec": 45,
+   "refs": [
+    "grid"
+   ],
+   "tags": [
+    "gridsearch",
+    "costo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "sklearn-012",
+   "sub": "Búsqueda",
+   "comp": "Preferir búsqueda aleatoria",
+   "level": 3,
+   "type": "single",
+   "stem": "Tienes seis hiperparámetros continuos y presupuesto para unos 50 ajustes por partición. ¿Qué herramienta es más adecuada?",
+   "options": [
+    {
+     "t": "cross_val_score, que optimiza los parámetros por sí solo",
+     "ok": false,
+     "why": "Solo evalúa una configuración."
+    },
+    {
+     "t": "GridSearchCV con diez valores para cada parámetro",
+     "ok": false,
+     "why": "Serían un millón de combinaciones."
+    },
+    {
+     "t": "RandomizedSearchCV con distribuciones y n_iter=50",
+     "ok": true,
+     "why": "Permite fijar el presupuesto y explorar muchos valores distintos."
+    },
+    {
+     "t": "train_test_split repetido con distintas semillas",
+     "ok": false,
+     "why": "No busca hiperparámetros."
+    }
+   ],
+   "concept": "La búsqueda aleatoria muestrea n_iter combinaciones.",
+   "pitfall": "Ampliar una grilla sin calcular su costo.",
+   "sec": 60,
+   "refs": [
+    "grid"
+   ],
+   "tags": [
+    "randomizedsearch"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "sklearn-013",
+   "sub": "Métricas",
+   "comp": "Leer confusion_matrix",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.metrics import confusion_matrix\ny_true = [0, 0, 0, 1, 1, 1, 1]\ny_pred = [0, 1, 0, 1, 1, 0, 1]\nprint(confusion_matrix(y_true, y_pred).tolist())"
+   },
+   "options": [
+    {
+     "t": "[[2, 3], [1, 1]]",
+     "ok": false,
+     "why": "Intercambia posiciones de VP y FP."
+    },
+    {
+     "t": "[[3, 2], [1, 1]]",
+     "ok": false,
+     "why": "No corresponde a los conteos de este ejemplo."
+    },
+    {
+     "t": "[[2, 1], [1, 3]]",
+     "ok": true,
+     "why": "Filas reales y columnas predichas: VN=2, FP=1, FN=1, VP=3."
+    },
+    {
+     "t": "[[3, 1], [1, 2]]",
+     "ok": false,
+     "why": "Invierte el orden de las clases; la primera fila es la clase 0."
+    }
+   ],
+   "concept": "Para binario, ravel() entrega tn, fp, fn, tp.",
+   "pitfall": "Suponer que la primera celda son los verdaderos positivos.",
+   "sec": 60,
+   "refs": [
+    "cm"
+   ],
+   "tags": [
+    "confusion"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-014",
+   "sub": "Métricas",
+   "comp": "Calcular la precisión",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Un filtro de spam arroja esta confusion_matrix (filas = real, columnas = predicho; clase 1 = spam):\n[[930, 20],\n [ 15, 35]]\n¿Qué proporción de los correos marcados como spam lo era realmente? Responde entre 0 y 1 con tres decimales.",
+   "answer": 0.636,
+   "tol": 0.002,
+   "why": "Es la precisión: VP / (VP + FP) = 35 / (35 + 20) = 0,636.",
+   "concept": "Cada métrica usa denominadores distintos de la matriz.",
+   "pitfall": "Dividir por los 50 spam reales, que da el recall.",
+   "sec": 75,
+   "refs": [
+    "eval",
+    "cm"
+   ],
+   "tags": [
+    "metricas",
+    "confusion"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-015",
+   "sub": "Métricas",
+   "comp": "Calcular el recall",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Un tamizaje médico entrega VN = 700, FP = 180, FN = 12 y VP = 108. ¿Qué fracción de las personas enfermas logró detectar? Responde entre 0 y 1 con tres decimales.",
+   "answer": 0.9,
+   "tol": 0.002,
+   "why": "Es el recall: VP / (VP + FN) = 108 / 120 = 0,90.",
+   "concept": "Cada métrica usa denominadores distintos de la matriz.",
+   "pitfall": "Dividir por los positivos predichos (288), que da la precisión.",
+   "sec": 75,
+   "refs": [
+    "eval",
+    "cm"
+   ],
+   "tags": [
+    "metricas",
+    "confusion"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-016",
+   "sub": "Métricas",
+   "comp": "Calcular el F1",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Para la clase morosa un modelo tiene precisión 0,80 y recall 0,40. ¿Cuál es su F1? Responde entre 0 y 1 con tres decimales.",
+   "answer": 0.533,
+   "tol": 0.002,
+   "why": "F1 = 2 × 0,80 × 0,40 / (0,80 + 0,40) = 0,64 / 1,20 = 0,533.",
+   "concept": "Cada métrica usa denominadores distintos de la matriz.",
+   "pitfall": "Promediar de forma aritmética y responder 0,60.",
+   "sec": 75,
+   "refs": [
+    "eval",
+    "cm"
+   ],
+   "tags": [
+    "metricas",
+    "confusion"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-017",
+   "sub": "Métricas",
+   "comp": "Calcular la exactitud balanceada",
+   "level": 3,
+   "type": "numeric",
+   "stem": "ravel() de una matriz binaria devuelve tn=850, fp=50, fn=40, tp=60. Calcula la exactitud balanceada. Responde entre 0 y 1 con tres decimales.",
+   "answer": 0.772,
+   "tol": 0.002,
+   "why": "Recall clase 1 = 60/100 = 0,600; recall clase 0 = 850/900 = 0,944; promedio = 0,772.",
+   "concept": "Cada métrica usa denominadores distintos de la matriz.",
+   "pitfall": "Reportar la exactitud simple, 0,91.",
+   "sec": 75,
+   "refs": [
+    "eval",
+    "cm"
+   ],
+   "tags": [
+    "metricas",
+    "confusion"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-018",
+   "sub": "Métricas",
+   "comp": "Calcular ROC AUC por pares",
+   "level": 3,
+   "type": "numeric",
+   "stem": "¿Qué valor imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.metrics import roc_auc_score\ny = [0, 0, 1, 1]\nscore = [0.1, 0.4, 0.35, 0.8]\nprint(roc_auc_score(y, score))"
+   },
+   "answer": 0.75,
+   "tol": 0.001,
+   "why": "De los 4 pares (positivo, negativo), el positivo puntúa más alto en 3: 0,35>0,1; 0,8>0,1; 0,8>0,4; falla 0,35 frente a 0,4.",
+   "concept": "ROC AUC es la probabilidad de ordenar un positivo sobre un negativo.",
+   "pitfall": "Calcular una exactitud con umbral 0,5.",
+   "sec": 75,
+   "refs": [
+    "eval"
+   ],
+   "tags": [
+    "auc"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-019",
+   "sub": "Métricas",
+   "comp": "Pasar puntajes a ROC AUC",
+   "level": 3,
+   "type": "single",
+   "stem": "Con un clasificador binario ajustado, ¿qué entrada conviene entregar como segundo argumento a roc_auc_score?",
+   "options": [
+    {
+     "t": "clf.score(X, y)",
+     "ok": false,
+     "why": "Devuelve un solo número, la exactitud."
+    },
+    {
+     "t": "clf.predict(X)",
+     "ok": false,
+     "why": "Con etiquetas 0/1 la curva se reduce a un solo umbral."
+    },
+    {
+     "t": "clf.predict_proba(X)[:, 1]",
+     "ok": true,
+     "why": "El AUC necesita puntajes continuos de la clase positiva."
+    },
+    {
+     "t": "clf.predict_proba(X)[:, 0]",
+     "ok": false,
+     "why": "Es la probabilidad de la clase negativa y el AUC queda invertido."
+    }
+   ],
+   "concept": "predict_proba sigue el orden de clf.classes_.",
+   "pitfall": "Pasar predicciones duras al AUC.",
+   "sec": 60,
+   "refs": [
+    "eval"
+   ],
+   "tags": [
+    "auc",
+    "predict_proba"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "sklearn-020",
+   "sub": "Métricas",
+   "comp": "Comparar MAE y RMSE",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.metrics import mean_absolute_error, root_mean_squared_error\ny = [10, 10, 10, 10]\np = [10, 10, 10, 18]\nprint(mean_absolute_error(y, p), root_mean_squared_error(y, p))"
+   },
+   "options": [
+    {
+     "t": "2.0 16.0",
+     "ok": false,
+     "why": "16 es el error cuadrático medio, sin raíz."
+    },
+    {
+     "t": "4.0 2.0",
+     "ok": false,
+     "why": "Invierte las métricas."
+    },
+    {
+     "t": "2.0 4.0",
+     "ok": true,
+     "why": "MAE = 8/4 = 2; RMSE = raíz de 64/4 = 4."
+    },
+    {
+     "t": "8.0 8.0",
+     "ok": false,
+     "why": "No promedia sobre las cuatro observaciones."
+    }
+   ],
+   "concept": "RMSE penaliza más los errores grandes.",
+   "pitfall": "Comparar un MAE de un modelo con un RMSE de otro.",
+   "sec": 45,
+   "refs": [
+    "eval"
+   ],
+   "tags": [
+    "mae",
+    "rmse"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-021",
+   "sub": "Búsqueda",
+   "comp": "Interpretar scoring negativo",
+   "level": 2,
+   "type": "single",
+   "stem": "Al usar cross_val_score con scoring='neg_mean_absolute_error' obtienes valores como -12,3. ¿Por qué son negativos?",
+   "options": [
+    {
+     "t": "El modelo es peor que predecir siempre el promedio",
+     "ok": false,
+     "why": "Eso se vería con un R² negativo."
+    },
+    {
+     "t": "La convención es que un puntaje mayor siempre es mejor",
+     "ok": true,
+     "why": "Por eso los errores se devuelven con signo cambiado."
+    },
+    {
+     "t": "El modelo está prediciendo valores menores que cero",
+     "ok": false,
+     "why": "El signo no refleja el signo de las predicciones."
+    },
+    {
+     "t": "El error se calculó restando el entrenamiento a la prueba",
+     "ok": false,
+     "why": "No se restan particiones."
+    }
+   ],
+   "concept": "Los scorers maximizan; las pérdidas se niegan.",
+   "pitfall": "Elegir el valor más negativo creyendo que es el mejor.",
+   "sec": 35,
+   "refs": [
+    "eval"
+   ],
+   "tags": [
+    "scoring"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "sklearn-022",
+   "sub": "Métricas",
+   "comp": "Establecer una línea base",
+   "level": 1,
+   "type": "numeric",
+   "stem": "¿Qué valor imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.dummy import DummyClassifier\nX = [[0]] * 10\ny = [0] * 9 + [1]\nm = DummyClassifier(strategy=\"most_frequent\").fit(X, y)\nprint(m.score(X, y))"
+   },
+   "answer": 0.9,
+   "tol": 0.001,
+   "why": "Predice siempre la clase 0, que es 9 de 10 casos; score en clasificación es exactitud.",
+   "concept": "DummyClassifier da una referencia mínima.",
+   "pitfall": "Celebrar 90 % sin comparar con la línea base.",
+   "sec": 35,
+   "refs": [
+    "eval"
+   ],
+   "tags": [
+    "dummy",
+    "baseline"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-023",
+   "sub": "API",
+   "comp": "Ponderar clases",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué hace class_weight='balanced' en un clasificador como LogisticRegression?",
+   "options": [
+    {
+     "t": "Pondera cada clase de forma inversa a su frecuencia",
+     "ok": true,
+     "why": "Los errores en la clase rara pesan más durante el ajuste."
+    },
+    {
+     "t": "Genera filas sintéticas hasta igualar las clases",
+     "ok": false,
+     "why": "No crea datos."
+    },
+    {
+     "t": "Elimina filas de la clase mayoritaria al azar",
+     "ok": false,
+     "why": "No elimina datos."
+    },
+    {
+     "t": "Cambia el umbral de predict al valor de la prevalencia",
+     "ok": false,
+     "why": "Modifica la función de pérdida, no el umbral."
+    }
+   ],
+   "concept": "El peso es n_muestras / (n_clases × conteo de la clase).",
+   "pitfall": "Asumir que las probabilidades siguen igual de calibradas.",
+   "sec": 60,
+   "refs": [
+    "logreg"
+   ],
+   "tags": [
+    "desbalance",
+    "class_weight"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "sklearn-024",
+   "sub": "API",
+   "comp": "Conocer la regularización por defecto",
+   "level": 2,
+   "type": "tf",
+   "stem": "En LogisticRegression de scikit-learn, un valor de C más pequeño implica una regularización más fuerte.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": true,
+     "why": "C es el inverso de la fuerza de regularización."
+    },
+    {
+     "t": "Falso",
+     "ok": false,
+     "why": "La documentación define C como el inverso de la fuerza de regularización."
+    }
+   ],
+   "concept": "Además, el modelo regulariza por defecto.",
+   "pitfall": "Interpretar C igual que alpha de Ridge.",
+   "sec": 30,
+   "refs": [
+    "logreg"
+   ],
+   "tags": [
+    "regularizacion"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "sklearn-025",
+   "sub": "Pipeline",
+   "comp": "Ordenar un flujo con scikit-learn",
+   "level": 2,
+   "type": "order",
+   "stem": "Ordena los pasos de un flujo sin fuga de datos.",
+   "items": [
+    "Separar entrenamiento y prueba con train_test_split",
+    "Revisar las columnas solo del entrenamiento y armar con ellas el Pipeline",
+    "Buscar hiperparámetros con GridSearchCV sobre el entrenamiento",
+    "Evaluar el mejor estimador en la prueba",
+    "Guardar para producción el pipeline ya aprobado en la prueba"
+   ],
+   "why": "Se separa antes de inspeccionar o aprender de los datos, se arma el pipeline según el entrenamiento, se busca, se evalúa una vez y se persiste el pipeline completo ya aprobado.",
+   "concept": "El preprocesamiento es parte del modelo.",
+   "pitfall": "Guardar el estimador sin sus transformadores.",
+   "sec": 60,
+   "refs": [
+    "pitfalls",
+    "persist"
+   ],
+   "tags": [
+    "flujo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "sklearn-026",
+   "sub": "API",
+   "comp": "Persistir modelos con cuidado",
+   "level": 3,
+   "type": "single",
+   "stem": "Un colega te envía un modelo .joblib desde un origen que no puedes verificar. ¿Qué corresponde hacer?",
+   "options": [
+    {
+     "t": "Cargarlo, porque joblib solo guarda números y matrices",
+     "ok": false,
+     "why": "Puede contener objetos que ejecutan código."
+    },
+    {
+     "t": "Cambiarle la extensión a .pkl para que se abra en modo seguro",
+     "ok": false,
+     "why": "La extensión no cambia el riesgo."
+    },
+    {
+     "t": "No cargarlo: deserializarlo puede ejecutar código arbitrario",
+     "ok": true,
+     "why": "joblib se basa en pickle."
+    },
+    {
+     "t": "Cargarlo, porque scikit-learn valida el archivo al abrirlo",
+     "ok": false,
+     "why": "No hay tal validación de seguridad."
+    }
+   ],
+   "concept": "Solo se deserializan archivos de fuentes confiables.",
+   "pitfall": "Tratar un modelo serializado como un simple dato.",
+   "sec": 60,
+   "refs": [
+    "persist"
+   ],
+   "tags": [
+    "seguridad",
+    "joblib"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "sklearn-027",
+   "sub": "Validación",
+   "comp": "Contar particiones temporales",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.model_selection import TimeSeriesSplit\nfor train, test in TimeSeriesSplit(n_splits=3).split(range(8)):\n    print(len(train), len(test), end=\"; \")"
+   },
+   "options": [
+    {
+     "t": "0 2; 2 2; 4 2;",
+     "ok": false,
+     "why": "El primer entrenamiento no queda vacío."
+    },
+    {
+     "t": "2 6; 4 4; 6 2;",
+     "ok": false,
+     "why": "La prueba mantiene tamaño constante."
+    },
+    {
+     "t": "2 2; 4 2; 6 2;",
+     "ok": true,
+     "why": "Cada partición entrena con el pasado y prueba con el bloque siguiente, de tamaño 8 // 4 = 2."
+    },
+    {
+     "t": "6 2; 6 2; 6 2;",
+     "ok": false,
+     "why": "El entrenamiento crece en cada partición."
+    }
+   ],
+   "concept": "TimeSeriesSplit no baraja y amplía el entrenamiento.",
+   "pitfall": "Usar KFold en datos ordenados en el tiempo.",
+   "sec": 60,
+   "refs": [
+    "cv"
+   ],
+   "tags": [
+    "timeseries"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-028",
+   "sub": "Validación",
+   "comp": "Ver el efecto de no barajar",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.model_selection import KFold\ny = [0, 0, 0, 1, 1, 1]\nprint([[y[i] for i in test] for _, test in KFold(n_splits=2).split(y)])"
+   },
+   "options": [
+    {
+     "t": "[[1, 1, 1], [0, 0, 0]]",
+     "ok": false,
+     "why": "La primera prueba es el primer bloque."
+    },
+    {
+     "t": "[[0, 0, 0], [1, 1, 1]]",
+     "ok": true,
+     "why": "KFold corta bloques consecutivos si shuffle es False, el valor por defecto."
+    },
+    {
+     "t": "[[0, 1, 0], [1, 0, 1]]",
+     "ok": false,
+     "why": "Sin shuffle no se intercalan filas."
+    },
+    {
+     "t": "[[0, 0, 1], [0, 1, 1]]",
+     "ok": false,
+     "why": "KFold no estratifica."
+    }
+   ],
+   "concept": "El orden de las filas afecta las particiones.",
+   "pitfall": "Validar datos ordenados por clase.",
+   "sec": 60,
+   "refs": [
+    "cv"
+   ],
+   "tags": [
+    "kfold"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-029",
+   "sub": "Validación",
+   "comp": "Separar grupos",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.model_selection import GroupKFold\ng = [\"a\", \"a\", \"b\", \"b\", \"c\", \"c\"]\ncv = GroupKFold(n_splits=3)\nprint(any({g[i] for i in tr} & {g[i] for i in te} for tr, te in cv.split(g, groups=g)))"
+   },
+   "options": [
+    {
+     "t": "False",
+     "ok": true,
+     "why": "GroupKFold mantiene cada grupo completo en un lado, así que la intersección es vacía."
+    },
+    {
+     "t": "3",
+     "ok": false,
+     "why": "No cuenta particiones."
+    },
+    {
+     "t": "None",
+     "ok": false,
+     "why": "any devuelve un booleano."
+    },
+    {
+     "t": "True",
+     "ok": false,
+     "why": "Ningún grupo aparece en ambos lados."
+    }
+   ],
+   "concept": "groups se entrega a split, no al constructor.",
+   "pitfall": "Olvidar pasar groups.",
+   "sec": 60,
+   "refs": [
+    "cv"
+   ],
+   "tags": [
+    "groupkfold"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-030",
+   "sub": "Validación",
+   "comp": "Obtener varias métricas",
+   "level": 2,
+   "type": "single",
+   "stem": "Necesitas precisión y recall por partición, además del tiempo de ajuste, en una sola llamada. ¿Qué función usas?",
+   "options": [
+    {
+     "t": "cross_val_score",
+     "ok": false,
+     "why": "Admite una sola métrica por llamada."
+    },
+    {
+     "t": "cross_validate",
+     "ok": true,
+     "why": "Devuelve un diccionario con tiempos y cada métrica pedida en scoring."
+    },
+    {
+     "t": "train_test_split",
+     "ok": false,
+     "why": "Solo separa datos."
+    },
+    {
+     "t": "cross_val_predict",
+     "ok": false,
+     "why": "Devuelve predicciones, no puntajes por partición."
+    }
+   ],
+   "concept": "cross_validate admite múltiples métricas.",
+   "pitfall": "Repetir toda la validación una vez por métrica.",
+   "sec": 60,
+   "refs": [
+    "cv"
+   ],
+   "tags": [
+    "cross_validate"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "sklearn-031",
+   "sub": "Validación",
+   "comp": "Interpretar cross_val_predict",
+   "level": 3,
+   "type": "tf",
+   "stem": "La métrica calculada sobre la salida completa de cross_val_predict siempre equivale al promedio de las métricas por partición.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "Agrupar predicciones y promediar puntajes son cálculos distintos y pueden diferir."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "La documentación advierte que no es una forma apropiada de medir generalización."
+    }
+   ],
+   "concept": "cross_val_predict sirve para inspeccionar predicciones fuera de partición.",
+   "pitfall": "Reportarlo como si fuera cross_val_score.",
+   "sec": 60,
+   "refs": [
+    "cv"
+   ],
+   "tags": [
+    "cross_val_predict"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "sklearn-032",
+   "sub": "ColumnTransformer",
+   "comp": "Usar un selector por tipo",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\nfrom sklearn.compose import make_column_selector\ndf = pd.DataFrame({\"edad\": [30], \"sueldo\": [1.5], \"comuna\": [\"Maipu\"]})\nprint(make_column_selector(dtype_include=\"number\")(df))"
+   },
+   "options": [
+    {
+     "t": "['edad', 'sueldo']",
+     "ok": true,
+     "why": "El selector elige columnas según su tipo."
+    },
+    {
+     "t": "['edad', 'sueldo', 'comuna']",
+     "ok": false,
+     "why": "El filtro excluye texto."
+    },
+    {
+     "t": "['comuna']",
+     "ok": false,
+     "why": "Es la columna de texto."
+    },
+    {
+     "t": "['edad']",
+     "ok": false,
+     "why": "El entero y el decimal son numéricos."
+    }
+   ],
+   "concept": "Puede pasarse a ColumnTransformer en lugar de una lista fija.",
+   "pitfall": "Incluir como numéricos códigos que son categorías.",
+   "sec": 60,
+   "refs": [
+    "compose"
+   ],
+   "tags": [
+    "selector"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-033",
+   "sub": "ColumnTransformer",
+   "comp": "Conocer los nombres de salida",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\ndf = pd.DataFrame({\"a\": [1, 2], \"b\": [3, 4]})\nct = ColumnTransformer([(\"num\", StandardScaler(), [\"a\"])], remainder=\"passthrough\")\nct.fit(df)\nprint(list(ct.get_feature_names_out()))"
+   },
+   "options": [
+    {
+     "t": "['num__a', 'remainder__b']",
+     "ok": true,
+     "why": "Con verbose_feature_names_out por defecto, cada nombre lleva prefijo."
+    },
+    {
+     "t": "['standardscaler__a', 'b']",
+     "ok": false,
+     "why": "El prefijo es el nombre dado al transformador."
+    },
+    {
+     "t": "['a', 'b']",
+     "ok": false,
+     "why": "Por defecto se antepone el nombre del transformador."
+    },
+    {
+     "t": "['num__a']",
+     "ok": false,
+     "why": "passthrough conserva la columna b."
+    }
+   ],
+   "concept": "get_feature_names_out permite rastrear columnas.",
+   "pitfall": "Asignar coeficientes a columnas por su posición original.",
+   "sec": 60,
+   "refs": [
+    "compose"
+   ],
+   "tags": [
+    "feature-names"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-034",
+   "sub": "Preprocesamiento",
+   "comp": "Codificar con orden explícito",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.preprocessing import OrdinalEncoder\nenc = OrdinalEncoder(categories=[[\"baja\", \"media\", \"alta\"]])\nprint(enc.fit_transform([[\"alta\"], [\"baja\"]]).ravel().tolist())"
+   },
+   "options": [
+    {
+     "t": "[3.0, 1.0]",
+     "ok": false,
+     "why": "Los códigos parten en 0."
+    },
+    {
+     "t": "[2.0, 0.0]",
+     "ok": true,
+     "why": "Los códigos siguen el orden de categories."
+    },
+    {
+     "t": "[0.0, 1.0]",
+     "ok": false,
+     "why": "Ese sería el orden alfabético: alta, baja."
+    },
+    {
+     "t": "[1.0, 0.0]",
+     "ok": false,
+     "why": "Hay tres categorías declaradas."
+    }
+   ],
+   "concept": "Sin declararlo, el orden es el de los valores ordenados.",
+   "pitfall": "Dejar orden alfabético en variables ordinales.",
+   "sec": 60,
+   "refs": [
+    "prep"
+   ],
+   "tags": [
+    "ordinal"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-035",
+   "sub": "Preprocesamiento",
+   "comp": "Marcar valores faltantes",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\nfrom sklearn.impute import SimpleImputer\nX = [[1.0], [np.nan], [3.0]]\nprint(SimpleImputer(add_indicator=True).fit_transform(X).tolist())"
+   },
+   "options": [
+    {
+     "t": "[[1.0, 0.0], [0.0, 1.0], [3.0, 0.0]]",
+     "ok": false,
+     "why": "La estrategia por defecto es la media, 2."
+    },
+    {
+     "t": "[[1.0, 0.0], [2.0, 1.0], [3.0, 0.0]]",
+     "ok": true,
+     "why": "Se imputa la media y se añade un indicador de ausencia."
+    },
+    {
+     "t": "[[1.0, 1.0], [2.0, 0.0], [3.0, 1.0]]",
+     "ok": false,
+     "why": "El indicador vale 1 donde faltaba."
+    },
+    {
+     "t": "[[1.0, 0.0], [2.0, 0.0], [3.0, 0.0]]",
+     "ok": false,
+     "why": "La fila imputada queda marcada con 1."
+    }
+   ],
+   "concept": "Que un dato falte puede ser informativo.",
+   "pitfall": "Imputar y perder esa señal.",
+   "sec": 60,
+   "refs": [
+    "impute"
+   ],
+   "tags": [
+    "indicator"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-036",
+   "sub": "Preprocesamiento",
+   "comp": "Aplicar RobustScaler",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.preprocessing import RobustScaler\nX = [[1], [2], [3], [4], [100]]\nprint(RobustScaler().fit_transform(X).ravel().tolist())"
+   },
+   "options": [
+    {
+     "t": "[-2.0, -1.0, 0.0, 1.0, 97.0]",
+     "ok": false,
+     "why": "Falta dividir por el rango intercuartil, 2."
+    },
+    {
+     "t": "[0.0, 0.01, 0.02, 0.03, 1.0]",
+     "ok": false,
+     "why": "Eso se parece a un escalado min-max."
+    },
+    {
+     "t": "[-1.0, -0.5, 0.0, 0.5, 1.0]",
+     "ok": false,
+     "why": "No recorta el valor extremo."
+    },
+    {
+     "t": "[-1.0, -0.5, 0.0, 0.5, 48.5]",
+     "ok": true,
+     "why": "Mediana 3 y rango intercuartil 2: (x - 3) / 2."
+    }
+   ],
+   "concept": "El atípico no distorsiona centro ni escala, pero sigue presente.",
+   "pitfall": "Creer que RobustScaler elimina atípicos.",
+   "sec": 60,
+   "refs": [
+    "prep"
+   ],
+   "tags": [
+    "robust"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-037",
+   "sub": "Pipeline",
+   "comp": "Transformar el objetivo",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.compose import TransformedTargetRegressor\nfrom sklearn.linear_model import LinearRegression\nimport numpy as np\nX = [[0], [1], [2]]\ny = [1, 10, 100]\nm = TransformedTargetRegressor(LinearRegression(), func=np.log10, inverse_func=lambda v: 10 ** v)\nprint(round(float(m.fit(X, y).predict([[3]])[0])))"
+   },
+   "options": [
+    {
+     "t": "136",
+     "ok": false,
+     "why": "Sería el resultado de una recta sin transformar."
+    },
+    {
+     "t": "1000",
+     "ok": true,
+     "why": "En logaritmo la relación es exacta (0, 1, 2); en x = 3 vale 3 y se invierte a 1000."
+    },
+    {
+     "t": "100",
+     "ok": false,
+     "why": "El modelo extrapola un paso más."
+    },
+    {
+     "t": "3",
+     "ok": false,
+     "why": "La predicción se devuelve en la escala original."
+    }
+   ],
+   "concept": "El modelo ajusta el objetivo transformado y revierte al predecir.",
+   "pitfall": "Transformar y olvidar invertir las predicciones.",
+   "sec": 60,
+   "refs": [
+    "compose"
+   ],
+   "tags": [
+    "target"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-038",
+   "sub": "Búsqueda",
+   "comp": "Reemplazar un paso con set_params",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import Ridge\np = Pipeline([(\"sc\", StandardScaler()), (\"m\", Ridge())])\np.set_params(sc=\"passthrough\", m__alpha=5)\nprint(p.named_steps[\"sc\"], p.named_steps[\"m\"].alpha)"
+   },
+   "options": [
+    {
+     "t": "passthrough 1.0",
+     "ok": false,
+     "why": "alpha se actualizó a 5."
+    },
+    {
+     "t": "None 5",
+     "ok": false,
+     "why": "El valor guardado es la cadena passthrough."
+    },
+    {
+     "t": "StandardScaler() 5",
+     "ok": false,
+     "why": "El paso fue reemplazado."
+    },
+    {
+     "t": "passthrough 5",
+     "ok": true,
+     "why": "set_params puede sustituir un paso completo además de cambiar parámetros."
+    }
+   ],
+   "concept": "Una grilla puede probar con y sin escalado.",
+   "pitfall": "Escribir dos pipelines separados para comparar un paso.",
+   "sec": 60,
+   "refs": [
+    "compose",
+    "grid"
+   ],
+   "tags": [
+    "set_params"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-039",
+   "sub": "Búsqueda",
+   "comp": "Depurar ajustes fallidos",
+   "level": 3,
+   "type": "single",
+   "stem": "Una búsqueda termina, pero algunas combinaciones fallaron y aparecen con puntaje NaN. ¿Qué parámetro permite detenerse en el primer error?",
+   "options": [
+    {
+     "t": "refit=False",
+     "ok": false,
+     "why": "Solo omite el reajuste final."
+    },
+    {
+     "t": "return_train_score=True",
+     "ok": false,
+     "why": "Agrega puntajes de entrenamiento, no detiene la búsqueda."
+    },
+    {
+     "t": "n_jobs=-1",
+     "ok": false,
+     "why": "Paraleliza; no cambia el tratamiento de errores."
+    },
+    {
+     "t": "error_score=\"raise\"",
+     "ok": true,
+     "why": "Propaga la excepción en lugar de registrar NaN."
+    }
+   ],
+   "concept": "error_score controla qué pasa si un ajuste falla.",
+   "pitfall": "Elegir un ganador sin revisar cuántos ajustes fallaron.",
+   "sec": 60,
+   "refs": [
+    "grid"
+   ],
+   "tags": [
+    "error_score"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "sklearn-040",
+   "sub": "Búsqueda",
+   "comp": "Muestrear en escala logarítmica",
+   "level": 3,
+   "type": "single",
+   "stem": "Quieres explorar C entre 0,001 y 1000 en una búsqueda aleatoria, dando igual oportunidad a cada orden de magnitud. ¿Qué distribución usas?",
+   "options": [
+    {
+     "t": "scipy.stats.uniform(1e-3, 1e3)",
+     "ok": false,
+     "why": "Casi todas las muestras quedarían sobre 1."
+    },
+    {
+     "t": "scipy.stats.norm(1e-3, 1e3)",
+     "ok": false,
+     "why": "Puede generar valores negativos, inválidos para C."
+    },
+    {
+     "t": "scipy.stats.loguniform(1e-3, 1e3)",
+     "ok": true,
+     "why": "Muestrea uniformemente en el logaritmo."
+    },
+    {
+     "t": "scipy.stats.randint(1, 1000)",
+     "ok": false,
+     "why": "Excluye los valores menores que 1."
+    }
+   ],
+   "concept": "Los parámetros de regularización suelen explorarse en escala log.",
+   "pitfall": "Usar una uniforme sobre varios órdenes de magnitud.",
+   "sec": 60,
+   "refs": [
+    "grid"
+   ],
+   "tags": [
+    "loguniform"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "sklearn-041",
+   "sub": "Métricas",
+   "comp": "Aplicar un umbral propio",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué valor imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.metrics import precision_score\nproba = [0.10, 0.35, 0.40, 0.80]\ny = [0, 1, 0, 1]\npred = [int(p >= 0.3) for p in proba]\nprint(round(precision_score(y, pred), 3))"
+   },
+   "answer": 0.667,
+   "tol": 0.001,
+   "why": "Con umbral 0,3 se marcan 3 casos y 2 son positivos: 2/3.",
+   "concept": "Cambiar el umbral modifica precisión y recall.",
+   "pitfall": "Creer que predict_proba cambia al mover el umbral.",
+   "sec": 75,
+   "refs": [
+    "eval"
+   ],
+   "tags": [
+    "umbral"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-042",
+   "sub": "Métricas",
+   "comp": "Calcular F beta",
+   "level": 4,
+   "type": "numeric",
+   "stem": "¿Qué valor imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.metrics import fbeta_score\ny = [1, 1, 1, 1, 0, 0]\np = [1, 1, 0, 0, 0, 0]\nprint(round(fbeta_score(y, p, beta=2), 3))"
+   },
+   "answer": 0.556,
+   "tol": 0.001,
+   "why": "Precisión 1 y recall 0,5; F2 = 5 × 1 × 0,5 / (4 × 1 + 0,5) = 0,556.",
+   "concept": "Con beta mayor que 1 pesa más el recall.",
+   "pitfall": "Calcular F1 (0,667).",
+   "sec": 75,
+   "refs": [
+    "eval"
+   ],
+   "tags": [
+    "fbeta"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-043",
+   "sub": "Métricas",
+   "comp": "Promediar F1 multiclase",
+   "level": 3,
+   "type": "numeric",
+   "stem": "¿Qué valor imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.metrics import f1_score\ny = [0, 0, 0, 0, 1, 2]\np = [0, 0, 0, 0, 2, 1]\nprint(round(f1_score(y, p, average=\"macro\"), 3))"
+   },
+   "answer": 0.333,
+   "tol": 0.001,
+   "why": "F1 por clase: 1, 0 y 0. El promedio macro es 1/3.",
+   "concept": "macro pesa igual cada clase; micro pesa cada observación.",
+   "pitfall": "Responder la exactitud, 0,667.",
+   "sec": 75,
+   "refs": [
+    "eval"
+   ],
+   "tags": [
+    "macro"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-044",
+   "sub": "Métricas",
+   "comp": "Interpretar un R² negativo",
+   "level": 3,
+   "type": "numeric",
+   "stem": "¿Qué valor imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.metrics import r2_score\nprint(r2_score([1, 2, 3], [3, 2, 1]))"
+   },
+   "answer": -3,
+   "tol": 0.001,
+   "why": "Suma de errores al cuadrado 8; suma total 2; R² = 1 - 8/2 = -3.",
+   "concept": "R² es negativo si el modelo es peor que predecir la media.",
+   "pitfall": "Suponer que R² está siempre entre 0 y 1.",
+   "sec": 75,
+   "refs": [
+    "eval"
+   ],
+   "tags": [
+    "r2"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-045",
+   "sub": "Modelos",
+   "comp": "Predecir con vecinos",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué valor imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.neighbors import KNeighborsRegressor\nm = KNeighborsRegressor(n_neighbors=2).fit([[0], [10], [20]], [100, 200, 600])\nprint(m.predict([[12]])[0])"
+   },
+   "answer": 400,
+   "tol": 0.001,
+   "why": "Los dos vecinos de 12 son 10 y 20; con pesos uniformes, (200 + 600) / 2 = 400.",
+   "concept": "Por defecto cada vecino pesa igual.",
+   "pitfall": "Ponderar por distancia sin haberlo pedido.",
+   "sec": 75,
+   "refs": [
+    "neighbors"
+   ],
+   "tags": [
+    "knn"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-046",
+   "sub": "Modelos",
+   "comp": "Etiquetar ruido en DBSCAN",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.cluster import DBSCAN\nX = [[0], [0.1], [0.2], [5], [5.1], [5.2], [20]]\nprint(DBSCAN(eps=0.3, min_samples=3).fit_predict(X).tolist())"
+   },
+   "options": [
+    {
+     "t": "[0, 0, 0, 0, 0, 0, -1]",
+     "ok": false,
+     "why": "Los dos bloques están separados por más que eps."
+    },
+    {
+     "t": "[0, 0, 0, 1, 1, 1, -1]",
+     "ok": true,
+     "why": "El valor -1 identifica ruido."
+    },
+    {
+     "t": "[1, 1, 1, 2, 2, 2, 0]",
+     "ok": false,
+     "why": "Las etiquetas parten en 0 y el ruido es -1."
+    },
+    {
+     "t": "[0, 0, 0, 1, 1, 1, 2]",
+     "ok": false,
+     "why": "Un punto aislado no forma un grupo."
+    }
+   ],
+   "concept": "DBSCAN no obliga a asignar todos los puntos.",
+   "pitfall": "Tratar -1 como un segmento más.",
+   "sec": 60,
+   "refs": [
+    "cluster"
+   ],
+   "tags": [
+    "dbscan"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-047",
+   "sub": "Modelos",
+   "comp": "Interpretar IsolationForest",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.ensemble import IsolationForest\nX = [[i / 100] for i in range(100)] + [[50]]\nm = IsolationForest(random_state=0).fit(X)\nprint(m.predict([[50], [0.5]]).tolist())"
+   },
+   "options": [
+    {
+     "t": "[True, False]",
+     "ok": false,
+     "why": "predict devuelve enteros."
+    },
+    {
+     "t": "[1, -1]",
+     "ok": false,
+     "why": "La convención es la inversa."
+    },
+    {
+     "t": "[-1, 1]",
+     "ok": true,
+     "why": "-1 indica anomalía y 1 dato normal."
+    },
+    {
+     "t": "[1, 0]",
+     "ok": false,
+     "why": "No se usan ceros."
+    }
+   ],
+   "concept": "La convención difiere de la usual 0/1.",
+   "pitfall": "Contar los 1 como anomalías.",
+   "sec": 60,
+   "refs": [
+    "outlier"
+   ],
+   "tags": [
+    "isolation"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-048",
+   "sub": "Modelos",
+   "comp": "Leer la varianza explicada",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.decomposition import PCA\nX = [[1, 2], [2, 4], [3, 6], [4, 8]]\nprint(PCA().fit(X).explained_variance_ratio_.round(2).tolist())"
+   },
+   "options": [
+    {
+     "t": "[0.8, 0.2]",
+     "ok": false,
+     "why": "La segunda variable es exactamente el doble de la primera."
+    },
+    {
+     "t": "[0.5, 0.5]",
+     "ok": false,
+     "why": "Las variables son redundantes, no independientes."
+    },
+    {
+     "t": "[2.0, 0.0]",
+     "ok": false,
+     "why": "Son proporciones que suman 1."
+    },
+    {
+     "t": "[1.0, 0.0]",
+     "ok": true,
+     "why": "Los puntos están sobre una recta, así que una componente explica todo."
+    }
+   ],
+   "concept": "Variables colineales se comprimen sin pérdida.",
+   "pitfall": "Confundir la proporción con la varianza absoluta.",
+   "sec": 60,
+   "refs": [
+    "pca"
+   ],
+   "tags": [
+    "pca"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-049",
+   "sub": "Modelos",
+   "comp": "Observar la dispersión de Lasso",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from sklearn.linear_model import Lasso\nX = [[1, 1], [2, -1], [3, -1], [4, 1]]\ny = [2, 4, 6, 8]\nprint(Lasso(alpha=0.1).fit(X, y).coef_.round(2).tolist())"
+   },
+   "options": [
+    {
+     "t": "[2.0, 0.0]",
+     "ok": false,
+     "why": "La penalización encoge el coeficiente por debajo de 2."
+    },
+    {
+     "t": "[0.0, 1.92]",
+     "ok": false,
+     "why": "La relación está en la primera columna."
+    },
+    {
+     "t": "[1.0, 1.0]",
+     "ok": false,
+     "why": "La segunda columna no aporta a y."
+    },
+    {
+     "t": "[1.92, 0.0]",
+     "ok": true,
+     "why": "y es el doble de la primera columna; Lasso encoge ese coeficiente y deja en cero el irrelevante."
+    }
+   ],
+   "concept": "L1 combina encogimiento y selección.",
+   "pitfall": "Leer coeficientes de Lasso como estimaciones sin sesgo.",
+   "sec": 60,
+   "refs": [
+    "linear"
+   ],
+   "tags": [
+    "lasso"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sklearn-050",
+   "sub": "Modelos",
+   "comp": "Diagnosticar importancias engañosas",
+   "level": 4,
+   "type": "single",
+   "stem": "Un bosque asigna alta importancia por impureza a un identificador casi único. ¿Qué diagnóstico complementario conviene?",
+   "options": [
+    {
+     "t": "feature_importances_ en el entrenamiento",
+     "ok": false,
+     "why": "Es la medida que está sesgada."
+    },
+    {
+     "t": "permutation_importance en datos reservados",
+     "ok": true,
+     "why": "Mide cuánto cae el desempeño al desordenar cada variable."
+    },
+    {
+     "t": "explained_variance_ratio_ de un PCA previo",
+     "ok": false,
+     "why": "No mide aporte al objetivo."
+    },
+    {
+     "t": "Correlación de cada variable con el índice",
+     "ok": false,
+     "why": "No dice nada del modelo."
+    }
+   ],
+   "concept": "La importancia por impureza favorece variables con muchos valores.",
+   "pitfall": "Usarla para justificar variables sin más pruebas.",
+   "sec": 60,
+   "refs": [
+    "ensemble"
+   ],
+   "tags": [
+    "importance"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  }
+ ],
+ "mixed": [
+  "sklearn-001",
+  "sklearn-002",
+  "sklearn-003",
+  "sklearn-004",
+  "sklearn-005",
+  "sklearn-006",
+  "sklearn-007",
+  "sklearn-008",
+  "sklearn-009",
+  "sklearn-010",
+  "sklearn-011",
+  "sklearn-012",
+  "sklearn-013",
+  "sklearn-014",
+  "sklearn-015",
+  "sklearn-016",
+  "sklearn-017",
+  "sklearn-018",
+  "sklearn-019",
+  "sklearn-020",
+  "sklearn-021",
+  "sklearn-022",
+  "sklearn-023",
+  "sklearn-024",
+  "sklearn-025",
+  "sklearn-026",
+  "sklearn-027",
+  "sklearn-028",
+  "sklearn-029",
+  "sklearn-030",
+  "sklearn-031",
+  "sklearn-032",
+  "sklearn-033",
+  "sklearn-034",
+  "sklearn-035",
+  "sklearn-036",
+  "sklearn-037",
+  "sklearn-038",
+  "sklearn-039",
+  "sklearn-040",
+  "sklearn-041",
+  "sklearn-042",
+  "sklearn-043",
+  "sklearn-044",
+  "sklearn-045",
+  "sklearn-046",
+  "sklearn-047",
+  "sklearn-048",
+  "sklearn-049",
+  "sklearn-050"
+ ]
+}

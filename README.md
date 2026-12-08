@@ -1,26 +1,26 @@
 <div align="center">
 
-# Microsistemas
+# DevTools Learning Suite
 
 ### Developer Productivity Suite
 
-[![Build](https://img.shields.io/github/actions/workflow/status/vladimiracunadev-create/microsistemas/docker-publish.yml?branch=main&label=build&logo=github&logoColor=white)](https://github.com/vladimiracunadev-create/microsistemas/actions)
-[![Version](https://img.shields.io/github/v/tag/vladimiracunadev-create/microsistemas?label=version&color=0ea5e9)](https://github.com/vladimiracunadev-create/microsistemas/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/vladimiracunadev-create/devtools-learning-suite/docker-publish.yml?branch=main&label=build&logo=github&logoColor=white)](https://github.com/vladimiracunadev-create/devtools-learning-suite/actions)
+[![Version](https://img.shields.io/github/v/tag/vladimiracunadev-create/devtools-learning-suite?label=version&color=0ea5e9)](https://github.com/vladimiracunadev-create/devtools-learning-suite/releases)
 [![License](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
 [![PHP](https://img.shields.io/badge/PHP-patched%20branches-777BB4?logo=php&logoColor=white)](COMPATIBILITY.md)
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](docker-compose.yml)
 [![Security](https://img.shields.io/badge/security-hardened-brightgreen?logo=shieldsdotio&logoColor=white)](SECURITY.md)
 [![MCP](https://img.shields.io/badge/MCP-local-0ea5e9)](mcp/)
-[![Pages](https://img.shields.io/badge/GitHub%20Pages-live-181717?logo=github&logoColor=white)](https://vladimiracunadev-create.github.io/microsistemas/)
+[![Pages](https://img.shields.io/badge/GitHub%20Pages-live-181717?logo=github&logoColor=white)](https://vladimiracunadev-create.github.io/devtools-learning-suite/)
 
 <br>
 
-Suite modular de **13 herramientas web** para diagnostico, soporte, DevOps, aprendizaje y modernizacion PHP.<br>
+Suite modular de **14 herramientas web** para diagnostico, soporte, DevOps, aprendizaje y modernizacion PHP.<br>
 Unifica microapps, Hub CLI, Docker, PHP CLI y servidor MCP local en una sola base de codigo.
 
 <br>
 
-[Ver landing](https://vladimiracunadev-create.github.io/microsistemas/) &nbsp;·&nbsp;
+[Ver landing](https://vladimiracunadev-create.github.io/devtools-learning-suite/) &nbsp;·&nbsp;
 [Documentacion](docs/INSTALL.md) &nbsp;·&nbsp;
 [Seguridad](SECURITY.md) &nbsp;·&nbsp;
 [Contribuir](CONTRIBUTING.md)
@@ -35,7 +35,7 @@ Unifica microapps, Hub CLI, Docker, PHP CLI y servidor MCP local en una sola bas
 <tr>
 <td width="33%">
 
-**🧩 13 microapps**<br>
+**🧩 14 microapps**<br>
 Arquitectura, soporte, DevOps, aprendizaje y modernizacion PHP agrupadas por capa funcional.
 
 </td>
@@ -153,6 +153,7 @@ make help                      # Todos los comandos disponibles
 | [JsTools](apps/JsTools) | `Aprendizaje` | Utilidades JavaScript locales, sin CDN, con descarga y sandbox aislado |
 | [YmlGenerator](apps/YmlGenerator) | `Aprendizaje` | Generador visual de configuraciones YAML para Docker y Kubernetes |
 | [PythonEval3000](apps/PythonEval3000) | `Aprendizaje` | Evaluador y explorador de 3000 preguntas de Python y Data Science con modo quiz y explorador filtrable |
+| [Technical Assessment Trainer](apps/TechnicalAssessmentTrainer) | `Aprendizaje` | Preparacion y evaluacion profesional: simulaciones cronometradas, estudio, diagnostico y planes por convocatoria |
 
 ---
 
@@ -262,7 +263,7 @@ Pagina estatica en `landing/` publicada en GitHub Pages.
 | Entorno | URL |
 | :--- | :--- |
 | Local | `http://localhost:8080/landing/` |
-| GitHub Pages | [vladimiracunadev-create.github.io/microsistemas](https://vladimiracunadev-create.github.io/microsistemas/) |
+| GitHub Pages | [vladimiracunadev-create.github.io/devtools-learning-suite](https://vladimiracunadev-create.github.io/devtools-learning-suite/) |
 
 ---
 
@@ -278,7 +279,7 @@ Pagina estatica en `landing/` publicada en GitHub Pages.
 | [Catalogo de Sistemas](docs/SYSTEMS_CATALOG.md) | Detalles tecnicos de cada micro-app |
 | [Referencia de Archivos](docs/FILES_REFERENCE.md) | Explicacion de cada archivo del repositorio |
 | [Referencia de API](docs/API.md) | Como interactuar con el Core y extensiones |
-| [Skills / Playbooks](skills/integrar-microsistema/skill.md) | Flujos reutilizables para automatizar tareas |
+| [Skills / Playbooks](skills/integrar-microapp/skill.md) | Flujos reutilizables para automatizar tareas |
 | [Servidor MCP Local](mcp/README.md) | Configuracion del servidor de contexto para IA |
 | [Landing del Producto](docs/LANDING_PAGE.md) | Documentacion de la pagina de presentacion |
 | [Revision de CVE, diciembre 2026](docs/SECURITY_CVE_2026-12.md) | Estado vigente por tecnologia y riesgos pendientes |
@@ -300,6 +301,7 @@ Pagina estatica en `landing/` publicada en GitHub Pages.
 | [Requisitos del Sistema](docs/REQUIREMENTS.md) | Hardware, software y dependencias |
 | [Modos de Ejecucion](OPERATING-MODES.md) | Docker, PHP CLI, servidor administrado y Hub local |
 | [ADR-0002](docs/adr/0002-retirar-xampp.md) | Retiro de XAMPP y continuidad funcional |
+| [ADR-0003](docs/adr/0003-renombrar-el-proyecto.md) | Renombre a DevTools Learning Suite: alcance, consecuencias y lo que se conserva |
 | [Migracion a AWS ☁️](docs/AWS_MIGRATION.md) | Guia completa de despliegue en la nube AWS: 3 estrategias, costos, diagramas y paso a paso |
 | [Matriz de Compatibilidad](COMPATIBILITY.md) | Entornos y versiones soportadas |
 | [Manual de Operacion](RUNBOOK.md) | Diagnostico, arranque y recuperacion |
@@ -332,8 +334,8 @@ Archivos de gobernanza que definen la calidad profesional del repositorio:
 
 ## 🤝 Contribuir
 
-- **Reportar errores** — [plantilla de bug](https://github.com/vladimiracunadev-create/microsistemas/issues/new?template=bug_report.md)
-- **Sugerir funciones** — [plantilla de feature](https://github.com/vladimiracunadev-create/microsistemas/issues/new?template=feature_request.md)
+- **Reportar errores** — [plantilla de bug](https://github.com/vladimiracunadev-create/devtools-learning-suite/issues/new?template=bug_report.md)
+- **Sugerir funciones** — [plantilla de feature](https://github.com/vladimiracunadev-create/devtools-learning-suite/issues/new?template=feature_request.md)
 - **Resolver issues** — busca etiquetas `good first issue` o `help wanted`
 
 Los cambios en `main` requieren Pull Request con revision. El CI valida build,

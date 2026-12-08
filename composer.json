@@ -1,5 +1,5 @@
 {
-    "name": "vladimir/microsistemas",
+    "name": "vladimir/devtools-learning-suite",
     "description": "Suite modular de herramientas de productividad y gestión para desarrolladores.",
     "type": "project",
     "license": "MIT",
@@ -19,7 +19,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Microsistemas\\": "src/"
+            "DevToolsSuite\\": "src/"
         }
     },
     "config": {

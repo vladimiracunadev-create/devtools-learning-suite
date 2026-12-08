@@ -28,8 +28,8 @@ $rateLimitRemain = $rateLimitMax - (int)($_SESSION['rl_count'] ?? 0);
 
 require_once __DIR__ . '/../../vendor/autoload.php';
 
-use Microsistemas\Core\Database;
-use Microsistemas\Core\Config;
+use DevToolsSuite\Core\Database;
+use DevToolsSuite\Core\Config;
 
 // 1) OBTENER CONFIGURACIÓN INICIAL
 // --------------------------------------------------------------------------

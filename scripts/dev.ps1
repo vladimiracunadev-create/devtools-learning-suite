@@ -1,4 +1,4 @@
-# Script de Desarrollo Microsistemas (PowerShell)
+# Script de Desarrollo DevTools Learning Suite (PowerShell)
 
 param (
     [Parameter(Mandatory=$false)]

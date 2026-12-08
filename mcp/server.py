@@ -11,7 +11,7 @@ from mcp.resources import resource_map
 from mcp.tools import docs_tools, hub_tools, manifest_tools, skill_tools
 
 # Inicializar FastMCP Server
-mcp = FastMCP("Microsistemas Hub MCP", dependencies=["pydantic"])
+mcp = FastMCP("DevTools Learning Suite Hub MCP", dependencies=["pydantic"])
 
 # --- REGISTRO DE TOOLS ---
 # Hub Tools
@@ -40,7 +40,8 @@ mcp.resource("repo://catalog")(resource_map.get_resource_catalog)
 mcp.resource("repo://maintainers")(resource_map.get_resource_maintainers)
 mcp.resource("repo://api-reference")(resource_map.get_resource_api)
 mcp.resource("repo://apps/manifests")(resource_map.get_resource_manifests)
-mcp.resource("repo://skills/integrar-microsistema")(resource_map.get_resource_skill_integrar)
+mcp.resource("repo://apps/technical-assessment-trainer/catalog")(resource_map.get_resource_assessment_catalog)
+mcp.resource("repo://skills/integrar-microapp")(resource_map.get_resource_skill_integrar)
 
 
 # --- REGISTRO DE PROMPTS ESTÁTICOS ---

@@ -368,7 +368,7 @@ const COMMANDS = {
     const text = await readFile(fileURLToPath(import.meta.url), 'utf8');
     const block = text.split('/**')[1].split('*/')[0];
     out(block.replace(/^\s*\*\s?/gm, '').trim());
-    out('\nSystem Architect Studio — microsistema de la suite Microsistemas.');
+    out('\nSystem Architect Studio — microapp de DevTools Learning Suite.');
   }
 };
 

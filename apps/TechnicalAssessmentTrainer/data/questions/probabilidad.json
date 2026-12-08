@@ -1,0 +1,1651 @@
+{
+ "schemaVersion": 1,
+ "area": "probabilidad",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "openstax",
+   "title": "OpenStax: Introductory Statistics 2e",
+   "url": "https://openstax.org/details/books/introductory-statistics-2e"
+  },
+  {
+   "id": "openstax-calc",
+   "title": "OpenStax: Calculus Volume 1",
+   "url": "https://openstax.org/details/books/calculus-volume-1"
+  },
+  {
+   "id": "mml",
+   "title": "Mathematics for Machine Learning",
+   "url": "https://mml-book.github.io/"
+  },
+  {
+   "id": "skl-pre",
+   "title": "scikit-learn: Preprocessing data",
+   "url": "https://scikit-learn.org/stable/modules/preprocessing.html"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Probabilidad condicional",
+   "def": "Probabilidad de un evento sabiendo que otro ocurrió."
+  },
+  {
+   "term": "Teorema de Bayes",
+   "def": "Regla para invertir una probabilidad condicional usando la tasa base."
+  },
+  {
+   "term": "Esperanza",
+   "def": "Promedio ponderado de los resultados por sus probabilidades."
+  },
+  {
+   "term": "TCL",
+   "def": "La media de muchas observaciones independientes con varianza finita es aproximadamente normal."
+  },
+  {
+   "term": "Gradiente",
+   "def": "Vector de derivadas parciales que apunta hacia el mayor aumento."
+  },
+  {
+   "term": "Estandarización",
+   "def": "Transformación a media 0 y desviación 1."
+  }
+ ],
+ "questions": [
+  {
+   "id": "probabilidad-001",
+   "sub": "Reglas básicas",
+   "comp": "Aplicar la regla de la unión",
+   "level": 1,
+   "type": "numeric",
+   "stem": "P(A) = 0,5, P(B) = 0,4 y P(A y B) = 0,2. ¿Cuánto es P(A o B)?",
+   "answer": 0.7,
+   "tol": 0.001,
+   "why": "P(A o B) = P(A) + P(B) - P(A y B) = 0,5 + 0,4 - 0,2 = 0,7.",
+   "concept": "La intersección se resta para no contarla dos veces.",
+   "pitfall": "Sumar 0,9 sin restar la intersección.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "reglas básicas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-002",
+   "sub": "Reglas básicas",
+   "comp": "Usar el complemento con eventos independientes",
+   "level": 1,
+   "type": "single",
+   "stem": "Cada uno de 3 procesos independientes falla con probabilidad 0,1. ¿Cuál es la probabilidad de que falle al menos uno?",
+   "options": [
+    {
+     "t": "0,300",
+     "ok": false,
+     "why": "Suma las probabilidades sin descontar las coincidencias."
+    },
+    {
+     "t": "0,729",
+     "ok": false,
+     "why": "Es la probabilidad de que ninguno falle."
+    },
+    {
+     "t": "0,001",
+     "ok": false,
+     "why": "Es la probabilidad de que fallen los tres."
+    },
+    {
+     "t": "0,271",
+     "ok": true,
+     "why": "1 - 0,9^3 = 1 - 0,729 = 0,271."
+    }
+   ],
+   "concept": "Al menos uno es el complemento de ninguno.",
+   "pitfall": "Responder 0,3 sumando las probabilidades.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "reglas básicas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-003",
+   "sub": "Reglas básicas",
+   "comp": "Distinguir independencia de exclusión mutua",
+   "level": 2,
+   "type": "tf",
+   "stem": "Dos eventos mutuamente excluyentes con probabilidades positivas son además independientes.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "No lo son: si ocurre uno, la probabilidad del otro pasa a ser 0."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: P(A y B) = 0 pero P(A) x P(B) es mayor que 0."
+    }
+   ],
+   "concept": "Independencia significa P(A y B) = P(A) P(B).",
+   "pitfall": "Usar ambos términos como sinónimos.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "reglas básicas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "probabilidad-004",
+   "sub": "Condicional",
+   "comp": "Calcular una probabilidad condicional desde conteos",
+   "level": 1,
+   "type": "numeric",
+   "stem": "De 200 solicitudes, 120 son en línea y, de esas, 30 son rechazadas. ¿Cuál es la probabilidad de rechazo dado que la solicitud es en línea?",
+   "answer": 0.25,
+   "tol": 0.001,
+   "why": "P(rechazo | en línea) = 30 / 120 = 0,25.",
+   "concept": "Condicionar restringe el universo al evento conocido.",
+   "pitfall": "Dividir por las 200 solicitudes.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "condicional"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-005",
+   "sub": "Condicional",
+   "comp": "Calcular extracciones sin reemplazo",
+   "level": 2,
+   "type": "single",
+   "stem": "De una baraja de 52 cartas con 4 ases se sacan 2 sin reemplazo. ¿Cuál es la probabilidad de que ambas sean ases?",
+   "options": [
+    {
+     "t": "1/169",
+     "ok": false,
+     "why": "Es (4/52)^2, que supone reemplazo."
+    },
+    {
+     "t": "1/663",
+     "ok": false,
+     "why": "Usa un conteo incorrecto en la segunda extracción: (4/52) x (1/51)."
+    },
+    {
+     "t": "1/221",
+     "ok": true,
+     "why": "(4/52) x (3/51) = 12/2652 = 1/221."
+    },
+    {
+     "t": "2/13",
+     "ok": false,
+     "why": "Suma 4/52 dos veces."
+    }
+   ],
+   "concept": "Sin reemplazo las extracciones son dependientes.",
+   "pitfall": "Mantener el mismo denominador en la segunda extracción.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "condicional"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-006",
+   "sub": "Bayes",
+   "comp": "Calcular el valor predictivo positivo",
+   "level": 3,
+   "type": "single",
+   "stem": "Una condición afecta al 1% de la población. El test tiene sensibilidad 90% y especificidad 95%. Si da positivo, ¿cuál es la probabilidad de tener la condición? Responde como decimal con tres cifras.",
+   "options": [
+    {
+     "t": "0,950",
+     "ok": false,
+     "why": "Es la especificidad."
+    },
+    {
+     "t": "0,009",
+     "ok": false,
+     "why": "Es la probabilidad conjunta de tener la condición y dar positivo."
+    },
+    {
+     "t": "0,900",
+     "ok": false,
+     "why": "Es la sensibilidad, P(+|condición)."
+    },
+    {
+     "t": "0,154",
+     "ok": true,
+     "why": "P(C|+) = 0,01x0,90 / (0,01x0,90 + 0,99x0,05) = 0,009 / 0,0585 = 0,154."
+    }
+   ],
+   "concept": "Bayes combina la prevalencia con la sensibilidad y la tasa de falsos positivos.",
+   "pitfall": "Confundir sensibilidad con probabilidad de tener la condición.",
+   "sec": 90,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "bayes"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-007",
+   "sub": "Bayes",
+   "comp": "Identificar el origen más probable con Bayes",
+   "level": 3,
+   "type": "single",
+   "stem": "La planta A produce 60% de las piezas con 2% de defectos y la planta B 40% con 5%. Si una pieza es defectuosa, ¿cuál es la probabilidad de que venga de A?",
+   "options": [
+    {
+     "t": "0,625",
+     "ok": false,
+     "why": "Es la probabilidad de que venga de B."
+    },
+    {
+     "t": "0,375",
+     "ok": true,
+     "why": "0,6x0,02 / (0,6x0,02 + 0,4x0,05) = 0,012 / 0,032 = 0,375."
+    },
+    {
+     "t": "0,600",
+     "ok": false,
+     "why": "Es la proporción de producción de A, sin usar el dato del defecto."
+    },
+    {
+     "t": "0,012",
+     "ok": false,
+     "why": "Es la probabilidad conjunta de venir de A y ser defectuosa."
+    }
+   ],
+   "concept": "La probabilidad total del defecto es el denominador de Bayes.",
+   "pitfall": "Asumir que A es el origen probable porque produce más.",
+   "sec": 90,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "bayes"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-008",
+   "sub": "Bayes",
+   "comp": "Comprender el efecto de la tasa base",
+   "level": 2,
+   "type": "single",
+   "stem": "Un clasificador de fraude mantiene sensibilidad y especificidad, pero el fraude pasa de 5% a 0,1% de las transacciones. ¿Qué ocurre con la precisión de las alertas?",
+   "options": [
+    {
+     "t": "Se mantiene, porque la sensibilidad y la especificidad no cambiaron",
+     "ok": false,
+     "why": "La precisión depende además de la prevalencia."
+    },
+    {
+     "t": "Aumenta, porque quedan menos fraudes por detectar en el total",
+     "ok": false,
+     "why": "Menos fraudes implica menos verdaderos positivos entre las alertas."
+    },
+    {
+     "t": "Disminuye, porque aumentan los falsos positivos por cada fraude real",
+     "ok": true,
+     "why": "Con menos casos positivos, la proporción de alertas correctas cae."
+    },
+    {
+     "t": "Se vuelve igual a la especificidad que tiene el clasificador usado",
+     "ok": false,
+     "why": "Son probabilidades condicionadas a cosas distintas."
+    }
+   ],
+   "concept": "La precisión es P(fraude | alerta).",
+   "pitfall": "Evaluar un modelo sin considerar el desbalance de clases.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "bayes"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "probabilidad-009",
+   "sub": "Distribuciones",
+   "comp": "Calcular una probabilidad binomial",
+   "level": 2,
+   "type": "single",
+   "stem": "En 5 ensayos independientes con probabilidad de éxito 0,2, ¿cuál es la probabilidad de exactamente 2 éxitos?",
+   "options": [
+    {
+     "t": "0,020",
+     "ok": false,
+     "why": "Omite las combinaciones posibles."
+    },
+    {
+     "t": "0,400",
+     "ok": false,
+     "why": "Es la proporción 2/5, no una probabilidad binomial."
+    },
+    {
+     "t": "0,737",
+     "ok": false,
+     "why": "Es la probabilidad acumulada de a lo sumo 1 éxito, no la de exactamente 2."
+    },
+    {
+     "t": "0,205",
+     "ok": true,
+     "why": "C(5,2) x 0,2^2 x 0,8^3 = 10 x 0,04 x 0,512 = 0,2048."
+    }
+   ],
+   "concept": "La binomial cuenta éxitos en n ensayos independientes con p constante.",
+   "pitfall": "Olvidar el número de combinaciones.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "distribuciones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-010",
+   "sub": "Distribuciones",
+   "comp": "Elegir la distribución según el fenómeno",
+   "level": 2,
+   "type": "match",
+   "stem": "Relaciona cada situación con la distribución que habitualmente la modela.",
+   "pairs": [
+    [
+     "Éxitos en n ensayos independientes",
+     "Binomial"
+    ],
+    [
+     "Llamadas por hora a tasa constante e independientes",
+     "Poisson"
+    ],
+    [
+     "Tiempo entre llegadas de un proceso de Poisson",
+     "Exponencial"
+    ],
+    [
+     "Ensayos hasta el primer éxito",
+     "Geométrica"
+    ]
+   ],
+   "why": "Cada distribución responde a un mecanismo generador distinto.",
+   "concept": "El modelo se elige según qué se cuenta o mide.",
+   "pitfall": "Usar Poisson para tiempos continuos.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "distribuciones"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "probabilidad-011",
+   "sub": "Distribuciones",
+   "comp": "Calcular una probabilidad de Poisson",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Llegan en promedio 2 reclamos por día según un proceso de Poisson. ¿Cuál es la probabilidad de que un día no llegue ninguno?",
+   "answer": 0.135,
+   "tol": 0.002,
+   "why": "P(X=0) = e^(-2) x 2^0 / 0! = e^(-2) = 0,135.",
+   "concept": "En Poisson, P(X=k) = e^(-lambda) lambda^k / k!.",
+   "pitfall": "Responder 0 porque el promedio es 2.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "distribuciones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-012",
+   "sub": "Distribuciones",
+   "comp": "Aplicar la regla empírica normal",
+   "level": 1,
+   "type": "single",
+   "stem": "En una variable normal con media 100 y desviación 10, ¿qué proporción aproximada cae entre 80 y 120?",
+   "options": [
+    {
+     "t": "99,7%",
+     "ok": false,
+     "why": "Corresponde a tres desviaciones: de 70 a 130."
+    },
+    {
+     "t": "95%",
+     "ok": true,
+     "why": "El intervalo es la media más o menos dos desviaciones."
+    },
+    {
+     "t": "50%",
+     "ok": false,
+     "why": "No corresponde a dos desviaciones."
+    },
+    {
+     "t": "68%",
+     "ok": false,
+     "why": "Corresponde a una desviación: de 90 a 110."
+    }
+   ],
+   "concept": "Regla 68-95-99,7 para la distribución normal.",
+   "pitfall": "Aplicarla a distribuciones muy asimétricas.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "distribuciones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-013",
+   "sub": "Esperanza",
+   "comp": "Calcular la ganancia esperada",
+   "level": 1,
+   "type": "single",
+   "stem": "Un juego cuesta $800 y paga $5.000 con probabilidad 0,1 (en otro caso nada). ¿Cuál es la ganancia neta esperada en pesos?",
+   "options": [
+    {
+     "t": "-800",
+     "ok": false,
+     "why": "Es la ganancia neta cuando se pierde."
+    },
+    {
+     "t": "-300",
+     "ok": true,
+     "why": "0,1 x 5000 - 800 = 500 - 800 = -300."
+    },
+    {
+     "t": "4.200",
+     "ok": false,
+     "why": "Es la ganancia neta cuando se gana, no la esperada."
+    },
+    {
+     "t": "500",
+     "ok": false,
+     "why": "Es el premio esperado sin restar el costo."
+    }
+   ],
+   "concept": "La esperanza pondera cada resultado por su probabilidad.",
+   "pitfall": "Olvidar restar el costo.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "esperanza"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-014",
+   "sub": "Esperanza",
+   "comp": "Calcular la varianza de una variable discreta",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Cuál es la varianza del resultado de un dado justo de 6 caras?",
+   "answer": 2.917,
+   "tol": 0.005,
+   "why": "E[X] = 3,5 y E[X^2] = 91/6; Var = 91/6 - 12,25 = 35/12 = 2,917.",
+   "concept": "Var(X) = E[X^2] - (E[X])^2.",
+   "pitfall": "Dividir por n-1 en una distribución teórica.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "esperanza"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-015",
+   "sub": "Esperanza",
+   "comp": "Transformar linealmente la varianza",
+   "level": 2,
+   "type": "single",
+   "stem": "Var(X) = 4. ¿Cuánto es Var(3X + 7)?",
+   "options": [
+    {
+     "t": "12",
+     "ok": false,
+     "why": "Multiplica la varianza por 3 sin elevar al cuadrado."
+    },
+    {
+     "t": "19",
+     "ok": false,
+     "why": "Aplica la transformación como si fuera una media: 3x4+7."
+    },
+    {
+     "t": "36",
+     "ok": true,
+     "why": "Var(aX + b) = a^2 Var(X) = 9 x 4 = 36."
+    },
+    {
+     "t": "43",
+     "ok": false,
+     "why": "Suma la constante después de multiplicar por 9."
+    }
+   ],
+   "concept": "Sumar una constante no cambia la dispersión.",
+   "pitfall": "Calcular 3 x 4 + 7.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "esperanza"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-016",
+   "sub": "TCL",
+   "comp": "Enunciar el teorema central del límite",
+   "level": 2,
+   "type": "single",
+   "stem": "Se toman muestras aleatorias independientes y grandes de una población asimétrica con varianza finita. ¿Qué tiende a ser aproximadamente normal?",
+   "options": [
+    {
+     "t": "La distribución de los datos dentro de cada muestra",
+     "ok": false,
+     "why": "Una muestra grande se parece a la población, que es asimétrica."
+    },
+    {
+     "t": "La distribución muestral de la media",
+     "ok": true,
+     "why": "El teorema central del límite describe la media (o suma) estandarizada."
+    },
+    {
+     "t": "La distribución del valor máximo de cada muestra",
+     "ok": false,
+     "why": "Los máximos siguen otro comportamiento límite."
+    },
+    {
+     "t": "La distribución de la población original",
+     "ok": false,
+     "why": "La población no cambia por muestrearla."
+    }
+   ],
+   "concept": "La media muestral tiene desviación sigma / raíz(n) y forma casi normal con n grande.",
+   "pitfall": "Creer que con muchos datos la variable se vuelve normal.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "tcl"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "probabilidad-017",
+   "sub": "TCL",
+   "comp": "Usar la distribución de la media muestral",
+   "level": 3,
+   "type": "numeric",
+   "stem": "La población tiene media 100 y desviación 20. Con n = 100, ¿cuál es la probabilidad aproximada de que la media muestral supere 104? Responde como decimal.",
+   "answer": 0.023,
+   "tol": 0.001,
+   "why": "EE = 20/10 = 2; z = (104-100)/2 = 2; P(Z > 2) = 0,0228.",
+   "concept": "Por el TCL la media muestral es aproximadamente normal.",
+   "pitfall": "Usar la desviación 20 en vez del error estándar.",
+   "sec": 90,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "tcl"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-018",
+   "sub": "Álgebra lineal",
+   "comp": "Multiplicar una matriz por un vector",
+   "level": 1,
+   "type": "single",
+   "stem": "Sea A = [[1, 2], [3, 4]] y x = [5, 6] (columna). ¿Cuánto es A x?",
+   "options": [
+    {
+     "t": "[23, 34]",
+     "ok": false,
+     "why": "Corresponde a multiplicar por la traspuesta de A."
+    },
+    {
+     "t": "[15, 42]",
+     "ok": false,
+     "why": "Suma cada fila y la multiplica por un componente."
+    },
+    {
+     "t": "[5, 24]",
+     "ok": false,
+     "why": "Multiplica elemento a elemento la diagonal."
+    },
+    {
+     "t": "[17, 39]",
+     "ok": true,
+     "why": "1x5+2x6 = 17 y 3x5+4x6 = 39."
+    }
+   ],
+   "concept": "Cada componente del producto es el producto punto de una fila con el vector.",
+   "pitfall": "Multiplicar elemento a elemento.",
+   "sec": 40,
+   "refs": [
+    "mml"
+   ],
+   "tags": [
+    "álgebra lineal"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-019",
+   "sub": "Álgebra lineal",
+   "comp": "Verificar dimensiones de un producto",
+   "level": 2,
+   "type": "single",
+   "stem": "X es una matriz de 100 filas y 5 columnas. ¿Qué dimensión tiene el producto de la traspuesta de X por X?",
+   "options": [
+    {
+     "t": "5 x 100",
+     "ok": false,
+     "why": "Es la dimensión de la traspuesta de X."
+    },
+    {
+     "t": "5 x 5",
+     "ok": true,
+     "why": "(5 x 100) por (100 x 5) da una matriz 5 x 5."
+    },
+    {
+     "t": "100 x 100",
+     "ok": false,
+     "why": "Es la dimensión de X por su traspuesta."
+    },
+    {
+     "t": "100 x 5",
+     "ok": false,
+     "why": "Es la dimensión de X."
+    }
+   ],
+   "concept": "Un producto (m x n)(n x p) resulta m x p.",
+   "pitfall": "Invertir el orden de los factores.",
+   "sec": 60,
+   "refs": [
+    "mml"
+   ],
+   "tags": [
+    "álgebra lineal"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "probabilidad-020",
+   "sub": "Álgebra lineal",
+   "comp": "Detectar colinealidad con el determinante",
+   "level": 3,
+   "type": "tf",
+   "stem": "La matriz [[2, 4], [3, 6]] es invertible.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "No lo es: su determinante es 2x6 - 4x3 = 0."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: la segunda columna es el doble de la primera, por lo que es singular."
+    }
+   ],
+   "concept": "Una matriz cuadrada es invertible si y solo si su determinante es distinto de cero.",
+   "pitfall": "Ignorar columnas linealmente dependientes en los datos.",
+   "sec": 90,
+   "refs": [
+    "mml"
+   ],
+   "tags": [
+    "álgebra lineal"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-021",
+   "sub": "Derivadas",
+   "comp": "Evaluar la derivada de un polinomio",
+   "level": 1,
+   "type": "numeric",
+   "stem": "Para f(x) = 3x^2 - 4x + 1, ¿cuánto vale f'(2)?",
+   "answer": 8,
+   "tol": 0.001,
+   "why": "f'(x) = 6x - 4; f'(2) = 8.",
+   "concept": "La derivada mide la tasa de cambio instantánea.",
+   "pitfall": "Evaluar f(2) en vez de su derivada.",
+   "sec": 40,
+   "refs": [
+    "openstax-calc"
+   ],
+   "tags": [
+    "derivadas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-022",
+   "sub": "Gradiente",
+   "comp": "Ejecutar un paso de descenso del gradiente",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Se minimiza f(w) = (w - 3)^2 partiendo de w = 5 con tasa de aprendizaje 0,1. ¿Cuál es w después de un paso?",
+   "answer": 4.6,
+   "tol": 0.001,
+   "why": "f'(w) = 2(w - 3) = 4; w nuevo = 5 - 0,1 x 4 = 4,6.",
+   "concept": "El descenso del gradiente avanza en sentido contrario al gradiente.",
+   "pitfall": "Sumar el gradiente en vez de restarlo.",
+   "sec": 90,
+   "refs": [
+    "mml"
+   ],
+   "tags": [
+    "gradiente"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-023",
+   "sub": "Gradiente",
+   "comp": "Interpretar la tasa de aprendizaje",
+   "level": 2,
+   "type": "single",
+   "stem": "Al entrenar con descenso del gradiente, la función de pérdida oscila y crece en cada iteración. ¿Qué ajuste se prueba primero?",
+   "options": [
+    {
+     "t": "Aumentar la tasa de aprendizaje",
+     "ok": false,
+     "why": "Agrandaría los pasos y empeoraría la divergencia."
+    },
+    {
+     "t": "Reducir la tasa de aprendizaje",
+     "ok": true,
+     "why": "Pasos demasiado grandes sobrepasan el mínimo y pueden divergir."
+    },
+    {
+     "t": "Detener el cálculo del gradiente",
+     "ok": false,
+     "why": "Sin gradiente no hay actualización."
+    },
+    {
+     "t": "Cambiar el signo para subir por el gradiente",
+     "ok": false,
+     "why": "Subir por el gradiente aumenta la pérdida."
+    }
+   ],
+   "concept": "La tasa de aprendizaje controla el tamaño de cada actualización.",
+   "pitfall": "Agregar más iteraciones a un proceso que diverge.",
+   "sec": 60,
+   "refs": [
+    "mml"
+   ],
+   "tags": [
+    "gradiente"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "probabilidad-024",
+   "sub": "Normalización",
+   "comp": "Aplicar escalamiento min-max",
+   "level": 1,
+   "type": "numeric",
+   "stem": "Con los valores 10, 20 y 40, ¿qué valor toma 20 tras escalar min-max al rango [0, 1]?",
+   "answer": 0.333,
+   "tol": 0.001,
+   "why": "(20 - 10) / (40 - 10) = 10 / 30 = 0,333.",
+   "concept": "Min-max: (x - mín) / (máx - mín).",
+   "pitfall": "Dividir por el máximo sin restar el mínimo.",
+   "sec": 40,
+   "refs": [
+    "skl-pre"
+   ],
+   "tags": [
+    "normalización"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-025",
+   "sub": "Normalización",
+   "comp": "Evitar fuga de información al escalar",
+   "level": 3,
+   "type": "single",
+   "stem": "Se van a estandarizar variables antes de entrenar un modelo con conjuntos de entrenamiento y prueba. ¿Cuál es el procedimiento correcto?",
+   "options": [
+    {
+     "t": "Calcular media y desviación en la prueba y aplicarlas a ambos",
+     "ok": false,
+     "why": "Usa la prueba para ajustar la transformación."
+    },
+    {
+     "t": "Calcular media y desviación en entrenamiento y aplicarlas a ambos",
+     "ok": true,
+     "why": "La prueba no debe influir en los parámetros aprendidos."
+    },
+    {
+     "t": "Calcular parámetros propios por separado en cada uno de los conjuntos",
+     "ok": false,
+     "why": "Los conjuntos quedan en escalas distintas."
+    },
+    {
+     "t": "Calcular media y desviación con todos los datos antes de separar",
+     "ok": false,
+     "why": "Filtra información de la prueba hacia el entrenamiento."
+    }
+   ],
+   "concept": "La estandarización resta la media y divide por la desviación estándar.",
+   "pitfall": "Ajustar el preprocesamiento antes de dividir los datos.",
+   "sec": 90,
+   "refs": [
+    "skl-pre"
+   ],
+   "tags": [
+    "normalización"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "probabilidad-026",
+   "sub": "Gradiente",
+   "comp": "Calcular un gradiente en dos variables",
+   "level": 3,
+   "type": "single",
+   "stem": "Para f(x, y) = x^2 + 3xy, ¿cuál es el gradiente en el punto (1, 2)?",
+   "options": [
+    {
+     "t": "(3, 8)",
+     "ok": false,
+     "why": "Invierte el orden de las derivadas parciales."
+    },
+    {
+     "t": "(8, 3)",
+     "ok": true,
+     "why": "df/dx = 2x + 3y = 8 y df/dy = 3x = 3."
+    },
+    {
+     "t": "(8, 6)",
+     "ok": false,
+     "why": "La derivada respecto de y es 3x, que vale 3."
+    },
+    {
+     "t": "(2, 3)",
+     "ok": false,
+     "why": "Omite el término 3y en la derivada respecto de x."
+    }
+   ],
+   "concept": "El gradiente reúne las derivadas parciales en orden de las variables.",
+   "pitfall": "Tratar la otra variable como cero en lugar de constante.",
+   "sec": 90,
+   "refs": [
+    "mml"
+   ],
+   "tags": [
+    "gradiente"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-027",
+   "sub": "Conteo",
+   "comp": "Distinguir combinaciones de permutaciones",
+   "level": 1,
+   "type": "single",
+   "stem": "De 8 personas se eligen 3 para una comisión sin cargos diferenciados. ¿Cuántas comisiones posibles hay?",
+   "options": [
+    {
+     "t": "56",
+     "ok": true,
+     "why": "C(8,3) = 8!/(3! 5!) = 56; el orden no importa."
+    },
+    {
+     "t": "512",
+     "ok": false,
+     "why": "Supone que se puede repetir persona: 8 al cubo."
+    },
+    {
+     "t": "24",
+     "ok": false,
+     "why": "Multiplica 8 por 3."
+    },
+    {
+     "t": "336",
+     "ok": false,
+     "why": "Cuenta ordenaciones: 8 x 7 x 6."
+    }
+   ],
+   "concept": "En una combinación el orden no distingue selecciones.",
+   "pitfall": "Contar como distintas las mismas personas en otro orden.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "conteo"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-028",
+   "sub": "Conteo",
+   "comp": "Estimar la probabilidad de alguna coincidencia",
+   "level": 3,
+   "type": "single",
+   "stem": "Con 365 cumpleaños igualmente probables, en un grupo de 23 personas, ¿cuál es aproximadamente la probabilidad de que al menos dos coincidan?",
+   "options": [
+    {
+     "t": "Cerca de 23%",
+     "ok": false,
+     "why": "No corresponde al producto de probabilidades."
+    },
+    {
+     "t": "Cerca de 6%",
+     "ok": false,
+     "why": "Es 23/365, que no considera todos los pares."
+    },
+    {
+     "t": "Cerca de 51%",
+     "ok": true,
+     "why": "Se calcula 1 menos la probabilidad de que los 23 sean distintos."
+    },
+    {
+     "t": "Cerca de 94%",
+     "ok": false,
+     "why": "Un valor así requiere un grupo bastante mayor."
+    }
+   ],
+   "concept": "La cantidad de pares crece mucho más rápido que el número de personas.",
+   "pitfall": "Pensar solo en coincidir con una persona determinada.",
+   "sec": 90,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "conteo"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-029",
+   "sub": "Condicional",
+   "comp": "Condicionar sobre 'al menos uno'",
+   "level": 3,
+   "type": "single",
+   "stem": "Se lanzan dos monedas justas y se informa que al menos una salió cara. ¿Cuál es la probabilidad de que ambas sean cara?",
+   "options": [
+    {
+     "t": "1/4",
+     "ok": false,
+     "why": "Es la probabilidad sin la información."
+    },
+    {
+     "t": "1/3",
+     "ok": true,
+     "why": "Quedan tres casos equiprobables: CC, CS y SC."
+    },
+    {
+     "t": "1/2",
+     "ok": false,
+     "why": "Corresponde a saber que una moneda específica salió cara."
+    },
+    {
+     "t": "2/3",
+     "ok": false,
+     "why": "Es la probabilidad de que haya exactamente una cara."
+    }
+   ],
+   "concept": "La información reduce el espacio muestral.",
+   "pitfall": "Tratar 'al menos una' como 'la primera'.",
+   "sec": 90,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "condicional"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-030",
+   "sub": "Bayes",
+   "comp": "Actualizar con odds y razón de verosimilitud",
+   "level": 4,
+   "type": "numeric",
+   "stem": "La probabilidad previa de fraude es 0,20. Una señal es 6 veces más probable en fraude que en no fraude. ¿Cuál es la probabilidad posterior?",
+   "answer": 0.6,
+   "tol": 0.001,
+   "why": "Odds previos 0,2/0,8 = 0,25; por 6 = 1,5; probabilidad = 1,5/2,5 = 0,6.",
+   "concept": "Odds posteriores = odds previos por razón de verosimilitud.",
+   "pitfall": "Multiplicar directamente la probabilidad por 6.",
+   "sec": 120,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "bayes"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-031",
+   "sub": "Condicional",
+   "comp": "Verificar independencia con datos",
+   "level": 2,
+   "type": "single",
+   "stem": "P(A) = 0,3, P(B) = 0,5 y P(A y B) = 0,20. ¿Qué se concluye?",
+   "options": [
+    {
+     "t": "Son independientes",
+     "ok": false,
+     "why": "Requeriría una intersección de 0,15."
+    },
+    {
+     "t": "No son independientes",
+     "ok": true,
+     "why": "El producto es 0,15, distinto de la intersección 0,20."
+    },
+    {
+     "t": "Son mutuamente excluyentes",
+     "ok": false,
+     "why": "Su intersección no es cero."
+    },
+    {
+     "t": "A implica B",
+     "ok": false,
+     "why": "Requeriría P(A y B) = P(A) = 0,3."
+    }
+   ],
+   "concept": "A y B son independientes si P(A y B) = P(A) P(B).",
+   "pitfall": "Juzgar independencia por intuición.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "condicional"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-032",
+   "sub": "Distribuciones",
+   "comp": "Calcular con una distribución uniforme",
+   "level": 1,
+   "type": "numeric",
+   "stem": "El tiempo de espera es uniforme entre 5 y 45 minutos. ¿Cuál es la probabilidad de esperar menos de 20 minutos?",
+   "answer": 0.375,
+   "tol": 0.001,
+   "why": "(20 - 5) / (45 - 5) = 15/40 = 0,375.",
+   "concept": "En la uniforme la probabilidad es proporcional al largo del intervalo.",
+   "pitfall": "Dividir 20 por 45.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "distribuciones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-033",
+   "sub": "Distribuciones",
+   "comp": "Aplicar la falta de memoria exponencial",
+   "level": 4,
+   "type": "single",
+   "stem": "El tiempo hasta una falla es exponencial con media 10 horas. Un equipo ya lleva 10 horas sin fallar. ¿Cuál es la probabilidad de que dure al menos 5 horas más?",
+   "options": [
+    {
+     "t": "e^(-1,5)",
+     "ok": false,
+     "why": "Es la probabilidad de durar 15 horas desde el inicio."
+    },
+    {
+     "t": "e^(-1,0)",
+     "ok": false,
+     "why": "Es la probabilidad de durar las primeras 10 horas."
+    },
+    {
+     "t": "e^(-0,5)",
+     "ok": true,
+     "why": "La exponencial no tiene memoria: equivale a durar 5 horas desde cero."
+    },
+    {
+     "t": "1 - e^(-0,5)",
+     "ok": false,
+     "why": "Es la probabilidad de fallar antes de esas 5 horas."
+    }
+   ],
+   "concept": "P(T > s + t | T > s) = P(T > t) en la exponencial.",
+   "pitfall": "Pensar que el equipo está 'por fallar' en este modelo.",
+   "sec": 120,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "distribuciones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-034",
+   "sub": "Distribuciones",
+   "comp": "Usar un cuantil de la normal",
+   "level": 2,
+   "type": "numeric",
+   "stem": "La demanda es normal con media 500 y desviación 40. ¿Qué stock cubre la demanda con 95% de probabilidad? Usa z = 1,645.",
+   "answer": 565.8,
+   "tol": 0.1,
+   "why": "500 + 1,645 x 40 = 565,8.",
+   "concept": "El cuantil de una normal es media + z por desviación.",
+   "pitfall": "Usar z = 1,96, que corresponde a dos colas.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "distribuciones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-035",
+   "sub": "Esperanza",
+   "comp": "Combinar variabilidad de variables independientes",
+   "level": 3,
+   "type": "numeric",
+   "stem": "X e Y son independientes con desviaciones estándar 3 y 4. ¿Cuál es la desviación estándar de X - Y?",
+   "answer": 5,
+   "tol": 0.001,
+   "why": "Var(X - Y) = 9 + 16 = 25; la desviación es 5.",
+   "concept": "Con independencia las varianzas se suman, también en una resta.",
+   "pitfall": "Restar las desviaciones y responder 1.",
+   "sec": 90,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "esperanza"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-036",
+   "sub": "Esperanza",
+   "comp": "Aplicar la linealidad de la esperanza",
+   "level": 2,
+   "type": "tf",
+   "stem": "E[X + Y] = E[X] + E[Y] se cumple aunque X e Y sean dependientes.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": true,
+     "why": "Correcto: la linealidad no requiere independencia."
+    },
+    {
+     "t": "Falso",
+     "ok": false,
+     "why": "No es así: la independencia es necesaria para otras propiedades, no para sumar esperanzas."
+    }
+   ],
+   "concept": "La esperanza es lineal siempre que existan las esperanzas.",
+   "pitfall": "Exigir independencia para sumar promedios.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "esperanza"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "probabilidad-037",
+   "sub": "Distribuciones",
+   "comp": "Evitar la falacia del apostador",
+   "level": 1,
+   "type": "single",
+   "stem": "Una moneda justa con lanzamientos independientes salió cara 8 veces seguidas. ¿Cuál es la probabilidad de cara en el siguiente?",
+   "options": [
+    {
+     "t": "Menor que 0,5",
+     "ok": false,
+     "why": "Supone que la moneda compensa la racha."
+    },
+    {
+     "t": "Mayor que 0,5",
+     "ok": false,
+     "why": "Supone una tendencia que el enunciado descarta."
+    },
+    {
+     "t": "0,5",
+     "ok": true,
+     "why": "Cada lanzamiento no depende de los anteriores."
+    },
+    {
+     "t": "0,5 elevado a 9",
+     "ok": false,
+     "why": "Es la probabilidad de 9 caras antes de empezar."
+    }
+   ],
+   "concept": "La ley de los grandes números no obliga a compensar resultados pasados.",
+   "pitfall": "Esperar un equilibrio a corto plazo.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "distribuciones"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "probabilidad-038",
+   "sub": "Álgebra lineal",
+   "comp": "Interpretar la similitud coseno",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál es la similitud coseno entre los vectores (1, 2, 2) y (2, 4, 4)?",
+   "options": [
+    {
+     "t": "0",
+     "ok": false,
+     "why": "Correspondería a vectores ortogonales."
+    },
+    {
+     "t": "1",
+     "ok": true,
+     "why": "Apuntan en la misma dirección; el coseno ignora la magnitud."
+    },
+    {
+     "t": "18",
+     "ok": false,
+     "why": "Es el producto punto sin dividir por las normas."
+    },
+    {
+     "t": "0,5",
+     "ok": false,
+     "why": "Es la razón de magnitudes, no el coseno."
+    }
+   ],
+   "concept": "coseno = producto punto dividido por el producto de las normas.",
+   "pitfall": "Confundir similitud de dirección con cercanía en distancia.",
+   "sec": 60,
+   "refs": [
+    "mml"
+   ],
+   "tags": [
+    "álgebra lineal"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-039",
+   "sub": "Álgebra lineal",
+   "comp": "Calcular distintas distancias",
+   "level": 2,
+   "type": "match",
+   "stem": "Entre los puntos (1, 1) y (4, 5), relaciona cada medida con su valor.",
+   "pairs": [
+    [
+     "Distancia euclidiana",
+     "5"
+    ],
+    [
+     "Distancia Manhattan",
+     "7"
+    ],
+    [
+     "Distancia de Chebyshev",
+     "4"
+    ]
+   ],
+   "why": "Las diferencias son 3 y 4: raíz de 9+16, suma 3+4 y máximo de ambas.",
+   "concept": "Cada métrica agrega las diferencias de manera distinta.",
+   "pitfall": "Usar variables en escalas dispares sin normalizar.",
+   "sec": 60,
+   "refs": [
+    "mml"
+   ],
+   "tags": [
+    "álgebra lineal"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-040",
+   "sub": "Álgebra lineal",
+   "comp": "Reconocer un vector propio",
+   "level": 3,
+   "type": "single",
+   "stem": "Para A = [[2, 1], [1, 2]], ¿cuál vector es propio con valor propio 3?",
+   "options": [
+    {
+     "t": "(1, -1)",
+     "ok": false,
+     "why": "Es propio, pero con valor propio 1."
+    },
+    {
+     "t": "(1, 1)",
+     "ok": true,
+     "why": "A por (1, 1) da (3, 3), tres veces el vector."
+    },
+    {
+     "t": "(1, 0)",
+     "ok": false,
+     "why": "A por (1, 0) da (2, 1), que no es múltiplo."
+    },
+    {
+     "t": "(2, 1)",
+     "ok": false,
+     "why": "A por (2, 1) da (5, 4), que no es múltiplo."
+    }
+   ],
+   "concept": "v es propio de A si A v = lambda v, con v distinto de cero.",
+   "pitfall": "Creer que cualquier vector es propio.",
+   "sec": 90,
+   "refs": [
+    "mml"
+   ],
+   "tags": [
+    "álgebra lineal"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-041",
+   "sub": "Álgebra lineal",
+   "comp": "Interpretar componentes principales",
+   "level": 3,
+   "type": "single",
+   "stem": "En un análisis de componentes principales sobre datos centrados, ¿qué es el primer componente?",
+   "options": [
+    {
+     "t": "La dirección de mínima varianza",
+     "ok": false,
+     "why": "Esa corresponde al último componente."
+    },
+    {
+     "t": "La dirección de máxima varianza",
+     "ok": true,
+     "why": "Es el vector propio de la covarianza con mayor valor propio."
+    },
+    {
+     "t": "La recta que predice mejor una respuesta",
+     "ok": false,
+     "why": "PCA no usa variable respuesta."
+    },
+    {
+     "t": "La variable original con mayor media",
+     "ok": false,
+     "why": "Es una combinación de variables y los datos están centrados."
+    }
+   ],
+   "concept": "PCA rota los ejes hacia direcciones ortogonales ordenadas por varianza.",
+   "pitfall": "Aplicar PCA sin considerar la escala de las variables.",
+   "sec": 90,
+   "refs": [
+    "mml"
+   ],
+   "tags": [
+    "álgebra lineal"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "probabilidad-042",
+   "sub": "Derivadas",
+   "comp": "Aplicar la regla de la cadena",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Usa la regla de la cadena sobre la función compuesta h(x) = (3x + 1)^2. ¿Qué pendiente tiene en el punto x = 1?",
+   "answer": 24,
+   "tol": 0.001,
+   "why": "h'(x) = 2(3x + 1) x 3; en x = 1: 2 x 4 x 3 = 24.",
+   "concept": "La derivada de una composición multiplica la externa por la interna.",
+   "pitfall": "Olvidar el factor 3 interno.",
+   "sec": 60,
+   "refs": [
+    "openstax-calc"
+   ],
+   "tags": [
+    "derivadas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-043",
+   "sub": "Derivadas",
+   "comp": "Evaluar la derivada de la sigmoide",
+   "level": 3,
+   "type": "single",
+   "stem": "La sigmoide s(z) = 1/(1 + e^(-z)) cumple s'(z) = s(z)(1 - s(z)). ¿Cuánto vale s'(0)?",
+   "options": [
+    {
+     "t": "0,50",
+     "ok": false,
+     "why": "Es el valor de la función, no de su derivada."
+    },
+    {
+     "t": "0,25",
+     "ok": true,
+     "why": "s(0) = 0,5 y 0,5 x 0,5 = 0,25."
+    },
+    {
+     "t": "0,00",
+     "ok": false,
+     "why": "La curva tiene su máxima pendiente en cero."
+    },
+    {
+     "t": "1,00",
+     "ok": false,
+     "why": "No aplica la fórmula del producto."
+    }
+   ],
+   "concept": "La derivada de la sigmoide es máxima en z = 0 y se aplana en los extremos.",
+   "pitfall": "Confundir el valor con la pendiente.",
+   "sec": 90,
+   "refs": [
+    "openstax-calc"
+   ],
+   "tags": [
+    "derivadas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-044",
+   "sub": "Derivadas",
+   "comp": "Optimizar igualando la derivada a cero",
+   "level": 3,
+   "type": "numeric",
+   "stem": "¿Qué valor de m minimiza (2 - m)^2 + (4 - m)^2 + (9 - m)^2?",
+   "answer": 5,
+   "tol": 0.001,
+   "why": "La derivada es -2 x (15 - 3m); se anula en m = 5, la media de los datos.",
+   "concept": "La media minimiza la suma de errores cuadráticos.",
+   "pitfall": "Responder la mediana, que minimiza los errores absolutos.",
+   "sec": 90,
+   "refs": [
+    "openstax-calc"
+   ],
+   "tags": [
+    "derivadas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "probabilidad-045",
+   "sub": "Estimación",
+   "comp": "Identificar el estimador de máxima verosimilitud",
+   "level": 3,
+   "type": "single",
+   "stem": "En 10 ensayos independientes de Bernoulli hubo 7 éxitos. ¿Cuál es la estimación de máxima verosimilitud de p?",
+   "options": [
+    {
+     "t": "0,30",
+     "ok": false,
+     "why": "Es la proporción de fracasos."
+    },
+    {
+     "t": "0,67",
+     "ok": false,
+     "why": "Es (7+1)/(10+2), una estimación suavizada bayesiana."
+    },
+    {
+     "t": "0,70",
+     "ok": true,
+     "why": "La verosimilitud p^7 (1-p)^3 se maximiza en la proporción observada."
+    },
+    {
+     "t": "0,50",
+     "ok": false,
+     "why": "Es un supuesto de moneda justa, no sale de los datos."
+    }
+   ],
+   "concept": "La máxima verosimilitud elige el parámetro que hace más probables los datos observados.",
+   "pitfall": "Confundir verosimilitud con probabilidad del parámetro.",
+   "sec": 90,
+   "refs": [
+    "mml"
+   ],
+   "tags": [
+    "estimación"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  }
+ ],
+ "mixed": [
+  "probabilidad-001",
+  "probabilidad-002",
+  "probabilidad-003",
+  "probabilidad-004",
+  "probabilidad-005",
+  "probabilidad-006",
+  "probabilidad-007",
+  "probabilidad-008",
+  "probabilidad-009",
+  "probabilidad-010",
+  "probabilidad-011",
+  "probabilidad-012",
+  "probabilidad-013",
+  "probabilidad-014",
+  "probabilidad-015",
+  "probabilidad-016",
+  "probabilidad-017",
+  "probabilidad-018",
+  "probabilidad-019",
+  "probabilidad-020",
+  "probabilidad-021",
+  "probabilidad-022",
+  "probabilidad-023",
+  "probabilidad-024",
+  "probabilidad-025",
+  "probabilidad-026",
+  "probabilidad-027",
+  "probabilidad-028",
+  "probabilidad-029",
+  "probabilidad-030",
+  "probabilidad-031",
+  "probabilidad-032",
+  "probabilidad-033",
+  "probabilidad-034",
+  "probabilidad-035",
+  "probabilidad-036",
+  "probabilidad-037",
+  "probabilidad-038",
+  "probabilidad-039",
+  "probabilidad-040",
+  "probabilidad-041",
+  "probabilidad-042",
+  "probabilidad-043",
+  "probabilidad-044",
+  "probabilidad-045"
+ ]
+}

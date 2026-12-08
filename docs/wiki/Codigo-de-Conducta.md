@@ -1,4 +1,4 @@
-# Codigo de Conducta de Microsistemas
+# Codigo de Conducta de DevTools Learning Suite
 
 ## Nuestro Compromiso
 

@@ -105,6 +105,6 @@ comparacion es conservadora. Los conteos cambian a medida que se publican avisos
 
 ```bash
 composer audit --locked
-docker build -t microsistemas-suite:local .
-trivy image --severity CRITICAL,HIGH microsistemas-suite:local
+docker build -t devtools-learning-suite:local .
+trivy image --severity CRITICAL,HIGH devtools-learning-suite:local
 ```

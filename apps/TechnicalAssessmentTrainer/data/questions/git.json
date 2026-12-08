@@ -1,0 +1,1135 @@
+{
+ "schemaVersion": 1,
+ "area": "git",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "status",
+   "title": "Git: git status",
+   "url": "https://git-scm.com/docs/git-status"
+  },
+  {
+   "id": "commit",
+   "title": "Git: git commit",
+   "url": "https://git-scm.com/docs/git-commit"
+  },
+  {
+   "id": "switch",
+   "title": "Git: git switch",
+   "url": "https://git-scm.com/docs/git-switch"
+  },
+  {
+   "id": "merge",
+   "title": "Git: git merge",
+   "url": "https://git-scm.com/docs/git-merge"
+  },
+  {
+   "id": "rebase",
+   "title": "Git: git rebase",
+   "url": "https://git-scm.com/docs/git-rebase"
+  },
+  {
+   "id": "revert",
+   "title": "Git: git revert",
+   "url": "https://git-scm.com/docs/git-revert"
+  },
+  {
+   "id": "reset",
+   "title": "Git: git reset",
+   "url": "https://git-scm.com/docs/git-reset"
+  },
+  {
+   "id": "restore",
+   "title": "Git: git restore",
+   "url": "https://git-scm.com/docs/git-restore"
+  },
+  {
+   "id": "stash",
+   "title": "Git: git stash",
+   "url": "https://git-scm.com/docs/git-stash"
+  },
+  {
+   "id": "fetch",
+   "title": "Git: git fetch",
+   "url": "https://git-scm.com/docs/git-fetch"
+  },
+  {
+   "id": "pull",
+   "title": "Git: git pull",
+   "url": "https://git-scm.com/docs/git-pull"
+  },
+  {
+   "id": "ignore",
+   "title": "Git: gitignore",
+   "url": "https://git-scm.com/docs/gitignore"
+  },
+  {
+   "id": "push",
+   "title": "Git: git push",
+   "url": "https://git-scm.com/docs/git-push"
+  },
+  {
+   "id": "cherry",
+   "title": "Git: git cherry-pick",
+   "url": "https://git-scm.com/docs/git-cherry-pick"
+  },
+  {
+   "id": "reflog",
+   "title": "Git: git reflog",
+   "url": "https://git-scm.com/docs/git-reflog"
+  },
+  {
+   "id": "tag",
+   "title": "Git: git tag",
+   "url": "https://git-scm.com/docs/git-tag"
+  },
+  {
+   "id": "bisect",
+   "title": "Git: git bisect",
+   "url": "https://git-scm.com/docs/git-bisect"
+  },
+  {
+   "id": "blame",
+   "title": "Git: git blame",
+   "url": "https://git-scm.com/docs/git-blame"
+  },
+  {
+   "id": "branch",
+   "title": "Git: git branch",
+   "url": "https://git-scm.com/docs/git-branch"
+  },
+  {
+   "id": "log",
+   "title": "Git: git log",
+   "url": "https://git-scm.com/docs/git-log"
+  },
+  {
+   "id": "clone",
+   "title": "Git: git clone",
+   "url": "https://git-scm.com/docs/git-clone"
+  },
+  {
+   "id": "remote",
+   "title": "Git: git remote",
+   "url": "https://git-scm.com/docs/git-remote"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Staging area",
+   "def": "Índice donde se prepara el contenido del próximo commit."
+  },
+  {
+   "term": "Rama",
+   "def": "Referencia móvil a un commit que permite líneas de trabajo paralelas."
+  },
+  {
+   "term": "Fast-forward",
+   "def": "Integración que solo adelanta la referencia, sin crear un commit de fusión."
+  }
+ ],
+ "questions": [
+  {
+   "id": "git-001",
+   "sub": "Flujo básico",
+   "comp": "Ordenar un flujo de trabajo con ramas",
+   "level": 1,
+   "type": "order",
+   "stem": "Ordene los pasos para entregar un cambio mediante una rama publicada.",
+   "items": [
+    "Crear y cambiar a una rama nueva",
+    "Modificar los archivos",
+    "Preparar los cambios con git add",
+    "Registrarlos con git commit",
+    "Publicar la rama con git push"
+   ],
+   "why": "La solicitud de integración se abre una vez publicada la rama con sus commits.",
+   "concept": "Los cambios pasan por árbol de trabajo, índice, repositorio local y remoto.",
+   "pitfall": "Trabajar directamente sobre la rama principal.",
+   "sec": 40,
+   "refs": [
+    "switch",
+    "commit",
+    "push"
+   ],
+   "tags": [
+    "flujo básico"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "git-002",
+   "sub": "Flujo básico",
+   "comp": "Entender el área de preparación",
+   "level": 2,
+   "type": "single",
+   "stem": "Se ejecutó git add index.html, luego se volvió a editar ese archivo y se hizo git commit -m \"ajuste\". ¿Qué queda en el commit?",
+   "options": [
+    {
+     "t": "La última versión del archivo guardada en el disco",
+     "ok": false,
+     "why": "Los cambios posteriores requieren otro git add."
+    },
+    {
+     "t": "La versión que tenía el archivo al ejecutar git add",
+     "ok": true,
+     "why": "El commit toma el contenido del índice; la edición posterior queda sin preparar."
+    },
+    {
+     "t": "Ambas versiones, registradas como dos commits",
+     "ok": false,
+     "why": "Un git commit crea un solo commit."
+    },
+    {
+     "t": "Nada, porque el commit falla al detectar la edición",
+     "ok": false,
+     "why": "Hay contenido preparado, así que el commit se realiza."
+    }
+   ],
+   "concept": "git add copia el estado actual del archivo al índice.",
+   "pitfall": "Creer que add marca el archivo para siempre.",
+   "sec": 50,
+   "refs": [
+    "commit",
+    "status"
+   ],
+   "tags": [
+    "flujo básico"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "git-003",
+   "sub": "Ramas",
+   "comp": "Crear una rama y cambiar a ella",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué comando crea la rama feature/formulario y cambia a ella?",
+   "options": [
+    {
+     "t": "git switch feature/formulario",
+     "ok": false,
+     "why": "Falla si no existe una rama local o remota con ese nombre."
+    },
+    {
+     "t": "git commit -b feature/formulario",
+     "ok": false,
+     "why": "commit no crea ramas."
+    },
+    {
+     "t": "git switch -c feature/formulario",
+     "ok": true,
+     "why": "La opción -c crea la rama y cambia a ella."
+    },
+    {
+     "t": "git branch feature/formulario",
+     "ok": false,
+     "why": "Crea la rama, pero permanece en la actual."
+    }
+   ],
+   "concept": "git switch cambia de rama; -c la crea.",
+   "pitfall": "Crear la rama y seguir confirmando en la anterior.",
+   "sec": 40,
+   "refs": [
+    "switch"
+   ],
+   "tags": [
+    "ramas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "git-004",
+   "sub": "Integración",
+   "comp": "Resolver un conflicto de fusión",
+   "level": 2,
+   "type": "single",
+   "stem": "Durante git merge aparece un conflicto en un archivo. ¿Cómo se completa la fusión?",
+   "options": [
+    {
+     "t": "Borrar la carpeta .git, inicializar de nuevo y volver a confirmar todo",
+     "ok": false,
+     "why": "Se pierde el historial local."
+    },
+    {
+     "t": "Repetir git merge con la misma rama hasta que el conflicto desaparezca",
+     "ok": false,
+     "why": "Git no permite otra fusión mientras haya una sin terminar."
+    },
+    {
+     "t": "Ejecutar git push para que el repositorio remoto resuelva las diferencias",
+     "ok": false,
+     "why": "El remoto no completa una fusión local pendiente."
+    },
+    {
+     "t": "Editar el archivo, quitar los marcadores, hacer git add y luego git commit",
+     "ok": true,
+     "why": "add marca el conflicto como resuelto y commit cierra la fusión."
+    }
+   ],
+   "concept": "Un conflicto exige decidir el contenido final; git merge --abort permite cancelar.",
+   "pitfall": "Confirmar archivos con marcadores de conflicto aún presentes.",
+   "sec": 50,
+   "refs": [
+    "merge"
+   ],
+   "tags": [
+    "integración"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "git-005",
+   "sub": "Deshacer",
+   "comp": "Revertir un commit ya compartido",
+   "level": 3,
+   "type": "single",
+   "stem": "Un commit con un error ya fue publicado en la rama principal que usa todo el equipo. ¿Cómo conviene deshacerlo?",
+   "options": [
+    {
+     "t": "git reset --hard <hash>~1 y luego git push --force",
+     "ok": false,
+     "why": "Reescribe el historial y puede borrar trabajo de otras personas."
+    },
+    {
+     "t": "git restore <hash> y luego git push",
+     "ok": false,
+     "why": "restore recupera archivos; no deshace un commit de esta forma."
+    },
+    {
+     "t": "git commit --amend y luego git push --force",
+     "ok": false,
+     "why": "Reemplaza el último commit publicado, reescribiendo el historial."
+    },
+    {
+     "t": "git revert <hash> y luego git push",
+     "ok": true,
+     "why": "Crea un commit inverso sin reescribir el historial compartido."
+    }
+   ],
+   "concept": "revert deshace cambios agregando historia.",
+   "pitfall": "Forzar el push en ramas compartidas.",
+   "sec": 70,
+   "refs": [
+    "revert"
+   ],
+   "tags": [
+    "deshacer"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "git-006",
+   "sub": "Deshacer",
+   "comp": "Distinguir los modos de reset",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué hace git reset --soft HEAD~1?",
+   "options": [
+    {
+     "t": "Retrocede la rama un commit y deja sus cambios sin preparar",
+     "ok": false,
+     "why": "Describe --mixed, el modo por defecto."
+    },
+    {
+     "t": "Retrocede la rama un commit y descarta sus cambios",
+     "ok": false,
+     "why": "Ese es el efecto de --hard."
+    },
+    {
+     "t": "Retrocede la rama un commit y deja sus cambios preparados",
+     "ok": true,
+     "why": "--soft mueve la referencia sin tocar el índice ni los archivos."
+    },
+    {
+     "t": "Crea un commit nuevo que invierte los cambios del anterior",
+     "ok": false,
+     "why": "Eso lo hace git revert."
+    }
+   ],
+   "concept": "soft, mixed y hard difieren en cuánto restablecen además de la referencia.",
+   "pitfall": "Usar --hard sin resguardar cambios.",
+   "sec": 70,
+   "refs": [
+    "reset"
+   ],
+   "tags": [
+    "deshacer"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "git-007",
+   "sub": "Deshacer",
+   "comp": "Descartar cambios no preparados",
+   "level": 2,
+   "type": "single",
+   "stem": "El archivo estilos.css tiene cambios sin preparar que se quieren descartar. ¿Qué comando lo hace?",
+   "options": [
+    {
+     "t": "git rm --cached estilos.css",
+     "ok": false,
+     "why": "Deja de rastrear el archivo sin descartar sus cambios."
+    },
+    {
+     "t": "git restore estilos.css",
+     "ok": true,
+     "why": "Reemplaza el archivo con la versión del índice; los cambios se pierden."
+    },
+    {
+     "t": "git restore --staged estilos.css",
+     "ok": false,
+     "why": "Actúa sobre el índice y conserva los cambios en disco."
+    },
+    {
+     "t": "git revert estilos.css",
+     "ok": false,
+     "why": "revert opera sobre commits, no sobre archivos."
+    }
+   ],
+   "concept": "git restore recupera contenido en el árbol de trabajo o en el índice.",
+   "pitfall": "Olvidar que los cambios no confirmados descartados no se recuperan desde el historial.",
+   "sec": 50,
+   "refs": [
+    "restore"
+   ],
+   "tags": [
+    "deshacer"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "git-008",
+   "sub": "Flujo de trabajo",
+   "comp": "Guardar trabajo temporalmente",
+   "level": 2,
+   "type": "single",
+   "stem": "Hay cambios a medio hacer en archivos rastreados y surge una corrección urgente en otra rama. No se quiere crear un commit. ¿Qué sirve?",
+   "options": [
+    {
+     "t": "git fetch, y git merge al volver",
+     "ok": false,
+     "why": "No guarda el trabajo local."
+    },
+    {
+     "t": "git reset --hard, y git pull al volver",
+     "ok": false,
+     "why": "Destruye los cambios locales."
+    },
+    {
+     "t": "git clean -fd, y git switch al volver",
+     "ok": false,
+     "why": "Borra archivos no rastreados."
+    },
+    {
+     "t": "git stash, y git stash pop al volver",
+     "ok": true,
+     "why": "Aparta los cambios y los recupera después."
+    }
+   ],
+   "concept": "stash guarda cambios en una pila; incluir archivos no rastreados requiere -u.",
+   "pitfall": "Olvidar entradas antiguas en el stash.",
+   "sec": 50,
+   "refs": [
+    "stash"
+   ],
+   "tags": [
+    "flujo de trabajo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "git-009",
+   "sub": "Remotos",
+   "comp": "Diferenciar fetch y pull",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Cuál es la diferencia entre git fetch y git pull?",
+   "options": [
+    {
+     "t": "fetch descarga solo la rama principal; pull descarga todas las etiquetas",
+     "ok": false,
+     "why": "La diferencia central es la integración, no qué se descarga."
+    },
+    {
+     "t": "fetch integra en la rama actual; pull solo descarga las novedades",
+     "ok": false,
+     "why": "Describe los comandos al revés."
+    },
+    {
+     "t": "fetch publica los commits locales; pull descarga los del remoto",
+     "ok": false,
+     "why": "Publicar es tarea de push."
+    },
+    {
+     "t": "fetch descarga las novedades; pull además las integra en la rama actual",
+     "ok": true,
+     "why": "pull equivale a un fetch seguido de una integración."
+    }
+   ],
+   "concept": "fetch actualiza las referencias remotas sin tocar el trabajo local.",
+   "pitfall": "Hacer pull sin revisar el estado local.",
+   "sec": 40,
+   "refs": [
+    "fetch",
+    "pull"
+   ],
+   "tags": [
+    "remotos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "git-010",
+   "sub": "Integración",
+   "comp": "Reconocer el efecto de rebase",
+   "level": 3,
+   "type": "tf",
+   "stem": "git rebase vuelve a aplicar los commits creando commits nuevos con identificadores distintos, por lo que conviene evitarlo en historial ya compartido.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": true,
+     "why": "Correcto: al cambiar la base cambian los hashes, lo que desalinea las copias de otras personas."
+    },
+    {
+     "t": "Falso",
+     "ok": false,
+     "why": "Incorrecto: rebase no traslada los commits originales; crea otros nuevos."
+    }
+   ],
+   "concept": "rebase reescribe historia; merge la conserva.",
+   "pitfall": "Rebasar una rama que otros ya usan.",
+   "sec": 70,
+   "refs": [
+    "rebase"
+   ],
+   "tags": [
+    "integración"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "git-011",
+   "sub": "Configuración",
+   "comp": "Dejar de rastrear un archivo ignorado",
+   "level": 3,
+   "type": "single",
+   "stem": "Se agregó .env a .gitignore, pero Git sigue mostrando sus cambios porque ya estaba confirmado. ¿Cómo se deja de rastrear conservándolo en disco?",
+   "options": [
+    {
+     "t": "git rm .env y confirmar el cambio",
+     "ok": false,
+     "why": "También elimina el archivo del disco."
+    },
+    {
+     "t": "git add --force .env y confirmar el cambio",
+     "ok": false,
+     "why": "El archivo sigue rastreado."
+    },
+    {
+     "t": "git rm --cached .env y confirmar el cambio",
+     "ok": true,
+     "why": "Lo quita del índice sin borrar el archivo local."
+    },
+    {
+     "t": "git restore --staged .env y confirmar el cambio",
+     "ok": false,
+     "why": "Solo restablece el índice a la última versión confirmada."
+    }
+   ],
+   "concept": ".gitignore solo afecta a archivos no rastreados.",
+   "pitfall": "Creer que así se borra un secreto del historial: sigue en commits anteriores y debe rotarse.",
+   "sec": 70,
+   "refs": [
+    "ignore"
+   ],
+   "tags": [
+    "configuración"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "git-012",
+   "sub": "Diagnóstico",
+   "comp": "Elegir el comando de inspección",
+   "level": 1,
+   "type": "match",
+   "stem": "Relacione cada comando con lo que muestra.",
+   "pairs": [
+    [
+     "git status",
+     "Archivos modificados, preparados y sin rastrear"
+    ],
+    [
+     "git diff",
+     "Cambios del árbol de trabajo aún no preparados"
+    ],
+    [
+     "git diff --staged",
+     "Cambios preparados para el próximo commit"
+    ],
+    [
+     "git log",
+     "Historial de commits"
+    ]
+   ],
+   "why": "Revisar el diff preparado antes de confirmar evita incluir cambios no deseados.",
+   "concept": "Inspeccionar antes de actuar.",
+   "pitfall": "Creer que git diff muestra también lo preparado.",
+   "sec": 40,
+   "refs": [
+    "status",
+    "commit"
+   ],
+   "tags": [
+    "diagnóstico"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "git-013",
+   "sub": "Integración",
+   "comp": "Reconocer un fast-forward",
+   "level": 2,
+   "type": "single",
+   "stem": "La rama main no tiene commits nuevos desde que se creó feature, que tiene dos. ¿Qué hace por defecto git merge feature estando en main?",
+   "options": [
+    {
+     "t": "Copia los dos commits con identificadores nuevos",
+     "ok": false,
+     "why": "Un fast-forward conserva los mismos commits."
+    },
+    {
+     "t": "Combina ambos commits en uno solo y lo deja preparado",
+     "ok": false,
+     "why": "Eso describe git merge --squash."
+    },
+    {
+     "t": "Crea en main un commit de fusión con dos padres",
+     "ok": false,
+     "why": "Eso ocurre con divergencia o al usar --no-ff."
+    },
+    {
+     "t": "Adelanta main sin crear un commit de fusión",
+     "ok": true,
+     "why": "Como no hay divergencia, basta mover la referencia (fast-forward)."
+    }
+   ],
+   "concept": "Fast-forward solo avanza la rama.",
+   "pitfall": "Esperar siempre un commit de fusión.",
+   "sec": 50,
+   "refs": [
+    "merge"
+   ],
+   "tags": [
+    "integración"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "git-014",
+   "sub": "Integración",
+   "comp": "Traer un único commit",
+   "level": 2,
+   "type": "single",
+   "stem": "En una rama experimental, el penúltimo commit contiene una corrección que se necesita en main, sin llevar el resto. ¿Qué comando corresponde, estando en main?",
+   "options": [
+    {
+     "t": "git cherry-pick <hash>",
+     "ok": true,
+     "why": "Aplica los cambios de ese commit como un commit nuevo."
+    },
+    {
+     "t": "git switch <hash>",
+     "ok": false,
+     "why": "Solo cambia lo que está extraído."
+    },
+    {
+     "t": "git merge <hash>",
+     "ok": false,
+     "why": "Integraría también los commits anteriores de esa rama que falten."
+    },
+    {
+     "t": "git rebase <hash>",
+     "ok": false,
+     "why": "Reubica la rama actual sobre ese commit y su historia."
+    }
+   ],
+   "concept": "cherry-pick reaplica commits concretos.",
+   "pitfall": "Fusionar toda la rama para obtener un arreglo.",
+   "sec": 50,
+   "refs": [
+    "cherry"
+   ],
+   "tags": [
+    "integración"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "git-015",
+   "sub": "Deshacer",
+   "comp": "Recuperar un commit tras un reset",
+   "level": 4,
+   "type": "single",
+   "stem": "Se ejecutó por error git reset --hard HEAD~1 y la rama perdió un commit local no publicado. ¿Cómo se recupera?",
+   "options": [
+    {
+     "t": "Restaurar el último estado con git stash pop",
+     "ok": false,
+     "why": "reset no guarda nada en el stash."
+    },
+    {
+     "t": "Ubicarlo con git reflog y crear una rama allí",
+     "ok": true,
+     "why": "El reflog registra dónde estuvo HEAD, incluido el commit descartado."
+    },
+    {
+     "t": "Buscarlo con git log, que aún muestra lo descartado",
+     "ok": false,
+     "why": "log recorre la historia alcanzable desde la rama actual."
+    },
+    {
+     "t": "Descargarlo desde el remoto con git fetch origin",
+     "ok": false,
+     "why": "El commit nunca se publicó."
+    }
+   ],
+   "concept": "El reflog es un historial local de movimientos de referencias.",
+   "pitfall": "Creer que también recupera cambios que nunca se confirmaron.",
+   "sec": 90,
+   "refs": [
+    "reflog"
+   ],
+   "tags": [
+    "deshacer"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "git-016",
+   "sub": "Remotos",
+   "comp": "Publicar etiquetas",
+   "level": 2,
+   "type": "tf",
+   "stem": "Un git push de la rama, con la configuración por defecto, publica también las etiquetas anotadas recién creadas.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "Incorrecto: la etiqueta queda solo en el repositorio local."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: hay que publicarla, por ejemplo con git push origin v1.0 o usando --follow-tags."
+    }
+   ],
+   "concept": "Las etiquetas se publican explícitamente.",
+   "pitfall": "Anunciar una versión cuya etiqueta no está en el remoto.",
+   "sec": 50,
+   "refs": [
+    "tag",
+    "push"
+   ],
+   "tags": [
+    "remotos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "git-017",
+   "sub": "Remotos",
+   "comp": "Resolver un push rechazado",
+   "level": 2,
+   "type": "single",
+   "stem": "git push es rechazado porque el remoto tiene commits que tu rama no tiene. ¿Cuál es la respuesta segura?",
+   "options": [
+    {
+     "t": "Integrar con git pull --rebase y publicar de nuevo",
+     "ok": true,
+     "why": "Incorpora primero el trabajo ajeno y aplica el propio encima."
+    },
+    {
+     "t": "Borrar la rama en el remoto y volver a publicarla",
+     "ok": false,
+     "why": "Elimina el trabajo ajeno del remoto."
+    },
+    {
+     "t": "Ejecutar git reset --hard origin/main y publicar",
+     "ok": false,
+     "why": "Descarta los commits locales que se querían publicar."
+    },
+    {
+     "t": "Repetir la publicación agregando la opción --force",
+     "ok": false,
+     "why": "Sobrescribe los commits de otras personas."
+    }
+   ],
+   "concept": "El remoto rechaza actualizaciones que no sean fast-forward.",
+   "pitfall": "Usar --force para saltar el aviso.",
+   "sec": 50,
+   "refs": [
+    "push",
+    "pull"
+   ],
+   "tags": [
+    "remotos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "git-018",
+   "sub": "Integración",
+   "comp": "Cancelar una fusión con conflictos",
+   "level": 2,
+   "type": "single",
+   "stem": "Una fusión produjo conflictos y se decide volver al estado previo. El árbol estaba limpio al empezar. ¿Qué se ejecuta?",
+   "options": [
+    {
+     "t": "git branch -d HEAD",
+     "ok": false,
+     "why": "No sirve para cancelar fusiones."
+    },
+    {
+     "t": "git commit --amend",
+     "ok": false,
+     "why": "Intenta modificar un commit, no cancelar."
+    },
+    {
+     "t": "git merge --abort",
+     "ok": true,
+     "why": "Cancela la fusión y restaura el estado anterior."
+    },
+    {
+     "t": "git revert HEAD",
+     "ok": false,
+     "why": "Aún no existe el commit de fusión; revertiría otro."
+    }
+   ],
+   "concept": "Una fusión en curso se puede abortar.",
+   "pitfall": "Editar archivos a mano para salir del conflicto.",
+   "sec": 50,
+   "refs": [
+    "merge"
+   ],
+   "tags": [
+    "integración"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "git-019",
+   "sub": "Ramas",
+   "comp": "Borrar ramas con seguridad",
+   "level": 2,
+   "type": "single",
+   "stem": "git branch -d prueba responde que la rama no está completamente fusionada. ¿Qué significa?",
+   "options": [
+    {
+     "t": "Tiene commits que podrían perderse al borrarla",
+     "ok": true,
+     "why": "-d protege el trabajo no integrado; -D fuerza el borrado."
+    },
+    {
+     "t": "El servidor remoto impide eliminar la rama local",
+     "ok": false,
+     "why": "El remoto no controla las ramas locales."
+    },
+    {
+     "t": "Hay un conflicto de fusión que se debe resolver antes",
+     "ok": false,
+     "why": "No hay ninguna fusión en curso."
+    },
+    {
+     "t": "Tiene archivos modificados sin preparar en el disco",
+     "ok": false,
+     "why": "El aviso se refiere a commits, no al árbol de trabajo."
+    }
+   ],
+   "concept": "-d solo borra ramas ya integradas.",
+   "pitfall": "Usar -D por costumbre.",
+   "sec": 50,
+   "refs": [
+    "branch"
+   ],
+   "tags": [
+    "ramas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "git-020",
+   "sub": "Diagnóstico",
+   "comp": "Encontrar quién cambió una línea",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué comando muestra, para cada línea de un archivo, el último commit y autor que la modificó?",
+   "options": [
+    {
+     "t": "git blame archivo",
+     "ok": true,
+     "why": "Anota cada línea con commit, autor y fecha."
+    },
+    {
+     "t": "git status archivo",
+     "ok": false,
+     "why": "Informa el estado, no la autoría."
+    },
+    {
+     "t": "git diff archivo",
+     "ok": false,
+     "why": "Muestra cambios aún no preparados."
+    },
+    {
+     "t": "git log archivo",
+     "ok": false,
+     "why": "Lista los commits del archivo, sin anotar líneas."
+    }
+   ],
+   "concept": "blame ayuda a entender el origen de una línea.",
+   "pitfall": "Usarlo para culpar en vez de buscar contexto.",
+   "sec": 40,
+   "refs": [
+    "blame"
+   ],
+   "tags": [
+    "diagnóstico"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "git-021",
+   "sub": "Diagnóstico",
+   "comp": "Estimar los pasos de una bisección",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Hay 64 commits candidatos en una historia lineal y exactamente uno introdujo el error. Con búsqueda binaria ideal, ¿cuántas pruebas se necesitan para identificarlo?",
+   "answer": 6,
+   "tol": 0,
+   "why": "Cada prueba divide los candidatos por dos: 64, 32, 16, 8, 4, 2, 1. Son log2(64) = 6 pruebas. git bisect aplica esta estrategia.",
+   "concept": "git bisect localiza regresiones por búsqueda binaria.",
+   "pitfall": "Revisar los commits uno por uno.",
+   "sec": 70,
+   "refs": [
+    "bisect"
+   ],
+   "tags": [
+    "diagnóstico"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "git-022",
+   "sub": "Diagnóstico",
+   "comp": "Listar lo propio de una rama",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué muestra git log main..feature?",
+   "options": [
+    {
+     "t": "Commits alcanzables desde feature y no desde main",
+     "ok": true,
+     "why": "El rango A..B excluye lo que ya está en A."
+    },
+    {
+     "t": "Commits alcanzables desde main y no desde feature",
+     "ok": false,
+     "why": "Eso sería feature..main."
+    },
+    {
+     "t": "Todos los commits de main seguidos por los de feature",
+     "ok": false,
+     "why": "El rango resta, no concatena."
+    },
+    {
+     "t": "Solamente el último commit común entre ambas ramas",
+     "ok": false,
+     "why": "Eso lo entrega git merge-base."
+    }
+   ],
+   "concept": "La notación de dos puntos define un rango por exclusión.",
+   "pitfall": "Invertir el orden de las ramas.",
+   "sec": 70,
+   "refs": [
+    "log"
+   ],
+   "tags": [
+    "diagnóstico"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "git-023",
+   "sub": "Flujo de trabajo",
+   "comp": "Incluir archivos nuevos en el stash",
+   "level": 3,
+   "type": "single",
+   "stem": "Solo hay un archivo nuevo sin rastrear y se quiere apartar. git stash responde que no hay cambios locales. ¿Qué se usa?",
+   "options": [
+    {
+     "t": "git stash drop",
+     "ok": false,
+     "why": "Elimina una entrada guardada."
+    },
+    {
+     "t": "git stash pop",
+     "ok": false,
+     "why": "Recupera una entrada guardada, no guarda."
+    },
+    {
+     "t": "git stash apply",
+     "ok": false,
+     "why": "Aplica una entrada existente."
+    },
+    {
+     "t": "git stash -u",
+     "ok": true,
+     "why": "La opción incluye los archivos sin rastrear."
+    }
+   ],
+   "concept": "Por defecto stash ignora lo no rastreado.",
+   "pitfall": "Creer que el archivo quedó guardado.",
+   "sec": 70,
+   "refs": [
+    "stash"
+   ],
+   "tags": [
+    "flujo de trabajo"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "git-024",
+   "sub": "Remotos",
+   "comp": "Reconocer referencias y comandos remotos",
+   "level": 1,
+   "type": "match",
+   "stem": "Relacione cada elemento con su significado.",
+   "pairs": [
+    [
+     "origin",
+     "Nombre por defecto del remoto al clonar"
+    ],
+    [
+     "origin/main",
+     "Referencia local al último estado conocido de main remoto"
+    ],
+    [
+     "git remote -v",
+     "Lista los remotos con sus URL"
+    ],
+    [
+     "git clone",
+     "Crea una copia local con su historial"
+    ]
+   ],
+   "why": "origin/main se actualiza al sincronizar, por ejemplo con fetch.",
+   "concept": "Las referencias de seguimiento reflejan la última sincronización.",
+   "pitfall": "Creer que origin/main consulta el servidor en vivo.",
+   "sec": 40,
+   "refs": [
+    "clone",
+    "remote",
+    "fetch"
+   ],
+   "tags": [
+    "remotos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "git-025",
+   "sub": "Flujo de trabajo",
+   "comp": "Escribir commits revisables",
+   "level": 2,
+   "type": "multi",
+   "stem": "Seleccione las prácticas que facilitan revisar y revertir cambios.",
+   "options": [
+    {
+     "t": "Escribir mensajes que expliquen el motivo",
+     "ok": true,
+     "why": "Entrega contexto que el diff no muestra."
+    },
+    {
+     "t": "Agrupar en cada commit un solo cambio lógico",
+     "ok": true,
+     "why": "Permite revisar y revertir sin arrastrar otras cosas."
+    },
+    {
+     "t": "Juntar el trabajo de la semana en un commit",
+     "ok": false,
+     "why": "Dificulta revisar y deshacer."
+    },
+    {
+     "t": "Mezclar reformateo general con una corrección",
+     "ok": false,
+     "why": "Oculta el cambio real entre líneas irrelevantes."
+    }
+   ],
+   "concept": "La historia es documentación del proyecto.",
+   "pitfall": "Mensajes genéricos como \"cambios\".",
+   "sec": 50,
+   "refs": [
+    "commit"
+   ],
+   "tags": [
+    "flujo de trabajo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  }
+ ],
+ "mixed": [
+  "git-001",
+  "git-002",
+  "git-003",
+  "git-004",
+  "git-005",
+  "git-006",
+  "git-007",
+  "git-008",
+  "git-009",
+  "git-010",
+  "git-011",
+  "git-012",
+  "git-013",
+  "git-014",
+  "git-015",
+  "git-016",
+  "git-017",
+  "git-018",
+  "git-019",
+  "git-020",
+  "git-021",
+  "git-022",
+  "git-023",
+  "git-024",
+  "git-025"
+ ]
+}

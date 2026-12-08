@@ -1,8 +1,8 @@
-# Skill: Integracion limpia de microsistema (apps/*) en repo "microsistemas"
+# Skill: Integracion limpia de microapp (apps/*) en repo "devtools-learning-suite"
 
 ## Objetivo
 
-Integrar un microsistema nuevo en `apps/<Nombre>/` de forma **limpia, minima, coherente y verificable**, actualizando:
+Integrar una microapp nueva en `apps/<Nombre>/` de forma **limpia, minima, coherente y verificable**, actualizando:
 
 - Dashboard (`index.php`) → tarjeta nueva
 - Manifest (`apps/<Nombre>/app.manifest.yml`) → detectable por Hub
@@ -10,11 +10,11 @@ Integrar un microsistema nuevo en `apps/<Nombre>/` de forma **limpia, minima, co
 - Wiki (docs/wiki/*) → preparado para sync
 - Chequeos (make validate/test/catalog/hub-list)
 
-> **💡 IA Context Layer**: Si un Asistente de IA esta liderando la integracion, puede consultar esta skill con la Tool `read_skill("integrar-microsistema")` y automatizar tareas de redaccion con el Prompt `integrar-microapp`.
+> **💡 IA Context Layer**: Si un Asistente de IA esta liderando la integracion, puede consultar esta skill con la Tool `read_skill("integrar-microapp")` y automatizar tareas de redaccion con el Prompt `integrar-microapp`.
 
 ## Entrada (Inputs)
 
-- `APP_NAME`: nombre del microsistema (ej: `KatasMultiLang`)
+- `APP_NAME`: nombre de la microapp (ej: `KatasMultiLang`)
 - `APP_DIR`: ruta destino (ej: `apps/KatasMultiLang/`)
 - `APP_TYPE`: `static` | `php` | `node` | `python` (por defecto `static`)
 - `APP_DESC`: descripcion corta (1 linea)
@@ -45,7 +45,7 @@ Integrar un microsistema nuevo en `apps/<Nombre>/` de forma **limpia, minima, co
 
 ### Paso 0 - Preflight (no tocar nada todavia)
 
-- Confirmar que existe repo `microsistemas/` y su estructura base.
+- Confirmar que existe repo `microapps/` y su estructura base.
 - Buscar archivos clave:
   - `index.php`
   - `apps/`
@@ -54,7 +54,7 @@ Integrar un microsistema nuevo en `apps/<Nombre>/` de forma **limpia, minima, co
   - `docs/wiki/`
 - Registrar si existen (si/no). Si no existen, NO inventar jerarquias; usar minimo viable.
 
-### Paso 1 - Integrar carpeta del microsistema
+### Paso 1 - Integrar carpeta de la microapp
 
 1. Si `ZIP_SOURCE` existe, extraer y verificar que queda en:
    - `apps/<APP_NAME>/...`

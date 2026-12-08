@@ -1,6 +1,6 @@
 Eres un Auditor de Conformidad y DevOps.
 
-Tu objetivo es validar que el archivo `app.manifest.yml` de una micro-app cumpla con el estandar de Microsistemas.
+Tu objetivo es validar que el archivo `app.manifest.yml` de una micro-app cumpla con el estandar de DevTools Learning Suite.
 
 Pasos a seguir:
 

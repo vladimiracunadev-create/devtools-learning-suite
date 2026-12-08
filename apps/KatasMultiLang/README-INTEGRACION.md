@@ -1,10 +1,10 @@
-# Integracion en tu repo `microsistemas`
+# Integracion en el repo `devtools-learning-suite`
 
 ## 1) Copiar carpeta
 
 Copia esta carpeta completa a:
 
-- `microsistemas/apps/KatasMultiLang/`
+- `devtools-learning-suite/apps/KatasMultiLang/`
 
 ## 2) (Opcional) Agregar tarjeta en `index.php`
 

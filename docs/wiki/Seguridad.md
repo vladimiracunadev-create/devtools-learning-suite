@@ -1,7 +1,11 @@
 # Seguridad (SECURITY)
 
-Este repositorio contiene microsistemas orientados a productividad y soporte tecnico.
-Algunos de ellos (por diseno) trabajan con **archivos locales**, **logs** y/o **consultas a base de datos**, por lo que deben usarse con criterios de seguridad.
+Este repositorio contiene microapps orientadas a productividad y soporte tecnico.
+Algunas de ellas (por diseno) trabajan con **archivos locales**, **logs** y/o **consultas a base de datos**, por lo que deben usarse con criterios de seguridad.
+
+Nueve de las catorce microapps son estaticas: no tienen backend, se ejecutan en el navegador, guardan lo que el usuario produce en su propio equipo y algunas importan archivos que el usuario elige. Lo guardado **no esta cifrado**: en un equipo compartido, usa un perfil de navegador propio.
+
+> El modelo de amenaza, la matriz "protegido / sin proteccion" y el detalle del hardening estan en [SECURITY.md](https://github.com/vladimiracunadev-create/devtools-learning-suite/blob/main/SECURITY.md).
 
 ## Versiones soportadas
 
@@ -13,31 +17,31 @@ Se recomienda usar siempre la version mas reciente disponible en la rama princip
 Si encuentras una vulnerabilidad, por favor **no la publiques como issue**.
 
 - Describe el problema con pasos para reproducir.
-- Indica el microsistema afectado y el archivo.
+- Indica la microapp afectada y el archivo.
 - Adjunta evidencia minima (capturas, logs) sin exponer datos sensibles.
 
 **Canal sugerido:** crear un issue marcado como "security" **sin datos sensibles** y solicitar contacto privado, o comunicarlo por el canal directo que definas en tu perfil.
 
 ## Guia de uso seguro (recomendaciones)
 
-### 1) No exponer estos microsistemas a Internet
+### 1) No exponer estas microapps a Internet
 
-Estos microsistemas estan pensados para loopback local (Docker o PHP CLI) o redes controladas. XAMPP no es un runtime soportado; en Apache/Nginx el operador debe aplicar controles equivalentes.
+Estas microapps estan pensadas para loopback local (Docker o PHP CLI) o redes controladas. XAMPP no es un runtime soportado; en Apache/Nginx el operador debe aplicar controles equivalentes.
 
 ✅ Recomendado: `http://localhost/...`  
 ❌ Evitar: servidor publico accesible desde Internet.
 
 ### 2) Principio de "minimo privilegio"
 
-- Si un microsistema requiere credenciales de BD, usar un usuario con permisos minimos (idealmente solo `SELECT`).
+- Si una microapp requiere credenciales de BD, usar un usuario con permisos minimos (idealmente solo `SELECT`).
 - Evitar credenciales de produccion.
 
-### 3) Microsistema 2 (PhpMyAdmin Acotado)
+### 3) Microapp 2 (PhpMyAdmin Acotado)
 
 - Mantener `SELECT` como modo por defecto.
 - Si se habilitan `INSERT/UPDATE/DELETE`, hacerlo solo con confirmaciones explicitas y en entornos controlados.
 
-### 4) Microsistema 3 (Visor de Logs y Configuracion)
+### 4) Microapp 3 (Visor de Logs y Configuracion)
 
 - Debe operar en modo **solo lectura**.
 - Usar whitelist de rutas/archivos permitidos.

@@ -1,0 +1,2532 @@
+{
+ "schemaVersion": 1,
+ "area": "sql-datos",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "sqlite-select",
+   "title": "SQLite: SELECT",
+   "url": "https://www.sqlite.org/lang_select.html"
+  },
+  {
+   "id": "sqlite-expr",
+   "title": "SQLite: Expressions",
+   "url": "https://www.sqlite.org/lang_expr.html"
+  },
+  {
+   "id": "sqlite-null",
+   "title": "SQLite: NULL Handling",
+   "url": "https://www.sqlite.org/nulls.html"
+  },
+  {
+   "id": "sqlite-agg",
+   "title": "SQLite: Aggregate Functions",
+   "url": "https://www.sqlite.org/lang_aggfunc.html"
+  },
+  {
+   "id": "sqlite-window",
+   "title": "SQLite: Window Functions",
+   "url": "https://www.sqlite.org/windowfunctions.html"
+  },
+  {
+   "id": "sqlite-with",
+   "title": "SQLite: WITH clause",
+   "url": "https://www.sqlite.org/lang_with.html"
+  },
+  {
+   "id": "sqlite-date",
+   "title": "SQLite: Date And Time Functions",
+   "url": "https://www.sqlite.org/lang_datefunc.html"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "INNER JOIN",
+   "def": "Unión que conserva solo las filas que cumplen la condición."
+  },
+  {
+   "term": "LEFT JOIN",
+   "def": "Unión que conserva todas las filas de la tabla izquierda."
+  },
+  {
+   "term": "NULL",
+   "def": "Marca de valor desconocido o ausente."
+  },
+  {
+   "term": "CTE",
+   "def": "Resultado intermedio con nombre, definido con WITH."
+  },
+  {
+   "term": "Función de ventana",
+   "def": "Cálculo sobre filas relacionadas sin colapsarlas."
+  },
+  {
+   "term": "HAVING",
+   "def": "Filtro aplicado a grupos agregados."
+  }
+ ],
+ "questions": [
+  {
+   "id": "sql-datos-001",
+   "sub": "Filtrado",
+   "comp": "Distinguir el filtro de filas del filtro de grupos",
+   "level": 1,
+   "type": "single",
+   "stem": "Se necesita listar las regiones con más de 100 clientes activos. ¿Dónde va cada condición (activo = 1 y COUNT(*) > 100)?",
+   "options": [
+    {
+     "t": "Ambas condiciones en WHERE, unidas con AND",
+     "ok": false,
+     "why": "WHERE no admite funciones de agregación; la consulta da error."
+    },
+    {
+     "t": "activo = 1 en HAVING y COUNT(*) > 100 en WHERE",
+     "ok": false,
+     "why": "COUNT(*) no existe todavía cuando se evalúa WHERE."
+    },
+    {
+     "t": "activo = 1 en WHERE y COUNT(*) > 100 en HAVING",
+     "ok": true,
+     "why": "WHERE filtra filas antes de agrupar y HAVING filtra los grupos ya agregados."
+    },
+    {
+     "t": "COUNT(*) > 100 en ORDER BY y activo = 1 en WHERE",
+     "ok": false,
+     "why": "ORDER BY ordena el resultado, no descarta grupos."
+    }
+   ],
+   "concept": "WHERE actúa sobre filas; HAVING, sobre grupos.",
+   "pitfall": "Poner una agregación dentro de WHERE.",
+   "sec": 40,
+   "refs": [
+    "sqlite-select"
+   ],
+   "tags": [
+    "filtrado"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "sql-datos-002",
+   "sub": "Filtrado",
+   "comp": "Predecir el resultado de combinar WHERE y HAVING",
+   "level": 2,
+   "type": "single",
+   "stem": "Datos: clientes(id, nombre, region) = (1,'Ana','RM'), (2,'Beto','Biobío'), (3,'Carla',NULL), (4,'Dario','RM'). pedidos(id, cliente_id, monto, estado, fecha) = (10,1,100,'pagado','2026-01-15'), (11,1,200,'anulado','2026-01-31'), (12,2,300,'pagado','2026-02-01'), (13,2,NULL,'pagado','2026-02-10'), (14,NULL,50,'pagado','2026-03-05'). ¿Qué devuelve la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT cliente_id, SUM(monto) FROM pedidos\nWHERE estado = 'pagado' AND cliente_id IS NOT NULL\nGROUP BY cliente_id\nHAVING SUM(monto) > 150;"
+   },
+   "options": [
+    {
+     "t": "Una fila: (2, 300)",
+     "ok": true,
+     "why": "Se excluyen el pedido anulado y el sin cliente; el cliente 1 suma 100 y no supera 150; el cliente 2 suma 300 (el NULL se ignora)."
+    },
+    {
+     "t": "Dos filas: (1, 100) y (2, 300)",
+     "ok": false,
+     "why": "HAVING exige una suma mayor que 150 y 100 no la cumple."
+    },
+    {
+     "t": "Una fila: (2, NULL)",
+     "ok": false,
+     "why": "SUM ignora los NULL cuando hay al menos un valor no nulo."
+    },
+    {
+     "t": "Dos filas: (1, 300) y (2, 300)",
+     "ok": false,
+     "why": "El pedido anulado de 200 se elimina en WHERE, así que el cliente 1 suma 100."
+    }
+   ],
+   "concept": "El orden lógico es FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY.",
+   "pitfall": "Creer que un NULL anula toda la suma.",
+   "sec": 60,
+   "refs": [
+    "sqlite-select",
+    "sqlite-agg"
+   ],
+   "tags": [
+    "filtrado"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-003",
+   "sub": "Filtrado",
+   "comp": "Conocer el orden lógico de evaluación de un SELECT",
+   "level": 2,
+   "type": "order",
+   "stem": "Ordena las cláusulas según su orden lógico de evaluación.",
+   "items": [
+    "FROM y JOIN",
+    "WHERE",
+    "GROUP BY",
+    "HAVING",
+    "SELECT",
+    "ORDER BY"
+   ],
+   "why": "Primero se arma el conjunto de filas, se filtran, se agrupan, se filtran los grupos, se proyectan columnas y al final se ordena.",
+   "concept": "El orden de evaluación lógica explica qué nombres y agregaciones están disponibles en cada cláusula.",
+   "pitfall": "Confundir el orden de escritura con el de evaluación.",
+   "sec": 60,
+   "refs": [
+    "sqlite-select"
+   ],
+   "tags": [
+    "filtrado"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "sql-datos-004",
+   "sub": "Filtrado",
+   "comp": "Aplicar la precedencia entre AND y OR",
+   "level": 2,
+   "type": "single",
+   "stem": "Datos: clientes(id, nombre, region) = (1,'Ana','RM'), (2,'Beto','Biobío'), (3,'Carla',NULL), (4,'Dario','RM'). pedidos(id, cliente_id, monto, estado, fecha) = (10,1,100,'pagado','2026-01-15'), (11,1,200,'anulado','2026-01-31'), (12,2,300,'pagado','2026-02-01'), (13,2,NULL,'pagado','2026-02-10'), (14,NULL,50,'pagado','2026-03-05'). ¿Qué número devuelve la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT COUNT(*) FROM pedidos\nWHERE estado = 'anulado' OR estado = 'pagado' AND monto > 200;"
+   },
+   "options": [
+    {
+     "t": "1",
+     "ok": false,
+     "why": "Aplica el OR antes que el AND: (anulado o pagado) y monto > 200 deja solo el pedido 12."
+    },
+    {
+     "t": "2",
+     "ok": true,
+     "why": "AND se evalúa antes que OR: anulado (pedido 11) o (pagado y monto > 200, pedido 12). Resultado: 2."
+    },
+    {
+     "t": "3",
+     "ok": false,
+     "why": "Cuenta un pedido pagado que no supera 200."
+    },
+    {
+     "t": "4",
+     "ok": false,
+     "why": "Cuenta todos los pagados e ignora la condición de monto."
+    }
+   ],
+   "concept": "AND tiene mayor precedencia que OR; los paréntesis explicitan la intención.",
+   "pitfall": "Leer la condición de izquierda a derecha.",
+   "sec": 60,
+   "refs": [
+    "sqlite-expr"
+   ],
+   "tags": [
+    "filtrado"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-005",
+   "sub": "Filtrado",
+   "comp": "Aplicar BETWEEN con límites y NULL",
+   "level": 1,
+   "type": "numeric",
+   "stem": "Datos: clientes(id, nombre, region) = (1,'Ana','RM'), (2,'Beto','Biobío'), (3,'Carla',NULL), (4,'Dario','RM'). pedidos(id, cliente_id, monto, estado, fecha) = (10,1,100,'pagado','2026-01-15'), (11,1,200,'anulado','2026-01-31'), (12,2,300,'pagado','2026-02-01'), (13,2,NULL,'pagado','2026-02-10'), (14,NULL,50,'pagado','2026-03-05'). ¿Qué número devuelve la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT COUNT(*) FROM pedidos WHERE monto BETWEEN 100 AND 300;"
+   },
+   "answer": 3,
+   "tol": 0,
+   "why": "BETWEEN incluye ambos extremos: 100, 200 y 300. El NULL no cumple y 50 queda fuera.",
+   "concept": "x BETWEEN a AND b equivale a x >= a AND x <= b.",
+   "pitfall": "Suponer que BETWEEN excluye los extremos.",
+   "sec": 40,
+   "refs": [
+    "sqlite-expr"
+   ],
+   "tags": [
+    "filtrado"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-006",
+   "sub": "JOIN",
+   "comp": "Calcular las filas de un INNER JOIN",
+   "level": 1,
+   "type": "numeric",
+   "stem": "Datos: clientes(id, nombre, region) = (1,'Ana','RM'), (2,'Beto','Biobío'), (3,'Carla',NULL), (4,'Dario','RM'). pedidos(id, cliente_id, monto, estado, fecha) = (10,1,100,'pagado','2026-01-15'), (11,1,200,'anulado','2026-01-31'), (12,2,300,'pagado','2026-02-01'), (13,2,NULL,'pagado','2026-02-10'), (14,NULL,50,'pagado','2026-03-05'). ¿Cuántas filas cuenta la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT COUNT(*) FROM clientes c\nJOIN pedidos p ON p.cliente_id = c.id;"
+   },
+   "answer": 4,
+   "tol": 0,
+   "why": "El cliente 1 tiene 2 pedidos y el cliente 2 tiene 2. Carla y Dario no tienen y el pedido 14 no tiene cliente: 4.",
+   "concept": "INNER JOIN conserva solo las combinaciones que cumplen la condición.",
+   "pitfall": "Contar clientes en vez de combinaciones.",
+   "sec": 40,
+   "refs": [
+    "sqlite-select"
+   ],
+   "tags": [
+    "join"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-007",
+   "sub": "JOIN",
+   "comp": "Calcular las filas de un LEFT JOIN",
+   "level": 1,
+   "type": "single",
+   "stem": "Datos: clientes(id, nombre, region) = (1,'Ana','RM'), (2,'Beto','Biobío'), (3,'Carla',NULL), (4,'Dario','RM'). pedidos(id, cliente_id, monto, estado, fecha) = (10,1,100,'pagado','2026-01-15'), (11,1,200,'anulado','2026-01-31'), (12,2,300,'pagado','2026-02-01'), (13,2,NULL,'pagado','2026-02-10'), (14,NULL,50,'pagado','2026-03-05'). ¿Cuántas filas cuenta la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT COUNT(*) FROM clientes c\nLEFT JOIN pedidos p ON p.cliente_id = c.id;"
+   },
+   "options": [
+    {
+     "t": "7",
+     "ok": false,
+     "why": "Agrega el pedido sin cliente, que un LEFT JOIN desde clientes no conserva."
+    },
+    {
+     "t": "5",
+     "ok": false,
+     "why": "Es la cantidad de pedidos, incluido el que no tiene cliente."
+    },
+    {
+     "t": "6",
+     "ok": true,
+     "why": "Las 4 coincidencias más Carla y Dario, que aparecen una vez con las columnas de pedidos en NULL: 6."
+    },
+    {
+     "t": "4",
+     "ok": false,
+     "why": "Es el resultado de un INNER JOIN, sin los clientes sin pedidos."
+    }
+   ],
+   "concept": "LEFT JOIN conserva todas las filas de la tabla izquierda.",
+   "pitfall": "Asumir que el resultado tiene tantas filas como la tabla izquierda.",
+   "sec": 40,
+   "refs": [
+    "sqlite-select"
+   ],
+   "tags": [
+    "join"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-008",
+   "sub": "JOIN",
+   "comp": "Distinguir condiciones en ON y en WHERE en un LEFT JOIN",
+   "level": 3,
+   "type": "single",
+   "stem": "Se quiere listar todos los clientes con sus pedidos pagados, incluidos los clientes sin ninguno. ¿Dónde debe ir p.estado = 'pagado'?",
+   "options": [
+    {
+     "t": "En la cláusula ON del LEFT JOIN",
+     "ok": true,
+     "why": "La condición limita qué pedidos se emparejan sin eliminar clientes sin coincidencia."
+    },
+    {
+     "t": "En la cláusula ORDER BY de la consulta",
+     "ok": false,
+     "why": "ORDER BY solo ordena; no filtra pedidos."
+    },
+    {
+     "t": "En la cláusula WHERE de la consulta",
+     "ok": false,
+     "why": "WHERE descarta las filas con estado NULL y el LEFT JOIN se comporta como INNER."
+    },
+    {
+     "t": "En la cláusula HAVING de la consulta",
+     "ok": false,
+     "why": "HAVING filtra grupos y no recupera clientes sin pedidos pagados."
+    }
+   ],
+   "concept": "En un outer join, ON decide el emparejamiento y WHERE filtra el resultado posterior.",
+   "pitfall": "Convertir sin querer un LEFT JOIN en INNER JOIN.",
+   "sec": 90,
+   "refs": [
+    "sqlite-select"
+   ],
+   "tags": [
+    "join"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-009",
+   "sub": "JOIN",
+   "comp": "Reconocer el patrón anti-join",
+   "level": 2,
+   "type": "single",
+   "stem": "Datos: clientes(id, nombre, region) = (1,'Ana','RM'), (2,'Beto','Biobío'), (3,'Carla',NULL), (4,'Dario','RM'). pedidos(id, cliente_id, monto, estado, fecha) = (10,1,100,'pagado','2026-01-15'), (11,1,200,'anulado','2026-01-31'), (12,2,300,'pagado','2026-02-01'), (13,2,NULL,'pagado','2026-02-10'), (14,NULL,50,'pagado','2026-03-05'). ¿Qué devuelve la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT c.nombre FROM clientes c\nLEFT JOIN pedidos p ON p.cliente_id = c.id\nWHERE p.id IS NULL\nORDER BY c.nombre;"
+   },
+   "options": [
+    {
+     "t": "Carla y Dario",
+     "ok": true,
+     "why": "Son los clientes sin ningún pedido: su p.id queda en NULL tras el LEFT JOIN."
+    },
+    {
+     "t": "Ninguna fila",
+     "ok": false,
+     "why": "p.id sí queda en NULL en las filas sin coincidencia de un LEFT JOIN."
+    },
+    {
+     "t": "Todos los clientes",
+     "ok": false,
+     "why": "El filtro p.id IS NULL descarta a quienes tienen pedidos."
+    },
+    {
+     "t": "Ana y Beto",
+     "ok": false,
+     "why": "Tienen pedidos, así que p.id no es NULL."
+    }
+   ],
+   "concept": "LEFT JOIN más IS NULL sobre la clave derecha devuelve filas sin correspondencia.",
+   "pitfall": "Probar IS NULL sobre una columna que ya admite NULL en los datos originales.",
+   "sec": 60,
+   "refs": [
+    "sqlite-select"
+   ],
+   "tags": [
+    "join"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-010",
+   "sub": "JOIN",
+   "comp": "Detectar la duplicación de montos en un JOIN uno a muchos",
+   "level": 3,
+   "type": "single",
+   "stem": "v(k, a) = (1,100), (2,200). d(k, b) = (1,7), (1,8), (1,9), (2,5). ¿Qué valor devuelve la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT SUM(v.a) FROM v JOIN d ON d.k = v.k;"
+   },
+   "options": [
+    {
+     "t": "900",
+     "ok": false,
+     "why": "Supone que cada fila de v se repite tres veces."
+    },
+    {
+     "t": "300",
+     "ok": false,
+     "why": "Es la suma de a sin la repetición que introduce el JOIN."
+    },
+    {
+     "t": "500",
+     "ok": true,
+     "why": "La fila con a=100 se repite 3 veces y la de 200 una vez: 300 + 200 = 500, aunque la suma real de a es 300."
+    },
+    {
+     "t": "600",
+     "ok": false,
+     "why": "Supone que ambas filas de v se repiten dos veces."
+    }
+   ],
+   "concept": "Al unir uno a muchos, las medidas del lado uno se repiten; conviene agregar antes de unir.",
+   "pitfall": "Sumar después del JOIN sin revisar la cardinalidad.",
+   "sec": 90,
+   "refs": [
+    "sqlite-select",
+    "sqlite-agg"
+   ],
+   "tags": [
+    "join"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-011",
+   "sub": "JOIN",
+   "comp": "Elegir la unión para conciliar dos fuentes",
+   "level": 2,
+   "type": "single",
+   "stem": "Hay que conciliar dos nóminas y ver los RUT que están solo en A, solo en B y en ambas. ¿Qué unión por RUT lo entrega directamente?",
+   "options": [
+    {
+     "t": "CROSS JOIN",
+     "ok": false,
+     "why": "Genera todas las combinaciones, sin emparejar por RUT."
+    },
+    {
+     "t": "INNER JOIN",
+     "ok": false,
+     "why": "Solo muestra los RUT presentes en ambas nóminas."
+    },
+    {
+     "t": "LEFT JOIN desde A",
+     "ok": false,
+     "why": "Pierde los RUT que solo existen en B."
+    },
+    {
+     "t": "FULL OUTER JOIN",
+     "ok": true,
+     "why": "Conserva las filas sin coincidencia de ambos lados, además de las coincidentes."
+    }
+   ],
+   "concept": "FULL OUTER JOIN reúne las coincidencias y los no emparejados de cada lado.",
+   "pitfall": "Conciliar con LEFT JOIN y no ver los registros sobrantes de la otra fuente.",
+   "sec": 60,
+   "refs": [
+    "sqlite-select"
+   ],
+   "tags": [
+    "join"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "sql-datos-012",
+   "sub": "JOIN",
+   "comp": "Calcular un producto cartesiano",
+   "level": 1,
+   "type": "numeric",
+   "stem": "Datos: clientes(id, nombre, region) = (1,'Ana','RM'), (2,'Beto','Biobío'), (3,'Carla',NULL), (4,'Dario','RM'). pedidos(id, cliente_id, monto, estado, fecha) = (10,1,100,'pagado','2026-01-15'), (11,1,200,'anulado','2026-01-31'), (12,2,300,'pagado','2026-02-01'), (13,2,NULL,'pagado','2026-02-10'), (14,NULL,50,'pagado','2026-03-05'). ¿Cuántas filas cuenta la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT COUNT(*) FROM clientes CROSS JOIN pedidos;"
+   },
+   "answer": 20,
+   "tol": 0,
+   "why": "4 clientes por 5 pedidos: 20 combinaciones.",
+   "concept": "CROSS JOIN produce el producto cartesiano.",
+   "pitfall": "Omitir la condición de unión y multiplicar filas sin notarlo.",
+   "sec": 40,
+   "refs": [
+    "sqlite-select"
+   ],
+   "tags": [
+    "join"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-013",
+   "sub": "NULL",
+   "comp": "Entender cómo agregan COUNT y AVG con NULL",
+   "level": 2,
+   "type": "single",
+   "stem": "Datos: clientes(id, nombre, region) = (1,'Ana','RM'), (2,'Beto','Biobío'), (3,'Carla',NULL), (4,'Dario','RM'). pedidos(id, cliente_id, monto, estado, fecha) = (10,1,100,'pagado','2026-01-15'), (11,1,200,'anulado','2026-01-31'), (12,2,300,'pagado','2026-02-01'), (13,2,NULL,'pagado','2026-02-10'), (14,NULL,50,'pagado','2026-03-05'). ¿Qué devuelve la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT COUNT(*), COUNT(monto), AVG(monto) FROM pedidos;"
+   },
+   "options": [
+    {
+     "t": "5, 5, 130.0",
+     "ok": false,
+     "why": "COUNT(monto) no cuenta el NULL y AVG no lo trata como cero."
+    },
+    {
+     "t": "5, 4, 162.5",
+     "ok": true,
+     "why": "COUNT(*) cuenta filas; COUNT(monto) y AVG(monto) ignoran el NULL: 650 / 4."
+    },
+    {
+     "t": "4, 4, 162.5",
+     "ok": false,
+     "why": "COUNT(*) cuenta todas las filas, incluida la del monto NULL."
+    },
+    {
+     "t": "5, 4, 130.0",
+     "ok": false,
+     "why": "AVG divide por los 4 valores no nulos, no por las 5 filas."
+    }
+   ],
+   "concept": "Las agregaciones sobre una columna ignoran NULL.",
+   "pitfall": "Interpretar AVG como suma dividida por el total de filas.",
+   "sec": 60,
+   "refs": [
+    "sqlite-agg",
+    "sqlite-null"
+   ],
+   "tags": [
+    "null"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-014",
+   "sub": "NULL",
+   "comp": "Aplicar la lógica de tres valores",
+   "level": 2,
+   "type": "single",
+   "stem": "Datos: clientes(id, nombre, region) = (1,'Ana','RM'), (2,'Beto','Biobío'), (3,'Carla',NULL), (4,'Dario','RM'). pedidos(id, cliente_id, monto, estado, fecha) = (10,1,100,'pagado','2026-01-15'), (11,1,200,'anulado','2026-01-31'), (12,2,300,'pagado','2026-02-01'), (13,2,NULL,'pagado','2026-02-10'), (14,NULL,50,'pagado','2026-03-05'). ¿Qué número devuelve la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT COUNT(*) FROM clientes WHERE region <> 'RM';"
+   },
+   "options": [
+    {
+     "t": "3",
+     "ok": false,
+     "why": "Cuenta a quienes sí son de la RM junto con Beto."
+    },
+    {
+     "t": "0",
+     "ok": false,
+     "why": "Beto tiene región 'Biobío', distinta de 'RM'."
+    },
+    {
+     "t": "2",
+     "ok": false,
+     "why": "Incluye a Carla, cuya región NULL no cumple la comparación."
+    },
+    {
+     "t": "1",
+     "ok": true,
+     "why": "Solo Beto cumple. Para Carla, NULL <> 'RM' es desconocido y WHERE la descarta."
+    }
+   ],
+   "concept": "Comparar con NULL produce UNKNOWN, que WHERE no acepta.",
+   "pitfall": "Creer que <> incluye a las filas sin dato.",
+   "sec": 60,
+   "refs": [
+    "sqlite-null"
+   ],
+   "tags": [
+    "null"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-015",
+   "sub": "NULL",
+   "comp": "Anticipar el efecto de NULL en NOT IN",
+   "level": 3,
+   "type": "single",
+   "stem": "Datos: clientes(id, nombre, region) = (1,'Ana','RM'), (2,'Beto','Biobío'), (3,'Carla',NULL), (4,'Dario','RM'). pedidos(id, cliente_id, monto, estado, fecha) = (10,1,100,'pagado','2026-01-15'), (11,1,200,'anulado','2026-01-31'), (12,2,300,'pagado','2026-02-01'), (13,2,NULL,'pagado','2026-02-10'), (14,NULL,50,'pagado','2026-03-05'). ¿Qué número devuelve la consulta y por qué?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT COUNT(*) FROM clientes\nWHERE id NOT IN (SELECT cliente_id FROM pedidos);"
+   },
+   "options": [
+    {
+     "t": "0, porque la subconsulta contiene un NULL",
+     "ok": true,
+     "why": "Para un id que no está en la lista, la comparación con NULL queda desconocida y la fila se descarta."
+    },
+    {
+     "t": "2, porque Carla y Dario no tienen pedidos",
+     "ok": false,
+     "why": "Eso se obtendría excluyendo los NULL en la subconsulta o usando NOT EXISTS."
+    },
+    {
+     "t": "4, porque NOT IN omite las listas con NULL",
+     "ok": false,
+     "why": "El NULL no se omite; impide que la condición sea verdadera."
+    },
+    {
+     "t": "3, porque el NULL cuenta como otro cliente",
+     "ok": false,
+     "why": "La consulta cuenta filas de clientes y NULL no es un cliente."
+    }
+   ],
+   "concept": "NOT EXISTS evita la trampa de NOT IN con subconsultas que devuelven NULL.",
+   "pitfall": "Usar NOT IN sobre una columna anulable.",
+   "sec": 90,
+   "refs": [
+    "sqlite-expr",
+    "sqlite-null"
+   ],
+   "tags": [
+    "null"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-016",
+   "sub": "NULL",
+   "comp": "Comparar correctamente con NULL",
+   "level": 1,
+   "type": "tf",
+   "stem": "La condición monto = NULL selecciona las filas cuyo monto está vacío.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "No es así: cualquier comparación con = contra NULL es desconocida."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: debe usarse monto IS NULL."
+    }
+   ],
+   "concept": "NULL representa un valor desconocido y se evalúa con IS NULL o IS NOT NULL.",
+   "pitfall": "Usar = NULL como en otros lenguajes.",
+   "sec": 40,
+   "refs": [
+    "sqlite-null"
+   ],
+   "tags": [
+    "null"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-017",
+   "sub": "NULL",
+   "comp": "Medir el efecto de imputar cero con COALESCE",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Datos: clientes(id, nombre, region) = (1,'Ana','RM'), (2,'Beto','Biobío'), (3,'Carla',NULL), (4,'Dario','RM'). pedidos(id, cliente_id, monto, estado, fecha) = (10,1,100,'pagado','2026-01-15'), (11,1,200,'anulado','2026-01-31'), (12,2,300,'pagado','2026-02-01'), (13,2,NULL,'pagado','2026-02-10'), (14,NULL,50,'pagado','2026-03-05'). ¿Qué valor devuelve SELECT AVG(COALESCE(monto, 0)) FROM pedidos?",
+   "answer": 130,
+   "tol": 0.01,
+   "why": "El NULL pasa a 0: (100+200+300+0+50)/5 = 130, distinto del 162,5 que entrega AVG(monto).",
+   "concept": "COALESCE devuelve el primer argumento no nulo.",
+   "pitfall": "Reemplazar por cero un dato desconocido sin validar que realmente sea cero.",
+   "sec": 60,
+   "refs": [
+    "sqlite-agg",
+    "sqlite-expr"
+   ],
+   "tags": [
+    "null"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-018",
+   "sub": "NULL",
+   "comp": "Conocer el resultado de SUM sin filas",
+   "level": 2,
+   "type": "single",
+   "stem": "Un SELECT SUM(monto) sin GROUP BY tiene un WHERE que no selecciona ninguna fila. ¿Qué entrega?",
+   "options": [
+    {
+     "t": "Un error de ejecución",
+     "ok": false,
+     "why": "Un conjunto vacío es válido para agregar."
+    },
+    {
+     "t": "Ninguna fila de resultado",
+     "ok": false,
+     "why": "Una agregación sin GROUP BY siempre produce una fila."
+    },
+    {
+     "t": "Una fila con valor 0",
+     "ok": false,
+     "why": "Es lo que entrega COUNT, o la función total() propia de SQLite, no SUM."
+    },
+    {
+     "t": "Una fila con valor NULL",
+     "ok": true,
+     "why": "SUM de un conjunto vacío es NULL; se puede envolver en COALESCE."
+    }
+   ],
+   "concept": "SUM, AVG, MIN y MAX devuelven NULL sin valores; COUNT devuelve 0.",
+   "pitfall": "Propagar un NULL a un indicador que debía mostrar cero.",
+   "sec": 60,
+   "refs": [
+    "sqlite-agg"
+   ],
+   "tags": [
+    "null"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-019",
+   "sub": "NULL",
+   "comp": "Evitar división por cero y división entera",
+   "level": 2,
+   "type": "single",
+   "stem": "Para calcular la tasa ventas / visitas con columnas enteras, donde visitas puede ser 0, ¿qué expresión es adecuada en SQLite?",
+   "options": [
+    {
+     "t": "ventas / NULLIF(visitas, 0) * 1.0",
+     "ok": false,
+     "why": "La división entera ocurre antes de multiplicar y trunca el resultado."
+    },
+    {
+     "t": "ventas * 1.0 / NULLIF(visitas, 0)",
+     "ok": true,
+     "why": "Fuerza división decimal y devuelve NULL cuando visitas es 0."
+    },
+    {
+     "t": "NULLIF(ventas / visitas, 0) * 1.0",
+     "ok": false,
+     "why": "Divide antes de proteger el denominador y trunca con enteros."
+    },
+    {
+     "t": "ventas * 1.0 / COALESCE(visitas, 0)",
+     "ok": false,
+     "why": "COALESCE no cambia un 0 y además convierte un NULL en 0."
+    }
+   ],
+   "concept": "NULLIF(a,b) devuelve NULL si a = b; en SQLite entero entre entero da entero.",
+   "pitfall": "Obtener tasas en cero por división entera.",
+   "sec": 60,
+   "refs": [
+    "sqlite-expr"
+   ],
+   "tags": [
+    "null"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-020",
+   "sub": "CASE",
+   "comp": "Evaluar las ramas de CASE en orden",
+   "level": 1,
+   "type": "single",
+   "stem": "Para un pedido con monto 300, ¿qué devuelve la expresión?",
+   "code": {
+    "lang": "sql",
+    "text": "CASE WHEN monto >= 100 THEN 'medio'\n     WHEN monto >= 300 THEN 'alto'\n     ELSE 'bajo' END"
+   },
+   "options": [
+    {
+     "t": "NULL",
+     "ok": false,
+     "why": "Hay una rama verdadera, así que no devuelve NULL."
+    },
+    {
+     "t": "'medio'",
+     "ok": true,
+     "why": "CASE devuelve la primera rama verdadera; 300 >= 100 se cumple antes."
+    },
+    {
+     "t": "'bajo'",
+     "ok": false,
+     "why": "ELSE solo aplica si ninguna rama es verdadera."
+    },
+    {
+     "t": "'alto'",
+     "ok": false,
+     "why": "La rama de 300 nunca se alcanza porque la anterior ya capturó el valor."
+    }
+   ],
+   "concept": "Las condiciones de CASE se evalúan de arriba hacia abajo.",
+   "pitfall": "Ordenar los tramos del menor al mayor umbral usando >=.",
+   "sec": 40,
+   "refs": [
+    "sqlite-expr"
+   ],
+   "tags": [
+    "case"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-021",
+   "sub": "CASE",
+   "comp": "Contar condicionalmente con CASE",
+   "level": 2,
+   "type": "single",
+   "stem": "Datos: clientes(id, nombre, region) = (1,'Ana','RM'), (2,'Beto','Biobío'), (3,'Carla',NULL), (4,'Dario','RM'). pedidos(id, cliente_id, monto, estado, fecha) = (10,1,100,'pagado','2026-01-15'), (11,1,200,'anulado','2026-01-31'), (12,2,300,'pagado','2026-02-01'), (13,2,NULL,'pagado','2026-02-10'), (14,NULL,50,'pagado','2026-03-05'). ¿Qué devuelve la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT COUNT(CASE WHEN estado='pagado' THEN 1 ELSE 0 END),\n       SUM(CASE WHEN estado='pagado' THEN 1 ELSE 0 END)\nFROM pedidos;"
+   },
+   "options": [
+    {
+     "t": "4 y 5",
+     "ok": false,
+     "why": "Es al revés: COUNT cuenta las 5 filas."
+    },
+    {
+     "t": "4 y 4",
+     "ok": false,
+     "why": "COUNT no excluye los ceros; para eso habría que omitir el ELSE."
+    },
+    {
+     "t": "5 y 4",
+     "ok": true,
+     "why": "COUNT cuenta cualquier valor no nulo, incluido 0; SUM suma solo los unos."
+    },
+    {
+     "t": "5 y 5",
+     "ok": false,
+     "why": "El pedido anulado aporta 0 a SUM."
+    }
+   ],
+   "concept": "Para contar con COUNT(CASE...) no se pone ELSE, de modo que lo no cumplido sea NULL.",
+   "pitfall": "Poner ELSE 0 dentro de COUNT.",
+   "sec": 60,
+   "refs": [
+    "sqlite-agg",
+    "sqlite-expr"
+   ],
+   "tags": [
+    "case"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-022",
+   "sub": "CASE",
+   "comp": "Usar agregación condicional",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Datos: clientes(id, nombre, region) = (1,'Ana','RM'), (2,'Beto','Biobío'), (3,'Carla',NULL), (4,'Dario','RM'). pedidos(id, cliente_id, monto, estado, fecha) = (10,1,100,'pagado','2026-01-15'), (11,1,200,'anulado','2026-01-31'), (12,2,300,'pagado','2026-02-01'), (13,2,NULL,'pagado','2026-02-10'), (14,NULL,50,'pagado','2026-03-05'). ¿Cuánto devuelve SELECT SUM(CASE WHEN estado='pagado' THEN monto END) FROM pedidos?",
+   "answer": 450,
+   "tol": 0,
+   "why": "Pagados: 100 + 300 + 50 = 450; el monto NULL se ignora y el anulado queda en NULL por no tener ELSE.",
+   "concept": "La agregación condicional permite convertir categorías en columnas.",
+   "pitfall": "Sumar todos los estados al omitir la condición.",
+   "sec": 60,
+   "refs": [
+    "sqlite-agg",
+    "sqlite-expr"
+   ],
+   "tags": [
+    "case"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-023",
+   "sub": "CASE",
+   "comp": "Reconocer el CASE simple frente a NULL",
+   "level": 3,
+   "type": "tf",
+   "stem": "La expresión CASE region WHEN NULL THEN 'Sin dato' ELSE region END etiqueta como 'Sin dato' las regiones vacías.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "No las etiqueta: el CASE simple compara con igualdad y NULL no es igual a NULL."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: se necesita CASE WHEN region IS NULL o COALESCE."
+    }
+   ],
+   "concept": "El CASE simple equivale a comparaciones con =.",
+   "pitfall": "Esperar que WHEN NULL funcione como IS NULL.",
+   "sec": 90,
+   "refs": [
+    "sqlite-expr",
+    "sqlite-null"
+   ],
+   "tags": [
+    "case"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-024",
+   "sub": "CTE",
+   "comp": "Agregar en dos niveles con una CTE",
+   "level": 3,
+   "type": "single",
+   "stem": "Datos: clientes(id, nombre, region) = (1,'Ana','RM'), (2,'Beto','Biobío'), (3,'Carla',NULL), (4,'Dario','RM'). pedidos(id, cliente_id, monto, estado, fecha) = (10,1,100,'pagado','2026-01-15'), (11,1,200,'anulado','2026-01-31'), (12,2,300,'pagado','2026-02-01'), (13,2,NULL,'pagado','2026-02-10'), (14,NULL,50,'pagado','2026-03-05'). ¿Qué valor devuelve la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "WITH t AS (\n  SELECT cliente_id, SUM(monto) AS s FROM pedidos\n  WHERE cliente_id IS NOT NULL AND estado = 'pagado'\n  GROUP BY cliente_id)\nSELECT AVG(s) FROM t;"
+   },
+   "options": [
+    {
+     "t": "300",
+     "ok": false,
+     "why": "Se obtiene al incluir el pedido anulado del cliente 1."
+    },
+    {
+     "t": "400",
+     "ok": false,
+     "why": "Es la suma de los totales por cliente, no su promedio."
+    },
+    {
+     "t": "150",
+     "ok": false,
+     "why": "Promedia los pedidos pagados con monto no nulo (450/3), no los totales por cliente."
+    },
+    {
+     "t": "200",
+     "ok": true,
+     "why": "La CTE entrega 100 para el cliente 1 (el anulado se excluye) y 300 para el cliente 2; el promedio es 200."
+    }
+   ],
+   "concept": "Una CTE nombra un resultado intermedio y permite agregar sobre agregados.",
+   "pitfall": "Promediar pedidos cuando se pide el promedio por cliente.",
+   "sec": 90,
+   "refs": [
+    "sqlite-with",
+    "sqlite-agg"
+   ],
+   "tags": [
+    "cte"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-025",
+   "sub": "CTE",
+   "comp": "Seguir una CTE recursiva",
+   "level": 3,
+   "type": "numeric",
+   "stem": "¿Qué valor devuelve la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "WITH RECURSIVE n(x) AS (\n  SELECT 1\n  UNION ALL\n  SELECT x + 1 FROM n WHERE x < 5)\nSELECT SUM(x) FROM n;"
+   },
+   "answer": 15,
+   "tol": 0,
+   "why": "La CTE genera 1, 2, 3, 4 y 5 (no avanza cuando x deja de ser menor que 5); la suma es 15.",
+   "concept": "Una CTE recursiva tiene un caso base y un paso recursivo con condición de término.",
+   "pitfall": "Equivocarse en el último valor generado.",
+   "sec": 90,
+   "refs": [
+    "sqlite-with"
+   ],
+   "tags": [
+    "cte"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-026",
+   "sub": "CTE",
+   "comp": "Reconocer propiedades de las CTE",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Cuáles afirmaciones sobre una CTE (cláusula WITH) son correctas?",
+   "options": [
+    {
+     "t": "Garantiza un plan más rápido que una subconsulta",
+     "ok": false,
+     "why": "El rendimiento depende del motor y del plan."
+    },
+    {
+     "t": "Permite que una CTE posterior use una anterior",
+     "ok": true,
+     "why": "Se pueden encadenar pasos."
+    },
+    {
+     "t": "Crea una tabla permanente en la base de datos",
+     "ok": false,
+     "why": "No persiste objetos."
+    },
+    {
+     "t": "Existe solo durante la sentencia en la que se define",
+     "ok": true,
+     "why": "Su alcance es esa sentencia."
+    }
+   ],
+   "concept": "Las CTE mejoran la legibilidad al dividir la consulta en pasos.",
+   "pitfall": "Atribuirles persistencia o velocidad garantizada.",
+   "sec": 60,
+   "refs": [
+    "sqlite-with"
+   ],
+   "tags": [
+    "cte"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "sql-datos-027",
+   "sub": "Ventanas",
+   "comp": "Diferenciar las funciones de ranking",
+   "level": 2,
+   "type": "match",
+   "stem": "Con puntajes 90, 80, 80, 70 ordenados de mayor a menor, relaciona cada función con su salida.",
+   "pairs": [
+    [
+     "ROW_NUMBER()",
+     "1, 2, 3, 4"
+    ],
+    [
+     "RANK()",
+     "1, 2, 2, 4"
+    ],
+    [
+     "DENSE_RANK()",
+     "1, 2, 2, 3"
+    ]
+   ],
+   "why": "ROW_NUMBER numera sin empates, RANK deja huecos tras un empate y DENSE_RANK no los deja.",
+   "concept": "Las tres asignan posiciones, pero tratan los empates de forma distinta.",
+   "pitfall": "Usar RANK cuando se requiere exactamente una fila por grupo.",
+   "sec": 60,
+   "refs": [
+    "sqlite-window"
+   ],
+   "tags": [
+    "ventanas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-028",
+   "sub": "Ventanas",
+   "comp": "Calcular un acumulado",
+   "level": 2,
+   "type": "single",
+   "stem": "m(mes, v) = (1,10), (2,25), (3,15), (4,30). ¿Qué valor entrega SUM(v) OVER (ORDER BY mes) en el mes 3?",
+   "options": [
+    {
+     "t": "50",
+     "ok": true,
+     "why": "Acumulado hasta el mes 3: 10 + 25 + 15 = 50."
+    },
+    {
+     "t": "40",
+     "ok": false,
+     "why": "Suma solo los meses 2 y 3."
+    },
+    {
+     "t": "80",
+     "ok": false,
+     "why": "Es el total de los cuatro meses."
+    },
+    {
+     "t": "15",
+     "ok": false,
+     "why": "Es solo el valor del mes 3."
+    }
+   ],
+   "concept": "Con ORDER BY en la ventana, la suma agrega desde el inicio hasta la fila actual y sus pares.",
+   "pitfall": "Esperar el total general en cada fila.",
+   "sec": 60,
+   "refs": [
+    "sqlite-window"
+   ],
+   "tags": [
+    "ventanas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-029",
+   "sub": "Ventanas",
+   "comp": "Calcular variaciones con LAG",
+   "level": 2,
+   "type": "single",
+   "stem": "m(mes, v) = (1,10), (2,25), (3,15), (4,30). ¿Qué devuelve v - LAG(v) OVER (ORDER BY mes), en orden de mes?",
+   "options": [
+    {
+     "t": "10, 15, -10, 15",
+     "ok": false,
+     "why": "Sin fila previa LAG devuelve NULL, y restar NULL da NULL."
+    },
+    {
+     "t": "-15, 10, -15, NULL",
+     "ok": false,
+     "why": "Eso resulta de v - LEAD(v), que mira la fila siguiente."
+    },
+    {
+     "t": "NULL, 15, -10, 15",
+     "ok": true,
+     "why": "El primer mes no tiene anterior; en los demás se resta el valor previo."
+    },
+    {
+     "t": "NULL, -15, 10, -15",
+     "ok": false,
+     "why": "La resta es actual menos anterior, no al revés."
+    }
+   ],
+   "concept": "LAG accede a una fila anterior de la partición; LEAD, a una posterior.",
+   "pitfall": "Olvidar ordenar la ventana.",
+   "sec": 60,
+   "refs": [
+    "sqlite-window"
+   ],
+   "tags": [
+    "ventanas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-030",
+   "sub": "Ventanas",
+   "comp": "Calcular una media móvil con marco explícito",
+   "level": 3,
+   "type": "numeric",
+   "stem": "m(mes, v) = (1,10), (2,25), (3,15), (4,30). ¿Qué valor entrega AVG(v) OVER (ORDER BY mes ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) en el mes 4? Usa dos decimales.",
+   "answer": 23.33,
+   "tol": 0.01,
+   "why": "El marco contiene los meses 2, 3 y 4: (25 + 15 + 30) / 3 = 23,33.",
+   "concept": "ROWS define el marco por cantidad de filas.",
+   "pitfall": "Contar solo dos filas al leer 2 PRECEDING.",
+   "sec": 90,
+   "refs": [
+    "sqlite-window"
+   ],
+   "tags": [
+    "ventanas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-031",
+   "sub": "Ventanas",
+   "comp": "Obtener el último registro por entidad",
+   "level": 3,
+   "type": "single",
+   "stem": "Una tabla guarda varios estados por cliente. ¿Qué enfoque devuelve la fila completa más reciente de cada cliente, una sola por cliente?",
+   "options": [
+    {
+     "t": "ROW_NUMBER() por cliente con fecha DESC y filtrar el valor 1 en una consulta externa",
+     "ok": true,
+     "why": "Numera cada partición y conserva exactamente la primera fila."
+    },
+    {
+     "t": "ORDER BY fecha DESC sobre toda la tabla y aplicar LIMIT 1 al resultado obtenido",
+     "ok": false,
+     "why": "Devuelve una sola fila global, no una por cliente."
+    },
+    {
+     "t": "GROUP BY cliente seleccionando MAX(fecha) junto con MAX(estado) de la misma tabla",
+     "ok": false,
+     "why": "Los máximos se calculan por separado y pueden venir de filas distintas."
+    },
+    {
+     "t": "ROW_NUMBER() por cliente con fecha DESC y filtrar el valor 1 en el mismo WHERE",
+     "ok": false,
+     "why": "Las funciones de ventana no se pueden usar en WHERE."
+    }
+   ],
+   "concept": "El patrón top-N por grupo usa una función de ventana y un filtro posterior.",
+   "pitfall": "Mezclar columnas de distintas filas con varios MAX.",
+   "sec": 90,
+   "refs": [
+    "sqlite-window"
+   ],
+   "tags": [
+    "ventanas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "sql-datos-032",
+   "sub": "Ventanas",
+   "comp": "Distinguir PARTITION BY de GROUP BY",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué diferencia a AVG(sueldo) OVER (PARTITION BY area) de AVG(sueldo) con GROUP BY area?",
+   "options": [
+    {
+     "t": "La ventana devuelve una sola fila por área junto con su promedio",
+     "ok": false,
+     "why": "Eso es lo que hace GROUP BY."
+    },
+    {
+     "t": "La ventana promedia toda la tabla sin considerar el área indicada",
+     "ok": false,
+     "why": "PARTITION BY limita el cálculo a cada área."
+    },
+    {
+     "t": "La ventana conserva cada fila y le agrega el promedio de su área",
+     "ok": true,
+     "why": "No colapsa filas; repite el promedio en cada una."
+    },
+    {
+     "t": "La ventana exige ordenar las filas por sueldo antes de promediar",
+     "ok": false,
+     "why": "ORDER BY no es obligatorio para agregar sobre la partición."
+    }
+   ],
+   "concept": "Las funciones de ventana calculan sobre filas relacionadas sin agruparlas.",
+   "pitfall": "Usar GROUP BY cuando se necesita comparar cada fila con su grupo.",
+   "sec": 40,
+   "refs": [
+    "sqlite-window"
+   ],
+   "tags": [
+    "ventanas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-033",
+   "sub": "Duplicados",
+   "comp": "Identificar claves duplicadas",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué consulta lista los RUT que aparecen más de una vez en la tabla personas?",
+   "options": [
+    {
+     "t": "SELECT DISTINCT rut FROM personas WHERE COUNT(*) > 1",
+     "ok": false,
+     "why": "COUNT no puede usarse en WHERE."
+    },
+    {
+     "t": "SELECT DISTINCT rut FROM personas ORDER BY rut DESC",
+     "ok": false,
+     "why": "Elimina repeticiones del resultado pero no indica cuáles se repetían."
+    },
+    {
+     "t": "SELECT rut FROM personas GROUP BY rut WHERE COUNT(*) > 1",
+     "ok": false,
+     "why": "El filtro de grupos es HAVING y WHERE no va después de GROUP BY."
+    },
+    {
+     "t": "SELECT rut FROM personas GROUP BY rut HAVING COUNT(*) > 1",
+     "ok": true,
+     "why": "Agrupa por RUT y conserva los grupos repetidos."
+    }
+   ],
+   "concept": "Duplicado según una clave de negocio: más de una fila con la misma clave.",
+   "pitfall": "Usar DISTINCT para ocultar duplicados sin diagnosticarlos.",
+   "sec": 40,
+   "refs": [
+    "sqlite-agg",
+    "sqlite-select"
+   ],
+   "tags": [
+    "duplicados"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-034",
+   "sub": "Duplicados",
+   "comp": "Diferenciar UNION de UNION ALL",
+   "level": 1,
+   "type": "numeric",
+   "stem": "a(x) contiene 1, 2, 2 y z(x) contiene 2, 3. ¿Cuántas filas devuelve SELECT x FROM a UNION SELECT x FROM z?",
+   "answer": 3,
+   "tol": 0,
+   "why": "UNION elimina duplicados del resultado completo: quedan 1, 2 y 3. UNION ALL daría 5.",
+   "concept": "UNION deduplica; UNION ALL concatena.",
+   "pitfall": "Usar UNION al apilar transacciones legítimamente iguales.",
+   "sec": 40,
+   "refs": [
+    "sqlite-select"
+   ],
+   "tags": [
+    "duplicados"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-035",
+   "sub": "Fechas",
+   "comp": "Filtrar un mes sobre marcas de tiempo",
+   "level": 3,
+   "type": "single",
+   "stem": "La columna t guarda fecha y hora como texto ISO 'AAAA-MM-DD HH:MM:SS' en SQLite. ¿Qué filtro incluye exactamente enero de 2026?",
+   "options": [
+    {
+     "t": "t >= '2026-01-01' AND t < '2026-02-01'",
+     "ok": true,
+     "why": "El intervalo semiabierto incluye cualquier hora del 31 de enero y nada de febrero."
+    },
+    {
+     "t": "t BETWEEN '2026-01-01' AND '2026-01-31'",
+     "ok": false,
+     "why": "Excluye las marcas del 31 de enero, que como texto son posteriores a '2026-01-31'."
+    },
+    {
+     "t": "t >= '2026-01-01' AND t <= '2026-02-01 23:59:59'",
+     "ok": false,
+     "why": "Incluye además registros de febrero."
+    },
+    {
+     "t": "t > '2026-01-01' AND t <= '2026-01-31'",
+     "ok": false,
+     "why": "También pierde todo el día 31."
+    }
+   ],
+   "concept": "Los rangos semiabiertos desde el inicio hasta el inicio siguiente evitan problemas con la hora.",
+   "pitfall": "Usar BETWEEN con una fecha final sin hora.",
+   "sec": 90,
+   "refs": [
+    "sqlite-date",
+    "sqlite-expr"
+   ],
+   "tags": [
+    "fechas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-036",
+   "sub": "Fechas",
+   "comp": "Agrupar por mes sin mezclar años",
+   "level": 2,
+   "type": "single",
+   "stem": "Con datos de varios años en SQLite, ¿qué expresión de agrupación produce una serie mensual correcta?",
+   "options": [
+    {
+     "t": "strftime('%Y-%m', fecha)",
+     "ok": true,
+     "why": "Combina año y mes, así que enero de cada año queda separado y ordenable."
+    },
+    {
+     "t": "strftime('%m', fecha)",
+     "ok": false,
+     "why": "Suma en un mismo grupo los meses de distintos años."
+    },
+    {
+     "t": "strftime('%d', fecha)",
+     "ok": false,
+     "why": "Agrupa por día del mes."
+    },
+    {
+     "t": "strftime('%Y', fecha)",
+     "ok": false,
+     "why": "Agrupa por año, no por mes."
+    }
+   ],
+   "concept": "Una serie temporal necesita una clave de período completa.",
+   "pitfall": "Agrupar solo por el número de mes.",
+   "sec": 60,
+   "refs": [
+    "sqlite-date"
+   ],
+   "tags": [
+    "fechas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-037",
+   "sub": "JOIN",
+   "comp": "Leer una autounión jerárquica",
+   "level": 2,
+   "type": "single",
+   "stem": "emp(id, nombre, jefe_id) = (1,'Eva',NULL), (2,'Luis',1), (3,'Mara',1), (4,'Nico',2). ¿Qué devuelve la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT e.nombre, j.nombre\nFROM emp e\nJOIN emp j ON j.id = e.jefe_id\nWHERE j.nombre = 'Eva'\nORDER BY e.nombre;"
+   },
+   "options": [
+    {
+     "t": "Eva junto a NULL, porque no tiene jefatura",
+     "ok": false,
+     "why": "El INNER JOIN descarta a Eva como subordinada."
+    },
+    {
+     "t": "Luis, Mara y Nico, cada uno junto a Eva",
+     "ok": false,
+     "why": "Nico depende de Luis; la unión no recorre varios niveles."
+    },
+    {
+     "t": "Luis y Mara, cada uno junto a Eva",
+     "ok": true,
+     "why": "El alias j representa a la jefatura; solo Luis y Mara tienen jefe_id = 1."
+    },
+    {
+     "t": "Solo Eva, repetida junto a Luis y a Mara",
+     "ok": false,
+     "why": "La primera columna es e, es decir, la persona subordinada."
+    }
+   ],
+   "concept": "Una autounión usa la misma tabla con dos alias que cumplen roles distintos.",
+   "pitfall": "Intercambiar los alias de persona y jefatura.",
+   "sec": 60,
+   "refs": [
+    "sqlite-select"
+   ],
+   "tags": [
+    "join"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-038",
+   "sub": "Subconsultas",
+   "comp": "Elegir EXISTS para filtrar sin multiplicar filas",
+   "level": 2,
+   "type": "single",
+   "stem": "Se necesita cada cliente con al menos una compra, una sola vez, sin traer datos de las compras. ¿Qué forma lo expresa directamente?",
+   "options": [
+    {
+     "t": "WHERE EXISTS (subconsulta correlacionada)",
+     "ok": true,
+     "why": "Solo comprueba existencia; no multiplica al cliente por sus compras."
+    },
+    {
+     "t": "CROSS JOIN con la tabla de compras",
+     "ok": false,
+     "why": "Combina cada cliente con cada compra, sin relación."
+    },
+    {
+     "t": "INNER JOIN con la tabla de compras",
+     "ok": false,
+     "why": "Repite al cliente por cada compra si no se deduplica después."
+    },
+    {
+     "t": "LEFT JOIN con la tabla de compras",
+     "ok": false,
+     "why": "Conserva también a quienes no han comprado y repite filas."
+    }
+   ],
+   "concept": "EXISTS es verdadero si la subconsulta produce al menos una fila.",
+   "pitfall": "Tapar con DISTINCT la multiplicación de un JOIN innecesario.",
+   "sec": 60,
+   "refs": [
+    "sqlite-expr"
+   ],
+   "tags": [
+    "subconsultas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-039",
+   "sub": "Subconsultas",
+   "comp": "Evaluar una subconsulta correlacionada",
+   "level": 3,
+   "type": "single",
+   "stem": "e(n, area, s) = ('a','x',10), ('b','x',30), ('c','y',100), ('d','y',120), ('f','y',140). ¿Qué nombres devuelve la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT n FROM e a\nWHERE s > (SELECT AVG(s) FROM e b WHERE b.area = a.area)\nORDER BY n;"
+   },
+   "options": [
+    {
+     "t": "b, d y f",
+     "ok": false,
+     "why": "d iguala el promedio de su área y la condición es estrictamente mayor."
+    },
+    {
+     "t": "solo f",
+     "ok": false,
+     "why": "También b supera el promedio de su propia área."
+    },
+    {
+     "t": "b y f",
+     "ok": true,
+     "why": "Los promedios por área son 20 y 120; solo 30 y 140 los superan."
+    },
+    {
+     "t": "c, d y f",
+     "ok": false,
+     "why": "Eso compara con el promedio general (80), no con el del área."
+    }
+   ],
+   "concept": "Una subconsulta correlacionada se evalúa en función de la fila externa.",
+   "pitfall": "Comparar contra el promedio global.",
+   "sec": 90,
+   "refs": [
+    "sqlite-expr",
+    "sqlite-agg"
+   ],
+   "tags": [
+    "subconsultas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-040",
+   "sub": "Agregación",
+   "comp": "Reconocer que los usuarios únicos no son aditivos",
+   "level": 2,
+   "type": "numeric",
+   "stem": "v(dia, u) = (1,1), (1,2), (2,1), (2,3). Hay 2 usuarios únicos cada día. ¿Cuántos usuarios únicos hay en los dos días juntos?",
+   "answer": 3,
+   "tol": 0,
+   "why": "Los usuarios son 1, 2 y 3. Sumar los diarios daría 4 porque el usuario 1 aparece en ambos días.",
+   "concept": "COUNT(DISTINCT) debe recalcularse en cada nivel de agregación.",
+   "pitfall": "Sumar únicos diarios para obtener únicos del mes.",
+   "sec": 60,
+   "refs": [
+    "sqlite-agg"
+   ],
+   "tags": [
+    "agregación"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-041",
+   "sub": "Agregación",
+   "comp": "Encontrar entidades que cumplen todos los criterios",
+   "level": 3,
+   "type": "single",
+   "stem": "m(persona, curso) puede repetir inscripciones. ¿Qué consulta lista a quienes tienen tanto 'SQL' como 'R'?",
+   "options": [
+    {
+     "t": "WHERE curso = 'SQL' AND curso = 'R' GROUP BY persona HAVING COUNT(*) >= 1",
+     "ok": false,
+     "why": "Ninguna fila puede tener ambos valores a la vez."
+    },
+    {
+     "t": "WHERE curso = 'SQL' OR curso = 'R' GROUP BY persona HAVING COUNT(curso) >= 1",
+     "ok": false,
+     "why": "Basta con uno de los dos cursos para aparecer."
+    },
+    {
+     "t": "WHERE curso IN ('SQL','R') GROUP BY persona HAVING COUNT(DISTINCT curso) = 2",
+     "ok": true,
+     "why": "Exige dos cursos distintos por persona aunque haya filas repetidas."
+    },
+    {
+     "t": "WHERE curso IN ('SQL','R') GROUP BY persona HAVING COUNT(*) = 2",
+     "ok": false,
+     "why": "Una persona con 'SQL' inscrito dos veces también cumple."
+    }
+   ],
+   "concept": "La división relacional se resuelve contando criterios distintos cumplidos.",
+   "pitfall": "Usar AND sobre la misma columna de una fila.",
+   "sec": 90,
+   "refs": [
+    "sqlite-agg",
+    "sqlite-select"
+   ],
+   "tags": [
+    "agregación"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-042",
+   "sub": "Conjuntos",
+   "comp": "Distinguir los operadores de conjuntos",
+   "level": 2,
+   "type": "match",
+   "stem": "a contiene 1, 2, 2, 3 y z contiene 2, 4. Relaciona cada operación (a primero) con sus filas.",
+   "pairs": [
+    [
+     "EXCEPT",
+     "1, 3"
+    ],
+    [
+     "INTERSECT",
+     "2"
+    ],
+    [
+     "UNION",
+     "1, 2, 3, 4"
+    ],
+    [
+     "UNION ALL",
+     "1, 2, 2, 3, 2, 4"
+    ]
+   ],
+   "why": "EXCEPT resta, INTERSECT conserva lo común, UNION deduplica y UNION ALL concatena.",
+   "concept": "Los operadores de conjuntos combinan resultados con columnas compatibles.",
+   "pitfall": "Creer que EXCEPT es simétrico.",
+   "sec": 60,
+   "refs": [
+    "sqlite-select"
+   ],
+   "tags": [
+    "conjuntos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-043",
+   "sub": "JOIN",
+   "comp": "Detectar la multiplicación al unir dos tablas hijas",
+   "level": 4,
+   "type": "numeric",
+   "stem": "El cliente 1 tiene pedidos de 100 y 200, y tres pagos de 50. ¿Qué devuelve la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT SUM(ped.m)\nFROM c\nJOIN ped ON ped.c = c.id\nJOIN pag ON pag.c = c.id;"
+   },
+   "answer": 900,
+   "tol": 0,
+   "why": "Cada pedido se combina con los 3 pagos: (100 + 200) x 3 = 900. Hay que agregar cada tabla por separado antes de unir.",
+   "concept": "Dos relaciones uno a muchos independientes generan un producto entre sí.",
+   "pitfall": "Unir todo y sumar en una sola consulta.",
+   "sec": 120,
+   "refs": [
+    "sqlite-select",
+    "sqlite-agg"
+   ],
+   "tags": [
+    "join"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-044",
+   "sub": "JOIN",
+   "comp": "Definir una unión por rangos sin solapes",
+   "level": 3,
+   "type": "single",
+   "stem": "La tabla tramos(desde, hasta, nombre) tiene (0,100) y (100,200). ¿Qué condición evita que un monto de 100 quede en dos tramos?",
+   "options": [
+    {
+     "t": "monto BETWEEN desde AND hasta",
+     "ok": false,
+     "why": "Incluye ambos extremos y 100 coincide con los dos."
+    },
+    {
+     "t": "monto > desde AND monto < hasta",
+     "ok": false,
+     "why": "Deja el valor 100 sin ningún tramo."
+    },
+    {
+     "t": "monto >= desde AND monto <= hasta",
+     "ok": false,
+     "why": "Equivale a BETWEEN y duplica el límite compartido."
+    },
+    {
+     "t": "monto >= desde AND monto < hasta",
+     "ok": true,
+     "why": "El límite compartido pertenece solo al tramo que comienza en él."
+    }
+   ],
+   "concept": "Los intervalos semiabiertos particionan un rango sin huecos ni solapes.",
+   "pitfall": "Duplicar filas en los límites de un tramo.",
+   "sec": 90,
+   "refs": [
+    "sqlite-expr",
+    "sqlite-select"
+   ],
+   "tags": [
+    "join"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-045",
+   "sub": "Ventanas",
+   "comp": "Calcular la participación sobre el total",
+   "level": 3,
+   "type": "numeric",
+   "stem": "v(r, m) = ('N',20), ('N',30), ('S',150). ¿Qué valor de pct entrega la consulta para la región 'N'?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT r, 100.0 * SUM(m) / SUM(SUM(m)) OVER () AS pct\nFROM v GROUP BY r ORDER BY r;"
+   },
+   "answer": 25,
+   "tol": 0.01,
+   "why": "N suma 50 y el total es 200; SUM(SUM(m)) OVER () agrega los totales de los grupos. 100 x 50 / 200 = 25.",
+   "concept": "Una ventana puede operar sobre resultados ya agrupados.",
+   "pitfall": "Dividir por el total del mismo grupo.",
+   "sec": 90,
+   "refs": [
+    "sqlite-window"
+   ],
+   "tags": [
+    "ventanas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-046",
+   "sub": "Ventanas",
+   "comp": "Comprender el marco por defecto de LAST_VALUE",
+   "level": 4,
+   "type": "single",
+   "stem": "m(mes, v) = (1,10), (2,25), (3,15). ¿Qué devuelve la consulta, en orden de mes?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT LAST_VALUE(v) OVER (ORDER BY mes)\nFROM m ORDER BY mes;"
+   },
+   "options": [
+    {
+     "t": "10, 25, 15",
+     "ok": true,
+     "why": "El marco por defecto termina en la fila actual, así que el último valor del marco es el propio."
+    },
+    {
+     "t": "10, 10, 10",
+     "ok": false,
+     "why": "Es lo que entregaría FIRST_VALUE."
+    },
+    {
+     "t": "15, 15, 15",
+     "ok": false,
+     "why": "Eso requiere un marco hasta UNBOUNDED FOLLOWING."
+    },
+    {
+     "t": "25, 15, NULL",
+     "ok": false,
+     "why": "Corresponde a LEAD(v), no a LAST_VALUE."
+    }
+   ],
+   "concept": "Con ORDER BY, el marco por defecto va desde el inicio hasta la fila actual y sus pares.",
+   "pitfall": "Esperar el último valor de toda la partición.",
+   "sec": 120,
+   "refs": [
+    "sqlite-window"
+   ],
+   "tags": [
+    "ventanas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-047",
+   "sub": "Ventanas",
+   "comp": "Prever un acumulado con empates en el orden",
+   "level": 4,
+   "type": "single",
+   "stem": "t(dia, m) = (1,10), (2,20), (2,30), (3,40). ¿Qué devuelve SUM(m) OVER (ORDER BY dia) en las cuatro filas ordenadas?",
+   "options": [
+    {
+     "t": "10, 60, 60, 100",
+     "ok": true,
+     "why": "Las filas del día 2 son pares y el marco por defecto las incluye juntas."
+    },
+    {
+     "t": "10, 30, 60, 100",
+     "ok": false,
+     "why": "Eso se obtiene con un marco ROWS y un orden sin empates."
+    },
+    {
+     "t": "100, 100, 100, 100",
+     "ok": false,
+     "why": "Eso requiere una ventana sin ORDER BY."
+    },
+    {
+     "t": "10, 50, 50, 40",
+     "ok": false,
+     "why": "Eso sumaría por día sin acumular."
+    }
+   ],
+   "concept": "El marco por defecto es RANGE, que trata los empates como una unidad.",
+   "pitfall": "Suponer que el acumulado avanza fila por fila con fechas repetidas.",
+   "sec": 120,
+   "refs": [
+    "sqlite-window"
+   ],
+   "tags": [
+    "ventanas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-048",
+   "sub": "Ventanas",
+   "comp": "Repartir filas en grupos con NTILE",
+   "level": 2,
+   "type": "single",
+   "stem": "Se aplica NTILE(4) OVER (ORDER BY ventas) a 10 clientes. ¿Cuántos quedan en cada grupo, del 1 al 4?",
+   "options": [
+    {
+     "t": "3, 3, 2, 2",
+     "ok": true,
+     "why": "Las filas sobrantes se asignan a los primeros grupos."
+    },
+    {
+     "t": "2, 2, 3, 3",
+     "ok": false,
+     "why": "El excedente va a los primeros grupos, no a los últimos."
+    },
+    {
+     "t": "3, 3, 3, 1",
+     "ok": false,
+     "why": "NTILE equilibra: los tamaños difieren a lo sumo en uno."
+    },
+    {
+     "t": "4, 2, 2, 2",
+     "ok": false,
+     "why": "No concentra todo el excedente en un solo grupo."
+    }
+   ],
+   "concept": "NTILE(n) divide las filas ordenadas en n grupos de tamaño casi igual.",
+   "pitfall": "Confundir cuartiles por cantidad de filas con tramos de igual monto.",
+   "sec": 60,
+   "refs": [
+    "sqlite-window"
+   ],
+   "tags": [
+    "ventanas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-049",
+   "sub": "Ventanas",
+   "comp": "Contar filas de un top-N con empates",
+   "level": 3,
+   "type": "numeric",
+   "stem": "En una categoría las ventas son 90, 80, 80 y 70. Se filtra RANK() OVER (ORDER BY v DESC) <= 2. ¿Cuántas filas quedan?",
+   "answer": 3,
+   "tol": 0,
+   "why": "RANK asigna 1, 2, 2, 4; cumplen tres filas. Con ROW_NUMBER serían dos.",
+   "concept": "La función de ranking decide qué pasa con los empates.",
+   "pitfall": "Suponer que un top 2 siempre devuelve dos filas.",
+   "sec": 90,
+   "refs": [
+    "sqlite-window"
+   ],
+   "tags": [
+    "ventanas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-050",
+   "sub": "CTE",
+   "comp": "Calcular una mediana con funciones de ventana",
+   "level": 4,
+   "type": "numeric",
+   "stem": "t(x) contiene 7, 1, 9 y 3. ¿Qué devuelve la consulta en SQLite?",
+   "code": {
+    "lang": "sql",
+    "text": "WITH o AS (\n  SELECT x, ROW_NUMBER() OVER (ORDER BY x) AS rn,\n         COUNT(*) OVER () AS n\n  FROM t)\nSELECT AVG(x) FROM o\nWHERE rn IN ((n + 1) / 2, (n + 2) / 2);"
+   },
+   "answer": 5,
+   "tol": 0.001,
+   "why": "Ordenados: 1, 3, 7, 9 y n = 4. Las posiciones (5/2)=2 y (6/2)=3 contienen 3 y 7; su promedio es 5.",
+   "concept": "La mediana promedia las posiciones centrales; la división entera elige las filas.",
+   "pitfall": "Calcular AVG de toda la columna.",
+   "sec": 120,
+   "refs": [
+    "sqlite-with",
+    "sqlite-window"
+   ],
+   "tags": [
+    "cte"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-051",
+   "sub": "Fechas",
+   "comp": "Detectar días sin datos con un calendario",
+   "level": 3,
+   "type": "numeric",
+   "stem": "v(f, m) tiene ventas el '2026-03-01' y el '2026-03-04'. ¿Qué devuelve la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "WITH RECURSIVE cal(f) AS (\n  SELECT '2026-03-01'\n  UNION ALL\n  SELECT date(f, '+1 day') FROM cal WHERE f < '2026-03-05')\nSELECT COUNT(*)\nFROM cal LEFT JOIN v USING (f)\nWHERE v.m IS NULL;"
+   },
+   "answer": 3,
+   "tol": 0,
+   "why": "El calendario va del 1 al 5 de marzo; faltan ventas los días 2, 3 y 5.",
+   "concept": "Un calendario con LEFT JOIN hace visibles los períodos sin registros.",
+   "pitfall": "Agrupar solo los datos existentes y perder los ceros.",
+   "sec": 90,
+   "refs": [
+    "sqlite-with",
+    "sqlite-date"
+   ],
+   "tags": [
+    "fechas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-052",
+   "sub": "Fechas",
+   "comp": "Calcular una diferencia de días",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué devuelve SELECT julianday('2026-03-01') - julianday('2026-02-01') en SQLite?",
+   "answer": 28,
+   "tol": 0.001,
+   "why": "Entre ambas fechas transcurre todo febrero de 2026, que tiene 28 días.",
+   "concept": "julianday convierte una fecha en un número continuo de días.",
+   "pitfall": "Restar directamente los textos de fecha.",
+   "sec": 60,
+   "refs": [
+    "sqlite-date"
+   ],
+   "tags": [
+    "fechas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-053",
+   "sub": "Fechas",
+   "comp": "Obtener el último día de un mes",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué expresión de SQLite devuelve el último día del mes de la fecha f?",
+   "options": [
+    {
+     "t": "date(f, 'start of month', '+1 month', '-1 day')",
+     "ok": true,
+     "why": "Va al primer día del mes siguiente y retrocede uno; respeta años bisiestos."
+    },
+    {
+     "t": "date(f, '+1 month', '-1 day', 'start of month')",
+     "ok": false,
+     "why": "Termina en un primer día de mes."
+    },
+    {
+     "t": "date(f, 'start of month', '-1 day', '+1 month')",
+     "ok": false,
+     "why": "Retrocede al mes anterior antes de sumar, y puede dar un día incorrecto."
+    },
+    {
+     "t": "date(f, 'start of month', '+30 days')",
+     "ok": false,
+     "why": "No todos los meses tienen 31 días."
+    }
+   ],
+   "concept": "Los modificadores de date se aplican de izquierda a derecha.",
+   "pitfall": "Asumir meses de largo fijo.",
+   "sec": 60,
+   "refs": [
+    "sqlite-date"
+   ],
+   "tags": [
+    "fechas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-054",
+   "sub": "Ventanas",
+   "comp": "Identificar rachas consecutivas",
+   "level": 4,
+   "type": "numeric",
+   "stem": "l(d) contiene los días 1, 2, 3, 6, 7 y 10, sin repetidos. ¿Qué devuelve la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT COUNT(DISTINCT grp) FROM (\n  SELECT d - ROW_NUMBER() OVER (ORDER BY d) AS grp\n  FROM l);"
+   },
+   "answer": 3,
+   "tol": 0,
+   "why": "d menos ROW_NUMBER es constante dentro de cada racha: 0,0,0,2,2,4. Hay 3 rachas.",
+   "concept": "La técnica de islas usa la diferencia entre el valor y su posición.",
+   "pitfall": "Aplicarla con fechas repetidas sin deduplicar antes.",
+   "sec": 120,
+   "refs": [
+    "sqlite-window"
+   ],
+   "tags": [
+    "ventanas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-055",
+   "sub": "CASE",
+   "comp": "Calcular una conversión por usuarios",
+   "level": 3,
+   "type": "numeric",
+   "stem": "ev(u, paso): el usuario 1 tiene dos 'visita' y una 'compra'; los usuarios 2, 3 y 4 tienen una 'visita' cada uno. ¿Qué devuelve la consulta?",
+   "code": {
+    "lang": "sql",
+    "text": "SELECT 100.0 * COUNT(DISTINCT CASE WHEN paso = 'compra' THEN u END)\n       / COUNT(DISTINCT CASE WHEN paso = 'visita' THEN u END)\nFROM ev;"
+   },
+   "answer": 25,
+   "tol": 0.01,
+   "why": "Compradores únicos: 1; visitantes únicos: 4. 100 x 1 / 4 = 25.",
+   "concept": "La unidad de la tasa (usuario o evento) define numerador y denominador.",
+   "pitfall": "Dividir compras por eventos de visita y obtener 20.",
+   "sec": 90,
+   "refs": [
+    "sqlite-agg",
+    "sqlite-expr"
+   ],
+   "tags": [
+    "case"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-056",
+   "sub": "CTE",
+   "comp": "Asignar usuarios a su cohorte",
+   "level": 2,
+   "type": "single",
+   "stem": "Para un análisis de retención por cohorte de ingreso desde la tabla compras(usuario, fecha), ¿cuál es el primer paso adecuado?",
+   "options": [
+    {
+     "t": "Obtener MAX(fecha) por usuario",
+     "ok": false,
+     "why": "Es la última actividad, útil para medir recencia."
+    },
+    {
+     "t": "Obtener COUNT(*) por cada fecha",
+     "ok": false,
+     "why": "Mide volumen diario sin identificar el ingreso."
+    },
+    {
+     "t": "Obtener MIN(fecha) por usuario",
+     "ok": true,
+     "why": "La cohorte se define por la primera actividad de cada usuario."
+    },
+    {
+     "t": "Obtener MIN(fecha) de toda la tabla",
+     "ok": false,
+     "why": "Asignaría a todos la misma cohorte."
+    }
+   ],
+   "concept": "Una cohorte agrupa entidades que comparten el período de inicio.",
+   "pitfall": "Definir la cohorte con el mes de cada compra.",
+   "sec": 60,
+   "refs": [
+    "sqlite-with",
+    "sqlite-agg"
+   ],
+   "tags": [
+    "cte"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-057",
+   "sub": "Duplicados",
+   "comp": "Eliminar duplicados conservando el primero",
+   "level": 3,
+   "type": "single",
+   "stem": "p(id, rut) tiene id único y RUT repetidos, sin nulos. ¿Qué sentencia conserva solo el menor id de cada RUT?",
+   "options": [
+    {
+     "t": "DELETE FROM p WHERE id NOT IN (SELECT MIN(id) FROM p)",
+     "ok": false,
+     "why": "Deja una sola fila en toda la tabla."
+    },
+    {
+     "t": "DELETE FROM p WHERE id NOT IN (SELECT MIN(id) FROM p GROUP BY rut)",
+     "ok": true,
+     "why": "Mantiene un id por RUT y borra el resto."
+    },
+    {
+     "t": "DELETE FROM p WHERE id IN (SELECT MIN(id) FROM p GROUP BY rut)",
+     "ok": false,
+     "why": "Borra justamente los registros que se querían conservar."
+    },
+    {
+     "t": "DELETE FROM p WHERE rut IN (SELECT rut FROM p GROUP BY rut HAVING COUNT(*) > 1)",
+     "ok": false,
+     "why": "Borra todas las copias, incluida la primera."
+    }
+   ],
+   "concept": "Deduplicar requiere definir la clave de negocio y qué fila se conserva.",
+   "pitfall": "Borrar sin revisar antes con un SELECT las filas afectadas.",
+   "sec": 90,
+   "refs": [
+    "sqlite-expr",
+    "sqlite-agg"
+   ],
+   "tags": [
+    "duplicados"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-058",
+   "sub": "Duplicados",
+   "comp": "Normalizar texto antes de deduplicar",
+   "level": 2,
+   "type": "numeric",
+   "stem": "correos contiene 'Ana@x.cl', 'ana@x.cl ' (con un espacio al final) y 'beto@x.cl'. ¿Cuánto devuelve COUNT(DISTINCT LOWER(TRIM(correo)))?",
+   "answer": 2,
+   "tol": 0,
+   "why": "Al quitar espacios y pasar a minúsculas, los dos primeros coinciden; quedan 2 correos.",
+   "concept": "La comparación exacta distingue mayúsculas y espacios.",
+   "pitfall": "Medir duplicados sobre datos sin estandarizar.",
+   "sec": 60,
+   "refs": [
+    "sqlite-expr",
+    "sqlite-agg"
+   ],
+   "tags": [
+    "duplicados"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-059",
+   "sub": "Filtrado",
+   "comp": "Usar comodines de LIKE correctamente",
+   "level": 2,
+   "type": "single",
+   "stem": "La columna código contiene 'A_1', 'AB1' y 'A12'. ¿Qué filas devuelve codigo LIKE 'A_1'?",
+   "options": [
+    {
+     "t": "Solo 'A_1'",
+     "ok": false,
+     "why": "Para buscar el guion bajo literal se necesita ESCAPE."
+    },
+    {
+     "t": "'A_1', 'AB1' y 'A12'",
+     "ok": false,
+     "why": "'A12' no termina en 1."
+    },
+    {
+     "t": "'A_1' y 'AB1'",
+     "ok": true,
+     "why": "El guion bajo representa exactamente un carácter cualquiera."
+    },
+    {
+     "t": "Ninguna fila",
+     "ok": false,
+     "why": "El patrón coincide con cadenas de tres caracteres que empiezan en A y terminan en 1."
+    }
+   ],
+   "concept": "En LIKE, % representa cualquier secuencia y _ un solo carácter.",
+   "pitfall": "Tratar _ como texto literal.",
+   "sec": 60,
+   "refs": [
+    "sqlite-expr"
+   ],
+   "tags": [
+    "filtrado"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-060",
+   "sub": "NULL",
+   "comp": "Prever cómo GROUP BY trata los nulos",
+   "level": 2,
+   "type": "tf",
+   "stem": "Al agrupar por una columna con varios NULL, todos ellos quedan reunidos en un mismo grupo.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": true,
+     "why": "Correcto: GROUP BY considera los NULL como un único grupo."
+    },
+    {
+     "t": "Falso",
+     "ok": false,
+     "why": "No es así: aunque NULL = NULL es desconocido, para agrupar se reúnen."
+    }
+   ],
+   "concept": "La agrupación trata los NULL como indistintos entre sí.",
+   "pitfall": "Suponer que cada NULL forma su propio grupo o desaparece.",
+   "sec": 60,
+   "refs": [
+    "sqlite-select",
+    "sqlite-null"
+   ],
+   "tags": [
+    "null"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-061",
+   "sub": "NULL",
+   "comp": "Controlar la posición de los nulos al ordenar",
+   "level": 3,
+   "type": "single",
+   "stem": "En SQLite se quiere ordenar x de menor a mayor dejando los NULL al final, sin usar NULLS LAST. ¿Qué cláusula sirve?",
+   "options": [
+    {
+     "t": "ORDER BY x IS NOT NULL, x",
+     "ok": false,
+     "why": "Pone primero los nulos."
+    },
+    {
+     "t": "ORDER BY x IS NULL, x",
+     "ok": true,
+     "why": "x IS NULL vale 0 para los datos y 1 para los nulos, que quedan al final."
+    },
+    {
+     "t": "ORDER BY COALESCE(x, 0), x",
+     "ok": false,
+     "why": "Ubica los nulos como ceros, no necesariamente al final."
+    },
+    {
+     "t": "ORDER BY x, x IS NULL",
+     "ok": false,
+     "why": "El primer criterio ya deja los NULL al principio."
+    }
+   ],
+   "concept": "SQLite considera NULL menor que cualquier valor al ordenar.",
+   "pitfall": "Asumir la misma posición de nulos en todos los motores.",
+   "sec": 90,
+   "refs": [
+    "sqlite-select",
+    "sqlite-null"
+   ],
+   "tags": [
+    "null"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-062",
+   "sub": "Ventanas",
+   "comp": "Entender que WHERE se aplica antes que la ventana",
+   "level": 3,
+   "type": "single",
+   "stem": "Hay un registro por año. La consulta calcula m - LAG(m) OVER (ORDER BY anio) y tiene WHERE anio = 2026. ¿Qué ocurre con la variación?",
+   "options": [
+    {
+     "t": "Sale NULL; hay que calcular antes y filtrar fuera",
+     "ok": true,
+     "why": "WHERE deja solo 2026, así que la ventana no ve el año anterior."
+    },
+    {
+     "t": "Sale cero porque se resta la misma fila",
+     "ok": false,
+     "why": "LAG no devuelve la fila actual."
+    },
+    {
+     "t": "Falla porque LAG no admite un WHERE",
+     "ok": false,
+     "why": "La combinación es válida, pero no entrega lo esperado."
+    },
+    {
+     "t": "Sale la diferencia con 2025 sin cambios",
+     "ok": false,
+     "why": "La ventana opera sobre las filas que sobreviven a WHERE."
+    }
+   ],
+   "concept": "Las funciones de ventana se evalúan después de WHERE, GROUP BY y HAVING.",
+   "pitfall": "Filtrar el período antes de calcular la comparación.",
+   "sec": 90,
+   "refs": [
+    "sqlite-window"
+   ],
+   "tags": [
+    "ventanas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-063",
+   "sub": "Agregación",
+   "comp": "Agregar una tasa correctamente",
+   "level": 3,
+   "type": "single",
+   "stem": "Cada fila tiene éxitos e intentos por sucursal, con tamaños muy distintos. ¿Qué expresión entrega la tasa global de éxito?",
+   "options": [
+    {
+     "t": "1.0 * SUM(exitos) / SUM(intentos)",
+     "ok": true,
+     "why": "Pondera cada sucursal por sus intentos."
+    },
+    {
+     "t": "SUM(1.0 * exitos / intentos)",
+     "ok": false,
+     "why": "Suma tasas; el resultado puede superar 1."
+    },
+    {
+     "t": "1.0 * AVG(exitos) / MAX(intentos)",
+     "ok": false,
+     "why": "Mezcla un promedio con un máximo sin significado."
+    },
+    {
+     "t": "AVG(1.0 * exitos / intentos)",
+     "ok": false,
+     "why": "Da el mismo peso a una sucursal pequeña que a una grande."
+    }
+   ],
+   "concept": "Una razón global se calcula con la suma de numeradores sobre la suma de denominadores.",
+   "pitfall": "Promediar porcentajes.",
+   "sec": 90,
+   "refs": [
+    "sqlite-agg"
+   ],
+   "tags": [
+    "agregación"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-064",
+   "sub": "Ventanas",
+   "comp": "Escribir un acumulado por grupo",
+   "level": 2,
+   "type": "single",
+   "stem": "ventas(cliente, fecha, monto) tiene una fila por cliente y fecha. ¿Qué expresión entrega el acumulado de cada cliente en el tiempo?",
+   "options": [
+    {
+     "t": "SUM(monto) OVER (ORDER BY cliente, fecha)",
+     "ok": false,
+     "why": "No reinicia al cambiar de cliente."
+    },
+    {
+     "t": "SUM(monto) OVER (PARTITION BY fecha ORDER BY cliente)",
+     "ok": false,
+     "why": "Acumula entre clientes dentro de cada fecha."
+    },
+    {
+     "t": "SUM(monto) OVER (PARTITION BY cliente)",
+     "ok": false,
+     "why": "Entrega el total del cliente en todas sus filas."
+    },
+    {
+     "t": "SUM(monto) OVER (PARTITION BY cliente ORDER BY fecha)",
+     "ok": true,
+     "why": "Reinicia por cliente y acumula siguiendo la fecha."
+    }
+   ],
+   "concept": "PARTITION BY define dónde reinicia el cálculo y ORDER BY cómo avanza.",
+   "pitfall": "Omitir la partición en acumulados por entidad.",
+   "sec": 60,
+   "refs": [
+    "sqlite-window"
+   ],
+   "tags": [
+    "ventanas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "sql-datos-065",
+   "sub": "JOIN",
+   "comp": "Resumir actividad incluyendo entidades sin movimientos",
+   "level": 3,
+   "type": "multi",
+   "stem": "Tras un LEFT JOIN de clientes con pedidos y GROUP BY por cliente, ¿qué expresiones entregan 0 para un cliente sin pedidos?",
+   "options": [
+    {
+     "t": "SUM(p.monto)",
+     "ok": false,
+     "why": "Devuelve NULL porque no hay valores."
+    },
+    {
+     "t": "COALESCE(SUM(p.monto), 0)",
+     "ok": true,
+     "why": "Reemplaza la suma NULL por cero."
+    },
+    {
+     "t": "COUNT(p.id)",
+     "ok": true,
+     "why": "No cuenta el NULL de la fila sin coincidencia."
+    },
+    {
+     "t": "COUNT(*)",
+     "ok": false,
+     "why": "Cuenta la fila preservada por el LEFT JOIN y da 1."
+    }
+   ],
+   "concept": "El LEFT JOIN genera una fila con NULL para cada entidad sin coincidencia.",
+   "pitfall": "Reportar un pedido para quien no tiene ninguno.",
+   "sec": 90,
+   "refs": [
+    "sqlite-agg",
+    "sqlite-select"
+   ],
+   "tags": [
+    "join"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  }
+ ],
+ "mixed": [
+  "sql-datos-001",
+  "sql-datos-002",
+  "sql-datos-003",
+  "sql-datos-004",
+  "sql-datos-005",
+  "sql-datos-006",
+  "sql-datos-007",
+  "sql-datos-008",
+  "sql-datos-009",
+  "sql-datos-010",
+  "sql-datos-011",
+  "sql-datos-012",
+  "sql-datos-013",
+  "sql-datos-014",
+  "sql-datos-015",
+  "sql-datos-016",
+  "sql-datos-017",
+  "sql-datos-018",
+  "sql-datos-019",
+  "sql-datos-020",
+  "sql-datos-021",
+  "sql-datos-022",
+  "sql-datos-023",
+  "sql-datos-024",
+  "sql-datos-025",
+  "sql-datos-026",
+  "sql-datos-027",
+  "sql-datos-028",
+  "sql-datos-029",
+  "sql-datos-030",
+  "sql-datos-031",
+  "sql-datos-032",
+  "sql-datos-033",
+  "sql-datos-034",
+  "sql-datos-035",
+  "sql-datos-036",
+  "sql-datos-037",
+  "sql-datos-038",
+  "sql-datos-039",
+  "sql-datos-040",
+  "sql-datos-041",
+  "sql-datos-042",
+  "sql-datos-043",
+  "sql-datos-044",
+  "sql-datos-045",
+  "sql-datos-046",
+  "sql-datos-047",
+  "sql-datos-048",
+  "sql-datos-049",
+  "sql-datos-050",
+  "sql-datos-051",
+  "sql-datos-052",
+  "sql-datos-053",
+  "sql-datos-054",
+  "sql-datos-055",
+  "sql-datos-056",
+  "sql-datos-057",
+  "sql-datos-058",
+  "sql-datos-059",
+  "sql-datos-060",
+  "sql-datos-061",
+  "sql-datos-062",
+  "sql-datos-063",
+  "sql-datos-064",
+  "sql-datos-065"
+ ]
+}

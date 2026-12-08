@@ -1,5 +1,5 @@
 # =============================================================================
-# Microsistemas - Apache configuration and HTTP security headers
+# DevTools Learning Suite - Apache configuration and HTTP security headers
 # =============================================================================
 
 # --- Rewrite engine ----------------------------------------------------------
@@ -52,5 +52,5 @@ php_flag log_errors On
 #     Require valid-user
 # </RequireAll>
 # AuthType Basic
-# AuthName "Microsistemas - Acceso Restringido"
+# AuthName "DevTools Learning Suite - Acceso Restringido"
 # AuthUserFile /ruta/absoluta/fuera/del/repo/.htpasswd

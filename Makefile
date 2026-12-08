@@ -1,10 +1,10 @@
-# Makefile for Microsistemas
+# Makefile for DevTools Learning Suite
 
 .PHONY: help install autoload refresh up down serve lint-md install-hooks git-push hub-list hub-run hub-up hub-doctor k8s-apply
 
 # Default target
 help:
-	@echo "Microsistemas Manage Tool"
+	@echo "DevTools Learning Suite Manage Tool"
 	@echo "Usage:"
 	@echo "  make install    Install PHP dependencies"
 	@echo "  make autoload   Dump Composer autoloader"
@@ -92,7 +92,7 @@ smoke:
 	docker-compose up -d
 	@echo "Esperando healthcheck (30s)..."
 	@timeout 30 || echo "Wait..."
-	@docker ps --filter "name=microsistemas-web" --format "{{.Status}}"
+	@docker ps --filter "name=devtools-suite-web" --format "{{.Status}}"
 	@echo "Apagando..."
 	docker-compose down
 
