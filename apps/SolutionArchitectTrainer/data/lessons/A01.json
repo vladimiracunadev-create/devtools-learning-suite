@@ -1,0 +1,628 @@
+[
+ {
+  "id": "LEC-A01-1",
+  "area": "A01",
+  "titulo": "TOGAF y el ADM: fases, entradas y salidas",
+  "minutos": 25,
+  "competencia": "C01",
+  "objetivo": "Recorrer el ciclo ADM de TOGAF indicando para cada fase su propósito, sus entradas y sus productos, y decidir cuándo adaptarlo.",
+  "prerrequisitos": [
+   "Noción de arquitectura de software",
+   "Diferencia entre estrategia y proyecto"
+  ],
+  "secciones": [
+   {
+    "titulo": "Qué es TOGAF y qué no es",
+    "parrafos": [
+     "TOGAF es un marco de trabajo para arquitectura empresarial publicado por The Open Group. Un marco no es una metodología rígida ni una receta: ofrece un método (el ADM), un contenido de referencia (metamodelo, catálogos, matrices y diagramas), una forma de organizar el repositorio y guías para adaptarlo. Quien lo aplica debe recortarlo a su organización; usarlo completo en una institución pequeña suele producir documentos que nadie lee.",
+     "El núcleo práctico es el ADM (Architecture Development Method), un ciclo iterativo que parte de una visión y termina en la gestión del cambio. Ninguna fase es obligatoria en el orden en que se enumera: se puede iterar dentro de una fase, entre fases o recorrer el ciclo varias veces, con distinta profundidad, según el alcance."
+    ]
+   },
+   {
+    "titulo": "Las fases del ADM con sus entradas y salidas",
+    "parrafos": [
+     "La fase Preliminar prepara a la organización: define principios de arquitectura, el modelo de gobierno, la capacidad de arquitectura y la adaptación del marco. Sus salidas son el marco organizacional, los principios y el repositorio inicial. La fase A (Visión) fija alcance, interesados, preocupaciones y la propuesta de valor; produce la Solicitud de Trabajo de Arquitectura, la visión y el Statement of Architecture Work, que sirve de acuerdo entre quien patrocina y quien arquitecta.",
+     "Las fases B, C y D desarrollan las arquitecturas de negocio, de sistemas de información (datos y aplicaciones) y de tecnología. En cada una se describe la línea base (AS-IS), la arquitectura objetivo (TO-BE) y el análisis de brechas. La fase E (Oportunidades y soluciones) agrupa las brechas en paquetes de trabajo y decide el enfoque de implementación; la F (Planificación de la migración) ordena esos paquetes en un plan priorizado con costos y beneficios; la G (Gobierno de la implementación) supervisa que los proyectos cumplan la arquitectura; la H (Gestión del cambio) vigila si el entorno exige modificar la arquitectura. En el centro del ciclo están los requisitos, que se gestionan de forma continua."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Fase",
+      "Propósito",
+      "Entrada típica",
+      "Salida típica"
+     ],
+     "filas": [
+      [
+       "Preliminar",
+       "Preparar capacidad y principios",
+       "Estrategia y marco existente",
+       "Principios, gobierno, repositorio"
+      ],
+      [
+       "A Visión",
+       "Alcance y valor",
+       "Solicitud de trabajo",
+       "Visión y Statement of Architecture Work"
+      ],
+      [
+       "B, C, D",
+       "Negocio, datos/aplicaciones, tecnología",
+       "Visión y principios",
+       "Líneas base, objetivo y brechas"
+      ],
+      [
+       "E y F",
+       "Soluciones y plan de migración",
+       "Brechas y restricciones",
+       "Roadmap y plan priorizado"
+      ],
+      [
+       "G y H",
+       "Gobierno y cambio",
+       "Plan y proyectos en curso",
+       "Contratos de arquitectura, solicitudes de cambio"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Visión del ciclo",
+    "parrafos": [
+     "El diagrama resume el flujo. Los requisitos no son una fase más: alimentan y reciben cambios de todas."
+    ],
+    "diagrama": {
+     "titulo": "Ciclo ADM simplificado",
+     "nodos": [
+      {
+       "id": "pre",
+       "label": "Preliminar",
+       "tipo": "proceso",
+       "col": 0,
+       "fila": 0
+      },
+      {
+       "id": "a",
+       "label": "A Visión",
+       "tipo": "proceso",
+       "col": 1,
+       "fila": 0
+      },
+      {
+       "id": "bcd",
+       "label": "B C D Arquitecturas",
+       "tipo": "proceso",
+       "col": 2,
+       "fila": 0
+      },
+      {
+       "id": "ef",
+       "label": "E F Solucion y plan",
+       "tipo": "proceso",
+       "col": 3,
+       "fila": 0
+      },
+      {
+       "id": "gh",
+       "label": "G H Gobierno y cambio",
+       "tipo": "proceso",
+       "col": 4,
+       "fila": 0
+      },
+      {
+       "id": "req",
+       "label": "Requisitos",
+       "tipo": "datos",
+       "col": 2,
+       "fila": 2
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "pre",
+       "a": "a",
+       "label": "principios"
+      },
+      {
+       "de": "a",
+       "a": "bcd",
+       "label": "visión"
+      },
+      {
+       "de": "bcd",
+       "a": "ef",
+       "label": "brechas"
+      },
+      {
+       "de": "ef",
+       "a": "gh",
+       "label": "roadmap"
+      },
+      {
+       "de": "req",
+       "a": "bcd",
+       "label": "alimenta"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Cuándo adaptarlo: un ejemplo estadístico",
+    "parrafos": [
+     "Suponga una oficina estadística que debe consolidar tres plataformas de recolección de encuestas. No necesita seis meses de fase B: basta una iteración corta de Visión, un levantamiento de capacidades de negocio (diseño muestral, recolección, validación, difusión) y una arquitectura objetivo de datos y aplicaciones. Se documenta en un repositorio liviano y se hacen revisiones trimestrales. Lo que sí no debe omitirse es el vínculo con la estrategia institucional: sin sponsor y sin preocupaciones de interesados, la arquitectura se vuelve un ejercicio académico.",
+     "Adaptar significa decidir qué entregables aportan valor, qué nivel de detalle exige cada decisión y quién las aprueba, y dejarlo escrito en la fase Preliminar."
+    ],
+    "puntos": [
+     "Usar el ADM completo cuando el cambio abarca varias unidades y años.",
+     "Usar iteraciones cortas cuando el alcance es un dominio acotado.",
+     "No usar el marco como excusa para posponer decisiones urgentes."
+    ]
+   }
+  ],
+  "claves": [
+   "TOGAF es un marco adaptable; el ADM es su ciclo iterativo.",
+   "Fase Preliminar: principios y gobierno; fase A: visión y alcance.",
+   "B, C, D producen AS-IS, TO-BE y brechas por dominio.",
+   "E y F convierten brechas en paquetes y en un plan priorizado.",
+   "G supervisa la implementación; H gestiona el cambio.",
+   "Los requisitos están en el centro y se gestionan siempre.",
+   "Adaptar el marco es una decisión de gobierno que se documenta."
+  ],
+  "trampas": [
+   "Creer que las fases son una cascada obligatoria.",
+   "Confundir fase A (visión) con fase B (negocio).",
+   "Pensar que E y F desarrollan arquitectura nueva; en realidad planifican la transición.",
+   "Entregar documentos sin vínculo con interesados ni sponsor."
+  ],
+  "enExamen": [
+   "Suelen pedir qué fase produce un entregable o en qué fase se hace el análisis de brechas. Responda identificando el propósito de la fase antes de elegir.",
+   "En preguntas abiertas, mencione la adaptación al contexto y la gestión de requisitos continua."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué fase produce la hoja de ruta de migración priorizada?",
+    "r": "La F, Planificación de la migración, a partir de los paquetes definidos en E."
+   },
+   {
+    "p": "¿Para qué sirve la fase Preliminar?",
+    "r": "Para definir principios, gobierno, capacidad de arquitectura y adaptación del marco."
+   },
+   {
+    "p": "¿Qué se compara en B, C y D?",
+    "r": "La línea base y la arquitectura objetivo, para obtener brechas."
+   },
+   {
+    "p": "¿Qué ocupa el centro del ciclo?",
+    "r": "La gestión de requisitos."
+   },
+   {
+    "p": "¿Qué vigila la fase H?",
+    "r": "Cambios del entorno que obliguen a ajustar la arquitectura."
+   }
+  ],
+  "etiquetas": [
+   "adm",
+   "togaf",
+   "brechas"
+  ],
+  "fuentes": [
+   "togaf"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A01-2",
+  "area": "A01",
+  "titulo": "Dominios BDAT y de AS-IS a roadmap",
+  "minutos": 25,
+  "competencia": "C01",
+  "objetivo": "Describir los cuatro dominios de arquitectura y construir una secuencia AS-IS, TO-BE, brechas y roadmap defendible.",
+  "prerrequisitos": [
+   "Lección de TOGAF y ADM"
+  ],
+  "secciones": [
+   {
+    "titulo": "Los cuatro dominios",
+    "parrafos": [
+     "BDAT agrupa lo que una arquitectura empresarial describe: Negocio, Datos, Aplicaciones y Tecnología. La arquitectura de negocio recoge estrategia, capacidades, procesos, organización y servicios. La de datos describe entidades, flujos, propiedad y calidad. La de aplicaciones identifica los sistemas, sus responsabilidades e interfaces. La de tecnología cubre plataformas, redes, nube, almacenamiento y seguridad. Datos y aplicaciones suelen llamarse en conjunto arquitectura de sistemas de información.",
+     "La regla de lectura es de arriba abajo: el negocio justifica las aplicaciones y los datos, y estos justifican la tecnología. Cuando una decisión tecnológica no se puede conectar con una capacidad de negocio, probablemente es una preferencia técnica y no un requisito."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Dominio",
+      "Pregunta que responde",
+      "Artefactos comunes"
+     ],
+     "filas": [
+      [
+       "Negocio",
+       "¿Qué hace la organización y para quién?",
+       "Mapa de capacidades, cadena de valor, procesos"
+      ],
+      [
+       "Datos",
+       "¿Qué información existe y quién responde por ella?",
+       "Modelo conceptual, catálogo, matriz dato-proceso"
+      ],
+      [
+       "Aplicaciones",
+       "¿Qué sistemas dan soporte?",
+       "Catálogo de aplicaciones, matriz aplicación-capacidad"
+      ],
+      [
+       "Tecnología",
+       "¿Sobre qué se ejecuta?",
+       "Diagrama de infraestructura, catálogo de plataformas"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "AS-IS, TO-BE, brecha y roadmap",
+    "parrafos": [
+     "AS-IS es la descripción de lo que existe hoy; TO-BE, la de lo que se desea alcanzar. La brecha (gap) es la diferencia entre ambos y debe expresarse como elementos concretos: capacidades que faltan, aplicaciones a retirar, datos sin responsable. Un gap analysis típico usa una matriz con los elementos de la línea base en filas y los objetivos en columnas: lo que está en la base y no en el objetivo se elimina; lo que está en el objetivo y no en la base se crea o adquiere; lo que está en ambos se mantiene o se mejora.",
+     "El roadmap ordena la transición en el tiempo. Se construye agrupando brechas en paquetes de trabajo, identificando dependencias y definiendo arquitecturas de transición: estados intermedios estables que permiten entregar valor sin esperar al final. Un roadmap sin estados de transición es una lista de proyectos."
+    ],
+    "diagrama": {
+     "titulo": "De la brecha al roadmap",
+     "nodos": [
+      {
+       "id": "asis",
+       "label": "AS-IS",
+       "tipo": "datos",
+       "col": 0,
+       "fila": 0
+      },
+      {
+       "id": "tobe",
+       "label": "TO-BE",
+       "tipo": "datos",
+       "col": 0,
+       "fila": 2
+      },
+      {
+       "id": "gap",
+       "label": "Brechas",
+       "tipo": "proceso",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "trans",
+       "label": "Transición 1",
+       "tipo": "proceso",
+       "col": 3,
+       "fila": 0
+      },
+      {
+       "id": "road",
+       "label": "Roadmap",
+       "tipo": "proceso",
+       "col": 4,
+       "fila": 1
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "asis",
+       "a": "gap",
+       "label": "compara"
+      },
+      {
+       "de": "tobe",
+       "a": "gap",
+       "label": "compara"
+      },
+      {
+       "de": "gap",
+       "a": "trans",
+       "label": "paquetes"
+      },
+      {
+       "de": "trans",
+       "a": "road",
+       "label": "secuencia"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Ejemplo con cifras",
+    "parrafos": [
+     "Una institución tiene 14 aplicaciones, de las cuales 5 duplican la capacidad de validación de datos. El objetivo define un servicio común de validación. Brechas: 1 servicio nuevo, 5 aplicaciones a integrar o retirar, 1 equipo responsable por crear. Se agrupan en tres paquetes: servicio común (trimestre 1), migración de dos aplicaciones críticas (trimestres 2 y 3) y retiro de las restantes (trimestre 4). Cada paquete tiene dueño, costo estimado y un criterio de salida, por ejemplo que el 80 % de las validaciones pasen por el servicio.",
+     "La ventaja de cuantificar es que permite priorizar: se parte por lo que reduce más riesgo o costo por unidad de esfuerzo."
+    ],
+    "puntos": [
+     "Priorizar por valor, riesgo y dependencias, no por antigüedad del sistema.",
+     "Fijar criterios de salida medibles para cada estado de transición.",
+     "Revisar el roadmap cuando cambie la estrategia o el presupuesto."
+    ]
+   },
+   {
+    "titulo": "Errores de enfoque",
+    "parrafos": [
+     "El error más común es documentar AS-IS con tanto detalle que el proyecto se agota antes de proponer nada. Se documenta lo necesario para decidir. El segundo es diseñar un TO-BE ideal sin considerar capacidad organizacional: una arquitectura que la institución no puede operar es un riesgo. El tercero es omitir el dominio de datos y dejar la propiedad de la información sin definir."
+    ]
+   },
+   {
+    "titulo": "ArchiMate frente a TOGAF",
+    "parrafos": [
+     "Son complementarios y no competidores. TOGAF responde cómo se hace arquitectura: proceso, gobierno, entregables y roles. ArchiMate responde cómo se describe: es un lenguaje de modelado con elementos y relaciones estandarizados, organizado en capas de negocio, aplicación y tecnología, con extensiones para estrategia, motivación e implementación y migración. El contenido de TOGAF y ArchiMate se alinean, y es habitual usar ArchiMate para dibujar los catálogos, matrices y diagramas que el ADM pide.",
+     "Elegir uno no excluye al otro: sin método, un modelo ArchiMate hermoso no responde a ninguna decisión; sin lenguaje común, un ADM produce diagramas ilegibles entre equipos. Una pregunta típica es qué usar para trazar una capacidad hasta la infraestructura que la soporta: el modelo ArchiMate; y para definir quién aprueba la arquitectura: el gobierno de TOGAF."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Aspecto",
+      "TOGAF",
+      "ArchiMate"
+     ],
+     "filas": [
+      [
+       "Naturaleza",
+       "Marco y método",
+       "Lenguaje de modelado"
+      ],
+      [
+       "Pregunta",
+       "¿Cómo desarrollo y gobierno la arquitectura?",
+       "¿Cómo la represento?"
+      ],
+      [
+       "Producto",
+       "Entregables, ciclo ADM",
+       "Modelos y vistas"
+      ]
+     ]
+    }
+   }
+  ],
+  "claves": [
+   "BDAT: negocio, datos, aplicaciones, tecnología.",
+   "El negocio justifica a los demás dominios.",
+   "AS-IS describe el hoy; TO-BE, el objetivo.",
+   "La brecha se expresa en elementos concretos.",
+   "Las arquitecturas de transición entregan valor intermedio.",
+   "Un roadmap necesita dependencias, dueños y criterios de salida.",
+   "Documentar lo suficiente para decidir, no más.",
+   "TOGAF es método; ArchiMate es lenguaje de modelado."
+  ],
+  "trampas": [
+   "Presentar un roadmap como lista de proyectos sin dependencias.",
+   "Mezclar TO-BE con deseos sin viabilidad organizacional.",
+   "Olvidar datos como dominio propio.",
+   "Confundir brecha con riesgo: la brecha es una diferencia; el riesgo, una incertidumbre."
+  ],
+  "enExamen": [
+   "Preguntas de matriz: lo que está en AS-IS y no en TO-BE se retira. Lea con cuidado qué columna es cuál.",
+   "En casos, ordene el roadmap explicando dependencias y estados de transición."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué significa BDAT?",
+    "r": "Negocio, Datos, Aplicaciones y Tecnología."
+   },
+   {
+    "p": "¿Qué es una arquitectura de transición?",
+    "r": "Un estado intermedio estable entre AS-IS y TO-BE."
+   },
+   {
+    "p": "¿Cómo se expresa una brecha?",
+    "r": "Como elementos concretos que se crean, retiran o modifican."
+   },
+   {
+    "p": "¿Por qué documentar AS-IS en exceso es un problema?",
+    "r": "Consume recursos sin aportar decisiones."
+   },
+   {
+    "p": "¿Qué debe tener un paquete de trabajo?",
+    "r": "Dueño, costo estimado, dependencias y criterio de salida."
+   }
+  ],
+  "etiquetas": [
+   "bdat",
+   "gap",
+   "roadmap",
+   "as-is"
+  ],
+  "fuentes": [
+   "togaf"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A01-3",
+  "area": "A01",
+  "titulo": "Gobierno de arquitectura: board, repositorio, ADR y deuda",
+  "minutos": 25,
+  "competencia": "C01",
+  "objetivo": "Explicar cómo se gobierna una arquitectura en la práctica y usar cumplimiento, ADR y deuda técnica como herramientas de decisión.",
+  "prerrequisitos": [
+   "Lección de TOGAF y ADM"
+  ],
+  "secciones": [
+   {
+    "titulo": "Para qué sirve el gobierno",
+    "parrafos": [
+     "Sin gobierno, la arquitectura es un documento; con gobierno, es una restricción útil sobre los proyectos. Gobernar significa decidir quién aprueba qué, con qué criterios y qué pasa cuando alguien se aparta del camino. El objetivo no es frenar, sino evitar decisiones locales que cuesten caro a la institución, como adquirir una tercera herramienta de integración o crear una base de datos paralela para la misma entidad.",
+     "El gobierno efectivo es proporcional: las decisiones de bajo impacto se resuelven en el equipo siguiendo principios; solo las que afectan a varios dominios, tienen costo alto o rompen un estándar suben al comité."
+    ]
+   },
+   {
+    "titulo": "Architecture Board y repositorio",
+    "parrafos": [
+     "El Architecture Board (o comité de arquitectura) reúne a representantes de negocio, tecnología, seguridad y datos. Sus funciones son aprobar principios y estándares, revisar proyectos relevantes, resolver conflictos y aceptar excepciones temporales. Conviene que tenga reglas claras: quórum, plazo de respuesta, criterios de revisión y registro de decisiones. Un comité que responde en tres semanas se rodea y deja de usarse.",
+     "El repositorio de arquitectura es el lugar donde viven los principios, estándares, catálogos, modelos, decisiones y contratos de arquitectura. No tiene que ser una herramienta cara: un repositorio de documentos versionados con una estructura acordada puede bastar. Lo decisivo es que esté actualizado y que sea la fuente consultada, no un archivo."
+    ]
+   },
+   {
+    "titulo": "Cumplimiento y contratos de arquitectura",
+    "parrafos": [
+     "El cumplimiento se verifica con revisiones en puntos definidos del proyecto: al iniciar (alcance y principios), en el diseño (decisiones y desviaciones) y antes de producción (cumplimiento de estándares). Cada proyecto firma un contrato de arquitectura con sus compromisos. Si hay desviación, se registra como excepción con dueño, motivo y fecha de término. Una excepción sin fecha se convierte en norma."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Resultado de la revisión",
+      "Qué significa",
+      "Acción"
+     ],
+     "filas": [
+      [
+       "Conforme",
+       "Cumple principios y estándares",
+       "Continuar"
+      ],
+      [
+       "Conforme con observaciones",
+       "Desvíos menores",
+       "Plan de corrección con plazo"
+      ],
+      [
+       "Excepción aprobada",
+       "Desvío justificado y temporal",
+       "Registrar con dueño y fecha"
+      ],
+      [
+       "No conforme",
+       "Riesgo alto sin mitigación",
+       "Rediseñar o escalar al board"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "ADR y deuda técnica",
+    "parrafos": [
+     "Un ADR (Architecture Decision Record) es un registro breve de una decisión: contexto, opciones consideradas, decisión, consecuencias y estado (propuesta, aceptada, reemplazada). Su valor es la memoria: dentro de dos años, quien llegue entenderá por qué se eligió una cola de mensajes y no llamadas síncronas, y sabrá qué condiciones deberían reabrir la decisión.",
+     "La deuda técnica es el costo futuro de haber elegido una solución rápida en lugar de la adecuada. No siempre es mala: puede ser una decisión consciente para cumplir un hito. Lo dañino es la deuda invisible. Se gestiona registrándola, estimando su interés (esfuerzo extra recurrente) y decidiendo cuándo pagarla. Ejemplo: usar una carga manual de archivos en un proceso estadístico para llegar a una fecha de publicación; el interés son 6 horas semanales de operación, y el pago, automatizar la ingesta."
+    ],
+    "diagrama": {
+     "titulo": "Flujo de decisión gobernada",
+     "nodos": [
+      {
+       "id": "equipo",
+       "label": "Equipo de proyecto",
+       "tipo": "cliente",
+       "col": 0,
+       "fila": 0
+      },
+      {
+       "id": "adr",
+       "label": "ADR",
+       "tipo": "datos",
+       "col": 1,
+       "fila": 0
+      },
+      {
+       "id": "board",
+       "label": "Architecture Board",
+       "tipo": "seguridad",
+       "col": 2,
+       "fila": 0
+      },
+      {
+       "id": "repo",
+       "label": "Repositorio",
+       "tipo": "datos",
+       "col": 3,
+       "fila": 0
+      },
+      {
+       "id": "deuda",
+       "label": "Registro de deuda",
+       "tipo": "datos",
+       "col": 3,
+       "fila": 2
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "equipo",
+       "a": "adr",
+       "label": "propone"
+      },
+      {
+       "de": "adr",
+       "a": "board",
+       "label": "revisa"
+      },
+      {
+       "de": "board",
+       "a": "repo",
+       "label": "publica"
+      },
+      {
+       "de": "board",
+       "a": "deuda",
+       "label": "registra"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Ejemplo del sector público",
+    "parrafos": [
+     "Un servicio público con 40 proyectos al año no puede revisar todos en el board. Define tres niveles: proyectos de bajo impacto (se autoevalúan con una lista de verificación de diez puntos), de impacto medio (revisión de un arquitecto asignado en una semana) y de alto impacto (presentación al comité, que sesiona cada dos semanas). Con esta regla, el comité ve cerca de ocho proyectos al año y su tiempo de respuesta baja de tres semanas a cinco días.",
+     "Para medir si el gobierno funciona se usan indicadores simples: porcentaje de proyectos con revisión a tiempo, número de excepciones vencidas, cantidad de aplicaciones duplicadas retiradas y deuda registrada frente a deuda pagada. Si las excepciones vencidas crecen, el gobierno se está volviendo decorativo y conviene revisar reglas, no culpar a los equipos."
+    ],
+    "puntos": [
+     "Calibrar la profundidad de la revisión al impacto.",
+     "Medir tiempos de respuesta del comité.",
+     "Publicar las decisiones para que sean consultables."
+    ]
+   }
+  ],
+  "claves": [
+   "El gobierno es proporcional al impacto.",
+   "El board decide con reglas claras y plazos.",
+   "El repositorio es la fuente consultada, no un archivo.",
+   "Revisar cumplimiento en inicio, diseño y antes de producción.",
+   "Toda excepción tiene dueño y fecha.",
+   "El ADR conserva contexto, opciones, decisión y consecuencias.",
+   "La deuda técnica se registra y se estima su interés."
+  ],
+  "trampas": [
+   "Un comité lento que se rodea.",
+   "Excepciones sin fecha de término.",
+   "ADR escritos después, sin opciones descartadas.",
+   "Tratar toda deuda técnica como mala."
+  ],
+  "enExamen": [
+   "Casos donde un proyecto se desvía de un estándar: proponga excepción temporal con plan, no veto ni aceptación silenciosa.",
+   "Si piden qué contiene un ADR, nombre contexto, opciones, decisión y consecuencias."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué debe tener una excepción?",
+    "r": "Dueño, motivo, fecha de término y plan de regularización."
+   },
+   {
+    "p": "¿Qué registra un ADR?",
+    "r": "Contexto, opciones, decisión, consecuencias y estado."
+   },
+   {
+    "p": "¿Cuándo se revisa el cumplimiento?",
+    "r": "Al inicio, en el diseño y antes de producción."
+   },
+   {
+    "p": "¿Qué es el interés de la deuda técnica?",
+    "r": "El esfuerzo extra recurrente por mantener la solución rápida."
+   },
+   {
+    "p": "¿Quién integra el board?",
+    "r": "Negocio, tecnología, seguridad y datos."
+   }
+  ],
+  "etiquetas": [
+   "gobierno",
+   "adr",
+   "deuda-tecnica",
+   "board"
+  ],
+  "fuentes": [
+   "togaf"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ }
+]

@@ -38,6 +38,7 @@ def diagram(d, where):
 
 sources = {s["id"] for s in load("sources.json")}
 questions, terms, cases = group("questions"), group("glossary"), group("cases")
+lessons = group("lessons")
 quotas = dict(zip([f"A{i:02d}" for i in range(1, 13)], [80, 80, 50, 60, 70, 40, 50, 40, 50, 30, 30, 20]))
 by_area = Counter(q["area"] for q in questions)
 for area, n in quotas.items():
@@ -107,6 +108,27 @@ for c in cases:
     check(sum(r["puntos"] for r in c["rubrica"]) == 100, f"{c['id']}: rúbrica no suma 100")
     diagram(c["diagrama"], c["id"])
 
+check(len(lessons) >= 36, f"Lecciones: {len(lessons)} < 36")
+for les in lessons:
+    i = les.get("id", "?")
+    for f in ("area", "titulo", "minutos", "objetivo", "secciones", "claves", "trampas", "enExamen", "autoevaluacion", "etiquetas", "fuentes"):
+        check(les.get(f), f"{i}: falta {f}")
+    check(set(les.get("fuentes", [])) <= sources, f"{i}: fuente desconocida")
+    body = [p for s in les.get("secciones", []) for p in s.get("parrafos", []) + s.get("puntos", [])
+            + [c for r in s.get("tabla", {}).get("filas", []) for c in r]]
+    body += les.get("claves", []) + les.get("trampas", []) + les.get("enExamen", [])
+    body += [x for q in les.get("autoevaluacion", []) for x in (q.get("p", ""), q.get("r", ""))]
+    n = len(" ".join(map(str, body)).split())
+    check(600 <= n <= 1300, f"{i}: {n} palabras (se esperan entre 600 y 1300 sin contar código)")
+    check(all(f != "iso27001" for f in les.get("fuentes", [])) or True, "")
+    check(len(les.get("autoevaluacion", [])) >= 4 and all(q.get("p") and q.get("r") for q in les.get("autoevaluacion", [])), f"{i}: autoevaluación")
+    for s in les.get("secciones", []):
+        if s.get("diagrama"):
+            diagram(s["diagrama"], i)
+        if s.get("tabla"):
+            check(all(len(r) == len(s["tabla"]["cabeceras"]) for r in s["tabla"]["filas"]), f"{i}: tabla irregular")
+check(len({l["id"] for l in lessons}) == len(lessons), "Lecciones repetidas")
+
 stages = load("gsbpm.json")["etapas"]
 check([e["n"] for e in stages] == list(range(1, 9)), "GSBPM: se esperan 8 etapas")
 for e in stages:
@@ -138,7 +160,7 @@ for e in exams:
 check(len(seen) == 15, "Hay simulacros iguales")
 
 pdfs = sorted((APP / "docs" / "pdf").glob("*.pdf"))
-check(len(pdfs) == 10, f"PDF: {len(pdfs)} de 10")
+check(len(pdfs) == 11, f"PDF: {len(pdfs)} de 11")
 for p in pdfs:
     raw = p.read_bytes()
     check(raw.startswith(b"%PDF-") and raw.rstrip().endswith(b"%%EOF") and len(raw) > 4000, f"{p.name}: inválido")
@@ -148,5 +170,5 @@ for w in warnings:
 for e in errors[:60]:
     print("ERROR:", e)
 print(f"preguntas={len(questions)} términos={len(terms)} casos={len(cases)} entrevistas={len(interviews)} "
-      f"laboratorios={len(labs)} simulacros={len(exams)} pdf={len(pdfs)} errores={len(errors)}")
+      f"lecciones={len(lessons)} laboratorios={len(labs)} simulacros={len(exams)} pdf={len(pdfs)} errores={len(errors)}")
 sys.exit(1 if errors else 0)

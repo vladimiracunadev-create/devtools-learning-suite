@@ -1,0 +1,637 @@
+[
+ {
+  "id": "LEC-A12-1",
+  "area": "A12",
+  "titulo": "Producción estadística y el modelo GSBPM",
+  "minutos": 28,
+  "competencia": "C04",
+  "objetivo": "Explicar el proceso de producción estadística con las ocho etapas del GSBPM y relacionarlas con decisiones de arquitectura.",
+  "prerrequisitos": [
+   "Nociones de datos y procesos de negocio"
+  ],
+  "secciones": [
+   {
+    "titulo": "Qué es producir una estadística",
+    "parrafos": [
+     "Producir una estadística oficial es un proceso repetible que transforma necesidades de información en datos publicados y confiables: se define qué medir, se obtienen datos por encuestas, censos o registros administrativos, se depuran y se analizan, y se difunden resultados con su metodología y calidad. Es una cadena de producción y, como tal, tiene entradas, salidas, controles y responsables.",
+     "El GSBPM (Modelo Genérico del Proceso de Producción Estadística) describe esa cadena en fases y subprocesos comunes, para que las oficinas hablen un mismo lenguaje. El INE documenta su adaptación en el anexo del informe de calidad de la 19a ENUSC 2022, basada en la versión 5.1 (enero de 2019). Esa adaptación presenta ocho etapas; el resto de lo que sigue, como entradas, riesgos o arquitectura por etapa, es material de estudio propuesto y no una afirmación del INE."
+    ]
+   },
+   {
+    "titulo": "Las ocho etapas",
+    "parrafos": [
+     "El modelo se lee como un ciclo y no como una línea: la evaluación final retroalimenta la detección de necesidades de la siguiente edición."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "N°",
+      "Etapa",
+      "Idea central"
+     ],
+     "filas": [
+      [
+       "1",
+       "Detección y evaluación de necesidades",
+       "Qué se requiere y si es factible"
+      ],
+      [
+       "2",
+       "Diseño y planificación",
+       "Conceptos, muestra, instrumentos y arquitectura"
+      ],
+      [
+       "3",
+       "Construcción",
+       "Construir y probar sistemas y flujos"
+      ],
+      [
+       "4",
+       "Recolección de datos",
+       "Obtener datos de encuestas y registros"
+      ],
+      [
+       "5",
+       "Procesamiento",
+       "Integrar, validar, imputar y consolidar"
+      ],
+      [
+       "6",
+       "Análisis de resultados",
+       "Producir y revisar los resultados"
+      ],
+      [
+       "7",
+       "Difusión",
+       "Publicar y proteger la confidencialidad"
+      ],
+      [
+       "8",
+       "Evaluación y retroalimentación",
+       "Medir calidad y registrar mejoras"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Relación con la arquitectura de soluciones",
+    "parrafos": [
+     "Cada etapa se traduce en capacidades y sistemas que un arquitecto de soluciones debe ordenar. En Detección y evaluación de necesidades interesa un catálogo de fuentes para reutilizar antes de construir. En Diseño y planificación se decide la arquitectura de datos y los metadatos. En Construcción se crean y prueban los sistemas con integración continua. La Recolección exige aplicaciones en terreno, a menudo sin conexión, con seguridad en los dispositivos. El Procesamiento requiere un flujo automatizado con reglas de validación y trazabilidad. El Análisis necesita entornos controlados. La Difusión pide APIs, portales y control de divulgación. La Evaluación alimenta un repositorio de indicadores de calidad.",
+     "Ejemplo: una encuesta de hogares con 40 000 viviendas. Un diseño sin modelo de metadatos obliga a repetir definiciones en cada sistema; con un catálogo único, el cuestionario, la validación y la tabla publicada comparten la misma definición de 'ocupado'. Eso es arquitectura al servicio del proceso.",
+     "Ejemplo de ciclo completo: una estadística mensual de empleo detecta que el sector informal no se mide bien (necesidad), se diseña una pregunta nueva y la muestra, se construye el formulario y se prueba, se recolecta durante dos semanas, se procesa con reglas de coherencia, se analizan las series, se publica con su ficha metodológica y, tras la publicación, se mide la tasa de respuesta y se decide ajustar el cuestionario la próxima edición."
+    ],
+    "diagrama": {
+     "titulo": "Ciclo de producción",
+     "nodos": [
+      {
+       "id": "n1",
+       "label": "Detectar necesidades",
+       "tipo": "proceso",
+       "col": 0,
+       "fila": 0
+      },
+      {
+       "id": "n2",
+       "label": "Diseñar",
+       "tipo": "proceso",
+       "col": 1,
+       "fila": 0
+      },
+      {
+       "id": "n3",
+       "label": "Construir",
+       "tipo": "proceso",
+       "col": 2,
+       "fila": 0
+      },
+      {
+       "id": "n4",
+       "label": "Recolectar",
+       "tipo": "proceso",
+       "col": 3,
+       "fila": 0
+      },
+      {
+       "id": "n5",
+       "label": "Procesar",
+       "tipo": "proceso",
+       "col": 3,
+       "fila": 1
+      },
+      {
+       "id": "n6",
+       "label": "Analizar",
+       "tipo": "proceso",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "n7",
+       "label": "Difundir",
+       "tipo": "proceso",
+       "col": 1,
+       "fila": 1
+      },
+      {
+       "id": "n8",
+       "label": "Evaluar",
+       "tipo": "proceso",
+       "col": 0,
+       "fila": 1
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "n1",
+       "a": "n2",
+       "label": "requerimiento"
+      },
+      {
+       "de": "n2",
+       "a": "n3",
+       "label": "diseño"
+      },
+      {
+       "de": "n3",
+       "a": "n4",
+       "label": "sistemas"
+      },
+      {
+       "de": "n4",
+       "a": "n5",
+       "label": "datos crudos"
+      },
+      {
+       "de": "n5",
+       "a": "n6",
+       "label": "datos limpios"
+      },
+      {
+       "de": "n6",
+       "a": "n7",
+       "label": "resultados"
+      },
+      {
+       "de": "n7",
+       "a": "n8",
+       "label": "uso"
+      },
+      {
+       "de": "n8",
+       "a": "n1",
+       "label": "mejoras"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Cómo estudiarlo y no confundirlo",
+    "parrafos": [
+     "Distingue tres planos: el modelo de proceso (GSBPM, qué etapas hay), los modelos de información y de datos (qué es un dato o un concepto) y los estándares de intercambio (cómo se mueve el dato). El GSBPM no prescribe tecnología: puedes cumplirlo con scripts, ETL o plataformas. Una etapa no es un sistema; un sistema puede cubrir varias etapas.",
+     "Para el examen, memoriza el nombre de las ocho etapas con el nombre de la primera tal como lo documenta el INE: Detección y evaluación de necesidades."
+    ]
+   }
+  ],
+  "claves": [
+   "GSBPM describe el proceso de producción estadística en ocho etapas.",
+   "El INE documenta una adaptación del GSBPM 5.1 en el informe de la ENUSC 2022.",
+   "La etapa 1 es Detección y evaluación de necesidades.",
+   "Es un ciclo: la evaluación alimenta nuevas necesidades.",
+   "No prescribe tecnología; la arquitectura lo implementa.",
+   "El detalle de entradas y riesgos por etapa es material de estudio propuesto.",
+   "Un sistema puede abarcar varias etapas."
+  ],
+  "trampas": [
+   "Llamar a la etapa 1 'Identificación de necesidades'.",
+   "Atribuir al INE el detalle de arquitectura por etapa.",
+   "Pensar que el GSBPM es un software.",
+   "Tratarlo como secuencia estricta sin retroalimentación.",
+   "Olvidar la etapa 8 al diseñar la arquitectura."
+  ],
+  "enExamen": [
+   "Piden ordenar etapas y asignar una actividad a la etapa correcta.",
+   "Preguntan en qué etapa se validan los datos: Procesamiento."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Cuántas etapas tiene la adaptación del INE?",
+    "r": "Ocho."
+   },
+   {
+    "p": "¿Cómo se llama la etapa 1?",
+    "r": "Detección y evaluación de necesidades."
+   },
+   {
+    "p": "¿En qué etapa se define la arquitectura de datos y metadatos?",
+    "r": "En Diseño y planificación."
+   },
+   {
+    "p": "¿Qué etapa cierra el ciclo?",
+    "r": "Evaluación y retroalimentación."
+   },
+   {
+    "p": "¿El GSBPM es una herramienta de software?",
+    "r": "No, es un modelo de proceso."
+   }
+  ],
+  "etiquetas": [
+   "gsbpm",
+   "proceso",
+   "fases",
+   "arquitectura",
+   "ine"
+  ],
+  "fuentes": [
+   "ine-gsbpm",
+   "ine",
+   "togaf"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A12-2",
+  "area": "A12",
+  "titulo": "GSIM, CSPA, SDMX y DDI",
+  "minutos": 25,
+  "competencia": "C04",
+  "objetivo": "Explicar qué son GSIM, CSPA, SDMX y DDI, para qué sirven y cuál es su lugar en una arquitectura estadística, sin atribuir su adopción donde no está documentada.",
+  "prerrequisitos": [
+   "Lección LEC-A12-1",
+   "Nociones de metadatos y de XML o JSON"
+  ],
+  "secciones": [
+   {
+    "titulo": "Cuatro siglas, cuatro funciones",
+    "parrafos": [
+     "Son estándares que resuelven problemas distintos de la producción estadística. GSIM (Modelo Genérico de Información Estadística) es un modelo conceptual común para describir los objetos de información: conceptos, variables, poblaciones, conjuntos de datos, entre otros. CSPA (Arquitectura Común de Producción Estadística) es un enfoque para construir servicios reutilizables que varias oficinas puedan compartir. SDMX es un estándar para intercambiar y difundir datos y metadatos estadísticos agregados. DDI es un estándar de metadatos para describir y documentar datos de encuestas y microdatos.",
+     "Una idea guía: GSIM y GSBPM son modelos de referencia; CSPA es una guía arquitectónica; SDMX y DDI son estándares concretos con formatos y especificaciones técnicas, mantenidos por organizaciones propias (ver las fuentes sdmx y ddi)."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Estándar",
+      "Qué cubre",
+      "Ejemplo de uso"
+     ],
+     "filas": [
+      [
+       "GSIM",
+       "Modelo conceptual de información",
+       "Acordar qué es una 'variable' y un 'conjunto de datos'"
+      ],
+      [
+       "CSPA",
+       "Servicios reutilizables entre oficinas",
+       "Un servicio de validación consumido por varias áreas"
+      ],
+      [
+       "SDMX",
+       "Datos y metadatos agregados",
+       "Publicar un indicador por periodo y región mediante una API"
+      ],
+      [
+       "DDI",
+       "Documentación de encuestas y microdatos",
+       "Cuestionario, variables y categorías de una encuesta"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "SDMX en la práctica",
+    "parrafos": [
+     "SDMX separa estructura y contenido. La definición de estructura de datos (DSD) declara las dimensiones (periodo, región, sexo), el atributo (unidad) y la medida (valor). Los datos se envían en formatos como XML, JSON o CSV conforme a esa estructura. Beneficio: dos organizaciones intercambian una serie sin acordar columnas cada vez, y las listas de códigos (por ejemplo, regiones) evitan ambigüedades.",
+     "Ejemplo: un indicador con dimensiones frecuencia=M, región=13, sexo=T y medida=tasa. Una API compatible devuelve la serie, y el consumidor la interpreta con la DSD. Cuándo usarlo: intercambio con otros organismos o con organizaciones internacionales. Cuándo no: una tabla interna de uso único."
+    ],
+    "codigo": "Dimensiones: FREQ=M ; REF_AREA=CL-13 ; SEX=T\nMedida: OBS_VALUE=8.7   Atributo: UNIT=porcentaje"
+   },
+   {
+    "titulo": "DDI y la documentación de encuestas",
+    "parrafos": [
+     "DDI describe el ciclo de vida de los datos de encuestas: el cuestionario, las preguntas, las variables, sus categorías y la forma en que se derivan. El resultado es un libro de códigos legible por máquinas. Facilita la reutilización por investigadores, la preservación y la consistencia entre la pregunta aplicada y la variable publicada.",
+     "Ejemplo: la variable 'condición de actividad' queda enlazada a la pregunta exacta del cuestionario, sus categorías y la regla que la deriva. Quien analiza los microdatos no depende de un PDF para saber qué significa un código.",
+     "Ejemplo de decisión: un área quiere publicar una serie mensual en un portal y entregarla a otro organismo. Si hoy lo hace con planillas distintas, una estructura estilo SDMX con listas de códigos de regiones ahorra mapeos manuales. Si, en cambio, el dolor es que los analistas no saben qué significa una variable de una encuesta, el primer paso es documentarla con un enfoque como DDI. Elegir según el problema evita adoptar un estándar por moda."
+    ],
+    "diagrama": {
+     "titulo": "Estándares en el flujo",
+     "nodos": [
+      {
+       "id": "enc",
+       "label": "Encuesta y registros",
+       "tipo": "externo",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "ddi",
+       "label": "DDI: metadatos",
+       "tipo": "datos",
+       "col": 1,
+       "fila": 0
+      },
+      {
+       "id": "proc",
+       "label": "Procesamiento",
+       "tipo": "proceso",
+       "col": 1,
+       "fila": 1
+      },
+      {
+       "id": "sdmx",
+       "label": "SDMX: difusión",
+       "tipo": "servicio",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "usr",
+       "label": "Usuarios y organismos",
+       "tipo": "cliente",
+       "col": 3,
+       "fila": 1
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "enc",
+       "a": "proc",
+       "label": "datos"
+      },
+      {
+       "de": "enc",
+       "a": "ddi",
+       "label": "documenta"
+      },
+      {
+       "de": "ddi",
+       "a": "proc",
+       "label": "variables"
+      },
+      {
+       "de": "proc",
+       "a": "sdmx",
+       "label": "agregados"
+      },
+      {
+       "de": "sdmx",
+       "a": "usr",
+       "label": "API"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Qué se afirma del INE y qué no",
+    "parrafos": [
+     "Con las fuentes revisadas, solo está documentado que el INE publica una adaptación del GSBPM. No se encontró en las fuentes de este proyecto una declaración de que el INE adopte GSIM, CSPA, SDMX o DDI. Por eso, en una respuesta o entrevista se dice 'son estándares aplicables y alineados con el GSBPM' y se evita afirmar que la institución los usa. La fuente de la UNECE no se pudo leer, de modo que lo dicho sobre GSIM y CSPA se limita a su descripción general.",
+     "Un buen planteamiento para un arquitecto: proponer la adopción gradual, empezando por donde hay dolor (definiciones inconsistentes, intercambio manual), con un piloto, y justificarla con reutilización y menor costo de integración.",
+     "Recomendación de lectura: revisa las fuentes sdmx y ddi para conocer las especificaciones vigentes."
+    ]
+   }
+  ],
+  "claves": [
+   "GSIM modela la información; CSPA guía servicios reutilizables.",
+   "SDMX intercambia datos agregados con estructura y códigos.",
+   "DDI documenta encuestas y microdatos.",
+   "Estructura (DSD) separada del contenido en SDMX.",
+   "Son estándares complementarios, no excluyentes.",
+   "Solo el GSBPM figura documentado como adaptado por el INE.",
+   "Se propone adopción gradual y con piloto."
+  ],
+  "trampas": [
+   "Afirmar que el INE usa SDMX o DDI sin evidencia.",
+   "Confundir DDI (microdatos y encuestas) con SDMX (agregados).",
+   "Creer que un estándar de metadatos es una base de datos.",
+   "Querer adoptar todo a la vez.",
+   "Tratar a GSIM como si fuera una herramienta."
+  ],
+  "enExamen": [
+   "Preguntan qué estándar usar para publicar series agregadas (SDMX) o documentar una encuesta (DDI).",
+   "Pueden pedir una recomendación; responder con adopción gradual y sin atribuirla al INE."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué estándar documenta variables y cuestionarios de encuestas?",
+    "r": "DDI."
+   },
+   {
+    "p": "¿Qué es una DSD en SDMX?",
+    "r": "La definición de estructura: dimensiones, atributos y medidas."
+   },
+   {
+    "p": "¿Qué es CSPA?",
+    "r": "Un enfoque de arquitectura para servicios estadísticos reutilizables."
+   },
+   {
+    "p": "¿Qué puede afirmarse de la adopción en el INE?",
+    "r": "Solo la adaptación del GSBPM; lo demás no está documentado."
+   },
+   {
+    "p": "¿Qué aporta GSIM?",
+    "r": "Un lenguaje común de objetos de información."
+   }
+  ],
+  "etiquetas": [
+   "gsim",
+   "cspa",
+   "sdmx",
+   "ddi",
+   "estandares"
+  ],
+  "fuentes": [
+   "sdmx",
+   "ddi",
+   "ine-gsbpm",
+   "unece-gsbpm"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A12-3",
+  "area": "A12",
+  "titulo": "Secreto estadístico, calidad, registros administrativos y reproducibilidad",
+  "minutos": 28,
+  "competencia": "C04",
+  "objetivo": "Aplicar principios de confidencialidad y calidad estadística y diseñar procesos automatizados y reproducibles que usen registros administrativos.",
+  "prerrequisitos": [
+   "Lecciones LEC-A12-1 y LEC-A12-2"
+  ],
+  "secciones": [
+   {
+    "titulo": "Secreto estadístico y control de divulgación",
+    "parrafos": [
+     "El secreto estadístico obliga a proteger la información individual que se entrega para fines estadísticos: se publican resultados agregados, nunca datos que identifiquen a personas u hogares. El INE publica una página institucional sobre el secreto estadístico (fuente ine-secreto); consulta el texto de las normas en fuentes oficiales antes de citarlas.",
+     "El control de divulgación son las técnicas para que lo agregado no revele a individuos. Ejemplos: suprimir celdas con pocos casos (si una celda tiene 2 hogares, se suprime o se agrupa), redondear, agrupar categorías, y evitar la 'diferenciación' (restar totales para recuperar un valor suprimido; por eso se usa supresión complementaria). Ejemplo: una tabla por comuna y ocupación donde una celda vale 1 permite identificar a esa persona; se agrupa la ocupación o se suprime esa y otra celda."
+    ],
+    "puntos": [
+     "Aplicar el control antes de la difusión y registrar las reglas.",
+     "Los microdatos requieren anonimización y acuerdos de acceso."
+    ]
+   },
+   {
+    "titulo": "Calidad estadística y registros administrativos",
+    "parrafos": [
+     "La calidad se evalúa por dimensiones: relevancia (responde a la necesidad), exactitud (cercanía al valor real), oportunidad y puntualidad (llega a tiempo), accesibilidad, interpretabilidad (metadatos claros) y coherencia y comparabilidad (consistencia en el tiempo y entre fuentes). Cada una necesita indicadores medibles: tasa de no respuesta, porcentaje de registros corregidos, días entre cierre del periodo y publicación.",
+     "Los registros administrativos son datos que una institución recoge para operar (por ejemplo, trámites o prestaciones) y que pueden reutilizarse con fines estadísticos. Ventajas: menor carga para los informantes, mayor cobertura y menor costo. Riesgos: las definiciones no coinciden con las estadísticas, la cobertura puede cambiar si cambia la norma, y la dependencia de otro organismo. Se necesita convenio, calidad evaluada y vinculación de registros con identificadores y reglas de coincidencia documentadas."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Dimensión",
+      "Indicador de ejemplo"
+     ],
+     "filas": [
+      [
+       "Exactitud",
+       "Error de muestreo, porcentaje de registros corregidos"
+      ],
+      [
+       "Oportunidad",
+       "Días entre fin de periodo y publicación"
+      ],
+      [
+       "Coherencia",
+       "Diferencia con la edición anterior y con otras fuentes"
+      ],
+      [
+       "Interpretabilidad",
+       "Porcentaje de variables con metadatos"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Reproducibilidad y automatización",
+    "parrafos": [
+     "Un proceso estadístico es reproducible si, con los mismos datos de entrada, el código y la configuración, otra persona obtiene el mismo resultado. Se logra con control de versiones del código, entornos fijos (contenedores o dependencias con versión), parámetros externos, semillas fijas en muestreos o imputaciones y registro del linaje (qué entrada y qué versión produjo cada cifra).",
+     "La automatización reduce errores y tiempo: validaciones programadas, orquestación de la cadena de procesamiento, pruebas automáticas sobre las reglas y publicación controlada. No se automatiza el juicio: las excepciones que requieren decisión experta pasan a revisión humana. Ejemplo: una canalización semanal que carga un registro administrativo, valida 12 reglas, aplica control de divulgación y publica. Si una regla falla en más de 0,5 % de los registros, se detiene y avisa.",
+     "Ejemplo de calidad con registros: un registro de prestaciones sociales cubre al 92 % de la población objetivo; el 8 % faltante no es aleatorio, porque son personas que no solicitan el beneficio. Una estimación basada solo en el registro sesgaría el resultado, y por eso se evalúa la cobertura, se compara con una encuesta y se documenta la limitación. En automatización, una prueba que compara el total de cada edición con la anterior y alerta ante variaciones de más de 10 % detecta cargas incompletas antes de publicar."
+    ],
+    "codigo": "# Parametros y semilla explicitos\nsemilla = 20261221\nmuestra = diseño.extraer(marco, n=1200, semilla=semilla)\nregistrar_linaje(entrada=hash(marco), version=git_commit(), salida=hash(muestra))",
+    "diagrama": {
+     "titulo": "Proceso reproducible",
+     "nodos": [
+      {
+       "id": "reg",
+       "label": "Registro administrativo",
+       "tipo": "externo",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "val",
+       "label": "Validación",
+       "tipo": "proceso",
+       "col": 1,
+       "fila": 1
+      },
+      {
+       "id": "div",
+       "label": "Control divulgación",
+       "tipo": "seguridad",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "pub",
+       "label": "Publicación",
+       "tipo": "servicio",
+       "col": 3,
+       "fila": 1
+      },
+      {
+       "id": "lin",
+       "label": "Linaje y versiones",
+       "tipo": "datos",
+       "col": 1,
+       "fila": 2
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "reg",
+       "a": "val",
+       "label": "carga"
+      },
+      {
+       "de": "val",
+       "a": "div",
+       "label": "datos válidos"
+      },
+      {
+       "de": "div",
+       "a": "pub",
+       "label": "tabla segura"
+      },
+      {
+       "de": "val",
+       "a": "lin",
+       "label": "registra"
+      },
+      {
+       "de": "div",
+       "a": "lin",
+       "label": "reglas"
+      }
+     ]
+    }
+   }
+  ],
+  "claves": [
+   "El secreto estadístico protege la información individual.",
+   "El control de divulgación suprime, agrupa o redondea celdas riesgosas.",
+   "Cuidado con la diferenciación: supresión complementaria.",
+   "Calidad se mide por dimensiones con indicadores.",
+   "Registros administrativos reducen carga, pero sus definiciones difieren.",
+   "Reproducibilidad: versiones, entorno, parámetros, semillas y linaje.",
+   "Automatizar, pero con revisión humana en excepciones."
+  ],
+  "trampas": [
+   "Suprimir una celda y dejar el total que permite recuperarla.",
+   "Publicar microdatos sin anonimización.",
+   "Asumir que un registro administrativo equivale a la definición estadística.",
+   "Ejecutar procesos manuales sin registro del código ni de parámetros.",
+   "Usar semillas aleatorias sin guardarlas."
+  ],
+  "enExamen": [
+   "Dada una tabla con una celda de 1 caso, indicar el riesgo y la solución.",
+   "Preguntan por dimensiones de calidad e indicadores; se responde con ejemplos medibles."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué es el control de divulgación?",
+    "r": "Técnicas para evitar que los resultados agregados revelen a individuos."
+   },
+   {
+    "p": "¿Por qué se usa supresión complementaria?",
+    "r": "Para impedir recuperar una celda suprimida mediante los totales."
+   },
+   {
+    "p": "Nombra tres dimensiones de calidad.",
+    "r": "Relevancia, exactitud y oportunidad, entre otras."
+   },
+   {
+    "p": "¿Qué riesgo tiene un registro administrativo?",
+    "r": "Definiciones y cobertura distintas de la necesidad estadística."
+   },
+   {
+    "p": "¿Qué se necesita para reproducir un resultado?",
+    "r": "Datos, código versionado, entorno, parámetros, semillas y linaje."
+   }
+  ],
+  "etiquetas": [
+   "secreto-estadistico",
+   "calidad",
+   "registros-administrativos",
+   "reproducibilidad",
+   "automatizacion"
+  ],
+  "fuentes": [
+   "ine-secreto",
+   "ine",
+   "dama",
+   "git"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ }
+]

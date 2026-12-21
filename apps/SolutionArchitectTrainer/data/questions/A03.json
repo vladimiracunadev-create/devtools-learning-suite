@@ -1856,5 +1856,562 @@
     "puntos": 2
    }
   ]
+ },
+ {
+  "id": "A03-051",
+  "area": "A03",
+  "subarea": "BPMN",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Tras enviar una solicitud de antecedentes, el proceso debe continuar por la primera de dos cosas que ocurra: que llegue la respuesta del organismo o que venzan 5 días. ¿Qué elemento BPMN modela esa espera?",
+  "codigo": "",
+  "alternativas": [
+   "Un gateway paralelo, con ambos caminos activos hasta que los dos eventos hayan ocurrido",
+   "Un gateway basado en eventos, con un evento de mensaje y uno de temporizador en sus salidas",
+   "Un gateway exclusivo, con condiciones de datos evaluadas sobre una variable del proceso",
+   "Un gateway complejo, con una expresión que combina varias ramas arbitrariamente"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La salida se decide por cuál evento llega primero, no por un dato.",
+  "justificacion": "El gateway basado en eventos espera a que ocurra uno de varios eventos y sigue solo el camino del primero.",
+  "fuente": "bpmn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "bpmn",
+   "gateways"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Activa todas las salidas a la vez y espera a ambas; aquí solo importa la primera que ocurra.",
+   "2": "Decide con datos ya disponibles; no espera la ocurrencia de eventos externos.",
+   "3": "Es una opción excepcional para sincronizaciones complejas y no expresa la competencia entre eventos."
+  }
+ },
+ {
+  "id": "A03-052",
+  "area": "A03",
+  "subarea": "BPMN",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "En un proceso de inscripción, si falla el cobro después de haberse reservado un cupo, la reserva ya completada debe revertirse. ¿Qué mecanismo BPMN representa deshacer una actividad ya finalizada?",
+  "codigo": "",
+  "alternativas": [
+   "Un flujo de secuencia condicional de regreso a la tarea de reserva con la marca de cancelada",
+   "Un evento y una actividad de compensación asociados a la tarea de reserva",
+   "Un evento final de terminación que detiene todas las instancias activas del proceso",
+   "Un evento de límite de temporizador interruptor sobre la tarea de cobro"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La compensación ejecuta una acción que deshace el resultado de una tarea completada.",
+  "justificacion": "BPMN define eventos y actividades de compensación para revertir trabajo ya terminado cuando un paso posterior falla.",
+  "fuente": "bpmn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "bpmn",
+   "compensacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Repite el flujo, pero no ejecuta una acción que revierta el efecto ya producido.",
+   "2": "Corta la ejecución, pero no deshace el efecto de la reserva.",
+   "3": "Interrumpe una actividad en curso por tiempo, no revierte una finalizada."
+  }
+ },
+ {
+  "id": "A03-053",
+  "area": "A03",
+  "subarea": "BPMN",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "El subproceso «Validar identidad» se repite igual en cinco procesos distintos y cada copia se modifica por separado. ¿Qué elemento BPMN permite reutilizarlo de forma única?",
+  "codigo": "",
+  "alternativas": [
+   "Un grupo de anotaciones que repite el diagrama como referencia visual",
+   "Un subproceso embebido copiado en cada proceso, con el mismo nombre",
+   "Una actividad de llamada (call activity) que invoca un proceso global reutilizable",
+   "Una tarea de script que ejecuta el mismo código en cada proceso"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La call activity llama a una definición compartida.",
+  "justificacion": "Mediante una call activity, cualquier proceso invoca el mismo proceso global y un cambio se refleja en todos.",
+  "fuente": "bpmn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "bpmn",
+   "reuso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Las anotaciones no son ejecutables ni se mantienen en un único lugar.",
+   "1": "Cada copia sigue siendo independiente y la divergencia continúa.",
+   "3": "Reutiliza código, no la definición de un proceso con sus pasos y decisiones."
+  }
+ },
+ {
+  "id": "A03-054",
+  "area": "A03",
+  "subarea": "BPMN",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un proceso consulta un registro persistente que existe independientemente de cada instancia y que consultan muchos procesos. ¿Qué elemento BPMN representa ese registro?",
+  "codigo": "",
+  "alternativas": [
+   "Un data store, que persiste más allá de la instancia del proceso",
+   "Un mensaje (message), que modela una comunicación entre dos participantes",
+   "Un data object, que existe mientras vive la instancia del proceso",
+   "Un artefacto de grupo (group), que agrupa elementos para fines visuales"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El data store sobrevive a las instancias del proceso.",
+  "justificacion": "BPMN distingue data object (de la instancia) de data store (persistente y compartido).",
+  "fuente": "bpmn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "bpmn",
+   "datos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Representa contenido de un intercambio, no un almacén persistente.",
+   "2": "Su ciclo de vida acaba con la instancia; no representa un almacén compartido.",
+   "3": "Es una anotación gráfica sin semántica de datos."
+  }
+ },
+ {
+  "id": "A03-055",
+  "area": "A03",
+  "subarea": "UML componentes",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En el diagrama de componentes, el componente «Pagos» muestra un círculo hacia afuera (interfaz provista) y un semicírculo (interfaz requerida) conectado al círculo de «Notificaciones». ¿Qué significa la conexión?",
+  "codigo": "Pagos ——(     )—— ○ Notificaciones\n(socket en Pagos: interfaz requerida «Notificar»; lollipop en Notificaciones: interfaz provista «Notificar»)",
+  "alternativas": [
+   "Pagos se despliega siempre en el mismo nodo físico que Notificaciones",
+   "Notificaciones requiere la interfaz que ofrece Pagos",
+   "Pagos requiere la interfaz que ofrece Notificaciones",
+   "Pagos y Notificaciones comparten el mismo código fuente"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El círculo ofrece, el semicírculo requiere.",
+  "justificacion": "La notación ball-and-socket une un componente que requiere una interfaz con otro que la provee.",
+  "fuente": "uml",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "uml",
+   "componentes"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "El diagrama de componentes no indica ubicación física; eso corresponde a un diagrama de despliegue.",
+   "1": "La dirección se invierte: el semicírculo de Pagos indica que es quien consume.",
+   "3": "La conexión expresa una dependencia por interfaz, no el código."
+  }
+ },
+ {
+  "id": "A03-056",
+  "area": "A03",
+  "subarea": "UML estados",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se debe especificar el ciclo de vida de una solicitud con los estados Borrador, Enviada, Aprobada y Rechazada, y las condiciones que permiten cada transición. ¿Qué diagrama UML es el más adecuado?",
+  "codigo": "",
+  "alternativas": [
+   "Diagrama de clases, que muestra atributos, operaciones y relaciones",
+   "Diagrama de actividades, que modela el flujo de acciones de un proceso",
+   "Diagrama de máquina de estados, con estados, transiciones, eventos y guardas",
+   "Diagrama de despliegue, que muestra nodos y artefactos instalados"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Estados y transiciones por evento son el centro de este diagrama.",
+  "justificacion": "La máquina de estados modela cómo un objeto reacciona a eventos y cambia de estado bajo guardas.",
+  "fuente": "uml",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "uml",
+   "estados"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Describe la estructura estática y no los estados ni sus transiciones.",
+   "1": "Resalta las acciones del flujo y no el comportamiento de un objeto a lo largo de su vida.",
+   "3": "Describe la infraestructura física, no el ciclo de vida de una entidad."
+  }
+ },
+ {
+  "id": "A03-057",
+  "area": "A03",
+  "subarea": "UML casos de uso",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "El caso de uso «Pagar con tarjeta» puede, solo en algunos casos, ampliarse con «Aplicar cupón» y no necesita ese comportamiento para estar completo. ¿Qué relación UML corresponde?",
+  "codigo": "",
+  "alternativas": [
+   "Generalización: «Aplicar cupón» es una especialización de «Pagar con tarjeta»",
+   "Include: «Pagar» incluye siempre a «Aplicar cupón» como parte de su flujo",
+   "Extend: «Aplicar cupón» extiende a «Pagar» de forma opcional bajo una condición",
+   "Asociación: el actor «Cliente» se asocia al caso «Aplicar cupón» únicamente"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Include es obligatorio y extend es condicional.",
+  "justificacion": "En extend el comportamiento adicional se inserta bajo una condición en un punto de extensión.",
+  "fuente": "uml",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "uml",
+   "casos-de-uso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "No es una relación de herencia entre casos de uso con el mismo objetivo.",
+   "1": "Include implica que el comportamiento siempre se ejecuta; aquí es opcional.",
+   "3": "La asociación une actor y caso; no expresa un comportamiento opcional entre casos."
+  }
+ },
+ {
+  "id": "A03-058",
+  "area": "A03",
+  "subarea": "C4 despliegue",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Operaciones necesita mostrar en qué nodos y regiones se ejecuta cada contenedor del sistema, y cuántas instancias hay de cada uno. ¿Qué diagrama complementario de C4 aporta esa vista?",
+  "codigo": "",
+  "alternativas": [
+   "El diagrama dinámico, que numera las interacciones de un escenario concreto",
+   "El diagrama de componentes, que detalla las partes internas de un contenedor",
+   "El diagrama de despliegue, que asigna contenedores a nodos de infraestructura",
+   "El diagrama de contexto, que muestra el sistema y sus relaciones externas"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El despliegue vincula los contenedores con la infraestructura donde se ejecutan.",
+  "justificacion": "El diagrama de despliegue de C4 es complementario y muestra nodos, instancias y entornos.",
+  "fuente": "c4",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "c4",
+   "despliegue"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Muestra secuencia de colaboración, no la ubicación física.",
+   "1": "Se centra en la estructura interna de un contenedor y no en su despliegue.",
+   "3": "Está en un nivel de abstracción que omite contenedores e infraestructura."
+  }
+ },
+ {
+  "id": "A03-059",
+  "area": "A03",
+  "subarea": "C4 diagramas",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Interprete el diagrama de contenedores. ¿Qué defecto de notación presenta?",
+  "codigo": "[Persona] ---> [Portal web]\n[Portal web] ---> [API]\n[API] ---> [Base de datos]\n[API] ---> [Sistema externo de identidad]\n(todas las flechas sin texto)",
+  "alternativas": [
+   "Usa cajas rectangulares para los contenedores en lugar de cilindros para todos ellos",
+   "Incluye una persona usuaria en un diagrama de contenedores, lo cual está prohibido",
+   "Las relaciones no indican qué se intercambia ni con qué tecnología, por lo que no se distingue de qué depende cada contenedor",
+   "Muestra una base de datos como contenedor, lo cual C4 no permite representar"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Las flechas sin descripción obligan al lector a adivinar el propósito y el protocolo.",
+  "justificacion": "C4 recomienda rotular cada relación con su propósito y, cuando corresponda, la tecnología.",
+  "fuente": "c4",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "c4",
+   "notacion",
+   "diagrama"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "La forma no está prescrita; lo importante es que la leyenda sea clara.",
+   "1": "Es habitual y recomendable mostrar a las personas que interactúan con los contenedores.",
+   "3": "C4 sí admite almacenes de datos como contenedores."
+  }
+ },
+ {
+  "id": "A03-060",
+  "area": "A03",
+  "subarea": "UML secuencia",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un cliente reintenta hasta 3 veces la llamada a un servicio y se detiene en cuanto una respuesta es exitosa. ¿Cómo lo expresa un diagrama de secuencia UML?",
+  "codigo": "",
+  "alternativas": [
+   "Con un fragmento par que ejecuta tres llamadas en paralelo hasta que una responda",
+   "Con un fragmento loop de 1 a 3 iteraciones que contiene un break con la condición de éxito",
+   "Con un fragmento critical que impide la ejecución simultánea de las tres llamadas",
+   "Con un fragmento opt que contiene tres mensajes idénticos uno tras otro"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Repetición con salida anticipada: loop y break.",
+  "justificacion": "El loop admite límites de iteraciones y el break abandona el fragmento al cumplirse su guarda.",
+  "fuente": "uml",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "uml",
+   "secuencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "par expresa concurrencia, no reintentos secuenciales con cortocircuito.",
+   "2": "critical protege una región de interferencias; no modela reintentos.",
+   "3": "opt expresa un único bloque condicional, no una repetición controlada."
+  }
+ },
+ {
+  "id": "A03-061",
+  "area": "A03",
+  "subarea": "C4",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué afirmaciones sobre C4 son correctas? Seleccione todas.",
+  "codigo": "",
+  "alternativas": [
+   "El diagrama de contexto muestra personas y sistemas, sin detalles tecnológicos",
+   "El diagrama de paisaje de sistemas muestra varios sistemas de una organización",
+   "C4 exige UML como notación obligatoria en todos sus diagramas",
+   "Un contenedor C4 siempre equivale a un contenedor de Docker",
+   "El diagrama dinámico ilustra la colaboración en tiempo de ejecución para un escenario"
+  ],
+  "correctas": [
+   0,
+   1,
+   4
+  ],
+  "explicacion": "C4 define niveles de abstracción y diagramas complementarios.",
+  "justificacion": "Contexto, contenedores, componentes y código son los niveles; paisaje, dinámico y despliegue son vistas complementarias.",
+  "fuente": "c4",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "c4",
+   "niveles"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "2": "C4 es independiente de la notación; propone una forma de abstracción, no una notación obligatoria.",
+   "3": "Es una unidad ejecutable o almacén de datos, y puede ser una aplicación web, una base o un servicio."
+  }
+ },
+ {
+  "id": "A03-062",
+  "area": "A03",
+  "subarea": "UML casos de uso",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "En un diagrama de casos de uso, la relación include indica un comportamiento opcional que solo ocurre bajo cierta condición.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Include es obligatorio; extend es condicional.",
+  "justificacion": "Include incorpora siempre el caso incluido; la condición corresponde a extend.",
+  "fuente": "uml",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "uml",
+   "casos-de-uso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Falso)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Distingue include (siempre) de extend (condicional)",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A03-063",
+  "area": "A03",
+  "subarea": "BPMN",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "En BPMN, un gateway paralelo usado como unión espera la llegada de todos los flujos entrantes antes de continuar.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "La unión paralela sincroniza.",
+  "justificacion": "El gateway paralelo (AND) activa todas las salidas al dividir y, al unir, espera un token de cada entrada.",
+  "fuente": "bpmn",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "bpmn",
+   "gateways"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Verdadero)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Explica que la unión paralela espera a todas las entradas",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A03-064",
+  "area": "A03",
+  "subarea": "BPMN",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Describa en texto un proceso BPMN de solicitud de reembolso con dos participantes (ciudadano y servicio): incluya eventos de inicio, un gateway basado en eventos con temporizador, un flujo de mensajes entre pools y un camino de compensación.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa el uso correcto de los elementos BPMN de comunicación y excepción.",
+  "justificacion": "Un modelo BPMN correcto distingue participantes, tipos de flujo y eventos que gobiernan la espera.",
+  "fuente": "bpmn",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "bpmn",
+   "diseño",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Pool Ciudadano: evento de inicio, tarea «Enviar solicitud», flujo de mensajes hacia el pool Servicio. Pool Servicio: evento de inicio por mensaje, tarea «Validar documentos», gateway basado en eventos con salida por mensaje de respuesta del ciudadano y salida por temporizador de 5 días que lleva a «Notificar cierre por falta de respuesta». Con respuesta, «Aprobar reembolso» y «Emitir pago». Si el pago falla, un evento de error activa la compensación que revierte el cupo reservado. Los mensajes entre pools solo usan flujos de mensajes y cada pool conserva sus flujos de secuencia.",
+  "rubrica": [
+   {
+    "criterio": "Usa dos pools con flujo de mensajes entre ellos y flujos de secuencia internos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Incluye gateway basado en eventos con temporizador",
+    "puntos": 2
+   },
+   {
+    "criterio": "Modela la compensación o el manejo de errores de forma coherente",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A03-065",
+  "area": "A03",
+  "subarea": "C4",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Defina el conjunto de diagramas C4 y el ADR que documentaría la arquitectura de un pipeline de ingesta de archivos: qué diagrama de cada nivel, qué mostraría, qué leyenda usaría y qué decisión registraría.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa la aplicación coherente de C4 junto con el registro de decisiones.",
+  "justificacion": "C4 comunica por niveles de abstracción y se complementa con ADR para conservar el porqué de las decisiones.",
+  "fuente": "c4",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "c4",
+   "adr",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Contexto: el pipeline, las personas que cargan archivos y los sistemas de origen y destino, sin tecnología. Contenedores: servicio de carga, cola de mensajes, procesador de validación, almacenamiento de objetos y base de datos, con rótulos de propósito y protocolo. Componentes solo del procesador: lector, validador, escritor. Despliegue: nodos y regiones de cada contenedor. Leyenda: formas y colores por tipo de elemento y significado de las flechas. ADR: elegir cola frente a llamada síncrona entre carga y procesamiento, con contexto, alternativas, decisión y consecuencias, referenciado desde el diagrama de contenedores.",
+  "rubrica": [
+   {
+    "criterio": "Asigna un diagrama por nivel con el contenido adecuado a cada audiencia",
+    "puntos": 2
+   },
+   {
+    "criterio": "Incluye leyenda y rotulado de relaciones",
+    "puntos": 2
+   },
+   {
+    "criterio": "Vincula un ADR con la decisión relevante y sus consecuencias",
+    "puntos": 2
+   }
+  ]
  }
 ]

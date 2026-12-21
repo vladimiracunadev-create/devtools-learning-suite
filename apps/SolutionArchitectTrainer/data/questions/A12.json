@@ -747,5 +747,385 @@
    }
   ],
   "respuestaModelo": "Acordar acceso y base legal; analizar definiciones, cobertura, oportunidad y calidad; perfilar; armonizar clasificaciones; enlazar con seudónimos y medir errores de enlace; comparar con fuentes de referencia; monitorear cambios de esquema y reglas del proveedor; documentar linaje y limitaciones."
+ },
+ {
+  "id": "A12-021",
+  "area": "A12",
+  "subarea": "GSBPM",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En el GSBPM adaptado por el INE, ¿en qué etapa se ubica el control de la divulgación de los resultados?",
+  "codigo": "",
+  "alternativas": [
+   "Etapa 5, Procesamiento",
+   "Etapa 4, Recolección de datos",
+   "Etapa 6, Análisis de resultados",
+   "Etapa 7, Difusión"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El secreto estadístico se protege antes de publicar.",
+  "justificacion": "El control a la divulgación es una actividad de Análisis de resultados.",
+  "porQueNo": {
+   "0": "En Procesamiento se integran, validan, editan e imputan datos.",
+   "1": "Allí se obtienen los datos; aún no existen resultados que proteger.",
+   "3": "La difusión publica; el control de divulgación se aplica antes, al analizar resultados."
+  },
+  "fuente": "ine-gsbpm",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "gsbpm",
+   "divulgacion",
+   "etapas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-022",
+  "area": "A12",
+  "subarea": "GSBPM",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "En la adaptación del INE del GSBPM, ¿en qué etapa figura la actividad 'Conformar el marco muestral y selección de la muestra'?",
+  "codigo": "",
+  "alternativas": [
+   "Etapa 5, Procesamiento",
+   "Etapa 2, Diseño y planificación",
+   "Etapa 4, Recolección de datos",
+   "Etapa 3, Construcción"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Diseñar el marco y muestra es una cosa; conformarlo y seleccionarla es otra.",
+  "justificacion": "El INE la lista entre las actividades de Recolección de datos.",
+  "porQueNo": {
+   "0": "Allí se depuran, ponderan y agregan datos ya recolectados.",
+   "1": "Allí se diseña el marco y la muestra, pero no se conforma ni se selecciona.",
+   "3": "Allí se construyen y prueban instrumentos y componentes."
+  },
+  "fuente": "ine-gsbpm",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "gsbpm",
+   "muestra",
+   "etapas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-023",
+  "area": "A12",
+  "subarea": "Encuestas",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En una encuesta sintética se seleccionaron 1.200 viviendas, 150 resultaron fuera de alcance y 870 respondieron. ¿Cuál es la tasa de respuesta sobre las elegibles?",
+  "codigo": "",
+  "alternativas": [
+   "87,0 %",
+   "92,0 %",
+   "72,5 %",
+   "82,9 %"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Tasa de respuesta = respondentes / unidades elegibles.",
+  "justificacion": "870 / (1.200 - 150) = 870 / 1.050 = 0,8286, es decir 82,9 %.",
+  "porQueNo": {
+   "0": "Resultaría de dividir por 1.000, un valor que no se deduce de los datos.",
+   "1": "Es una cifra sin relación con los datos del enunciado.",
+   "2": "Divide por las 1.200 seleccionadas sin excluir las no elegibles."
+  },
+  "fuente": "unece-gsbpm",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "encuesta",
+   "tasa-respuesta",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-024",
+  "area": "A12",
+  "subarea": "Ponderación",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "En un estrato sintético hay 12.000 hogares, se seleccionaron 240 y respondieron 200. ¿Cuál es el factor de expansión tras ajustar por no respuesta?",
+  "codigo": "",
+  "alternativas": [
+   "12.000",
+   "40",
+   "60",
+   "50"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El ajuste reparte el peso entre los respondentes.",
+  "justificacion": "El estrato debe representar 12.000 hogares con 200 respondentes: 12.000 / 200 = 60.",
+  "porQueNo": {
+   "0": "Es el tamaño del estrato, no el peso por hogar.",
+   "1": "No se deriva de las cifras dadas.",
+   "3": "Es el peso base 12.000 / 240, sin ajustar la no respuesta."
+  },
+  "fuente": "unece-gsbpm",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "ponderacion",
+   "no-respuesta",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-025",
+  "area": "A12",
+  "subarea": "Calidad",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Una estimación sintética es 40.000 y su error estándar 4.000. ¿Cuál es el coeficiente de variación?",
+  "codigo": "",
+  "alternativas": [
+   "10 %",
+   "1 %",
+   "100 %",
+   "0,1 %"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El CV expresa el error relativo de la estimación.",
+  "justificacion": "CV = 4.000 / 40.000 = 0,10, es decir 10 %.",
+  "porQueNo": {
+   "1": "Es un error de escala de 10 veces.",
+   "2": "Resulta de invertir la razón entre error estándar y estimación.",
+   "3": "Es un error de escala de 100 veces."
+  },
+  "fuente": "unece-gsbpm",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "cv",
+   "precision",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-026",
+  "area": "A12",
+  "subarea": "Confidencialidad",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "En un tabulado sintético con regla mínima de 3 informantes, una celda con 2 se suprime. ¿Por qué suele requerirse además una supresión secundaria?",
+  "codigo": "",
+  "alternativas": [
+   "Porque la supresión primaria nunca protege nada por sí sola",
+   "Porque la celda suprimida se puede recuperar restando de los totales publicados",
+   "Para corregir errores de captura en la encuesta",
+   "Para aumentar el tamaño del tabulado publicado"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Los totales marginales conectan las celdas entre sí.",
+  "justificacion": "Si el total y las demás celdas están visibles, el valor suprimido se obtiene por diferencia.",
+  "porQueNo": {
+   "0": "Protege la celda, pero los totales pueden delatar su valor.",
+   "2": "No corrige errores; protege la confidencialidad.",
+   "3": "No es un objetivo de la supresión."
+  },
+  "fuente": "ine-secreto",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "secreto",
+   "supresion",
+   "tabulados"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-027",
+  "area": "A12",
+  "subarea": "GSBPM",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué actividades figuran en la etapa 5, Procesamiento, del GSBPM adaptado por el INE?",
+  "codigo": "",
+  "alternativas": [
+   "Editar e imputar",
+   "Elaborar plan de acción o mejora",
+   "Generar productos de difusión",
+   "Revisar y validar"
+  ],
+  "correctas": [
+   0,
+   3
+  ],
+  "explicacion": "El Procesamiento transforma datos crudos en archivos depurados.",
+  "justificacion": "Revisar y validar, y editar e imputar figuran en esa etapa.",
+  "porQueNo": {
+   "1": "Pertenece a la etapa 8, Evaluación y retroalimentación.",
+   "2": "Pertenece a la etapa 7, Difusión."
+  },
+  "fuente": "ine-gsbpm",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "gsbpm",
+   "procesamiento",
+   "etapas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-028",
+  "area": "A12",
+  "subarea": "GSBPM",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "En el GSBPM adaptado por el INE, la etapa 8 Evaluación y retroalimentación cierra el ciclo y sus hallazgos alimentan nuevas necesidades y mejoras.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El modelo es un ciclo.",
+  "justificacion": "Las conclusiones de la evaluación retroalimentan la detección de necesidades y el diseño de la siguiente producción.",
+  "fuente": "ine-gsbpm",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "gsbpm",
+   "evaluacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Verdadero",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: la evaluación produce un plan de mejora que realimenta la detección de necesidades.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A12-029",
+  "area": "A12",
+  "subarea": "GSBPM",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Se publicó una cifra con un error de ponderador. Indica en qué etapas del GSBPM del INE debió detectarse, qué controles faltaron y qué acciones correctivas aplicarías.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se espera ubicar controles por etapa y acciones concretas.",
+  "justificacion": "El error puede interceptarse en varias etapas con controles distintos.",
+  "porQueNo": {},
+  "fuente": "ine-gsbpm",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "gsbpm",
+   "incidente",
+   "calidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Ubica el origen en Procesamiento y la detección en Análisis de resultados",
+    "puntos": 2
+   },
+   {
+    "criterio": "Identifica controles faltantes (pruebas, validación cruzada, revisión)",
+    "puntos": 2
+   },
+   {
+    "criterio": "Propone corrección, aviso a usuarios y prevención",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "El ponderador se calcula en Procesamiento (etapa 5); debió probarse con casos de control y verificar que la suma de pesos reproduzca la población. En Análisis de resultados (etapa 6) faltó validar contra fuentes y series anteriores. Acciones: corregir, republicar con aviso de revisión según la política, documentar la causa, añadir pruebas automáticas y revisión por pares, y registrar la lección en la etapa 8 (Evaluación y retroalimentación)."
+ },
+ {
+  "id": "A12-030",
+  "area": "A12",
+  "subarea": "GSBPM",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Diseña el plan de evaluación y retroalimentación (etapa 8) de una encuesta anual ficticia, incluyendo antecedentes, indicadores y plan de mejora.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se valora que la evaluación derive en acciones con responsables.",
+  "justificacion": "Evaluar sin acciones no mejora el siguiente ciclo.",
+  "porQueNo": {},
+  "fuente": "ine-gsbpm",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "gsbpm",
+   "evaluacion",
+   "mejora"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Reúne antecedentes y define indicadores medibles",
+    "puntos": 2
+   },
+   {
+    "criterio": "Realiza la evaluación con participantes y comparación",
+    "puntos": 1
+   },
+   {
+    "criterio": "Elabora plan de mejora con responsables y plazos",
+    "puntos": 2
+   }
+  ],
+  "respuestaModelo": "Reunir antecedentes: incidentes, tasas de respuesta, errores de edición, tiempos, retroalimentación de usuarios y del equipo. Indicadores: tasa de respuesta, CV, oportunidad de publicación, revisiones. Evaluar en una sesión con todas las áreas, comparando con el ciclo anterior. Plan de mejora con acciones priorizadas, responsable, plazo y vinculación a la detección de necesidades del siguiente ciclo; seguimiento periódico."
  }
 ]

@@ -1,0 +1,614 @@
+[
+ {
+  "id": "LEC-A10-1",
+  "area": "A10",
+  "titulo": "Los tres pilares: logs, métricas y trazas",
+  "minutos": 25,
+  "competencia": "C09",
+  "objetivo": "Elegir qué señal (log, métrica o traza) responde cada pregunta operacional y esbozar una pila de observabilidad con herramientas abiertas.",
+  "prerrequisitos": [
+   "Conocer qué es un servicio HTTP y una cola",
+   "Nociones de contenedores"
+  ],
+  "secciones": [
+   {
+    "titulo": "Monitoreo y observabilidad",
+    "parrafos": [
+     "El monitoreo vigila condiciones que ya se conocen: la CPU supera 90 %, el servicio no responde. La observabilidad es la capacidad de explicar el comportamiento interno de un sistema a partir de las señales que emite, incluso ante fallas que nadie anticipó. Un sistema es observable si puedes preguntar por qué una solicitud tardó 4 segundos sin tener que desplegar código nuevo para averiguarlo.",
+     "Las señales se agrupan en tres pilares. Cada uno responde una pregunta distinta, y por eso se complementan y no se reemplazan."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Pilar",
+      "Qué es",
+      "Pregunta que responde",
+      "Costo típico"
+     ],
+     "filas": [
+      [
+       "Logs",
+       "Registros de eventos con marca de tiempo",
+       "¿Qué pasó exactamente en este evento?",
+       "Almacenamiento alto si son verbosos"
+      ],
+      [
+       "Métricas",
+       "Números agregados en el tiempo",
+       "¿Cuánto y con qué tendencia?",
+       "Bajo; crece con la cardinalidad"
+      ],
+      [
+       "Trazas",
+       "Recorrido de una solicitud entre servicios",
+       "¿Dónde se fue el tiempo?",
+       "Medio; se suele muestrear"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Logs, métricas y trazas en detalle",
+    "parrafos": [
+     "Un log útil es estructurado (JSON), lleva nivel, servicio, identificador de correlación y no incluye datos personales ni secretos. Un log en texto libre como 'error al procesar' obliga a buscar con expresiones regulares; uno estructurado permite filtrar por servicio=pagos y estado=502.",
+     "Una métrica es una serie numérica: contador (solo sube, como solicitudes totales), medidor o gauge (sube y baja, como conexiones abiertas) e histograma (distribución, base para percentiles). Los percentiles importan: un promedio de 200 ms puede ocultar que el 1 % de usuarios espera 5 s.",
+     "Una traza distribuida es un árbol de tramos (spans). Cada tramo registra servicio, operación y duración; todos comparten un trace id que se propaga en cabeceras HTTP entre servicios. Así, ante una solicitud de 3 s, ves que 2,6 s fueron una consulta SQL en un servicio descendiente."
+    ],
+    "puntos": [
+     "Alta cardinalidad (por ejemplo, una etiqueta con el id de usuario) infla las métricas; ese detalle va en logs o trazas.",
+     "Los percentiles no se promedian entre instancias; se agregan histogramas.",
+     "Muestrear trazas (por ejemplo 10 %) reduce costo, pero conviene conservar siempre las lentas y con error."
+    ]
+   },
+   {
+    "titulo": "Herramientas: OpenTelemetry y la pila abierta",
+    "parrafos": [
+     "OpenTelemetry (OTel) es un estándar abierto de instrumentación: define API, SDK, formato de datos y el Collector, un proceso que recibe, procesa y exporta señales a distintos destinos. Su ventaja es desacoplar la instrumentación del proveedor: instrumentas una vez y puedes cambiar el backend.",
+     "Una combinación abierta frecuente es Prometheus para métricas (recoge por pull y consulta con PromQL), Loki para logs (indexa etiquetas, no el texto completo, lo que abarata), Jaeger para trazas y Grafana como panel único que consulta las tres. Son herramientas conocidas del ecosistema; para decidir en un caso real compara costos, retención y operación, y evita elegir por moda."
+    ],
+    "diagrama": {
+     "titulo": "Pila de observabilidad",
+     "nodos": [
+      {
+       "id": "app",
+       "label": "Aplicaciones",
+       "tipo": "servicio",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "otel",
+       "label": "OTel Collector",
+       "tipo": "proceso",
+       "col": 1,
+       "fila": 1
+      },
+      {
+       "id": "prom",
+       "label": "Prometheus",
+       "tipo": "datos",
+       "col": 2,
+       "fila": 0
+      },
+      {
+       "id": "loki",
+       "label": "Loki",
+       "tipo": "datos",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "jae",
+       "label": "Jaeger",
+       "tipo": "datos",
+       "col": 2,
+       "fila": 2
+      },
+      {
+       "id": "graf",
+       "label": "Grafana",
+       "tipo": "cliente",
+       "col": 3,
+       "fila": 1
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "app",
+       "a": "otel",
+       "label": "OTLP"
+      },
+      {
+       "de": "otel",
+       "a": "prom",
+       "label": "métricas (remote write)"
+      },
+      {
+       "de": "otel",
+       "a": "loki",
+       "label": "logs"
+      },
+      {
+       "de": "otel",
+       "a": "jae",
+       "label": "trazas"
+      },
+      {
+       "de": "prom",
+       "a": "graf",
+       "label": "PromQL"
+      },
+      {
+       "de": "loki",
+       "a": "graf",
+       "label": "consultas"
+      },
+      {
+       "de": "jae",
+       "a": "graf",
+       "label": "consultas"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Ejemplo: diagnosticar una lentitud",
+    "parrafos": [
+     "Un portal de consultas estadísticas se vuelve lento. La métrica de latencia p95 sube de 300 ms a 2 s (se detecta). Una traza de una solicitud lenta muestra que 1,8 s ocurren en el servicio de cubos de datos (se localiza). El log de ese servicio, filtrado por el trace id, muestra 'timeout de pool de conexiones' (se explica la causa). Las tres señales, en ese orden, llevan de síntoma a causa en minutos.",
+     "Regla práctica: la métrica detecta, la traza localiza y el log explica. Para que funcione, el trace id debe aparecer en cada línea de log.",
+     "Cuándo usar cada pilar y cuándo no: los logs son ideales para auditar eventos puntuales, pero buscar tendencias en ellos es lento y caro; las métricas son baratas y rápidas para tableros y alertas, pero no explican un caso individual; las trazas aportan contexto entre servicios, aunque exigen instrumentar todos los saltos. Un servicio de un solo proceso rara vez necesita trazas; un conjunto de diez servicios sí."
+    ]
+   }
+  ],
+  "claves": [
+   "Monitoreo vigila lo conocido; observabilidad permite explorar lo desconocido.",
+   "Logs dicen qué ocurrió, métricas cuánto y las trazas dónde se fue el tiempo.",
+   "Los logs deben ser estructurados, con id de correlación y sin datos sensibles.",
+   "Contador solo sube; gauge sube y baja; histograma entrega percentiles.",
+   "OpenTelemetry estandariza la instrumentación y el Collector enruta las señales.",
+   "Alta cardinalidad en métricas es un riesgo de costo y rendimiento.",
+   "El trace id enlaza trazas con logs."
+  ],
+  "trampas": [
+   "Alertar sobre promedios en vez de percentiles.",
+   "Guardar logs sin estructura ni correlación y esperar poder investigar.",
+   "Etiquetar métricas con valores únicos (id de usuario, URL completa).",
+   "Registrar contraseñas, tokens o RUT en logs.",
+   "Confundir Grafana (visualiza) con una base de datos de señales."
+  ],
+  "enExamen": [
+   "Se pregunta qué pilar usar ante un escenario: 'una solicitud tarda 5 s y cruza 6 servicios' se responde con trazas.",
+   "Pueden pedir distinguir OTel (instrumentación) de Prometheus (almacenamiento y consulta de métricas)."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué pilar localiza el servicio que genera la demora en una solicitud distribuida?",
+    "r": "Las trazas, porque muestran la duración de cada tramo."
+   },
+   {
+    "p": "¿Qué diferencia hay entre un contador y un gauge?",
+    "r": "El contador solo aumenta; el gauge puede subir y bajar."
+   },
+   {
+    "p": "¿Por qué es mala idea etiquetar una métrica con el id de usuario?",
+    "r": "Genera alta cardinalidad: miles de series que elevan memoria y costo."
+   },
+   {
+    "p": "¿Qué papel cumple el Collector de OpenTelemetry?",
+    "r": "Recibe, procesa y exporta señales a los backends, desacoplando la aplicación del proveedor."
+   },
+   {
+    "p": "¿Qué dato permite saltar de una traza a sus logs?",
+    "r": "El trace id presente en ambos."
+   }
+  ],
+  "etiquetas": [
+   "observabilidad",
+   "logs",
+   "metricas",
+   "trazas",
+   "opentelemetry"
+  ],
+  "fuentes": [
+   "opentelemetry",
+   "sre",
+   "cncf"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A10-2",
+  "area": "A10",
+  "titulo": "SLI, SLO, SLA, error budget y golden signals",
+  "minutos": 25,
+  "competencia": "C09",
+  "objetivo": "Definir indicadores y objetivos de nivel de servicio y calcular el presupuesto de error y la tasa de consumo.",
+  "prerrequisitos": [
+   "Lección LEC-A10-1",
+   "Porcentajes y reglas de tres"
+  ],
+  "secciones": [
+   {
+    "titulo": "SLI, SLO y SLA",
+    "parrafos": [
+     "Un SLI (indicador de nivel de servicio) es una medición de lo que percibe el usuario, expresada como proporción: solicitudes exitosas sobre solicitudes válidas, o solicitudes más rápidas que 300 ms sobre el total. Un SLO (objetivo) fija una meta para ese SLI en una ventana: 99,9 % de solicitudes exitosas en 30 días. Un SLA (acuerdo) es el compromiso contractual con consecuencias, por ejemplo créditos de servicio, y debería ser menos exigente que el SLO interno para dejar margen.",
+     "Ejemplo: SLI = respuestas HTTP sin error 5xx / total de respuestas. SLO = 99,9 % mensual. SLA con un proveedor = 99,5 % con devolución si se incumple. Si el equipo solo vigila el SLA, se entera tarde; el SLO es la alarma temprana.",
+     "Aplicación: si el SLI de disponibilidad de un portal de consultas mide 99,93 % en el mes y el SLO es 99,9 %, quedan 0,03 puntos de margen; un despliegue riesgoso puede esperar."
+    ],
+    "puntos": [
+     "El SLI se elige desde la perspectiva del usuario, no de la infraestructura: la CPU no es un buen SLI.",
+     "Un SLO de 100 % es una mala meta: es inalcanzable y frena todo cambio."
+    ]
+   },
+   {
+    "titulo": "Error budget: cuánto fallo se tolera",
+    "parrafos": [
+     "El presupuesto de error es 100 % menos el SLO. Con 99,9 %, es 0,1 %. Convertido a tiempo en 30 días (43 200 minutos): 0,1 % equivale a 43,2 minutos de indisponibilidad. Convertido a solicitudes: con 1 000 000 de solicitudes mensuales se toleran 1 000 fallidas.",
+     "El presupuesto convierte una discusión de opinión en un dato. Si queda presupuesto, se pueden desplegar cambios y experimentar; si se agotó, se priorizan estabilidad y corrección de causas. Es un acuerdo entre desarrollo y operación."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "SLO mensual",
+      "Presupuesto",
+      "Indisponibilidad en 30 días"
+     ],
+     "filas": [
+      [
+       "99 %",
+       "1 %",
+       "432 min (7,2 h)"
+      ],
+      [
+       "99,5 %",
+       "0,5 %",
+       "216 min (3,6 h)"
+      ],
+      [
+       "99,9 %",
+       "0,1 %",
+       "43,2 min"
+      ],
+      [
+       "99,99 %",
+       "0,01 %",
+       "4,32 min"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Tasa de consumo (burn rate)",
+    "parrafos": [
+     "La tasa de consumo compara el error observado con el permitido. Con SLO 99,9 % (permitido 0,1 %), si en la última hora el 1,44 % de las solicitudes falla, la tasa es 1,44 / 0,1 = 14,4. A ese ritmo el presupuesto de 30 días se agota en 30 / 14,4 = aproximadamente 2,08 días. Una tasa de 1 consume el presupuesto justo al final de la ventana.",
+     "Por eso conviene alertar por consumo y no por un umbral fijo: una tasa muy alta durante poco tiempo avisa de una caída grave (llamar a alguien ya), y una tasa moderada sostenida avisa de un deterioro lento (abrir un ticket).",
+     "Cómo elegir una buena meta: parte de lo que tu servicio logra hoy. Si mide 99,95 % en los últimos tres meses y los usuarios están conformes, un SLO de 99,9 % es razonable y deja margen; fijar 99,999 % sin necesidad de negocio solo multiplica el costo. Revisa los objetivos cada trimestre con datos reales y ajusta."
+    ],
+    "codigo": "burn_rate = tasa_error_observada / (1 - SLO)\ndias_hasta_agotar = ventana_dias / burn_rate\n# 0.0144 / 0.001 = 14.4 ; 30 / 14.4 = 2.08 dias"
+   },
+   {
+    "titulo": "Golden signals",
+    "parrafos": [
+     "Las señales doradas, propuestas en la literatura de SRE, son cuatro: latencia (distinguiendo solicitudes exitosas de fallidas), tráfico (demanda, como solicitudes por segundo), errores (tasa de fallos explícitos e implícitos) y saturación (qué tan lleno está el recurso más restringido). Sirven como panel mínimo para cualquier servicio.",
+     "Ejemplo: una API de consulta muestra p99 de 1,2 s (latencia), 350 req/s (tráfico), 0,8 % de 5xx (errores) y 92 % del pool de conexiones en uso (saturación). La saturación alta anticipa que la latencia y los errores empeorarán si el tráfico crece."
+    ],
+    "diagrama": {
+     "titulo": "De indicador a decisión",
+     "nodos": [
+      {
+       "id": "sli",
+       "label": "SLI medido",
+       "tipo": "datos",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "slo",
+       "label": "SLO 99,9 %",
+       "tipo": "proceso",
+       "col": 1,
+       "fila": 1
+      },
+      {
+       "id": "eb",
+       "label": "Error budget",
+       "tipo": "proceso",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "dec",
+       "label": "Decisión de cambios",
+       "tipo": "externo",
+       "col": 3,
+       "fila": 0
+      },
+      {
+       "id": "sla",
+       "label": "SLA contractual",
+       "tipo": "seguridad",
+       "col": 3,
+       "fila": 2
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "sli",
+       "a": "slo",
+       "label": "se compara"
+      },
+      {
+       "de": "slo",
+       "a": "eb",
+       "label": "define"
+      },
+      {
+       "de": "eb",
+       "a": "dec",
+       "label": "libera o frena"
+      },
+      {
+       "de": "slo",
+       "a": "sla",
+       "label": "más estricto que"
+      }
+     ]
+    }
+   }
+  ],
+  "claves": [
+   "SLI mide, SLO fija meta, SLA es contrato con consecuencias.",
+   "Presupuesto de error = 1 - SLO.",
+   "99,9 % en 30 días son 43,2 minutos.",
+   "Burn rate = error observado / error permitido.",
+   "Las golden signals: latencia, tráfico, errores y saturación.",
+   "El SLO interno debe ser más exigente que el SLA.",
+   "Un SLO de 100 % no es razonable."
+  ],
+  "trampas": [
+   "Elegir como SLI métricas de infraestructura en lugar de experiencia de usuario.",
+   "Confundir SLO con SLA.",
+   "Calcular el tiempo de caída con 30 días mal convertidos a minutos.",
+   "Medir latencia solo con promedio.",
+   "Ignorar que las solicitudes fallidas rápidas distorsionan la latencia."
+  ],
+  "enExamen": [
+   "Cálculo típico: '¿cuántos minutos de caída permite 99,95 % en 30 días?' Respuesta: 0,05 % de 43 200 = 21,6 min.",
+   "Preguntan qué hacer con el presupuesto agotado: congelar cambios no esenciales."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Cuánto es el error budget de un SLO de 99,95 %?",
+    "r": "0,05 %; en 30 días, 21,6 minutos."
+   },
+   {
+    "p": "Con SLO 99,9 % y 0,5 % de errores, ¿cuál es la burn rate?",
+    "r": "0,5 / 0,1 = 5."
+   },
+   {
+    "p": "¿Qué mide la saturación?",
+    "r": "Qué tan lleno está el recurso más limitante."
+   },
+   {
+    "p": "¿Por qué el SLA debe ser menos estricto que el SLO?",
+    "r": "Para tener margen de reacción antes de incumplir el contrato."
+   },
+   {
+    "p": "¿Por qué no usar CPU como SLI?",
+    "r": "Porque no refleja directamente lo que percibe el usuario."
+   }
+  ],
+  "etiquetas": [
+   "slo",
+   "sli",
+   "error-budget",
+   "golden-signals",
+   "calculo"
+  ],
+  "fuentes": [
+   "sre",
+   "opentelemetry"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A10-3",
+  "area": "A10",
+  "titulo": "Alertas, incidentes, causa raíz, MTBF y MTTR",
+  "minutos": 25,
+  "competencia": "C09",
+  "objetivo": "Diseñar alertas accionables, conducir un incidente y calcular disponibilidad a partir de MTBF y MTTR.",
+  "prerrequisitos": [
+   "Lecciones LEC-A10-1 y LEC-A10-2"
+  ],
+  "secciones": [
+   {
+    "titulo": "Alertas que sirven",
+    "parrafos": [
+     "Una alerta es una notificación que exige acción humana. Si no exige acción, es ruido y debe ser un panel o un informe. Buenas alertas se basan en síntomas que ve el usuario (errores, latencia, consumo del presupuesto) y no en causas posibles (CPU alta), porque una CPU alta puede no afectar a nadie y una falla real puede no moverla.",
+     "Cada alerta debería tener: severidad, dueño, enlace a un runbook (guía paso a paso) y condición con duración mínima (por ejemplo, 5 minutos continuos) para evitar falsos positivos. La fatiga de alertas aparece cuando de cada 10 avisos, 9 se ignoran; ese día se ignorará el que importa."
+    ],
+    "puntos": [
+     "Severidad 1: impacto amplio, se avisa a quien está de guardia al instante.",
+     "Severidad 2: degradación, se atiende en horario hábil.",
+     "Revisar periódicamente alertas que nunca se accionan y eliminarlas."
+    ]
+   },
+   {
+    "titulo": "Gestión de incidentes",
+    "parrafos": [
+     "Un incidente es un evento que degrada o interrumpe un servicio. Su ciclo es: detección, clasificación, mitigación, resolución, comunicación y revisión posterior. La prioridad inicial es restaurar el servicio (revertir un despliegue, reiniciar, desviar tráfico), no encontrar la causa final.",
+     "Roles útiles: comandante del incidente (coordina y decide), responsable técnico (investiga) y responsable de comunicación (informa a usuarios y jefaturas). Separar roles evita que quien depura también tenga que contestar correos."
+    ],
+    "diagrama": {
+     "titulo": "Ciclo de un incidente",
+     "nodos": [
+      {
+       "id": "det",
+       "label": "Detección",
+       "tipo": "proceso",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "mit",
+       "label": "Mitigación",
+       "tipo": "proceso",
+       "col": 1,
+       "fila": 1
+      },
+      {
+       "id": "res",
+       "label": "Resolución",
+       "tipo": "proceso",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "pm",
+       "label": "Revisión posterior",
+       "tipo": "datos",
+       "col": 3,
+       "fila": 1
+      },
+      {
+       "id": "com",
+       "label": "Comunicación",
+       "tipo": "externo",
+       "col": 1,
+       "fila": 2
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "det",
+       "a": "mit",
+       "label": "alerta"
+      },
+      {
+       "de": "mit",
+       "a": "res",
+       "label": "servicio ok"
+      },
+      {
+       "de": "res",
+       "a": "pm",
+       "label": "cronología"
+      },
+      {
+       "de": "det",
+       "a": "com",
+       "label": "avisa"
+      },
+      {
+       "de": "mit",
+       "a": "com",
+       "label": "estado"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Causa raíz y revisión sin culpables",
+    "parrafos": [
+     "El análisis de causa raíz busca por qué ocurrió el fallo, más allá del disparador. Técnica simple: los cinco porqués. Ejemplo: el portal cayó (1) porque se agotó el disco; (2) porque los logs crecieron sin rotación; (3) porque el cambio de nivel a DEBUG no se revirtió; (4) porque el despliegue no tenía verificación de configuración; (5) porque la revisión de cambios no lo exigía. La acción correctiva está en los porqués 4 y 5, no en culpar a una persona.",
+     "La revisión posterior sin culpables documenta cronología, impacto, causa, qué funcionó y acciones con responsable y fecha. Un incidente real casi nunca tiene una sola causa; suelen coincidir varios factores.",
+     "Ejemplo de alerta mal y bien diseñada: 'CPU del nodo 3 sobre 80 %' dispara tres veces por semana y nadie actúa. Su reemplazo, 'más de 2 % de respuestas con error durante 5 minutos, severidad 1, runbook de reversión', avisa solo cuando el usuario sufre. Además, agrupar alertas relacionadas en una sola notificación evita que una caída de base de datos genere cuarenta avisos simultáneos. Tras cada incidente, la revisión debe terminar con acciones medibles, por ejemplo 'añadir verificación de configuración al despliegue antes del viernes', y con alguien responsable de cerrarlas."
+    ]
+   },
+   {
+    "titulo": "MTBF, MTTR y disponibilidad",
+    "parrafos": [
+     "MTBF es el tiempo medio entre fallas; MTTR es el tiempo medio de recuperación (a veces se desglosa en detección, diagnóstico y reparación). La disponibilidad se aproxima por MTBF / (MTBF + MTTR). Con MTBF de 720 horas y MTTR de 1 hora: 720 / 721 = 99,861 %. Si automatizas la recuperación y el MTTR baja a 6 minutos (0,1 h): 720 / 720,1 = 99,986 %.",
+     "Lección práctica: reducir el MTTR suele ser más barato y rápido que aumentar el MTBF. Despliegues graduales, reversión automática, buenas alertas y runbooks bajan el MTTR sin pretender que nunca se falle.",
+     "Un panel de MTTR por tipo de incidente muestra dónde invertir: si el diagnóstico toma 40 minutos de una hora total, mejorar trazas y runbooks rinde más que acelerar la reparación.",
+     "Registra cada incidente con su duración para calcular estos promedios con datos reales y no con estimaciones."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Escenario",
+      "MTBF",
+      "MTTR",
+      "Disponibilidad"
+     ],
+     "filas": [
+      [
+       "Base",
+       "720 h",
+       "1 h",
+       "99,861 %"
+      ],
+      [
+       "Con reversión automática",
+       "720 h",
+       "0,1 h",
+       "99,986 %"
+      ],
+      [
+       "Más fallas, recuperación lenta",
+       "360 h",
+       "4 h",
+       "98,901 %"
+      ]
+     ]
+    }
+   }
+  ],
+  "claves": [
+   "Alerta = requiere acción humana; si no, es ruido.",
+   "Alertar por síntomas del usuario y por consumo del presupuesto.",
+   "Cada alerta lleva dueño, severidad y runbook.",
+   "Primero mitigar, luego buscar la causa.",
+   "Cinco porqués y revisión sin culpables.",
+   "Disponibilidad = MTBF / (MTBF + MTTR).",
+   "Bajar el MTTR rinde más que subir el MTBF."
+  ],
+  "trampas": [
+   "Alertar por cada métrica disponible.",
+   "Buscar culpables en vez de causas del sistema.",
+   "Quedarse depurando mientras el servicio sigue caído.",
+   "Dar por cerrada la causa raíz en el primer porqué.",
+   "No registrar acciones correctivas con responsable y fecha."
+  ],
+  "enExamen": [
+   "Cálculo: dados MTBF y MTTR, hallar la disponibilidad.",
+   "Escenario: 'tras desplegar sube el error 5xx'; la primera acción correcta es revertir y luego analizar."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué debe tener toda alerta accionable?",
+    "r": "Dueño, severidad, runbook y condición con duración mínima."
+   },
+   {
+    "p": "¿Qué es el MTTR?",
+    "r": "El tiempo medio de recuperación tras una falla."
+   },
+   {
+    "p": "Con MTBF 100 h y MTTR 1 h, ¿qué disponibilidad hay?",
+    "r": "100 / 101 = 99,01 %."
+   },
+   {
+    "p": "¿Qué prioridad tiene un incidente: causa o servicio?",
+    "r": "Restaurar el servicio; la causa se analiza después."
+   },
+   {
+    "p": "¿Para qué sirven los cinco porqués?",
+    "r": "Para llegar de un disparador visible a una causa sistémica corregible."
+   }
+  ],
+  "etiquetas": [
+   "alertas",
+   "incidentes",
+   "causa-raiz",
+   "mtbf",
+   "mttr",
+   "calculo"
+  ],
+  "fuentes": [
+   "sre",
+   "opentelemetry"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ }
+]

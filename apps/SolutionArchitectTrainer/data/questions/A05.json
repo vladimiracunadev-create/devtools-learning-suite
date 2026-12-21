@@ -2635,5 +2635,760 @@
    }
   ],
   "respuestaModelo": "Entidades encuestador(id, nombre), comuna(codigo, nombre, region_codigo), region(codigo, nombre) y visita(folio, fecha, encuestador_id, comuna_codigo, resultado). PK en cada entidad, FK desde visita y comuna, NOT NULL donde sea obligatorio y UNIQUE sobre la clave natural de visita; índices según consultas."
+ },
+ {
+  "id": "A05-071",
+  "area": "A05",
+  "subarea": "Data Lake",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En una arquitectura por capas (bronce, plata, oro) de un data lake, ¿qué se hace principalmente al pasar de la capa bronce a la plata?",
+  "codigo": "",
+  "alternativas": [
+   "Se limpian, deduplican y estandarizan los datos, aplicando tipos y reglas de calidad",
+   "Se eliminan los datos de origen para ahorrar almacenamiento",
+   "Se construyen los agregados finales listos para un tablero de un área específica",
+   "Se conserva el dato tal como llegó, sin ninguna transformación ni validación"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Cada capa aumenta la calidad y el valor del dato.",
+  "justificacion": "La plata aplica depuración y conformación; la bronce guarda lo recibido y la oro sirve al consumo.",
+  "porQueNo": {
+   "1": "El dato crudo se conserva para poder reprocesar; no se elimina al avanzar de capa.",
+   "2": "Eso corresponde a la capa oro, orientada al consumo.",
+   "3": "Eso describe la capa bronce (cruda), no la plata."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "lakehouse",
+   "medallion",
+   "capas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-072",
+  "area": "A05",
+  "subarea": "Linaje",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Según el linaje de columna del fragmento, la regla de limpieza de ingreso en la capa staging cambiará. ¿Qué debe revisarse como impacto?",
+  "codigo": "src.encuesta_raw.ing -> stg.ingreso_limpio.ingreso\nstg.ingreso_limpio.ingreso -> mart.ingreso_hogar_prom.promedio\nmart.ingreso_hogar_prom -> tablero 'Ingresos'",
+  "alternativas": [
+   "Solo la tabla stg.ingreso_limpio, porque el cambio ocurre en ella",
+   "La tabla de origen src.encuesta_raw, para corregir allí el valor",
+   "mart.ingreso_hogar_prom y los tableros o reportes que consumen ese indicador",
+   "Nada, pues las columnas calculadas se recalculan solas sin riesgo"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El análisis de impacto sigue el linaje hacia los consumidores.",
+  "justificacion": "Un cambio en una transformación intermedia altera todo lo derivado de ella.",
+  "porQueNo": {
+   "0": "El cambio se propaga aguas abajo por la dependencia declarada.",
+   "1": "El origen no cambia; el impacto va hacia los consumidores, no hacia atrás.",
+   "3": "Recalcular no evita que cambien los valores publicados ni su interpretación."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "linaje",
+   "impacto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-073",
+  "area": "A05",
+  "subarea": "Calidad de datos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En una carga de 50.000 registros, 4.000 no tienen la comuna informada, siendo obligatoria. ¿Cuál es la completitud de ese campo?",
+  "codigo": "",
+  "alternativas": [
+   "92 %",
+   "88 %",
+   "8 %",
+   "96 %"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Completitud = registros con valor / total de registros.",
+  "justificacion": "(50.000 - 4.000) / 50.000 = 0,92, es decir 92 %.",
+  "porQueNo": {
+   "1": "Resultaría con 6.000 faltantes.",
+   "2": "Es la proporción de faltantes, no la de completitud.",
+   "3": "Sería correcto con 2.000 faltantes; aquí faltan 4.000."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calidad",
+   "completitud",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-074",
+  "area": "A05",
+  "subarea": "Calidad de datos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Una tabla tiene 50.000 filas y solo 48.500 identificadores distintos. ¿Qué proporción de filas sobrantes por duplicidad existe respecto del total?",
+  "codigo": "",
+  "alternativas": [
+   "1.500 %",
+   "97 %",
+   "3 %",
+   "1,5 %"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Filas sobrantes = filas - claves distintas.",
+  "justificacion": "50.000 - 48.500 = 1.500 filas sobrantes; 1.500 / 50.000 = 3 %.",
+  "porQueNo": {
+   "0": "Se confunden las filas sobrantes con un porcentaje.",
+   "1": "Es la proporción de identificadores distintos, no la de duplicidad.",
+   "3": "Es la cifra de filas sobrantes dividida por 100.000, no por 50.000."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calidad",
+   "unicidad",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-075",
+  "area": "A05",
+  "subarea": "Roles de datos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué rol corresponde al custodio técnico de un conjunto de datos, a diferencia del responsable (data owner)?",
+  "codigo": "",
+  "alternativas": [
+   "Aprobar el glosario de negocio y las reglas de calidad esperadas",
+   "Definir el indicador oficial y su fórmula de cálculo",
+   "Decidir el significado de negocio y la política de uso del dato",
+   "Implementar y operar controles de almacenamiento, respaldo y acceso según las políticas definidas"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El custodio opera la tecnología; el responsable responde por el dato.",
+  "justificacion": "Separa la autoridad sobre el significado y uso del dato de la operación técnica.",
+  "porQueNo": {
+   "0": "Son decisiones del responsable y los stewards del dominio.",
+   "1": "La fórmula del indicador es responsabilidad de negocio.",
+   "2": "Eso lo define el responsable del dominio, no quien lo custodia técnicamente."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "roles",
+   "custodio",
+   "gobierno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-076",
+  "area": "A05",
+  "subarea": "Formatos",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un análisis lee solo 3 de las 80 columnas de una tabla de 400 millones de filas en el lake. ¿Qué formato de archivo es más adecuado frente a CSV?",
+  "codigo": "",
+  "alternativas": [
+   "Un CSV comprimido, porque el texto se lee igual de rápido por columna",
+   "Un formato columnar comprimido como Parquet",
+   "Un archivo plano de ancho fijo para saltar columnas",
+   "Un XML con esquema, por su validación estricta"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La analítica lee pocas columnas de muchas filas.",
+  "justificacion": "El almacenamiento columnar lee solo las columnas pedidas y comprime mejor.",
+  "porQueNo": {
+   "0": "El CSV es por filas: hay que leer todas las columnas para extraer tres.",
+   "2": "Obliga a recorrer cada fila completa y no comprime por columna.",
+   "3": "Es verboso y no ofrece lectura columnar eficiente."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "lake",
+   "parquet",
+   "formato"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-077",
+  "area": "A05",
+  "subarea": "Data Lake",
+  "competencia": "C05",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un lake particiona por id_persona y ahora hay millones de archivos de pocos KB, y las consultas son lentas. ¿Cuál es la corrección más adecuada?",
+  "codigo": "lake/enc/id_persona=000001/part-0.parquet (4 KB)\nlake/enc/id_persona=000002/part-0.parquet (3 KB)\n... (3.200.000 particiones)",
+  "alternativas": [
+   "Subir la memoria del motor de consultas para abrir más archivos a la vez",
+   "Particionar por cada valor de la clave primaria para maximizar el paralelismo",
+   "Eliminar toda partición y guardar un único archivo gigante",
+   "Particionar por un atributo de baja cardinalidad usado en filtros, como año y mes, y compactar los archivos pequeños"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Demasiadas particiones generan el problema de archivos pequeños.",
+  "justificacion": "La partición debe equilibrar poda de datos y tamaño razonable de archivos.",
+  "porQueNo": {
+   "0": "No resuelve la sobrecarga de listar y abrir millones de archivos.",
+   "1": "Aumenta aún más los archivos pequeños y los metadatos.",
+   "2": "Impide podar partición y obliga a leer todo para cada consulta."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "lake",
+   "particiones",
+   "rendimiento"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-078",
+  "area": "A05",
+  "subarea": "Evolución de esquema",
+  "competencia": "C04",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "El área proveedora renombró la columna ingreso a ingreso_bruto en el archivo diario y los tableros dejaron de cargar. ¿Qué práctica evita este problema?",
+  "codigo": "",
+  "alternativas": [
+   "Pedir a los consumidores que adivinen el nuevo nombre por contexto",
+   "Versionar el contrato de datos, agregar la columna nueva y mantener la antigua durante un periodo de convivencia avisado",
+   "Prohibir cualquier cambio de esquema durante toda la vida del conjunto",
+   "Reprocesar el histórico sin avisar para unificar los nombres"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Los cambios de esquema deben gestionarse con contrato y compatibilidad.",
+  "justificacion": "Un periodo de convivencia permite migrar a los consumidores sin ruptura.",
+  "porQueNo": {
+   "0": "No es un mecanismo de control: depende de suposiciones.",
+   "2": "Impide la evolución legítima y se termina esquivando.",
+   "3": "Sorprende a los consumidores y puede alterar resultados ya publicados."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "contrato",
+   "esquema",
+   "cambios"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-079",
+  "area": "A05",
+  "subarea": "Lakehouse",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se borraron por error filas de una tabla en formato transaccional sobre almacenamiento de objetos. ¿Qué capacidad típica del formato permite recuperarlas?",
+  "codigo": "",
+  "alternativas": [
+   "Recalcular las filas a partir de los índices secundarios del motor",
+   "Consultar o restaurar una versión anterior mediante los snapshots de la tabla (time travel)",
+   "Ejecutar un VACUUM inmediato que reconstruye los datos eliminados",
+   "Esperar a que la replicación geográfica restaure el borrado"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El registro de transacciones guarda versiones consultables de la tabla.",
+  "justificacion": "Mientras los archivos de la versión previa no se purguen, se puede volver a ella.",
+  "porQueNo": {
+   "0": "Estas tablas no dependen de índices para reconstruir filas borradas.",
+   "2": "VACUUM elimina físicamente archivos antiguos y puede impedir la recuperación.",
+   "3": "La replicación copia también el borrado; no es una versión previa."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "lakehouse",
+   "versionado",
+   "recuperacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-080",
+  "area": "A05",
+  "subarea": "Calidad de datos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un registro administrativo debe estar disponible 2 días hábiles tras el cierre, pero llega a los 10. ¿Qué dimensión de calidad se incumple principalmente?",
+  "codigo": "",
+  "alternativas": [
+   "Exactitud",
+   "Oportunidad",
+   "Consistencia",
+   "Unicidad"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La oportunidad mide la distancia entre el evento y la disponibilidad del dato.",
+  "justificacion": "El requisito es de plazo; el incumplimiento es de puntualidad, no de contenido.",
+  "porQueNo": {
+   "0": "El valor podría ser correcto aunque llegue tarde.",
+   "2": "No se contrasta con otra fuente ni regla entre campos.",
+   "3": "No se menciona repetición de registros."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calidad",
+   "oportunidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-081",
+  "area": "A05",
+  "subarea": "Datos maestros",
+  "competencia": "C04",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Dos fuentes registran la misma unidad económica con distinta dirección y fecha de actualización. ¿Qué mecanismo decide qué valor conserva el registro maestro unificado?",
+  "codigo": "",
+  "alternativas": [
+   "Siempre el de la fuente que cargó primero",
+   "Reglas de supervivencia (survivorship) basadas en confiabilidad de la fuente y recencia del dato",
+   "Mantener ambas versiones sin unificar para no perder información",
+   "El promedio de ambas direcciones"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El registro de oro se arma campo a campo con reglas explícitas.",
+  "justificacion": "La supervivencia define la fuente prioritaria por atributo y de forma auditable.",
+  "porQueNo": {
+   "0": "Es arbitrario; ignora confiabilidad y vigencia.",
+   "2": "Se pierde el propósito de un registro maestro único.",
+   "3": "Una dirección no es un valor numérico que se pueda promediar."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "mdm",
+   "golden-record",
+   "survivorship"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-082",
+  "area": "A05",
+  "subarea": "Gobierno de datos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En una matriz RACI para aprobar un cambio en la definición de un indicador, ¿cuántas personas o roles deben ser Accountable?",
+  "codigo": "",
+  "alternativas": [
+   "Al menos dos, para tener respaldo",
+   "Ninguno, pues basta con el rol Responsible",
+   "Todos los participantes, para repartir la responsabilidad",
+   "Exactamente uno"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Una sola persona o rol rinde cuentas por cada actividad.",
+  "justificacion": "La regla RACI es un único Accountable, aunque haya varios Responsible.",
+  "porQueNo": {
+   "0": "Genera ambigüedad sobre quién responde.",
+   "1": "Sin Accountable nadie responde del resultado.",
+   "2": "Diluye la rendición de cuentas."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "raci",
+   "gobierno",
+   "roles"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-083",
+  "area": "A05",
+  "subarea": "Arquitectura de datos",
+  "competencia": "C04",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un enfoque de malla de datos (data mesh) propone que cada dominio publique sus datos como productos. ¿Qué condición es imprescindible para que no derive en silos?",
+  "codigo": "",
+  "alternativas": [
+   "Un equipo central que construya todos los productos",
+   "Gobierno federado con estándares comunes de interoperabilidad, catálogo y seguridad",
+   "Eliminar los metadatos porque el dominio ya conoce sus datos",
+   "Que cada dominio use su propio formato sin coordinación para ganar velocidad"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Descentralizar la propiedad exige reglas comunes.",
+  "justificacion": "Sin estándares transversales los productos no son descubribles ni combinables.",
+  "porQueNo": {
+   "0": "Contradice el principio de propiedad por dominio.",
+   "2": "Los consumidores necesitan descubrimiento y definiciones.",
+   "3": "Impide que los productos se combinen entre sí."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "data-mesh",
+   "gobierno",
+   "dominios"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-084",
+  "area": "A05",
+  "subarea": "Contratos de datos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "Dado el contrato y el estado observado, ¿qué cláusulas se incumplen?",
+  "codigo": "dataset: hogares_curado\nowner: unidad-muestras\nschema:\n  - {name: id_hogar, type: string, required: true}\n  - {name: ingreso, type: decimal, nullable: true}\nsla:\n  freshness: 24h\nquality:\n  - rule: id_hogar unique\n# Observado: ultima carga hace 30 h; 2 id_hogar repetidos; 0 nulos",
+  "alternativas": [
+   "Unicidad de id_hogar: hay 2 identificadores repetidos",
+   "Frescura (freshness): la última carga tiene 30 horas",
+   "Responsable del conjunto: no coincide con la unidad declarada",
+   "Obligatoriedad de id_hogar: hay valores nulos"
+  ],
+  "correctas": [
+   0,
+   1
+  ],
+  "explicacion": "Se contrastan las reglas con los hechos observados.",
+  "justificacion": "Solo frescura y unicidad tienen evidencia de incumplimiento.",
+  "porQueNo": {
+   "2": "No se menciona ningún dato sobre el responsable.",
+   "3": "El estado observado no informa nulos en esa columna."
+  },
+  "fuente": "dama",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "contrato",
+   "yaml",
+   "calidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-085",
+  "area": "A05",
+  "subarea": "Lakehouse",
+  "competencia": "C05",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "¿Qué aportan los formatos de tabla transaccionales abiertos sobre almacenamiento de objetos?",
+  "codigo": "",
+  "alternativas": [
+   "Garantizan por sí solos que los datos sean correctos y completos",
+   "Eliminan la necesidad de definir responsables y reglas de calidad",
+   "Escrituras atómicas con aislamiento entre lectores y escritores",
+   "Historial de versiones que permite auditar y volver a estados anteriores"
+  ],
+  "correctas": [
+   2,
+   3
+  ],
+  "explicacion": "Aportan fiabilidad de almacenamiento, no gobierno.",
+  "justificacion": "Las propiedades ACID y el versionado se apoyan en un registro de transacciones.",
+  "porQueNo": {
+   "0": "Aseguran consistencia de escritura, no calidad del contenido.",
+   "1": "El formato no gobierna ni valida el significado de los datos."
+  },
+  "fuente": "dama",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "lakehouse",
+   "acid",
+   "formato"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-086",
+  "area": "A05",
+  "subarea": "Linaje",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Conocer el linaje a nivel de tabla basta para evaluar con precisión el impacto de modificar una sola columna.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La granularidad importa para el impacto.",
+  "justificacion": "El linaje de columna indica qué campos derivados dependen de la modificada; el de tabla sobreestima o subestima.",
+  "fuente": "dama",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "linaje",
+   "impacto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Falso",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: el linaje de tabla es demasiado grueso para saber qué columnas y reportes se ven afectados.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A05-087",
+  "area": "A05",
+  "subarea": "Data Lake",
+  "competencia": "C04",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "Un data lake sin catálogo, responsables ni controles de calidad tiende a degradarse en un pantano de datos (data swamp).",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El almacenamiento barato no reemplaza el gobierno.",
+  "justificacion": "Sin metadatos y custodia, los usuarios no encuentran ni confían en los datos.",
+  "fuente": "dama",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "lake",
+   "gobierno",
+   "swamp"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Verdadero",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: sin catálogo ni gobierno los datos pierden descubribilidad, contexto y confianza.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A05-088",
+  "area": "A05",
+  "subarea": "Calidad de datos",
+  "competencia": "C04",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Define un conjunto de indicadores de calidad para un conjunto de registros administrativos, con umbrales, responsable y escalamiento ante incumplimiento.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se valora que cada indicador sea medible y accionable.",
+  "justificacion": "Un tablero de calidad sin dueño ni umbral no conduce a acciones.",
+  "porQueNo": {},
+  "fuente": "dama",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "calidad",
+   "indicadores",
+   "gobierno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Define indicadores medibles por dimensión con fórmula",
+    "puntos": 2
+   },
+   {
+    "criterio": "Fija umbrales, frecuencia y responsable por indicador",
+    "puntos": 2
+   },
+   {
+    "criterio": "Establece escalamiento, acciones y registro de resultados",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Indicadores: completitud (% de campos obligatorios informados), unicidad (% de claves duplicadas), validez (% dentro de rango o catálogo), oportunidad (días de retraso). Umbrales, por ejemplo completitud >= 98 % y duplicidad <= 0,5 %. Cada uno con fórmula, medición por carga y steward responsable. Ante incumplimiento: alerta, cuarentena del lote, aviso al proveedor, plan con plazo y registro histórico en un tablero."
+ },
+ {
+  "id": "A05-089",
+  "area": "A05",
+  "subarea": "Gestión de cambios",
+  "competencia": "C04",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Un tablero falla tras un cambio de esquema en una tabla aguas arriba. A partir del linaje y el contrato, describe cómo evitarías que se repita.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se espera control de cambios sobre contratos y pruebas automáticas.",
+  "justificacion": "Detectar rupturas antes de producción es más barato que corregirlas después.",
+  "porQueNo": {},
+  "fuente": "dama",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "linaje",
+   "contrato",
+   "cambios"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Usa linaje para identificar consumidores afectados",
+    "puntos": 2
+   },
+   {
+    "criterio": "Propone contrato versionado, convivencia y avisos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Incluye pruebas automáticas y plan de reversión",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Consultar el linaje para listar consumidores, notificar y acordar fecha. Exigir contrato de datos versionado con cambios compatibles hacia atrás, columna nueva y antigua conviviendo y fecha de retiro. Pruebas de contrato en el pipeline que fallen si el esquema difiere, ambiente de pruebas con consumidores clave, despliegue gradual y reversión del cambio. Registrar incidente y lección aprendida."
+ },
+ {
+  "id": "A05-090",
+  "area": "A05",
+  "subarea": "Data Lake",
+  "competencia": "C05",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Diseña las zonas y controles de un lakehouse que integre datos de encuestas y registros administrativos con distintos niveles de sensibilidad.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se valora separar zonas, controlar acceso y trazar el linaje.",
+  "justificacion": "Las zonas organizan la calidad; los controles protegen la sensibilidad.",
+  "porQueNo": {},
+  "fuente": "dama",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "lakehouse",
+   "zonas",
+   "seguridad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Define zonas cruda, curada y de consumo con propósito",
+    "puntos": 2
+   },
+   {
+    "criterio": "Controla acceso por sensibilidad y separa identificadores",
+    "puntos": 2
+   },
+   {
+    "criterio": "Incluye catálogo, linaje y calidad automatizados",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Zona cruda inmutable, curada (limpia, tipada, con claves seudonimizadas) y de consumo (agregados y marts). Identificadores directos en zona restringida con tabla de correspondencia separada. Acceso por roles y clasificación, cifrado, auditoría. Formato de tabla transaccional, catálogo con glosario, linaje automático, reglas de calidad por capa y retención por clasificación."
  }
 ]

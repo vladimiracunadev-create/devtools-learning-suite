@@ -1,626 +1,650 @@
 [
-  {
-    "id": "L01",
-    "titulo": "SQL básico sobre una muestra sintética",
-    "tema": "SQL básico",
-    "objetivo": "Escribir consultas con filtro, agregación, JOIN y LEFT JOIN.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 40,
-    "concepto": "Filtrar, agrupar y unir tablas; un LEFT JOIN conserva las filas sin coincidencia y permite detectar ausencias.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L01/test.py",
-    "esperado": "Las tres consultas devuelven listas de tuplas ordenadas según el docstring.",
-    "criterios": [
-      "Usa parámetros en lugar de concatenar texto.",
-      "Las ausencias se detectan con LEFT JOIN o NOT EXISTS.",
-      "El orden es determinista."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L02",
-    "titulo": "SQL avanzado: ventanas y CTE recursivas",
-    "tema": "SQL avanzado",
-    "objetivo": "Aplicar funciones de ventana y CTE recursivas.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 45,
-    "concepto": "Las funciones de ventana calculan sobre un grupo sin colapsar filas; una CTE recursiva recorre jerarquías.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L02/test.py",
-    "esperado": "Ranking por región, acumulado por día y descendientes con su nivel.",
-    "criterios": [
-      "Usa `RANK() OVER (PARTITION BY ...)`.",
-      "El acumulado usa `SUM() OVER (ORDER BY ...)`.",
-      "La jerarquía usa `WITH RECURSIVE`."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L03",
-    "titulo": "Optimización de consultas con EXPLAIN QUERY PLAN",
-    "tema": "Optimización de consultas",
-    "objetivo": "Leer el plan de ejecución, crear índices útiles y reescribir predicados no indexables.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 45,
-    "concepto": "Aplicar una función a la columna impide usar el índice; un rango sobre la columna sí lo permite.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L03/test.py",
-    "esperado": "El plan muestra `SEARCH` con un índice y el resultado no cambia.",
-    "criterios": [
-      "Índice con la igualdad primero y el rango después.",
-      "Sin funciones sobre la columna filtrada.",
-      "Mismo resultado antes y después."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L04",
-    "titulo": "Transacciones atómicas y SAVEPOINT",
-    "tema": "Transacciones",
-    "objetivo": "Garantizar todo o nada en una operación y aislar fallos parciales en un lote.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 40,
-    "concepto": "Una transacción confirma o revierte en bloque; un SAVEPOINT revierte solo una parte.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L04/test.py",
-    "esperado": "Una transferencia inválida no altera saldos; el lote conserva los elementos válidos.",
-    "criterios": [
-      "No hay estados intermedios visibles.",
-      "Los errores se informan con excepción o lista.",
-      "Cada elemento del lote es independiente."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L05",
-    "titulo": "Concurrencia y bloqueo optimista",
-    "tema": "Concurrencia",
-    "objetivo": "Evitar actualizaciones perdidas con control de versión y reintentos.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 50,
-    "concepto": "El bloqueo optimista actualiza solo si la versión leída sigue vigente; si no, se relee y reintenta.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L05/test.py",
-    "esperado": "200 incrementos concurrentes terminan exactamente en 200.",
-    "criterios": [
-      "La escritura incluye la versión en el WHERE.",
-      "No se sobrescriben cambios ajenos.",
-      "Cada hilo usa su conexión."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L06",
-    "titulo": "Integridad declarativa del modelo",
-    "tema": "Integridad",
-    "objetivo": "Definir claves, restricciones y reglas referenciales que impidan datos inválidos.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 40,
-    "concepto": "Las restricciones en la base protegen los datos aunque una aplicación tenga errores.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L06/test.py",
-    "esperado": "Los datos válidos entran y cada caso inválido produce `IntegrityError`.",
-    "criterios": [
-      "`PRAGMA foreign_keys = ON`.",
-      "Folio único y edad entre 0 y 120.",
-      "Borrar un hogar borra sus personas."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L07",
-    "titulo": "ETL idempotente con rechazo trazable",
-    "tema": "ETL",
-    "objetivo": "Extraer un CSV, transformarlo, cargarlo y registrar rechazos.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 50,
-    "concepto": "Un ETL robusto se puede reejecutar sin duplicar y explica cada fila descartada.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L07/test.py",
-    "esperado": "Filas válidas cargadas una sola vez y rechazos con número de línea y motivo.",
-    "criterios": [
-      "Normaliza espacios y mayúsculas.",
-      "Conserva la trazabilidad de rechazos.",
-      "La recarga no duplica."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L08",
-    "titulo": "Validación de datos por reglas",
-    "tema": "Validación de datos",
-    "objetivo": "Implementar validaciones de dominio, tipo y consistencia entre campos.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 40,
-    "concepto": "Las reglas deben reportar todos los problemas de un registro y distinguir error de advertencia.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L08/test.py",
-    "esperado": "Cada registro devuelve una lista de pares regla y severidad.",
-    "criterios": [
-      "Reporta todas las fallas, no solo la primera.",
-      "Un valor de tipo incorrecto no detiene el proceso.",
-      "Las advertencias no invalidan."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L09",
-    "titulo": "API REST con semántica HTTP correcta",
-    "tema": "API REST",
-    "objetivo": "Implementar un recurso con códigos de estado, validación y control de concurrencia por ETag.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 55,
-    "concepto": "REST usa métodos y estados HTTP con significado; `If-Match` evita pisar cambios.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L09/test.py",
-    "esperado": "Las respuestas cumplen el contrato del docstring, también a través de HTTP.",
-    "criterios": [
-      "POST devuelve `Location`.",
-      "PUT exige `If-Match`.",
-      "Errores con cuerpo JSON."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L10",
-    "titulo": "SOAP: construir, leer y responder Fault",
-    "tema": "SOAP",
-    "objetivo": "Construir y procesar sobres SOAP 1.1 con espacios de nombres y errores estándar.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 45,
-    "concepto": "SOAP define un sobre XML con Body; los errores viajan como `Fault` con `faultcode` y `faultstring`.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L10/test.py",
-    "esperado": "Respuesta con el estado del folio o un Fault Client.",
-    "criterios": [
-      "Usa espacios de nombres, no concatenación.",
-      "Rechaza DTD antes de parsear.",
-      "No filtra trazas internas."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L11",
-    "titulo": "Procesamiento asíncrono con reintentos y DLQ",
-    "tema": "Procesamiento asíncrono",
-    "objetivo": "Consumir una cola con varios trabajadores, limitar reintentos y aislar mensajes fallidos.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 45,
-    "concepto": "Los errores transitorios se reintentan; los permanentes terminan en una cola de mensajes muertos.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L11/test.py",
-    "esperado": "Se devuelven resultados y DLQ sin perder mensajes.",
-    "criterios": [
-      "Máximo de intentos respetado.",
-      "Concurrencia real y acotada.",
-      "Los trabajadores terminan limpiamente."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L12",
-    "titulo": "Idempotencia con clave de solicitud",
-    "tema": "Idempotencia",
-    "objetivo": "Lograr que un reintento del cliente no repita el efecto.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 40,
-    "concepto": "Se guarda la clave junto a la huella de la solicitud y la respuesta, en la misma transacción que el efecto.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L12/test.py",
-    "esperado": "Un solo efecto por clave; contenido distinto produce conflicto.",
-    "criterios": [
-      "Clave única en la base.",
-      "Efecto y clave son atómicos.",
-      "Se detecta la reutilización indebida."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L13",
-    "titulo": "Docker Compose seguro y reproducible",
-    "tema": "Docker Compose",
-    "objetivo": "Describir una API y su base con buenas prácticas y validar la configuración.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 45,
-    "concepto": "Imágenes con versión fija, secretos fuera del entorno, healthcheck y puertos expuestos solo lo necesario.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L13/test.py",
-    "esperado": "La configuración propia no tiene hallazgos y una insegura sí.",
-    "criterios": [
-      "Sin `latest` ni contraseñas literales.",
-      "Base sin puertos publicados.",
-      "`depends_on` espera salud."
-    ],
-    "limpieza": "Las pruebas no dejan residuos. Si generaste el archivo de configuración o levantaste recursos, elimínalos.",
-    "opcionalPesado": true,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L14",
-    "titulo": "Manifiesto Kubernetes con sondas y límites",
-    "tema": "Kubernetes",
-    "objetivo": "Definir Deployment y Service robustos y validar sus reglas.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 50,
-    "concepto": "Réplicas, sondas, recursos y contexto de seguridad sostienen la disponibilidad y el aislamiento.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L14/test.py",
-    "esperado": "Deployment y Service coherentes, sin hallazgos.",
-    "criterios": [
-      "Al menos 2 réplicas y ambas sondas.",
-      "Requests y limits definidos.",
-      "El selector del Service coincide con las etiquetas."
-    ],
-    "limpieza": "Las pruebas no dejan residuos. Si generaste el archivo de configuración o levantaste recursos, elimínalos.",
-    "opcionalPesado": true,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L15",
-    "titulo": "Pipeline CI/CD con puertas de calidad",
-    "tema": "CI/CD",
-    "objetivo": "Modelar un pipeline y validar orden, seguridad y aprobación antes de producción.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 45,
-    "concepto": "El despliegue depende de pruebas y análisis, usa acciones con versión fija y protege producción con un entorno.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L15/test.py",
-    "esperado": "Un orden de ejecución válido y ningún hallazgo.",
-    "criterios": [
-      "`deploy` depende, directa o indirectamente, de pruebas y análisis.",
-      "Sin secretos literales.",
-      "Ciclos detectados."
-    ],
-    "limpieza": "Las pruebas no dejan residuos. Si generaste el archivo de configuración o levantaste recursos, elimínalos.",
-    "opcionalPesado": true,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L16",
-    "titulo": "Observabilidad: logs, percentiles y presupuesto de error",
-    "tema": "Observabilidad",
-    "objetivo": "Calcular indicadores a partir de logs estructurados y evaluar un SLO.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 45,
-    "concepto": "Los percentiles muestran la cola de latencia; el presupuesto de error cuantifica cuánto fallo admite el SLO.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L16/test.py",
-    "esperado": "Tasa de disponibilidad, p95, presupuesto consumido y eventos por correlación.",
-    "criterios": [
-      "Las líneas corruptas se cuentan, no se pierden en silencio.",
-      "Solo 5xx cuenta como fallo del servicio.",
-      "La traza respeta el orden temporal."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L17",
-    "titulo": "Seguridad de APIs: firma, límite y autorización por objeto",
-    "tema": "Seguridad de APIs",
-    "objetivo": "Verificar tokens firmados, limitar la tasa y autorizar cada objeto.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 55,
-    "concepto": "Autenticar no basta: hay que comprobar expiración, firma en tiempo constante y propiedad del recurso.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L17/test.py",
-    "esperado": "Tokens alterados o vencidos se rechazan; el exceso se limita.",
-    "criterios": [
-      "Usa `hmac.compare_digest`.",
-      "No se accede a objetos ajenos.",
-      "El reloj se inyecta para probar."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L18",
-    "titulo": "Respaldo, verificación y restauración",
-    "tema": "Recuperación y backup",
-    "objetivo": "Respaldar en caliente, verificar integridad, restaurar y medir el RPO.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 45,
-    "concepto": "Un respaldo solo es confiable si se verifica y se restaura; el RPO se mide contra los datos perdidos.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L18/test.py",
-    "esperado": "La restauración recupera los datos y un archivo alterado se rechaza.",
-    "criterios": [
-      "Usa la API de backup de sqlite3.",
-      "Valida SHA-256 e `integrity_check`.",
-      "No sobrescribe el destino si falla."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L19",
-    "titulo": "PWA offline: cola local y sincronización",
-    "tema": "PWA offline y sincronización",
-    "objetivo": "Sincronizar cambios hechos sin conexión, sin duplicar y detectando conflictos.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 55,
-    "concepto": "El cliente guarda operaciones con id único y versión base; el servidor es idempotente y no pisa datos más nuevos. Aquí se simula en Python la lógica que en el navegador usaría IndexedDB y un service worker.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L19/test.py",
-    "esperado": "Las operaciones pendientes se conservan ante fallos y los conflictos quedan visibles.",
-    "criterios": [
-      "Cada operación se aplica una vez.",
-      "Conflicto por versión base obsoleta.",
-      "Nada se descarta sin confirmación."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L20",
-    "titulo": "Patrón Transactional Outbox",
-    "tema": "Outbox",
-    "objetivo": "Publicar eventos sin escritura dual entre base y broker.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 45,
-    "concepto": "El evento se guarda en la misma transacción que el cambio; un relay lo publica al menos una vez.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L20/test.py",
-    "esperado": "Ningún evento se pierde; el consumidor tolera duplicados por id.",
-    "criterios": [
-      "Cambio y evento son atómicos.",
-      "Se marca publicado solo tras publicar.",
-      "Orden por id."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L21",
-    "titulo": "Circuit breaker con reloj inyectado",
-    "tema": "Circuit breaker",
-    "objetivo": "Cortar llamadas a una dependencia fallida y probar su recuperación.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 40,
-    "concepto": "Estados cerrado, abierto y semiabierto evitan fallos en cascada y agotamiento de recursos.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L21/test.py",
-    "esperado": "En abierto se falla rápido sin invocar la dependencia.",
-    "criterios": [
-      "El éxito reinicia el contador.",
-      "Un fallo en semiabierto reabre.",
-      "No se usan esperas reales."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L22",
-    "titulo": "Anonimización: seudónimos y k-anonimato",
-    "tema": "Anonimización",
-    "objetivo": "Reducir el riesgo de reidentificación antes de difundir microdatos sintéticos.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 55,
-    "concepto": "La seudonimización con clave no es anonimización; se complementa con generalización y supresión de grupos pequeños. El k-anonimato no cubre todos los riesgos.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L22/test.py",
-    "esperado": "Sin identificadores directos y todo grupo con al menos k registros.",
-    "criterios": [
-      "HMAC con clave, no hash simple.",
-      "Edad en tramos de 10 años.",
-      "Se informa cuántos registros se suprimen."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L23",
-    "titulo": "Change Data Capture con triggers y checkpoint",
-    "tema": "CDC",
-    "objetivo": "Capturar cambios y aplicarlos a una réplica de forma reanudable.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 55,
-    "concepto": "Cada cambio se registra con secuencia; el consumidor aplica de forma idempotente y guarda su posición.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L23/test.py",
-    "esperado": "La réplica converge con el origen, incluidos borrados.",
-    "criterios": [
-      "Secuencia creciente.",
-      "Insert, update y delete cubiertos.",
-      "La reaplicación no altera el resultado."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  },
-  {
-    "id": "L24",
-    "titulo": "Planificación de capacidad",
-    "tema": "Capacidad",
-    "objetivo": "Estimar concurrencia, réplicas y almacenamiento a partir de supuestos explícitos.",
-    "requisitos": [
-      "Python 3.10 o superior (biblioteca estándar)"
-    ],
-    "minutos": 40,
-    "concepto": "Ley de Little: concurrencia = tasa de llegada por tiempo en el sistema. Se dimensiona con margen y tolerancia a fallos.",
-    "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L24/test.py",
-    "esperado": "Cálculos con las unidades indicadas en cada docstring.",
-    "criterios": [
-      "Redondea réplicas hacia arriba.",
-      "Considera utilización objetivo y N+1.",
-      "Identifica el componente más saturado."
-    ],
-    "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
-    "opcionalPesado": false,
-    "archivos": [
-      "README.md",
-      "starter.py",
-      "solution.py",
-      "test.py"
-    ]
-  }
+ {
+  "id": "L01",
+  "titulo": "SQL básico sobre una muestra sintética",
+  "tema": "SQL básico",
+  "objetivo": "Escribir consultas con filtro, agregación, JOIN y LEFT JOIN.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 40,
+  "concepto": "Filtrar, agrupar y unir tablas; un LEFT JOIN conserva las filas sin coincidencia y permite detectar ausencias.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L01/test.py",
+  "esperado": "Las tres consultas devuelven listas de tuplas ordenadas según el docstring.",
+  "criterios": [
+   "Usa parámetros en lugar de concatenar texto.",
+   "Las ausencias se detectan con LEFT JOIN o NOT EXISTS.",
+   "El orden es determinista."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "datos"
+ },
+ {
+  "id": "L02",
+  "titulo": "SQL avanzado: ventanas y CTE recursivas",
+  "tema": "SQL avanzado",
+  "objetivo": "Aplicar funciones de ventana y CTE recursivas.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 45,
+  "concepto": "Las funciones de ventana calculan sobre un grupo sin colapsar filas; una CTE recursiva recorre jerarquías.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L02/test.py",
+  "esperado": "Ranking por región, acumulado por día y descendientes con su nivel.",
+  "criterios": [
+   "Usa `RANK() OVER (PARTITION BY ...)`.",
+   "El acumulado usa `SUM() OVER (ORDER BY ...)`.",
+   "La jerarquía usa `WITH RECURSIVE`."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "datos"
+ },
+ {
+  "id": "L03",
+  "titulo": "Optimización de consultas con EXPLAIN QUERY PLAN",
+  "tema": "Optimización de consultas",
+  "objetivo": "Leer el plan de ejecución, crear índices útiles y reescribir predicados no indexables.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 45,
+  "concepto": "Aplicar una función a la columna impide usar el índice; un rango sobre la columna sí lo permite.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L03/test.py",
+  "esperado": "El plan muestra `SEARCH` con un índice y el resultado no cambia.",
+  "criterios": [
+   "Índice con la igualdad primero y el rango después.",
+   "Sin funciones sobre la columna filtrada.",
+   "Mismo resultado antes y después."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "datos"
+ },
+ {
+  "id": "L04",
+  "titulo": "Transacciones atómicas y SAVEPOINT",
+  "tema": "Transacciones",
+  "objetivo": "Garantizar todo o nada en una operación y aislar fallos parciales en un lote.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 40,
+  "concepto": "Una transacción confirma o revierte en bloque; un SAVEPOINT revierte solo una parte.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L04/test.py",
+  "esperado": "Una transferencia inválida no altera saldos; el lote conserva los elementos válidos.",
+  "criterios": [
+   "No hay estados intermedios visibles.",
+   "Los errores se informan con excepción o lista.",
+   "Cada elemento del lote es independiente."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "datos"
+ },
+ {
+  "id": "L05",
+  "titulo": "Concurrencia y bloqueo optimista",
+  "tema": "Concurrencia",
+  "objetivo": "Evitar actualizaciones perdidas con control de versión y reintentos.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 50,
+  "concepto": "El bloqueo optimista actualiza solo si la versión leída sigue vigente; si no, se relee y reintenta.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L05/test.py",
+  "esperado": "200 incrementos concurrentes terminan exactamente en 200.",
+  "criterios": [
+   "La escritura incluye la versión en el WHERE.",
+   "No se sobrescriben cambios ajenos.",
+   "Cada hilo usa su conexión."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "datos"
+ },
+ {
+  "id": "L06",
+  "titulo": "Integridad declarativa del modelo",
+  "tema": "Integridad",
+  "objetivo": "Definir claves, restricciones y reglas referenciales que impidan datos inválidos.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 40,
+  "concepto": "Las restricciones en la base protegen los datos aunque una aplicación tenga errores.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L06/test.py",
+  "esperado": "Los datos válidos entran y cada caso inválido produce `IntegrityError`.",
+  "criterios": [
+   "`PRAGMA foreign_keys = ON`.",
+   "Folio único y edad entre 0 y 120.",
+   "Borrar un hogar borra sus personas."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "datos"
+ },
+ {
+  "id": "L07",
+  "titulo": "ETL idempotente con rechazo trazable",
+  "tema": "ETL",
+  "objetivo": "Extraer un CSV, transformarlo, cargarlo y registrar rechazos.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 50,
+  "concepto": "Un ETL robusto se puede reejecutar sin duplicar y explica cada fila descartada.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L07/test.py",
+  "esperado": "Filas válidas cargadas una sola vez y rechazos con número de línea y motivo.",
+  "criterios": [
+   "Normaliza espacios y mayúsculas.",
+   "Conserva la trazabilidad de rechazos.",
+   "La recarga no duplica."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "datos"
+ },
+ {
+  "id": "L08",
+  "titulo": "Validación de datos por reglas",
+  "tema": "Validación de datos",
+  "objetivo": "Implementar validaciones de dominio, tipo y consistencia entre campos.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 40,
+  "concepto": "Las reglas deben reportar todos los problemas de un registro y distinguir error de advertencia.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L08/test.py",
+  "esperado": "Cada registro devuelve una lista de pares regla y severidad.",
+  "criterios": [
+   "Reporta todas las fallas, no solo la primera.",
+   "Un valor de tipo incorrecto no detiene el proceso.",
+   "Las advertencias no invalidan."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "datos"
+ },
+ {
+  "id": "L09",
+  "titulo": "API REST con semántica HTTP correcta",
+  "tema": "API REST",
+  "objetivo": "Implementar un recurso con códigos de estado, validación y control de concurrencia por ETag.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 55,
+  "concepto": "REST usa métodos y estados HTTP con significado; `If-Match` evita pisar cambios.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L09/test.py",
+  "esperado": "Las respuestas cumplen el contrato del docstring, también a través de HTTP.",
+  "criterios": [
+   "POST devuelve `Location`.",
+   "PUT exige `If-Match`.",
+   "Errores con cuerpo JSON."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "integracion"
+ },
+ {
+  "id": "L10",
+  "titulo": "SOAP: construir, leer y responder Fault",
+  "tema": "SOAP",
+  "objetivo": "Construir y procesar sobres SOAP 1.1 con espacios de nombres y errores estándar.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 45,
+  "concepto": "SOAP define un sobre XML con Body; los errores viajan como `Fault` con `faultcode` y `faultstring`.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L10/test.py",
+  "esperado": "Respuesta con el estado del folio o un Fault Client.",
+  "criterios": [
+   "Usa espacios de nombres, no concatenación.",
+   "Rechaza DTD antes de parsear.",
+   "No filtra trazas internas."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "integracion"
+ },
+ {
+  "id": "L11",
+  "titulo": "Procesamiento asíncrono con reintentos y DLQ",
+  "tema": "Procesamiento asíncrono",
+  "objetivo": "Consumir una cola con varios trabajadores, limitar reintentos y aislar mensajes fallidos.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 45,
+  "concepto": "Los errores transitorios se reintentan; los permanentes terminan en una cola de mensajes muertos.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L11/test.py",
+  "esperado": "Se devuelven resultados y DLQ sin perder mensajes.",
+  "criterios": [
+   "Máximo de intentos respetado.",
+   "Concurrencia real y acotada.",
+   "Los trabajadores terminan limpiamente."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "integracion"
+ },
+ {
+  "id": "L12",
+  "titulo": "Idempotencia con clave de solicitud",
+  "tema": "Idempotencia",
+  "objetivo": "Lograr que un reintento del cliente no repita el efecto.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 40,
+  "concepto": "Se guarda la clave junto a la huella de la solicitud y la respuesta, en la misma transacción que el efecto.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L12/test.py",
+  "esperado": "Un solo efecto por clave; contenido distinto produce conflicto.",
+  "criterios": [
+   "Clave única en la base.",
+   "Efecto y clave son atómicos.",
+   "Se detecta la reutilización indebida."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "integracion"
+ },
+ {
+  "id": "L13",
+  "titulo": "Docker Compose seguro y reproducible",
+  "tema": "Docker Compose",
+  "objetivo": "Describir una API y su base con buenas prácticas y validar la configuración.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 45,
+  "concepto": "Imágenes con versión fija, secretos fuera del entorno, healthcheck y puertos expuestos solo lo necesario.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L13/test.py",
+  "esperado": "La configuración propia no tiene hallazgos y una insegura sí.",
+  "criterios": [
+   "Sin `latest` ni contraseñas literales.",
+   "Base sin puertos publicados.",
+   "`depends_on` espera salud."
+  ],
+  "limpieza": "Las pruebas no dejan residuos. Si generaste el archivo de configuración o levantaste recursos, elimínalos.",
+  "opcionalPesado": true,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "plataforma"
+ },
+ {
+  "id": "L14",
+  "titulo": "Manifiesto Kubernetes con sondas y límites",
+  "tema": "Kubernetes",
+  "objetivo": "Definir Deployment y Service robustos y validar sus reglas.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 50,
+  "concepto": "Réplicas, sondas, recursos y contexto de seguridad sostienen la disponibilidad y el aislamiento.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L14/test.py",
+  "esperado": "Deployment y Service coherentes, sin hallazgos.",
+  "criterios": [
+   "Al menos 2 réplicas y ambas sondas.",
+   "Requests y limits definidos.",
+   "El selector del Service coincide con las etiquetas."
+  ],
+  "limpieza": "Las pruebas no dejan residuos. Si generaste el archivo de configuración o levantaste recursos, elimínalos.",
+  "opcionalPesado": true,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "plataforma"
+ },
+ {
+  "id": "L15",
+  "titulo": "Pipeline CI/CD con puertas de calidad",
+  "tema": "CI/CD",
+  "objetivo": "Modelar un pipeline y validar orden, seguridad y aprobación antes de producción.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 45,
+  "concepto": "El despliegue depende de pruebas y análisis, usa acciones con versión fija y protege producción con un entorno.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L15/test.py",
+  "esperado": "Un orden de ejecución válido y ningún hallazgo.",
+  "criterios": [
+   "`deploy` depende, directa o indirectamente, de pruebas y análisis.",
+   "Sin secretos literales.",
+   "Ciclos detectados."
+  ],
+  "limpieza": "Las pruebas no dejan residuos. Si generaste el archivo de configuración o levantaste recursos, elimínalos.",
+  "opcionalPesado": true,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "plataforma"
+ },
+ {
+  "id": "L16",
+  "titulo": "Observabilidad: logs, percentiles y presupuesto de error",
+  "tema": "Observabilidad",
+  "objetivo": "Calcular indicadores a partir de logs estructurados y evaluar un SLO.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 45,
+  "concepto": "Los percentiles muestran la cola de latencia; el presupuesto de error cuantifica cuánto fallo admite el SLO.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L16/test.py",
+  "esperado": "Tasa de disponibilidad, p95, presupuesto consumido y eventos por correlación.",
+  "criterios": [
+   "Las líneas corruptas se cuentan, no se pierden en silencio.",
+   "Solo 5xx cuenta como fallo del servicio.",
+   "La traza respeta el orden temporal."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "plataforma"
+ },
+ {
+  "id": "L17",
+  "titulo": "Seguridad de APIs: firma, límite y autorización por objeto",
+  "tema": "Seguridad de APIs",
+  "objetivo": "Verificar tokens firmados, limitar la tasa y autorizar cada objeto.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 55,
+  "concepto": "Autenticar no basta: hay que comprobar expiración, firma en tiempo constante y propiedad del recurso.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L17/test.py",
+  "esperado": "Tokens alterados o vencidos se rechazan; el exceso se limita.",
+  "criterios": [
+   "Usa `hmac.compare_digest`.",
+   "No se accede a objetos ajenos.",
+   "El reloj se inyecta para probar."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "integracion"
+ },
+ {
+  "id": "L18",
+  "titulo": "Respaldo, verificación y restauración",
+  "tema": "Recuperación y backup",
+  "objetivo": "Respaldar en caliente, verificar integridad, restaurar y medir el RPO.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 45,
+  "concepto": "Un respaldo solo es confiable si se verifica y se restaura; el RPO se mide contra los datos perdidos.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L18/test.py",
+  "esperado": "La restauración recupera los datos y un archivo alterado se rechaza.",
+  "criterios": [
+   "Usa la API de backup de sqlite3.",
+   "Valida SHA-256 e `integrity_check`.",
+   "No sobrescribe el destino si falla."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "datos"
+ },
+ {
+  "id": "L19",
+  "titulo": "PWA offline: cola local y sincronización",
+  "tema": "PWA offline y sincronización",
+  "objetivo": "Sincronizar cambios hechos sin conexión, sin duplicar y detectando conflictos.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 55,
+  "concepto": "El cliente guarda operaciones con id único y versión base; el servidor es idempotente y no pisa datos más nuevos. Aquí se simula en Python la lógica que en el navegador usaría IndexedDB y un service worker.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L19/test.py",
+  "esperado": "Las operaciones pendientes se conservan ante fallos y los conflictos quedan visibles.",
+  "criterios": [
+   "Cada operación se aplica una vez.",
+   "Conflicto por versión base obsoleta.",
+   "Nada se descarta sin confirmación."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "integracion"
+ },
+ {
+  "id": "L20",
+  "titulo": "Patrón Transactional Outbox",
+  "tema": "Outbox",
+  "objetivo": "Publicar eventos sin escritura dual entre base y broker.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 45,
+  "concepto": "El evento se guarda en la misma transacción que el cambio; un relay lo publica al menos una vez.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L20/test.py",
+  "esperado": "Ningún evento se pierde; el consumidor tolera duplicados por id.",
+  "criterios": [
+   "Cambio y evento son atómicos.",
+   "Se marca publicado solo tras publicar.",
+   "Orden por id."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "integracion"
+ },
+ {
+  "id": "L21",
+  "titulo": "Circuit breaker con reloj inyectado",
+  "tema": "Circuit breaker",
+  "objetivo": "Cortar llamadas a una dependencia fallida y probar su recuperación.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 40,
+  "concepto": "Estados cerrado, abierto y semiabierto evitan fallos en cascada y agotamiento de recursos.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L21/test.py",
+  "esperado": "En abierto se falla rápido sin invocar la dependencia.",
+  "criterios": [
+   "El éxito reinicia el contador.",
+   "Un fallo en semiabierto reabre.",
+   "No se usan esperas reales."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "integracion"
+ },
+ {
+  "id": "L22",
+  "titulo": "Anonimización: seudónimos y k-anonimato",
+  "tema": "Anonimización",
+  "objetivo": "Reducir el riesgo de reidentificación antes de difundir microdatos sintéticos.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 55,
+  "concepto": "La seudonimización con clave no es anonimización; se complementa con generalización y supresión de grupos pequeños. El k-anonimato no cubre todos los riesgos.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L22/test.py",
+  "esperado": "Sin identificadores directos y todo grupo con al menos k registros.",
+  "criterios": [
+   "HMAC con clave, no hash simple.",
+   "Edad en tramos de 10 años.",
+   "Se informa cuántos registros se suprimen."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "datos"
+ },
+ {
+  "id": "L23",
+  "titulo": "Change Data Capture con triggers y checkpoint",
+  "tema": "CDC",
+  "objetivo": "Capturar cambios y aplicarlos a una réplica de forma reanudable.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 55,
+  "concepto": "Cada cambio se registra con secuencia; el consumidor aplica de forma idempotente y guarda su posición.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L23/test.py",
+  "esperado": "La réplica converge con el origen, incluidos borrados.",
+  "criterios": [
+   "Secuencia creciente.",
+   "Insert, update y delete cubiertos.",
+   "La reaplicación no altera el resultado."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "datos"
+ },
+ {
+  "id": "L24",
+  "titulo": "Planificación de capacidad",
+  "tema": "Capacidad",
+  "objetivo": "Estimar concurrencia, réplicas y almacenamiento a partir de supuestos explícitos.",
+  "requisitos": [
+   "Python 3.10 o superior (biblioteca estándar)"
+  ],
+  "minutos": 40,
+  "concepto": "Ley de Little: concurrencia = tasa de llegada por tiempo en el sistema. Se dimensiona con margen y tolerancia a fallos.",
+  "ejecutar": "python3 apps/SolutionArchitectTrainer/labs/L24/test.py",
+  "esperado": "Cálculos con las unidades indicadas en cada docstring.",
+  "criterios": [
+   "Redondea réplicas hacia arriba.",
+   "Considera utilización objetivo y N+1.",
+   "Identifica el componente más saturado."
+  ],
+  "limpieza": "No se requiere: las pruebas usan memoria o directorios temporales que se eliminan solos.",
+  "opcionalPesado": false,
+  "archivos": [
+   "README.md",
+   "starter.py",
+   "solution.py",
+   "test.py"
+  ],
+  "grupo": "plataforma"
+ }
 ]

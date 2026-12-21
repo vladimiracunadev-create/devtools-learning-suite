@@ -2940,5 +2940,935 @@
    }
   ],
   "respuestaModelo": "Identificar puntos únicos de falla; al menos dos instancias sin estado en servidores distintos; balanceador redundante; base con réplica y conmutación que evite split-brain (quórum o árbitro); respaldos aparte; monitoreo; prueba de conmutación midiendo tiempo y pérdida de datos."
+ },
+ {
+  "id": "A02-081",
+  "area": "A02",
+  "subarea": "Event-driven",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un servicio publica el evento «SolicitudAprobada» con solo el identificador. Cada uno de los siete consumidores responde llamando a la API del emisor para obtener los datos, y el emisor cae bajo carga. ¿Qué ajuste de diseño reduce ese acoplamiento sin perder la desacoplada publicación?",
+  "codigo": "",
+  "alternativas": [
+   "Convertir el evento en un comando enviado a cada consumidor de forma síncrona",
+   "Reemplazar el identificador por una URL pública que los consumidores consulten sin autenticación",
+   "Usar event-carried state transfer: incluir en el evento los datos que los consumidores necesitan",
+   "Aumentar el tamaño del pool de hilos del emisor para absorber las consultas de retorno"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Con eventos delgados, cada consumidor vuelve al emisor y se recrea el acoplamiento temporal.",
+  "justificacion": "El event-carried state transfer entrega el estado necesario en el evento; a cambio, hay que gobernar el contrato y el tamaño del mensaje.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "eventos",
+   "acoplamiento",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Un comando dirigido y síncrono aumenta el acoplamiento temporal en vez de reducirlo.",
+   "1": "Mantiene el viaje de retorno y además debilita el control de acceso a los datos.",
+   "3": "Trata el síntoma con más capacidad, pero cada evento seguirá generando siete consultas al emisor."
+  }
+ },
+ {
+  "id": "A02-082",
+  "area": "A02",
+  "subarea": "Event-driven",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un flujo coreografiado de 12 servicios con eventos en cadena ya nadie logra entenderse: no se sabe qué paso sigue ni dónde falló una solicitud. ¿Qué cambio de diseño es más razonable?",
+  "codigo": "",
+  "alternativas": [
+   "Eliminar los eventos y encadenar llamadas síncronas directas entre los doce servicios",
+   "Consolidar los doce servicios en uno solo para evitar toda comunicación entre ellos",
+   "Introducir un process manager para el flujo largo y mantener eventos en el resto",
+   "Agregar más eventos intermedios para que cada servicio publique su estado interno al final"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La coreografía escala bien en flujos cortos; en procesos largos conviene un punto que mantenga el estado.",
+  "justificacion": "Un orquestador o process manager da visibilidad, manejo de compensaciones y estado explícito sin renunciar a los eventos de dominio.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "eventos",
+   "orquestacion",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Añade acoplamiento temporal y cascada de fallos sin resolver la visibilidad del flujo.",
+   "1": "Es una reversión drástica; basta con orquestar el flujo problemático y no abandonar los servicios.",
+   "3": "Aumenta el ruido y la dificultad para razonar sobre el flujo completo."
+  }
+ },
+ {
+  "id": "A02-083",
+  "area": "A02",
+  "subarea": "Event sourcing",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En un sistema con event sourcing, reconstruir el estado de un agregado con 300 000 eventos tarda varios segundos en cada comando. ¿Qué técnica reduce ese costo sin perder la historia?",
+  "codigo": "",
+  "alternativas": [
+   "Guardar snapshots periódicos del estado y reproducir solo los eventos posteriores al último",
+   "Eliminar los eventos antiguos una vez calculado el estado vigente para dejar solo el último",
+   "Mover el agregado a una tabla relacional y dejar de guardar eventos nuevos",
+   "Reproducir los eventos en paralelo en varios hilos para acelerar la reconstrucción"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El snapshot es una optimización de lectura: el log completo se conserva.",
+  "justificacion": "Con un snapshot el sistema carga el último estado y aplica solo los eventos posteriores, manteniendo la historia íntegra.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "event-sourcing",
+   "rendimiento"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Destruye la historia, que es la fuente de verdad en event sourcing.",
+   "2": "Abandona el modelo de eventos y pierde auditoría y capacidad de reproducción.",
+   "3": "Los eventos de un agregado son ordenados y dependen unos de otros; no se pueden aplicar en paralelo."
+  }
+ },
+ {
+  "id": "A02-084",
+  "area": "A02",
+  "subarea": "CQRS",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Tras corregir un error en la proyección de un modelo de lectura construido a partir de eventos, los datos históricos del tablero siguen mal calculados. ¿Cuál es la forma coherente de repararlos?",
+  "codigo": "",
+  "alternativas": [
+   "Corregir los eventos originales del log para que coincidan con el resultado esperado",
+   "Dejar la tabla como está y aplicar la lógica nueva únicamente a los eventos futuros",
+   "Reconstruir la proyección reproduciendo los eventos desde el log con la lógica corregida",
+   "Editar manualmente las filas incorrectas de la tabla de lectura una a una en producción"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El modelo de lectura es derivado: puede regenerarse desde su fuente.",
+  "justificacion": "Si los eventos son la fuente de verdad, una proyección se puede descartar y reconstruir con la lógica corregida.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "cqrs",
+   "proyecciones"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Los eventos son hechos inmutables; se corrige la proyección, no la historia.",
+   "1": "El histórico seguiría erróneo y los tableros mezclarían criterios distintos.",
+   "3": "No es reproducible, es propenso a errores y deja la lógica corregida sin aplicar al histórico."
+  }
+ },
+ {
+  "id": "A02-085",
+  "area": "A02",
+  "subarea": "Event sourcing",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "El esquema del evento «DireccionActualizada» cambió: antes tenía un campo de texto y ahora tiene calle, número y comuna. El log contiene años de eventos con el esquema antiguo. ¿Cómo se maneja de forma compatible?",
+  "codigo": "",
+  "alternativas": [
+   "Aplicar upcasting al leer los eventos antiguos para transformarlos al esquema nuevo, sin reescribir el log",
+   "Descartar los eventos antiguos y reiniciar el agregado con el último estado conocido",
+   "Mantener solo el esquema antiguo y ocultar los campos nuevos a los consumidores",
+   "Reescribir todos los eventos históricos al esquema nuevo con una migración masiva"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Los eventos antiguos no se tocan: se interpretan con la versión correcta al leerlos.",
+  "justificacion": "El upcasting convierte versiones antiguas del evento a la actual en el momento de lectura, preservando la inmutabilidad del log.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "eventos",
+   "versionamiento"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Pierde auditoría y la capacidad de reconstruir el pasado.",
+   "2": "Impide la evolución del dominio y deja de satisfacer las nuevas necesidades.",
+   "3": "Modifica la historia y arriesga pérdida de información; el log debe ser inmutable."
+  }
+ },
+ {
+  "id": "A02-086",
+  "area": "A02",
+  "subarea": "ATAM",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En una evaluación ATAM se concluye que el tamaño del pool de conexiones a la base de datos determina el p95 de la consulta pública, y que un valor inadecuado pondría en riesgo el objetivo de 2 s. ¿Cómo se clasifica este hallazgo?",
+  "codigo": "",
+  "alternativas": [
+   "Punto de sensibilidad, porque una propiedad de un componente es clave para lograr el atributo de calidad",
+   "Punto de compromiso, porque mejora un atributo a costa de otro de forma explícita",
+   "Escenario de uso, porque describe una interacción típica del sistema con el usuario",
+   "No riesgo, porque la decisión ya fue tomada y está documentada en un ADR"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Sensibilidad es dependencia crítica de un parámetro respecto de un atributo de calidad.",
+  "justificacion": "Los puntos de sensibilidad señalan dónde pequeños cambios afectan notablemente un atributo; los de compromiso afectan a varios en conflicto.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "atam",
+   "calidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "El compromiso implica que un mismo parámetro afecta a dos o más atributos en sentidos opuestos.",
+   "2": "Un escenario describe el estímulo y la respuesta; el hallazgo describe una propiedad crítica de un componente.",
+   "3": "Un no riesgo es una decisión que se juzga adecuada; aquí hay un parámetro crítico aún por validar."
+  }
+ },
+ {
+  "id": "A02-087",
+  "area": "A02",
+  "subarea": "Evolución arquitectónica",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Para impedir que la capa de dominio importe clases de infraestructura, el equipo agrega una prueba automática en la integración continua que falla si detecta esa dependencia. ¿Cómo se llama este mecanismo?",
+  "codigo": "",
+  "alternativas": [
+   "Revisión de cumplimiento, una evaluación manual periódica ante el Architecture Board",
+   "Fitness function, una verificación automatizada de una característica arquitectónica",
+   "Dispensación, una autorización excepcional para incumplir una norma de arquitectura",
+   "Prueba de contrato, una verificación de compatibilidad entre consumidor y proveedor"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Las fitness functions convierten reglas de arquitectura en pruebas ejecutables.",
+  "justificacion": "En arquitectura evolutiva, una fitness function mide objetivamente una característica y falla cuando la arquitectura se desvía.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "fitness",
+   "evolutiva"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Es una revisión humana puntual, mientras que aquí el control es automático y continuo.",
+   "2": "Es una excepción formal, lo contrario de un control que impide el incumplimiento.",
+   "3": "Verifica interfaces entre componentes distintos, no reglas de dependencia internas."
+  }
+ },
+ {
+  "id": "A02-088",
+  "area": "A02",
+  "subarea": "Conway",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Con equipos organizados por capa técnica (interfaz, servicios, datos), casi toda funcionalidad nueva exige coordinar a tres equipos y las entregas se demoran. ¿Qué acción de arquitectura ataca el origen del problema?",
+  "codigo": "",
+  "alternativas": [
+   "Alinear equipos y módulos a capacidades de negocio con cortes verticales completos",
+   "Exigir que todo cambio pase por un comité central de arquitectura antes de comenzar",
+   "Añadir una reunión semanal de coordinación entre los tres equipos de capa",
+   "Dividir cada capa en subcapas más finas con interfaces entre las subcapas"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "La estructura del software tiende a reflejar la de la organización.",
+  "justificacion": "La maniobra Conway inversa reorganiza equipos para obtener la arquitectura deseada, reduciendo la coordinación por cambio.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "conway",
+   "equipos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Agrega un cuello de botella adicional y no cambia el origen de las dependencias.",
+   "2": "Mitiga la fricción pero conserva la estructura que la genera.",
+   "3": "Multiplica los puntos de coordinación en vez de reducirlos."
+  }
+ },
+ {
+  "id": "A02-089",
+  "area": "A02",
+  "subarea": "Monolito modular",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En un monolito modular, el módulo de Reportes consulta directamente las tablas del módulo de Solicitudes y ya ocurrieron dos roturas por cambios de esquema. ¿Qué medida refuerza la modularidad?",
+  "codigo": "",
+  "alternativas": [
+   "Unir ambos módulos en uno solo para que compartan libremente sus tablas",
+   "Duplicar las tablas de Solicitudes dentro de Reportes y sincronizarlas con un proceso nocturno",
+   "Prohibir los cambios de esquema en Solicitudes para evitar roturas futuras",
+   "Exponer una API pública por módulo y restringir cada esquema a su dueño"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Un módulo se define por sus límites: solo se accede por su interfaz.",
+  "justificacion": "La propiedad exclusiva de los datos y la API pública permiten evolucionar internamente cada módulo y facilitan una futura extracción.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "monolito-modular",
+   "limites"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Elimina el límite en vez de hacerlo respetar.",
+   "1": "Genera redundancia y desfases sin resolver el acceso indebido.",
+   "2": "Congela el módulo y no resuelve el acoplamiento a su estructura interna."
+  }
+ },
+ {
+  "id": "A02-090",
+  "area": "A02",
+  "subarea": "Estilos",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "El 85 % de las solicitudes pasa por controlador, servicio y repositorio sin que el servicio agregue lógica, solo delega. ¿Qué antipatrón de la arquitectura en capas se manifiesta?",
+  "codigo": "",
+  "alternativas": [
+   "God object: una clase concentra demasiadas responsabilidades",
+   "Spaghetti: el flujo de control no tiene estructura reconocible",
+   "Sinkhole: las peticiones atraviesan capas que no aportan procesamiento",
+   "Lava flow: código muerto que se conserva por temor a eliminarlo"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Un porcentaje alto de paso sin lógica es señal de capas cerradas innecesarias.",
+  "justificacion": "Si el patrón es mayoritario, se evalúa abrir capas o simplificar el estilo; el porcentaje de referencia suele ser 80/20.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "capas",
+   "antipatrones"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Describe una clase, no la forma en que las peticiones cruzan las capas.",
+   "1": "Aquí el flujo sí es estructurado; el problema es que algunas capas no agregan valor.",
+   "3": "Se trata de código en desuso, no de capas que solo delegan."
+  }
+ },
+ {
+  "id": "A02-091",
+  "area": "A02",
+  "subarea": "Estilos",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Una plataforma de reglas de validación debe permitir que cada región agregue variantes sin tocar ni redesplegar el núcleo. ¿Qué estilo arquitectónico se ajusta mejor?",
+  "codigo": "",
+  "alternativas": [
+   "Pipeline de filtros, donde cada paso transforma los datos y los pasa al siguiente",
+   "Capas cerradas, donde cada capa solo se comunica con la inmediatamente inferior",
+   "Arquitectura basada en espacio, con datos replicados en memoria entre nodos de procesamiento",
+   "Microkernel (plug-in): un núcleo mínimo y extensiones independientes cargables"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Cuando la extensibilidad es el atributo clave, el núcleo se mantiene pequeño y estable.",
+  "justificacion": "El microkernel separa un núcleo con reglas mínimas de plug-ins, de modo que las variantes se agregan sin modificar el núcleo.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "estilos",
+   "extensibilidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Es adecuado para transformaciones secuenciales, no para variantes regionales intercambiables.",
+   "1": "No ofrece un mecanismo de extensión por terceros sin tocar el núcleo.",
+   "2": "Responde a escalabilidad extrema, no a extensibilidad mediante complementos."
+  }
+ },
+ {
+  "id": "A02-092",
+  "area": "A02",
+  "subarea": "Estilos",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un proceso de carga debe aplicar seis validaciones y transformaciones independientes en orden, reordenables y probables por separado. ¿Qué estilo organiza mejor ese trabajo?",
+  "codigo": "",
+  "alternativas": [
+   "Blackboard, con especialistas que escriben hipótesis en una pizarra compartida",
+   "Pipe-and-filter, con cada paso como filtro independiente conectado por tuberías",
+   "Peer-to-peer, con nodos que intercambian recursos sin un coordinador central",
+   "Cliente-servidor, con un servidor central que resuelve todas las peticiones"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Cuando los pasos son independientes y componibles, se modelan como filtros.",
+  "justificacion": "Pipe-and-filter favorece la reutilización, el reordenamiento y las pruebas de cada paso por separado.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "estilos",
+   "pipeline"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Sirve a problemas sin algoritmo determinista; aquí el orden de pasos es conocido.",
+   "2": "Orientado a distribuir recursos, no a encadenar etapas de procesamiento.",
+   "3": "Describe el reparto de roles, no la composición de pasos de transformación."
+  }
+ },
+ {
+  "id": "A02-093",
+  "area": "A02",
+  "subarea": "Compromisos",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Para un servicio crítico se fija RPO de 15 minutos y RTO de 4 horas, con un presupuesto limitado. ¿Qué estrategia de recuperación ante desastres equilibra mejor requisito y costo?",
+  "codigo": "",
+  "alternativas": [
+   "Copias de seguridad semanales almacenadas fuera de sitio y restauradas desde cero",
+   "Entorno secundario apagado, con copia diaria de la base y despliegue manual desde cero",
+   "Réplica casi continua con un entorno secundario reducido (warm standby) que se escala",
+   "Activo-activo en dos regiones con replicación síncrona y capacidad completa permanente"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La estrategia se elige por el par RPO/RTO y por costo, no por la opción más robusta.",
+  "justificacion": "El warm standby con replicación continua cumple un RPO corto y un RTO de horas a un costo razonable.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "dr",
+   "compromisos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Un RPO de una semana incumple los 15 minutos.",
+   "1": "Un RPO de un día no cumple los 15 minutos exigidos.",
+   "3": "Cumple con holgura, pero su costo supera lo que el RTO y el RPO exigen."
+  }
+ },
+ {
+  "id": "A02-094",
+  "area": "A02",
+  "subarea": "Versionamiento",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Se debe dividir la columna «nombre_completo» en «nombres» y «apellidos» sin detener el servicio ni romper la versión anterior de la aplicación durante el despliegue gradual. ¿Qué secuencia sigue el patrón expand/contract?",
+  "codigo": "",
+  "alternativas": [
+   "Agregar columnas nuevas, escribir en ambas, migrar datos, cambiar lecturas y al final retirar la antigua",
+   "Eliminar la columna antigua y crear las nuevas, restaurando los datos desde la copia nocturna",
+   "Renombrar la columna y desplegar la aplicación nueva en una sola ventana coordinada",
+   "Crear las columnas nuevas y retirar la antigua en la misma migración para minimizar el tiempo"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Expandir, migrar y contraer permite que dos versiones coexistan.",
+  "justificacion": "Cada paso es compatible con la versión anterior y con la nueva; la contracción se hace cuando ya nadie usa lo antiguo.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "versionamiento",
+   "migracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Pierde datos y rompe la versión anterior de inmediato.",
+   "2": "Rompe las instancias antiguas aún en ejecución durante el despliegue.",
+   "3": "El retiro inmediato elimina la compatibilidad con instancias que aún leen la columna antigua."
+  }
+ },
+ {
+  "id": "A02-095",
+  "area": "A02",
+  "subarea": "Contratos",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un cliente falla en producción porque la API agregó un campo nuevo a la respuesta y el cliente rechaza propiedades desconocidas. ¿Qué principio de diseño del consumidor habría evitado la falla?",
+  "codigo": "",
+  "alternativas": [
+   "Tolerant reader: leer solo lo que necesita e ignorar los campos desconocidos",
+   "Single source of truth: exigir un único repositorio para todos los esquemas",
+   "Chatty interface: realizar varias llamadas pequeñas en lugar de una respuesta grande",
+   "Fail fast: validar de forma estricta toda la respuesta y rechazar cualquier diferencia"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Agregar campos opcionales debería ser compatible si el consumidor es tolerante.",
+  "justificacion": "El tolerant reader reduce el acoplamiento al formato y permite evolucionar el proveedor sin romper a los clientes.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "contratos",
+   "compatibilidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Se refiere a la gobernanza de definiciones, no a cómo leer una respuesta.",
+   "2": "Describe el patrón de conversación con la API, no la tolerancia a campos nuevos.",
+   "3": "Es justamente la conducta que causó la falla."
+  }
+ },
+ {
+  "id": "A02-096",
+  "area": "A02",
+  "subarea": "Versionamiento",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se quiere desplegar a producción una funcionalidad incompleta sin exponerla a los usuarios, y activarla gradualmente cuando esté lista. ¿Qué práctica separa el despliegue de la liberación?",
+  "codigo": "",
+  "alternativas": [
+   "Entornos permanentes por funcionalidad: cada una se prueba en su propio entorno",
+   "Feature flags: el código se despliega apagado y se activa por segmentos de usuarios",
+   "Ramas de larga vida: la funcionalidad vive aislada hasta que pueda integrarse completa",
+   "Despliegues nocturnos únicos: toda la funcionalidad se publica de una vez fuera del horario"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Despliegue es instalar; liberación es exponer.",
+  "justificacion": "Los feature flags permiten integrar de forma continua y habilitar o revertir de forma gradual sin nuevo despliegue.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "despliegue",
+   "flags"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "No controla la exposición en producción, solo la fase de pruebas.",
+   "2": "Retrasa la integración y aumenta el riesgo de conflictos.",
+   "3": "Es una ventana de despliegue; no permite activar o revertir por segmentos."
+  }
+ },
+ {
+  "id": "A02-097",
+  "area": "A02",
+  "subarea": "Event-driven",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "¿Qué riesgos de una arquitectura de eventos deben abordarse en el diseño? Seleccione todos los correctos.",
+  "codigo": "",
+  "alternativas": [
+   "Pérdida de orden entre eventos de una misma entidad, mitigable con claves de partición",
+   "Evolución del esquema del evento, que requiere compatibilidad y registro de versiones",
+   "Entrega duplicada de mensajes, que exige consumidores idempotentes",
+   "Los brokers garantizan por sí solos exactamente una vez de extremo a extremo en cualquier caso",
+   "Todos los consumidores deben desplegarse en la misma ventana que el productor"
+  ],
+  "correctas": [
+   0,
+   1,
+   2
+  ],
+  "explicacion": "El desacoplamiento temporal tiene un costo: duplicados, orden y evolución.",
+  "justificacion": "Idempotencia, claves de partición y compatibilidad de esquemas son medidas comunes ante los riesgos propios del modelo de eventos.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "eventos",
+   "riesgos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "3": "Los efectos externos y los reintentos del consumidor requieren diseño idempotente.",
+   "4": "Un objetivo de los eventos es evitar esa dependencia mediante contratos compatibles."
+  }
+ },
+ {
+  "id": "A02-098",
+  "area": "A02",
+  "subarea": "Versionamiento",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué estrategias permiten publicar un cambio incompatible sin interrumpir el servicio? Seleccione todas.",
+  "codigo": "",
+  "alternativas": [
+   "Modificar el contrato en el lugar y avisar a los clientes después del despliegue",
+   "Liberar de forma gradual con feature flags o canary y capacidad de revertir",
+   "Detener el servicio en horario hábil mientras todos actualizan sus clientes",
+   "Mantener versiones coexistentes del contrato durante un periodo de transición",
+   "Aplicar el patrón expand/contract en etapas compatibles"
+  ],
+  "correctas": [
+   1,
+   3,
+   4
+  ],
+  "explicacion": "Compatibilidad en transición, no cortes bruscos.",
+  "justificacion": "La coexistencia de versiones, el expand/contract y la liberación gradual permiten migrar sin interrupción.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "versionamiento",
+   "cambio"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Rompe a quienes aún usan el contrato anterior.",
+   "2": "Provoca la interrupción que se busca evitar."
+  }
+ },
+ {
+  "id": "A02-099",
+  "area": "A02",
+  "subarea": "ATAM",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué resultados produce una evaluación de arquitectura al estilo ATAM? Seleccione todos.",
+  "codigo": "",
+  "alternativas": [
+   "Riesgos y no riesgos arquitectónicos identificados",
+   "Árbol de utilidad con escenarios priorizados",
+   "Puntos de sensibilidad y de compromiso entre atributos de calidad",
+   "Revisión línea por línea del código fuente del sistema",
+   "Aprobación del presupuesto anual del proyecto evaluado"
+  ],
+  "correctas": [
+   0,
+   1,
+   2
+  ],
+  "explicacion": "ATAM identifica dónde las decisiones ayudan o ponen en riesgo los atributos de calidad.",
+  "justificacion": "Sus productos incluyen árbol de utilidad, riesgos y no riesgos, puntos de sensibilidad y de compromiso.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "atam",
+   "evaluacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "3": "ATAM evalúa decisiones de arquitectura, no el código.",
+   "4": "No es un resultado de la evaluación."
+  }
+ },
+ {
+  "id": "A02-100",
+  "area": "A02",
+  "subarea": "CQRS",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Usar un modelo de lectura separado en CQRS obliga a adoptar event sourcing.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "CQRS y event sourcing son independientes.",
+  "justificacion": "CQRS separa modelos de escritura y lectura; el modelo de lectura puede alimentarse desde la misma base o desde eventos, sin exigir event sourcing.",
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "cqrs",
+   "event-sourcing"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Falso)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Aclara que ambos patrones se pueden usar por separado",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A02-101",
+  "area": "A02",
+  "subarea": "Event-driven",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Un sistema compuesto por servicios fuertemente consistentes internamente puede ofrecer consistencia eventual entre ellos al comunicarse por eventos.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "La consistencia se define por frontera de servicio.",
+  "justificacion": "Cada servicio mantiene sus invariantes con transacciones locales y propaga los cambios de forma asíncrona, por lo que entre servicios existe una ventana de consistencia eventual.",
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "consistencia",
+   "eventos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Verdadero)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Distingue consistencia local de consistencia entre servicios",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A02-102",
+  "area": "A02",
+  "subarea": "ATAM",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Escriba dos escenarios de calidad completos (fuente, estímulo, entorno, artefacto, respuesta y medida) para un portal de postulaciones, uno de disponibilidad y otro de rendimiento, y explique cómo los priorizaría en un árbol de utilidad.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa la capacidad de formular escenarios medibles y priorizarlos.",
+  "justificacion": "El árbol de utilidad ordena los escenarios por importancia para el negocio y dificultad arquitectónica.",
+  "fuente": "mslearn",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "atam",
+   "escenarios",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Disponibilidad: fuente, el equipo de operaciones; estímulo, falla de la zona primaria; entorno, operación normal con pico de postulaciones; artefacto, el servicio de postulación; respuesta, el tráfico pasa a la zona secundaria; medida, recuperación en menos de 5 minutos sin pérdida de postulaciones confirmadas. Rendimiento: fuente, postulantes; estímulo, 3 000 envíos por minuto; entorno, últimas 48 horas del plazo; artefacto, API de recepción; respuesta, confirma y encola la solicitud; medida, p95 menor a 2 s. Priorización: se cruzan importancia para el negocio (alta para ambos) y dificultad técnica (alta en disponibilidad por su costo), y se tratan primero los de importancia y dificultad altas.",
+  "rubrica": [
+   {
+    "criterio": "Completa las seis partes del escenario con medidas verificables en ambos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Elige escenarios distintos y relevantes para el contexto del portal",
+    "puntos": 2
+   },
+   {
+    "criterio": "Prioriza con criterios explícitos de importancia y dificultad",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A02-103",
+  "area": "A02",
+  "subarea": "Fitness functions",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Proponga tres fitness functions automatizadas para proteger un monolito modular: una de dependencias, una de rendimiento y una de seguridad. Indique umbral, herramienta o técnica y qué ocurre cuando fallan.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa la traducción de reglas de arquitectura a verificaciones continuas.",
+  "justificacion": "Una fitness function es útil cuando es objetiva, automática y tiene consecuencia definida.",
+  "fuente": "mslearn",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "fitness",
+   "ci",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Dependencias: una prueba de arquitectura que falla si un módulo importa clases internas de otro; umbral cero violaciones, ejecutada en cada pull request; el fallo bloquea la integración. Rendimiento: una prueba de carga corta en la integración continua con p95 menor a 300 ms para la consulta pública; si se excede, se marca el pipeline y se analiza el cambio responsable. Seguridad: un análisis de dependencias y de configuración que falla ante vulnerabilidades críticas conocidas; el pipeline se detiene hasta corregir o justificar con una excepción registrada. Las tres se versionan junto al código y sus resultados se revisan en las revisiones de arquitectura.",
+  "rubrica": [
+   {
+    "criterio": "Propone tres controles distintos y automatizables con umbral medible",
+    "puntos": 2
+   },
+   {
+    "criterio": "Indica herramienta o técnica y momento de ejecución en el pipeline",
+    "puntos": 2
+   },
+   {
+    "criterio": "Define la consecuencia del fallo y cómo se gestiona una excepción",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A02-104",
+  "area": "A02",
+  "subarea": "Versionamiento",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Describa paso a paso cómo migraría sin tiempo de inactividad el cambio del identificador de solicitud de entero a texto con prefijo en una base de datos y dos servicios consumidores. Incluya el plan de reversión.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa el dominio del patrón de cambios compatibles en datos y servicios.",
+  "justificacion": "Cambiar tipos de claves requiere coexistencia temporal; el retiro se hace cuando la evidencia muestra que nadie depende del formato antiguo.",
+  "fuente": "mslearn",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "versionamiento",
+   "migracion",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "1) Expandir: agregar la columna de texto y poblarla con un proceso por lotes mientras se escribe en ambas columnas. 2) Hacer que los servicios acepten ambos formatos y lean la columna nueva con respaldo en la antigua. 3) Verificar equivalencia con comparaciones automáticas y monitorear errores. 4) Cambiar las escrituras para usar la columna nueva y mantener la antigua en solo lectura. 5) Contraer: tras un periodo sin lecturas de la columna antigua, retirarla. Reversión: en cada paso se puede volver al anterior porque la columna antigua se conserva hasta el final y los servicios aceptan ambos formatos.",
+  "rubrica": [
+   {
+    "criterio": "Secuencia compatible (expandir, migrar, cambiar lecturas y escrituras, contraer)",
+    "puntos": 2
+   },
+   {
+    "criterio": "Considera la coexistencia de versiones de los dos servicios consumidores",
+    "puntos": 2
+   },
+   {
+    "criterio": "Incluye verificación y plan de reversión por etapa",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A02-105",
+  "area": "A02",
+  "subarea": "Compromisos",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Para un servicio de consulta pública se debe decidir entre tres estrategias de recuperación (copias, warm standby, activo-activo). Compare costo, RPO, RTO y complejidad, y recomiende una con un criterio de decisión explícito.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa la elección fundamentada entre alternativas de continuidad.",
+  "justificacion": "La elección de DR es un compromiso entre requisitos de recuperación y costo, validado con el negocio.",
+  "fuente": "mslearn",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "dr",
+   "compromisos",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Copias: costo bajo, RPO de horas a un día, RTO de horas a un día, complejidad baja. Warm standby: costo medio, RPO de minutos con replicación continua, RTO de decenas de minutos a pocas horas, complejidad media por la sincronización y los ensayos. Activo-activo: costo alto, RPO cercano a cero, RTO de segundos o minutos, complejidad alta por consistencia y conflictos. Para una consulta pública con tolerancia de una hora, se recomienda warm standby, porque cumple el RTO con un costo proporcional. El criterio es elegir la opción más barata que cumpla el RPO y RTO acordados con el negocio y revisar si la criticidad cambia.",
+  "rubrica": [
+   {
+    "criterio": "Compara las tres opciones con costo, RPO, RTO y complejidad",
+    "puntos": 2
+   },
+   {
+    "criterio": "Recomienda una opción coherente con el contexto",
+    "puntos": 2
+   },
+   {
+    "criterio": "Declara un criterio de decisión y condiciones de revisión",
+    "puntos": 2
+   }
+  ]
  }
 ]

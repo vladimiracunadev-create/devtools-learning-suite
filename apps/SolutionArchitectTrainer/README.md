@@ -1,10 +1,16 @@
 # Solution Architect Trainer
 
 Microsistema estático (HTML, JavaScript y JSON) para preparar pruebas técnicas de
-Arquitectura de Soluciones TI. Versión 0.1.0. Funciona sin IA ni servicios externos.
+Arquitectura de Soluciones TI. Versión 0.2.0. Funciona sin IA ni servicios externos y se instala como app en el celular (ver [docs/MOVIL.md](docs/MOVIL.md)).
 
 El material es de entrenamiento y original. No es un examen oficial ni está afiliado
 al Instituto Nacional de Estadísticas de Chile.
+
+## Qué incluye
+
+39 lecciones de estudio, tarjetas de repaso espaciado, 750 preguntas, 15 simulacros de
+120 minutos, 30 casos, 24 laboratorios, 310 términos, 100 preguntas de entrevista, un
+planificador por tiempo disponible y 11 PDF.
 
 ## Operación
 
@@ -18,6 +24,7 @@ Abrir `http://127.0.0.1:8000/apps/SolutionArchitectTrainer/`. También funciona 
 `bash hub.sh serve` (PHP) y con `docker compose up -d` (puerto 8080). No abrir con
 `file://`.
 
+- Estudio diario: **Lecciones** y **Tarjetas**; luego **Preguntas** por competencia.
 - Simulacro de 120 minutos: **Simuladores**, elegir SIM-A1, SIM-B1 o SIM-C1.
 - Preparación urgente: **Dashboard**, «Preparación urgente (2 h)» y «Empezar ahora».
 

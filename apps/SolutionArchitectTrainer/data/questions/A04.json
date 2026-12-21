@@ -2244,5 +2244,562 @@
   "version": "1.0",
   "revisado": "2026-12-21",
   "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-061",
+  "area": "A04",
+  "subarea": "Versionamiento",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Una API pública con muchos consumidores, cachés intermedios y un gateway necesita que las versiones sean evidentes en los registros y fáciles de enrutar. ¿Qué enfoque de versionamiento aprovecha mejor esa necesidad, aceptando su costo?",
+  "codigo": "",
+  "alternativas": [
+   "Versionar en la ruta (/v2/...), que es visible y enrutable, aunque un mismo recurso tenga varias URI",
+   "No versionar nunca y avisar los cambios por correo a los consumidores registrados",
+   "Versionar con un encabezado personalizado, que mantiene una única URI por recurso",
+   "Versionar solo por parámetro de consulta opcional que los clientes pueden omitir"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El versionamiento por ruta prioriza visibilidad y simplicidad de enrutamiento.",
+  "justificacion": "El costo es que un recurso lógico tiene varias URI, lo que se acepta cuando prima la operabilidad.",
+  "fuente": "openapi",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "versionamiento",
+   "api"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "No ofrece coexistencia ni control; los cambios incompatibles romperían a quienes no actualicen.",
+   "2": "Es menos visible en registros y cachés, por lo que no responde a la necesidad planteada.",
+   "3": "Un parámetro opcional omitido cambia el comportamiento sin que el cliente lo note."
+  }
+ },
+ {
+  "id": "A04-062",
+  "area": "A04",
+  "subarea": "Versionamiento",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cuál de estos cambios en el contrato de una API REST es compatible con los clientes existentes?",
+  "codigo": "",
+  "alternativas": [
+   "Convertir en obligatorio un campo del cuerpo que antes era opcional",
+   "Agregar un parámetro de consulta opcional con un valor por defecto que conserva el comportamiento actual",
+   "Renombrar «fechaCreacion» a «creadoEl» manteniendo el significado del campo",
+   "Cambiar el tipo de «monto» de número a texto con símbolo de moneda"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Se puede ampliar el contrato sin afectar a quienes no lo usan.",
+  "justificacion": "Los cambios aditivos con valores por defecto neutros son compatibles; los que eliminan, renombran o endurecen no lo son.",
+  "fuente": "openapi",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "versionamiento",
+   "compatibilidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Los clientes que no lo envíen empezarán a recibir errores de validación.",
+   "2": "Los clientes que leen el nombre anterior dejan de encontrar el dato.",
+   "3": "Rompe el análisis del campo en los clientes que lo esperan numérico."
+  }
+ },
+ {
+  "id": "A04-063",
+  "area": "A04",
+  "subarea": "Esquemas de eventos",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un tópico con retención de 30 días tiene consumidores que, en ocasiones, reprocesan eventos antiguos con su versión más reciente del esquema. Se actualizarán primero los consumidores y luego los productores. ¿Qué modo de compatibilidad de esquema se necesita como mínimo?",
+  "codigo": "",
+  "alternativas": [
+   "Sin compatibilidad: cada versión del esquema se publica en un tópico distinto",
+   "Ninguna: basta con que el registro de esquemas valide que el mensaje sea JSON bien formado",
+   "Compatibilidad hacia adelante: el esquema antiguo debe poder leer datos del nuevo",
+   "Compatibilidad hacia atrás: el esquema nuevo debe poder leer datos escritos con el esquema anterior"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El orden de actualización define la dirección de compatibilidad necesaria.",
+  "justificacion": "Si el consumidor lee datos antiguos con su esquema nuevo, se necesita compatibilidad hacia atrás; con ambos órdenes posibles, se exige completa.",
+  "fuente": "kafka",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "esquemas",
+   "compatibilidad",
+   "eventos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Evita el problema multiplicando tópicos, pero no resuelve el reproceso de eventos antiguos.",
+   "1": "La sintaxis válida no garantiza que el esquema nuevo interprete los campos de datos antiguos.",
+   "2": "Sirve cuando los productores se actualizan primero y los consumidores quedan atrasados."
+  }
+ },
+ {
+  "id": "A04-064",
+  "area": "A04",
+  "subarea": "Contratos",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Las pruebas del consumidor pasan con un simulador de la API, pero en producción falla porque el proveedor ya no devuelve un campo. ¿Cuál es la causa de fondo y su corrección?",
+  "codigo": "",
+  "alternativas": [
+   "El simulador no se valida contra el proveedor: se debe compartir el contrato y verificarlo en el proceso del proveedor",
+   "El consumidor debe dejar de usar el campo y evitar cualquier dependencia del proveedor",
+   "El proveedor debe congelar su contrato para siempre y no permitir ningún cambio",
+   "Las pruebas deben reemplazarse por pruebas manuales exploratorias en producción"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Un simulador sin verificación se desfasa en silencio.",
+  "justificacion": "En las pruebas dirigidas por el consumidor, el proveedor ejecuta los contratos de sus consumidores antes de desplegar.",
+  "fuente": "openapi",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "contratos",
+   "pruebas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Elimina una necesidad legítima sin resolver la falta de verificación.",
+   "2": "Impide evolucionar y no previene otros desfases entre simulador y realidad.",
+   "3": "No es reproducible y pone en riesgo a los usuarios; la causa es la desalineación del simulador."
+  }
+ },
+ {
+  "id": "A04-065",
+  "area": "A04",
+  "subarea": "HTTP",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un POST «generar informe consolidado» tarda unos dos minutos. ¿Qué diseño HTTP es el más adecuado para el cliente?",
+  "codigo": "",
+  "alternativas": [
+   "Mantener la conexión abierta y responder 200 solo cuando el informe esté listo",
+   "Responder 201 Created de inmediato con la URL de un informe que todavía no existe",
+   "Responder 202 Accepted con un encabezado Location hacia un recurso de estado que el cliente consulta",
+   "Responder 204 No Content y pedir al cliente que repita el POST hasta ver el resultado"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La operación larga se acepta ahora y se consulta después.",
+  "justificacion": "202 comunica aceptación sin finalización; Location apunta al recurso de seguimiento.",
+  "fuente": "rfc9110",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "http",
+   "asincronia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Arriesga tiempos de espera de proxies y clientes, y consume conexiones durante minutos.",
+   "1": "201 indica que el recurso ya fue creado; aquí el trabajo recién comienza.",
+   "3": "Repetir el POST puede generar informes duplicados y no entrega un recurso para consultar."
+  }
+ },
+ {
+  "id": "A04-066",
+  "area": "A04",
+  "subarea": "HTTP",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Una API de actualización de recursos exige que los clientes envíen If-Match para evitar sobrescrituras. Un cliente envía un PUT sin ese encabezado. ¿Qué código es el más apropiado?",
+  "codigo": "",
+  "alternativas": [
+   "428 Precondition Required",
+   "409 Conflict",
+   "400 Bad Request",
+   "412 Precondition Failed"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "428 exige condicionales; 412 informa que la condición falló.",
+  "justificacion": "La precondición ausente se señala con 428 y la desactualizada con 412, lo que guía al cliente a repetir correctamente.",
+  "fuente": "rfc9110",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "http",
+   "concurrencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Indica un conflicto con el estado actual del recurso, no la ausencia de una precondición exigida.",
+   "2": "Es genérico para una petición mal formada y no indica que falta una condición requerida.",
+   "3": "Se usa cuando se envió la condición y esta no se cumple, por ejemplo un ETag desactualizado."
+  }
+ },
+ {
+  "id": "A04-067",
+  "area": "A04",
+  "subarea": "Kafka",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un tópico guarda el estado actual de cada solicitud, por clave, y los nuevos consumidores solo necesitan el último valor de cada una. Para eliminar una solicitud definitivamente, ¿qué debe hacer el productor en un tópico compactado?",
+  "codigo": "",
+  "alternativas": [
+   "Eliminar la partición que contiene la clave para forzar la limpieza inmediata",
+   "Publicar un registro con la misma clave y valor nulo (tombstone)",
+   "Publicar un registro con la misma clave y un marcador de «eliminado» en el cuerpo",
+   "Reducir la retención del tópico a cero para que el broker borre toda la historia"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La compactación conserva el último valor por clave; el valor nulo marca su borrado.",
+  "justificacion": "Un tombstone permite al limpiador eliminar la clave tras su periodo de retención de tombstones.",
+  "fuente": "kafka",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "kafka",
+   "compactacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Las particiones no se eliminan por clave y se perdería información de otras claves.",
+   "2": "Un valor distinto de nulo se conserva como último valor y no dispara la eliminación.",
+   "3": "Borra todos los registros, no solo la clave, y no es la semántica de la compactación."
+  }
+ },
+ {
+  "id": "A04-068",
+  "area": "A04",
+  "subarea": "Kafka",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un proceso lee de un tópico, transforma y escribe en otro tópico de Kafka. Se requiere que cada entrada produzca exactamente una salida aun ante reinicios. ¿Qué combinación aplica?",
+  "codigo": "",
+  "alternativas": [
+   "Productor idempotente y transacciones que confirman a la vez las salidas y los offsets consumidos",
+   "Usar un solo consumidor y desactivar los reintentos del productor sin otro control",
+   "Aumentar la retención para que los mensajes duplicados desaparezcan por sí solos",
+   "Confirmar offsets antes de procesar para asegurar que ningún mensaje se repita"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Exactly-once dentro de Kafka se logra con atomicidad entre salida y offsets.",
+  "justificacion": "Con efectos externos (por ejemplo una base de datos), se necesita además idempotencia en el destino.",
+  "fuente": "kafka",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "kafka",
+   "semantica"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Reduce la concurrencia, pero ante un reinicio igual podría duplicar o perder resultados.",
+   "2": "La retención no elimina duplicados de procesamiento.",
+   "3": "Si cae después de confirmar y antes de escribir, se pierde el mensaje."
+  }
+ },
+ {
+  "id": "A04-069",
+  "area": "A04",
+  "subarea": "Mensajería",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un mensaje de 50 MB (un archivo de microdatos) satura el broker y supera el tamaño máximo permitido. ¿Qué patrón corresponde?",
+  "codigo": "",
+  "alternativas": [
+   "Claim check: guardar la carga en almacenamiento de objetos y enviar por el broker solo una referencia",
+   "Comprimir el archivo con el algoritmo más fuerte y enviarlo en un único mensaje",
+   "Aumentar el tamaño máximo de mensaje del broker a varios gigabytes para todos los tópicos",
+   "Fragmentar el archivo en miles de mensajes pequeños sin identificarlos ni ordenarlos"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El broker transporta mensajes pequeños; el dato pesado vive en otro lugar.",
+  "justificacion": "El claim check separa la carga útil de su referencia, lo que reduce la carga del broker y permite controlar el acceso.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "mensajeria",
+   "patrones"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "No garantiza que quepa y sigue cargando el broker con datos pesados.",
+   "2": "Degrada el rendimiento del broker y no escala.",
+   "3": "Complica el reensamblado y no garantiza integridad ni orden."
+  }
+ },
+ {
+  "id": "A04-070",
+  "area": "A04",
+  "subarea": "Esquemas de eventos",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un consumidor debe eliminar duplicados, enrutar por tipo, rastrear el origen y descartar eventos de una versión no soportada. ¿Qué metadatos mínimos debería llevar el sobre del evento?",
+  "codigo": "",
+  "alternativas": [
+   "Identificador único, tipo, versión del esquema, fecha, origen y correlación",
+   "Solo el nombre del servicio emisor y la fecha de envío del mensaje",
+   "El estado completo del agregado, para que el consumidor no necesite ninguna otra cosa",
+   "Únicamente el cuerpo de negocio, porque los metadatos pertenecen al transporte"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El sobre transporta el contexto necesario para operar el evento.",
+  "justificacion": "Id, tipo, versión, tiempo, origen y correlación habilitan deduplicación, enrutamiento, compatibilidad y trazabilidad.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "eventos",
+   "sobre"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "No permite deduplicar, enrutar por tipo ni validar la versión.",
+   "2": "Aumenta el tamaño pero no entrega los metadatos de deduplicación, ruta ni versión.",
+   "3": "Sin metadatos en el sobre, cada consumidor debe inferirlos del contenido, de forma frágil."
+  }
+ },
+ {
+  "id": "A04-071",
+  "area": "A04",
+  "subarea": "HTTP",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué usos de códigos de estado HTTP son apropiados? Seleccione todos.",
+  "codigo": "",
+  "alternativas": [
+   "202 cuando la petición fue aceptada y se procesará de forma asíncrona",
+   "404 para indicar que un usuario autenticado no tiene permiso sobre un recurso existente",
+   "422 cuando el JSON es válido pero incumple una regla de negocio",
+   "304 Not Modified ante una petición condicional cuando el recurso no cambió",
+   "200 con un cuerpo que describe el error cuando falla una validación"
+  ],
+  "correctas": [
+   0,
+   2,
+   3
+  ],
+  "explicacion": "El código debe reflejar el resultado, no solo el cuerpo.",
+  "justificacion": "304, 422 y 202 expresan respectivamente petición condicional, error semántico y aceptación diferida.",
+  "fuente": "rfc9110",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "http",
+   "codigos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "El código adecuado es 403; 404 puede usarse solo como decisión explícita para ocultar existencia.",
+   "4": "Oculta el fallo a clientes, cachés y herramientas que se basan en el código."
+  }
+ },
+ {
+  "id": "A04-072",
+  "area": "A04",
+  "subarea": "Versionamiento",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Agregar un nuevo valor al conjunto de valores posibles (enum) de un campo de respuesta es siempre un cambio compatible.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Puede romper a los clientes con lógica exhaustiva.",
+  "justificacion": "Los consumidores que validan estrictamente o que usan un switch sin rama por defecto fallan ante un valor desconocido.",
+  "fuente": "openapi",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "versionamiento",
+   "enum"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Falso)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Señala que el cambio puede romper a clientes estrictos",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A04-073",
+  "area": "A04",
+  "subarea": "Mensajería",
+  "competencia": "C03",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "El patrón claim check permite enviar por el broker una referencia a una carga que reside en almacenamiento externo.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Se evita transportar cargas grandes por el broker.",
+  "justificacion": "La referencia viaja en el mensaje y el consumidor obtiene la carga del almacenamiento, con control de acceso y vencimiento.",
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "mensajeria",
+   "patrones"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Verdadero)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Explica que se envía una referencia y se almacena la carga aparte",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A04-074",
+  "area": "A04",
+  "subarea": "Versionamiento",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Una API institucional será consumida por 40 sistemas de distintas unidades. Diseñe la política de versionamiento y retiro: qué se considera cambio incompatible, cómo se comunica, qué plazos y qué métricas se usan para decidir el apagado de una versión.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa la gestión del ciclo de vida de una API con muchos consumidores.",
+  "justificacion": "Un retiro ordenado depende de la visibilidad del uso real y de plazos acordados.",
+  "fuente": "openapi",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "versionamiento",
+   "gobierno",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Incompatible: eliminar o renombrar campos, cambiar tipos o semántica, endurecer validaciones, agregar un campo obligatorio en las peticiones. Compatible: agregar campos y operaciones opcionales. Política: versión mayor en la ruta, soporte simultáneo de la actual y la anterior, aviso de deprecación con 6 meses de anticipación mediante encabezados, el portal y un contacto por consumidor. Se publica una guía de migración y un entorno de pruebas. Métricas: tráfico por versión y por consumidor, errores y consumidores que aún usan la versión antigua. El apagado ocurre cuando el tráfico baja de un umbral acordado y los consumidores restantes tienen un plan; antes se retorna una advertencia y, tras la fecha, un error explícito.",
+  "rubrica": [
+   {
+    "criterio": "Define con claridad qué es cambio compatible e incompatible",
+    "puntos": 2
+   },
+   {
+    "criterio": "Establece comunicación, plazos y soporte de versiones coexistentes",
+    "puntos": 2
+   },
+   {
+    "criterio": "Usa métricas de uso por consumidor para decidir el retiro",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A04-075",
+  "area": "A04",
+  "subarea": "Esquemas de eventos",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Diseñe el contrato del evento «LevantamientoCerrado» publicado en un tópico con reproceso: sobre y cuerpo, clave de partición, política de compatibilidad, qué hacer ante un cambio incompatible y cómo se documenta.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa el diseño de un contrato de eventos que soporta evolución y reproceso.",
+  "justificacion": "Un contrato de eventos estable requiere clave, compatibilidad y registro versionado.",
+  "fuente": "kafka",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "eventos",
+   "contratos",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Sobre: id, tipo, versión de esquema, tiempo de emisión, origen y correlación. Cuerpo: id del levantamiento, estado final, fecha de cierre y totales; solo datos que necesita más de un consumidor. Clave: id del levantamiento, para preservar el orden de los eventos de una misma entidad. Compatibilidad: hacia atrás como mínimo, con campos nuevos opcionales y sin reutilizar nombres. Ante un cambio incompatible: nueva versión mayor del evento y publicación en paralelo en un tópico nuevo durante un periodo de transición, con retiro del antiguo cuando los consumidores migren. Documentación: esquema versionado en un registro, descripción de campos, ejemplos y responsables, con pruebas de contrato en integración continua.",
+  "rubrica": [
+   {
+    "criterio": "Define sobre, cuerpo y clave de partición justificada",
+    "puntos": 2
+   },
+   {
+    "criterio": "Fija política de compatibilidad y tratamiento de cambios incompatibles",
+    "puntos": 2
+   },
+   {
+    "criterio": "Incluye documentación versionada y verificación automatizada",
+    "puntos": 2
+   }
+  ]
  }
 ]

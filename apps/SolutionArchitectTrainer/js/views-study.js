@@ -34,7 +34,7 @@ export async function dashboard() {
   render(`${act ? '<div class="card warn">Tienes una evaluación en curso. <a href="#/examen">Continuar</a></div>' : ''}
     <div class="card"><h2>${esc(prof.cargo)} · ${esc(prof.institucion)}</h2>
     <p class="muted">Convocatoria ${esc(prof.convocatoria)} · ${esc(prof.modalidad)} · ${prof.duracionMinutos} minutos · ${prof.vacantes} vacantes publicadas · perfil ${esc(prof.id)} v${esc(prof.version)}</p>
-    <div class="row"><a class="btn primary" href="#/plan/120">Preparación urgente (2 h)</a><a class="btn" href="#/diagnostico">Diagnóstico</a><a class="btn" href="#/simulador">Simulacro de 120 min</a></div></div>
+    <div class="row"><a class="btn primary" href="#/plan/120">Preparación urgente (2 h)</a><a class="btn" href="#/lecciones">Lecciones (${Object.values(store.get('lecciones', {})).filter(Boolean).length}/${idx.counts.lecciones})</a><a class="btn" href="#/tarjetas">Tarjetas</a><a class="btn" href="#/diagnostico">Diagnóstico</a><a class="btn" href="#/simulador">Simulacro de 120 min</a></div></div>
     <div class="grid">
       <div class="card"><h3>Preparación estimada</h3><p style="font-size:2rem;margin:0">${E.readiness(rows).toFixed(0)} %</p>${bar(E.readiness(rows))}<p class="muted">Indicador de estudio; no es una probabilidad de selección.</p></div>
       <div class="card"><h3>Progreso</h3><p>${seen.size} de ${idx.counts.preguntas} preguntas estudiadas<br>${idx.counts.preguntas - seen.size} sin estudiar<br>${results.length} evaluaciones completadas<br>${sims.length} de 120 minutos${sims.length ? ` (último: ${sims.at(-1).percent.toFixed(0)} %)` : ''}</p></div>

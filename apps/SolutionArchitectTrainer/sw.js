@@ -1,7 +1,7 @@
 // Red primero con respaldo en caché: nunca deja contenido obsoleto cuando hay servidor.
-const CACHE = 'sat-0.1.0';
+const CACHE = 'sat-0.2.0';
 const SHELL = ['./', 'index.html', 'assets/styles.css', 'js/app.js', 'js/engine.js', 'js/store.js', 'js/data.js', 'js/diagram.js', 'js/ui.js',
-  'js/exam.js', 'js/views-study.js', 'js/views-content.js', 'js/views-lab.js', 'data/index.json'];
+  'js/exam.js', 'js/views-learn.js', 'manifest.webmanifest', 'js/views-study.js', 'js/views-content.js', 'js/views-lab.js', 'data/index.json'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -25,7 +25,8 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const response = await fetch(event.request);
+      // Revalida siempre con el servidor: evita mezclar versiones por la caché HTTP.
+      const response = await fetch(new Request(event.request, { cache: 'no-cache' }));
       if (response.ok) cache.put(event.request, response.clone());
       return response;
     } catch (error) {

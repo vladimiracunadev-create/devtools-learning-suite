@@ -105,3 +105,25 @@ Cada carpeta: `README.md` (objetivo, pasos, resultado esperado; debe pasar markd
 `starter.py` comentado con los TODO, `solution.py` y `test.py`. Solo biblioteca estándar de Python 3.
 `test.py` prueba `solution.py` por defecto y `starter.py` con el argumento `--starter`, termina con código
 distinto de cero si falla y no deja archivos ni procesos. Sin red externa, datos sintéticos.
+
+## Lecciones: `data/lessons/Axx.json`
+
+Material de estudio explicativo (no un glosario). Arreglo de lecciones por área:
+
+```json
+{"id":"LEC-A01-1","area":"A01","titulo":"...","minutos":25,"competencia":"C01",
+ "objetivo":"qué sabrá hacer quien termine","prerrequisitos":["..."],
+ "secciones":[{"titulo":"...","parrafos":["..."],"puntos":["..."],
+   "tabla":{"cabeceras":["A","B"],"filas":[["..",".."]]},"codigo":"opcional","diagrama":{}}],
+ "claves":["5 a 8 ideas que hay que recordar"],"trampas":["errores y confusiones típicas"],
+ "enExamen":["cómo suele preguntarse y cómo responder"],
+ "autoevaluacion":[{"p":"pregunta breve","r":"respuesta modelo"}],
+ "etiquetas":["etiquetas de preguntas del banco para practicar"],"fuentes":["ids de sources.json"],
+ "version":"1.0","revisado":"2026-12-21"}
+```
+
+- Entre 600 y 1000 palabras por lección, en español, con ejemplos concretos y cifras cuando ayuden.
+- Cada sección con contenido propio (explicación, cuándo usarlo y cuándo no, ejemplo, comparación).
+- `autoevaluacion`: 4 a 6 pares pregunta y respuesta que se puedan responder de memoria.
+- `diagrama` (formato de Diagramas) en al menos una sección de cada lección cuando aporte.
+- Sin afirmaciones normativas o de versiones que no estén en `data/verificacion.json` o `sources.json`.

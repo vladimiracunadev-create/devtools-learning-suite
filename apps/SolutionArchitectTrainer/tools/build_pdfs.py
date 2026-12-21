@@ -3,7 +3,7 @@ from common import APP, group, load
 from pdf import Document
 
 OUT = APP / "docs" / "pdf"
-NOTE = ("Material de entrenamiento original (versión 0.1.0, revisado 2026-12-21). No es un examen oficial "
+NOTE = ("Material de entrenamiento original (versión 0.2.0, revisado 2026-12-21). No es un examen oficial "
         "ni está afiliado al Instituto Nacional de Estadísticas de Chile.")
 profile = load("profile.json")
 AREAS = profile["areas"]
@@ -248,6 +248,38 @@ def diagrams():
     save(d, "GUIA-DIAGRAMAS-ARQUITECTURA")
 
 
+def lesson_book():
+    lessons = group("lessons")
+    d = Document("Lecciones de estudio", f"{len(lessons)} lecciones con ideas clave, trampas y autoevaluación. {NOTE}")
+    names = {"M00": "Método para rendir la prueba", **AREAS}
+    for area, name in names.items():
+        own = [x for x in lessons if x["area"] == area]
+        if not own:
+            continue
+        d.heading(name)
+        for les in own:
+            d.heading(les["titulo"], 2)
+            d.p(f"{les['minutos']} min. {les['objetivo']}", 9, "F2")
+            for s in les["secciones"]:
+                d.p(s["titulo"], 10, "F2", after=1)
+                for text in s.get("parrafos", []):
+                    d.p(text)
+                d.bullets(s.get("puntos"))
+                if s.get("tabla"):
+                    t = s["tabla"]
+                    d.code("\n".join(" | ".join(r) for r in [t["cabeceras"], *t["filas"]]))
+                if s.get("codigo"):
+                    d.code(s["codigo"])
+                if s.get("diagrama"):
+                    d.diagram(s["diagrama"])
+            d.field("Ideas clave", les["claves"])
+            d.field("Trampas frecuentes", les["trampas"])
+            d.field("Cómo se pregunta", les["enExamen"])
+            d.field("Autoevaluación", [f"{q['p']} -> {q['r']}" for q in les["autoevaluacion"]])
+    bibliography(d)
+    save(d, "LECCIONES-DE-ESTUDIO")
+
+
 def summary():
     d = Document("Resumen de estudio intensivo", NOTE)
     matrix(d)
@@ -276,5 +308,5 @@ def summary():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for build in (syllabus, guide, glossary, model, bank, simulations, case_book, diagrams, summary):
+    for build in (syllabus, lesson_book, guide, glossary, model, bank, simulations, case_book, diagrams, summary):
         build()

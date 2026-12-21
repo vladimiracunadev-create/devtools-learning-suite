@@ -1,0 +1,594 @@
+[
+ {
+  "id": "LEC-M00-1",
+  "area": "M00",
+  "titulo": "Gestión de 120 minutos y preguntas de selección",
+  "minutos": 25,
+  "competencia": "C01",
+  "objetivo": "Repartir 120 minutos de una prueba de arquitectura y atacar preguntas de selección con un método reproducible.",
+  "prerrequisitos": [
+   "Haber revisado los temas del temario"
+  ],
+  "secciones": [
+   {
+    "titulo": "Repartir el tiempo",
+    "parrafos": [
+     "En una prueba de 120 minutos, lo habitual es combinar preguntas de selección y problemas de desarrollo. Sin plan, se gasta el tiempo en las primeras preguntas difíciles y se llega apurado a las abiertas, que suelen valer más. Una distribución razonable: 5 minutos de lectura global y marca de dificultad; 50 minutos para las de selección; 50 minutos para casos o preguntas abiertas; 10 minutos de revisión; y 5 minutos de reserva. Ajuste la proporción según el peso de cada parte: si las abiertas valen el 60 % del puntaje, no les dé menos del 55 % del tiempo.",
+     "El principio es el ritmo por punto: divida el tiempo útil por el puntaje total. Con 100 puntos y 110 minutos útiles, cada punto cuesta cerca de 1,1 minutos. Una pregunta de 2 puntos merece unos 2 minutos; si va por 4, avance y vuelva."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Bloque",
+      "Minutos",
+      "Objetivo"
+     ],
+     "filas": [
+      [
+       "Lectura global",
+       "5",
+       "Ver estructura, pesos y detectar fáciles"
+      ],
+      [
+       "Selección",
+       "50",
+       "Resolver con método y marcar dudas"
+      ],
+      [
+       "Casos y abiertas",
+       "50",
+       "Estructurar y justificar"
+      ],
+      [
+       "Revisión",
+       "10",
+       "Dudas marcadas y lectura de enunciados"
+      ],
+      [
+       "Reserva",
+       "5",
+       "Imprevistos y formato"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Método para preguntas de selección",
+    "parrafos": [
+     "Primero, lea el enunciado y cubra las alternativas: formule su propia respuesta. Segundo, subraye las palabras que cambian el sentido: 'excepto', 'principal', 'primero', 'mejor', 'siempre'. Tercero, lea las alternativas y descarte las claramente incorrectas con una razón, no con una corazonada. Cuarto, entre las que quedan, compare con las condiciones del enunciado (tamaño, plazo, restricciones). Quinto, decida, marque y siga. Si en 90 segundos no hay decisión, marque y vuelva.",
+     "En preguntas de selección múltiple, evalúe cada alternativa de manera independiente como verdadera o falsa; no busque un patrón. En verdadero o falso con justificación, la justificación debe ser verificable: explique la condición que hace verdadera o falsa la afirmación."
+    ],
+    "diagrama": {
+     "titulo": "Flujo de decisión",
+     "nodos": [
+      {
+       "id": "leer",
+       "label": "Leer sin alternativas",
+       "tipo": "proceso",
+       "col": 0,
+       "fila": 0
+      },
+      {
+       "id": "pred",
+       "label": "Formular respuesta",
+       "tipo": "proceso",
+       "col": 1,
+       "fila": 0
+      },
+      {
+       "id": "desc",
+       "label": "Descartar con razon",
+       "tipo": "proceso",
+       "col": 2,
+       "fila": 0
+      },
+      {
+       "id": "comp",
+       "label": "Comparar con contexto",
+       "tipo": "proceso",
+       "col": 3,
+       "fila": 0
+      },
+      {
+       "id": "marc",
+       "label": "Decidir o marcar",
+       "tipo": "proceso",
+       "col": 4,
+       "fila": 0
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "leer",
+       "a": "pred",
+       "label": "tu idea"
+      },
+      {
+       "de": "pred",
+       "a": "desc",
+       "label": "contrasta"
+      },
+      {
+       "de": "desc",
+       "a": "comp",
+       "label": "quedan 2"
+      },
+      {
+       "de": "comp",
+       "a": "marc",
+       "label": "90 segundos"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Trampas y estrategia de dudas",
+    "parrafos": [
+     "Las alternativas incorrectas suelen caer en cuatro tipos: verdadera pero no responde la pregunta, absoluta ('siempre', 'nunca'), técnicamente cierta en otro contexto y mezcla de conceptos vecinos (por ejemplo, confundir RTO con RPO). Aprenda a nombrar el tipo de trampa; hace más rápido el descarte. Sin penalización por error, responda todo; si existe, conteste solo cuando pueda eliminar al menos una alternativa.",
+     "Para las dudas, use tres marcas: segura, probable y adivinada. Al revisar, dedique el tiempo a las probables, pues son las que más se benefician de una segunda lectura. Evite cambiar respuestas sin un motivo concreto: los cambios por nerviosismo suelen empeorar el resultado."
+    ],
+    "puntos": [
+     "Practique con temporizador al menos tres veces antes de la prueba.",
+     "Lleve un registro de errores por tipo, no solo por tema.",
+     "Duerma y llegue con margen: el cansancio cuesta más que un repaso nocturno."
+    ]
+   },
+   {
+    "titulo": "Ejemplo trabajado",
+    "parrafos": [
+     "Enunciado: una oficina con un equipo de seis personas y una carga estable debe lanzar un sistema interno de gestión de solicitudes en tres meses. ¿Qué estilo es más adecuado? Su respuesta previa: monolito modular. Alternativas: microservicios por entidad (exige operación que el equipo no tiene), arquitectura dirigida por eventos con broker y CQRS completo (excesiva para carga estable), monolito modular con base única (coincide) y funciones serverless por endpoint (posible, pero fragmenta el dominio). Se elige la tercera, y la razón de descarte de cada otra queda registrada. Tiempo gastado: unos 90 segundos."
+    ]
+   },
+   {
+    "titulo": "Simulacro semanal",
+    "parrafos": [
+     "Una vez por semana, resuelva un bloque de 30 minutos con temporizador: 15 preguntas de selección en 20 minutos y una pregunta abierta en 10. Al terminar, no se limite a ver el puntaje; clasifique cada error como de conocimiento, de lectura, de tiempo o de nervios. Si predominan los de lectura, practique el subrayado de palabras clave; si son de tiempo, reduzca el umbral de marcado a 60 segundos. Este registro convierte la práctica en mejora medible."
+    ]
+   }
+  ],
+  "claves": [
+   "Planifique el tiempo por pesos antes de empezar.",
+   "Calcule minutos por punto.",
+   "Formule su respuesta antes de ver las alternativas.",
+   "Subraye las palabras que invierten el sentido.",
+   "Descarte con razón, no con corazonada.",
+   "Marque y avance a los 90 segundos.",
+   "Revise primero las respuestas probables."
+  ],
+  "trampas": [
+   "Gastar el tiempo en una pregunta de pocos puntos.",
+   "Dejar las abiertas para el final sin tiempo.",
+   "Cambiar respuestas por nerviosismo.",
+   "Leer solo las alternativas y no el enunciado."
+  ],
+  "enExamen": [
+   "Si el enunciado da contexto, la respuesta correcta es la que lo respeta. Busque el dato decisivo: tamaño del equipo, plazo, volumen.",
+   "Las abiertas valoran estructura: reserve tiempo para escribir ordenado."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Cómo se calcula el ritmo por punto?",
+    "r": "Tiempo útil dividido por el puntaje total."
+   },
+   {
+    "p": "¿Qué hacer si en 90 segundos no hay decisión?",
+    "r": "Marcar la pregunta y volver al final."
+   },
+   {
+    "p": "¿Qué palabras invierten el sentido?",
+    "r": "Excepto y no invierten el sentido; principal, primero, mejor, siempre y nunca lo acotan."
+   },
+   {
+    "p": "¿Qué se revisa primero al final?",
+    "r": "Las respuestas marcadas como probables."
+   },
+   {
+    "p": "¿Por qué formular la respuesta antes de leer alternativas?",
+    "r": "Evita ser influido por distractores."
+   }
+  ],
+  "etiquetas": [
+   "metodo",
+   "tiempo",
+   "seleccion"
+  ],
+  "fuentes": [
+   "convocatoria"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-M00-2",
+  "area": "M00",
+  "titulo": "Plantilla paso a paso para resolver un caso de diseño",
+  "minutos": 30,
+  "competencia": "C01",
+  "objetivo": "Resolver un caso de diseño con ocho pasos ordenados y producir una respuesta breve, defendible y evaluable.",
+  "prerrequisitos": [
+   "Lección de gestión de tiempo",
+   "Estilos arquitectónicos"
+  ],
+  "secciones": [
+   {
+    "titulo": "Por qué una plantilla",
+    "parrafos": [
+     "Un caso de diseño se evalúa por estructura, razonamiento y reconocimiento de compromisos, no por la tecnología que se nombre. Una plantilla evita el error más caro: saltar a la solución sin entender el problema. También permite escribir rápido y que quien corrige encuentre cada criterio en el lugar esperado. Con 25 a 40 minutos por caso, cada paso recibe entre 2 y 5 minutos.",
+     "Los ocho pasos son: contexto, requisitos, restricciones, vistas, decisiones con compromisos, riesgos, plan y justificación. En ese orden, porque cada uno alimenta el siguiente."
+    ]
+   },
+   {
+    "titulo": "Los ocho pasos",
+    "parrafos": [
+     "1. Contexto: en dos líneas, quién es la organización, qué problema tiene y quién usa la solución. 2. Requisitos: funcionales (qué hace) y no funcionales con métrica (disponibilidad, tiempo de respuesta, seguridad). 3. Restricciones: equipo, plazo, presupuesto, normativa, tecnología existente; las restricciones eliminan opciones. 4. Vistas: un diagrama de contexto y uno de contenedores, con rótulos; basta una página. 5. Decisiones: cada una con alternativa elegida, alternativas descartadas y el compromiso aceptado. 6. Riesgos: los tres principales, con mitigación. 7. Plan: fases con entregables y criterio de salida, partiendo por lo que reduce más riesgo. 8. Justificación: dos o tres líneas que unan decisiones con requisitos y restricciones.",
+     "Si el tiempo se acaba, sacrifique detalle de vistas antes que decisiones y riesgos: son lo que más se evalúa."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Paso",
+      "Pregunta guía",
+      "Producto"
+     ],
+     "filas": [
+      [
+       "Contexto",
+       "¿Quién, qué problema?",
+       "Dos líneas"
+      ],
+      [
+       "Requisitos",
+       "¿Qué debe cumplir y cuánto?",
+       "Lista con métricas"
+      ],
+      [
+       "Restricciones",
+       "¿Qué limita las opciones?",
+       "Lista corta"
+      ],
+      [
+       "Vistas",
+       "¿Cómo se ve?",
+       "Diagramas rotulados"
+      ],
+      [
+       "Decisiones",
+       "¿Qué elijo y qué cedo?",
+       "Tabla de compromisos"
+      ],
+      [
+       "Riesgos",
+       "¿Qué puede fallar?",
+       "Tres con mitigación"
+      ],
+      [
+       "Plan",
+       "¿En qué orden?",
+       "Fases y criterios"
+      ],
+      [
+       "Justificación",
+       "¿Por qué esto?",
+       "Cierre breve"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Ejemplo completo y breve",
+    "parrafos": [
+     "El siguiente borrador muestra el nivel de detalle esperado. Cabe en media página y se escribe en unos 25 minutos."
+    ],
+    "codigo": "CONTEXTO: Servicio estadístico hipotético, 120 analistas, 3 encuestas anuales.\nPROBLEMA: Consolidar la captura de datos de terreno (hoy 3 aplicaciones).\nREQUISITOS: funcionar sin conexión, 95 % de consultas < 1 s, secreto estadístico.\nRESTRICCIONES: equipo de 8, 6 meses, sin nube nueva.\nVISTAS: contexto (usuarios y sistemas), contenedores (app, API, BD, cola).\nDECISIONES: monolito modular + cola (descartado: microservicios, por operación).\nRIESGOS: sincronización offline; mitigación: pruebas de conflictos.\nPLAN: fase 1 captura, fase 2 consolidación, fase 3 retiro.\nJUSTIFICACIÓN: menor costo operativo con el equipo disponible."
+   },
+   {
+    "titulo": "Cómo se lee el ejemplo",
+    "parrafos": [
+     "Observe que los requisitos tienen métrica, las restricciones explican por qué se descartó una opción y la decisión nombra la alternativa rechazada. El riesgo no es genérico: se refiere al problema de conflictos de sincronización propio de la captura sin conexión y trae una mitigación comprobable. El plan empieza por la captura, que es lo que reduce más incertidumbre, y termina retirando las aplicaciones antiguas, para no pagar doble.",
+     "Un diagrama de contenedores acompañaría este texto con cuatro cajas: la aplicación móvil, la API, la base de datos y la cola. Si el caso pide cifras, calcule: con 120 analistas y 5 pasadas de captura por día, son 600 sincronizaciones diarias; no necesita un clúster."
+    ],
+    "diagrama": {
+     "titulo": "Contenedores del ejemplo",
+     "nodos": [
+      {
+       "id": "app",
+       "label": "App de terreno",
+       "tipo": "cliente",
+       "col": 0,
+       "fila": 0
+      },
+      {
+       "id": "api",
+       "label": "Monolito modular",
+       "tipo": "servicio",
+       "col": 1,
+       "fila": 0
+      },
+      {
+       "id": "bd",
+       "label": "Base de datos",
+       "tipo": "datos",
+       "col": 2,
+       "fila": 0
+      },
+      {
+       "id": "cola",
+       "label": "Cola de consolidacion",
+       "tipo": "mensajeria",
+       "col": 1,
+       "fila": 2
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "app",
+       "a": "api",
+       "label": "sincroniza"
+      },
+      {
+       "de": "api",
+       "a": "bd",
+       "label": "SQL"
+      },
+      {
+       "de": "api",
+       "a": "cola",
+       "label": "encola"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Errores a evitar",
+    "parrafos": [
+     "Nombrar productos sin vincularlos a un requisito. Omitir las alternativas descartadas. Escribir riesgos genéricos como 'falta de presupuesto' sin mitigación. No cerrar con justificación. Diseñar para una escala que el caso no justifica. Y no declarar supuestos: cuando el enunciado no da un dato, escriba el supuesto en voz alta, por ejemplo 'supongo que la carga es estable'; así el corrector evalúa su razonamiento y no su suerte."
+    ]
+   }
+  ],
+  "claves": [
+   "Ocho pasos: contexto, requisitos, restricciones, vistas, decisiones, riesgos, plan, justificación.",
+   "Cada requisito no funcional lleva una métrica.",
+   "Las restricciones eliminan opciones.",
+   "Cada decisión nombra lo descartado y el compromiso.",
+   "Tres riesgos principales con mitigación.",
+   "El plan parte por lo que reduce más riesgo.",
+   "Declare supuestos explícitos."
+  ],
+  "trampas": [
+   "Saltar a la solución sin entender el problema.",
+   "Elegir tecnología sin justificar.",
+   "Riesgos genéricos sin mitigación.",
+   "Diseñar a una escala que el caso no pide."
+  ],
+  "enExamen": [
+   "Los correctores buscan cada criterio de la rúbrica en su respuesta: use encabezados que coincidan con los pasos.",
+   "Si falta tiempo, conserve decisiones, riesgos y justificación."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Cuáles son los ocho pasos?",
+    "r": "Contexto, requisitos, restricciones, vistas, decisiones, riesgos, plan y justificación."
+   },
+   {
+    "p": "¿Qué lleva cada decisión?",
+    "r": "Alternativa elegida, descartadas y compromiso aceptado."
+   },
+   {
+    "p": "¿Cuántos riesgos conviene presentar?",
+    "r": "Los tres principales, con mitigación."
+   },
+   {
+    "p": "¿Por qué declarar supuestos?",
+    "r": "Para que se evalúe el razonamiento ante datos faltantes."
+   },
+   {
+    "p": "¿Con qué parte del plan se empieza?",
+    "r": "Con la que reduce más riesgo."
+   }
+  ],
+  "etiquetas": [
+   "caso",
+   "diseno",
+   "plantilla"
+  ],
+  "fuentes": [
+   "togaf",
+   "c4"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-M00-3",
+  "area": "M00",
+  "titulo": "Redactar un ADR y defender una decisión en entrevista",
+  "minutos": 25,
+  "competencia": "C01",
+  "objetivo": "Escribir un ADR claro y defender oralmente una decisión de arquitectura con estructura, evidencias y manejo de objeciones.",
+  "prerrequisitos": [
+   "Gobierno de arquitectura",
+   "Plantilla de casos"
+  ],
+  "secciones": [
+   {
+    "titulo": "Anatomía de un ADR",
+    "parrafos": [
+     "Un ADR es un documento breve, de una página, que registra una decisión significativa. Sus partes son: título numerado y fecha; estado (propuesta, aceptada, reemplazada); contexto (fuerzas en juego: requisitos, restricciones, supuestos); opciones consideradas (al menos dos, con pros y contras); decisión (frase afirmativa: 'Usaremos...'); y consecuencias (positivas, negativas y qué se reevaluará). Una buena regla: si el ADR no menciona una consecuencia negativa, no está completo.",
+     "Se escribe cuando la decisión es costosa de revertir, afecta a varios equipos o sorprenderá a alguien en el futuro. No se escribe para cada detalle: el exceso de ADR los vuelve ruido."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Sección",
+      "Contenido",
+      "Señal de calidad"
+     ],
+     "filas": [
+      [
+       "Contexto",
+       "Fuerzas y restricciones",
+       "Datos y cifras verificables"
+      ],
+      [
+       "Opciones",
+       "Alternativas y compromisos",
+       "Al menos dos reales"
+      ],
+      [
+       "Decisión",
+       "Frase afirmativa",
+       "Sin ambigüedad"
+      ],
+      [
+       "Consecuencias",
+       "Positivas, negativas y revisión",
+       "Incluye costo y disparador de revisión"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Ejemplo de ADR breve",
+    "parrafos": [
+     "El siguiente ejemplo, hipotético, muestra el tamaño adecuado."
+    ],
+    "codigo": "ADR-007: Cola de mensajes para consolidación  | Estado: aceptada\nCONTEXTO: la consolidación tarda 20 min y bloquea la captura en horario punta.\nOPCIONES: (a) llamada síncrona: simple, bloquea; (b) cola asíncrona: desacopla,\nagrega operación; (c) proceso nocturno: simple, datos con 24 h de retraso.\nDECISIÓN: usaremos una cola administrada con un consumidor idempotente.\nCONSECUENCIAS: (+) captura sin bloqueo; (-) consistencia eventual de 5 min;\n(-) se debe monitorear la cola. Se revisa si el volumen supera 10x."
+   },
+   {
+    "titulo": "Defender la decisión oralmente",
+    "parrafos": [
+     "En una entrevista, la respuesta tiene el mismo esqueleto que el ADR, dicha en dos minutos: contexto en una frase, opciones en una frase cada una, decisión con la razón principal, compromiso aceptado y condición de revisión. Ejemplo: 'Dado que la consolidación bloqueaba la captura, comparé llamada síncrona, cola y proceso nocturno. Elegí la cola porque desacopla sin retrasar los datos un día. Acepto consistencia eventual de cinco minutos y la operación de un componente; si el volumen crece diez veces, lo reevaluaría.'",
+     "La estructura transmite madurez: muestra que hubo alternativas, que se conocen los costos y que se sabe cuándo la decisión deja de ser válida."
+    ],
+    "diagrama": {
+     "titulo": "Estructura de la defensa",
+     "nodos": [
+      {
+       "id": "ctx",
+       "label": "Contexto",
+       "tipo": "proceso",
+       "col": 0,
+       "fila": 0
+      },
+      {
+       "id": "opc",
+       "label": "Opciones",
+       "tipo": "proceso",
+       "col": 1,
+       "fila": 0
+      },
+      {
+       "id": "dec",
+       "label": "Decision y razon",
+       "tipo": "proceso",
+       "col": 2,
+       "fila": 0
+      },
+      {
+       "id": "comp",
+       "label": "Compromiso",
+       "tipo": "proceso",
+       "col": 3,
+       "fila": 0
+      },
+      {
+       "id": "rev",
+       "label": "Cuando revisar",
+       "tipo": "proceso",
+       "col": 4,
+       "fila": 0
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "ctx",
+       "a": "opc",
+       "label": "alternativas"
+      },
+      {
+       "de": "opc",
+       "a": "dec",
+       "label": "criterio"
+      },
+      {
+       "de": "dec",
+       "a": "comp",
+       "label": "costo"
+      },
+      {
+       "de": "comp",
+       "a": "rev",
+       "label": "disparador"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Manejo de objeciones y repreguntas",
+    "parrafos": [
+     "Ante una objeción, no defienda por reflejo: reconozca el punto, pregunte qué condición cambiaría, y responda con datos. Si la objeción es válida, diga 'tiene razón, en ese escenario cambiaría porque...'. Cambiar de opinión con un argumento es señal de criterio, no de debilidad. Si no sabe algo, declare lo que sabe, lo que supone y cómo lo verificaría.",
+     "Repreguntas frecuentes: ¿qué pasa si el volumen se multiplica por diez?, ¿cómo lo probó?, ¿qué haría si el presupuesto se reduce a la mitad?, ¿quién opera esto? Prepare una respuesta de una o dos frases para cada una, apoyada en cifras de su ejemplo. Evite jerga sin explicar y evite criticar a quien tomó decisiones anteriores: describa el contexto en que fueron razonables."
+    ],
+    "puntos": [
+     "Practique en voz alta y con cronómetro.",
+     "Prepare tres decisiones propias con su ADR.",
+     "Cierre cada respuesta con el compromiso y la condición de revisión."
+    ]
+   },
+   {
+    "titulo": "Ensayo de una entrevista de cinco minutos",
+    "parrafos": [
+     "Ensaye con un guion de tres bloques. Primero, presente en 30 segundos un proyecto propio con cifras. Segundo, explique en dos minutos una decisión con la estructura ya vista. Tercero, responda en dos minutos dos repreguntas. Grabe el audio y revise tres cosas: si nombró las alternativas descartadas, si declaró el costo aceptado y si evitó muletillas. Repita hasta que la defensa suene natural y no memorizada; una respuesta que se adapta a la pregunta convence más que un discurso fijo."
+    ]
+   }
+  ],
+  "claves": [
+   "ADR: contexto, opciones, decisión, consecuencias y estado.",
+   "Todo ADR cita al menos una consecuencia negativa.",
+   "Se escribe para decisiones costosas de revertir.",
+   "Defensa oral: contexto, opciones, decisión, compromiso, revisión.",
+   "Reconocer objeciones válidas es señal de criterio.",
+   "Responder con cifras, no con adjetivos.",
+   "Declarar supuestos cuando falta información."
+  ],
+  "trampas": [
+   "ADR sin alternativas reales.",
+   "Defender por reflejo ante una objeción.",
+   "Respuesta larga sin estructura.",
+   "Criticar decisiones anteriores en lugar de explicar su contexto."
+  ],
+  "enExamen": [
+   "Si piden redactar un ADR, respete todas las partes (título y estado, contexto, opciones, decisión, consecuencias) y sea breve.",
+   "En entrevista, termine con la condición bajo la cual cambiaría la decisión."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué partes tiene un ADR?",
+    "r": "Título, estado, contexto, opciones, decisión y consecuencias."
+   },
+   {
+    "p": "¿Por qué debe incluir consecuencias negativas?",
+    "r": "Muestra que se conocen los compromisos."
+   },
+   {
+    "p": "¿Cómo estructurar la defensa oral?",
+    "r": "Contexto, opciones, decisión y razón, compromiso y revisión."
+   },
+   {
+    "p": "¿Qué hacer ante una objeción válida?",
+    "r": "Reconocerla y explicar qué cambiaría."
+   },
+   {
+    "p": "¿Cuándo escribir un ADR?",
+    "r": "Si la decisión es costosa de revertir o afecta a varios equipos."
+   }
+  ],
+  "etiquetas": [
+   "adr",
+   "entrevista",
+   "decision"
+  ],
+  "fuentes": [
+   "togaf"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ }
+]

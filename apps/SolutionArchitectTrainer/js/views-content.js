@@ -134,9 +134,6 @@ export async function interviews() {
   };
 }
 
-const LAB_GROUPS = { sql: /sql|consulta|transacc|concurr|integridad|etl|dato|cdc|anonim|backup|recuper|capacidad/i,
-  integracion: /rest|soap|asíncron|idempot|outbox|circuit|integra|sincron|pwa|api/i,
-  devops: /docker|kubernetes|ci\/cd|observab/i };
 
 export async function labs(arg) {
   const all = await data.json('data/labs.json');
@@ -157,11 +154,11 @@ export async function labs(arg) {
     });
     return;
   }
-  const names = { '': 'Todos', sql: 'SQL y datos', integracion: 'Integración', devops: 'DevOps y Kubernetes' };
-  const group = LAB_GROUPS[arg];
-  const items = group ? all.filter(l => group.test(l.tema + ' ' + l.titulo)) : all;
+  const names = { '': 'Todos', datos: 'SQL y datos', integracion: 'Integración', plataforma: 'DevOps y plataforma' };
+  const group = names[arg] && arg ? arg : '';
+  const items = group ? all.filter(l => l.grupo === group) : all;
   render(`<h2>Laboratorios técnicos</h2><p class="muted">Se ejecutan en tu equipo con Python 3 y datos sintéticos; el navegador no ejecuta comandos.</p>
-    <nav>${Object.entries(names).map(([k, v]) => `<a href="#/laboratorios/${k}"${(group ? arg : '') === k ? ' aria-current="page"' : ''}>${v}</a>`).join('')}</nav>
+    <nav>${Object.entries(names).map(([k, v]) => `<a href="#/laboratorios/${k}"${group === k ? ' aria-current="page"' : ''}>${v} (${k ? all.filter(l => l.grupo === k).length : all.length})</a>`).join('')}</nav>
     <div class="grid">${items.map(l => `<div class="card"><h3><a href="#/laboratorios/${esc(l.id)}">${esc(l.id)} · ${esc(l.titulo)}</a></h3><p class="muted">${esc(l.tema)} · ${l.minutos} min</p><p>${esc(l.objetivo)}</p></div>`).join('')}</div>`);
 }
 
@@ -184,7 +181,7 @@ export async function library() {
   });
 }
 
-const PDFS = ['GUIA-ARQUITECTO-SOLUCIONES-TI', 'TEMARIO-CONVOCATORIA-INE-144441', 'GLOSARIO-ARQUITECTURA-TI', 'MODELO-GSBPM', 'BANCO-PREGUNTAS',
+const PDFS = ['LECCIONES-DE-ESTUDIO', 'GUIA-ARQUITECTO-SOLUCIONES-TI', 'TEMARIO-CONVOCATORIA-INE-144441', 'GLOSARIO-ARQUITECTURA-TI', 'MODELO-GSBPM', 'BANCO-PREGUNTAS',
   'SIMULACIONES-120-MINUTOS', 'SOLUCIONARIO-SIMULACIONES', 'CASOS-PRACTICOS', 'GUIA-DIAGRAMAS-ARQUITECTURA', 'RESUMEN-ESTUDIO-INTENSIVO'];
 
 export async function documents() {

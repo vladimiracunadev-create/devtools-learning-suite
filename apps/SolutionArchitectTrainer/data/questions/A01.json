@@ -2939,5 +2939,942 @@
    "1": "Indica consumo de recursos, no quién depende del servicio.",
    "3": "Puede estar desactualizado y no lista consumidores actuales."
   }
+ },
+ {
+  "id": "A01-081",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Una dirección pide iniciar una transformación del proceso de certificación, pero en entrevistas se observa baja disposición al cambio en tres unidades clave. ¿Qué técnica de la Fase A del ADM debería aplicarse antes de comprometer el alcance del ciclo?",
+  "codigo": "",
+  "alternativas": [
+   "Gap Analysis entre baseline y target de la arquitectura de aplicaciones",
+   "Implementation Factor Assessment and Deduction, para decidir la secuencia de los paquetes de trabajo",
+   "Compliance Assessment, para verificar si los proyectos en curso cumplen la arquitectura aprobada",
+   "Business Transformation Readiness Assessment, que mide la preparación para el cambio"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La Fase A incluye evaluar qué tan preparada está la organización para el cambio antes de fijar el alcance.",
+  "justificacion": "El Business Transformation Readiness Assessment es una técnica de Architecture Vision; sus resultados alimentan el Statement of Architecture Work y el plan de comunicación.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "adm",
+   "vision",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Requiere modelos baseline y target que aún no existen en la Fase A y no evalúa la preparación humana.",
+   "1": "Pertenece a las Fases E y F y supone que el alcance ya está definido.",
+   "2": "Es una actividad de gobierno de la Fase G sobre implementaciones, no mide la disposición al cambio."
+  }
+ },
+ {
+  "id": "A01-082",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Durante la Fase H se recibe una solicitud de cambio: una nueva política obliga a rediseñar el modelo de datos común, dos aplicaciones centrales y el proceso asociado. ¿Cómo debe clasificarse y tratarse según el enfoque de gestión del cambio del ADM?",
+  "codigo": "",
+  "alternativas": [
+   "Como re-arquitectura: justifica un nuevo ciclo del ADM con su Request for Architecture Work",
+   "Como cambio de simplificación: se resuelve con una actualización del Architecture Repository sin nuevo ciclo",
+   "Como excepción de cumplimiento: se emite una dispensación temporal al proyecto afectado y se continúa",
+   "Como cambio incremental: se absorbe en el siguiente paquete de trabajo sin pasar por el Architecture Board"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "No todo cambio reabre el ADM: solo el que altera de fondo la arquitectura objetivo.",
+  "justificacion": "La Fase H distingue cambios de simplificación, incrementales y de re-arquitectura; solo estos últimos justifican un nuevo ciclo completo.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "adm",
+   "cambio",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "La simplificación se refiere a ajustes que pueden gestionarse con el plan vigente; aquí hay impacto estructural en datos, aplicaciones y proceso.",
+   "2": "Una dispensación aplica a un proyecto que no puede cumplir; no sirve para modificar la arquitectura objetivo de la institución.",
+   "3": "El cambio incremental no altera la arquitectura objetivo; este sí lo hace en varios dominios."
+  }
+ },
+ {
+  "id": "A01-083",
+  "area": "A01",
+  "subarea": "Architecture Landscape",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Una unidad necesita una arquitectura detallada del dominio «registros de personas» que cubra varios proyectos en los próximos dos o tres años y que sirva de marco para cada uno. Dentro del Architecture Landscape, ¿qué nivel corresponde?",
+  "codigo": "",
+  "alternativas": [
+   "Capability Architecture, con el detalle de un incremento que se entrega en pocos meses",
+   "Strategic Architecture, con la visión de toda la organización a muy largo plazo",
+   "Solution Architecture, con el diseño técnico de un único sistema que se construirá",
+   "Segment Architecture, con el detalle de un dominio y el marco de varios proyectos"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El Landscape se segmenta por nivel de detalle: estratégico, de segmento y de capacidad.",
+  "justificacion": "La Segment Architecture aporta el detalle de un dominio y pauta las arquitecturas de capacidad de los proyectos que la implementan.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "landscape",
+   "niveles"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Se enfoca en capacidades entregables en el corto plazo, no en el marco de varios proyectos de un dominio.",
+   "1": "Es de alto nivel y largo plazo; no baja al detalle operable de un dominio puntual.",
+   "2": "TOGAF distingue los niveles del Landscape; el diseño de una solución concreta cae bajo uno de ellos y no es un nivel propio."
+  }
+ },
+ {
+  "id": "A01-084",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Los usuarios describen sus necesidades como listas de pantallas, y TI no logra entender el problema de negocio detrás. ¿Qué técnica del ADM ayuda a capturar los requisitos mediante una historia que vincule actores, entorno y resultados esperados?",
+  "codigo": "",
+  "alternativas": [
+   "Architecture Compliance Review, que verifica conformidad de la solución con la especificación",
+   "Stakeholder Map, que clasifica interesados por poder e interés",
+   "Business Scenarios, que describen un problema de negocio con actores, entorno, objetivos y resultados medibles",
+   "Capability-Based Planning, que reparte las capacidades en incrementos de entrega"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Los Business Scenarios traducen necesidades en una historia concreta y medible.",
+  "justificacion": "TOGAF los propone para descubrir y documentar requisitos de negocio con claridad suficiente para derivar la arquitectura.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "adm",
+   "requisitos",
+   "tecnicas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Examina implementaciones ya diseñadas y no sirve para descubrir necesidades de negocio.",
+   "1": "Identifica a quién involucrar y cómo, pero no estructura los requisitos de negocio.",
+   "3": "Ordena capacidades para planificar; no es una técnica para descubrir requisitos mediante historias."
+  }
+ },
+ {
+  "id": "A01-085",
+  "area": "A01",
+  "subarea": "Catálogos, matrices y diagramas",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un arquitecto debe responder qué aplicaciones soportan cada proceso, de modo que un director pueda ver de un vistazo las coberturas y los vacíos. ¿Qué formato de artefacto del Architecture Content Framework es el más apropiado?",
+  "codigo": "",
+  "alternativas": [
+   "Una matriz Aplicación/Proceso, que cruza ambos tipos de elementos",
+   "Un diagrama de despliegue de infraestructura, que dibuja nodos y enlaces físicos",
+   "Un catálogo de aplicaciones, que lista las aplicaciones con sus atributos y responsables",
+   "Una línea base de la arquitectura tecnológica con estándares aprobados"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Catálogo lista, matriz relaciona y diagrama dibuja; la pregunta pide una relación.",
+  "justificacion": "Las matrices del ACF muestran relaciones entre entidades de dos catálogos y permiten detectar huecos y solapamientos.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "artefactos",
+   "matrices"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Describe tecnología, no qué proceso utiliza cada aplicación.",
+   "2": "Un catálogo enumera elementos de un tipo; no expresa relaciones con procesos.",
+   "3": "Es información de la Standards Information Base, no un mapa de cobertura entre aplicaciones y procesos."
+  }
+ },
+ {
+  "id": "A01-086",
+  "area": "A01",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En un modelo ArchiMate 3.2 se debe mostrar que el proceso de negocio «Atender solicitud» contribuye a materializar la capacidad «Gestión de trámites». ¿Qué relación corresponde?",
+  "codigo": "",
+  "alternativas": [
+   "Composición, de la capacidad hacia el proceso, porque lo contiene como parte",
+   "Realización, del proceso hacia la capacidad, porque el comportamiento la materializa",
+   "Asignación, del proceso hacia la capacidad, porque el proceso es el responsable de ejecutarla",
+   "Servicio (serving), de la capacidad hacia el proceso, porque la capacidad lo ofrece"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "En la capa de estrategia, la capacidad se materializa mediante comportamiento y recursos.",
+  "justificacion": "ArchiMate 3.2 permite que elementos centrales de comportamiento y estructura realicen una Capability.",
+  "fuente": "archimate",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "archimate",
+   "estrategia",
+   "relaciones"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Una capacidad no se compone de procesos: estos la realizan, y la composición expresa partes que no existen sin el todo.",
+   "2": "La asignación vincula estructura activa con comportamiento (actor-proceso), no un comportamiento con una capacidad.",
+   "3": "El serving expresa que un servicio es usado por otro elemento; la capacidad no es un servicio ofrecido al proceso."
+  }
+ },
+ {
+  "id": "A01-087",
+  "area": "A01",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Una ley establece que «los datos personales no pueden salir del territorio nacional». En el modelo de motivación de ArchiMate, ¿qué elemento representa mejor esta restricción sobre la forma de construir la solución?",
+  "codigo": "",
+  "alternativas": [
+   "Requirement, porque describe algo que la solución debe lograr o ejecutar",
+   "Driver, porque es un factor externo que motiva a la organización a actuar",
+   "Constraint, porque limita la manera en que puede realizarse el sistema",
+   "Principle, porque es una declaración general de valores de la organización"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La diferencia clave es qué se debe lograr (requisito) frente a qué límites se imponen (restricción).",
+  "justificacion": "ArchiMate define Constraint como una restricción a la realización del sistema, distinta de Requirement.",
+  "fuente": "archimate",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "archimate",
+   "motivacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Un requisito expresa lo que debe cumplirse funcionalmente; la restricción acota cómo se puede realizar.",
+   "1": "El driver explica por qué se actúa; la limitación específica no es el motivador sino el límite a respetar.",
+   "3": "Un principio guía decisiones en general; una ley concreta que limita la realización es una restricción."
+  }
+ },
+ {
+  "id": "A01-088",
+  "area": "A01",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En la extensión de Implementación y Migración de ArchiMate, ¿qué elemento representa una serie de acciones acotada en el tiempo que produce uno o más entregables?",
+  "codigo": "",
+  "alternativas": [
+   "Gap, que es la diferencia entre dos plateaus",
+   "Implementation Event, que es un cambio de estado relevante para la implementación",
+   "Plateau, que es un estado relativamente estable de la arquitectura",
+   "Work Package"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El Work Package es la unidad de trabajo del roadmap en ArchiMate.",
+  "justificacion": "Un Work Package realiza Deliverables y estos concretan elementos de la arquitectura en un Plateau.",
+  "fuente": "archimate",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "archimate",
+   "migracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Expresa lo que falta entre estados, pero no es un conjunto de acciones.",
+   "1": "Es un evento, un instante o hito, no una serie de acciones con duración.",
+   "2": "Describe un estado, no el trabajo que produce entregables."
+  }
+ },
+ {
+  "id": "A01-089",
+  "area": "A01",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Interprete el fragmento de un modelo ArchiMate. ¿Cuál es la lectura correcta?",
+  "codigo": "Assessment «Alto costo de mantención» --influence(-)--> Goal «Reducir costo operativo»\nRequirement «Retirar el sistema heredado» --realization--> Goal «Reducir costo operativo»",
+  "alternativas": [
+   "El objetivo es causa del costo de mantención y por eso se opone al requisito",
+   "El requisito realiza la evaluación, por lo que el costo de mantención se resuelve al cumplirlo",
+   "La evaluación se compone del objetivo y el requisito, que son partes de un mismo análisis",
+   "La evaluación erosiona el objetivo, y esa influencia negativa justifica el requisito"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Las relaciones de influencia con signo permiten expresar efectos positivos o negativos entre elementos de motivación.",
+  "justificacion": "Assessment influye (-) sobre Goal y Requirement realiza Goal; leer el sentido y el signo evita invertir la causalidad.",
+  "fuente": "archimate",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "archimate",
+   "motivacion",
+   "diagrama"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "La flecha de influencia nace en la evaluación y llega al objetivo, no al revés.",
+   "1": "La realización conecta requisito con objetivo o resultado; aquí el requisito no realiza una evaluación.",
+   "2": "No hay composición en el fragmento; todas las relaciones son de influencia o realización entre elementos de motivación."
+  }
+ },
+ {
+  "id": "A01-090",
+  "area": "A01",
+  "subarea": "Arquitectura de referencia",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Una arquitectura de referencia de 90 páginas fue aprobada hace un año y los equipos la ignoran porque no saben cómo aplicarla. ¿Cuál es la acción correctiva más efectiva?",
+  "codigo": "",
+  "alternativas": [
+   "Reducirla a diez páginas eliminando las razones de cada decisión para facilitar la lectura",
+   "Sustituirla por la arquitectura de referencia publicada por un proveedor de nube",
+   "Convertirla en activos reutilizables y versionados, con razones, responsable y retroalimentación, ligados al Architecture Board",
+   "Hacerla obligatoria por circular y auditar su cumplimiento sin cambiar su formato ni su extensión"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Una referencia útil se usa: necesita formato aplicable, dueño y ciclo de mejora.",
+  "justificacion": "La eficacia de una referencia depende de que sea adoptable y evolucione con evidencia de uso, no de su extensión ni de su obligatoriedad.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "referencia",
+   "adopcion",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Sin la razón de cada decisión los equipos no pueden adaptarla ni decidir excepciones.",
+   "1": "Ignora el contexto, las restricciones y los principios de la institución, y deja de ser propia.",
+   "3": "Imponerla sin que sea aplicable aumenta la resistencia y los incumplimientos; el problema es de usabilidad."
+  }
+ },
+ {
+  "id": "A01-091",
+  "area": "A01",
+  "subarea": "Arquitectura de referencia",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un equipo copia toda la arquitectura de referencia institucional en su diseño, incluidos componentes opcionales que su solución no necesita, «para estar seguros de cumplir». ¿Qué principio se está malinterpretando?",
+  "codigo": "",
+  "alternativas": [
+   "Que una referencia debe reemplazarse por la arquitectura de solución en cuanto comienza el proyecto",
+   "Que una referencia es válida solo si coincide exactamente con los estándares de un proveedor",
+   "Que una referencia describe únicamente la infraestructura tecnológica y no debería incluir componentes de aplicación",
+   "Que se instancia y adapta: se respetan las restricciones obligatorias, no todos los componentes"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Instanciar no es copiar: se conserva lo mandatorio y se justifica lo omitido.",
+  "justificacion": "Una arquitectura de referencia ofrece patrones y restricciones reutilizables; la solución se deriva de ella y documenta sus desviaciones.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "referencia",
+   "cumplimiento"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "La referencia sigue guiando al proyecto; lo que se adapta es su instancia, no se descarta.",
+   "1": "No depende de un proveedor; el error está en confundir lo obligatorio con lo opcional.",
+   "2": "Una referencia puede abarcar varios dominios; el error no es de dominio sino de aplicación mecánica."
+  }
+ },
+ {
+  "id": "A01-092",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Antes de modelar, la institución debe decidir qué lenguaje de modelamiento usará, cómo estructurará el repositorio y qué principios regirán el trabajo de arquitectura. ¿En qué fase del ADM se toman estas decisiones?",
+  "codigo": "",
+  "alternativas": [
+   "Fase Preliminar, que define marco, herramientas y principios de la capacidad",
+   "Fase A, porque se establece el alcance y la visión del primer ciclo",
+   "Fase B, porque la arquitectura de negocio necesita su notación propia",
+   "Fase H, porque el cambio de herramientas se gestiona como cambio de arquitectura"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "La Fase Preliminar prepara la organización para hacer arquitectura.",
+  "justificacion": "Entre sus actividades están adaptar el marco TOGAF, definir principios y seleccionar herramientas y estructura del repositorio.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "adm",
+   "preliminar",
+   "marco"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "La Fase A depende de que el marco y las herramientas ya estén definidos; no los selecciona.",
+   "2": "Cada dominio usa el marco definido antes; no selecciona herramientas institucionales.",
+   "3": "La Fase H gestiona cambios de la arquitectura en producción, no la configuración inicial del marco."
+  }
+ },
+ {
+  "id": "A01-093",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Al terminar las Fases B a D, el equipo necesita un documento con enunciados medibles de lo que debe cumplir toda implementación, por ejemplo «p95 menor a 2 s». ¿Qué entregable lo contiene?",
+  "codigo": "",
+  "alternativas": [
+   "Architecture Requirements Specification, con requisitos medibles de cumplimiento",
+   "Architecture Roadmap, que ordena los paquetes de trabajo en el tiempo",
+   "Statement of Architecture Work, que acuerda el alcance y el plan del ciclo",
+   "Architecture Definition Document, que describe los modelos de la arquitectura objetivo"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El Architecture Requirements Specification sirve de vara de medida para el cumplimiento.",
+  "justificacion": "Reúne requisitos funcionales y no funcionales, restricciones y criterios de aceptación que se verifican en la Fase G.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "adm",
+   "entregables",
+   "rnf"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Secuencia la entrega y no es la base contra la que se revisa el cumplimiento.",
+   "2": "Es el acuerdo de la Fase A; no contiene requisitos técnicos detallados de implementación.",
+   "3": "Documenta cómo es la arquitectura; los requisitos de cumplimiento medibles se especifican aparte."
+  }
+ },
+ {
+  "id": "A01-094",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "Una dirección patrocinadora solicita formalmente al equipo de arquitectura que analice cómo unificar dos servicios de atención. ¿Qué documento de entrada formaliza ese encargo y activa la Fase A?",
+  "codigo": "",
+  "alternativas": [
+   "Architecture Contract",
+   "Change Request",
+   "Architecture Vision",
+   "Request for Architecture Work"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El patrocinador pide el trabajo; el equipo responde con el Statement of Architecture Work.",
+  "justificacion": "La Request for Architecture Work se produce en la Fase Preliminar o proviene del patrocinador y es entrada de la Fase A.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "adm",
+   "entregables"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Se acuerda más adelante entre desarrollo y arquitectura para la implementación.",
+   "1": "Se usa en la Fase H para solicitar cambios a una arquitectura existente.",
+   "2": "Es una salida de la Fase A, no su entrada."
+  }
+ },
+ {
+  "id": "A01-095",
+  "area": "A01",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se quiere mostrar, ante autoridades, cómo la entrega de un certificado crea valor para la persona usuaria, desde la solicitud hasta la recepción, en etapas generales y sin detallar el flujo operativo. ¿Qué elemento de ArchiMate es más adecuado?",
+  "codigo": "",
+  "alternativas": [
+   "Course of Action, que describe el enfoque para alcanzar metas",
+   "Business Process, que detalla pasos, decisiones y responsables del flujo",
+   "Value Stream, que expresa etapas de valor de extremo a extremo",
+   "Business Function, que agrupa comportamiento según un criterio de competencias"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Value Stream y Capability son los elementos de la capa de estrategia para hablar de valor.",
+  "justificacion": "Un Value Stream describe una secuencia de etapas que crea resultados de valor y se realiza mediante procesos y capacidades.",
+  "fuente": "archimate",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "archimate",
+   "estrategia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Es una acción estratégica para lograr objetivos, no la cadena de valor entregada a la persona usuaria.",
+   "1": "Es más operativo; aquí se busca una vista de valor por etapas, no el flujo detallado.",
+   "3": "Agrupa comportamiento por afinidad, sin expresar la secuencia de creación de valor."
+  }
+ },
+ {
+  "id": "A01-096",
+  "area": "A01",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un archivo desplegable «certificados.war» implementa el componente «Servicio de emisión». ¿Cómo se modela en ArchiMate 3.2?",
+  "codigo": "",
+  "alternativas": [
+   "Un Artifact que realiza el Application Component",
+   "Un System Software al que se asigna el Application Component",
+   "Un Node que contiene al Application Component por composición",
+   "Un Application Interface que sirve al Application Component"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El Artifact es la pieza física (archivo) que materializa un elemento de la capa de aplicación.",
+  "justificacion": "ArchiMate vincula la capa de tecnología con la de aplicación mediante la realización de un Application Component por un Artifact.",
+  "fuente": "archimate",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "archimate",
+   "tecnologia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "El software de sistema es plataforma de ejecución, no el archivo que materializa el componente.",
+   "2": "Un nodo es un recurso computacional; el archivo implementa el componente, no lo contiene como parte.",
+   "3": "Una interfaz expone servicios en un punto de acceso, no es el artefacto desplegable."
+  }
+ },
+ {
+  "id": "A01-097",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué actividades corresponden a las Fases E y F del ADM? Seleccione todas las correctas.",
+  "codigo": "",
+  "alternativas": [
+   "Agrupar brechas en paquetes de trabajo y definir Transition Architectures",
+   "Describir la arquitectura baseline del dominio de datos",
+   "Establecer dependencias que condicionan el orden de las entregas",
+   "Evaluar costo, valor y riesgo de los paquetes para priorizarlos",
+   "Ejecutar revisiones de cumplimiento sobre las implementaciones en curso"
+  ],
+  "correctas": [
+   0,
+   2,
+   3
+  ],
+  "explicacion": "E identifica soluciones y F las secuencia y planifica la migración.",
+  "justificacion": "Las Fases E y F consolidan brechas, evalúan dependencias, valor y riesgo, y producen el plan de implementación y migración.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "adm",
+   "fases",
+   "roadmap"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Es trabajo de las Fases B a D.",
+   "4": "Es la gobernanza de implementación de la Fase G."
+  }
+ },
+ {
+  "id": "A01-098",
+  "area": "A01",
+  "subarea": "Arquitectura de referencia",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "¿Qué características hacen utilizable a una arquitectura de referencia institucional? Seleccione todas.",
+  "codigo": "",
+  "alternativas": [
+   "Exige que toda solución adopte todos sus componentes sin excepción",
+   "Tiene un responsable, versiones y un mecanismo para registrar desviaciones",
+   "Incluye ejemplos o plantillas aplicables que muestran cómo instanciarla",
+   "Registra la razón de sus decisiones y las restricciones que las motivan",
+   "Se publica una vez y no se modifica para preservar la estabilidad"
+  ],
+  "correctas": [
+   1,
+   2,
+   3
+  ],
+  "explicacion": "Una referencia viva se adopta porque es entendible, adaptable y mantenida.",
+  "justificacion": "Razones, ejemplos, responsable y registro de desviaciones permiten usarla y mejorarla.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "referencia",
+   "adopcion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Impide adaptar al contexto; lo correcto es distinguir lo obligatorio de lo opcional.",
+   "4": "Sin ciclo de mejora queda obsoleta y deja de reflejar la práctica."
+  }
+ },
+ {
+  "id": "A01-099",
+  "area": "A01",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Cuáles son elementos de la extensión de Implementación y Migración de ArchiMate? Seleccione todos.",
+  "codigo": "",
+  "alternativas": [
+   "Gap",
+   "Plateau",
+   "Work Package",
+   "Capability",
+   "Principle"
+  ],
+  "correctas": [
+   0,
+   1,
+   2
+  ],
+  "explicacion": "La extensión modela trabajo, entregables, estados y brechas.",
+  "justificacion": "Work Package, Deliverable, Implementation Event, Plateau y Gap son sus elementos.",
+  "fuente": "archimate",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "archimate",
+   "migracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "3": "Pertenece a la capa de estrategia.",
+   "4": "Pertenece a la extensión de motivación."
+  }
+ },
+ {
+  "id": "A01-100",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Según el ADM, cualquier solicitud de cambio recibida en la Fase H exige iniciar un nuevo ciclo completo de arquitectura.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "No todo cambio reabre el ciclo.",
+  "justificacion": "La Fase H clasifica el cambio; solo el que implica re-arquitectura justifica un nuevo ciclo, y los demás se gestionan dentro del plan vigente.",
+  "fuente": "togaf",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "adm",
+   "cambio"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Falso)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Distingue cambios de simplificación o incrementales de los de re-arquitectura",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A01-101",
+  "area": "A01",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "En ArchiMate, un Plateau representa un estado relativamente estable de la arquitectura entre dos puntos de cambio.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Los plateaus permiten describir estados sucesivos de la arquitectura.",
+  "justificacion": "Entre dos plateaus se modela el Gap y el Work Package que los conecta.",
+  "fuente": "archimate",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "archimate",
+   "migracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Verdadero)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Explica que el plateau es un estado estable y que se enlaza con gaps y paquetes de trabajo",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A01-102",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Caso hipotético: debe modernizar en 12 meses los dominios de identidad y de integración de una institución con tres unidades. Explique cómo aplicaría el ADM de forma iterativa, qué iteraciones definiría, qué entregaría en cada una y cómo evitaría un análisis excesivo.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa la adaptación iterativa del ADM a un plazo corto y múltiple.",
+  "justificacion": "El ADM puede iterarse por dominios, por fases y por ciclos, siempre que cada iteración tenga un alcance y un resultado verificable.",
+  "fuente": "togaf",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "adm",
+   "iterativo",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Plan: Preliminar y Fase A en un ciclo corto para acordar alcance y principios. Iteración 1 (meses 1 a 3): B a D solo para identidad, con baseline, target y brechas mínimas; entrega un Transition Architecture con inicio de sesión único para una unidad. Iteración 2 (meses 4 a 7): integración con un catálogo de APIs y mensajería para dos flujos prioritarios. Iteración 3: extender a la tercera unidad y retirar integraciones punto a punto. Cada iteración cierra con E y F (paquetes y secuencia) y con revisión en G. Para evitar el exceso de análisis se limita el baseline a lo que cambia, se fijan plazos por iteración y se revisan los requisitos en cada cierre con la gestión de requisitos.",
+  "rubrica": [
+   {
+    "criterio": "Propone iteraciones acotadas con alcance y entregable de valor por cada una",
+    "puntos": 2
+   },
+   {
+    "criterio": "Enlaza las fases del ADM (Preliminar, A, B a D, E y F, G) de forma coherente y adaptada",
+    "puntos": 2
+   },
+   {
+    "criterio": "Incluye control del alcance y retroalimentación entre iteraciones para evitar el sobreanálisis",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A01-103",
+  "area": "A01",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Describa en texto el modelo ArchiMate de la cadena de motivación del objetivo «reducir el tiempo de respuesta al ciudadano»: interesado, impulsor, evaluación, objetivo, resultado, principio y requisito. Indique las relaciones y un elemento de la capa de negocio que lo realice.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa el manejo de la capa de motivación y su vínculo con el negocio.",
+  "justificacion": "La cadena de motivación se completa cuando un elemento central realiza los requisitos, lo que permite trazar de la motivación a la realización.",
+  "fuente": "archimate",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "archimate",
+   "motivacion",
+   "trazabilidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Stakeholder «Dirección de atención» tiene un Driver «Presión por rapidez». Un Assessment «Tiempo medio de 12 días» se asocia al driver. El Goal «Reducir el tiempo de respuesta» lo realiza el Outcome «Tiempo medio menor a 5 días» (el outcome realiza el goal). El Principle «Digital por defecto» influye positivamente sobre el goal. El Requirement «Validar en línea al ingreso» realiza el outcome. Un Business Process «Atender solicitud» realiza el requisito, de modo que la cadena queda trazable desde el interesado hasta el proceso. La relación entre stakeholder y driver es asociación, y el driver se vincula con el assessment por asociación.",
+  "rubrica": [
+   {
+    "criterio": "Identifica correctamente los elementos de motivación (stakeholder, driver, assessment, goal, outcome, principle, requirement)",
+    "puntos": 2
+   },
+   {
+    "criterio": "Usa relaciones coherentes (realización, influencia, asociación) sin invertir su sentido",
+    "puntos": 2
+   },
+   {
+    "criterio": "Conecta la cadena con un elemento del negocio que realiza el requisito",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A01-104",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Redacte un procedimiento breve para la Fase H que clasifique las solicitudes de cambio en simplificación, incremental y re-arquitectura. Indique criterios de clasificación, quién decide y qué ocurre en cada caso.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa si distingue qué cambios reabren el ADM.",
+  "justificacion": "La Fase H usa la clasificación para evitar ciclos innecesarios sin perder control de cambios estructurales.",
+  "fuente": "togaf",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "adm",
+   "cambio",
+   "gobierno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Criterios: impacto en la arquitectura objetivo, número de dominios afectados, costo y riesgo. Simplificación: cambio local que reduce complejidad y se resuelve con una actualización de modelos y del repositorio, aprobada por el equipo de arquitectura. Incremental: cambia un componente o regla sin alterar la visión, se incorpora al roadmap y lo revisa el Architecture Board en su sesión regular. Re-arquitectura: afecta la arquitectura objetivo en varios dominios, requiere una nueva Request for Architecture Work y un ciclo del ADM; la decisión la toma el Architecture Board con el patrocinador. Todo cambio se registra en el Governance Log con su justificación.",
+  "rubrica": [
+   {
+    "criterio": "Define criterios de clasificación verificables (impacto, dominios, costo y riesgo)",
+    "puntos": 2
+   },
+   {
+    "criterio": "Asocia a cada clase un tratamiento y un decisor",
+    "puntos": 2
+   },
+   {
+    "criterio": "Incluye registro y trazabilidad de la decisión",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A01-105",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Caso hipotético: Finanzas quiere reducir costos y Operaciones quiere mantener la continuidad del servicio. Describa cómo prepararía una Architecture Vision que reconcilie ambas preocupaciones, qué artefactos usaría y cómo comunicaría los resultados.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa la capacidad de reconciliar interesados con vistas y artefactos.",
+  "justificacion": "La Architecture Vision debe responder a las preocupaciones de cada interesado y documentar los compromisos aceptados.",
+  "fuente": "togaf",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "vision",
+   "interesados",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Identificar interesados y sus preocupaciones en un mapa de interesados y una matriz de preocupaciones. Construir un Value Chain diagram y un Solution Concept diagram que muestren la alternativa de transformación. Definir objetivos medibles para ambas áreas: reducción de costo anual y disponibilidad objetivo. Usar vistas distintas: una de costo y retorno para Finanzas y una de continuidad y riesgo para Operaciones. Documentar los compromisos (por ejemplo migración por fases para proteger la continuidad) y validarlos en un taller. El resultado se comunica con un plan de comunicación, se refleja en el Statement of Architecture Work y se somete a aprobación del patrocinador.",
+  "rubrica": [
+   {
+    "criterio": "Identifica interesados y preocupaciones y los traduce en objetivos medibles",
+    "puntos": 2
+   },
+   {
+    "criterio": "Selecciona artefactos y vistas adecuados a cada interesado",
+    "puntos": 2
+   },
+   {
+    "criterio": "Explicita los compromisos y el mecanismo de comunicación y aprobación",
+    "puntos": 2
+   }
+  ]
  }
 ]

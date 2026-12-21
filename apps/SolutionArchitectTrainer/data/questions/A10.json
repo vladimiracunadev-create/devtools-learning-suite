@@ -1078,5 +1078,306 @@
     "puntos": 1
    }
   ]
+ },
+ {
+  "id": "A10-031",
+  "area": "A10",
+  "subarea": "SLO",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un servicio tiene un SLO de disponibilidad de 99,95 % en una ventana de 28 días. ¿Cuántos minutos de indisponibilidad admite el presupuesto de error?",
+  "codigo": "",
+  "alternativas": [
+   "2,02 minutos",
+   "20,16 minutos",
+   "201,6 minutos",
+   "40,32 minutos"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Presupuesto = ventana x (1 - SLO).",
+  "justificacion": "28 x 24 x 60 = 40.320 min; 40.320 x 0,0005 = 20,16 min.",
+  "porQueNo": {
+   "0": "Es el resultado de un error de factor 10 al aplicar el porcentaje.",
+   "2": "Corresponde a 0,5 % de error, no a 0,05 %.",
+   "3": "Es el resultado de usar 0,1 % en lugar de 0,05 %."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "slo",
+   "presupuesto",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-032",
+  "area": "A10",
+  "subarea": "Burn rate",
+  "competencia": "C09",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Con una ventana de 30 días (720 horas), ¿qué fracción del presupuesto de error consume una hora completa con un burn rate de 14,4?",
+  "codigo": "",
+  "alternativas": [
+   "2 %",
+   "14,4 %",
+   "1 %",
+   "5 %"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Fracción = burn rate x horas / horas de la ventana.",
+  "justificacion": "14,4 x 1 / 720 = 0,02, es decir 2 % del presupuesto.",
+  "porQueNo": {
+   "1": "Confunde el burn rate con el porcentaje consumido.",
+   "2": "Sería con burn rate 7,2.",
+   "3": "Requeriría un burn rate de 36 durante una hora."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "burn-rate",
+   "alertas",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-033",
+  "area": "A10",
+  "subarea": "SLO",
+  "competencia": "C09",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un SLO exige que 99,9 % de 5.000.000 de peticiones sean exitosas y respondan en menos de 300 ms. Hubo 900 errores y 3.200 lentas, sin solapamiento. ¿Qué porcentaje del presupuesto se consumió?",
+  "codigo": "",
+  "alternativas": [
+   "82 %",
+   "100 %",
+   "18 %",
+   "64 %"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Presupuesto = total x (1 - SLO); consumo = malas / presupuesto.",
+  "justificacion": "Presupuesto: 5.000; malas: 900 + 3.200 = 4.100; 4.100 / 5.000 = 82 %.",
+  "porQueNo": {
+   "1": "Se superaría solo si hubiera 5.000 o más peticiones fuera del objetivo.",
+   "2": "Es el presupuesto restante, no el consumido.",
+   "3": "Solo cuenta las peticiones lentas (3.200 de 5.000)."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "slo",
+   "error-budget",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-034",
+  "area": "A10",
+  "subarea": "Alertas",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Dada esta regla de alerta, ¿cuándo se dispara?",
+  "codigo": "alert: AltaTasaErrores\nexpr: sum(rate(http_requests_total{status=~\"5..\"}[5m])) / sum(rate(http_requests_total[5m])) > 0.05\nfor: 10m",
+  "alternativas": [
+   "Cuando hay un solo 5xx en cualquier momento",
+   "Cuando el servicio recibe más de 5 peticiones por segundo",
+   "Cuando la razón de errores 5xx supera 5 % de forma sostenida durante 10 minutos",
+   "Cuando la razón de errores baja de 5 % durante 10 minutos"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Se lee la expresión y la cláusula for.",
+  "justificacion": "for exige que la condición se mantenga 10 minutos antes de notificar.",
+  "porQueNo": {
+   "0": "La regla trabaja con una razón y una duración.",
+   "1": "La condición es sobre la proporción de errores, no el volumen.",
+   "3": "El operador es mayor que, no menor que."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "alertas",
+   "promql",
+   "yaml"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-035",
+  "area": "A10",
+  "subarea": "Resiliencia",
+  "competencia": "C09",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "El log muestra reintentos inmediatos de muchos clientes tras un fallo de la base. ¿Qué patrón agrava la caída y cuál es la mitigación?",
+  "codigo": "12:00:01 WARN db timeout (intento 1/5) cliente=a\n12:00:01 WARN db timeout (intento 1/5) cliente=b\n12:00:01 WARN db timeout (intento 2/5) cliente=a\n12:00:01 WARN db timeout (intento 2/5) cliente=b\n12:00:01 ERROR db pool exhausted",
+  "alternativas": [
+   "Latencia de red; aumentar el timeout a un valor mayor",
+   "Tormenta de reintentos; usar retroceso exponencial con jitter y límites de reintentos",
+   "Inyección de dependencias; cambiar el contenedor",
+   "Fuga de memoria; reiniciar el servicio cada hora"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Reintentos sincronizados multiplican la carga sobre un sistema ya degradado.",
+  "justificacion": "El retroceso con jitter dispersa los reintentos y un límite evita amplificar la falla.",
+  "porQueNo": {
+   "0": "Más timeout prolonga la carga sin descongestionar.",
+   "2": "No tiene relación con el patrón mostrado.",
+   "3": "El log no muestra síntomas de memoria."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "reintentos",
+   "log",
+   "resiliencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-036",
+  "area": "A10",
+  "subarea": "SLO",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué características tiene un buen SLO?",
+  "codigo": "",
+  "alternativas": [
+   "Se revisa periódicamente con el negocio según el comportamiento real",
+   "Se define solo con la CPU de los servidores",
+   "Apunta a 100 % para no tener ningún error",
+   "Se basa en la experiencia del usuario y puede medirse con un SLI"
+  ],
+  "correctas": [
+   0,
+   3
+  ],
+  "explicacion": "Un SLO conecta la medición con la expectativa de usuarios.",
+  "justificacion": "Debe ser medible, realista y revisable.",
+  "porQueNo": {
+   "1": "La CPU no refleja necesariamente lo que percibe el usuario.",
+   "2": "Es inalcanzable y detiene la innovación."
+  },
+  "fuente": "sre",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "slo",
+   "buenas-practicas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-037",
+  "area": "A10",
+  "subarea": "SLO",
+  "competencia": "C09",
+  "dificultad": 3,
+  "tipo": "vf",
+  "enunciado": "Un SLO medido sobre una ventana móvil de 28 días y otro sobre un mes calendario siempre dejan el mismo presupuesto restante en cualquier fecha.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El tipo de ventana cambia el cálculo.",
+  "justificacion": "La ventana móvil olvida eventos antiguos de forma continua; el mes calendario se reinicia de golpe y su duración varía.",
+  "fuente": "sre",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "slo",
+   "ventana"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Falso",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: las ventanas tienen duración y reinicio distintos, por lo que los consumos acumulados difieren.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A10-038",
+  "area": "A10",
+  "subarea": "SLO",
+  "competencia": "C09",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "A mitad de la ventana (día 18 de 30) un servicio con SLO de 99,9 % acumula 25 minutos de indisponibilidad. Calcula el estado del presupuesto y recomienda si lanzar una versión riesgosa.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se espera cálculo correcto y una decisión justificada.",
+  "justificacion": "El presupuesto guía el equilibrio entre cambios y fiabilidad.",
+  "porQueNo": {},
+  "fuente": "sre",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "error-budget",
+   "calculo",
+   "decision"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Calcula el presupuesto total (43,2 min) y el consumo (57,9 %)",
+    "puntos": 2
+   },
+   {
+    "criterio": "Compara con el avance del tiempo (60 %) y el margen restante (18,2 min)",
+    "puntos": 2
+   },
+   {
+    "criterio": "Recomienda con criterios y mitigaciones",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Presupuesto: 30 x 24 x 60 x 0,001 = 43,2 min. Consumido: 25 min = 57,9 %; restante 18,2 min. El tiempo transcurrido es 60 %, así que el ritmo está levemente bajo lo esperado, pero queda poco margen. Un lanzamiento riesgoso solo debería hacerse de forma gradual (canary), con reversión rápida y vigilancia de burn rate; si el riesgo excede 18 minutos, conviene posponerlo o reducirlo. Documentar la decisión."
  }
 ]

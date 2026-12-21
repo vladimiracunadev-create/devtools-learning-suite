@@ -128,6 +128,7 @@ Este proyecto nacio para convertir el desarrollo individual en un **proceso indu
 ### 🎓 Solution Architect Trainer (Evaluaciones Profesionales)
 
 Entrenador estatico y offline para pruebas tecnicas de Arquitectura de Soluciones TI.
-Incluye el perfil `CL-INE-SOLUTION-ARCHITECT-2026`, banco de preguntas original,
-simulacros cronometrados, casos, laboratorios en Python y documentos PDF.
+Incluye el perfil `CL-INE-SOLUTION-ARCHITECT-2026`, 39 lecciones, tarjetas de repaso,
+750 preguntas originales, simulacros cronometrados, casos, laboratorios en Python y
+11 PDF. Se publica en GitHub Pages (`/trainer/`) y se instala como app en el celular.
 No es un examen oficial. Guia: [README del modulo](../apps/SolutionArchitectTrainer/README.md).

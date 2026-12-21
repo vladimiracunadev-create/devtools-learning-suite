@@ -39,3 +39,41 @@ th, td { text-align:left; padding:6px 8px; border-bottom:1px solid #334155; vert
   .card { background:#fff; border-color:#999; break-inside:avoid; }
   pre { background:#f1f5f9; color:#000; }
 }
+
+/* Navegación agrupada y adaptación a celulares */
+.top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+#menu-btn { display:none; }
+#install { background:var(--accent); border-color:var(--accent); color:#fff; }
+nav#nav { display:block; }
+nav#nav .group { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:4px 0; }
+nav#nav .group b { font-size:.75rem; color:var(--muted); min-width:84px; text-transform:uppercase; letter-spacing:.04em; }
+#tabbar { display:none; }
+.card.read { border-color:#14532d; }
+.flash { text-align:center; padding:28px 16px; min-height:180px; display:flex; flex-direction:column; justify-content:center; gap:10px; }
+.flash .front { font-size:1.3rem; font-weight:600; }
+.table-wrap { overflow-x:auto; }
+.lesson h3 { color:#93c5fd; }
+.tip { border-left:4px solid var(--warn); padding:6px 12px; background:#1e293b; border-radius:0 6px 6px 0; margin:8px 0; }
+@media (max-width: 720px) {
+  header, nav, main, footer { padding-left:12px; padding-right:12px; }
+  h1 { font-size:1.15rem; }
+  #menu-btn { display:inline-block; }
+  nav#nav { display:none; }
+  nav#nav.open { display:block; }
+  nav#nav .group { flex-direction:column; align-items:stretch; }
+  nav#nav .group b { margin-top:6px; }
+  nav#nav a { padding:11px 12px; }
+  button, .btn, select, input { min-height:44px; }
+  .palette button { min-width:44px; min-height:44px; }
+  .row { gap:6px; }
+  .row > button, .row > .btn, .row > a.btn { flex:1 1 auto; text-align:center; }
+  body { padding-bottom:calc(64px + env(safe-area-inset-bottom)); }
+  #tabbar { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:10; background:#0b1220; border-top:1px solid #334155; padding-bottom:env(safe-area-inset-bottom); }
+  #tabbar a { flex:1; text-align:center; padding:10px 2px 8px; font-size:.72rem; text-decoration:none; color:var(--muted); }
+  #tabbar a[aria-current="page"] { color:#fff; font-weight:700; }
+  #tabbar a span { display:block; line-height:0; margin-bottom:3px; }
+  body.exam-active #tabbar { display:none; }
+  body.exam-active { padding-bottom:12px; }
+  .timer { top:0; }
+  .grid { grid-template-columns:1fr; }
+}

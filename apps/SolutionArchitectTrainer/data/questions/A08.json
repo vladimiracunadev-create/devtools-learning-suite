@@ -1434,5 +1434,307 @@
     "puntos": 2
    }
   ]
+ },
+ {
+  "id": "A08-041",
+  "area": "A08",
+  "subarea": "CI/CD",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Con este workflow, ¿qué jobs se ejecutan cuando alguien abre un pull request hacia main?",
+  "codigo": "on:\n  push: {branches: [main]}\n  pull_request: {branches: [main]}\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps: [{run: make test}]\n  deploy:\n    needs: test\n    if: github.event_name == 'push'\n    runs-on: ubuntu-latest\n    steps: [{run: make deploy}]",
+  "alternativas": [
+   "Solo deploy, porque test se omite en pull requests",
+   "Solo test; deploy exige un push a main",
+   "Ninguno, porque falta el evento workflow_dispatch",
+   "test y deploy, porque deploy depende de test"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Los eventos y las condiciones if controlan qué corre.",
+  "justificacion": "En un PR el evento es pull_request, así que deploy queda omitido por su condición.",
+  "porQueNo": {
+   "0": "test no tiene condición y se ejecuta en ambos eventos.",
+   "2": "pull_request está declarado y basta para disparar el workflow.",
+   "3": "needs fija el orden, pero la condición if impide ejecutarlo en un PR."
+  },
+  "fuente": "gha",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "workflow",
+   "yaml",
+   "condiciones"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-042",
+  "area": "A08",
+  "subarea": "CI/CD",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Por qué conviene que la clave de caché de dependencias incluya el hash del archivo de bloqueo (lockfile)?",
+  "codigo": "",
+  "alternativas": [
+   "Para cifrar las dependencias almacenadas en la caché",
+   "Para que la caché nunca expire y se reutilice para siempre",
+   "Para evitar que el pipeline descargue dependencias en el primer uso",
+   "Para invalidar la caché solo cuando cambian las dependencias y reutilizarla en el resto"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La clave de caché define cuándo se considera válida.",
+  "justificacion": "Si cambia el lockfile cambia el hash y se reconstruye; si no, se acelera el pipeline.",
+  "porQueNo": {
+   "0": "El hash identifica contenido; no cifra nada.",
+   "1": "Una caché eterna conservaría dependencias desactualizadas.",
+   "2": "La primera ejecución siempre descarga; la clave no lo evita."
+  },
+  "fuente": "gha",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "cache",
+   "pipeline",
+   "rendimiento"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-043",
+  "area": "A08",
+  "subarea": "Métricas DORA",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En un trimestre ocurrieron tres incidentes de producción causados por cambios, restaurados en 30, 90 y 60 minutos. ¿Cuál es el tiempo medio de restauración?",
+  "codigo": "",
+  "alternativas": [
+   "180 minutos",
+   "60 minutos",
+   "30 minutos",
+   "90 minutos"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El tiempo medio de restauración promedia las duraciones.",
+  "justificacion": "(30 + 90 + 60) / 3 = 60 minutos.",
+  "porQueNo": {
+   "0": "Es la suma de los tiempos, sin dividir por los incidentes.",
+   "2": "Es el mejor caso, no el promedio.",
+   "3": "Es el tiempo máximo, no el medio."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "dora",
+   "mttr",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-044",
+  "area": "A08",
+  "subarea": "IaC",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "El pipeline de infraestructura falla con el log mostrado. ¿Cuál es la acción más prudente?",
+  "codigo": "Error: Error acquiring the state lock\nLock Info:\n  ID:        9f2c1e7a-41d0\n  Operation: OperationTypeApply\n  Who:       runner@ci-17\n  Created:   2026-12-21 14:02:11 UTC",
+  "alternativas": [
+   "Desactivar el bloqueo de estado en la configuración del backend",
+   "Borrar el archivo de estado remoto y volver a crearlo",
+   "Ejecutar force-unlock de inmediato para continuar",
+   "Verificar si la ejecución con ese ID sigue activa y esperar su fin o liberar el bloqueo si quedó huérfano"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El bloqueo evita que dos ejecuciones modifiquen el mismo estado a la vez.",
+  "justificacion": "Primero se identifica al titular del bloqueo; solo se fuerza si está claramente huérfano.",
+  "porQueNo": {
+   "0": "Elimina la protección contra escrituras concurrentes.",
+   "1": "Se pierde la relación entre el código y los recursos reales.",
+   "2": "Si otra ejecución sigue activa se puede corromper el estado."
+  },
+  "fuente": "terraform",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "terraform",
+   "lock",
+   "log"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-045",
+  "area": "A08",
+  "subarea": "DevSecOps",
+  "competencia": "C07",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "El escáner de imágenes reporta una CVE crítica sin parche disponible en una librería no explotable en nuestro uso. ¿Qué respuesta es adecuada?",
+  "codigo": "",
+  "alternativas": [
+   "Ignorar el hallazgo y desactivar el escáner para no bloquear despliegues",
+   "Registrar una excepción de riesgo documentada, con justificación, mitigaciones, responsable y fecha de vencimiento",
+   "Marcar el hallazgo como falso positivo sin análisis para cerrar el ticket",
+   "Bloquear definitivamente el despliegue hasta que el proveedor publique un parche"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Un control no debe eliminarse, sino gestionarse con criterio.",
+  "justificacion": "La excepción temporal y trazable permite avanzar y vuelve a evaluarse cuando exista corrección.",
+  "porQueNo": {
+   "0": "Se elimina el control para todos los hallazgos.",
+   "2": "Sin análisis se oculta el riesgo y se pierde trazabilidad.",
+   "3": "Puede ser desproporcionado si el riesgo está mitigado y no es explotable."
+  },
+  "fuente": "owasp",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "cve",
+   "excepcion",
+   "riesgo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-046",
+  "area": "A08",
+  "subarea": "CD",
+  "competencia": "C07",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "Una migración de base de datos se ejecutará dentro del pipeline de despliegue. ¿Qué prácticas son apropiadas?",
+  "codigo": "",
+  "alternativas": [
+   "Aplicar cambios compatibles hacia atrás (expandir y luego contraer) para poder revertir la aplicación",
+   "Ejecutarla manualmente fuera del pipeline para controlar cada paso",
+   "Versionar los scripts y ejecutarlos primero en un ambiente previo con datos representativos",
+   "Usar siempre cambios destructivos en un solo paso para simplificar"
+  ],
+  "correctas": [
+   0,
+   2
+  ],
+  "explicacion": "Los cambios de esquema deben ser controlados y reversibles.",
+  "justificacion": "El patrón expandir-contraer evita romper la versión anterior de la aplicación.",
+  "porQueNo": {
+   "1": "Rompe la trazabilidad y la repetibilidad del despliegue.",
+   "3": "Impide revertir y arriesga pérdida de datos."
+  },
+  "fuente": "git",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "migraciones",
+   "cd",
+   "expand-contract"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-047",
+  "area": "A08",
+  "subarea": "CI/CD",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Un pipeline en verde garantiza que el despliegue a producción no causará incidentes.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Las pruebas reducen el riesgo, no lo eliminan.",
+  "justificacion": "Hay fallas que solo aparecen con carga, datos y dependencias reales; por eso se usan despliegues graduales y observabilidad.",
+  "fuente": "gha",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "pipeline",
+   "calidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Falso",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: las pruebas cubren solo lo previsto y no sustituyen la verificación gradual en producción.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A08-048",
+  "area": "A08",
+  "subarea": "CI/CD",
+  "competencia": "C07",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Un pipeline tarda 55 minutos y frena a los equipos. Propón cómo reducirlo a menos de 15 sin perder controles de calidad ni seguridad.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se valora medir, paralelizar y mover controles de forma inteligente.",
+  "justificacion": "Optimizar sin medir ni cuidar los controles puede empeorar la calidad.",
+  "porQueNo": {},
+  "fuente": "gha",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "pipeline",
+   "rendimiento",
+   "optimizacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Mide las etapas e identifica los cuellos de botella",
+    "puntos": 1
+   },
+   {
+    "criterio": "Aplica paralelismo, caché y pruebas selectivas o por pirámide",
+    "puntos": 2
+   },
+   {
+    "criterio": "Mantiene controles de seguridad y calidad con compuertas",
+    "puntos": 2
+   }
+  ],
+  "respuestaModelo": "Medir duración por etapa. Paralelizar pruebas y escaneos independientes, usar caché de dependencias y capas de imagen, ejecutar pruebas unitarias rápidas primero y pruebas lentas en paralelo o por cambios afectados. Mantener escaneo de dependencias y secretos en cada commit, y SAST o DAST pesados en un job paralelo o nocturno con compuerta antes de producción. Runners dimensionados, artefacto construido una vez, y seguimiento del tiempo del pipeline como métrica."
  }
 ]

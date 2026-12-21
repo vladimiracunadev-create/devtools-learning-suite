@@ -3,7 +3,7 @@ const cache = new Map();
 
 export function json(path) {
   if (!cache.has(path)) {
-    cache.set(path, fetch(path).then(r => {
+    cache.set(path, fetch(path, { cache: 'no-cache' }).then(r => {
       if (!r.ok) throw new Error(`No se pudo cargar ${path} (${r.status})`);
       return r.json();
     }).catch(e => { cache.delete(path); throw e; }));
@@ -12,7 +12,7 @@ export function json(path) {
 }
 
 export async function text(path) {
-  const r = await fetch(path);
+  const r = await fetch(path, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`No se pudo cargar ${path} (${r.status})`);
   return r.text();
 }
@@ -28,6 +28,7 @@ async function group(key) {
 export const questions = () => group('questions');
 export const glossary = () => group('glossary');
 export const cases = () => group('cases');
+export const lessons = () => group('lessons');
 
 export async function questionsOfAreas(areas) {
   const idx = await index();

@@ -1078,5 +1078,342 @@
   "version": "1.0",
   "revisado": "2026-12-21",
   "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-031",
+  "area": "A11",
+  "subarea": "Disponibilidad",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un servicio tiene un objetivo de disponibilidad de 99,99 % en un mes de 30 días. ¿Cuánta indisponibilidad admite aproximadamente?",
+  "codigo": "",
+  "alternativas": [
+   "432 minutos",
+   "4,32 minutos",
+   "0,43 minutos",
+   "43,2 minutos"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Indisponibilidad = tiempo total x (1 - disponibilidad).",
+  "justificacion": "30 x 24 x 60 = 43.200 min; 43.200 x 0,0001 = 4,32 min.",
+  "porQueNo": {
+   "0": "Corresponde a 99 %.",
+   "2": "Corresponde a 99,999 %.",
+   "3": "Corresponde a 99,9 %."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "disponibilidad",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-032",
+  "area": "A11",
+  "subarea": "Disponibilidad",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Tres nodos independientes en paralelo tienen 99 % de disponibilidad cada uno y basta con uno para atender. ¿Cuál es la disponibilidad del conjunto?",
+  "codigo": "",
+  "alternativas": [
+   "97 %",
+   "99,9999 %",
+   "99,99 %",
+   "99,9 %"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Con redundancia total solo falla el conjunto si fallan todos.",
+  "justificacion": "1 - (0,01)^3 = 1 - 0,000001 = 99,9999 %.",
+  "porQueNo": {
+   "0": "Es una resta incorrecta; la redundancia mejora, no empeora.",
+   "2": "Corresponde a dos nodos en paralelo.",
+   "3": "Corresponde a un 0,1 % de falla, no a 0,0001 %."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "disponibilidad",
+   "paralelo",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-033",
+  "area": "A11",
+  "subarea": "Disponibilidad",
+  "competencia": "C10",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un servidor web (99,9 %) está en serie con un par de bases independientes en paralelo de 98 % cada una. ¿Cuál es la disponibilidad total aproximada?",
+  "codigo": "",
+  "alternativas": [
+   "97,9 %",
+   "99,96 %",
+   "99,86 %",
+   "98,9 %"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Primero se resuelve el paralelo y luego la serie.",
+  "justificacion": "Par: 1 - 0,02^2 = 0,9996; total: 0,999 x 0,9996 = 0,9986, es decir 99,86 %.",
+  "porQueNo": {
+   "0": "Resulta de multiplicar por 98 % una sola base, sin considerar el par.",
+   "1": "Es solo la disponibilidad del par de bases; falta multiplicar por la web.",
+   "3": "Es un promedio simple, no la combinación de serie y paralelo."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "disponibilidad",
+   "serie-paralelo",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-034",
+  "area": "A11",
+  "subarea": "RTO",
+  "competencia": "C10",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Se debe restaurar una base de 600 GB a 200 GB/h, luego reproducir logs (30 min) y validar (30 min). Si el RTO objetivo es 3 horas, ¿qué se concluye?",
+  "codigo": "",
+  "alternativas": [
+   "No se cumple: el tiempo estimado es de 4 horas",
+   "Se cumple exactamente, porque la copia se paraleliza sola",
+   "El RTO es irrelevante, pues lo determina el RPO",
+   "Se cumple con holgura de 1 hora"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El RTO se compara con la suma de los pasos reales de recuperación.",
+  "justificacion": "3 h de restauración + 0,5 h de logs + 0,5 h de validación = 4 h, que supera las 3 h.",
+  "porQueNo": {
+   "1": "No hay dato de paralelización que lo permita.",
+   "2": "Son objetivos distintos: tiempo de recuperación y pérdida de datos.",
+   "3": "Sin errores, el tiempo es 4 h, superior al objetivo."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "rto",
+   "calculo",
+   "restauracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-035",
+  "area": "A11",
+  "subarea": "Respaldo",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "La regla 3-2-1 exige tres copias, en dos medios distintos, con una fuera del sitio. Producción tiene un snapshot en el mismo almacenamiento y una copia en el mismo centro de datos. ¿Qué incumple?",
+  "codigo": "",
+  "alternativas": [
+   "Solo el cifrado de las copias",
+   "Solo la cantidad de copias",
+   "Nada: un snapshot cuenta como medio distinto",
+   "La diversidad de medio y la copia fuera del sitio"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La regla busca sobrevivir a fallas de equipo y de sitio.",
+  "justificacion": "Todo reside en el mismo almacenamiento o centro de datos, por lo que un desastre del sitio lo destruiría todo.",
+  "porQueNo": {
+   "0": "La regla 3-2-1 no trata el cifrado.",
+   "1": "Hay tres copias contando producción, pero falla otro aspecto.",
+   "2": "El snapshot reside en el mismo almacenamiento."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "respaldo",
+   "3-2-1"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-036",
+  "area": "A11",
+  "subarea": "Disponibilidad",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un componente tiene MTBF de 2.000 horas. Si se reduce el MTTR de 4 a 1 hora, ¿qué disponibilidad alcanza aproximadamente?",
+  "codigo": "",
+  "alternativas": [
+   "99,95 %",
+   "99,99 %",
+   "99,80 %",
+   "99,00 %"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Disponibilidad = MTBF / (MTBF + MTTR).",
+  "justificacion": "2.000 / 2.001 = 0,9995, es decir 99,95 %.",
+  "porQueNo": {
+   "1": "Requeriría un MTTR de unos 12 minutos.",
+   "2": "Es la disponibilidad con MTTR de 4 horas.",
+   "3": "No corresponde a ninguna combinación de los datos."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "mtbf",
+   "mttr",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-037",
+  "area": "A11",
+  "subarea": "Pruebas de DR",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "Antes de un ejercicio de recuperación ante desastres, ¿qué elementos debería definirse?",
+  "codigo": "",
+  "alternativas": [
+   "Registro de hallazgos y acciones correctivas con responsables",
+   "Alcance, criterios de éxito y medición del RTO y RPO reales",
+   "Ejecutarlo sin aviso en producción y sin plan de reversión",
+   "No documentar nada para evitar sesgos"
+  ],
+  "correctas": [
+   0,
+   1
+  ],
+  "explicacion": "Un ejercicio sin medición ni seguimiento no mejora la recuperación.",
+  "justificacion": "Se prueba para medir y mejorar el plan.",
+  "porQueNo": {
+   "2": "Es riesgoso e irresponsable.",
+   "3": "Sin evidencia no hay aprendizaje ni mejora."
+  },
+  "fuente": "nist-cont",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "dr",
+   "ejercicio",
+   "pruebas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-038",
+  "area": "A11",
+  "subarea": "RTO y RPO",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Un RTO de 4 horas significa que se pueden perder hasta 4 horas de datos.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Son objetivos distintos.",
+  "justificacion": "El RTO es el tiempo máximo de recuperación del servicio; la pérdida de datos tolerable la define el RPO.",
+  "fuente": "nist-cont",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "rto",
+   "rpo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Falso",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: el RTO mide tiempo de recuperación y el RPO mide pérdida de datos.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A11-039",
+  "area": "A11",
+  "subarea": "Failover",
+  "competencia": "C10",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Un failover a un sitio secundario toma: detección 10 min, decisión 20 min, promoción de la base 15 min, cambio de DNS con TTL de 5 min y validación 30 min. El RTO objetivo es 60 minutos. Calcula y propón mejoras.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se espera suma correcta y mejoras con impacto medible.",
+  "justificacion": "Medir cada paso permite recortar el RTO donde más pesa.",
+  "porQueNo": {},
+  "fuente": "nist-cont",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "rto",
+   "failover",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Suma 80 minutos y concluye que excede el RTO por 20",
+    "puntos": 2
+   },
+   {
+    "criterio": "Identifica pasos a reducir (decisión, validación, DNS)",
+    "puntos": 2
+   },
+   {
+    "criterio": "Propone automatización y pruebas periódicas",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "10 + 20 + 15 + 5 + 30 = 80 min, 20 más que el objetivo. Mejoras: monitoreo y alerta automáticos para detección, decisión pre-autorizada con criterios claros (de 20 a 5 min), conmutación automatizada de base y DNS o balanceo global con TTL bajo, validación con pruebas automáticas (de 30 a 10 min). Así quedaría cerca de 45 min. Probar en ejercicios y medir de nuevo."
  }
 ]

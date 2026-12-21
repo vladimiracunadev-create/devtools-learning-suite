@@ -10,7 +10,7 @@
    "Consecuencia",
    "Revisión"
   ],
-  "ejemplo": "Ejemplo hipotético: En un caso hipotético distinguí lo reversible de lo irreversible y decidí lo mínimo, con una fecha para confirmar supuestos.",
+  "ejemplo": "Ejemplo hipotético: Separé lo reversible de lo irreversible, decidí solo lo mínimo necesario, anoté los supuestos abiertos y fijé una fecha para confirmarlos con datos.",
   "errores": [
    "Esperar certeza total",
    "No explicitar supuestos"
@@ -21,15 +21,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra manejo de incertidumbre y reversibilidad",
+    "criterio": "Separa explícitamente lo reversible de lo irreversible y dice que decide lo mínimo necesario ahora",
     "puntos": 4
    },
    {
-    "criterio": "Recorre decisión y fundamento y evidencia con un caso concreto",
+    "criterio": "Nombra los supuestos que adopta y cómo los confirmará (dato, prueba o consulta), con una fecha de verificación",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con revisión y evita: esperar certeza total",
+    "criterio": "Admite que no esperará certeza total y indica qué hallazgo le haría cambiar la decisión",
     "puntos": 3
    }
   ]
@@ -56,15 +56,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra aprendizaje y honestidad",
+    "criterio": "Cuenta un error propio concreto (qué decidió y con qué información) sin atribuirlo a terceros",
     "puntos": 3
    },
    {
-    "criterio": "Recorre decisión y fundamento y evidencia con un caso concreto",
+    "criterio": "Muestra el costo real que tuvo el error y cómo lo detectó y lo corrigió",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con revisión y evita: culpar a otros",
+    "criterio": "Cierra con un cambio de práctica verificable (checklist, revisión, criterio) que evita repetirlo",
     "puntos": 3
    }
   ]
@@ -91,15 +91,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra disciplina de registro y trazabilidad",
+    "criterio": "Describe un formato breve y concreto de registro (contexto, opciones, decisión, consecuencias) y dónde vive, junto al código o en un repositorio",
     "puntos": 3
    },
    {
-    "criterio": "Recorre decisión y fundamento y evidencia con un caso concreto",
+    "criterio": "Registra también las alternativas descartadas y el motivo, y enlaza la decisión con diagramas o requisitos",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con revisión y evita: documentos extensos que nadie lee",
+    "criterio": "Explica cómo se mantiene al día: estado, dueño y revisión, de modo que alguien nuevo la encuentre y la entienda",
     "puntos": 4
    }
   ]
@@ -126,15 +126,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra criterio para revisar sin paralizar",
+    "criterio": "Enumera disparadores objetivos de reapertura: cambio de un supuesto, de una norma, de volumen o un incidente relevante",
     "puntos": 5
    },
    {
-    "criterio": "Recorre decisión y fundamento y evidencia con un caso concreto",
+    "criterio": "Distingue un cambio de contexto de una simple preferencia y exige evidencia antes de reabrir",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con revisión y evita: reabrir todo constantemente",
+    "criterio": "Define un proceso acotado de revisión (quién, cuánto tiempo) y deja constancia de la nueva decisión sin paralizar al equipo",
     "puntos": 2
    }
   ]
@@ -161,15 +161,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra equilibrio entre necesidad actual y evolución",
+    "criterio": "Parte de la necesidad actual y de los requisitos conocidos, no de crecimiento hipotético",
     "puntos": 4
    },
    {
-    "criterio": "Recorre decisión y fundamento y evidencia con un caso concreto",
+    "criterio": "Deja costuras o límites entre módulos que permiten crecer después sin reescribir",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con revisión y evita: sobrediseñar por si acaso",
+    "criterio": "Fija un umbral medible (carga, equipos, costo) que justificaría escalar y lo vincula a una revisión programada",
     "puntos": 2
    }
   ]
@@ -196,15 +196,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra lealtad institucional y franqueza",
+    "criterio": "Expone por escrito riesgos concretos y una alternativa con datos, en el canal y momento adecuados",
     "puntos": 4
    },
    {
-    "criterio": "Recorre decisión y fundamento y evidencia con un caso concreto",
+    "criterio": "Si la decisión se mantiene, acuerda mitigaciones y la ejecuta con compromiso, sin sabotear ni ejecutar callado",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con revisión y evita: sabotear o ejecutar sin advertir",
+    "criterio": "Reconoce el límite: escala formalmente si hay ilegalidad o daño grave, y no personaliza el desacuerdo",
     "puntos": 3
    }
   ]
@@ -231,15 +231,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra autonomía versus coherencia",
+    "criterio": "Define criterios para estandarizar: interoperabilidad, seguridad, operación compartida o costo de soporte",
     "puntos": 3
    },
    {
-    "criterio": "Recorre decisión y fundamento y evidencia con un caso concreto",
+    "criterio": "Deja libre lo que queda contenido dentro del equipo y explica por qué no justifica un estándar",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con revisión y evita: estandarizar todo",
+    "criterio": "Describe cómo se publica, se hacen excepciones y se revisa el estándar para que no ahogue la autonomía",
     "puntos": 3
    }
   ]
@@ -266,15 +266,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra influencia basada en evidencia y servicio",
+    "criterio": "Describe un contexto donde no tenía autoridad formal y qué problema real del equipo identificó",
     "puntos": 3
    },
    {
-    "criterio": "Recorre contexto y acción de influencia con un caso concreto",
+    "criterio": "Muestra una acción de influencia basada en evidencia o servicio, como un prototipo, una demo o resolver un dolor ajeno",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con resultado observable y evita: apelar al título",
+    "criterio": "Reporta un resultado observable de adopción o apoyo y no apela al cargo ni impone por documento",
     "puntos": 4
    }
   ]
@@ -301,15 +301,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra mentoría y transferencia",
+    "criterio": "Describe prácticas concretas de transferencia: diseño en parejas, rotación de autoría de ADR o revisiones guiadas",
     "puntos": 5
    },
    {
-    "criterio": "Recorre contexto y acción de influencia con un caso concreto",
+    "criterio": "Revisa con preguntas en lugar de dar la respuesta y deja que la otra persona decida y se equivoque con seguridad",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con resultado observable y evita: concentrar el conocimiento",
+    "criterio": "Mide el avance (quién ya diseña solo, qué decisiones asume) y evita concentrar el conocimiento en sí mismo",
     "puntos": 2
    }
   ]
@@ -325,7 +325,7 @@
    "Apoyo al equipo",
    "Resultado observable"
   ],
-  "ejemplo": "Ejemplo hipotético: Escucharía causas, acordaría una primera entrega pequeña y protegería al equipo de cambios sin registro.",
+  "ejemplo": "Ejemplo hipotético: Escucharía a cada integrante las causas de los reinicios, acordaría una primera entrega pequeña en pocas semanas y protegería al equipo con un registro visible de cambios.",
   "errores": [
    "Discursos motivacionales",
    "Prometer que nada cambiará"
@@ -336,15 +336,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra lectura del equipo y recuperación de confianza",
+    "criterio": "Escucha primero las causas concretas del desánimo (reinicios, falta de decisión, cambios sin registro) antes de proponer nada",
     "puntos": 4
    },
    {
-    "criterio": "Recorre contexto y acción de influencia con un caso concreto",
+    "criterio": "Acuerda una primera entrega pequeña y alcanzable que devuelva evidencia de avance",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con resultado observable y evita: discursos motivacionales",
+    "criterio": "Protege al equipo con un control de cambios visible y no hace promesas que no puede cumplir",
     "puntos": 2
    }
   ]
@@ -360,7 +360,7 @@
    "Apoyo al equipo",
    "Resultado observable"
   ],
-  "ejemplo": "Ejemplo hipotético: Pido propuestas escritas previas, hago rondas y separo generar opciones de evaluarlas.",
+  "ejemplo": "Ejemplo hipotético: Pido propuestas escritas antes de la reunión, hago rondas de turno y separo generar opciones de evaluarlas, para que cada persona aporte antes de que se discuta.",
   "errores": [
    "Dejar que gane quien habla más",
    "Exponer a los callados sin preparación"
@@ -371,15 +371,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra facilitación inclusiva",
+    "criterio": "Prepara la reunión con insumos previos: propuestas escritas, agenda y reglas de participación",
     "puntos": 4
    },
    {
-    "criterio": "Recorre contexto y acción de influencia con un caso concreto",
+    "criterio": "Usa dinámicas concretas como rondas de turno y separar generar opciones de evaluarlas",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con resultado observable y evita: dejar que gane quien habla más",
+    "criterio": "Invita a los callados con preparación suficiente, sin exponerlos, y verifica que las decisiones recojan más voces",
     "puntos": 3
    }
   ]
@@ -406,15 +406,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra gestión de resistencia con respeto",
+    "criterio": "Pide el caso concreto donde el lineamiento falla y escucha la objeción técnica con respeto",
     "puntos": 3
    },
    {
-    "criterio": "Recorre contexto y acción de influencia con un caso concreto",
+    "criterio": "Acepta que puede corregir el lineamiento y lo ajusta si la evidencia lo respalda",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con resultado observable y evita: ignorarlo",
+    "criterio": "Si la objeción no prospera, acuerda una excepción acotada con dueño y fecha de revisión, sin ignorar ni ceder sin análisis",
     "puntos": 3
    }
   ]
@@ -441,15 +441,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra responsabilidad compartida",
+    "criterio": "Reconoce la parte propia del fallo, por ejemplo qué dejó ambiguo en el diseño, sin buscar culpables",
     "puntos": 3
    },
    {
-    "criterio": "Recorre contexto y acción de influencia con un caso concreto",
+    "criterio": "Colabora en la corrección inmediata con el equipo que ejecutó",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con resultado observable y evita: buscar culpables",
+    "criterio": "Revisa qué en el lineamiento o en el proceso permitió el error y lo cambia para que no se repita",
     "puntos": 4
    }
   ]
@@ -467,8 +467,8 @@
   ],
   "ejemplo": "Ejemplo hipotético: Entrego principios, restricciones y puntos de revisión, y dejo la solución al responsable, disponible para consultas.",
   "errores": [
-   "Delegar sin contexto",
-   "Rehacer el trabajo del otro"
+   "Delegar sin dar contexto ni restricciones",
+   "Rehacer el trabajo de la otra persona"
   ],
   "repreguntas": [
    "¿Qué no delega?",
@@ -476,15 +476,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra delegación con marco claro",
+    "criterio": "Entrega marco claro: principios, restricciones y objetivos de calidad, no el diseño terminado",
     "puntos": 5
    },
    {
-    "criterio": "Recorre contexto y acción de influencia con un caso concreto",
+    "criterio": "Define puntos de revisión acordados y su disponibilidad para consultas sin tomar el control",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con resultado observable y evita: delegar sin contexto",
+    "criterio": "Acepta soluciones distintas a la suya que cumplen el marco y evita rehacer el trabajo ajeno",
     "puntos": 2
    }
   ]
@@ -511,15 +511,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra método basado en requisitos",
+    "criterio": "Parte de requisitos concretos: patrones de acceso, volumen, consistencia, disponibilidad y capacidad de operación",
     "puntos": 4
    },
    {
-    "criterio": "Recorre requisitos y restricciones y alternativas con un caso concreto",
+    "criterio": "Compara al menos dos alternativas con criterios ponderados y explicitados, no por moda",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con prueba y decisión y evita: elegir por moda",
+    "criterio": "Valida con una prueba con datos representativos y considera quién operará la base y el costo de salir",
     "puntos": 2
    }
   ]
@@ -546,15 +546,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra análisis de costo total y sostenibilidad",
+    "criterio": "Compara costo total en un horizonte de años: licencias, soporte, habilidades internas, integración y salida",
     "puntos": 4
    },
    {
-    "criterio": "Recorre requisitos y restricciones y alternativas con un caso concreto",
+    "criterio": "Evalúa la sostenibilidad del código abierto (comunidad, mantenedores, ritmo de versiones) y el riesgo de dependencia del proveedor comercial",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con prueba y decisión y evita: suponer que abierto es gratis",
+    "criterio": "Desmiente las dos suposiciones comunes (abierto es gratis, pagar elimina el riesgo) y define un plan de salida",
     "puntos": 3
    }
   ]
@@ -581,15 +581,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra diseño de experimentos con criterios previos",
+    "criterio": "Fija antes de empezar hipótesis, métricas de éxito y un plazo, y no los cambia al final",
     "puntos": 3
    },
    {
-    "criterio": "Recorre requisitos y restricciones y alternativas con un caso concreto",
+    "criterio": "Prueba el mayor riesgo técnico o de integración, no solo la demo favorable",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con prueba y decisión y evita: convertir el prototipo en producción",
+    "criterio": "Declara que el prototipo se descarta o se reescribe y termina con una decisión documentada de adoptar o no",
     "puntos": 3
    }
   ]
@@ -616,15 +616,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra proporcionalidad de la complejidad",
+    "criterio": "Evalúa necesidades concretas: cantidad de servicios, variabilidad de carga, despliegue frecuente y equipos",
     "puntos": 3
    },
    {
-    "criterio": "Recorre requisitos y restricciones y alternativas con un caso concreto",
+    "criterio": "Revisa la madurez operativa y el costo de operar y asegurar el clúster, incluidas las habilidades",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con prueba y decisión y evita: darlo por obligatorio",
+    "criterio": "Presenta alternativas más simples (contenedores simples, máquinas automatizadas) y fija un criterio que activaría Kubernetes",
     "puntos": 4
    }
   ]
@@ -651,15 +651,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra ciclo de vida tecnológico",
+    "criterio": "Mantiene un catálogo con estados de ciclo de vida (adoptar, mantener, retirar) y fechas de fin de soporte",
     "puntos": 5
    },
    {
-    "criterio": "Recorre requisitos y restricciones y alternativas con un caso concreto",
+    "criterio": "Asigna un dueño a cada tecnología y un plan de retiro con plazos y costo",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con prueba y decisión y evita: actualizar solo ante fallas",
+    "criterio": "Revisa el catálogo periódicamente, no solo ante fallas, y cruza la información con los proyectos que dependen de cada tecnología",
     "puntos": 2
    }
   ]
@@ -677,8 +677,8 @@
   ],
   "ejemplo": "Ejemplo hipotético: Analizo sensibilidad y ubicación de datos, contratos, elasticidad, costos y capacidad interna; admito un enfoque híbrido.",
   "errores": [
-   "Dogma a favor o en contra",
-   "Omitir la salida del proveedor"
+   "Defender un dogma a favor o en contra de la nube",
+   "Omitir cómo se sale del proveedor"
   ],
   "repreguntas": [
    "¿Qué datos no movería sin análisis?",
@@ -686,15 +686,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra criterio con restricciones normativas",
+    "criterio": "Clasifica los datos por sensibilidad y verifica restricciones legales de ubicación y contratos",
     "puntos": 4
    },
    {
-    "criterio": "Recorre requisitos y restricciones y alternativas con un caso concreto",
+    "criterio": "Compara elasticidad, costo total y capacidad interna de operación en ambas opciones",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con prueba y decisión y evita: dogma a favor o en contra",
+    "criterio": "Contempla un enfoque híbrido y exige un plan de salida del proveedor, sin dogmas",
     "puntos": 2
    }
   ]
@@ -721,15 +721,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra evaluación de adopción",
+    "criterio": "Pregunta qué problema concreto resuelve el framework y qué existe hoy para ese problema",
     "puntos": 4
    },
    {
-    "criterio": "Recorre requisitos y restricciones y alternativas con un caso concreto",
+    "criterio": "Revisa soporte y comunidad, seguridad, licencia, habilidades disponibles y solapamiento con lo ya aprobado",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con prueba y decisión y evita: aceptarlo por popularidad",
+    "criterio": "Decide con criterios documentados (aceptar, acotar a un piloto o rechazar) y no por popularidad ni por novedad",
     "puntos": 3
    }
   ]
@@ -756,15 +756,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra mediación técnica",
+    "criterio": "Traduce las posturas de ambos lados a riesgo y plazo e identifica el interés legítimo de cada uno",
     "puntos": 3
    },
    {
-    "criterio": "Recorre intereses de cada parte y datos comunes con un caso concreto",
+    "criterio": "Propone controles automatizados en el pipeline y define qué bloquea el despliegue y qué solo advierte",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con acuerdo y seguimiento y evita: elegir un bando",
+    "criterio": "Acuerda una forma de medir y revisar el resultado, sin tomar bando ni dejar seguridad para el final",
     "puntos": 3
    }
   ]
@@ -791,15 +791,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra gobierno de datos y negociación",
+    "criterio": "Mapea quién crea, modifica y consume el dato y los intereses de cada área",
     "puntos": 3
    },
    {
-    "criterio": "Recorre intereses de cada parte y datos comunes con un caso concreto",
+    "criterio": "Propone un responsable por atributo y reglas de calidad en vez de duplicar el dato",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con acuerdo y seguimiento y evita: duplicar el dato para cada área",
+    "criterio": "Define una escalación al comité de gobierno si no hay acuerdo y registra la decisión",
     "puntos": 4
    }
   ]
@@ -826,15 +826,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra gestión contractual serena",
+    "criterio": "Revisa contrato, alcance, actas y trazabilidad de requisitos antes de discutir",
     "puntos": 5
    },
    {
-    "criterio": "Recorre intereses de cada parte y datos comunes con un caso concreto",
+    "criterio": "Distingue defecto de cambio de alcance y propone cada camino con su costo",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con acuerdo y seguimiento y evita: negociar de palabra",
+    "criterio": "Canaliza por la contraparte formal, deja todo por escrito y no amenaza sin respaldo",
     "puntos": 2
    }
   ]
@@ -861,15 +861,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra recuperación de la relación",
+    "criterio": "Averigua si el rechazo se debe a una necesidad no cubierta, a fallas o a falta de adopción",
     "puntos": 4
    },
    {
-    "criterio": "Recorre intereses de cada parte y datos comunes con un caso concreto",
+    "criterio": "Contrasta con los criterios de aceptación acordados y con evidencia de uso",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con acuerdo y seguimiento y evita: exigir la firma",
+    "criterio": "Propone correcciones priorizadas con fechas y no exige la firma ni rehace todo sin análisis",
     "puntos": 2
    }
   ]
@@ -896,15 +896,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra decisión por criterios",
+    "criterio": "Acuerda primero con ambos los criterios de evaluación (acoplamiento, operación, costo, riesgo)",
     "puntos": 4
    },
    {
-    "criterio": "Recorre intereses de cada parte y datos comunes con un caso concreto",
+    "criterio": "Puntúa ambas propuestas contra esos criterios y prueba el punto discutido con un experimento",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con acuerdo y seguimiento y evita: fusionar ambos para contentar",
+    "criterio": "Decide por criterios, no por antigüedad ni fusionando para complacer, y registra la decisión",
     "puntos": 3
    }
   ]
@@ -931,15 +931,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra firmeza proporcional",
+    "criterio": "Pregunta qué necesidad cubre la tecnología no autorizada antes de juzgar",
     "puntos": 3
    },
    {
-    "criterio": "Recorre intereses de cada parte y datos comunes con un caso concreto",
+    "criterio": "Evalúa el riesgo concreto (seguridad, soporte, costo, dependencias) y los datos que ya maneja",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con acuerdo y seguimiento y evita: sancionar de inmediato",
+    "criterio": "Ofrece un camino con plazo: incorporarla, acotarla como excepción o migrar, sin sancionar de inmediato ni ignorar",
     "puntos": 3
    }
   ]
@@ -966,15 +966,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra traducción a impacto institucional",
+    "criterio": "Habla en términos de impacto institucional: riesgo de no cumplir, costo de mantener y continuidad, sin jerga",
     "puntos": 3
    },
    {
-    "criterio": "Recorre audiencia y mensaje principal con un caso concreto",
+    "criterio": "Presenta opciones con costos, plazos y consecuencias de no actuar, con datos y no con alarma",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con comprobación de entendimiento y evita: explicar la tecnología",
+    "criterio": "Comprueba que entendió y que sabe qué decisión se le pide",
     "puntos": 4
    }
   ]
@@ -1001,15 +1001,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra uso de vistas y niveles",
+    "criterio": "Usa vistas por nivel (contexto, contenedores, componentes) adecuadas a cada audiencia",
     "puntos": 5
    },
    {
-    "criterio": "Recorre audiencia y mensaje principal con un caso concreto",
+    "criterio": "Mantiene una fuente única del modelo para que las vistas sean coherentes",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con comprobación de entendimiento y evita: un diagrama gigante para todos",
+    "criterio": "Incluye leyenda y notación explicada y valida con cada audiencia que entiende lo esencial",
     "puntos": 2
    }
   ]
@@ -1027,7 +1027,7 @@
   ],
   "ejemplo": "Ejemplo hipotético: Informo impacto, acciones en curso y hora del próximo reporte, separando hechos de hipótesis.",
   "errores": [
-   "Guardar silencio",
+   "Guardar silencio hasta conocer la causa",
    "Anunciar una causa no confirmada"
   ],
   "repreguntas": [
@@ -1036,15 +1036,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra transparencia sin especular",
+    "criterio": "Informa impacto, alcance y acciones en curso con hora del próximo reporte",
     "puntos": 4
    },
    {
-    "criterio": "Recorre audiencia y mensaje principal con un caso concreto",
+    "criterio": "Separa hechos confirmados de hipótesis y no anuncia una causa no confirmada",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con comprobación de entendimiento y evita: guardar silencio",
+    "criterio": "Adapta el mensaje a cada audiencia (técnica, directiva, usuarios) y comunica de forma regular sin silencio",
     "puntos": 2
    }
   ]
@@ -1062,8 +1062,8 @@
   ],
   "ejemplo": "Ejemplo hipotético: Señalo el riesgo concreto, el escenario donde aparece y ofrezco revisar alternativas juntos.",
   "errores": [
-   "Juzgar a la persona",
-   "Comentarios vagos"
+   "Juzgar a la persona en vez del diseño",
+   "Dar comentarios vagos sin escenario ni alternativa"
   ],
   "repreguntas": [
    "¿Lo haría en público?",
@@ -1071,15 +1071,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra respeto y especificidad",
+    "criterio": "Critica el diseño, no a la persona, y señala el riesgo concreto con el escenario donde aparece",
     "puntos": 4
    },
    {
-    "criterio": "Recorre audiencia y mensaje principal con un caso concreto",
+    "criterio": "Ofrece alternativas o revisa juntos opciones en vez de quedarse en comentarios vagos",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con comprobación de entendimiento y evita: juzgar a la persona",
+    "criterio": "Cuida el momento y canal y verifica que la otra persona entendió y puede responder",
     "puntos": 3
    }
   ]
@@ -1106,15 +1106,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra difusión práctica",
+    "criterio": "Identifica a quién va dirigido el estándar y qué problema le resuelve",
     "puntos": 3
    },
    {
-    "criterio": "Recorre audiencia y mensaje principal con un caso concreto",
+    "criterio": "Lo entrega con plantillas, ejemplos funcionando y una vía de consulta",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con comprobación de entendimiento y evita: publicarlo y olvidarlo",
+    "criterio": "Mide uso o recoge dudas y corrige el estándar con esa retroalimentación",
     "puntos": 3
    }
   ]
@@ -1141,15 +1141,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra oportunidad y propuesta de opciones",
+    "criterio": "Avisa en cuanto la tendencia es clara, no al final",
     "puntos": 3
    },
    {
-    "criterio": "Recorre audiencia y mensaje principal con un caso concreto",
+    "criterio": "Explica la causa con hechos y no con excusas",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con comprobación de entendimiento y evita: avisar al final",
+    "criterio": "Trae opciones (recortar alcance, mover fecha, sumar recursos) con una recomendación propia",
     "puntos": 4
    }
   ]
@@ -1176,15 +1176,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra gobierno ágil",
+    "criterio": "Limita la revisión del comité a decisiones de alto impacto con criterios publicados",
     "puntos": 5
    },
    {
-    "criterio": "Recorre marco y roles y proceso proporcional con un caso concreto",
+    "criterio": "Fija plazos de respuesta y un camino de autoservicio para lo demás",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con medición y evita: aprobar cada cambio",
+    "criterio": "Mide su efecto (tiempos de decisión, excepciones) y ajusta para que no sea un cuello de botella",
     "puntos": 2
    }
   ]
@@ -1211,15 +1211,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra mantenimiento continuo",
+    "criterio": "Asigna un dueño y versiona la arquitectura de referencia",
     "puntos": 4
    },
    {
-    "criterio": "Recorre marco y roles y proceso proporcional con un caso concreto",
+    "criterio": "Define revisiones periódicas y un canal para que los proyectos propongan cambios",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con medición y evita: publicarla una vez",
+    "criterio": "La vincula a proyectos reales y controla su uso, no solo la publica",
     "puntos": 2
    }
   ]
@@ -1246,15 +1246,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra validación basada en evidencia",
+    "criterio": "Fija puntos de control en diseño y antes de producción, no solo al final",
     "puntos": 4
    },
    {
-    "criterio": "Recorre marco y roles y proceso proporcional con un caso concreto",
+    "criterio": "Automatiza en el pipeline lo verificable (reglas de arquitectura, dependencias, seguridad)",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con medición y evita: revisar solo al final",
+    "criterio": "Pide evidencia y no declaraciones, y documenta desviaciones con su tratamiento",
     "puntos": 3
    }
   ]
@@ -1281,15 +1281,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra claridad de responsabilidades",
+    "criterio": "Define roles concretos: propietario de negocio, custodio de datos y operador de plataforma",
     "puntos": 3
    },
    {
-    "criterio": "Recorre marco y roles y proceso proporcional con un caso concreto",
+    "criterio": "Asigna mandato, tiempo y decisiones a cada rol",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con medición y evita: dejar todo a ti",
+    "criterio": "Establece cómo se resuelven conflictos y cómo se mide que los roles funcionan",
     "puntos": 3
    }
   ]
@@ -1316,15 +1316,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra visibilidad y priorización",
+    "criterio": "Registra la deuda con impacto, costo de no pagarla y dueño",
     "puntos": 3
    },
    {
-    "criterio": "Recorre marco y roles y proceso proporcional con un caso concreto",
+    "criterio": "Reserva capacidad fija en cada ciclo para reducirla",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con medición y evita: prometer eliminarla toda",
+    "criterio": "La reporta junto a los riesgos a quien decide y no promete eliminarla toda",
     "puntos": 4
    }
   ]
@@ -1351,15 +1351,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra adaptación del marco",
+    "criterio": "Adapta el marco: usa solo las fases y artefactos que responden preguntas actuales",
     "puntos": 5
    },
    {
-    "criterio": "Recorre marco y roles y proceso proporcional con un caso concreto",
+    "criterio": "Empieza por un dominio acotado con un resultado visible",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con medición y evita: aplicar el adm completo mecánicamente",
+    "criterio": "Mide valor y retira lo que no se usa, sin aplicar el ADM completo ni confundir marco con documentos",
     "puntos": 2
    }
   ]
@@ -1377,8 +1377,8 @@
   ],
   "ejemplo": "Ejemplo hipotético: Recorro escenarios de calidad, fallas de dependencias y amenazas con quienes operarán la solución.",
   "errores": [
-   "Lista genérica",
-   "Hacerlo solo"
+   "Entregar una lista genérica de riesgos sin escenarios",
+   "Hacerlo solo, sin quienes operarán la solución"
   ],
   "repreguntas": [
    "¿Qué es un punto único de falla?",
@@ -1386,15 +1386,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra análisis preventivo",
+    "criterio": "Recorre escenarios de calidad, fallas de dependencias y amenazas en lugar de una lista genérica",
     "puntos": 4
    },
    {
-    "criterio": "Recorre identificación y probabilidad e impacto con un caso concreto",
+    "criterio": "Involucra a quienes operarán y a seguridad, negocio y otros equipos",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con responsable y seguimiento y evita: lista genérica",
+    "criterio": "Documenta los riesgos con dueño y los revisa en hitos del proyecto",
     "puntos": 2
    }
   ]
@@ -1421,15 +1421,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra criterio comparativo",
+    "criterio": "Define escalas explícitas de impacto (servicio, datos, cumplimiento) y de probabilidad",
     "puntos": 4
    },
    {
-    "criterio": "Recorre identificación y probabilidad e impacto con un caso concreto",
+    "criterio": "Ordena por exposición y urgencia con esos criterios, no por quién insiste",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con responsable y seguimiento y evita: marcar todo alto",
+    "criterio": "Revisa la priorización cuando cambia el contexto y comunica por qué algo no es lo más urgente",
     "puntos": 3
    }
   ]
@@ -1456,15 +1456,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra rendición de cuentas",
+    "criterio": "Describe la consecuencia concreta del riesgo y el costo de mitigarlo, sin exagerar",
     "puntos": 3
    },
    {
-    "criterio": "Recorre identificación y probabilidad e impacto con un caso concreto",
+    "criterio": "Pide aceptación formal con dueño, fecha de revisión y condición de reapertura",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con responsable y seguimiento y evita: aceptarlo en silencio",
+    "criterio": "Deja constancia escrita y no acepta en silencio ni insiste una vez decidido",
     "puntos": 3
    }
   ]
@@ -1491,15 +1491,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra gestión de concentración",
+    "criterio": "Identifica qué es crítico del proveedor: datos exportables, interfaces estándar y contratos",
     "puntos": 3
    },
    {
-    "criterio": "Recorre identificación y probabilidad e impacto con un caso concreto",
+    "criterio": "Estima el esfuerzo de salida y el daño probable de una falla del proveedor",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con responsable y seguimiento y evita: buscar independencia total a cualquier costo",
+    "criterio": "Mitiga donde el daño sería alto (alternativa, cláusulas, copias) sin buscar independencia total a cualquier costo",
     "puntos": 4
    }
   ]
@@ -1526,15 +1526,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra visión legal, técnica y de calidad",
+    "criterio": "Revisa base legal, finalidad y consentimiento o convenio para intercambiar los datos",
     "puntos": 5
    },
    {
-    "criterio": "Recorre identificación y probabilidad e impacto con un caso concreto",
+    "criterio": "Evalúa la calidad de los datos, los cambios de formato y la disponibilidad del otro lado",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con responsable y seguimiento y evita: pensar solo en la conectividad",
+    "criterio": "Acuerda responsables, protección en tránsito y un procedimiento ante cambios o incidentes",
     "puntos": 2
    }
   ]
@@ -1561,15 +1561,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra continuidad del conocimiento",
+    "criterio": "Prioriza documentar operación y recuperación del sistema crítico, no un manual enorme",
     "puntos": 4
    },
    {
-    "criterio": "Recorre identificación y probabilidad e impacto con un caso concreto",
+    "criterio": "Empareja a un respaldo y rota tareas para repartir el conocimiento",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con responsable y seguimiento y evita: pedir un manual enorme",
+    "criterio": "Prueba que otra persona puede desplegar y recuperar sola, sin confiar en la permanencia del experto",
     "puntos": 2
    }
   ]
@@ -1596,15 +1596,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra visión de ciclo de vida",
+    "criterio": "Incluye todo el ciclo de vida: adquisición, implementación, migración, operación, soporte, capacitación y retiro",
     "puntos": 4
    },
    {
-    "criterio": "Recorre costo total y supuestos con un caso concreto",
+    "criterio": "Declara supuestos y rangos de incertidumbre, no una cifra única",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con beneficio y control y evita: contar solo licencias",
+    "criterio": "Compara costo total entre alternativas y no solo licencias",
     "puntos": 3
    }
   ]
@@ -1631,15 +1631,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra optimización informada",
+    "criterio": "Mide uso real y costo por servicio antes de recortar",
     "puntos": 3
    },
    {
-    "criterio": "Recorre costo total y supuestos con un caso concreto",
+    "criterio": "Actúa sobre ociosidad y sobredimensionamiento sin recortar parejo ni eliminar respaldos",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con beneficio y control y evita: recortar parejo",
+    "criterio": "Verifica contra objetivos de servicio antes y después del ahorro",
     "puntos": 3
    }
   ]
@@ -1666,15 +1666,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra argumento cuantificado",
+    "criterio": "Cuantifica el costo actual del proceso manual (horas, errores, demoras)",
     "puntos": 3
    },
    {
-    "criterio": "Recorre costo total y supuestos con un caso concreto",
+    "criterio": "Compara con el costo de construir y mantener la automatización, con plazo de recuperación",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con beneficio y control y evita: automatizar lo raro e inestable",
+    "criterio": "Evita automatizar lo raro o inestable y no promete eliminar personal",
     "puntos": 4
    }
   ]
@@ -1701,15 +1701,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra neutralidad y verificabilidad",
+    "criterio": "Describe capacidades, estándares y niveles de servicio, no una marca ni una ficha de producto",
     "puntos": 5
    },
    {
-    "criterio": "Recorre costo total y supuestos con un caso concreto",
+    "criterio": "Incluye criterios comprobables, propiedad de los datos y condiciones de salida",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con beneficio y control y evita: copiar la ficha de un producto",
+    "criterio": "Mantiene neutralidad y trazabilidad para que la evaluación sea defendible",
     "puntos": 2
    }
   ]
@@ -1736,15 +1736,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra disciplina financiera",
+    "criterio": "Etiqueta recursos por proyecto y responsable",
     "puntos": 4
    },
    {
-    "criterio": "Recorre costo total y supuestos con un caso concreto",
+    "criterio": "Fija presupuestos y alertas automáticas",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con beneficio y control y evita: mirar la factura al final del año",
+    "criterio": "Revisa el gasto cada mes con los equipos responsables y actúa sobre las desviaciones",
     "puntos": 2
    }
   ]
@@ -1771,15 +1771,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra juicio de diferenciación",
+    "criterio": "Distingue lo propio de la misión que no cubre el mercado de lo común",
     "puntos": 4
    },
    {
-    "criterio": "Recorre costo total y supuestos con un caso concreto",
+    "criterio": "Cuenta adaptación, mantenimiento y dependencia en ambos caminos",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con beneficio y control y evita: creer que el desarrollo propio es gratis",
+    "criterio": "Evita creer que lo propio es gratis y personalizar el producto hasta que no se pueda actualizar",
     "puntos": 3
    }
   ]
@@ -1806,15 +1806,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra migración incremental",
+    "criterio": "Mapea el monolito y sus dominios antes de dividir",
     "puntos": 3
    },
    {
-    "criterio": "Recorre diagnóstico del legado y estrategia incremental con un caso concreto",
+    "criterio": "Aplica una estrategia incremental: fachada, extraer capacidades de bajo acoplamiento y comparar en paralelo",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con retiro y medición y evita: reescritura total de una vez",
+    "criterio": "Planifica la convivencia, los datos y el retiro de lo antiguo, sin reescritura total de una vez",
     "puntos": 3
    }
   ]
@@ -1832,8 +1832,8 @@
   ],
   "ejemplo": "Ejemplo hipotético: Cruzo valor para el negocio con estado técnico y costo, y elijo por aplicación con su riesgo.",
   "errores": [
-   "Misma receta para todas",
-   "Ignorar usuarios y datos"
+   "Aplicar la misma receta a todas las aplicaciones",
+   "Ignorar a usuarios y datos"
   ],
   "repreguntas": [
    "¿Qué evidencia recoge?",
@@ -1841,15 +1841,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra análisis de cartera",
+    "criterio": "Evalúa cada aplicación según valor de negocio, estado técnico, costo y riesgo",
     "puntos": 3
    },
    {
-    "criterio": "Recorre diagnóstico del legado y estrategia incremental con un caso concreto",
+    "criterio": "Elige por aplicación entre mantener, rehospedar, refactorizar o reemplazar, no una receta única",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con retiro y medición y evita: misma receta para todas",
+    "criterio": "Considera usuarios y datos y define un criterio de revisión periódica",
     "puntos": 4
    }
   ]
@@ -1876,15 +1876,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra ingeniería inversa colaborativa",
+    "criterio": "Combina lectura de código, datos históricos, entrevistas y operación real",
     "puntos": 5
    },
    {
-    "criterio": "Recorre diagnóstico del legado y estrategia incremental con un caso concreto",
+    "criterio": "Escribe pruebas de caracterización antes de cambiar nada",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con retiro y medición y evita: confiar solo en la memoria",
+    "criterio": "Valida con quienes conocen el negocio y documenta las reglas recuperadas",
     "puntos": 2
    }
   ]
@@ -1911,15 +1911,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra cuidado de integridad y trazabilidad",
+    "criterio": "Perfila los datos y define mapeos versionados",
     "puntos": 4
    },
    {
-    "criterio": "Recorre diagnóstico del legado y estrategia incremental con un caso concreto",
+    "criterio": "Ensaya varias veces la migración y concilia conteos y totales antes del corte",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con retiro y medición y evita: migrar una sola vez sin ensayo",
+    "criterio": "Mantiene trazabilidad y registro de lo limpiado, con plan de reversa",
     "puntos": 2
    }
   ]
@@ -1946,15 +1946,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra rediseño junto a usuarios",
+    "criterio": "Modela el proceso actual con quienes lo operan",
     "puntos": 4
    },
    {
-    "criterio": "Recorre diagnóstico del legado y estrategia incremental con un caso concreto",
+    "criterio": "Elimina pasos sin valor antes de automatizar",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con retiro y medición y evita: copiar pantallas antiguas",
+    "criterio": "Acuerda el proceso futuro y evita copiar pantallas antiguas",
     "puntos": 3
    }
   ]
@@ -1981,15 +1981,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra métricas de valor",
+    "criterio": "Establece una línea base de tiempos, incidentes, costo de cambio y satisfacción antes de empezar",
     "puntos": 3
    },
    {
-    "criterio": "Recorre diagnóstico del legado y estrategia incremental con un caso concreto",
+    "criterio": "Compara las métricas durante y después con valores concretos",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con retiro y medición y evita: medir solo líneas migradas",
+    "criterio": "Verifica el retiro efectivo de lo antiguo y no mide solo líneas migradas",
     "puntos": 3
    }
   ]
@@ -2016,15 +2016,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra especificación de atributos de calidad",
+    "criterio": "Rechaza el adjetivo y pregunta qué operación, usuario y momento importan",
     "puntos": 3
    },
    {
-    "criterio": "Recorre atributos relevantes y escenarios medibles con un caso concreto",
+    "criterio": "Fija una meta medible con carga y percentil, no solo promedio",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con mejora y evita: aceptar adjetivos",
+    "criterio": "Define cómo se prueba y quién monitorea en producción, con acción si se incumple",
     "puntos": 4
    }
   ]
@@ -2051,15 +2051,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra cobertura proporcional",
+    "criterio": "Propone una pirámide: unitarias, de contrato productor-consumidor y pocos flujos de extremo a extremo",
     "puntos": 5
    },
    {
-    "criterio": "Recorre atributos relevantes y escenarios medibles con un caso concreto",
+    "criterio": "Cubre errores, reintentos y datos inválidos, no solo el caso feliz",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con mejora y evita: probar solo el caso feliz",
+    "criterio": "Automatiza en el pipeline y mantiene ambientes y datos de prueba controlados",
     "puntos": 2
    }
   ]
@@ -2086,15 +2086,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra control por dimensiones",
+    "criterio": "Define reglas por dimensión (completitud, validez, consistencia, oportunidad) en cada etapa",
     "puntos": 4
    },
    {
-    "criterio": "Recorre atributos relevantes y escenarios medibles con un caso concreto",
+    "criterio": "Fija umbrales, responsables y bitácora de lo corregido",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con mejora y evita: corregir al final a mano",
+    "criterio": "No borra atípicos sin revisión ni corrige solo al final a mano",
     "puntos": 2
    }
   ]
@@ -2121,15 +2121,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra gestión consciente de deuda",
+    "criterio": "Define un mínimo no negociable (pruebas, revisión, seguridad)",
     "puntos": 4
    },
    {
-    "criterio": "Recorre atributos relevantes y escenarios medibles con un caso concreto",
+    "criterio": "Registra los atajos como deuda con fecha de pago",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con mejora y evita: eliminar pruebas",
+    "criterio": "Negocia alcance y plazo con evidencia y evita eliminar pruebas o perfeccionar indefinidamente",
     "puntos": 3
    }
   ]
@@ -2156,15 +2156,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra inclusión desde el diseño",
+    "criterio": "Incluye la accesibilidad en los requisitos y criterios de aceptación desde el inicio",
     "puntos": 3
    },
    {
-    "criterio": "Recorre atributos relevantes y escenarios medibles con un caso concreto",
+    "criterio": "Usa semántica, contraste y navegación por teclado como práctica de diseño",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con mejora y evita: dejarla al final",
+    "criterio": "Prueba con lector de pantalla y con personas usuarias, no solo con herramientas automáticas",
     "puntos": 3
    }
   ]
@@ -2191,15 +2191,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra análisis de causa raíz",
+    "criterio": "Agrupa los defectos por origen y causa raíz",
     "puntos": 3
    },
    {
-    "criterio": "Recorre atributos relevantes y escenarios medibles con un caso concreto",
+    "criterio": "Agrega pruebas de regresión en los puntos de falla",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con mejora y evita: sumar aprobaciones",
+    "criterio": "Corrige la práctica que los permite y mide si la reaparición baja",
     "puntos": 4
    }
   ]
@@ -2226,15 +2226,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra experimentación controlada",
+    "criterio": "Elige un proceso no crítico con límites claros",
     "puntos": 5
    },
    {
-    "criterio": "Recorre problema real y hipótesis con un caso concreto",
+    "criterio": "Usa datos sintéticos y criterios de salida acordados, con reversa posible",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con escalamiento o descarte y evita: probar en producción",
+    "criterio": "Obtiene aval de quienes gestionan el riesgo y no experimenta en producción",
     "puntos": 2
    }
   ]
@@ -2261,15 +2261,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra criterio sobre casos y riesgos",
+    "criterio": "Propone casos acotados de uso (por ejemplo apoyo a la codificación) con un problema real detrás",
     "puntos": 4
    },
    {
-    "criterio": "Recorre problema real y hipótesis con un caso concreto",
+    "criterio": "Mide error y sesgo con revisión humana",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con escalamiento o descarte y evita: aplicarla sin evaluar sesgo",
+    "criterio": "Establece límites firmes: no enviar datos reservados a terceros y registrar el uso",
     "puntos": 2
    }
   ]
@@ -2287,8 +2287,8 @@
   ],
   "ejemplo": "Ejemplo hipotético: Reservo tiempo acotado, evalúo contra problemas del catálogo y publico una recomendación breve.",
   "errores": [
-   "Seguir cada moda",
-   "No mirar hacia afuera"
+   "Seguir cada moda tecnológica",
+   "No mirar hacia afuera ni evaluar nada nuevo"
   ],
   "repreguntas": [
    "¿Qué fuentes consulta?",
@@ -2296,15 +2296,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra vigilancia enfocada",
+    "criterio": "Reserva tiempo acotado y un responsable para la vigilancia",
     "puntos": 4
    },
    {
-    "criterio": "Recorre problema real y hipótesis con un caso concreto",
+    "criterio": "Evalúa cada tecnología contra problemas reales del catálogo, no por moda",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con escalamiento o descarte y evita: seguir cada moda",
+    "criterio": "Publica una recomendación breve (adoptar, probar o descartar) con fecha de revisión",
     "puntos": 3
    }
   ]
@@ -2331,15 +2331,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra paso de idea a valor",
+    "criterio": "Cuantifica el proceso actual y el beneficio esperado",
     "puntos": 3
    },
    {
-    "criterio": "Recorre problema real y hipótesis con un caso concreto",
+    "criterio": "Hace un prototipo acotado con dueño y criterio de éxito",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con escalamiento o descarte y evita: prototipo sin dueño",
+    "criterio": "Define presupuesto de operación y plan de escalamiento o descarte",
     "puntos": 3
    }
   ]
@@ -2366,15 +2366,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra diseño de capacidades comunes",
+    "criterio": "Parte de necesidades repetidas observadas en varias áreas",
     "puntos": 3
    },
    {
-    "criterio": "Recorre problema real y hipótesis con un caso concreto",
+    "criterio": "Publica un catálogo con dueño, interfaz documentada y soporte",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con escalamiento o descarte y evita: crear plataformas sin usuarios",
+    "criterio": "Mide el uso real y retira lo que nadie usa, sin copiar código entre áreas",
     "puntos": 4
    }
   ]
@@ -2401,15 +2401,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra realismo operativo",
+    "criterio": "Identifica las brechas de soporte, seguridad y costo para operar a escala",
     "puntos": 5
    },
    {
-    "criterio": "Recorre problema real y hipótesis con un caso concreto",
+    "criterio": "Mantiene el piloto como piloto hasta cerrarlas, o lo descarta",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con escalamiento o descarte y evita: pasarlo igual a producción",
+    "criterio": "Comunica las limitaciones con transparencia y no lo pasa a producción igual",
     "puntos": 2
    }
   ]
@@ -2436,15 +2436,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra acuerdo basado en impacto",
+    "criterio": "Muestra al área usuaria qué pasa tras horas y días de caída",
     "puntos": 4
    },
    {
-    "criterio": "Recorre impacto y objetivos rto y rpo y estrategia con un caso concreto",
+    "criterio": "Pregunta cuánto dato puede rehacerse y fija RPO y RTO por servicio",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con actualización y evita: fijarlos desde ti",
+    "criterio": "Presenta el costo de cada nivel y cierra con un acuerdo firmado, no con cero para todo",
     "puntos": 2
    }
   ]
@@ -2471,15 +2471,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra verificación de restauración",
+    "criterio": "Programa restauraciones periódicas en un ambiente aislado",
     "puntos": 4
    },
    {
-    "criterio": "Recorre impacto y objetivos rto y rpo y estrategia con un caso concreto",
+    "criterio": "Mide el tiempo de recuperación y verifica la integridad de la aplicación",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con actualización y evita: confiar en el mensaje de éxito",
+    "criterio": "Mantiene copias aisladas del original y no confía en el mensaje de éxito",
     "puntos": 3
    }
   ]
@@ -2506,15 +2506,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra plan para hitos críticos",
+    "criterio": "Identifica los hitos críticos y congela cambios cerca de la fecha",
     "puntos": 3
    },
    {
-    "criterio": "Recorre impacto y objetivos rto y rpo y estrategia con un caso concreto",
+    "criterio": "Prepara un canal alternativo (por ejemplo una publicación estática) y lo ensaya",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con actualización y evita: desplegar ese mismo día",
+    "criterio": "Asigna decisores y suplentes y no depende de una sola persona",
     "puntos": 3
    }
   ]
@@ -2541,15 +2541,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra dominio conceptual aplicado",
+    "criterio": "Define alta disponibilidad como tolerancia a fallas de componentes con redundancia",
     "puntos": 3
    },
    {
-    "criterio": "Recorre impacto y objetivos rto y rpo y estrategia con un caso concreto",
+    "criterio": "Define recuperación ante desastres como restauración tras pérdida del sitio o corrupción, con copias aisladas",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con actualización y evita: creer que replicar es respaldar",
+    "criterio": "Explica que replicar no es respaldar y que ambas se prueban con simulacros",
     "puntos": 4
    }
   ]
@@ -2576,15 +2576,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra planificación de pruebas",
+    "criterio": "Parte de un ejercicio de mesa y avanza a una restauración aislada",
     "puntos": 5
    },
    {
-    "criterio": "Recorre impacto y objetivos rto y rpo y estrategia con un caso concreto",
+    "criterio": "Define alcance, reglas de detención y reversa para no arriesgar producción",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con actualización y evita: simulacro improvisado",
+    "criterio": "Registra brechas con responsables y plazos y repite el ejercicio",
     "puntos": 2
    }
   ]
@@ -2611,15 +2611,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra resiliencia",
+    "criterio": "Aplica tiempos límite, reintentos acotados y corte de circuito",
     "puntos": 4
    },
    {
-    "criterio": "Recorre impacto y objetivos rto y rpo y estrategia con un caso concreto",
+    "criterio": "Encola lo diferible y mantiene las funciones esenciales",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con actualización y evita: reintentar sin control",
+    "criterio": "Avisa al usuario qué sigue disponible y prueba el modo degradado",
     "puntos": 2
    }
   ]
@@ -2646,15 +2646,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra integración temprana",
+    "criterio": "Clasifica los datos y modela amenazas al inicio del diseño",
     "puntos": 4
    },
    {
-    "criterio": "Recorre activos y amenazas y controles en capas con un caso concreto",
+    "criterio": "Traduce los controles en requisitos verificables",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con cumplimiento y evidencia y evita: revisar al final",
+    "criterio": "Los verifica en el pipeline y no depende solo del perímetro",
     "puntos": 3
    }
   ]
@@ -2681,15 +2681,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra protección y secreto estadístico",
+    "criterio": "Separa identificadores y aplica seudonimización, reconociendo que quitar el nombre no anonimiza",
     "puntos": 3
    },
    {
-    "criterio": "Recorre activos y amenazas y controles en capas con un caso concreto",
+    "criterio": "Da acceso mínimo y temporal, con registro de consultas",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con cumplimiento y evidencia y evita: creer que quitar el nombre anonimiza",
+    "criterio": "Controla las salidas con revisión de riesgo de reidentificación y evita copias locales",
     "puntos": 3
    }
   ]
@@ -2716,15 +2716,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra reacción ordenada",
+    "criterio": "La revoca y rota de inmediato, antes de limpiar el repositorio",
     "puntos": 3
    },
    {
-    "criterio": "Recorre activos y amenazas y controles en capas con un caso concreto",
+    "criterio": "Revisa su uso y el historial para evaluar un posible acceso no autorizado",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con cumplimiento y evidencia y evita: solo borrar el archivo",
+    "criterio": "Avisa según el procedimiento y agrega detección automática de secretos",
     "puntos": 4
    }
   ]
@@ -2751,15 +2751,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra priorización por riesgo",
+    "criterio": "Considera explotación conocida, exposición, criticidad del dato y disponibilidad del parche",
     "puntos": 5
    },
    {
-    "criterio": "Recorre activos y amenazas y controles en capas con un caso concreto",
+    "criterio": "Fija plazos por nivel de riesgo y no solo por puntaje",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con cumplimiento y evidencia y evita: guiarse solo por el puntaje",
+    "criterio": "Acepta excepciones solo con dueño y fecha de vencimiento",
     "puntos": 2
    }
   ]
@@ -2786,15 +2786,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra adopción gradual",
+    "criterio": "Define confianza cero como verificar cada acceso según identidad y contexto",
     "puntos": 4
    },
    {
-    "criterio": "Recorre activos y amenazas y controles en capas con un caso concreto",
+    "criterio": "Empieza por identidad fuerte y segmentación de lo más sensible",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con cumplimiento y evidencia y evita: comprar un producto y darlo por hecho",
+    "criterio": "Avanza por etapas con métricas y evita comprar un producto y darlo por hecho",
     "puntos": 2
    }
   ]
@@ -2821,15 +2821,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra coordinación y obligaciones",
+    "criterio": "Aporta el mapa de dependencias y las opciones de contención",
     "puntos": 4
    },
    {
-    "criterio": "Recorre activos y amenazas y controles en capas con un caso concreto",
+    "criterio": "Preserva la evidencia y no reinstala destruyéndola",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con cumplimiento y evidencia y evita: reinstalar destruyendo evidencia",
+    "criterio": "Actúa bajo el mando del incidente y apoya los reportes que exige la norma",
     "puntos": 3
    }
   ]
@@ -2845,9 +2845,9 @@
    "Actuación transparente",
    "Registro"
   ],
-  "ejemplo": "Ejemplo hipotético: Me interesa que datos confiables y oportunos sirvan a decisiones públicas y aportar orden a las soluciones que los producen.",
+  "ejemplo": "Ejemplo hipotético: Me interesa que datos confiables y oportunos sirvan a decisiones públicas; en mi trabajo previo ordené soluciones que producían información y quiero hacerlo con rigor y reserva de los datos.",
   "errores": [
-   "Respuesta genérica",
+   "Dar una respuesta genérica que serviría para cualquier institución",
    "Hablar solo de estabilidad laboral"
   ],
   "repreguntas": [
@@ -2856,15 +2856,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra motivación y comprensión del rol",
+    "criterio": "Vincula su motivación con el valor de los datos para las decisiones públicas",
     "puntos": 3
    },
    {
-    "criterio": "Recorre deber y norma aplicable y interés ciudadano con un caso concreto",
+    "criterio": "Muestra comprensión del rol (rigor, reserva, continuidad) y no solo de la estabilidad laboral",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con registro y evita: respuesta genérica",
+    "criterio": "Ejemplifica con una experiencia propia pertinente",
     "puntos": 3
    }
   ]
@@ -2880,7 +2880,7 @@
    "Actuación transparente",
    "Registro"
   ],
-  "ejemplo": "Ejemplo hipotético: Lo rechazo, lo informo por el canal correspondiente y mantengo la evaluación con criterios documentados.",
+  "ejemplo": "Ejemplo hipotético: Rechazo la invitación, lo informo por el canal que corresponde y mantengo la evaluación con criterios documentados; si hay duda, pido que otra persona valide el resultado.",
   "errores": [
    "Aceptar porque es capacitación",
    "No informar"
@@ -2891,15 +2891,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra probidad",
+    "criterio": "Rechaza el viaje de forma clara",
     "puntos": 3
    },
    {
-    "criterio": "Recorre deber y norma aplicable y interés ciudadano con un caso concreto",
+    "criterio": "Lo informa por el canal que corresponde",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con registro y evita: aceptar porque es capacitación",
+    "criterio": "Mantiene la evaluación con criterios documentados y sin conflicto de interés",
     "puntos": 4
    }
   ]
@@ -2915,7 +2915,7 @@
    "Actuación transparente",
    "Registro"
   ],
-  "ejemplo": "Ejemplo hipotético: Me niego salvo autorización formal prevista, derivo la solicitud y dejo registro.",
+  "ejemplo": "Ejemplo hipotético: Me niego salvo autorización formal prevista, aunque lo pida un superior; derivo la solicitud al canal oficial y dejo registro de la petición y de mi respuesta.",
   "errores": [
    "Ceder por jerarquía",
    "Enviar un extracto informal"
@@ -2926,15 +2926,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra resguardo de la información",
+    "criterio": "Se niega salvo autorización formal prevista, aunque la petición venga de un superior",
     "puntos": 5
    },
    {
-    "criterio": "Recorre deber y norma aplicable y interés ciudadano con un caso concreto",
+    "criterio": "Deriva la solicitud al canal oficial",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con registro y evita: ceder por jerarquía",
+    "criterio": "Deja registro y no envía extractos informales",
     "puntos": 2
    }
   ]
@@ -2961,15 +2961,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra adaptación responsable",
+    "criterio": "Planifica entregas modulares compatibles con el presupuesto anual",
     "puntos": 4
    },
    {
-    "criterio": "Recorre deber y norma aplicable y interés ciudadano con un caso concreto",
+    "criterio": "Prepara especificaciones con anticipación",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con registro y evita: eludir los procedimientos",
+    "criterio": "Cumple los procedimientos y evita fragmentar compras para eludirlos",
     "puntos": 2
    }
   ]
@@ -2987,7 +2987,7 @@
   ],
   "ejemplo": "Ejemplo hipotético: Publico metodologías, metadatos y datos agregados y anonimizados, y consulto a jurídica los límites.",
   "errores": [
-   "Publicar todo",
+   "Publicar todo sin revisar la reserva legal",
    "Negar todo por precaución"
   ],
   "repreguntas": [
@@ -2996,15 +2996,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra equilibrio legal",
+    "criterio": "Publica metodologías, metadatos y datos agregados",
     "puntos": 4
    },
    {
-    "criterio": "Recorre deber y norma aplicable y interés ciudadano con un caso concreto",
+    "criterio": "Consulta a jurídica y aplica criterios de reserva",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con registro y evita: publicar todo",
+    "criterio": "Evita publicar todo y evita negar todo por precaución",
     "puntos": 3
    }
   ]
@@ -3031,15 +3031,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra cooperación institucional",
+    "criterio": "Acuerda convenio, responsables y objetivos comunes antes de elegir la tecnología",
     "puntos": 3
    },
    {
-    "criterio": "Recorre deber y norma aplicable y interés ciudadano con un caso concreto",
+    "criterio": "Define semántica, estándares y seguridad compartidos",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con registro y evita: intercambiar planillas por correo",
+    "criterio": "Evita intercambiar planillas por correo y evita imponer el propio formato",
     "puntos": 3
    }
   ]
@@ -3066,15 +3066,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra indagación",
+    "criterio": "Observa el trabajo real de las personas usuarias",
     "puntos": 3
    },
    {
-    "criterio": "Recorre quién es el usuario y necesidad observada con un caso concreto",
+    "criterio": "Pregunta qué decisión toman con el resultado",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con medición y evita: transcribir el pedido",
+    "criterio": "Valida con un prototipo y no solo con la jefatura",
     "puntos": 4
    }
   ]
@@ -3101,15 +3101,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra empatía y carga de respuesta",
+    "criterio": "Reconoce a quienes informan como usuarios con carga de respuesta",
     "puntos": 5
    },
    {
-    "criterio": "Recorre quién es el usuario y necesidad observada con un caso concreto",
+    "criterio": "Reduce esa carga con cuestionarios breves y precarga autorizada",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con medición y evita: diseñar solo para analistas",
+    "criterio": "Explica la protección de sus datos y no pide lo que ya existe",
     "puntos": 2
    }
   ]
@@ -3136,15 +3136,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra diseño para el contexto",
+    "criterio": "Diseña con captura local cifrada y sin red permanente",
     "puntos": 4
    },
    {
-    "criterio": "Recorre quién es el usuario y necesidad observada con un caso concreto",
+    "criterio": "Sincroniza de forma diferida e idempotente",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con medición y evita: suponer red permanente",
+    "criterio": "Muestra el estado de lo pendiente y no pierde datos al cerrar",
     "puntos": 2
    }
   ]
@@ -3171,15 +3171,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra gestión del cambio",
+    "criterio": "Involucra desde el diseño a referentes de los usuarios",
     "puntos": 4
    },
    {
-    "criterio": "Recorre quién es el usuario y necesidad observada con un caso concreto",
+    "criterio": "Capacita por rol y acompaña la salida en vivo",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con medición y evita: capacitar una sola vez",
+    "criterio": "Atiende reclamos con rapidez y no trata la resistencia como mala voluntad",
     "puntos": 3
    }
   ]
@@ -3206,15 +3206,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra producto orientado a consumidores",
+    "criterio": "Ofrece un contrato documentado con ejemplos",
     "puntos": 3
    },
    {
-    "criterio": "Recorre quién es el usuario y necesidad observada con un caso concreto",
+    "criterio": "Fija límites claros y versionado",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con medición y evita: romper compatibilidad sin avisar",
+    "criterio": "Avisa los cambios con anticipación y no rompe la compatibilidad",
     "puntos": 3
    }
   ]
@@ -3241,15 +3241,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra equilibrio entre seguridad y usabilidad",
+    "criterio": "Observa dónde se atascan los usuarios y qué atajos usan",
     "puntos": 3
    },
    {
-    "criterio": "Recorre quién es el usuario y necesidad observada con un caso concreto",
+    "criterio": "Reduce la fricción, por ejemplo con inicio único y segundo factor",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con medición y evita: quitar el control",
+    "criterio": "No baja el nivel de seguridad requerido ni quita el control",
     "puntos": 4
    }
   ]
@@ -3276,15 +3276,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra aporte temprano",
+    "criterio": "Aclara el alcance técnico y las dependencias antes de comprometer fechas",
     "puntos": 5
    },
    {
-    "criterio": "Recorre objetivo y alcance y plan y dependencias con un caso concreto",
+    "criterio": "Identifica riesgos y decisiones pendientes con el jefe de proyecto",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con cierre y aprendizaje y evita: entregar un diagrama y desaparecer",
+    "criterio": "Acompaña la ejecución, sin entregar un diagrama y desaparecer ni suplantar al jefe de proyecto",
     "puntos": 2
    }
   ]
@@ -3311,15 +3311,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra control de cambios",
+    "criterio": "Evalúa el impacto en diseño, plazo, costo y riesgo",
     "puntos": 4
    },
    {
-    "criterio": "Recorre objetivo y alcance y plan y dependencias con un caso concreto",
+    "criterio": "Lleva opciones a quien decide con una recomendación",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con cierre y aprendizaje y evita: aceptarlo informalmente",
+    "criterio": "Registra la decisión y no acepta informalmente ni rechaza de plano",
     "puntos": 2
    }
   ]
@@ -3346,15 +3346,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra entrega incremental",
+    "criterio": "Empieza con un flujo delgado de extremo a extremo que pruebe los riesgos mayores",
     "puntos": 4
    },
    {
-    "criterio": "Recorre objetivo y alcance y plan y dependencias con un caso concreto",
+    "criterio": "Amplía por incrementos con valor visible",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con cierre y aprendizaje y evita: construir por capas sin integrar",
+    "criterio": "Integra de forma continua y no deja la integración al final",
     "puntos": 3
    }
   ]
@@ -3381,15 +3381,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra coordinación anticipada",
+    "criterio": "Acuerda interfaces y fechas tempranas con quienes dependen",
     "puntos": 3
    },
    {
-    "criterio": "Recorre objetivo y alcance y plan y dependencias con un caso concreto",
+    "criterio": "Usa simuladores para no quedar bloqueado",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con cierre y aprendizaje y evita: asumir que cumplirán",
+    "criterio": "Escala con evidencia, tras conversar, cuando hay desvío",
     "puntos": 3
    }
   ]
@@ -3416,15 +3416,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra criterios de salida",
+    "criterio": "Verifica pruebas, seguridad, monitoreo y respaldo con evidencia",
     "puntos": 3
    },
    {
-    "criterio": "Recorre objetivo y alcance y plan y dependencias con un caso concreto",
+    "criterio": "Ensaya la reversa y confirma el soporte",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con cierre y aprendizaje y evita: aprobar por fecha",
+    "criterio": "Obtiene la aceptación de usuarios y no aprueba solo por fecha",
     "puntos": 4
    }
   ]
@@ -3451,15 +3451,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra diagnóstico y reencauce",
+    "criterio": "Revisa el estado real del software que funciona, los riesgos y los compromisos",
     "puntos": 5
    },
    {
-    "criterio": "Recorre objetivo y alcance y plan y dependencias con un caso concreto",
+    "criterio": "Recorre el proyecto con el equipo y los usuarios para recuperar conocimiento",
     "puntos": 3
    },
    {
-    "criterio": "Cierra con cierre y aprendizaje y evita: reiniciar desde cero",
+    "criterio": "Propone en pocas semanas un plan acotado, sin reiniciar de cero ni prometer la fecha original",
     "puntos": 2
    }
   ]
@@ -3475,7 +3475,7 @@
    "Seguimiento",
    "Cierre y aprendizaje"
   ],
-  "ejemplo": "Ejemplo hipotético: Muestro hitos funcionando, riesgos, decisiones pendientes y desvíos, no porcentajes subjetivos.",
+  "ejemplo": "Ejemplo hipotético: Muestro hitos funcionando, riesgos con dueño, decisiones pendientes y desvíos frente al plan, y pido a quien financia las decisiones concretas que necesito, sin porcentajes subjetivos.",
   "errores": [
    "Informar todo en verde",
    "Llenar de detalle técnico"
@@ -3486,15 +3486,15 @@
   ],
   "rubrica": [
    {
-    "criterio": "Demuestra reporte útil para decidir",
+    "criterio": "Muestra hitos funcionando y no porcentajes subjetivos",
     "puntos": 4
    },
    {
-    "criterio": "Recorre objetivo y alcance y plan y dependencias con un caso concreto",
+    "criterio": "Informa riesgos, decisiones pendientes y desvíos con claridad",
     "puntos": 4
    },
    {
-    "criterio": "Cierra con cierre y aprendizaje y evita: informar todo en verde",
+    "criterio": "Adapta el detalle a quien financia y evita informar todo en verde",
     "puntos": 2
    }
   ]

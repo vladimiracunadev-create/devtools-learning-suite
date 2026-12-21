@@ -1,0 +1,588 @@
+[
+ {
+  "id": "LEC-A04-1",
+  "area": "A04",
+  "titulo": "Estilos de API y contratos: REST, SOAP, GraphQL y gRPC",
+  "minutos": 28,
+  "competencia": "C03",
+  "objetivo": "Elegir el estilo de API adecuado para un caso, definir su contrato, versionarlo sin romper a los consumidores y diseñar operaciones idempotentes.",
+  "prerrequisitos": [
+   "HTTP básico (métodos y códigos de estado)",
+   "Nociones de JSON y XML"
+  ],
+  "secciones": [
+   {
+    "titulo": "Cuatro estilos, cuatro problemas",
+    "parrafos": [
+     "REST modela recursos identificados por URL y los manipula con los verbos de HTTP (GET, POST, PUT, PATCH, DELETE). Es el estilo por defecto para APIs públicas porque aprovecha caché, proxies y herramientas que ya entienden HTTP. SOAP intercambia sobres XML sobre HTTP u otro transporte y trae estándares propios (WS-Security, transacciones), por eso sigue vivo en banca y en sistemas del Estado heredados. GraphQL expone un único punto de entrada donde el cliente declara qué campos quiere, lo que evita el exceso o la falta de datos en pantallas móviles. gRPC usa HTTP/2 y Protocol Buffers (binario) y brilla en la comunicación interna entre servicios por su bajo costo y su soporte de streaming.",
+     "Regla práctica: si el consumidor es un tercero desconocido, prefiere REST con OpenAPI; si son dos equipos propios con mucho tráfico, gRPC reduce latencia y tamaño de mensajes; si una app móvil necesita componer datos de cinco recursos en una sola pantalla, GraphQL ahorra viajes de red. Documenta la decisión y sus alternativas descartadas."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Estilo",
+      "Contrato",
+      "Fortaleza",
+      "Límite típico"
+     ],
+     "filas": [
+      [
+       "REST",
+       "OpenAPI",
+       "Caché HTTP, simplicidad",
+       "Varias llamadas por pantalla"
+      ],
+      [
+       "SOAP",
+       "WSDL + XSD",
+       "Seguridad y fiabilidad estandarizadas",
+       "Verboso, herramientas pesadas"
+      ],
+      [
+       "GraphQL",
+       "Esquema tipado",
+       "El cliente pide solo lo que necesita",
+       "Caché y control de costo de consultas difíciles"
+      ],
+      [
+       "gRPC",
+       "Archivo .proto",
+       "Rendimiento y streaming",
+       "Navegadores y terceros externos lo consumen peor"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "El contrato como fuente de verdad",
+    "parrafos": [
+     "Un contrato es la descripción formal y verificable de la interfaz. En REST se usa OpenAPI (YAML o JSON) y en SOAP un WSDL con sus esquemas XSD. El enfoque contract-first escribe primero el contrato, lo revisa con los consumidores y de él genera documentación, clientes, servidores simulados y pruebas. Así un cambio rompe la compilación de la integración y no a un ciudadano en producción.",
+     "Ejemplo: un servicio de consulta de certificados define en OpenAPI el recurso GET /v1/certificados/{folio} con respuestas 200, 404 y 429, y el esquema del cuerpo con campos obligatorios y formatos. Un linter de CI compara el contrato nuevo con el anterior y bloquea el cambio si elimina un campo."
+    ],
+    "codigo": "paths:\n  /v1/certificados/{folio}:\n    get:\n      responses:\n        '200': {description: Certificado vigente}\n        '404': {description: Folio inexistente}\n        '429': {description: Límite de uso superado}",
+    "diagrama": {
+     "titulo": "Contrato como centro",
+     "nodos": [
+      {
+       "id": "c",
+       "label": "Contrato OpenAPI",
+       "tipo": "proceso",
+       "col": 1,
+       "fila": 1
+      },
+      {
+       "id": "gen",
+       "label": "Clientes generados",
+       "tipo": "cliente",
+       "col": 0,
+       "fila": 0
+      },
+      {
+       "id": "srv",
+       "label": "Servicio",
+       "tipo": "servicio",
+       "col": 2,
+       "fila": 0
+      },
+      {
+       "id": "test",
+       "label": "Pruebas de contrato",
+       "tipo": "proceso",
+       "col": 2,
+       "fila": 2
+      },
+      {
+       "id": "doc",
+       "label": "Portal de docs",
+       "tipo": "externo",
+       "col": 0,
+       "fila": 2
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "c",
+       "a": "gen",
+       "label": "genera"
+      },
+      {
+       "de": "c",
+       "a": "srv",
+       "label": "implementa"
+      },
+      {
+       "de": "c",
+       "a": "test",
+       "label": "valida"
+      },
+      {
+       "de": "c",
+       "a": "doc",
+       "label": "publica"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Versionamiento y compatibilidad",
+    "parrafos": [
+     "Un cambio es compatible hacia atrás si los consumidores actuales siguen funcionando: agregar un campo opcional o un recurso nuevo lo es; eliminar o renombrar un campo, cambiar un tipo o volver obligatorio un parámetro no lo es. Los consumidores deben ser tolerantes: ignorar campos desconocidos."
+    ],
+    "puntos": [
+     "Versión en la ruta (/v1/, /v2/): explícita y fácil de enrutar en el gateway; es la opción más usada.",
+     "Versión en cabecera o tipo de contenido: URL limpia, pero más difícil de probar con un navegador.",
+     "Política de deprecación: anunciar con fecha, mantener dos versiones en paralelo (por ejemplo 12 meses) y medir quién sigue usando la antigua.",
+     "GraphQL evoluciona marcando campos como obsoletos en vez de numerar versiones; en gRPC se agregan campos con números nuevos y nunca se reutilizan los antiguos."
+    ]
+   },
+   {
+    "titulo": "Idempotencia y reintentos seguros",
+    "parrafos": [
+     "Una operación es idempotente si ejecutarla una o varias veces deja el mismo estado final. GET, PUT y DELETE lo son por definición en HTTP; POST no. Como las redes fallan y los clientes reintentan, un POST de pago sin protección puede cobrar dos veces. La solución habitual es una clave de idempotencia: el cliente envía un identificador único en una cabecera, el servidor guarda la clave con el resultado durante un tiempo (por ejemplo 24 horas) y ante un duplicado devuelve la respuesta original sin repetir el efecto.",
+     "Ejemplo: tras un timeout, el cliente repite POST /pagos con la misma clave 7f3a. El servidor encuentra la clave, responde 200 con el pago ya creado y no genera un segundo cargo. Combínala con códigos claros: 409 para conflicto, 429 con Retry-After y 503 para indisponibilidad temporal."
+    ]
+   }
+  ],
+  "claves": [
+   "Elegir el estilo por el problema: REST para APIs abiertas, SOAP por exigencias heredadas, GraphQL para clientes variados y gRPC interno.",
+   "El contrato (OpenAPI, WSDL, .proto) se escribe primero y se valida automáticamente.",
+   "Agregar es compatible; quitar, renombrar o cambiar tipos rompe.",
+   "Versionar en la ruta y deprecar con plazo y medición.",
+   "GET, PUT y DELETE son idempotentes; POST necesita clave de idempotencia.",
+   "Los reintentos exigen operaciones idempotentes y límites de tasa."
+  ],
+  "trampas": [
+   "Creer que REST es siempre mejor que SOAP: la respuesta depende de requisitos y consumidores.",
+   "Usar PUT o DELETE que producen efectos distintos en cada llamada.",
+   "Cambiar un tipo de dato sin subir de versión.",
+   "Documentar la API a mano, sin contrato verificable."
+  ],
+  "enExamen": [
+   "Piden elegir un estilo para un escenario: justifica con consumidores, rendimiento y contrato, no con moda.",
+   "Preguntas de código: detecta el cambio que rompe compatibilidad en un fragmento de OpenAPI.",
+   "Si aparece un cobro duplicado tras reintento, la respuesta es clave de idempotencia."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué contrato describe una API REST y cuál una SOAP?",
+    "r": "OpenAPI para REST; WSDL con XSD para SOAP."
+   },
+   {
+    "p": "Nombra dos cambios que rompen la compatibilidad.",
+    "r": "Eliminar o renombrar un campo, o cambiar su tipo o volverlo obligatorio."
+   },
+   {
+    "p": "¿Por qué POST no es idempotente y cómo se protege?",
+    "r": "Cada llamada puede crear un efecto nuevo; se protege con una clave de idempotencia guardada en el servidor."
+   },
+   {
+    "p": "¿Cuándo preferir gRPC?",
+    "r": "Comunicación interna de alto rendimiento o streaming entre servicios propios."
+   },
+   {
+    "p": "¿Qué significa contract-first?",
+    "r": "Escribir y revisar el contrato antes del código y generar de él clientes, pruebas y documentación."
+   }
+  ],
+  "etiquetas": [
+   "rest",
+   "soap",
+   "graphql",
+   "grpc",
+   "contratos",
+   "openapi",
+   "versionamiento",
+   "idempotencia"
+  ],
+  "fuentes": [
+   "openapi",
+   "wsdl",
+   "rfc9110",
+   "mslearn"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A04-2",
+  "area": "A04",
+  "titulo": "Mensajería y eventos: colas, tópicos, Kafka y RabbitMQ",
+  "minutos": 28,
+  "competencia": "C03",
+  "objetivo": "Distinguir cola de tópico, comparar Kafka con RabbitMQ y diseñar consumidores que toleren duplicados, desorden y fallos mediante backoff y colas de mensajes fallidos.",
+  "prerrequisitos": [
+   "Estilos de API síncronas",
+   "Concepto de procesamiento asíncrono"
+  ],
+  "secciones": [
+   {
+    "titulo": "Por qué desacoplar con mensajes",
+    "parrafos": [
+     "En una llamada síncrona, si el servicio destino cae o se lentifica, el origen también. Un intermediario de mensajería desacopla en el tiempo (el consumidor puede estar caído un rato), en la carga (absorbe picos y el consumidor procesa a su ritmo) y en el conocimiento (el productor no sabe quién consume). El costo es mayor complejidad: consistencia eventual, duplicados y necesidad de monitorear el retraso.",
+     "Una cola entrega cada mensaje a un solo consumidor del grupo: sirve para repartir trabajo, como generar 10 000 certificados con 20 trabajadores. Un tópico publica el mensaje a todos los suscriptores interesados: sirve para difundir hechos, como ‘ciudadano actualizó su domicilio’, que consumen a la vez facturación, notificaciones y analítica.",
+     "Ejemplo con cifras: un portal recibe 3 000 solicitudes por minuto en un cierre de plazo, pero el sistema de resolución procesa 800 por minuto. La cola retiene el excedente y se vacía en unos minutos; sin ella, se habrían perdido o rechazado más de 2 000 solicitudes por minuto."
+    ],
+    "diagrama": {
+     "titulo": "Cola frente a tópico",
+     "nodos": [
+      {
+       "id": "p",
+       "label": "Productor",
+       "tipo": "servicio",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "q",
+       "label": "Cola de trabajo",
+       "tipo": "mensajeria",
+       "col": 1,
+       "fila": 0
+      },
+      {
+       "id": "t",
+       "label": "Tópico de eventos",
+       "tipo": "mensajeria",
+       "col": 1,
+       "fila": 2
+      },
+      {
+       "id": "w",
+       "label": "Trabajadores",
+       "tipo": "servicio",
+       "col": 3,
+       "fila": 0
+      },
+      {
+       "id": "s1",
+       "label": "Facturación",
+       "tipo": "servicio",
+       "col": 3,
+       "fila": 2
+      },
+      {
+       "id": "s2",
+       "label": "Analítica",
+       "tipo": "datos",
+       "col": 3,
+       "fila": 3
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "p",
+       "a": "q",
+       "label": "comando"
+      },
+      {
+       "de": "p",
+       "a": "t",
+       "label": "evento"
+      },
+      {
+       "de": "q",
+       "a": "w",
+       "label": "uno por mensaje"
+      },
+      {
+       "de": "t",
+       "a": "s1",
+       "label": "copia"
+      },
+      {
+       "de": "t",
+       "a": "s2",
+       "label": "copia"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Kafka frente a RabbitMQ",
+    "parrafos": [
+     "RabbitMQ es un broker de mensajes clásico: enruta con intercambios (exchanges) hacia colas, entrega con confirmaciones y borra el mensaje al ser consumido (salvo que se usen sus colas tipo stream, más recientes). Kafka es un registro distribuido de eventos: los mensajes se agregan a particiones de un tópico, se conservan por un tiempo configurable (por ejemplo 7 días) y cada grupo de consumidores lleva su propio offset, así que puede releer el historial."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Criterio",
+      "RabbitMQ",
+      "Kafka"
+     ],
+     "filas": [
+      [
+       "Modelo",
+       "Cola con enrutamiento flexible",
+       "Registro particionado y retenido"
+      ],
+      [
+       "Tras consumir",
+       "El mensaje se elimina",
+       "Permanece hasta vencer la retención"
+      ],
+      [
+       "Releer historia",
+       "No es su fortaleza",
+       "Sí, moviendo el offset"
+      ],
+      [
+       "Orden",
+       "Por cola, se pierde con varios consumidores",
+       "Garantizado dentro de una partición"
+      ],
+      [
+       "Uso típico",
+       "Tareas, flujos de trabajo, RPC asíncrono",
+       "Flujos de eventos, integración de datos, analítica"
+      ]
+     ]
+    },
+    "puntos": [
+     "Elige RabbitMQ para repartir tareas con enrutamiento variado y volúmenes moderados.",
+     "Elige Kafka para altos volúmenes (cientos de miles de eventos por segundo), reproducción de eventos y múltiples lectores independientes.",
+     "No uses ninguno si una llamada HTTP simple resuelve el caso: agregan operación y monitoreo."
+    ]
+   },
+   {
+    "titulo": "Garantías de entrega, orden y duplicados",
+    "parrafos": [
+     "Las garantías posibles son como máximo una vez (puede perderse, no duplicarse), al menos una vez (no se pierde, puede duplicarse) y exactamente una vez, que en la práctica, entre sistemas distintos, se logra con al menos una vez más consumidores idempotentes (Kafka ofrece transacciones solo dentro de su propio ecosistema). Lo habitual y recomendable es al menos una vez: el consumidor confirma el mensaje solo después de procesarlo; si cae antes de confirmar, el mensaje se reentrega.",
+     "Por eso el consumidor debe ser idempotente: guarda el identificador del mensaje procesado, o aplica una operación que repetida no cambie el resultado. Sobre el orden: no existe orden global con varios consumidores. Se garantiza por clave: Kafka envía todos los eventos con la misma clave (por ejemplo el RUT enmascarado o el id de cuenta) a la misma partición, y dentro de ella van en orden."
+    ]
+   },
+   {
+    "titulo": "Reintentos, backoff y DLQ",
+    "parrafos": [
+     "No todo fallo es igual. Uno transitorio (timeout de una base) se resuelve reintentando; uno permanente (mensaje con formato inválido) jamás se arreglará reintentando. Los reintentos usan backoff exponencial con jitter: esperas de 1, 2, 4 y 8 segundos más una variación aleatoria, para no golpear en bloque al servicio que se está recuperando.",
+     "Tras N intentos (por ejemplo 5), el mensaje va a una cola de mensajes fallidos (DLQ, dead-letter queue) junto con la causa y el número de intentos. Un equipo revisa la DLQ, corrige y reinyecta. Sin DLQ, un mensaje venenoso bloquea la cola o se reintenta eternamente. Se monitorea el tamaño de la DLQ y el retraso del consumidor (lag) como alertas."
+    ]
+   }
+  ],
+  "claves": [
+   "Cola reparte trabajo; tópico difunde eventos a varios suscriptores.",
+   "RabbitMQ enruta y borra tras consumir; Kafka retiene y permite releer.",
+   "Al menos una vez más idempotencia es el patrón práctico.",
+   "El orden se garantiza por clave o partición, no globalmente.",
+   "Backoff exponencial con jitter evita avalanchas de reintentos.",
+   "La DLQ aísla mensajes venenosos y exige vigilancia y proceso de reproceso."
+  ],
+  "trampas": [
+   "Prometer ‘exactamente una vez’ sin idempotencia en el consumidor.",
+   "Confirmar el mensaje antes de procesarlo y perderlo si el consumidor falla.",
+   "Reintentar sin límite ni espera fija, generando tormentas de reintentos.",
+   "Suponer orden global con varias particiones o consumidores."
+  ],
+  "enExamen": [
+   "Escenario con picos de carga: la cola absorbe y desacopla; menciona el costo en consistencia eventual.",
+   "Piden Kafka o RabbitMQ: decide por retención, reproducción, volumen y enrutamiento.",
+   "Mensaje procesado dos veces: causa al menos una vez; solución idempotencia."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Diferencia entre cola y tópico?",
+    "r": "La cola entrega cada mensaje a un consumidor; el tópico lo copia a todos los suscriptores."
+   },
+   {
+    "p": "¿Qué ventaja tiene Kafka al releer?",
+    "r": "Retiene los eventos y cada grupo mueve su propio offset."
+   },
+   {
+    "p": "¿Cómo se obtiene el efecto exactamente una vez?",
+    "r": "Entrega al menos una vez con consumidores idempotentes."
+   },
+   {
+    "p": "¿Qué es una DLQ?",
+    "r": "Cola donde van los mensajes que agotaron los reintentos, para análisis y reproceso."
+   },
+   {
+    "p": "¿Por qué jitter en el backoff?",
+    "r": "Para que los clientes no reintenten sincronizados y saturen de nuevo al servicio."
+   }
+  ],
+  "etiquetas": [
+   "kafka",
+   "rabbitmq",
+   "mensajeria",
+   "dlq",
+   "reintentos",
+   "orden",
+   "idempotencia"
+  ],
+  "fuentes": [
+   "kafka",
+   "rabbitmq",
+   "mslearn"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A04-3",
+  "area": "A04",
+  "titulo": "Consistencia distribuida e interoperabilidad entre organismos públicos",
+  "minutos": 30,
+  "competencia": "C03",
+  "objetivo": "Aplicar sagas, outbox y circuit breaker para mantener consistencia y resiliencia, y diseñar integraciones entre instituciones públicas con contratos, seguridad y trazabilidad.",
+  "prerrequisitos": [
+   "Mensajería y eventos",
+   "Transacciones ACID básicas"
+  ],
+  "secciones": [
+   {
+    "titulo": "El problema: sin transacción global",
+    "parrafos": [
+     "Cuando cada servicio tiene su propia base de datos, una operación de negocio que cruza tres servicios no puede cubrirse con una transacción ACID única. El commit en dos fases existe, pero acopla, bloquea recursos y funciona mal entre organizaciones. Se acepta consistencia eventual: el sistema converge a un estado correcto tras unos instantes, y se diseñan compensaciones para los fallos intermedios.",
+     "Ejemplo: aprobar una subvención toca postulaciones, presupuesto y pagos, cada uno con su base. Si el pago falla tras reservar presupuesto, alguien debe liberar la reserva. Diseñar esos caminos de falla desde el inicio es el trabajo del arquitecto, no un detalle de programación."
+    ]
+   },
+   {
+    "titulo": "Saga y outbox",
+    "parrafos": [
+     "Una saga descompone la operación en pasos locales; si uno falla, ejecuta compensaciones de los pasos previos. Ejemplo: solicitud de beneficio con reserva de cupo, validación de identidad y emisión de resolución. Si la emisión falla, se compensa liberando el cupo (no se ‘deshace’ la transacción, se ejecuta una acción de negocio inversa). Hay dos formas: coreografía, donde cada servicio reacciona a eventos del anterior (simple, pero el flujo queda disperso), y orquestación, donde un coordinador dirige los pasos (flujo visible, pero un componente central).",
+     "El patrón outbox resuelve la escritura dual: guardar en la base y publicar un evento son dos acciones que pueden fallar a medias. El servicio inserta el evento en una tabla outbox dentro de la misma transacción local que el cambio de negocio; un proceso aparte lee la tabla y publica en el broker, reintentando hasta confirmar. Como puede publicar dos veces, los consumidores siguen siendo idempotentes."
+    ],
+    "diagrama": {
+     "titulo": "Outbox con publicador",
+     "nodos": [
+      {
+       "id": "api",
+       "label": "Servicio solicitudes",
+       "tipo": "servicio",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "db",
+       "label": "BD + tabla outbox",
+       "tipo": "datos",
+       "col": 1,
+       "fila": 1
+      },
+      {
+       "id": "pub",
+       "label": "Publicador",
+       "tipo": "proceso",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "br",
+       "label": "Broker",
+       "tipo": "mensajeria",
+       "col": 3,
+       "fila": 1
+      },
+      {
+       "id": "c",
+       "label": "Servicio de cupos",
+       "tipo": "servicio",
+       "col": 4,
+       "fila": 1
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "api",
+       "a": "db",
+       "label": "1 transacción local"
+      },
+      {
+       "de": "db",
+       "a": "pub",
+       "label": "lee outbox"
+      },
+      {
+       "de": "pub",
+       "a": "br",
+       "label": "publica"
+      },
+      {
+       "de": "br",
+       "a": "c",
+       "label": "evento"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Circuit breaker y resiliencia",
+    "parrafos": [
+     "Si un servicio externo falla, seguir llamándolo agota hilos y propaga la caída en cascada. El circuit breaker (cortacircuitos) vigila los errores: en estado cerrado deja pasar; al superar un umbral (por ejemplo 50 % de fallos en 20 llamadas) pasa a abierto y falla de inmediato sin llamar; tras una pausa (30 s) pasa a semiabierto y permite unas pruebas; si resultan bien vuelve a cerrado.",
+     "Se combina con tiempos de espera explícitos, reintentos con backoff, límites de concurrencia (bulkhead) y una respuesta degradada, por ejemplo mostrar el último dato en caché con aviso. Un reintento sin límite sobre un servicio caído empeora la situación.",
+     "Ejemplo: el servicio de consulta de residencia llama a un registro externo con tiempo de espera de 2 segundos. Si en una ventana de 20 llamadas fallan 11, el breaker se abre durante 30 segundos y responde de inmediato con el último dato en caché marcado como no actualizado. Los trabajadores quedan libres y el registro externo tiene aire para recuperarse."
+    ]
+   },
+   {
+    "titulo": "Interoperabilidad entre organismos públicos",
+    "parrafos": [
+     "Integrar instituciones distintas añade restricciones: equipos, calendarios y tecnologías independientes, datos personales y secreto estadístico, y ninguna autoridad común sobre los despliegues. Por eso pesan más los acuerdos explícitos que la tecnología.",
+     "Una verificación práctica antes de integrar: ¿existe contrato versionado, ambiente de pruebas, responsable técnico en ambos lados, límite de tasa acordado y plan ante incidentes? Si falta alguno, el riesgo de operación es mayor que el de desarrollo."
+    ],
+    "puntos": [
+     "Contrato publicado y versionado (OpenAPI o WSDL), con ambientes de prueba y datos sintéticos para el consumidor.",
+     "Identidad y autorización entre instituciones con OAuth 2.0 y OpenID Connect, o certificados mutuos; mínimo privilegio y registro de qué entidad consumió qué.",
+     "Minimización: se intercambia solo el dato necesario y, cuando basta, un indicador (cumple o no cumple) en lugar del registro completo.",
+     "Trazabilidad y auditoría con identificador de correlación en cada llamada y bitácora inmutable.",
+     "Acuerdos de nivel de servicio, canal de incidentes y calendario de cambios compartidos; el contrato manda sobre las conversaciones informales."
+    ]
+   }
+  ],
+  "claves": [
+   "No hay transacción distribuida práctica: se usa consistencia eventual.",
+   "La saga compensa con acciones de negocio; puede coreografiarse u orquestarse.",
+   "Outbox escribe el evento en la misma transacción que el dato y lo publica después.",
+   "El circuit breaker tiene tres estados: cerrado, abierto y semiabierto.",
+   "Tiempos de espera, backoff y degradación completan la resiliencia.",
+   "Entre organismos mandan contrato, identidad, minimización y trazabilidad."
+  ],
+  "trampas": [
+   "Pensar que una compensación restaura el estado exacto anterior; solo aplica la acción de negocio inversa.",
+   "Publicar el evento después del commit sin outbox y perderlo si el proceso cae.",
+   "Reintentar a ciegas sin circuit breaker.",
+   "Compartir bases de datos entre instituciones en vez de contratos de API."
+  ],
+  "enExamen": [
+   "Piden evitar la pérdida de eventos al guardar y publicar: outbox.",
+   "Escenario de cascada de fallos: circuit breaker más tiempos de espera.",
+   "Integración entre servicios públicos: contrato, autenticación, minimización y auditoría."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué hace una saga cuando falla un paso?",
+    "r": "Ejecuta las compensaciones de los pasos ya completados."
+   },
+   {
+    "p": "¿Qué problema resuelve outbox?",
+    "r": "La escritura dual entre base de datos y broker."
+   },
+   {
+    "p": "¿Estados del circuit breaker?",
+    "r": "Cerrado, abierto y semiabierto."
+   },
+   {
+    "p": "¿Coreografía u orquestación: cuál da flujo más visible?",
+    "r": "La orquestación, con un coordinador central."
+   },
+   {
+    "p": "¿Por qué un consumidor debe ser idempotente con outbox?",
+    "r": "Porque el publicador puede enviar el mismo evento más de una vez."
+   }
+  ],
+  "etiquetas": [
+   "sagas",
+   "outbox",
+   "resiliencia",
+   "interoperabilidad",
+   "publico",
+   "consistencia",
+   "seguridad"
+  ],
+  "fuentes": [
+   "oauth",
+   "oidc",
+   "mslearn",
+   "gobdigital",
+   "ine-secreto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ }
+]

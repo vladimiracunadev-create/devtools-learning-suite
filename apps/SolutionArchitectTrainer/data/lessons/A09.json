@@ -1,0 +1,474 @@
+[
+ {
+  "id": "LEC-A09-1",
+  "area": "A09",
+  "titulo": "Fundamentos: CIA, riesgo, defensa en profundidad y Zero Trust",
+  "minutos": 22,
+  "competencia": "C08",
+  "objetivo": "Aplicar la tríada CIA y el análisis de riesgo a un caso, y explicar por qué la defensa en profundidad y Zero Trust reemplazan la idea de un perímetro confiable.",
+  "prerrequisitos": [
+   "Nociones de redes y autenticación"
+  ],
+  "secciones": [
+   {
+    "titulo": "La tríada CIA",
+    "parrafos": [
+     "La seguridad de la información protege tres propiedades. Confidencialidad: solo acceden quienes están autorizados. Integridad: los datos no se alteran sin autorización y se detecta si ocurre. Disponibilidad: los sistemas y datos están accesibles cuando se necesitan. Cada control se entiende por la propiedad que protege: el cifrado apoya la confidencialidad, las firmas y los hashes la integridad, y los respaldos y la redundancia la disponibilidad.",
+     "Las tres propiedades a veces compiten. Cifrar y segmentar con rigor puede aumentar la complejidad y bajar la disponibilidad; una disponibilidad extrema obliga a replicar datos y amplía la exposición. Por eso se decide según el valor del activo. Un tablero público de indicadores prioriza integridad y disponibilidad; un microdato individual prioriza confidencialidad."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Propiedad",
+      "Amenaza típica",
+      "Control de ejemplo"
+     ],
+     "filas": [
+      [
+       "Confidencialidad",
+       "Filtración de microdatos",
+       "Cifrado y control de acceso"
+      ],
+      [
+       "Integridad",
+       "Alteración de una cifra publicada",
+       "Hash, firma y registro de cambios"
+      ],
+      [
+       "Disponibilidad",
+       "Ransomware o caída del servicio",
+       "Respaldos aislados y redundancia"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Riesgo",
+    "parrafos": [
+     "Un riesgo es la combinación de la probabilidad de que una amenaza explote una vulnerabilidad y del impacto resultante sobre un activo. Se evalúa con escalas, por ejemplo probabilidad 1 a 5 por impacto 1 a 5, lo que da un puntaje de 1 a 25 que ayuda a priorizar. Ante cada riesgo hay cuatro tratamientos: mitigar con controles, transferir (seguro o tercerización, sin delegar la responsabilidad final), evitar eliminando la actividad, o aceptar de forma documentada y por quien tiene autoridad. Los sistemas de gestión de seguridad de la información, como los asociados a la familia ISO 27001, suelen organizar este ciclo de forma sistemática; el detalle de la norma no se verificó en este proyecto y conviene consultarlo en la fuente oficial."
+    ]
+   },
+   {
+    "titulo": "Defensa en profundidad y Zero Trust",
+    "parrafos": [
+     "La defensa en profundidad apila controles independientes en capas (perímetro, red, host, aplicación, datos, personas) para que la falla de uno no entregue todo. Zero Trust parte de otra premisa: no existe una red interna confiable. Cada solicitud se autentica y autoriza según identidad, estado del dispositivo y contexto, con mínimo privilegio, y se asume que ya hubo una brecha. El modelo del NIST (SP 800-207) lo describe con un punto de decisión de políticas que evalúa cada acceso a un recurso.",
+     "En la práctica significa autenticación fuerte, segmentación fina, acceso por sesión y no por red, cifrado interno y registro continuo. No es un producto que se compra, sino una arquitectura que se adopta de forma gradual."
+    ],
+    "diagrama": {
+     "titulo": "Acceso con Zero Trust",
+     "nodos": [
+      {
+       "id": "usr",
+       "label": "Usuario y dispositivo",
+       "tipo": "cliente",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "pep",
+       "label": "Punto de aplicación",
+       "tipo": "seguridad",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "pdp",
+       "label": "Motor de políticas",
+       "tipo": "seguridad",
+       "col": 2,
+       "fila": 3
+      },
+      {
+       "id": "rec",
+       "label": "Recurso protegido",
+       "tipo": "datos",
+       "col": 4,
+       "fila": 1
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "usr",
+       "a": "pep",
+       "label": "solicita"
+      },
+      {
+       "de": "pep",
+       "a": "pdp",
+       "label": "consulta"
+      },
+      {
+       "de": "pep",
+       "a": "rec",
+       "label": "permite si cumple"
+      }
+     ]
+    }
+   }
+  ],
+  "claves": [
+   "CIA: confidencialidad, integridad y disponibilidad; cada control protege una de ellas.",
+   "Riesgo es probabilidad por impacto sobre un activo, y se prioriza antes de invertir.",
+   "Tratamientos: mitigar, transferir, evitar o aceptar con registro.",
+   "Transferir un riesgo no transfiere la responsabilidad.",
+   "Defensa en profundidad: capas independientes para que un fallo no sea total.",
+   "Zero Trust: nunca confiar por la ubicación de red; verificar cada solicitud.",
+   "Mínimo privilegio y asumir la brecha guían el diseño."
+  ],
+  "trampas": [
+   "Creer que un firewall perimetral basta para proteger los sistemas internos.",
+   "Confundir Zero Trust con un producto o con una VPN.",
+   "Aceptar un riesgo sin responsable ni fecha de revisión.",
+   "Poner todas las capas bajo la misma credencial: no son capas independientes.",
+   "Asociar el cifrado con la integridad: lo central es confidencialidad."
+  ],
+  "enExamen": [
+   "Clasificar un incidente por la propiedad afectada: un ransomware es disponibilidad y, si hay robo, también confidencialidad.",
+   "Elegir el tratamiento de riesgo ante un caso con costo y probabilidad dados.",
+   "Diferenciar defensa en profundidad de Zero Trust: capas frente a verificación continua de cada acceso."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué propiedad protegen los respaldos aislados?",
+    "r": "La disponibilidad, y también la integridad al permitir restaurar datos íntegros."
+   },
+   {
+    "p": "¿Cómo se calcula un puntaje de riesgo simple?",
+    "r": "Probabilidad por impacto en una escala acordada."
+   },
+   {
+    "p": "¿Cuáles son los cuatro tratamientos del riesgo?",
+    "r": "Mitigar, transferir, evitar y aceptar."
+   },
+   {
+    "p": "¿Qué premisa cambia Zero Trust?",
+    "r": "Que ninguna red es confiable: cada acceso se verifica por identidad y contexto."
+   }
+  ],
+  "etiquetas": [
+   "cia",
+   "riesgo",
+   "defensa-profundidad",
+   "zero-trust"
+  ],
+  "fuentes": [
+   "nist-csf",
+   "nist-zt",
+   "iso27001"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A09-2",
+  "area": "A09",
+  "titulo": "Identidad y acceso: IAM, RBAC/ABAC, OAuth 2.0, OIDC, JWT, SAML y MFA",
+  "minutos": 28,
+  "competencia": "C08",
+  "objetivo": "Distinguir autenticación de autorización, elegir RBAC o ABAC y describir los flujos de OAuth 2.0, OIDC y SAML con sus riesgos.",
+  "prerrequisitos": [
+   "LEC-A09-1",
+   "HTTP y APIs REST"
+  ],
+  "secciones": [
+   {
+    "titulo": "IAM, RBAC y ABAC",
+    "parrafos": [
+     "IAM (Identity and Access Management) gestiona el ciclo de vida de las identidades (alta, cambio de cargo, baja) y sus permisos. Autenticación responde quién eres; autorización responde qué puedes hacer. Con RBAC los permisos se asignan a roles (analista, administrador) y las personas reciben roles: es simple de auditar, pero con muchos matices genera una explosión de roles. ABAC decide con atributos del usuario, del recurso y del contexto (por ejemplo: unidad = la misma que el dato, horario laboral, dispositivo gestionado): más expresivo, pero más difícil de razonar y probar.",
+     "Principios transversales: mínimo privilegio, separación de funciones y revisión periódica de accesos (recertificación). La baja inmediata de cuentas de quienes se van es uno de los controles con mejor relación costo beneficio."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Modelo",
+      "Decide por",
+      "Ventaja",
+      "Limitación"
+     ],
+     "filas": [
+      [
+       "RBAC",
+       "Rol asignado",
+       "Simple y auditable",
+       "Explosión de roles"
+      ],
+      [
+       "ABAC",
+       "Atributos y contexto",
+       "Reglas finas y dinámicas",
+       "Complejo de probar"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "OAuth 2.0 y OIDC",
+    "parrafos": [
+     "OAuth 2.0 es un marco de autorización delegada: permite que una aplicación obtenga acceso limitado a un recurso en nombre del usuario sin conocer su contraseña. Los actores son el propietario del recurso, el cliente, el servidor de autorización y el servidor de recursos. El flujo recomendado para aplicaciones con usuario es el código de autorización con PKCE, que protege contra la intercepción del código. El flujo de credenciales de cliente sirve para comunicación entre servicios sin usuario.",
+     "OAuth no autentica por sí mismo. OpenID Connect (OIDC) lo extiende con un ID token que prueba quién se autenticó, más un endpoint de información del usuario. Regla útil: OAuth para acceder a una API, OIDC para iniciar sesión."
+    ],
+    "diagrama": {
+     "titulo": "Código de autorización con PKCE",
+     "nodos": [
+      {
+       "id": "usr",
+       "label": "Usuario",
+       "tipo": "cliente",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "app",
+       "label": "Aplicación cliente",
+       "tipo": "servicio",
+       "col": 1,
+       "fila": 1
+      },
+      {
+       "id": "idp",
+       "label": "Servidor de autoriz.",
+       "tipo": "seguridad",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "api",
+       "label": "API de recursos",
+       "tipo": "servicio",
+       "col": 4,
+       "fila": 1
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "usr",
+       "a": "app",
+       "label": "inicia sesión"
+      },
+      {
+       "de": "app",
+       "a": "idp",
+       "label": "redirige y reclama"
+      },
+      {
+       "de": "idp",
+       "a": "app",
+       "label": "código y tokens"
+      },
+      {
+       "de": "app",
+       "a": "api",
+       "label": "token de acceso"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "JWT y SAML",
+    "parrafos": [
+     "Un JWT (JSON Web Token) tiene tres partes: cabecera, carga (claims como sub, iss, aud, exp) y firma. La firma garantiza integridad, no confidencialidad: la carga se puede leer, así que no debe contener datos sensibles. El receptor debe validar la firma con el algoritmo esperado, el emisor, la audiencia y la expiración. Tokens de acceso de corta vida (minutos) y tokens de refresco protegidos limitan el daño de un robo. La revocación inmediata es difícil porque el JWT es autocontenido.",
+     "SAML 2.0 es un estándar anterior basado en XML para inicio de sesión único federado, muy presente en software empresarial y de gobierno: el proveedor de identidad emite una aserción firmada al proveedor de servicio. OIDC es más ligero y apto para móviles y APIs; SAML sigue siendo común en integraciones corporativas."
+    ]
+   },
+   {
+    "titulo": "MFA y flujo de acceso",
+    "parrafos": [
+     "La autenticación multifactor combina factores independientes: algo que se sabe (clave), algo que se tiene (token, llave FIDO2, app) y algo que se es (biometría). Exigir dos claves no es MFA, porque ambas son del mismo tipo. Los códigos por SMS son mejores que nada pero vulnerables a intercambio de SIM; las llaves FIDO2 resisten el phishing. Se prioriza MFA en cuentas administrativas y accesos remotos."
+    ],
+    "codigo": "# Validación mínima de un token de acceso en una API\n1. Verificar firma con la clave pública del emisor (JWKS)\n2. iss == emisor esperado; aud == esta API\n3. exp > ahora (con tolerancia pequeña)\n4. scope o rol incluye el permiso para este endpoint\n5. Rechazar con 401 si no es válido y con 403 si no está autorizado"
+   }
+  ],
+  "claves": [
+   "Autenticar es probar identidad; autorizar es decidir permisos.",
+   "RBAC asigna por rol; ABAC decide por atributos y contexto.",
+   "OAuth 2.0 delega autorización; OIDC añade autenticación mediante el ID token.",
+   "Código de autorización con PKCE para aplicaciones con usuario; credenciales de cliente entre servicios.",
+   "El JWT está firmado, no cifrado: no poner datos sensibles en él.",
+   "Validar firma, emisor, audiencia y expiración en cada solicitud.",
+   "SAML usa aserciones XML firmadas para SSO empresarial.",
+   "MFA exige factores de distinto tipo; FIDO2 resiste phishing."
+  ],
+  "trampas": [
+   "Usar OAuth como mecanismo de inicio de sesión sin OIDC.",
+   "Aceptar un JWT sin validar la audiencia o con algoritmo none.",
+   "Guardar tokens en almacenamiento accesible a scripts sin necesidad.",
+   "Creer que dos contraseñas son MFA.",
+   "Mezclar 401 (no autenticado) y 403 (autenticado sin permiso)."
+  ],
+  "enExamen": [
+   "Se muestra un flujo y se pide identificar qué protocolo es y qué token entrega qué cosa.",
+   "Elegir entre RBAC y ABAC para un caso de acceso por unidad y horario.",
+   "Detectar errores en la validación de un JWT dado un listado de pasos."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué diferencia hay entre OAuth 2.0 y OIDC?",
+    "r": "OAuth delega autorización a una API; OIDC agrega autenticación con un ID token."
+   },
+   {
+    "p": "¿Por qué PKCE?",
+    "r": "Evita que un código de autorización interceptado sea canjeado por un tercero."
+   },
+   {
+    "p": "¿Un JWT firmado oculta su contenido?",
+    "r": "No; la firma da integridad, el contenido es legible salvo que se cifre."
+   },
+   {
+    "p": "¿Qué valida una API al recibir un JWT?",
+    "r": "Firma, emisor, audiencia, expiración y permisos."
+   },
+   {
+    "p": "¿Cuándo preferir ABAC?",
+    "r": "Cuando las decisiones dependen de atributos y contexto que un rol no expresa."
+   }
+  ],
+  "etiquetas": [
+   "iam",
+   "rbac",
+   "abac",
+   "oauth",
+   "oidc",
+   "jwt",
+   "saml",
+   "mfa"
+  ],
+  "fuentes": [
+   "oauth",
+   "oidc",
+   "owasp",
+   "nist-zt"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A09-3",
+  "area": "A09",
+  "titulo": "Seguridad aplicada: OWASP, cifrado, APIs, auditoría y secreto estadístico",
+  "minutos": 28,
+  "competencia": "C08",
+  "objetivo": "Aplicar controles de OWASP, cifrado y gestión de claves a una API, y explicar cómo el secreto estadístico y la protección de datos condicionan una arquitectura institucional.",
+  "prerrequisitos": [
+   "LEC-A09-1 y LEC-A09-2"
+  ],
+  "secciones": [
+   {
+    "titulo": "OWASP y seguridad de APIs",
+    "parrafos": [
+     "OWASP publica listas de riesgos de referencia, entre ellas el Top 10 de aplicaciones web y el Top 10 de seguridad de APIs. Los patrones recurrentes son el control de acceso roto, las fallas criptográficas, la inyección, el diseño inseguro, la configuración errónea y los componentes vulnerables. En APIs destaca la autorización a nivel de objeto: una API que devuelve el pedido 1042 a cualquier usuario autenticado, sin comprobar que le pertenece, tiene una falla clásica (IDOR).",
+     "Controles para APIs: autenticar cada llamada, autorizar por objeto y por función, validar y limitar entradas con esquemas, aplicar límites de tasa, no exponer datos de más (devolver solo los campos necesarios), usar TLS y gestionar un inventario de las APIs, incluidas las versiones antiguas olvidadas."
+    ],
+    "codigo": "# Consulta vulnerable (concatenación)         # Consulta parametrizada\nSELECT * FROM personas WHERE rut = '\" + x + \"'   SELECT * FROM personas WHERE rut = ?   -- x se envía como dato"
+   },
+   {
+    "titulo": "Cifrado y gestión de claves",
+    "parrafos": [
+     "El cifrado en tránsito protege los datos mientras viajan: TLS entre cliente y servidor y también entre servicios internos. El cifrado en reposo protege discos, bases y respaldos ante robo del medio. El cifrado simétrico (AES) es rápido y sirve para volúmenes grandes; el asimétrico usa un par de claves pública y privada y sirve para intercambio de claves y firmas. Un hash (como SHA-256) no es cifrado: no se revierte; las contraseñas se almacenan con funciones específicas con sal y costo ajustable, no con un hash simple.",
+     "La seguridad real descansa en las claves. Buenas prácticas: custodiarlas en un gestor o módulo de seguridad (KMS o HSM), separar las claves de los datos que protegen, rotarlas periódicamente, limitar quién puede usarlas y registrar cada uso. El cifrado en sobre (envelope encryption) cifra los datos con una clave de datos y esa clave con una clave maestra, lo que facilita la rotación."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Concepto",
+      "Protege",
+      "Ejemplo"
+     ],
+     "filas": [
+      [
+       "TLS",
+       "Datos en tránsito",
+       "HTTPS entre portal y API"
+      ],
+      [
+       "Cifrado en reposo",
+       "Disco, base y respaldos",
+       "Volumen cifrado con KMS"
+      ],
+      [
+       "Hash con sal",
+       "Contraseñas almacenadas",
+       "Función de derivación de claves"
+      ],
+      [
+       "Firma digital",
+       "Integridad y origen",
+       "Firma de un artefacto"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Auditoría y trazabilidad",
+    "parrafos": [
+     "Los registros de auditoría responden quién hizo qué, sobre qué dato, cuándo y desde dónde. Deben ser inmutables o con acceso restringido, sincronizados en hora, centralizados fuera del sistema auditado y conservados según una política. No se registran contraseñas ni datos sensibles completos. Su valor depende de que alguien los revise: se definen alertas para eventos críticos como escalamiento de privilegios o descarga masiva."
+    ]
+   },
+   {
+    "titulo": "Secreto estadístico y protección de datos",
+    "parrafos": [
+     "El INE publica el secreto estadístico citando los artículos 29 y 30 de la Ley 17.374 (verificado en data/verificacion.json). Para una arquitectura, el principio práctico es que los datos individuales recolectados con fines estadísticos no se divulgan y los resultados se publican de forma agregada. Esto se traduce en técnicas de control de la divulgación: agregación mínima por celda, supresión de celdas pequeñas, redondeo, y evaluación del riesgo de identificar a una persona o empresa al cruzar tablas. También implica separar entornos de microdatos del de publicación, restringir accesos por rol, registrar cada consulta y anonimizar datos en ambientes de prueba.",
+     "En datos personales, la Ley 21.719 (que modifica la Ley 19.628) fue publicada, pero sus modificaciones aún no rigen: la fecha de entrada en vigencia es el 15-10-2027 y, hasta entonces, rige la Ley 19.628 sin esas modificaciones. Para estudiar, conviene no afirmar obligaciones específicas de esa ley como vigentes y limitarse a buenas prácticas de diseño: minimización, finalidad, trazabilidad y seguridad desde el diseño."
+    ]
+   }
+  ],
+  "claves": [
+   "OWASP ofrece listas de referencia; los fallos más comunes son control de acceso, criptografía e inyección.",
+   "Autorizar por objeto evita IDOR; validar entradas y usar consultas parametrizadas evita inyección.",
+   "TLS protege en tránsito; el cifrado en reposo protege los medios y respaldos.",
+   "Un hash no es cifrado; las contraseñas usan funciones con sal y costo.",
+   "La seguridad depende de la custodia, rotación y registro de uso de las claves.",
+   "La auditoría registra quién, qué, cuándo y desde dónde, y se revisa con alertas.",
+   "Secreto estadístico: los microdatos no se divulgan; se publican resultados agregados con control de divulgación.",
+   "La Ley 21.719 no rige hasta el 15-10-2027."
+  ],
+  "trampas": [
+   "Creer que HTTPS en el borde basta cuando el tráfico interno va en claro.",
+   "Guardar la clave de cifrado junto a los datos cifrados.",
+   "Registrar contraseñas o datos personales completos en los logs.",
+   "Publicar tablas con celdas de pocos casos, que permiten identificar a alguien.",
+   "Afirmar que la Ley 21.719 ya está en vigencia."
+  ],
+  "enExamen": [
+   "Dado un endpoint que devuelve datos de otro usuario, nombre la falla (IDOR) y el control: autorización por objeto.",
+   "Seleccione el control para cada riesgo: inyección, claves expuestas, fuga por logs.",
+   "Casos de publicación estadística: identifique el riesgo de divulgación y proponga supresión o agregación."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué es un IDOR y cómo se previene?",
+    "r": "Acceso a objetos ajenos por cambiar un identificador; se previene autorizando cada objeto."
+   },
+   {
+    "p": "¿Diferencia entre cifrado en tránsito y en reposo?",
+    "r": "El primero protege datos en movimiento (TLS); el segundo, datos almacenados en discos, bases y respaldos."
+   },
+   {
+    "p": "¿Por qué no se almacena una contraseña con un hash simple?",
+    "r": "Es vulnerable a diccionarios y fuerza bruta; se usan funciones con sal y costo ajustable."
+   },
+   {
+    "p": "¿Qué técnicas ayudan a respetar el secreto estadístico?",
+    "r": "Agregación, supresión de celdas pequeñas, redondeo y evaluación del riesgo de reidentificación."
+   },
+   {
+    "p": "¿Desde cuándo rige la Ley 21.719?",
+    "r": "Desde el 15-10-2027; hasta entonces rige la Ley 19.628 sin esas modificaciones."
+   }
+  ],
+  "etiquetas": [
+   "owasp",
+   "cifrado",
+   "claves",
+   "api-seguridad",
+   "auditoria",
+   "secreto-estadistico",
+   "datos-personales"
+  ],
+  "fuentes": [
+   "owasp",
+   "ine-secreto",
+   "bcn",
+   "iso27001",
+   "anci"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ }
+]

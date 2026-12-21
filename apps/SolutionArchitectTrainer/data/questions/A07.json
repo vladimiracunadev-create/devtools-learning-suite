@@ -1806,5 +1806,568 @@
     "puntos": 1
    }
   ]
+ },
+ {
+  "id": "A07-051",
+  "area": "A07",
+  "subarea": "Diagnóstico kubectl",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un Pod está en CrashLoopBackOff y el contenedor actual aún no escribió nada. ¿Qué comando muestra la salida del intento anterior que terminó con error?",
+  "codigo": "NAME      READY   STATUS             RESTARTS      AGE\napi-7d9   0/1     CrashLoopBackOff   6 (45s ago)   9m",
+  "alternativas": [
+   "kubectl logs api-7d9 --previous",
+   "kubectl rollout status deployment/api",
+   "kubectl get pod api-7d9 -o wide",
+   "kubectl top pod api-7d9"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El contenedor reiniciado inicia sus logs de cero; la causa suele estar en la instancia previa.",
+  "justificacion": "--previous recupera los logs de la ejecución anterior del contenedor.",
+  "porQueNo": {
+   "1": "Informa el avance de un despliegue, no la causa del cierre del contenedor.",
+   "2": "Muestra nodo e IP, no los logs del proceso.",
+   "3": "Solo informa consumo actual de CPU y memoria."
+  },
+  "fuente": "kubernetes",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "kubectl",
+   "crashloop",
+   "logs"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A07-052",
+  "area": "A07",
+  "subarea": "Diagnóstico kubectl",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un Pod queda en Pending y el evento dice: 0/3 nodes are available: pod has unbound immediate PersistentVolumeClaims. ¿Cuál es la causa más probable?",
+  "codigo": "",
+  "alternativas": [
+   "La readinessProbe falla en todos los nodos",
+   "El HPA superó el máximo de réplicas permitido",
+   "La imagen del contenedor no existe en el registro",
+   "El PVC no está enlazado a ningún PV, por ejemplo por StorageClass inexistente o sin capacidad"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Sin volumen disponible el scheduler no puede asignar el Pod.",
+  "justificacion": "El evento nombra el PVC sin enlazar; se revisa con kubectl describe pvc y get storageclass.",
+  "porQueNo": {
+   "0": "Las probes se evalúan con el Pod ya en ejecución.",
+   "1": "El HPA no genera ese mensaje de volumen sin enlazar.",
+   "2": "Eso produciría ErrImagePull una vez programado, no Pending sin nodo."
+  },
+  "fuente": "kubernetes",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "pvc",
+   "pending",
+   "kubectl"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A07-053",
+  "area": "A07",
+  "subarea": "Probes",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Con esta readinessProbe, ¿en cuánto tiempo aproximado, tras el primer fallo, el Pod deja de recibir tráfico si el endpoint falla de forma continua?",
+  "codigo": "readinessProbe:\n  httpGet: {path: /ready, port: 8080}\n  initialDelaySeconds: 5\n  periodSeconds: 10\n  timeoutSeconds: 3\n  failureThreshold: 3",
+  "alternativas": [
+   "Unos 30 segundos, tras 3 fallos consecutivos espaciados 10 s",
+   "Nunca; la readinessProbe no afecta el tráfico del Service",
+   "Unos 3 segundos, porque el timeout es de 3 s",
+   "Unos 5 segundos, por initialDelaySeconds"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El umbral de fallos y el periodo determinan la reacción.",
+  "justificacion": "failureThreshold x periodSeconds = 3 x 10 = 30 s.",
+  "porQueNo": {
+   "1": "Un Pod no Ready se retira de los endpoints del Service.",
+   "2": "El timeout limita cada intento, no el número de fallos tolerados.",
+   "3": "Ese valor solo retrasa la primera comprobación al iniciar."
+  },
+  "fuente": "kubernetes",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "probes",
+   "readiness",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A07-054",
+  "area": "A07",
+  "subarea": "Probes",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Una aplicación necesita hasta 4 minutos para arrancar. Con esta startupProbe, ¿qué ocurre si tarda 6 minutos?",
+  "codigo": "startupProbe:\n  httpGet: {path: /health, port: 8080}\n  periodSeconds: 10\n  failureThreshold: 30",
+  "alternativas": [
+   "El Deployment crea una réplica extra para compensar",
+   "El Pod pasa a Ready tras 300 s aunque no responda",
+   "El kubelet reinicia el contenedor tras agotar 300 s de intentos fallidos",
+   "La livenessProbe espera indefinidamente sin reiniciar"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "failureThreshold x periodSeconds es la ventana de arranque.",
+  "justificacion": "30 x 10 s = 300 s (5 min); a los 6 minutos no habrá tenido éxito y se reinicia.",
+  "porQueNo": {
+   "0": "Un fallo de arranque provoca reinicio del contenedor, no réplicas adicionales.",
+   "1": "Ready depende de la readinessProbe, no del vencimiento de otra.",
+   "3": "La liveness no actúa mientras la startupProbe no tenga éxito, pero esta sí vence."
+  },
+  "fuente": "kubernetes",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "probes",
+   "startup",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A07-055",
+  "area": "A07",
+  "subarea": "Requests y limits",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Según este contenedor, ¿qué clase de QoS tiene el Pod, que solo posee este contenedor?",
+  "codigo": "resources:\n  requests: {cpu: 250m, memory: 256Mi}\n  limits:   {cpu: 500m, memory: 512Mi}",
+  "alternativas": [
+   "Burstable, porque los requests son menores que los limits",
+   "BestEffort, porque no declara ningún recurso",
+   "Guaranteed, porque tiene requests y limits definidos",
+   "Critical, porque usa memoria"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "La clase QoS depende de la relación entre requests y limits.",
+  "justificacion": "Con memory 256Mi/512Mi y cpu 250m/500m los requests son menores: Burstable.",
+  "porQueNo": {
+   "1": "Sí declara recursos, por lo que no es BestEffort.",
+   "2": "Guaranteed exige requests iguales a limits en CPU y memoria.",
+   "3": "No existe una clase de QoS con ese nombre."
+  },
+  "fuente": "kubernetes",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "qos",
+   "requests",
+   "limits"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A07-056",
+  "area": "A07",
+  "subarea": "Requests y limits",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un namespace tiene este ResourceQuota y cada Pod solicita 500m de CPU. ¿Cuántos Pods como máximo se pueden crear?",
+  "codigo": "apiVersion: v1\nkind: ResourceQuota\nspec:\n  hard:\n    requests.cpu: \"4\"\n    pods: \"10\"",
+  "alternativas": [
+   "8",
+   "4",
+   "16",
+   "10"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Se aplican todas las restricciones y manda la más estricta.",
+  "justificacion": "4000m / 500m = 8 Pods por CPU, menos que el máximo de 10.",
+  "porQueNo": {
+   "1": "Corresponde a dividir 2 CPU entre 500m, ignorando que el quota es de 4 CPU.",
+   "2": "Sería con 250m por Pod o un quota de 8 CPU.",
+   "3": "El límite de Pods es 10, pero antes se agota el quota de CPU."
+  },
+  "fuente": "kubernetes",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "resourcequota",
+   "calculo",
+   "requests"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A07-057",
+  "area": "A07",
+  "subarea": "Actualizaciones",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un Deployment de 10 réplicas usa esta estrategia. Durante la actualización, ¿cuántos Pods como máximo existen y cuántos están disponibles como mínimo?",
+  "codigo": "strategy:\n  type: RollingUpdate\n  rollingUpdate:\n    maxSurge: 30%\n    maxUnavailable: 20%",
+  "alternativas": [
+   "13 Pods en total y al menos 8 disponibles",
+   "11 Pods en total y al menos 9 disponibles",
+   "13 Pods en total y al menos 7 disponibles",
+   "12 Pods en total y al menos 8 disponibles"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El surge se redondea hacia arriba y el unavailable hacia abajo.",
+  "justificacion": "10 + 3 = 13 como máximo; 10 - 2 = 8 disponibles como mínimo.",
+  "porQueNo": {
+   "1": "Corresponde a un surge y unavailable de 1 cada uno.",
+   "2": "maxUnavailable 20 % de 10 son 2, por lo que quedan 8 disponibles.",
+   "3": "maxSurge 30 % de 10 es 3, no 2."
+  },
+  "fuente": "kubernetes",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "rolling",
+   "maxsurge",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A07-058",
+  "area": "A07",
+  "subarea": "Servicios",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "El Service responde 'connection refused' y los endpoints existen. La aplicación escucha en el puerto 8080. ¿Cuál es el defecto?",
+  "codigo": "kind: Service\nspec:\n  selector: {app: api}\n  ports:\n    - port: 80\n      targetPort: 80",
+  "alternativas": [
+   "targetPort apunta al 80, pero el contenedor escucha en el 8080",
+   "El selector del Service no coincide con las etiquetas del Pod",
+   "El Service usa tipo ClusterIP en lugar de LoadBalancer",
+   "Falta una NetworkPolicy que permita el tráfico interno"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "port es lo que expone el Service; targetPort es el del contenedor.",
+  "justificacion": "El tráfico llega al Pod en el 80, donde nada escucha.",
+  "porQueNo": {
+   "1": "Con selector erróneo los endpoints estarían vacíos.",
+   "2": "El tipo no explica que el puerto de destino rechace conexiones.",
+   "3": "Una política bloqueante suele provocar timeouts, no rechazo inmediato."
+  },
+  "fuente": "kubernetes",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "service",
+   "targetport",
+   "yaml"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A07-059",
+  "area": "A07",
+  "subarea": "Actualizaciones",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Se actualizará un clúster de Kubernetes. ¿Qué orden respeta las restricciones de versiones entre componentes?",
+  "codigo": "",
+  "alternativas": [
+   "Actualizar primero los kubelet de los nodos y luego el plano de control",
+   "Actualizar todo simultáneamente saltando varias versiones menores",
+   "Actualizar solo los nodos; el plano de control se actualiza solo",
+   "Actualizar el plano de control primero y después los nodos, minor por minor"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Existe una política de desfase de versiones entre componentes.",
+  "justificacion": "El API server debe ser igual o más nuevo que los kubelet que administra.",
+  "porQueNo": {
+   "0": "El kubelet no debe ser más nuevo que el API server.",
+   "1": "No se recomienda omitir versiones menores.",
+   "2": "El plano de control se actualiza como paso explícito del plan."
+  },
+  "fuente": "kubernetes",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "upgrade",
+   "version-skew"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A07-060",
+  "area": "A07",
+  "subarea": "Escalamiento",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un HPA con objetivo de CPU 60 % tiene 7 réplicas con promedio de 45 %. ¿Cuántas réplicas propone el algoritmo?",
+  "codigo": "",
+  "alternativas": [
+   "5",
+   "7",
+   "6",
+   "4"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "desired = ceil(actual x métrica / objetivo).",
+  "justificacion": "ceil(7 x 45 / 60) = ceil(5,25) = 6.",
+  "porQueNo": {
+   "0": "Es resultado de truncar 5,25 hacia abajo; el HPA redondea hacia arriba.",
+   "1": "Solo sería así si el uso estuviera dentro de la tolerancia, cerca del objetivo.",
+   "3": "Corresponde a asumir proporción 45/60 sin multiplicar por las réplicas actuales."
+  },
+  "fuente": "kubernetes",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "hpa",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A07-061",
+  "area": "A07",
+  "subarea": "Mantenimiento",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "Se va a ejecutar kubectl drain sobre un nodo. ¿Qué afirmaciones son correctas?",
+  "codigo": "",
+  "alternativas": [
+   "Pods sin controlador no se recrearán en otro nodo al ser evictados",
+   "Un PodDisruptionBudget puede impedir evictar Pods que bajen la disponibilidad mínima",
+   "El nodo sigue recibiendo Pods nuevos mientras se drena",
+   "Ignora siempre los PDB para completar la operación rápido"
+  ],
+  "correctas": [
+   0,
+   1
+  ],
+  "explicacion": "El drain usa la API de evicción, que respeta las protecciones.",
+  "justificacion": "Los Pods gestionados por un controlador se recrean; los desnudos se pierden.",
+  "porQueNo": {
+   "2": "El drain primero lo marca como no programable (cordon).",
+   "3": "El drain respeta los PDB mediante la API de evicción."
+  },
+  "fuente": "kubernetes",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "drain",
+   "pdb",
+   "mantenimiento"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A07-062",
+  "area": "A07",
+  "subarea": "Actualizaciones",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "¿Qué ayuda a que una actualización continua (rolling update) no produzca caídas visibles al usuario?",
+  "codigo": "",
+  "alternativas": [
+   "Una livenessProbe agresiva que reinicie ante cualquier lentitud",
+   "readinessProbe fiable que marque Ready solo cuando la app atiende",
+   "Strategy Recreate para detener todo y empezar limpio",
+   "Cierre ordenado: manejar SIGTERM, preStop y terminationGracePeriodSeconds suficiente"
+  ],
+  "correctas": [
+   1,
+   3
+  ],
+  "explicacion": "Sin disponibilidad real y cierre ordenado habrá errores durante el cambio.",
+  "justificacion": "El tráfico solo debe llegar a Pods listos y los que terminan deben drenar conexiones.",
+  "porQueNo": {
+   "0": "Provoca reinicios innecesarios y puede agravar la caída.",
+   "2": "Recreate apaga todas las réplicas y causa interrupción."
+  },
+  "fuente": "kubernetes",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "rolling",
+   "readiness",
+   "graceful"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A07-063",
+  "area": "A07",
+  "subarea": "Requests y limits",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Un contenedor es terminado de inmediato por el kernel apenas supera su memory request.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Los requests y limits tienen funciones distintas.",
+  "justificacion": "El request orienta la programación; la terminación por OOM ocurre al exceder el limit (o bajo presión del nodo).",
+  "fuente": "kubernetes",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "requests",
+   "oom"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Falso",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: el request se usa para programar y el límite de memoria es el que dispara la terminación.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A07-064",
+  "area": "A07",
+  "subarea": "Diagnóstico kubectl",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Interpreta la salida y describe los pasos para diagnosticar y resolver el problema.",
+  "codigo": "$ kubectl get pods\nNAME      READY   STATUS    RESTARTS   AGE\napi-5c7   0/1     Running   0          4m\n$ kubectl describe pod api-5c7 | tail -3\n  Warning  Unhealthy  3s (x24 over 4m)  kubelet  Readiness probe failed: HTTP probe failed with statuscode: 503",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se espera una secuencia ordenada y el uso de describe y logs.",
+  "justificacion": "Interpretar eventos antes de actuar evita cambios a ciegas.",
+  "porQueNo": {},
+  "fuente": "kubernetes",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "diagnostico",
+   "kubectl",
+   "evento"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Interpreta el estado y los eventos mostrados",
+    "puntos": 2
+   },
+   {
+    "criterio": "Indica comandos de diagnóstico ordenados (describe, logs, events)",
+    "puntos": 2
+   },
+   {
+    "criterio": "Propone corrección y prevención",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "El Pod no pasa la readinessProbe: HTTP 503 en /ready y por eso 0/1 Ready; el contenedor corre, no hay reinicios. Pasos: kubectl describe pod, kubectl logs, revisar dependencias (base de datos, configuración, Secret), probar el endpoint con port-forward y comparar con el último despliegue que funcionaba. Corregir configuración o dependencia, ajustar initialDelay si es arranque lento y, si es regresión, kubectl rollout undo. Prevenir con pruebas previas y alertas sobre Pods no Ready."
+ },
+ {
+  "id": "A07-065",
+  "area": "A07",
+  "subarea": "Actualizaciones",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Planifica la actualización de la versión menor de un clúster productivo que aloja servicios institucionales, minimizando riesgos.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se valora orden, pruebas previas y reversión.",
+  "justificacion": "Una actualización planificada reduce el riesgo de indisponibilidad.",
+  "porQueNo": {},
+  "fuente": "kubernetes",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "upgrade",
+   "plan",
+   "riesgos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Revisa compatibilidad, APIs obsoletas y respaldos previos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Define orden, ventana y verificación (plano de control, nodos, PDB)",
+    "puntos": 2
+   },
+   {
+    "criterio": "Incluye pruebas en preproducción y plan de reversión",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Leer notas de versión y detectar APIs en desuso; respaldar etcd y manifiestos; probar en un clúster de preproducción. Actualizar un minor a la vez: plano de control, luego nodos por grupos con cordon y drain respetando PDB, o nodos nuevos y retiro de los antiguos. Verificar tras cada paso con salud de Pods, probes y pruebas funcionales. Definir ventana, comunicación y criterio de abortar; la reversión del plano de control es limitada, por lo que el respaldo y el ensayo previo son clave."
  }
 ]

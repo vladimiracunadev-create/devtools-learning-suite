@@ -1,0 +1,608 @@
+[
+ {
+  "id": "LEC-A02-1",
+  "area": "A02",
+  "titulo": "Estilos arquitectónicos y cuándo elegirlos",
+  "minutos": 30,
+  "competencia": "C01",
+  "objetivo": "Elegir entre monolito modular, microservicios, SOA, hexagonal, EDA y serverless justificando con compromisos y contexto.",
+  "prerrequisitos": [
+   "Conceptos de módulo, servicio y despliegue"
+  ],
+  "secciones": [
+   {
+    "titulo": "Elegir estilo es gestionar compromisos",
+    "parrafos": [
+     "Un estilo arquitectónico es un patrón de organización con ventajas y costos conocidos. No existe un estilo superior: existe uno adecuado al tamaño del equipo, la frecuencia de cambio, los requisitos de calidad y la madurez operativa. La respuesta correcta de un examen casi nunca es 'microservicios' por defecto; es el estilo cuyos compromisos la organización puede pagar.",
+     "Conviene separar dos ejes. Uno es la estructura interna del código (hexagonal, capas, módulos); otro es la forma de desplegar y comunicar (un solo artefacto, varios servicios, eventos, funciones). Se combinan: un monolito modular puede tener núcleo hexagonal y publicar eventos."
+    ]
+   },
+   {
+    "titulo": "Los estilos uno por uno",
+    "parrafos": [
+     "Monolito modular: un solo despliegue con módulos de límites claros y dependencias controladas. Es simple de operar, tiene transacciones locales y bajo costo de red; limita la escala independiente y exige disciplina para que los módulos no se enreden. Es una excelente primera opción para equipos de hasta unas 15 personas.",
+     "Microservicios: servicios pequeños, desplegables por separado, con datos propios. Permiten escalar y desplegar por equipo, a cambio de complejidad distribuida: latencia, consistencia eventual, observabilidad, contratos y operación. SOA es anterior y más centrada en servicios empresariales reutilizables con un bus o capa de integración común; tiende a gobernarse centralmente. Arquitectura hexagonal (puertos y adaptadores) aísla el dominio de la infraestructura, de modo que bases de datos, interfaces y colas son adaptadores intercambiables; facilita pruebas y cambio tecnológico.",
+     "EDA (arquitectura dirigida por eventos): componentes que publican hechos y otros reaccionan, con bajo acoplamiento temporal. Es útil cuando varios consumidores necesitan enterarse de un cambio, y complica el seguimiento del flujo y el orden. Serverless: funciones o servicios gestionados que escalan a demanda y se pagan por uso; reducen operación, pero tienen límites de ejecución, arranque en frío y dependencia del proveedor."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Estilo",
+      "Fortaleza",
+      "Costo principal",
+      "Cuándo elegirlo"
+     ],
+     "filas": [
+      [
+       "Monolito modular",
+       "Simplicidad y transacciones",
+       "Escala conjunta",
+       "Equipo pequeño, dominio en definición"
+      ],
+      [
+       "Microservicios",
+       "Despliegue y escala independientes",
+       "Complejidad distribuida",
+       "Varios equipos, madurez DevOps"
+      ],
+      [
+       "SOA",
+       "Reutilización y gobierno",
+       "Centralización del bus",
+       "Integrar sistemas heredados con contratos"
+      ],
+      [
+       "Hexagonal",
+       "Dominio aislado",
+       "Más código de adaptación",
+       "Dominio rico y larga vida"
+      ],
+      [
+       "EDA",
+       "Desacople y reacción",
+       "Orden y trazabilidad",
+       "Múltiples consumidores, flujos asíncronos"
+      ],
+      [
+       "Serverless",
+       "Elasticidad y menor operación",
+       "Límites y dependencia",
+       "Cargas irregulares, tareas cortas"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Un caso de decisión",
+    "parrafos": [
+     "Una unidad debe construir un sistema de captura de encuestas con picos de carga: 200 usuarios simultáneos la mayor parte del año y 5.000 durante tres semanas de operativo. Un equipo de 8 personas, sin experiencia en orquestación. Una opción razonable es un monolito modular con núcleo hexagonal, una cola para procesar validaciones pesadas y escala horizontal de instancias durante el operativo. Microservicios agregarían operación que el equipo no puede sostener; serverless para el procesamiento por lotes podría ser un complemento, pero no el núcleo."
+    ],
+    "diagrama": {
+     "titulo": "Monolito modular con cola",
+     "nodos": [
+      {
+       "id": "web",
+       "label": "Portal",
+       "tipo": "cliente",
+       "col": 0,
+       "fila": 0
+      },
+      {
+       "id": "mono",
+       "label": "Monolito modular",
+       "tipo": "servicio",
+       "col": 1,
+       "fila": 0
+      },
+      {
+       "id": "cola",
+       "label": "Cola de trabajos",
+       "tipo": "mensajeria",
+       "col": 2,
+       "fila": 0
+      },
+      {
+       "id": "worker",
+       "label": "Procesador",
+       "tipo": "servicio",
+       "col": 3,
+       "fila": 0
+      },
+      {
+       "id": "bd",
+       "label": "Base de datos",
+       "tipo": "datos",
+       "col": 2,
+       "fila": 2
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "web",
+       "a": "mono",
+       "label": "HTTPS"
+      },
+      {
+       "de": "mono",
+       "a": "cola",
+       "label": "publica"
+      },
+      {
+       "de": "cola",
+       "a": "worker",
+       "label": "consume"
+      },
+      {
+       "de": "mono",
+       "a": "bd",
+       "label": "SQL"
+      },
+      {
+       "de": "worker",
+       "a": "bd",
+       "label": "SQL"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Cómo defender la elección en una prueba",
+    "parrafos": [
+     "Estructure la respuesta en cuatro pasos: contexto (equipo, carga, plazos), atributos de calidad prioritarios, estilo elegido con dos alternativas descartadas y riesgos con su mitigación. Por ejemplo, para un portal de difusión de resultados con lectura masiva y escritura casi nula, conviene un sitio estático o servido desde caché con una API de lectura simple, sin necesidad de eventos. Para un flujo de validación con muchos pasos independientes, una cola y consumidores desacoplados tiene sentido. La clave es que cada elección responda a una necesidad del caso y no a una preferencia.",
+     "Señales de alerta en alternativas: promete escalar sin mencionar datos, exige equipos que el caso no tiene o resuelve un problema que nadie planteó."
+    ]
+   }
+  ],
+  "claves": [
+   "No hay estilo superior; hay compromisos aceptables.",
+   "Estructura interna y forma de despliegue son ejes distintos.",
+   "El monolito modular es buena opción inicial.",
+   "Microservicios cambian complejidad de código por complejidad operativa.",
+   "Hexagonal aísla dominio de infraestructura.",
+   "EDA desacopla, pero complica orden y trazabilidad.",
+   "Serverless reduce operación a cambio de límites y dependencia."
+  ],
+  "trampas": [
+   "Elegir microservicios por moda.",
+   "Confundir SOA con servicios web SOAP.",
+   "Creer que hexagonal es un estilo de despliegue.",
+   "Olvidar el costo operativo en la decisión."
+  ],
+  "enExamen": [
+   "Las preguntas de selección dan contexto: tamaño de equipo, picos, madurez. Elimine opciones que exigen capacidades que el contexto no tiene.",
+   "En abiertas, presente tabla de compromisos y recomendación con riesgos."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué ventaja da el monolito modular?",
+    "r": "Simplicidad de operación y transacciones locales."
+   },
+   {
+    "p": "¿Qué aísla la arquitectura hexagonal?",
+    "r": "El dominio de la infraestructura mediante puertos y adaptadores."
+   },
+   {
+    "p": "¿Costo central de microservicios?",
+    "r": "Complejidad distribuida y operativa."
+   },
+   {
+    "p": "¿Cuándo conviene EDA?",
+    "r": "Cuando varios consumidores reaccionan a un mismo hecho."
+   },
+   {
+    "p": "¿Límite típico de serverless?",
+    "r": "Tiempo de ejecución, arranque en frío y dependencia del proveedor."
+   }
+  ],
+  "etiquetas": [
+   "estilos",
+   "microservicios",
+   "monolito",
+   "eda",
+   "hexagonal"
+  ],
+  "fuentes": [
+   "12factor",
+   "cncf",
+   "mslearn"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A02-2",
+  "area": "A02",
+  "titulo": "Atributos de calidad, CAP, PACELC y escalabilidad",
+  "minutos": 30,
+  "competencia": "C01",
+  "objetivo": "Traducir requisitos de calidad a metas medibles, aplicar CAP y PACELC y estimar capacidad con cálculos simples.",
+  "prerrequisitos": [
+   "Estilos arquitectónicos",
+   "Nociones de bases de datos distribuidas"
+  ],
+  "secciones": [
+   {
+    "titulo": "Atributos de calidad medibles",
+    "parrafos": [
+     "Los atributos de calidad (disponibilidad, rendimiento, seguridad, mantenibilidad, escalabilidad, interoperabilidad) determinan la arquitectura más que las funciones. Un requisito sin métrica no es verificable: 'el sistema debe ser rápido' no sirve; 'el 95 % de las consultas responde en menos de 800 ms con 300 usuarios concurrentes' sí. Una buena práctica es redactarlos como escenarios: fuente, estímulo, entorno, respuesta y medida.",
+     "Los atributos entran en conflicto: más seguridad suele costar rendimiento, y más disponibilidad cuesta dinero. El arquitecto no maximiza todos; prioriza los que importan al negocio y declara los sacrificios."
+    ]
+   },
+   {
+    "titulo": "Disponibilidad con cifras",
+    "parrafos": [
+     "La disponibilidad se expresa en porcentaje de tiempo operativo. Con 99,9 % en un año (8.760 horas) se toleran 8,76 horas de caída; con 99,99 %, cerca de 53 minutos. Si dos componentes en serie tienen 99,9 % cada uno, la disponibilidad conjunta es 0,999 × 0,999 ≈ 99,8 %: encadenar dependencias reduce la disponibilidad. En paralelo, con dos réplicas independientes de 99 %, la disponibilidad es 1 − 0,01 × 0,01 = 99,99 %, supuesto que las fallas no se correlacionen y que el balanceador no sea el punto único de falla."
+    ],
+    "puntos": [
+     "Disponibilidad en serie: se multiplica.",
+     "Disponibilidad en paralelo: 1 menos el producto de las indisponibilidades.",
+     "RTO es el tiempo máximo aceptable para restablecer el servicio; RPO, la máxima cantidad de datos (medida en tiempo) que se acepta perder."
+    ]
+   },
+   {
+    "titulo": "CAP y PACELC",
+    "parrafos": [
+     "El teorema CAP dice que, ante una partición de red, un sistema distribuido debe escoger entre consistencia (todas las lecturas ven la última escritura) y disponibilidad (todo nodo vivo responde). La partición no es opcional en una red real; por eso la elección práctica es CP o AP durante la falla. No es una clasificación permanente de productos: muchos sistemas permiten configurar el comportamiento.",
+     "PACELC completa la idea: si hay partición (P), se elige entre disponibilidad (A) y consistencia (C); si no la hay (E, else), se elige entre latencia (L) y consistencia (C). Esto explica por qué una base replicada en varias regiones tiene escrituras más lentas si exige consistencia fuerte, incluso cuando todo funciona."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Situación",
+      "Elección",
+      "Consecuencia"
+     ],
+     "filas": [
+      [
+       "Partición, prioriza consistencia (CP)",
+       "Rechaza operaciones dudosas",
+       "Menor disponibilidad, datos correctos"
+      ],
+      [
+       "Partición, prioriza disponibilidad (AP)",
+       "Responde con datos posiblemente viejos",
+       "Reconciliar después"
+      ],
+      [
+       "Sin partición, prioriza latencia",
+       "Replicación asíncrona",
+       "Lecturas posiblemente obsoletas"
+      ],
+      [
+       "Sin partición, prioriza consistencia",
+       "Replicación síncrona",
+       "Mayor latencia de escritura"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Escalabilidad con cálculos",
+    "parrafos": [
+     "Escalar verticalmente es aumentar los recursos de un nodo; horizontalmente, agregar nodos. Lo segundo exige servicios sin estado local o con estado externalizado. Ejemplo: se esperan 2.000 solicitudes por segundo en pico y cada instancia soporta 250 con margen del 70 %, es decir 175 efectivas. Se necesitan 2.000 / 175 ≈ 11,4, o sea 12 instancias, y una más para tolerar la caída de una: 13. Si la base de datos soporta 1.500 consultas por segundo y cada solicitud hace 2, el cuello de botella es la base: 2.000 × 2 = 4.000 consultas, no alcanza. Soluciones: caché, réplicas de lectura o reducir consultas por solicitud.",
+     "Regla útil: calcular siempre cuál componente satura primero y escalar ese, no el más visible."
+    ],
+    "diagrama": {
+     "titulo": "Cuello de botella en la base",
+     "nodos": [
+      {
+       "id": "lb",
+       "label": "Balanceador",
+       "tipo": "servicio",
+       "col": 0,
+       "fila": 0
+      },
+      {
+       "id": "app",
+       "label": "13 instancias",
+       "tipo": "servicio",
+       "col": 1,
+       "fila": 0
+      },
+      {
+       "id": "cache",
+       "label": "Cache",
+       "tipo": "datos",
+       "col": 2,
+       "fila": 0
+      },
+      {
+       "id": "bd",
+       "label": "Base de datos",
+       "tipo": "datos",
+       "col": 3,
+       "fila": 0
+      },
+      {
+       "id": "ro",
+       "label": "Replica lectura",
+       "tipo": "datos",
+       "col": 3,
+       "fila": 2
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "lb",
+       "a": "app",
+       "label": "reparte"
+      },
+      {
+       "de": "app",
+       "a": "cache",
+       "label": "lee"
+      },
+      {
+       "de": "cache",
+       "a": "bd",
+       "label": "falla de cache"
+      },
+      {
+       "de": "bd",
+       "a": "ro",
+       "label": "replica"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Ejemplo integrado de requisitos y decisiones",
+    "parrafos": [
+     "Un servicio de consulta pública exige 99,9 % mensual, respuesta menor a un segundo para el 95 % de las consultas y que los datos publicados nunca se muestren a medias. Traducción: dos instancias en distintas zonas (disponibilidad), caché de resultados con invalidación al publicar (rendimiento) y publicación atómica mediante un cambio de versión en vez de actualizar filas una a una (consistencia). Se acepta consistencia eventual entre réplicas de lectura de pocos segundos, porque el negocio considera tolerable que una consulta muestre la versión anterior un instante, pero no una mezcla de versiones.",
+     "Esa frase final, declarar qué inconsistencia se tolera y cuál no, es lo que distingue una decisión informada."
+    ]
+   }
+  ],
+  "claves": [
+   "Un atributo de calidad debe ser medible.",
+   "Los atributos entran en conflicto; se priorizan.",
+   "En serie se multiplican disponibilidades.",
+   "CAP aplica durante la partición.",
+   "PACELC añade el compromiso latencia y consistencia sin falla.",
+   "Dimensionar identificando el primer recurso que satura.",
+   "RTO y RPO se negocian con el negocio."
+  ],
+  "trampas": [
+   "Pensar que CAP elige dos de tres de forma permanente.",
+   "Olvidar el margen de capacidad y la redundancia N+1.",
+   "Sumar en vez de multiplicar disponibilidades en serie.",
+   "Escalar la capa web cuando el cuello es la base."
+  ],
+  "enExamen": [
+   "Calcule con calma y muestre fórmula. Redondee instancias hacia arriba.",
+   "Si dice partición de red y pide consistencia, piense en CP."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Cuánto downtime tolera 99,99 % al año?",
+    "r": "Cerca de 53 minutos."
+   },
+   {
+    "p": "¿Qué disponibilidad dan dos componentes en serie de 99,9 %?",
+    "r": "Alrededor de 99,8 %."
+   },
+   {
+    "p": "¿Qué agrega PACELC a CAP?",
+    "r": "El compromiso latencia y consistencia cuando no hay partición."
+   },
+   {
+    "p": "¿Qué es N+1?",
+    "r": "Capacidad para tolerar la falla de un nodo."
+   },
+   {
+    "p": "¿Qué es un escenario de calidad?",
+    "r": "Fuente, estímulo, entorno, respuesta y medida."
+   }
+  ],
+  "etiquetas": [
+   "calidad",
+   "cap",
+   "pacelc",
+   "escalabilidad",
+   "disponibilidad"
+  ],
+  "fuentes": [
+   "sre",
+   "12factor",
+   "mslearn"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A02-3",
+  "area": "A02",
+  "titulo": "Modernización de sistemas legacy",
+  "minutos": 25,
+  "competencia": "C01",
+  "objetivo": "Proponer una ruta de modernización incremental usando strangler, anti-corruption layer y migración por etapas, con riesgos controlados.",
+  "prerrequisitos": [
+   "Estilos arquitectónicos",
+   "Conceptos de integración"
+  ],
+  "secciones": [
+   {
+    "titulo": "Por qué no reescribir todo",
+    "parrafos": [
+     "Los sistemas heredados concentran reglas de negocio acumuladas durante años que nadie recuerda completas. Una reescritura total ('big bang') tiene alto riesgo: se detiene la evolución del sistema actual, se subestiman las reglas ocultas y el valor llega solo al final. La modernización incremental entrega valor en etapas y permite detenerse o corregir el rumbo.",
+     "Antes de elegir técnica conviene clasificar cada aplicación: retener, reubicar (cambiar de infraestructura), reconfigurar, reconstruir, reemplazar o retirar. No todo merece modernizarse; algunos sistemas deben retirarse."
+    ]
+   },
+   {
+    "titulo": "Patrón strangler",
+    "parrafos": [
+     "Strangler Fig (higuera estranguladora) coloca una fachada delante del sistema antiguo. Las peticiones pasan por ella; al principio todas van al legado. Se construyen nuevas funciones y la fachada va redirigiendo, funcionalidad por funcionalidad, hacia el componente nuevo. Cuando el legado deja de recibir tráfico, se apaga. Requiere identificar costuras: puntos donde se pueda interceptar sin tocar el interior, como una URL, un servicio o una cola.",
+     "Ejemplo: un sistema de consultas de un servicio público con 30 funciones. Se prioriza por riesgo y frecuencia: se migran primero las 5 de mayor uso, que representan el 70 % del tráfico, y se mide error y latencia con redirección gradual del 5 %, 25 % y 100 %. Si algo falla, la fachada revierte al legado."
+    ],
+    "diagrama": {
+     "titulo": "Strangler con fachada",
+     "nodos": [
+      {
+       "id": "usr",
+       "label": "Usuarios",
+       "tipo": "cliente",
+       "col": 0,
+       "fila": 0
+      },
+      {
+       "id": "fac",
+       "label": "Fachada de rutas",
+       "tipo": "servicio",
+       "col": 1,
+       "fila": 0
+      },
+      {
+       "id": "old",
+       "label": "Sistema legado",
+       "tipo": "servicio",
+       "col": 2,
+       "fila": 0
+      },
+      {
+       "id": "new",
+       "label": "Servicios nuevos",
+       "tipo": "servicio",
+       "col": 2,
+       "fila": 2
+      },
+      {
+       "id": "acl",
+       "label": "Capa anticorrupcion",
+       "tipo": "seguridad",
+       "col": 3,
+       "fila": 1
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "usr",
+       "a": "fac",
+       "label": "peticion"
+      },
+      {
+       "de": "fac",
+       "a": "old",
+       "label": "funciones antiguas"
+      },
+      {
+       "de": "fac",
+       "a": "new",
+       "label": "funciones migradas"
+      },
+      {
+       "de": "new",
+       "a": "acl",
+       "label": "traduce"
+      },
+      {
+       "de": "acl",
+       "a": "old",
+       "label": "consulta"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Anti-corruption layer y migración de datos",
+    "parrafos": [
+     "La Anti-Corruption Layer (ACL) es una capa de traducción entre el modelo nuevo y el del legado, para que los conceptos confusos o inconsistentes del sistema antiguo no contaminen el diseño nuevo. Implementa adaptadores y mapeos: por ejemplo, el legado representa 'estado' con números del 1 al 9 y el modelo nuevo usa un tipo con nombres. La ACL traduce en ambos sentidos y se retira cuando el legado desaparece.",
+     "Los datos son la parte difícil. Estrategias: migrar por lotes con conciliación, sincronizar con captura de cambios mientras conviven ambos sistemas, o mantener una única fuente de verdad por entidad y que el otro sistema consulte. Regla clave: en cada momento, una sola escritura autorizada por dato; dos fuentes escribiendo la misma entidad generan conflictos difíciles de reparar."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Enfoque",
+      "Ventaja",
+      "Riesgo"
+     ],
+     "filas": [
+      [
+       "Big bang",
+       "Corte limpio",
+       "Alto riesgo y entrega tardía"
+      ],
+      [
+       "Strangler",
+       "Valor temprano y reversión",
+       "Convivencia prolongada"
+      ],
+      [
+       "Paralelo con conciliación",
+       "Validación de resultados",
+       "Doble costo operativo"
+      ],
+      [
+       "Captura de cambios",
+       "Baja interrupción",
+       "Complejidad de sincronización"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Plan y criterios de éxito",
+    "parrafos": [
+     "Un plan sólido define etapas con criterio de salida, indicadores (errores, latencia, costo operativo) y un plan de reversión. Se mide el progreso en funciones o tráfico migrado y no en horas trabajadas. Se contempla también la gestión de conocimiento: documentar reglas descubiertas durante la migración."
+    ]
+   },
+   {
+    "titulo": "Riesgos frecuentes y cómo reducirlos",
+    "parrafos": [
+     "El primer riesgo es la convivencia indefinida: el legado debía apagarse en un año y sigue vivo tres, con costos duplicados. Se mitiga con fechas de retiro y un presupuesto que se libera solo al apagar. El segundo es la pérdida de reglas de negocio: se mitiga con pruebas de caracterización que registran el comportamiento actual antes de cambiarlo y con conciliación de resultados entre ambos sistemas. El tercero es la dependencia de personas clave que conocen el legado: se mitiga documentando decisiones y rotando equipos. Finalmente, el rendimiento: una fachada mal diseñada agrega latencia; se mide desde el primer día.",
+     "En una entrevista, cierre siempre con la condición de término: la modernización termina cuando el legado se apaga, sus datos se archivan según la política de conservación y el equipo deja de pagar licencias y soporte. Sin esa condición explícita, el proyecto queda a medio camino y la institución mantiene dos sistemas para siempre."
+    ]
+   }
+  ],
+  "claves": [
+   "Reescribir todo de una vez es de alto riesgo.",
+   "Clasificar cada aplicación antes de elegir técnica.",
+   "Strangler redirige gradualmente mediante una fachada.",
+   "Buscar costuras para interceptar sin tocar el legado.",
+   "La ACL protege el modelo nuevo.",
+   "Una sola escritura autorizada por dato.",
+   "Definir reversión y criterios de salida por etapa."
+  ],
+  "trampas": [
+   "Pensar que strangler exige microservicios.",
+   "Dejar la ACL permanentemente.",
+   "Migrar datos sin conciliación.",
+   "Olvidar retirar el legado y pagar doble."
+  ],
+  "enExamen": [
+   "En casos de legado, proponga etapas pequeñas con reversión y métricas. Mencione la propiedad del dato.",
+   "Si preguntan por la función de la ACL: traducir modelos y aislar."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué hace la fachada en strangler?",
+    "r": "Redirige gradualmente las peticiones del legado al sistema nuevo."
+   },
+   {
+    "p": "¿Para qué sirve la ACL?",
+    "r": "Para traducir modelos y evitar contaminar el diseño nuevo."
+   },
+   {
+    "p": "¿Qué es una costura?",
+    "r": "Un punto donde interceptar el legado sin modificarlo."
+   },
+   {
+    "p": "¿Cuál es la regla de datos durante la convivencia?",
+    "r": "Una sola escritura autorizada por dato."
+   },
+   {
+    "p": "¿Por qué evitar el big bang?",
+    "r": "Riesgo alto, entrega tardía y reglas ocultas."
+   }
+  ],
+  "etiquetas": [
+   "legacy",
+   "strangler",
+   "acl",
+   "migracion"
+  ],
+  "fuentes": [
+   "12factor",
+   "mslearn",
+   "cncf"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ }
+]

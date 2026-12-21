@@ -66,6 +66,20 @@ export default {
     ok(p.bloques[0].id === 'C02');
     ok(p.bloques.reduce((s, b) => s + b.minutos, 0) + p.reserva <= 130);
   },
+  'el repaso espaciado sube, mantiene y reinicia la caja'() {
+    const day = 86400000;
+    const a = E.review(undefined, 'si', 0);
+    ok(a.box === 2 && a.due === day);
+    ok(E.review(a, 'dude', 0).box === 2);
+    ok(E.review(a, 'no', 0).box === 1);
+    ok(E.review({ box: 5 }, 'si', 0).box === 5);
+  },
+  'las tarjetas vencidas van antes que las nuevas'() {
+    const deck = [{ id: 'n' }, { id: 'v' }, { id: 'f' }];
+    const state = { v: { box: 2, due: 5 }, f: { box: 3, due: 999 } };
+    ok(E.dueCards(deck, state, 10).map(c => c.id).join() === 'v,n');
+    ok(E.dueCards(deck, state, 10, 1).length === 1);
+  },
   'sin evaluaciones no hay dominio'() {
     const rows = E.mastery([], [{ id: 'C01', puntos: 5 }]);
     ok(rows[0].percent === null && E.readiness(rows) === 0);

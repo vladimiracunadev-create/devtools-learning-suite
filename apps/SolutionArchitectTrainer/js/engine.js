@@ -162,6 +162,21 @@ export function readiness(rows) {
   return rows.reduce((s, r) => s + r.puntos * (r.percent || 0) * Math.min(1, r.evaluadas / 10), 0) / total;
 }
 
+// Repaso espaciado (Leitner). Cajas 1 a 5; intervalos en días.
+export const BOX_DAYS = [0, 1, 3, 7, 16];
+
+export function review(card, result, now) {
+  const box = result === 'si' ? Math.min(5, (card?.box || 1) + 1) : result === 'dude' ? (card?.box || 1) : 1;
+  return { box, due: now + BOX_DAYS[box - 1] * 86400000, vistas: (card?.vistas || 0) + 1 };
+}
+
+export function dueCards(deck, state, now, limit = 20) {
+  const due = deck.filter(c => !state[c.id] || state[c.id].due <= now);
+  // Primero lo ya visto y vencido; luego las nuevas.
+  due.sort((a, b) => (state[a.id] ? 0 : 1) - (state[b.id] ? 0 : 1) || (state[a.id]?.due || 0) - (state[b.id]?.due || 0));
+  return due.slice(0, limit);
+}
+
 // Plan de estudio: minutos por competencia según peso, brecha, confianza y errores.
 export function plan(rows, minutes, { confidence = {}, errors = {}, daysLeft = null } = {}) {
   const weighted = rows.map(r => {

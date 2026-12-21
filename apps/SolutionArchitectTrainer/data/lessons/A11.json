@@ -1,0 +1,565 @@
+[
+ {
+  "id": "LEC-A11-1",
+  "area": "A11",
+  "titulo": "RTO, RPO, BIA, BCP y DRP",
+  "minutos": 25,
+  "competencia": "C10",
+  "objetivo": "Distinguir los conceptos de continuidad y fijar RTO y RPO a partir de un análisis de impacto.",
+  "prerrequisitos": [
+   "Nociones de respaldo y de servicios críticos"
+  ],
+  "secciones": [
+   {
+    "titulo": "Continuidad y recuperación: el vocabulario",
+    "parrafos": [
+     "La continuidad operacional busca que los servicios esenciales sigan funcionando, o se recuperen a tiempo, ante interrupciones. Los términos se encadenan: el BIA identifica qué importa, de él salen los objetivos RTO y RPO, y con ellos se redactan el BCP y el DRP.",
+     "El BIA (análisis de impacto al negocio) estima, por proceso, el daño de una interrupción en dinero, cumplimiento legal, reputación y personas, y cuánto tiempo se puede tolerar. El BCP (plan de continuidad) describe cómo seguir operando el negocio, incluso manualmente. El DRP (plan de recuperación ante desastres) es el componente técnico: cómo restaurar sistemas y datos. NIST SP 800-34 presenta una guía de planificación de contingencia."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Término",
+      "Qué define",
+      "Ejemplo"
+     ],
+     "filas": [
+      [
+       "BIA",
+       "Impacto y tolerancia por proceso",
+       "La difusión de resultados tolera 8 h sin servicio"
+      ],
+      [
+       "RTO",
+       "Tiempo máximo para restaurar el servicio",
+       "4 h"
+      ],
+      [
+       "RPO",
+       "Pérdida máxima de datos medida en tiempo",
+       "15 min"
+      ],
+      [
+       "BCP",
+       "Operar el negocio durante la crisis",
+       "Publicar tablas por canal alterno"
+      ],
+      [
+       "DRP",
+       "Restaurar la tecnología",
+       "Levantar la base en el sitio secundario"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "RTO y RPO: dos relojes distintos",
+    "parrafos": [
+     "RTO es cuánto tiempo puede estar caído el servicio desde la falla hasta su vuelta. RPO es cuántos datos se pueden perder, expresado en tiempo hacia atrás desde la falla. Un RPO de 15 minutos significa que, tras recuperar, faltarán como máximo los últimos 15 minutos de datos.",
+     "Se determinan por proceso, no por toda la organización. Una nómina de pagos puede exigir RPO cercano a cero y RTO de 1 hora; un sitio de documentación puede vivir con RPO de 24 h y RTO de 3 días. Fijar todo en 'cero' es la forma más cara de equivocarse."
+    ],
+    "codigo": "RPO real con respaldo nocturno a las 02:00\nFalla a las 18:00 -> pérdida = 16 h\nFalla a las 01:59 -> pérdida = 23 h 59 min\nPeor caso = 24 h; no cumple un RPO de 1 h",
+    "diagrama": {
+     "titulo": "Línea de tiempo de un desastre",
+     "nodos": [
+      {
+       "id": "ult",
+       "label": "Último dato bueno",
+       "tipo": "datos",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "falla",
+       "label": "Falla",
+       "tipo": "externo",
+       "col": 1,
+       "fila": 1
+      },
+      {
+       "id": "rest",
+       "label": "Servicio restaurado",
+       "tipo": "servicio",
+       "col": 3,
+       "fila": 1
+      },
+      {
+       "id": "rpo",
+       "label": "RPO: datos perdidos",
+       "tipo": "proceso",
+       "col": 0,
+       "fila": 2
+      },
+      {
+       "id": "rto",
+       "label": "RTO: tiempo caído",
+       "tipo": "proceso",
+       "col": 2,
+       "fila": 2
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "ult",
+       "a": "falla",
+       "label": "RPO"
+      },
+      {
+       "de": "falla",
+       "a": "rest",
+       "label": "RTO"
+      },
+      {
+       "de": "ult",
+       "a": "rpo",
+       "label": "mide"
+      },
+      {
+       "de": "falla",
+       "a": "rto",
+       "label": "mide"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Del BIA a los objetivos: un ejemplo",
+    "parrafos": [
+     "Un servicio de recolección de encuestas en terreno: cada hora caído retrasa a 500 encuestadores, y los datos capturados no pueden repetirse porque el hogar ya fue visitado. El BIA concluye que la pérdida de datos es más grave que la caída. Objetivos: RPO de 5 minutos (replicación continua) y RTO de 2 horas, con modo sin conexión en los dispositivos como solución de continuidad.",
+     "El orden de restauración también sale del BIA: primero identidad y red, luego bases de datos, luego aplicaciones y por último los servicios de menor criticidad. Un DRP que no define dependencias suele fallar porque se restaura una aplicación antes que la base que necesita.",
+     "Cómo se realiza un BIA en la práctica: se entrevista a los dueños de cada proceso, se listan los sistemas y datos de los que dependen y se estima el impacto por hora de interrupción. Un proceso que pierde 20 000 dólares por hora y tiene riesgo legal por incumplir un plazo de publicación recibe un RTO corto; uno interno sin efecto externo puede esperar días. Con esa tabla se ordenan las inversiones: no tiene sentido pagar replicación síncrona para un sistema cuyo impacto es bajo. El BIA debe actualizarse cuando cambian procesos, normas o proveedores, y registrar las dependencias con terceros, como energía, enlaces y servicios externos.",
+     "Verificación del acuerdo: antes de aprobarlo, el dueño del proceso firma que acepta perder hasta cinco minutos de datos y esperar hasta dos horas. Esa firma convierte un número técnico en una decisión de negocio y evita sorpresas posteriores. Registra también quién puede declarar un desastre y con qué criterio, porque sin esa decisión el reloj del RTO avanza mientras se discute."
+    ],
+    "puntos": [
+     "Cada objetivo debe tener un dueño de negocio que lo valide.",
+     "RTO y RPO se verifican con pruebas, no se declaran."
+    ]
+   }
+  ],
+  "claves": [
+   "BIA: primero analizar impacto, luego fijar objetivos.",
+   "RTO es tiempo de caída tolerable; RPO es pérdida de datos tolerable.",
+   "BCP cubre el negocio; DRP cubre la tecnología.",
+   "Los objetivos se fijan por proceso.",
+   "Respaldo nocturno implica RPO de hasta 24 horas.",
+   "Respetar dependencias al ordenar la restauración.",
+   "Un objetivo no probado es una suposición."
+  ],
+  "trampas": [
+   "Confundir RTO con RPO.",
+   "Fijar los mismos objetivos para todos los sistemas.",
+   "Creer que tener respaldos equivale a cumplir el RTO.",
+   "Redactar el DRP sin pasar por el BIA.",
+   "No considerar el tiempo de detección dentro del RTO."
+  ],
+  "enExamen": [
+   "Preguntan qué parámetro define la frecuencia de respaldo o replicación: el RPO.",
+   "Piden asociar una frase a BIA, BCP o DRP."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué mide el RPO?",
+    "r": "La cantidad máxima de datos que se puede perder, expresada en tiempo."
+   },
+   {
+    "p": "¿Qué mide el RTO?",
+    "r": "El tiempo máximo aceptable hasta restaurar el servicio."
+   },
+   {
+    "p": "¿Cuál es la relación entre BIA, BCP y DRP?",
+    "r": "El BIA fija prioridades y tolerancias; con ellas se redactan el BCP y el DRP."
+   },
+   {
+    "p": "Respaldo diario a las 02:00, ¿qué RPO cubre?",
+    "r": "Hasta 24 horas de pérdida en el peor caso."
+   },
+   {
+    "p": "¿Por qué no fijar RPO cero en todo?",
+    "r": "Por costo: exige replicación síncrona y más infraestructura."
+   }
+  ],
+  "etiquetas": [
+   "rto",
+   "rpo",
+   "bia",
+   "bcp",
+   "drp",
+   "concepto"
+  ],
+  "fuentes": [
+   "nist-cont",
+   "sre"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A11-2",
+  "area": "A11",
+  "titulo": "Estrategias de recuperación, replicación y disponibilidad compuesta",
+  "minutos": 28,
+  "competencia": "C10",
+  "objetivo": "Elegir una estrategia de recuperación según RTO, RPO y costo, y calcular la disponibilidad de arquitecturas en serie y en paralelo.",
+  "prerrequisitos": [
+   "Lección LEC-A11-1"
+  ],
+  "secciones": [
+   {
+    "titulo": "Cinco estrategias, de la más barata a la más cara",
+    "parrafos": [
+     "Respaldo y restauración: se guardan copias fuera del sitio y, ante un desastre, se reconstruye todo. Es la más barata, pero el RTO se mide en horas o días y el RPO depende de la frecuencia del respaldo. Pilot light (luz piloto): en el sitio secundario solo corre lo mínimo, como la base de datos replicada, y el resto se enciende en el desastre. Warm standby: una versión reducida pero funcional está siempre encendida y escala al ocurrir la falla. Activo-pasivo: el secundario es una copia completa en espera. Activo-activo: ambos sitios sirven tráfico a la vez, con RTO casi nulo.",
+     "Los costos son órdenes de magnitud ilustrativos respecto del costo de producción, no cifras de proveedor: respaldo y restauración 5 a 15 %, pilot light 15 a 30 %, warm standby 40 a 60 %, activo-pasivo cercano a 100 %, activo-activo mayor a 100 % por la complejidad añadida."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Estrategia",
+      "RTO típico",
+      "RPO típico",
+      "Costo relativo"
+     ],
+     "filas": [
+      [
+       "Respaldo y restauración",
+       "Horas a días",
+       "Horas",
+       "Muy bajo"
+      ],
+      [
+       "Pilot light",
+       "Decenas de minutos a horas",
+       "Minutos",
+       "Bajo"
+      ],
+      [
+       "Warm standby",
+       "Minutos",
+       "Segundos a minutos",
+       "Medio"
+      ],
+      [
+       "Activo-pasivo",
+       "Minutos",
+       "Segundos",
+       "Alto"
+      ],
+      [
+       "Activo-activo",
+       "Segundos",
+       "Cercano a cero",
+       "Muy alto"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Replicación síncrona y asíncrona",
+    "parrafos": [
+     "En la replicación síncrona, una escritura se confirma solo cuando ambos sitios la guardaron: RPO cercano a cero, pero cada escritura paga la latencia entre sitios (si hay 20 ms de ida y vuelta, cada confirmación suma al menos 20 ms) y una caída del secundario puede frenar al primario. En la asíncrona, se confirma de inmediato y se replica después: no frena, pero lo que no alcanzó a copiarse se pierde (el retraso de replicación es el RPO real).",
+     "Ejemplo: replicación asíncrona con retraso medio de 30 s y picos de 5 minutos. Un RPO declarado de 1 minuto no se cumple en los picos. Se vigila el retraso como métrica y se alerta antes de rebasar el RPO."
+    ],
+    "diagrama": {
+     "titulo": "Activo-pasivo con replicación",
+     "nodos": [
+      {
+       "id": "usr",
+       "label": "Usuarios",
+       "tipo": "cliente",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "dns",
+       "label": "Balanceo o DNS",
+       "tipo": "servicio",
+       "col": 1,
+       "fila": 1
+      },
+      {
+       "id": "a",
+       "label": "Sitio A activo",
+       "tipo": "servicio",
+       "col": 2,
+       "fila": 0
+      },
+      {
+       "id": "b",
+       "label": "Sitio B en espera",
+       "tipo": "servicio",
+       "col": 2,
+       "fila": 2
+      },
+      {
+       "id": "db",
+       "label": "Base sitio A",
+       "tipo": "datos",
+       "col": 3,
+       "fila": 0
+      },
+      {
+       "id": "dbb",
+       "label": "Réplica sitio B",
+       "tipo": "datos",
+       "col": 3,
+       "fila": 2
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "usr",
+       "a": "dns",
+       "label": "solicita"
+      },
+      {
+       "de": "dns",
+       "a": "a",
+       "label": "tráfico"
+      },
+      {
+       "de": "dns",
+       "a": "b",
+       "label": "conmutación"
+      },
+      {
+       "de": "a",
+       "a": "db",
+       "label": "escribe"
+      },
+      {
+       "de": "db",
+       "a": "dbb",
+       "label": "replica"
+      },
+      {
+       "de": "b",
+       "a": "dbb",
+       "label": "usa al conmutar"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Disponibilidad compuesta",
+    "parrafos": [
+     "En serie, todos los componentes deben funcionar: la disponibilidad es el producto. Un portal depende de balanceador 99,95 %, aplicación 99,9 % y base 99,9 %: 0,9995 x 0,999 x 0,999 = 0,99750, es decir 99,75 %. Más dependencias en cadena bajan el total.",
+     "En paralelo, basta que uno funcione: la indisponibilidad es el producto de las indisponibilidades. Dos instancias independientes de 99 % cada una: 1 - (0,01 x 0,01) = 99,99 %. La condición es la independencia; si ambas comparten el mismo disco o la misma zona, el cálculo es optimista.",
+     "Combinando: dos aplicaciones en paralelo (99 % cada una, 99,99 %) en serie con una base única de 99,9 % dan 0,9999 x 0,999 = 99,89 %. El eslabón único limita al conjunto: eliminar puntos únicos de falla rinde más que reforzar lo que ya está duplicado.",
+     "Cómo decidir entre ellas: parte del RTO y RPO del BIA y elige la alternativa más barata que los cumple. Si el RTO es de 8 horas y el RPO de 1 hora, un pilot light con replicación de la base cumple sin pagar un sitio completo. Si el RTO es de 5 minutos, ninguna estrategia que requiera reconstruir sirve. Considera también la complejidad operativa: el activo-activo exige resolver conflictos de escritura y coherencia de datos, y un equipo pequeño puede lograr más disponibilidad con un activo-pasivo bien probado.",
+     "Nota de costos: las cifras relativas dependen del diseño; un sitio secundario en la nube que solo se paga al encenderse puede costar mucho menos que uno propio en espera permanente, y el costo del enlace entre sitios y de licencias suele ser sorpresa."
+    ],
+    "codigo": "serie    : A = a1 * a2 * a3\nparalelo : A = 1 - (1-a1) * (1-a2)\nEj. 0.9995*0.999*0.999 = 0.99750"
+   }
+  ],
+  "claves": [
+   "Las estrategias suben costo y bajan RTO y RPO.",
+   "Respaldo y restauración es barata pero lenta.",
+   "Síncrona: RPO casi nulo, mayor latencia.",
+   "Asíncrona: más rápida; el retraso es el RPO real.",
+   "Serie: se multiplica la disponibilidad.",
+   "Paralelo: se multiplican las indisponibilidades.",
+   "Los puntos únicos de falla limitan el total."
+  ],
+  "trampas": [
+   "Calcular en paralelo sin comprobar independencia.",
+   "Declarar un RPO que la replicación asíncrona no sostiene.",
+   "Sobredimensionar a activo-activo sin necesidad de negocio.",
+   "Olvidar que la replicación copia también los errores y borrados: no reemplaza al respaldo.",
+   "No contar dependencias externas como DNS o identidad."
+  ],
+  "enExamen": [
+   "Cálculo de disponibilidad compuesta es muy frecuente.",
+   "Piden elegir una estrategia dado un RTO y un presupuesto."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "Dos nodos de 99 % en paralelo independientes, ¿qué disponibilidad dan?",
+    "r": "99,99 %."
+   },
+   {
+    "p": "¿Qué estrategia mantiene una versión reducida siempre encendida?",
+    "r": "Warm standby."
+   },
+   {
+    "p": "¿Por qué la replicación no sustituye al respaldo?",
+    "r": "Porque replica también borrados y corrupción."
+   },
+   {
+    "p": "¿Qué costo introduce la replicación síncrona?",
+    "r": "Latencia en cada escritura y dependencia del sitio secundario."
+   },
+   {
+    "p": "Serie de 99,9 % y 99,9 %, ¿cuánto resulta?",
+    "r": "0,998001, unos 99,8 %."
+   }
+  ],
+  "etiquetas": [
+   "estrategias-dr",
+   "replicacion",
+   "disponibilidad",
+   "calculo",
+   "comparacion"
+  ],
+  "fuentes": [
+   "nist-cont",
+   "sre"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A11-3",
+  "area": "A11",
+  "titulo": "Pruebas de recuperación y chaos engineering",
+  "minutos": 22,
+  "competencia": "C10",
+  "objetivo": "Planificar pruebas de recuperación progresivas y diseñar un experimento de caos acotado y seguro.",
+  "prerrequisitos": [
+   "Lecciones LEC-A11-1 y LEC-A11-2"
+  ],
+  "secciones": [
+   {
+    "titulo": "Un plan sin prueba no es un plan",
+    "parrafos": [
+     "Los respaldos fallan en silencio: archivos corruptos, credenciales vencidas, claves de cifrado perdidas. La única forma de saber si se cumple el RTO y el RPO es ejecutar la recuperación. Se recomienda una escalera de pruebas: revisión documental, ejercicio de mesa (el equipo recorre un escenario sin tocar sistemas), prueba de restauración parcial, prueba de conmutación completa en horario controlado y, en organizaciones maduras, ejercicios sin aviso.",
+     "Ejemplo: cada mes se restaura un respaldo de la base estadística en un entorno aislado, se verifica con una suma de control y con consultas de cuadratura (por ejemplo, el total de registros de la víspera), y se registra el tiempo real. Si el RTO objetivo es 4 h y la restauración tarda 6 h, se descubrió un incumplimiento antes del desastre."
+    ],
+    "puntos": [
+     "Medir tiempo real de restauración, no el estimado.",
+     "Documentar fallas de la prueba y corregir el plan.",
+     "Probar también el regreso al sitio original (failback)."
+    ]
+   },
+   {
+    "titulo": "Chaos engineering",
+    "parrafos": [
+     "La ingeniería del caos introduce fallas controladas en un sistema para comprobar que se comporta como se espera. No es romper cosas al azar: es un experimento científico con hipótesis. Pasos: definir el estado estable con una métrica (por ejemplo, 99,9 % de solicitudes exitosas), formular la hipótesis, inyectar una falla acotada, observar y comparar, y corregir.",
+     "Ejemplo de hipótesis: 'si se elimina un pod del servicio de consultas, el SLO se mantiene porque hay tres réplicas'. Se ejecuta en un entorno de pruebas, luego en producción con una fracción del tráfico, con un radio de impacto limitado y un botón de aborto. Si el error supera el umbral, se detiene el experimento.",
+     "Registro de resultados: cada prueba termina con un informe breve que incluye fecha, escenario, tiempo de recuperación medido, datos perdidos medidos, fallas encontradas y acciones con responsable. Compara los resultados con el RTO y RPO del BIA: si el objetivo es 4 horas y la última prueba tomó 5, se ajusta el plan o se renegocia el objetivo con el negocio; ambas son decisiones legítimas, pero ignorar la brecha no lo es. Planifica las pruebas en un calendario anual, rota a las personas participantes para que el conocimiento no dependa de una sola, e incluye la restauración de los secretos, de las claves y de los accesos, que a menudo son lo primero que falta en una emergencia real. Una restauración parcial es útil: bastan una tabla crítica y su verificación para detectar respaldos dañados."
+    ],
+    "diagrama": {
+     "titulo": "Experimento de caos",
+     "nodos": [
+      {
+       "id": "est",
+       "label": "Estado estable",
+       "tipo": "datos",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "hip",
+       "label": "Hipótesis",
+       "tipo": "proceso",
+       "col": 1,
+       "fila": 1
+      },
+      {
+       "id": "fal",
+       "label": "Falla inyectada",
+       "tipo": "externo",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "obs",
+       "label": "Observación",
+       "tipo": "servicio",
+       "col": 3,
+       "fila": 1
+      },
+      {
+       "id": "abo",
+       "label": "Aborto seguro",
+       "tipo": "seguridad",
+       "col": 2,
+       "fila": 2
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "est",
+       "a": "hip",
+       "label": "define"
+      },
+      {
+       "de": "hip",
+       "a": "fal",
+       "label": "prueba"
+      },
+      {
+       "de": "fal",
+       "a": "obs",
+       "label": "mide"
+      },
+      {
+       "de": "obs",
+       "a": "abo",
+       "label": "si supera umbral"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Cuándo no hacerlo y cómo madurar",
+    "parrafos": [
+     "No se debe hacer caos si no hay observabilidad (no podrás ver el efecto), si el servicio ya incumple su SLO (no hay presupuesto de error) o si no existe forma de abortar. El presupuesto de error de la lección de SLO es el límite natural: se gasta una parte de él en aprender.",
+     "Fallas típicas a inyectar: terminar una instancia, añadir latencia de 300 ms a una dependencia, cortar la conexión con la base, llenar un disco, caducar un certificado. Cada hallazgo se transforma en una acción: reintentos con espera, tiempos límite, cortacircuitos, degradación elegante.",
+     "Guía de una prueba de mesa: elige un escenario realista (falla del centro de datos principal un lunes a las 09:00), reúne a operaciones, seguridad, negocio y comunicaciones, y haz recorrer el plan paso a paso: quién declara el desastre, cómo se avisa, quién autoriza la conmutación, qué se dice a los usuarios. Anota todas las dudas. Es barata, dura dos horas y suele revelar que el teléfono de un responsable está desactualizado o que nadie sabe dónde está la clave de cifrado. Un segundo ejemplo de caos: añadir 500 ms de latencia a la base de datos para comprobar que los tiempos límite y reintentos de la aplicación evitan una cascada de fallas."
+    ]
+   }
+  ],
+  "claves": [
+   "Solo una restauración exitosa demuestra el RTO y el RPO.",
+   "Escalera: mesa, parcial, completa, sin aviso.",
+   "Verificar integridad con sumas de control y cuadraturas.",
+   "Caos: hipótesis, falla acotada, observación.",
+   "Radio de impacto limitado y aborto automático.",
+   "Requiere observabilidad y presupuesto de error disponible.",
+   "Probar también el failback."
+  ],
+  "trampas": [
+   "Creer que el respaldo existe y por eso funciona.",
+   "Hacer caos en producción sin observabilidad ni botón de aborto.",
+   "Probar solo una vez al año.",
+   "No registrar el tiempo real y los hallazgos.",
+   "Confundir caos con pruebas de carga: buscan cosas distintas."
+  ],
+  "enExamen": [
+   "Escenario: 'el respaldo existe, pero nunca se restauró'; se responde con una prueba de restauración periódica.",
+   "Pueden pedir una hipótesis y el radio de impacto de un experimento."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué es un ejercicio de mesa?",
+    "r": "Un recorrido del escenario por el equipo sin intervenir sistemas."
+   },
+   {
+    "p": "¿Qué mide una prueba de restauración?",
+    "r": "El tiempo real y la integridad de los datos recuperados."
+   },
+   {
+    "p": "¿Qué elementos tiene un experimento de caos?",
+    "r": "Estado estable, hipótesis, falla acotada, observación y aborto."
+   },
+   {
+    "p": "¿Cuándo no conviene hacer caos?",
+    "r": "Si no hay observabilidad o ya se agotó el presupuesto de error."
+   },
+   {
+    "p": "¿Qué es el failback?",
+    "r": "El regreso al sitio original tras el desastre."
+   }
+  ],
+  "etiquetas": [
+   "pruebas-recuperacion",
+   "chaos",
+   "resolucion-errores",
+   "diseno"
+  ],
+  "fuentes": [
+   "sre",
+   "nist-cont",
+   "kubernetes"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ }
+]
