@@ -1,0 +1,55 @@
+{
+  "name": "solution-architect-trainer",
+  "productName": "Solution Architect Trainer",
+  "version": "0.0.0",
+  "description": "Preparacion de evaluaciones de arquitectura de soluciones TI (sin conexion)",
+  "author": "Microsistemas",
+  "license": "MIT",
+  "main": "main.js",
+  "private": true,
+  "build": {
+    "appId": "cl.microsistemas.trainer",
+    "productName": "Solution Architect Trainer",
+    "files": [
+      "main.js",
+      "app/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "app/assets/icon-512.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.education",
+      "icon": "app/assets/icon-512.png",
+      "identity": null
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Education",
+      "icon": "app/assets/icon-512.png",
+      "maintainer": "Microsistemas"
+    },
+    "artifactName": "SolutionArchitectTrainer-${version}-${os}-${arch}.${ext}"
+  },
+  "devDependencies": {
+    "electron": "39.8.10",
+    "electron-builder": "26.18.0"
+  }
+}

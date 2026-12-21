@@ -1,0 +1,210 @@
+name: Release Apps (Solution Architect Trainer)
+
+# Compila los instalables del entrenador (Android, Windows, macOS, Linux) y los adjunta
+# a una release existente. Se ejecuta al publicar una release o a mano indicando la etiqueta.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Etiqueta de la release donde adjuntar los instalables (ej. v4.1.0)"
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+jobs:
+  android:
+    name: Android (APK)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+      - name: Preparar contenido
+        run: |
+          set -euo pipefail
+          A=packaging/android/app/src/main
+          mkdir -p "$A/assets"
+          cp -r apps/SolutionArchitectTrainer/. "$A/assets/"
+          rm -rf "$A/assets"/{tests,tools,health,ready,package.json}
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            mkdir -p "$A/res/mipmap-${d%%:*}"
+            python3 - "$A/res/mipmap-${d%%:*}/ic_launcher.png" "${d##*:}" <<'PY'
+          import sys, struct, zlib
+          # Reescala por vecino mas cercano el icono PNG de 192 px (RGBA/RGB de 8 bits, sin entrelazado).
+          src = open('apps/SolutionArchitectTrainer/assets/icon-192.png', 'rb').read()
+          pos, chunks, idat = 8, {}, b''
+          while pos < len(src):
+              n, = struct.unpack('>I', src[pos:pos+4]); t = src[pos+4:pos+8]; body = src[pos+8:pos+8+n]; pos += 12 + n
+              if t == b'IDAT': idat += body
+              else: chunks[t] = body
+          w, h, depth, ctype, _, _, il = struct.unpack('>IIBBBBB', chunks[b'IHDR'])
+          assert depth == 8 and il == 0 and ctype in (2, 6)
+          bpp = 3 if ctype == 2 else 4
+          raw = zlib.decompress(idat); stride = w * bpp; rows = []; prev = bytearray(stride); i = 0
+          for _ in range(h):
+              f = raw[i]; line = bytearray(raw[i+1:i+1+stride]); i += 1 + stride
+              for x in range(stride):
+                  a = line[x-bpp] if x >= bpp else 0; b = prev[x]; c = prev[x-bpp] if x >= bpp else 0
+                  if f == 1: line[x] = (line[x] + a) & 255
+                  elif f == 2: line[x] = (line[x] + b) & 255
+                  elif f == 3: line[x] = (line[x] + ((a + b) >> 1)) & 255
+                  elif f == 4:
+                      p = a + b - c; pa, pb, pc = abs(p-a), abs(p-b), abs(p-c)
+                      line[x] = (line[x] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+              rows.append(line); prev = line
+          out, size = sys.argv[1], int(sys.argv[2]); data = b''
+          for y in range(size):
+              r = rows[y * h // size]; data += b'\0' + b''.join(bytes(r[(x * w // size) * bpp:(x * w // size) * bpp + bpp]) for x in range(size))
+          def ch(t, d): return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d))
+          open(out, 'wb').write(b'\x89PNG\r\n\x1a\n' + ch(b'IHDR', struct.pack('>IIBBBBB', size, size, 8, ctype, 0, 0, 0)) + ch(b'IDAT', zlib.compress(data)) + ch(b'IEND', b''))
+          PY
+          done
+      - name: Generar clave de firma de esta compilacion
+        run: |
+          set -euo pipefail
+          PW="$(openssl rand -hex 16)"
+          echo "::add-mask::$PW"
+          keytool -genkeypair -storetype PKCS12 -keystore "$RUNNER_TEMP/release.p12" -alias sat \
+            -keyalg RSA -keysize 2048 -validity 10000 -storepass "$PW" -keypass "$PW" \
+            -dname "CN=Solution Architect Trainer, O=Microsistemas"
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
+          echo "KEYSTORE_PASSWORD=$PW" >> "$GITHUB_ENV"
+      - name: Compilar APK firmado
+        working-directory: packaging/android
+        env:
+          APP_VERSION_CODE: ${{ github.run_number }}
+        run: |
+          export APP_VERSION="${TAG#v}"
+          gradle --no-daemon assembleRelease
+      - name: Nombrar y comprobar
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          cp packaging/android/app/build/outputs/apk/release/app-release.apk "out/SolutionArchitectTrainer-${TAG#v}-android.apk"
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: out/*.apk
+          if-no-files-found: error
+
+  android-smoke:
+    name: Android (prueba en emulador)
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: android
+          path: out
+      - name: Habilitar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            adb install -r out/*.apk
+            adb shell am start -n cl.microsistemas.trainer/.MainActivity
+            sleep 20
+            adb shell pidof cl.microsistemas.trainer
+            adb exec-out screencap -p > shot.png
+            adb logcat -d -s chromium:I | grep -i "Console" | head -20 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-captura
+          path: shot.png
+          if-no-files-found: warn
+
+  desktop:
+    name: Escritorio (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: Windows
+            args: --win --x64
+          - os: macos-latest
+            label: macOS
+            args: --mac --x64 --arm64
+          - os: ubuntu-latest
+            label: Linux
+            args: --linux --x64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Preparar contenido
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p packaging/desktop/app
+          cp -r apps/SolutionArchitectTrainer/. packaging/desktop/app/
+          rm -rf packaging/desktop/app/{tests,tools,health,ready,package.json}
+      - name: Instalar y empaquetar
+        shell: bash
+        working-directory: packaging/desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+          ELECTRON_BUILDER_ALLOW_UNRESOLVED_DEPENDENCIES: "false"
+        run: |
+          npm version "${TAG#v}" --no-git-tag-version --allow-same-version
+          npm install --no-audit --no-fund
+          npx electron-builder ${{ matrix.args }} --publish never
+          ls -l dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.label }}
+          path: |
+            packaging/desktop/dist/*.exe
+            packaging/desktop/dist/*.dmg
+            packaging/desktop/dist/*.zip
+            packaging/desktop/dist/*.AppImage
+            packaging/desktop/dist/*.deb
+          if-no-files-found: error
+
+  publicar:
+    name: Adjuntar a la release
+    needs: [android, desktop]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: "{android,desktop-*}"
+          merge-multiple: true
+      - name: Adjuntar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ls -l dist
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+          gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
