@@ -18,6 +18,8 @@ Todos los cambios notables en este proyecto seran documentados en este archivo. 
 - Uso desde el celular: app instalable (PWA), menu compacto, barra inferior,
   objetivos tactiles de 44 px y modo sin conexion. Publicada en GitHub Pages
   bajo `/trainer/`; ver `apps/SolutionArchitectTrainer/docs/MOVIL.md`.
+- Instaladores en la release: APK de Android y paquetes de Windows, macOS y Linux,
+  compilados por `.github/workflows/release-apps.yml` (el APK se prueba en un emulador).
 - Herramientas MCP de solo lectura `sat_*`, que no entregan respuestas.
 - Job de CI `test-solution-architect` y playbook `skills/solution-architect-tutor`.
 

@@ -141,7 +141,7 @@ make help                      # Todos los comandos disponibles
 | App | Capa | Descripcion |
 | :--- | :---: | :--- |
 | [System Architect Studio](apps/SystemArchitectStudio) | `Arquitectura` | Clasificacion, dimensionamiento, especificacion y evolucion de sistemas con generacion determinista de prompts y artefactos |
-| [Solution Architect Trainer](apps/SolutionArchitectTrainer) | `Evaluaciones` | Preparacion de pruebas de arquitectura TI: lecciones, tarjetas, 750 preguntas, simulacros cronometrados, casos, laboratorios y plan de estudio; instalable en el celular |
+| [Solution Architect Trainer](apps/SolutionArchitectTrainer) | `Evaluaciones` | Preparacion de pruebas de arquitectura TI: lecciones, tarjetas, 750 preguntas, simulacros cronometrados, casos, laboratorios y plan de estudio; instaladores para Android, Windows, macOS y Linux ([guia](apps/SolutionArchitectTrainer/docs/MOVIL.md)) |
 | [AWS Assistant Pro](apps/AwsGenerator) | `DevOps` | Recetas guiadas para AWS CLI con semaforo de riesgo y resaltado de sintaxis |
 | [CapacitySim](apps/CapacitySim) | `DevOps` | Simulador heuristico de capacidad, RPS y costos de infraestructura |
 | [CicdLibrary](apps/CicdLibrary) | `DevOps` | Biblioteca de 192 combinaciones CI/CD para GitHub, GitLab y Jenkins |

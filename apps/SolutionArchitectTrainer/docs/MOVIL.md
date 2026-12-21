@@ -1,7 +1,24 @@
 # Usar el entrenador desde el celular
 
-El entrenador es una página web estática: no se instala desde una release, se abre por
-HTTPS y el navegador la guarda para usarla sin conexión.
+Cada release trae instaladores para Android, Windows, macOS y Linux, y la versión web
+instalable. Todos contienen el mismo contenido y funcionan sin conexión.
+
+## Instaladores de la release
+
+| Plataforma | Archivo | Cómo instalar |
+| :--- | :--- | :--- |
+| Android | `SolutionArchitectTrainer-X.Y.Z-android.apk` | Descargar, abrir y permitir «instalar apps de esta fuente». |
+| Windows | `…-win-x64.exe` | Ejecutar. Si SmartScreen avisa, «Más información → Ejecutar de todas formas». |
+| macOS | `…-mac-arm64.dmg` (Apple Silicon) o `…-mac-x64.dmg` (Intel) | Arrastrar a Aplicaciones; la primera vez, clic derecho → Abrir. |
+| Linux | `…-linux-x86_64.AppImage` o `…-linux-amd64.deb` | `chmod +x` y ejecutar el AppImage, o `sudo apt install ./archivo.deb`. |
+| iPhone / iPad | Sin archivo: Apple no permite instalar archivos sueltos | Usar la web instalable (abajo). |
+
+Las apps no están firmadas por una entidad certificadora (el APK sí lleva una firma de
+la compilación, distinta en cada versión: al actualizar puede ser necesario desinstalar la
+anterior, lo que borra el progreso; usar antes **Historial → Exportar progreso**). Los
+sistemas operativos por eso muestran avisos. Comprobar la integridad con `SHA256SUMS.txt`.
+
+## Versión web
 
 ## Dirección
 

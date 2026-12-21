@@ -38,6 +38,7 @@ async function createWindow() {
     autoHideMenuBar: true, title: 'Solution Architect Trainer',
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
   });
+  win.webContents.setUserAgent(win.webContents.getUserAgent() + ' SATApp');
   win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith(origin)) { e.preventDefault(); shell.openExternal(url); } });
   win.loadURL(`${origin}/index.html`);

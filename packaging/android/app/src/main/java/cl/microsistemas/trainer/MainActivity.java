@@ -36,6 +36,7 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        s.setUserAgentString(s.getUserAgentString() + " SATApp");
 
         web.setWebViewClient(new WebViewClient() {
             @Override

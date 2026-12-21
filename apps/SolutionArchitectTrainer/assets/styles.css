@@ -77,3 +77,6 @@ nav#nav .group b { font-size:.75rem; color:var(--muted); min-width:84px; text-tr
   .timer { top:0; }
   .grid { grid-template-columns:1fr; }
 }
+
+[hidden] { display: none !important; }
+.native #back, .native #offline, .native #install { display: none !important; }

@@ -76,6 +76,10 @@ window.addEventListener('hashchange', route);
 window.addEventListener('storage', route);
 route();
 
+// Dentro de las apps nativas (Android, escritorio) no hay nada que instalar ni enlace al sitio.
+const NATIVE = /SATApp/.test(navigator.userAgent);
+if (NATIVE) document.documentElement.classList.add('native');
+
 // Instalación como app en el celular o el computador.
 let deferred = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#install').hidden = false; });
@@ -85,7 +89,7 @@ if (/iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone) {
   $('#offline').textContent = 'En iPhone: Compartir → Agregar a pantalla de inicio';
 }
 
-if ('serviceWorker' in navigator) {
+if ('serviceWorker' in navigator && !NATIVE) {
   navigator.serviceWorker.register('sw.js').then(async () => {
     await navigator.serviceWorker.ready;
     const idx = await data.index();
