@@ -4,6 +4,16 @@ Todos los cambios notables en este proyecto seran documentados en este archivo. 
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-21
+
+### Agregado
+
+- Microapp `SolutionArchitectTrainer` 0.1.0 (categoria Evaluaciones): perfil
+  `CL-INE-SOLUTION-ARCHITECT-2026`, banco de preguntas, 15 simulacros de 120
+  minutos, casos, laboratorios, glosario, entrevistas, planificador y PDF.
+- Herramientas MCP de solo lectura `sat_*`, que no entregan respuestas.
+- Job de CI `test-solution-architect` y playbook `skills/solution-architect-tutor`.
+
 ## [4.0.0] - 2026-12-01
 
 ### 🚨 BREAKING CHANGES

@@ -1,0 +1,1082 @@
+[
+ {
+  "id": "A10-001",
+  "area": "A10",
+  "subarea": "Fundamentos",
+  "competencia": "C09",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuáles son las tres señales clásicas de observabilidad que recoge OpenTelemetry?",
+  "codigo": "",
+  "alternativas": [
+   "Métricas, logs y trazas",
+   "Alertas, tickets y reportes",
+   "SLI, SLO y SLA",
+   "CPU, memoria y disco"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Cada señal responde preguntas distintas.",
+  "justificacion": "OpenTelemetry estandariza su generación y exportación.",
+  "porQueNo": {
+   "1": "Son productos operativos, no señales de telemetría base.",
+   "2": "Son conceptos de objetivos de servicio.",
+   "3": "Son métricas de recursos concretas."
+  },
+  "fuente": "opentelemetry",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-002",
+  "area": "A10",
+  "subarea": "Fundamentos",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué distingue la observabilidad del monitoreo tradicional?",
+  "codigo": "",
+  "alternativas": [
+   "Aplica solo a aplicaciones monolíticas instaladas en servidores físicos propios",
+   "Reemplaza las alertas y los tableros por revisiones manuales de los servidores",
+   "Consiste en almacenar más logs, sin necesidad de contexto ni correlación alguna entre los distintos servicios",
+   "Permite investigar estados no previstos a partir de la telemetría, además de vigilar condiciones conocidas"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El monitoreo responde preguntas previstas.",
+  "justificacion": "La observabilidad permite formular nuevas preguntas.",
+  "porQueNo": {
+   "0": "Es especialmente útil en sistemas distribuidos.",
+   "1": "No elimina el monitoreo.",
+   "2": "El volumen sin contexto no basta."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-003",
+  "area": "A10",
+  "subarea": "Trazas",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Según esta traza, ¿dónde se concentra la latencia?",
+  "codigo": "GET /resultados            2100 ms\n |- auth.verify              40 ms\n |- api.query              2020 ms\n |    |- db.select         1950 ms\n |- render                   30 ms",
+  "alternativas": [
+   "En la lógica propia de api.query, sin contar sus hijos",
+   "En la consulta a la base de datos, db.select",
+   "En la verificación de autenticación, auth.verify",
+   "En la generación de la vista, render"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El span hijo explica casi toda la duración del padre.",
+  "justificacion": "Se debe revisar plan de ejecución, índices y bloqueos.",
+  "porQueNo": {
+   "0": "Su tiempo propio es de unos 70 ms.",
+   "2": "Aporta solo 40 ms.",
+   "3": "Aporta solo 30 ms."
+  },
+  "fuente": "opentelemetry",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "interpretacion-diagrama"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-004",
+  "area": "A10",
+  "subarea": "Trazas",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué permite seguir una petición a través de varios servicios en una traza distribuida?",
+  "codigo": "",
+  "alternativas": [
+   "El reinicio coordinado de los contenedores al recibir cada petición",
+   "La propagación del contexto de traza, con identificadores de traza y span",
+   "El uso de una misma dirección IP en todos los servicios del sistema",
+   "La sincronización de los logs en un único archivo del primer servicio"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Cada servicio continúa la traza recibida.",
+  "justificacion": "El estándar W3C Trace Context usa la cabecera traceparent.",
+  "porQueNo": {
+   "0": "No tiene relación.",
+   "2": "La IP no correlaciona peticiones.",
+   "3": "No es necesario ni escalable."
+  },
+  "fuente": "opentelemetry",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-005",
+  "area": "A10",
+  "subarea": "Métricas",
+  "competencia": "C09",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuáles son las cuatro señales doradas de SRE?",
+  "codigo": "",
+  "alternativas": [
+   "Latencia, tráfico, errores y saturación",
+   "Logs, trazas, métricas y eventos",
+   "CPU, memoria, red y disco",
+   "Disponibilidad, costo, deuda y cobertura"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Describen la salud de un servicio desde la perspectiva de demanda y respuesta.",
+  "justificacion": "Son un punto de partida para alertas y tableros.",
+  "porQueNo": {
+   "1": "Son tipos de telemetría.",
+   "2": "Son métricas de infraestructura.",
+   "3": "No son las señales doradas."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-006",
+  "area": "A10",
+  "subarea": "Métricas",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Por qué usar percentiles como p99 en lugar de solo el promedio de latencia?",
+  "codigo": "",
+  "alternativas": [
+   "Porque los percentiles se pueden promediar entre servidores sin perder exactitud",
+   "Porque el promedio puede ocultar una cola de peticiones muy lentas que afecta a usuarios",
+   "Porque el promedio no puede calcularse cuando existen más de cien peticiones",
+   "Porque el p99 siempre es menor que el promedio y resulta más fácil de cumplir"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La distribución importa, no solo el centro.",
+  "justificacion": "p99 indica que el 99 % de las peticiones está por debajo de ese valor.",
+  "porQueNo": {
+   "0": "Promediar percentiles no es válido en general.",
+   "2": "Sí puede calcularse.",
+   "3": "Suele ser mayor en colas largas."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-007",
+  "area": "A10",
+  "subarea": "Métricas",
+  "competencia": "C09",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Una métrica de peticiones añade la etiqueta id_usuario y el almacenamiento se dispara. ¿Cuál es la causa?",
+  "codigo": "",
+  "alternativas": [
+   "Alta cardinalidad: cada combinación de etiquetas crea una serie temporal",
+   "La etiqueta obliga a muestrear trazas al cien por ciento del tráfico",
+   "Las métricas guardan el cuerpo completo de cada petición recibida",
+   "El recolector deja de comprimir datos cuando hay texto en las etiquetas"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Las series crecen con los valores distintos.",
+  "justificacion": "El detalle por usuario pertenece a logs o trazas.",
+  "porQueNo": {
+   "1": "No modifica el muestreo de trazas.",
+   "2": "No almacenan cuerpos.",
+   "3": "Las etiquetas son texto por naturaleza."
+  },
+  "fuente": "opentelemetry",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "analisis-configuracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-008",
+  "area": "A10",
+  "subarea": "Logs",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué práctica facilita correlacionar y consultar logs entre servicios?",
+  "codigo": "",
+  "alternativas": [
+   "Guardar los logs solo en el disco local de cada contenedor efímero",
+   "Logs estructurados con identificador de traza o de correlación y campos consistentes",
+   "Mensajes de texto libre distintos en cada servicio para mayor expresividad al describir los eventos",
+   "Registrar el cuerpo completo con datos personales en cada línea emitida"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La estructura permite filtrar y unir eventos.",
+  "justificacion": "El identificador común enlaza logs y trazas.",
+  "porQueNo": {
+   "0": "Se pierden al recrear.",
+   "2": "Dificulta las consultas.",
+   "3": "Riesgo de privacidad y costo."
+  },
+  "fuente": "opentelemetry",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-009",
+  "area": "A10",
+  "subarea": "SLI/SLO/SLA",
+  "competencia": "C09",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es la relación correcta entre SLI, SLO y SLA?",
+  "codigo": "",
+  "alternativas": [
+   "SLI es el contrato, SLO la medición y SLA el objetivo técnico del equipo",
+   "SLI es la medición, SLO el objetivo interno y SLA el compromiso con consecuencias",
+   "SLI, SLO y SLA son sinónimos usados por distintos proveedores de servicios",
+   "SLI es el objetivo, SLO el contrato y SLA la medición tomada en producción"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Se mide, se fija meta y eventualmente se compromete.",
+  "justificacion": "El SLO suele ser más exigente que el SLA.",
+  "porQueNo": {
+   "0": "Los roles están mezclados.",
+   "2": "Son conceptos distintos.",
+   "3": "Los roles están mezclados."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-010",
+  "area": "A10",
+  "subarea": "Error budget",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Con un SLO de disponibilidad de 99,9 % en 30 días, ¿cuál es el presupuesto de error en tiempo?",
+  "codigo": "",
+  "alternativas": [
+   "43,2 minutos",
+   "86,4 minutos",
+   "4,32 minutos",
+   "7,2 horas"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "30 días son 43.200 minutos.",
+  "justificacion": "43.200 × 0,001 = 43,2 minutos.",
+  "porQueNo": {
+   "1": "Corresponde a 99,8 %.",
+   "2": "Corresponde a 99,99 %.",
+   "3": "Corresponde a 99 %."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-011",
+  "area": "A10",
+  "subarea": "Error budget",
+  "competencia": "C09",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "Un SLO de éxito es 99,5 % sobre 2.000.000 de peticiones mensuales y ya hubo 7.000 fallidas. ¿Qué parte del presupuesto se consumió?",
+  "codigo": "",
+  "alternativas": [
+   "0,35 %",
+   "35 %",
+   "7 %",
+   "70 %"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Presupuesto = 0,5 % de 2.000.000 = 10.000 fallos.",
+  "justificacion": "7.000 / 10.000 = 70 %.",
+  "porQueNo": {
+   "0": "Es la tasa de error sobre el total.",
+   "1": "Supone un presupuesto de 20.000 fallos.",
+   "2": "Supone un presupuesto de 100.000 fallos."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-012",
+  "area": "A10",
+  "subarea": "Error budget",
+  "competencia": "C09",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Con SLO 99,9 %, la tasa de error actual es 1,44 %. ¿Cuál es el burn rate?",
+  "codigo": "",
+  "alternativas": [
+   "14,4",
+   "1,44",
+   "0,069",
+   "144"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Burn rate = tasa de error observada / tasa permitida.",
+  "justificacion": "1,44 % / 0,1 % = 14,4; agotaría un presupuesto de 30 días en unas 50 horas.",
+  "porQueNo": {
+   "1": "Es la tasa de error expresada en porcentaje.",
+   "2": "Invierte la división.",
+   "3": "Desplaza un orden de magnitud."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-013",
+  "area": "A10",
+  "subarea": "Alertas",
+  "competencia": "C09",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué criterio produce alertas más útiles para el equipo de guardia?",
+  "codigo": "",
+  "alternativas": [
+   "Alertar ante cualquier uso de CPU superior al cincuenta por ciento en un nodo",
+   "Alertar por síntomas que afectan a usuarios y requieren acción, ligados al SLO",
+   "Notificar únicamente cuando los usuarios llamen a la mesa de ayuda para reclamar",
+   "Enviar cada línea de log con nivel warning al teléfono de todo el equipo"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Una alerta debe ser accionable.",
+  "justificacion": "Las causas se investigan con tableros y trazas.",
+  "porQueNo": {
+   "0": "Genera ruido sin impacto.",
+   "2": "Detecta tarde.",
+   "3": "Produce fatiga de alertas."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-014",
+  "area": "A10",
+  "subarea": "Alertas",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "El equipo ignora alertas porque la mayoría se resuelven solas. ¿Qué acción es la más adecuada?",
+  "codigo": "",
+  "alternativas": [
+   "Bajar los umbrales para detectar antes cualquier variación de las métricas",
+   "Revisar y eliminar o ajustar las no accionables, usando duración y ventanas ligadas al SLO",
+   "Añadir más destinatarios para asegurar que alguien lea cada notificación",
+   "Silenciar todas las alertas durante la noche hasta que termine el trimestre para reducir la fatiga"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La fatiga reduce la capacidad de respuesta.",
+  "justificacion": "Cada alerta debe justificar una acción.",
+  "porQueNo": {
+   "0": "Genera aún más alertas.",
+   "2": "Aumenta el ruido.",
+   "3": "Deja sin detección."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "resolucion-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-015",
+  "area": "A10",
+  "subarea": "Telemetría",
+  "competencia": "C09",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué función cumple el OpenTelemetry Collector?",
+  "codigo": "",
+  "alternativas": [
+   "Reemplazar la base de datos de la aplicación para almacenar registros",
+   "Recibir, procesar y exportar telemetría hacia uno o más destinos",
+   "Ejecutar pruebas de carga contra los servicios antes de publicarlos",
+   "Generar automáticamente los SLO a partir del código fuente desplegado"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Desacopla la aplicación del backend.",
+  "justificacion": "Permite filtrar, agrupar y redirigir datos.",
+  "porQueNo": {
+   "0": "No es base transaccional.",
+   "2": "No genera carga.",
+   "3": "No define objetivos."
+  },
+  "fuente": "opentelemetry",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-016",
+  "area": "A10",
+  "subarea": "Telemetría",
+  "competencia": "C09",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Se necesita conservar todas las trazas con error sin almacenar todo el tráfico. ¿Qué estrategia sirve?",
+  "codigo": "",
+  "alternativas": [
+   "Muestreo head-based del uno por ciento en el primer servicio",
+   "Registrar solo las métricas agregadas de cada endpoint",
+   "Muestreo tail-based, que decide al completar la traza",
+   "Desactivar la propagación de contexto en los servicios lentos"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La decisión considera el resultado.",
+  "justificacion": "Requiere acumular los spans antes de decidir.",
+  "porQueNo": {
+   "0": "Decide antes de saber si habrá error.",
+   "1": "Se pierden las trazas.",
+   "3": "Rompe las trazas."
+  },
+  "fuente": "opentelemetry",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-017",
+  "area": "A10",
+  "subarea": "Operación SRE",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En SRE, ¿qué es toil?",
+  "codigo": "",
+  "alternativas": [
+   "La deuda financiera asociada al costo de la infraestructura contratada",
+   "Trabajo de diseño arquitectónico que exige análisis y decisiones de largo plazo",
+   "Trabajo manual, repetitivo y automatizable que crece con el servicio y no deja valor duradero",
+   "Cualquier tarea de guardia, incluida la investigación de fallas nuevas y complejas nunca antes vistas"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Debe medirse y reducirse.",
+  "justificacion": "Libera tiempo para ingeniería.",
+  "porQueNo": {
+   "0": "No se refiere a costos.",
+   "1": "Eso es ingeniería.",
+   "3": "No todo trabajo de guardia es toil."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-018",
+  "area": "A10",
+  "subarea": "Operación SRE",
+  "competencia": "C09",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué caracteriza un postmortem sin culpas?",
+  "codigo": "",
+  "alternativas": [
+   "Cierra el incidente sin acciones para evitar asignar trabajo a alguien",
+   "Se realiza solo cuando se identifica al responsable directo del incidente",
+   "Analiza causas sistémicas y acciones de mejora sin buscar sancionar a personas",
+   "Omite la cronología de los hechos para no exponer decisiones del equipo"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Favorece información honesta.",
+  "justificacion": "Las acciones deben tener dueño y plazo.",
+  "porQueNo": {
+   "0": "Sin acciones no hay mejora.",
+   "1": "Contradice el enfoque.",
+   "3": "La cronología es esencial."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-019",
+  "area": "A10",
+  "subarea": "Capacidad",
+  "competencia": "C09",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Una API recibe 200 peticiones por segundo con latencia media de 150 ms. Según la ley de Little, ¿cuántas peticiones hay en curso en promedio?",
+  "codigo": "",
+  "alternativas": [
+   "300",
+   "3",
+   "1.333",
+   "30"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "L = λ × W en estado estable.",
+  "justificacion": "200 × 0,15 = 30.",
+  "porQueNo": {
+   "0": "Usa 1,5 s como latencia.",
+   "1": "Usa 15 ms como latencia.",
+   "2": "Divide tasa por tiempo."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-020",
+  "area": "A10",
+  "subarea": "Error budget",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "El presupuesto de error del mes se agotó y hay un lanzamiento pendiente no urgente. Según la política habitual de error budget, ¿qué corresponde?",
+  "codigo": "",
+  "alternativas": [
+   "Reiniciar el contador del mes antes de publicar la nueva versión",
+   "Aumentar el SLO a 99,99 % para que el equipo sea más cuidadoso",
+   "Lanzar igual, porque el presupuesto solo tiene carácter informativo para el equipo de desarrollo",
+   "Priorizar la estabilidad y postergar cambios de riesgo hasta recuperar margen"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El presupuesto regula el ritmo de cambio.",
+  "justificacion": "La política debe acordarse de antemano.",
+  "porQueNo": {
+   "0": "Falsea la medición.",
+   "1": "Empeora el incumplimiento.",
+   "2": "Dejaría de gobernar decisiones."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-021",
+  "area": "A10",
+  "subarea": "SLI/SLO/SLA",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Cuáles son SLI razonables para una API de consulta?",
+  "codigo": "",
+  "alternativas": [
+   "Cantidad de desarrolladores del equipo",
+   "Proporción de peticiones exitosas",
+   "Proporción de peticiones servidas bajo 300 ms",
+   "Número de líneas de código"
+  ],
+  "correctas": [
+   1,
+   2
+  ],
+  "explicacion": "Un SLI mide lo que percibe el usuario.",
+  "justificacion": "Se expresan como proporción de eventos buenos.",
+  "porQueNo": {
+   "0": "No mide el servicio.",
+   "3": "No mide la experiencia."
+  },
+  "fuente": "sre",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-022",
+  "area": "A10",
+  "subarea": "Telemetría",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué datos no deberían enviarse como atributos de telemetría?",
+  "codigo": "",
+  "alternativas": [
+   "Contraseñas y tokens",
+   "Datos personales de los encuestados",
+   "Código de estado HTTP",
+   "Nombre del servicio"
+  ],
+  "correctas": [
+   0,
+   1
+  ],
+  "explicacion": "La telemetría suele tener acceso amplio.",
+  "justificacion": "Se debe filtrar o redactar en origen o en el collector.",
+  "porQueNo": {
+   "2": "Es un atributo útil y no sensible.",
+   "3": "Es necesario para identificar el origen."
+  },
+  "fuente": "opentelemetry",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "analisis-configuracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-023",
+  "area": "A10",
+  "subarea": "Diagnóstico",
+  "competencia": "C09",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "La latencia p99 subió, la CPU está baja y las conexiones a la base están al máximo del pool. ¿Qué hipótesis son plausibles?",
+  "codigo": "",
+  "alternativas": [
+   "Fuga de conexiones que no se devuelven",
+   "Certificado TLS vencido del portal",
+   "Peticiones esperando una conexión libre del pool",
+   "Falta de CPU en la aplicación como cuello principal",
+   "Consultas lentas que retienen conexiones"
+  ],
+  "correctas": [
+   0,
+   2,
+   4
+  ],
+  "explicacion": "La saturación puede estar en un recurso distinto de la CPU.",
+  "justificacion": "Las trazas confirman dónde se espera.",
+  "porQueNo": {
+   "1": "Provocaría errores de conexión, no este patrón.",
+   "3": "La CPU está baja."
+  },
+  "fuente": "sre",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "resolucion-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A10-024",
+  "area": "A10",
+  "subarea": "Métricas",
+  "competencia": "C09",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "Un promedio de latencia bajo garantiza que ningún usuario experimenta tiempos altos.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El promedio oculta la cola.",
+  "justificacion": "Se requieren percentiles.",
+  "porQueNo": {},
+  "fuente": "sre",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige el valor de verdad correcto",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: El promedio oculta la cola de la distribución: algunos usuarios pueden sufrir tiempos altos; se revisan percentiles.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A10-025",
+  "area": "A10",
+  "subarea": "SLI/SLO/SLA",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Un SLO de 100 % de disponibilidad es en general una meta adecuada porque maximiza la calidad.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "No deja margen para cambios y es de costo desmedido o inalcanzable.",
+  "justificacion": "El objetivo se fija según la necesidad del usuario.",
+  "porQueNo": {},
+  "fuente": "sre",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige el valor de verdad correcto",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: El objetivo se fija según la necesidad del usuario.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A10-026",
+  "area": "A10",
+  "subarea": "Trazas",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Una traza está compuesta por spans relacionados entre sí.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Cada span representa una operación.",
+  "justificacion": "La relación padre e hijo reconstruye el recorrido.",
+  "porQueNo": {},
+  "fuente": "opentelemetry",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige el valor de verdad correcto",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: La relación padre e hijo reconstruye el recorrido.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A10-027",
+  "area": "A10",
+  "subarea": "Diseño de observabilidad",
+  "competencia": "C09",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Diseñe la observabilidad de una plataforma de encuestas con portal, API, cola y base de datos.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se parte del recorrido del usuario.",
+  "justificacion": "Cubre también el tramo asíncrono.",
+  "porQueNo": {},
+  "fuente": "opentelemetry",
+  "segundos": 300,
+  "puntaje": 6,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "SLI/SLO de éxito y latencia del envío; métricas doradas, profundidad y antigüedad de la cola; logs estructurados sin datos personales; trazas con contexto a través de la cola; alertas por burn rate; tableros y runbooks.",
+  "rubrica": [
+   {
+    "criterio": "Define SLI y SLO del recorrido",
+    "puntos": 2
+   },
+   {
+    "criterio": "Cubre métricas, logs y trazas por componente",
+    "puntos": 2
+   },
+   {
+    "criterio": "Alertas accionables y protección de datos",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A10-028",
+  "area": "A10",
+  "subarea": "Incidentes",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Los envíos tardan y la cola crece desde hace 20 minutos. Describa cómo diagnostica y mitiga.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "La cola crece si la producción supera el consumo.",
+  "justificacion": "Escalar sin mirar la dependencia puede agravar.",
+  "porQueNo": {},
+  "fuente": "sre",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "resolucion-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Comparar tasa de producción y consumo, estado y errores de consumidores, dependencias, mensajes venenosos y DLQ, cambios recientes; mitigar escalando consumidores si la base lo soporta, rollback o aislar mensajes; comunicar.",
+  "rubrica": [
+   {
+    "criterio": "Diagnostica con métricas de cola y consumidores",
+    "puntos": 2
+   },
+   {
+    "criterio": "Mitiga considerando dependencias",
+    "puntos": 2
+   },
+   {
+    "criterio": "Comunica y previene",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A10-029",
+  "area": "A10",
+  "subarea": "SLI/SLO/SLA",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Proponga un SLO para el portal durante una campaña de recolección, explicando cómo lo mide y qué hace si se incumple.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "El objetivo debe reflejar al usuario y ser medible.",
+  "justificacion": "La ventana se ajusta a la campaña.",
+  "porQueNo": {},
+  "fuente": "sre",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Ejemplo: 99,9 % de envíos exitosos y 95 % bajo 2 s en la ventana de campaña, medidos en el borde y con sondeos sintéticos; presupuesto de error, alertas y política de congelar cambios riesgosos.",
+  "rubrica": [
+   {
+    "criterio": "Define SLI medible y meta justificada",
+    "puntos": 2
+   },
+   {
+    "criterio": "Explica la fuente de medición",
+    "puntos": 1
+   },
+   {
+    "criterio": "Define política ante incumplimiento",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A10-030",
+  "area": "A10",
+  "subarea": "Logs",
+  "competencia": "C09",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Analice este log y explique qué falta y qué sobra.",
+  "codigo": "12:01 error al procesar usuario juan@correo.cl clave=1234",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Un buen log permite diagnosticar sin exponer.",
+  "justificacion": "La clave expuesta debe rotarse.",
+  "porQueNo": {},
+  "fuente": "opentelemetry",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "analisis-configuracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Sobran datos personales y clave; faltan fecha completa y zona horaria, nivel, servicio, identificador de correlación, código y causa del error, formato estructurado.",
+  "rubrica": [
+   {
+    "criterio": "Identifica datos sensibles",
+    "puntos": 2
+   },
+   {
+    "criterio": "Identifica contexto faltante",
+    "puntos": 2
+   },
+   {
+    "criterio": "Propone formato estructurado",
+    "puntos": 1
+   }
+  ]
+ }
+]

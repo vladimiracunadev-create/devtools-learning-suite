@@ -43,6 +43,7 @@ jobs:
           PhpMigrator: 'apps/PhpMigrator/**'
           SqlViewer: 'apps/SqlViewer/**'
           SystemArchitectStudio: 'apps/SystemArchitectStudio/**'
+          SolutionArchitectTrainer: 'apps/SolutionArchitectTrainer/**'
           YmlGenerator: 'apps/YmlGenerator/**'
 
   lint-docs:
@@ -210,6 +211,23 @@ jobs:
     - name: Pruebas de System Architect Studio
       working-directory: apps/SystemArchitectStudio
       run: node --test tests/*.test.mjs
+
+  test-solution-architect:
+    needs: [changes]
+    if: contains(needs.changes.outputs.apps, 'SolutionArchitectTrainer')
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - name: Validar contenidos
+      run: python3 apps/SolutionArchitectTrainer/tools/validate_content.py
+    - name: Pruebas del motor de evaluacion
+      run: node --test apps/SolutionArchitectTrainer/tests/engine.test.mjs
+    - name: Pruebas de laboratorios
+      run: |
+        for t in apps/SolutionArchitectTrainer/labs/*/test.py; do
+          echo "== $t"
+          python3 "$t"
+        done
 
   # Valida en cada PR que la imagen de produccion construya (sin publicarla)
   verify-docker:

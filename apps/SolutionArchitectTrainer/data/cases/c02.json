@@ -1,0 +1,1060 @@
+[
+ {
+  "id": "CASO-07",
+  "titulo": "Programa de gobierno de datos",
+  "dificultad": 2,
+  "areas": [
+   "A05",
+   "A01"
+  ],
+  "contexto": "Escenario hipotético: dos publicaciones del mismo instituto informan cifras distintas de empresas activas porque cada área usa su propia definición.",
+  "problema": "Se pide establecer gobierno de datos con resultados verificables en un año.",
+  "restricciones": [
+   "No se crearán cargos nuevos",
+   "Las áreas tienen autonomía sobre sus procesos",
+   "Debe respetarse el secreto estadístico",
+   "Presupuesto de herramientas limitado"
+  ],
+  "funcionales": [
+   "Definir roles y decisiones",
+   "Mantener un glosario de negocio",
+   "Medir calidad",
+   "Gestionar cambios de definiciones"
+  ],
+  "noFuncionales": [
+   "Definiciones con historial",
+   "Indicadores de calidad publicados internamente",
+   "Decisiones auditables"
+  ],
+  "cifras": [
+   "5 dominios prioritarios",
+   "120 conjuntos de datos críticos",
+   "Meta a 12 meses: 80 % catalogados, o 96 conjuntos",
+   "Completitud medida: 930.000 de 1.000.000 de registros, 93 %"
+  ],
+  "preguntas": [
+   "¿Quién decide una definición en disputa?",
+   "¿Qué indicadores usa?",
+   "¿Por dónde parte?",
+   "¿Cómo evita que sea solo documentación?"
+  ],
+  "diagrama": {
+   "titulo": "Roles y flujo de gobierno",
+   "nodos": [
+    {
+     "id": "com",
+     "label": "Comité de datos",
+     "tipo": "proceso",
+     "col": 2,
+     "fila": 0
+    },
+    {
+     "id": "own",
+     "label": "Dueño de dominio",
+     "tipo": "proceso",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "ste",
+     "label": "Custodio funcional",
+     "tipo": "proceso",
+     "col": 1,
+     "fila": 2
+    },
+    {
+     "id": "ti",
+     "label": "Custodio técnico",
+     "tipo": "servicio",
+     "col": 3,
+     "fila": 2
+    },
+    {
+     "id": "cat",
+     "label": "Glosario y catálogo",
+     "tipo": "datos",
+     "col": 2,
+     "fila": 2
+    },
+    {
+     "id": "cal",
+     "label": "Reglas de calidad",
+     "tipo": "proceso",
+     "col": 2,
+     "fila": 3
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "com",
+     "a": "own",
+     "label": "arbitra"
+    },
+    {
+     "de": "own",
+     "a": "ste",
+     "label": "delega"
+    },
+    {
+     "de": "ste",
+     "a": "cat",
+     "label": "define"
+    },
+    {
+     "de": "ti",
+     "a": "cat",
+     "label": "publica metadatos"
+    },
+    {
+     "de": "cat",
+     "a": "cal",
+     "label": "parametriza"
+    },
+    {
+     "de": "cal",
+     "a": "own",
+     "label": "informa"
+    }
+   ]
+  },
+  "solucion": [
+   "Se asigna a cada dominio un dueño con autoridad para decidir, un custodio funcional que mantiene definiciones y uno técnico que implementa. Un comité breve resuelve conflictos entre dominios.",
+   "Se parte por el dolor visible: la definición de empresa activa. Se documentan ambas, se decide cuál es oficial o se publican con nombres distintos, con fecha de vigencia y nota de quiebre de serie.",
+   "Los indicadores incluyen completitud, validez, unicidad, oportunidad y porcentaje catalogado. Cada uno tiene umbral, responsable y acción. En el ejemplo, 93 % de completitud implica 70.000 registros incompletos.",
+   "Las reglas se ejecutan en los flujos de datos y bloquean o marcan resultados; así el gobierno deja de ser un documento. DAMA-DMBOK sirve como referencia, no como lista a implementar entera."
+  ],
+  "alternativas": [
+   "Gobierno centralizado: coherente, cuello de botella",
+   "Gobierno federado por dominios: cercano al negocio, exige coordinación",
+   "Partir comprando una herramienta: visible, no resuelve responsabilidades"
+  ],
+  "compromisos": [
+   "Autonomía de las áreas frente a definiciones comunes",
+   "Menos dominios iniciales y resultados antes",
+   "Bloquear publicaciones mejora calidad y arriesga plazos"
+  ],
+  "riesgos": [
+   "Falta de tiempo de los dueños",
+   "Comité sin autoridad real",
+   "Indicadores que se maquillan"
+  ],
+  "implementacion": [
+   "Fase 1: roles y primer dominio",
+   "Fase 2: glosario y reglas",
+   "Fase 3: indicadores automáticos",
+   "Fase 4: extender a cinco dominios"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Roles y decisiones",
+    "puntos": 30,
+    "evidencia": "Autoridad y arbitraje claros"
+   },
+   {
+    "criterio": "Definiciones y series",
+    "puntos": 20,
+    "evidencia": "Vigencia y quiebre documentado"
+   },
+   {
+    "criterio": "Calidad medible",
+    "puntos": 25,
+    "evidencia": "Indicadores con umbral y responsable"
+   },
+   {
+    "criterio": "Implementación gradual",
+    "puntos": 15,
+    "evidencia": "Plan ligado al problema"
+   },
+   {
+    "criterio": "Restricciones",
+    "puntos": 10,
+    "evidencia": "No inventa cargos ni compra obligatoria"
+   }
+  ]
+ },
+ {
+  "id": "CASO-08",
+  "titulo": "Procesamiento de millones de encuestas",
+  "dificultad": 3,
+  "areas": [
+   "A02",
+   "A05",
+   "A10"
+  ],
+  "contexto": "Escenario hipotético: una encuesta continua acumula respuestas de varios años que deben depurarse, imputarse y ponderarse cada mes.",
+  "problema": "El proceso nocturno tarda 14 horas y ya no cabe en el plazo de 8 horas.",
+  "restricciones": [
+   "Los métodos estadísticos no pueden cambiar",
+   "Servidores propios",
+   "El resultado debe ser reproducible"
+  ],
+  "funcionales": [
+   "Depurar, imputar y ponderar",
+   "Reanudar tras fallo",
+   "Comparar resultados con el proceso actual",
+   "Registrar versión de datos y código"
+  ],
+  "noFuncionales": [
+   "Terminar en 8 horas",
+   "Resultados idénticos o con tolerancia documentada",
+   "Sin afectar la base transaccional"
+  ],
+  "cifras": [
+   "36.000.000 de registros por corrida",
+   "14 h equivalen a 714 registros por segundo",
+   "Meta de 8 h: 1.250 por segundo",
+   "Perfil: 10 h paralelizables por región y 4 h seriales",
+   "Con 8 trabajadores: 4 + 10/8 = 5,25 h"
+  ],
+  "preguntas": [
+   "¿Qué mide antes de cambiar?",
+   "¿Cuál es el límite de aceleración?",
+   "¿Cómo particiona?",
+   "¿Cómo asegura reproducibilidad?"
+  ],
+  "diagrama": {
+   "titulo": "Procesamiento particionado",
+   "nodos": [
+    {
+     "id": "bd",
+     "label": "Base de captura",
+     "tipo": "datos",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "snap",
+     "label": "Corte inmutable",
+     "tipo": "datos",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "orq",
+     "label": "Orquestador",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 0
+    },
+    {
+     "id": "w",
+     "label": "Trabajadores",
+     "tipo": "proceso",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "agg",
+     "label": "Ponderación final",
+     "tipo": "proceso",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "res",
+     "label": "Resultados",
+     "tipo": "datos",
+     "col": 4,
+     "fila": 1
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "bd",
+     "a": "snap",
+     "label": "extrae"
+    },
+    {
+     "de": "orq",
+     "a": "w",
+     "label": "asigna partición"
+    },
+    {
+     "de": "snap",
+     "a": "w",
+     "label": "lee"
+    },
+    {
+     "de": "w",
+     "a": "agg",
+     "label": "parciales"
+    },
+    {
+     "de": "agg",
+     "a": "res",
+     "label": "publica versión"
+    }
+   ]
+  },
+  "solucion": [
+   "Primero se perfila: tiempo por etapa, consultas lentas, entrada y salida y CPU. Muchas veces índices, operaciones por lotes o eliminar recorridos fila a fila resuelven gran parte.",
+   "Se toma un corte inmutable de entrada y se particiona por región cuando el cálculo es independiente. Cada tarea es idempotente y deja punto de control.",
+   "Por la ley de Amdahl, con 4 h seriales nunca se bajará de 4 h. Con 8 trabajadores se estima 5,25 h, 2,75 h de holgura, antes del costo de coordinar y de particiones desbalanceadas. Con 4 trabajadores serían 6,5 h.",
+   "La ponderación que requiere totales globales se calcula al final. Se fijan semillas de imputación por registro o partición, versiones de código y librerías, y se compara con el proceso antiguo en paralelo durante varios ciclos."
+  ],
+  "alternativas": [
+   "Más CPU y disco al mismo servidor: rápido, con techo y sin tolerancia a fallos",
+   "Procesamiento distribuido tipo Spark: escala, obliga a reescribir y operar un clúster",
+   "Proceso incremental: recalcula solo cambios, complejo con imputación"
+  ],
+  "compromisos": [
+   "Paralelismo frente a complejidad de depuración",
+   "Corte inmutable usa disco adicional",
+   "Tolerancia numérica frente a identidad exacta"
+  ],
+  "riesgos": [
+   "Partición regional desbalanceada",
+   "Imputación dependiente del orden",
+   "Ponderadores calculados por región por error"
+  ],
+  "implementacion": [
+   "Fase 1: perfilado y línea base",
+   "Fase 2: optimizaciones simples",
+   "Fase 3: particiones y orquestación",
+   "Fase 4: paralelo comparado y reemplazo"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Diagnóstico previo",
+    "puntos": 20,
+    "evidencia": "Medición por etapa"
+   },
+   {
+    "criterio": "Cálculo de aceleración",
+    "puntos": 25,
+    "evidencia": "Reconoce la parte serial"
+   },
+   {
+    "criterio": "Particionado correcto",
+    "puntos": 20,
+    "evidencia": "Distingue cálculos globales"
+   },
+   {
+    "criterio": "Reproducibilidad",
+    "puntos": 20,
+    "evidencia": "Cortes, semillas y versiones"
+   },
+   {
+    "criterio": "Transición",
+    "puntos": 15,
+    "evidencia": "Ejecución paralela y reanudación"
+   }
+  ]
+ },
+ {
+  "id": "CASO-09",
+  "titulo": "Difusión de estadísticas oficiales",
+  "dificultad": 2,
+  "areas": [
+   "A02",
+   "A11",
+   "A09"
+  ],
+  "contexto": "Escenario hipotético: el portal de estadísticas se cae el día de publicación del índice de precios, cuando medios y analistas consultan a la misma hora.",
+  "problema": "Diseñar la difusión para soportar el pico y publicar exactamente a la hora comprometida.",
+  "restricciones": [
+   "Embargo estricto hasta la hora de publicación",
+   "Portal actual en PHP con base relacional",
+   "Presupuesto moderado"
+  ],
+  "funcionales": [
+   "Preparar publicación con anticipación",
+   "Liberar a la hora exacta",
+   "Descargar tablas y consultar series",
+   "Corregir con fe de erratas"
+  ],
+  "noFuncionales": [
+   "Sin acceso anticipado",
+   "Disponibilidad de 99,95 % en la hora punta",
+   "Respuesta bajo 2 s en el percentil 95"
+  ],
+  "cifras": [
+   "3.000 solicitudes por segundo en el pico",
+   "90 % cacheable",
+   "Al origen llegan 300 por segundo",
+   "Respuesta media de 60 KB: 180 MB/s, 1,44 Gbps"
+  ],
+  "preguntas": [
+   "¿Qué genera de forma estática?",
+   "¿Cómo asegura el embargo en la caché?",
+   "¿Qué pasa si la caché está fría?",
+   "¿Cómo corrige un dato?"
+  ],
+  "diagrama": {
+   "titulo": "Publicación con caché",
+   "nodos": [
+    {
+     "id": "usr",
+     "label": "Público",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "cdn",
+     "label": "CDN o caché",
+     "tipo": "servicio",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "web",
+     "label": "Portal",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "bd",
+     "label": "Series",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "pre",
+     "label": "Preparación privada",
+     "tipo": "proceso",
+     "col": 2,
+     "fila": 3
+    },
+    {
+     "id": "lib",
+     "label": "Liberación",
+     "tipo": "seguridad",
+     "col": 3,
+     "fila": 3
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "usr",
+     "a": "cdn",
+     "label": "HTTPS"
+    },
+    {
+     "de": "cdn",
+     "a": "web",
+     "label": "10 % de las veces"
+    },
+    {
+     "de": "web",
+     "a": "bd",
+     "label": "consulta"
+    },
+    {
+     "de": "pre",
+     "a": "lib",
+     "label": "aprueba"
+    },
+    {
+     "de": "lib",
+     "a": "web",
+     "label": "activa versión"
+    }
+   ]
+  },
+  "solucion": [
+   "Los boletines y tablas principales se generan como archivos estáticos versionados antes de la hora, en un entorno privado sin ruta pública. A la hora fijada un paso controlado cambia la versión activa y precalienta la caché.",
+   "El embargo no depende de ocultar enlaces: el contenido no está en la red pública antes de liberar. Las respuestas previas no deben cachear errores 404 con vida larga.",
+   "Con 90 % de aciertos, el origen recibe 300 solicitudes por segundo; si la caché falla recibe 3.000, diez veces más, por lo que se usa colapsado de peticiones, contenido obsoleto ante error y límite de tasa. El ancho de banda punta es 1,44 Gbps, que justifica un CDN o confirmar la capacidad del enlace.",
+   "Las correcciones publican una nueva versión visible, con nota, y purgan las rutas afectadas."
+  ],
+  "alternativas": [
+   "CDN comercial: absorbe el pico, depende de un tercero",
+   "Proxy caché propio: control total, limitado por el enlace",
+   "Sitio completamente estático: muy robusto, menos consultas dinámicas"
+  ],
+  "compromisos": [
+   "Frescura frente a tasa de aciertos",
+   "Estáticos simples frente a flexibilidad de filtros",
+   "Costo del CDN para pocas horas al mes"
+  ],
+  "riesgos": [
+   "Reloj desincronizado en la liberación",
+   "Purga incompleta",
+   "Consultas dinámicas sin caché que saturan la base"
+  ],
+  "implementacion": [
+   "Fase 1: medición de tráfico",
+   "Fase 2: estáticos y caché",
+   "Fase 3: liberación controlada",
+   "Fase 4: prueba de carga y ensayo general"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Estrategia de caché",
+    "puntos": 25,
+    "evidencia": "Estáticos, versión y precalentamiento"
+   },
+   {
+    "criterio": "Embargo y liberación",
+    "puntos": 25,
+    "evidencia": "Separación real"
+   },
+   {
+    "criterio": "Cálculos de carga",
+    "puntos": 20,
+    "evidencia": "Origen y ancho de banda correctos"
+   },
+   {
+    "criterio": "Degradación",
+    "puntos": 20,
+    "evidencia": "Caché fría y límites"
+   },
+   {
+    "criterio": "Correcciones",
+    "puntos": 10,
+    "evidencia": "Versionado transparente"
+   }
+  ]
+ },
+ {
+  "id": "CASO-10",
+  "titulo": "Interoperabilidad entre ministerios",
+  "dificultad": 2,
+  "areas": [
+   "A04",
+   "A01",
+   "A09"
+  ],
+  "contexto": "Escenario hipotético: tres ministerios necesitan consultar indicadores y entregar datos al instituto, hoy mediante correos con archivos adjuntos.",
+  "problema": "Definir un modelo de interoperabilidad seguro, gobernado y sostenible.",
+  "restricciones": [
+   "Cada organismo mantiene su tecnología",
+   "Convenios con finalidad definida",
+   "No existe un bus común",
+   "Algunos solo pueden entregar archivos"
+  ],
+  "funcionales": [
+   "Catalogar servicios y datos",
+   "Intercambiar por API y archivos",
+   "Autenticar organismos",
+   "Auditar consultas"
+  ],
+  "noFuncionales": [
+   "Contratos versionados",
+   "Cifrado en tránsito",
+   "Acuerdos de nivel de servicio"
+  ],
+  "cifras": [
+   "3 ministerios y 1 instituto",
+   "Integración punto a punto entre 4 partes: 6 enlaces posibles",
+   "Con 10 partes serían 45",
+   "5.000 consultas diarias, media de 0,06 por segundo"
+  ],
+  "preguntas": [
+   "¿Qué niveles de interoperabilidad considera?",
+   "¿Plataforma central o federada?",
+   "¿Cómo versiona un contrato?",
+   "¿Qué requiere además de tecnología?"
+  ],
+  "diagrama": {
+   "titulo": "Intercambio gobernado",
+   "nodos": [
+    {
+     "id": "min",
+     "label": "Ministerios",
+     "tipo": "externo",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "gw",
+     "label": "Puerta de API",
+     "tipo": "seguridad",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "svc",
+     "label": "Servicios estadísticos",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "sftp",
+     "label": "Intercambio seguro",
+     "tipo": "servicio",
+     "col": 1,
+     "fila": 2
+    },
+    {
+     "id": "datos",
+     "label": "Datos autorizados",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "cat",
+     "label": "Catálogo de contratos",
+     "tipo": "datos",
+     "col": 2,
+     "fila": 0
+    },
+    {
+     "id": "aud",
+     "label": "Auditoría",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 0
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "min",
+     "a": "gw",
+     "label": "API con mTLS"
+    },
+    {
+     "de": "min",
+     "a": "sftp",
+     "label": "archivos"
+    },
+    {
+     "de": "gw",
+     "a": "svc",
+     "label": "enruta"
+    },
+    {
+     "de": "svc",
+     "a": "datos",
+     "label": "consulta"
+    },
+    {
+     "de": "sftp",
+     "a": "datos",
+     "label": "carga validada"
+    },
+    {
+     "de": "gw",
+     "a": "aud",
+     "label": "registra"
+    },
+    {
+     "de": "svc",
+     "a": "cat",
+     "label": "publica"
+    }
+   ]
+  },
+  "solucion": [
+   "La interoperabilidad abarca lo legal, organizacional, semántico y técnico. Primero el convenio con finalidad, base legal y responsables; luego un vocabulario común y códigos compartidos.",
+   "Se propone un modelo federado: cada dueño mantiene sus datos y publica contratos; una puerta de API aplica identidad, cuotas y auditoría. Los que no pueden usar API emplean transferencia segura con manifiesto y firma.",
+   "Con 4 partes hay 6 relaciones posibles y con 10 hay 45: el catálogo y las reglas comunes evitan que cada una invente la suya. La carga es baja, así que la puerta puede ser simple y redundante.",
+   "Los cambios compatibles se agregan sin romper; los incompatibles crean versión mayor con plazo de convivencia anunciado. Antes de diseñar se revisa la normativa y las plataformas de interoperabilidad del Estado vigentes."
+  ],
+  "alternativas": [
+   "Punto a punto: rápido para dos partes, crece mal",
+   "ESB central: transforma y enruta, concentra lógica y riesgo",
+   "Plataforma estatal existente: preferible si cubre requisitos y convenio"
+  ],
+  "compromisos": [
+   "Federación frente a control uniforme",
+   "API en línea frente a archivos por lote",
+   "Estandarizar vocabulario toma más que conectar"
+  ],
+  "riesgos": [
+   "Uso distinto a la finalidad",
+   "Cambios sin aviso",
+   "Certificados vencidos"
+  ],
+  "implementacion": [
+   "Fase 1: convenios e inventario",
+   "Fase 2: vocabulario y contratos",
+   "Fase 3: piloto con un ministerio",
+   "Fase 4: incorporar el resto y medir"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Niveles de interoperabilidad",
+    "puntos": 30,
+    "evidencia": "Incluye legal y semántico"
+   },
+   {
+    "criterio": "Modelo técnico",
+    "puntos": 25,
+    "evidencia": "Justifica federado o alternativa"
+   },
+   {
+    "criterio": "Contratos y versiones",
+    "puntos": 20,
+    "evidencia": "Compatibilidad y plazos"
+   },
+   {
+    "criterio": "Seguridad y auditoría",
+    "puntos": 15,
+    "evidencia": "Identidad y finalidad"
+   },
+   {
+    "criterio": "Cálculo y proporcionalidad",
+    "puntos": 10,
+    "evidencia": "Combinaciones correctas"
+   }
+  ]
+ },
+ {
+  "id": "CASO-11",
+  "titulo": "Evaluación de adopción de Kubernetes",
+  "dificultad": 2,
+  "areas": [
+   "A07",
+   "A06",
+   "A01"
+  ],
+  "contexto": "Escenario hipotético: un área propone instalar Kubernetes para cuatro aplicaciones internas porque otras instituciones lo usan.",
+  "problema": "Determinar si conviene y, en tal caso, cómo dimensionarlo y operarlo.",
+  "restricciones": [
+   "Equipo de operaciones de 3 personas sin experiencia en orquestadores",
+   "Aplicaciones con estado en bases existentes",
+   "Horario hábil como principal uso"
+  ],
+  "funcionales": [
+   "Desplegar sin interrupción",
+   "Recuperar procesos caídos",
+   "Aislar recursos entre aplicaciones"
+  ],
+  "noFuncionales": [
+   "Disponibilidad de 99,5 %",
+   "Actualizaciones de la plataforma planificadas",
+   "Secretos protegidos"
+  ],
+  "cifras": [
+   "4 aplicaciones con 2 réplicas cada una: 8 pods",
+   "Cada pod pide 0,5 CPU y 1 GiB: 4 CPU y 8 GiB",
+   "Nodos de 4 CPU y 16 GiB, con 3,5 CPU asignables",
+   "Con 2 nodos hay 7 CPU; con uno caído 3,5, no caben 4",
+   "Se requieren 3 nodos de trabajo para tolerar una caída"
+  ],
+  "preguntas": [
+   "¿Qué criterios usa para decidir?",
+   "¿Cuántos nodos y por qué?",
+   "¿Dónde deja las bases de datos?",
+   "¿Qué alternativa recomienda?"
+  ],
+  "diagrama": {
+   "titulo": "Opción simple recomendada",
+   "nodos": [
+    {
+     "id": "usr",
+     "label": "Usuarios",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "lb",
+     "label": "Balanceador",
+     "tipo": "servicio",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "a",
+     "label": "Servidor A",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 0
+    },
+    {
+     "id": "b",
+     "label": "Servidor B",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 2
+    },
+    {
+     "id": "bd",
+     "label": "Bases existentes",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "ci",
+     "label": "Pipeline CI",
+     "tipo": "proceso",
+     "col": 2,
+     "fila": 3
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "usr",
+     "a": "lb",
+     "label": "HTTPS"
+    },
+    {
+     "de": "lb",
+     "a": "a",
+     "label": "activo"
+    },
+    {
+     "de": "lb",
+     "a": "b",
+     "label": "activo"
+    },
+    {
+     "de": "a",
+     "a": "bd",
+     "label": "SQL"
+    },
+    {
+     "de": "b",
+     "a": "bd",
+     "label": "SQL"
+    },
+    {
+     "de": "ci",
+     "a": "a",
+     "label": "despliegue por turnos"
+    }
+   ]
+  },
+  "solucion": [
+   "Los criterios son número de servicios, frecuencia de despliegue, necesidad de escalar, habilidades y costo de operación. Con cuatro aplicaciones y tres personas, el costo de operar un clúster supera el beneficio.",
+   "Se recomienda contenedores en dos servidores detrás de un balanceador, con Docker Compose y despliegue por turnos desde el pipeline. Cubre la disponibilidad pedida si cada servidor soporta toda la carga y el balanceador no es punto único.",
+   "Si se optara por Kubernetes: el plano de control requiere 3 nodos para quórum con etcd; los pods piden 4 CPU, por lo que con nodos de 3,5 CPU asignables se necesitan al menos 3 de trabajo para resistir la pérdida de uno (quedan 7 CPU). Las bases permanecen fuera.",
+   "Se revisa la decisión si aparecen decenas de servicios, escalado variable o un equipo capacitado; los contenedores ya preparan ese camino."
+  ],
+  "alternativas": [
+   "Kubernetes autogestionado: automatización amplia, alta carga operativa",
+   "Kubernetes administrado en nube: menos operación, depende de la nube y red",
+   "Máquinas virtuales con systemd: lo más conocido, despliegue menos portable"
+  ],
+  "compromisos": [
+   "Simplicidad frente a autorreparación",
+   "Capacidad ociosa para tolerar fallas",
+   "Aprender hoy frente a riesgo en producción"
+  ],
+  "riesgos": [
+   "Balanceador único",
+   "Contenedores sin límites que agotan el servidor",
+   "Adopción por moda sin responsables"
+  ],
+  "implementacion": [
+   "Fase 1: contenerizar y medir",
+   "Fase 2: dos servidores y pipeline",
+   "Fase 3: monitoreo y pruebas de falla",
+   "Fase 4: revisar criterios a los 12 meses"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Decisión basada en criterios",
+    "puntos": 30,
+    "evidencia": "Puede recomendar no adoptar"
+   },
+   {
+    "criterio": "Capacidad ante fallas",
+    "puntos": 30,
+    "evidencia": "Cálculo de nodos correcto"
+   },
+   {
+    "criterio": "Estado y secretos",
+    "puntos": 15,
+    "evidencia": "Bases fuera o con plan"
+   },
+   {
+    "criterio": "Alternativas",
+    "puntos": 15,
+    "evidencia": "Comparación honesta"
+   },
+   {
+    "criterio": "Operación",
+    "puntos": 10,
+    "evidencia": "Actualizaciones y habilidades"
+   }
+  ]
+ },
+ {
+  "id": "CASO-12",
+  "titulo": "Alta disponibilidad de la recepción de encuestas",
+  "dificultad": 2,
+  "areas": [
+   "A11",
+   "A06",
+   "A10"
+  ],
+  "contexto": "Escenario hipotético: el formulario web para empresas funciona en un solo servidor con su base de datos; una falla de disco lo dejó fuera un día.",
+  "problema": "Alcanzar 99,9 % de disponibilidad eliminando puntos únicos de falla.",
+  "restricciones": [
+   "Presupuesto para duplicar servidores",
+   "Un solo centro de datos",
+   "Base PostgreSQL",
+   "Sesiones hoy en disco local"
+  ],
+  "funcionales": [
+   "Seguir recibiendo ante la caída de un servidor",
+   "Conmutar la base",
+   "Desplegar sin corte"
+  ],
+  "noFuncionales": [
+   "Disponibilidad de 99,9 % mensual",
+   "Pérdida de datos confirmados nula ante falla de un nodo",
+   "Conmutación en menos de 5 minutos"
+  ],
+  "cifras": [
+   "99,9 % en 30 días permite 43,2 minutos",
+   "Dos instancias independientes de 99 % en paralelo: 99,99 %",
+   "En serie con balanceador 99,95 % y base 99,95 %: 0,9999 x 0,9995 x 0,9995 = 99,89 %"
+  ],
+  "preguntas": [
+   "¿El diseño cumple el objetivo con esas cifras?",
+   "¿Replicación síncrona o asíncrona?",
+   "¿Cómo evita dos primarios?",
+   "¿Qué no cubre este diseño?"
+  ],
+  "diagrama": {
+   "titulo": "Redundancia local",
+   "nodos": [
+    {
+     "id": "usr",
+     "label": "Empresas",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "lb",
+     "label": "Balanceador x2",
+     "tipo": "servicio",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "a",
+     "label": "Web A",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 0
+    },
+    {
+     "id": "b",
+     "label": "Web B",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 2
+    },
+    {
+     "id": "p",
+     "label": "PostgreSQL primario",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 0
+    },
+    {
+     "id": "s",
+     "label": "Réplica síncrona",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 2
+    },
+    {
+     "id": "w",
+     "label": "Testigo y monitor",
+     "tipo": "seguridad",
+     "col": 4,
+     "fila": 1
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "usr",
+     "a": "lb",
+     "label": "HTTPS"
+    },
+    {
+     "de": "lb",
+     "a": "a",
+     "label": "salud"
+    },
+    {
+     "de": "lb",
+     "a": "b",
+     "label": "salud"
+    },
+    {
+     "de": "a",
+     "a": "p",
+     "label": "escribe"
+    },
+    {
+     "de": "b",
+     "a": "p",
+     "label": "escribe"
+    },
+    {
+     "de": "p",
+     "a": "s",
+     "label": "WAL síncrono"
+    },
+    {
+     "de": "w",
+     "a": "p",
+     "label": "vigila"
+    },
+    {
+     "de": "w",
+     "a": "s",
+     "label": "promueve"
+    }
+   ]
+  },
+  "solucion": [
+   "Se duplican balanceador e instancias web sin estado; las sesiones pasan a la base o a un almacén replicado. La base usa primario y réplica, con un gestor de conmutación y un tercer voto para evitar doble primario, además de aislar el nodo antiguo.",
+   "Con las cifras dadas la cadena da 99,89 %, levemente bajo 99,9 %: hay que mejorar la base o el balanceador (por ejemplo, conmutación probada que eleve la base a 99,99 % da 99,93 %) y no asumir que duplicar la web basta. Las fallas correlacionadas reducen lo que sugiere la fórmula.",
+   "La replicación síncrona evita perder transacciones confirmadas y agrega latencia; con una sola réplica síncrona, su caída puede detener escrituras, por lo que se define la política o se agrega una segunda.",
+   "No cubre la pérdida del centro de datos ni borrados lógicos: se requieren respaldos externos y un plan de recuperación."
+  ],
+  "alternativas": [
+   "Clúster de virtualización con reinicio automático: simple, con minutos de corte",
+   "Base administrada en nube: conmutación incluida, cambia el modelo de datos personales",
+   "Activo activo en base: evita conmutar, complejidad y conflictos"
+  ],
+  "compromisos": [
+   "Durabilidad frente a latencia",
+   "Automatización rápida frente a falsos positivos",
+   "Costo de duplicar frente a horas de caída"
+  ],
+  "riesgos": [
+   "Partición de red con doble primario",
+   "Disco compartido como punto único oculto",
+   "Conmutación nunca ensayada"
+  ],
+  "implementacion": [
+   "Fase 1: respaldos verificados y monitoreo",
+   "Fase 2: web redundante",
+   "Fase 3: réplica y conmutación",
+   "Fase 4: ensayos trimestrales"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Eliminación de puntos únicos",
+    "puntos": 25,
+    "evidencia": "Incluye balanceador y sesiones"
+   },
+   {
+    "criterio": "Cálculo de disponibilidad",
+    "puntos": 30,
+    "evidencia": "Serie y paralelo correctos"
+   },
+   {
+    "criterio": "Consistencia y quórum",
+    "puntos": 25,
+    "evidencia": "Evita doble primario"
+   },
+   {
+    "criterio": "Límites del diseño",
+    "puntos": 10,
+    "evidencia": "Distingue HA de DR"
+   },
+   {
+    "criterio": "Pruebas",
+    "puntos": 10,
+    "evidencia": "Ensayos definidos"
+   }
+  ]
+ }
+]

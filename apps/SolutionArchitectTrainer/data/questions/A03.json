@@ -1,0 +1,1860 @@
+[
+ {
+  "id": "A03-001",
+  "area": "A03",
+  "subarea": "C4",
+  "competencia": "C11",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es la secuencia de los cuatro niveles principales del modelo C4, de lo general a lo detallado?",
+  "codigo": "",
+  "alternativas": [
+   "Capas, clases, casos y código",
+   "Componentes, contenedores, contexto y código",
+   "Contexto, contenedores, componentes y código",
+   "Contexto, clústeres, contenedores y configuración"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Cada nivel hace zoom sobre un elemento del anterior.",
+  "justificacion": "El modelo C4 define System Context, Container, Component y Code.",
+  "fuente": "c4",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "c4"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Mezcla conceptos que no son niveles de C4.",
+   "1": "El orden empieza por el contexto.",
+   "3": "C4 no define niveles de clúster ni de configuración."
+  }
+ },
+ {
+  "id": "A03-002",
+  "area": "A03",
+  "subarea": "C4 contenedores",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En C4, ¿cuál de los siguientes es un «container»?",
+  "codigo": "",
+  "alternativas": [
+   "La persona que usa el sistema desde su navegador",
+   "Una API que se ejecuta como proceso independiente y forma parte del sistema",
+   "Una clase que encapsula las reglas de validación",
+   "Un módulo interno de una API, con interfaz propia pero sin despliegue independiente"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Container es una aplicación o almacén de datos que debe estar en ejecución para que el sistema funcione.",
+  "justificacion": "El término no se refiere a Docker: incluye aplicaciones web, móviles, procesos, bases de datos, etc.",
+  "fuente": "c4",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "c4",
+   "contenedores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Es un actor del contexto.",
+   "2": "Es un elemento del nivel de código.",
+   "3": "Es un componente dentro de un contenedor."
+  }
+ },
+ {
+  "id": "A03-003",
+  "area": "A03",
+  "subarea": "C4 contexto",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se prepara un diagrama de contexto para autoridades no técnicas. ¿Qué contenido es el adecuado?",
+  "codigo": "",
+  "alternativas": [
+   "El sistema como una caja, sus personas usuarias y los sistemas externos con los que se relaciona",
+   "Los nodos del clúster, réplicas y direcciones IP",
+   "Las clases de dominio y sus métodos",
+   "Las tablas principales de la base de datos con sus claves"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El contexto muestra el alcance y el entorno sin detalles internos.",
+  "justificacion": "Es el nivel 1 de C4 y está pensado para audiencias técnicas y no técnicas.",
+  "fuente": "c4",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "c4",
+   "contexto",
+   "construir"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Es información de despliegue.",
+   "2": "Corresponde al nivel de código.",
+   "3": "Es un detalle de datos, inadecuado para el contexto."
+  }
+ },
+ {
+  "id": "A03-004",
+  "area": "A03",
+  "subarea": "C4 diagramas",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Interprete el diagrama. ¿Qué afirmación es correcta?",
+  "codigo": "[Persona: Analista] --> [Portal web] --HTTPS/JSON--> [API] --SQL/TLS--> [(BD PostgreSQL)]",
+  "alternativas": [
+   "La base de datos invoca directamente al Portal para mostrarle los resultados al analista",
+   "El Portal y la API son el mismo contenedor",
+   "El Portal consulta la BD por SQL y además usa la API",
+   "El Portal no accede directamente a la base de datos; lo hace a través de la API"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Las flechas muestran las dependencias declaradas.",
+  "justificacion": "La ausencia de relación Portal–BD indica que la API encapsula el acceso.",
+  "fuente": "c4",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "c4",
+   "interpretacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "No existe ninguna flecha desde la base de datos.",
+   "1": "Aparecen como contenedores distintos con protocolo entre ellos.",
+   "2": "La única conexión SQL sale de la API."
+  }
+ },
+ {
+  "id": "A03-005",
+  "area": "A03",
+  "subarea": "C4 diagramas",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es el principal error del siguiente diagrama de contenedores?",
+  "codigo": "[App] --- [Servicio] --- [Cosa2]\n            |\n          [DB]",
+  "alternativas": [
+   "No incluye todas las clases de cada servicio",
+   "Debe dibujarse obligatoriamente con notación UML",
+   "Las relaciones no indican propósito ni protocolo y las cajas no dicen responsabilidad ni tecnología",
+   "Las bases de datos no pueden aparecer en ese nivel"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El lector no puede saber qué hace cada elemento ni cómo se comunican.",
+  "justificacion": "La guía de notación de C4 pide etiquetar elementos y relaciones y explicitar tecnología en contenedores.",
+  "fuente": "c4",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "c4",
+   "corregir",
+   "resolución-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Las clases no van en un diagrama de contenedores.",
+   "1": "C4 es independiente de la notación.",
+   "3": "Los almacenes de datos son contenedores en C4."
+  }
+ },
+ {
+  "id": "A03-006",
+  "area": "A03",
+  "subarea": "C4 componentes",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cuándo aporta valor un diagrama de componentes C4?",
+  "codigo": "",
+  "alternativas": [
+   "Cuando se necesita representar servidores y redes",
+   "Siempre, para cada contenedor y aunque nadie lo mantenga",
+   "Cuando el equipo necesita entender la estructura interna de un contenedor concreto",
+   "Cuando se quiere mostrar la relación de la institución con organismos externos"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El nivel 3 descompone un contenedor en responsabilidades.",
+  "justificacion": "C4 lo considera opcional: se crea si agrega valor y puede mantenerse.",
+  "fuente": "c4",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "c4",
+   "componentes"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Es un diagrama de despliegue.",
+   "1": "Genera documentación obsoleta sin audiencia.",
+   "3": "Es un diagrama de contexto o de paisaje de sistemas."
+  }
+ },
+ {
+  "id": "A03-007",
+  "area": "A03",
+  "subarea": "C4 dinámico",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Ya existe un diagrama de contenedores. Se necesita explicar el orden en que colaboran para registrar una respuesta. ¿Qué vista complementaria es la más apropiada?",
+  "codigo": "",
+  "alternativas": [
+   "Un diagrama de clases del dominio",
+   "Un diagrama de contexto con más sistemas externos",
+   "Un diagrama dinámico con interacciones numeradas",
+   "Un diagrama entidad-relación"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Muestra el comportamiento en tiempo de ejecución para un escenario.",
+  "justificacion": "C4 define el dynamic diagram como vista de apoyo; un diagrama de secuencia UML es una alternativa equivalente.",
+  "fuente": "c4",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "c4",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Describe estructura, no la secuencia entre contenedores.",
+   "1": "Sigue siendo estático y no muestra el orden interno.",
+   "3": "Representa datos y cardinalidades."
+  }
+ },
+ {
+  "id": "A03-008",
+  "area": "A03",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Interprete el fragmento. ¿Cuál es la lectura correcta?",
+  "codigo": "[Application Component: Validador] --realization--> (Application Service: Validar respuesta)\n(Application Service: Validar respuesta) --serving--> (Business Process: Levantar encuesta)",
+  "alternativas": [
+   "El componente está compuesto por el proceso de negocio",
+   "El proceso de negocio realiza el servicio de aplicación y este, a su vez, sirve al componente validador",
+   "El servicio accede al componente como si fuera un dato",
+   "El componente realiza el servicio de aplicación, y ese servicio presta apoyo al proceso de negocio"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Realization va de lo concreto a lo abstracto y Serving del proveedor al consumidor.",
+  "justificacion": "Es el patrón habitual de ArchiMate para desacoplar el proceso de la aplicación.",
+  "fuente": "archimate",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "archimate",
+   "interpretacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "No hay relación de composición.",
+   "1": "Invierte ambas direcciones.",
+   "2": "Access apunta a elementos pasivos."
+  }
+ },
+ {
+  "id": "A03-009",
+  "area": "A03",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué relación de ArchiMate indica que un Business Role es responsable de ejecutar un Business Process?",
+  "codigo": "",
+  "alternativas": [
+   "Assignment",
+   "Specialization",
+   "Access",
+   "Triggering"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Asigna estructura activa al comportamiento que ejecuta.",
+  "justificacion": "Assignment expresa asignación de responsabilidad, ejecución o almacenamiento.",
+  "fuente": "archimate",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "archimate",
+   "relaciones"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Indica que un elemento es un caso particular de otro.",
+   "2": "Relaciona comportamiento o estructura activa con objetos pasivos.",
+   "3": "Expresa causalidad temporal entre comportamientos."
+  }
+ },
+ {
+  "id": "A03-010",
+  "area": "A03",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "En ArchiMate, ¿cómo se clasifica un Business Object?",
+  "codigo": "",
+  "alternativas": [
+   "Elemento de estructura pasiva: sobre él actúa el comportamiento",
+   "Elemento de motivación que expresa un objetivo",
+   "Elemento de comportamiento que ocurre en el tiempo",
+   "Elemento de estructura activa que ejecuta procesos del negocio"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Representa un concepto de información usado en el negocio.",
+  "justificacion": "El lenguaje distingue estructura activa, comportamiento y estructura pasiva.",
+  "fuente": "archimate",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "archimate",
+   "aspectos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Los objetivos son Goals.",
+   "2": "Eso describe procesos, funciones o eventos.",
+   "3": "Esa función corresponde a actores, roles o colaboraciones."
+  }
+ },
+ {
+  "id": "A03-011",
+  "area": "A03",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un modelo conecta «Solicitud» (Business Object) con «Aprobar solicitud» (Business Process) mediante Triggering. ¿Cómo se corrige?",
+  "codigo": "",
+  "alternativas": [
+   "Con Access desde el proceso hacia el objeto, indicando lectura o escritura si interesa",
+   "Con Composition, haciendo que el proceso de aprobación forme parte del objeto de negocio Solicitud",
+   "Manteniendo Triggering y agregando más texto a la flecha",
+   "Con Assignment del objeto al proceso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Un objeto pasivo no desencadena comportamiento; es accedido por él.",
+  "justificacion": "Si algo inicia el proceso, se modela un Business Event que lo desencadena.",
+  "fuente": "archimate",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "archimate",
+   "corregir",
+   "resolución-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Un comportamiento no es parte de un elemento pasivo.",
+   "2": "La semántica sigue siendo inválida.",
+   "3": "Solo la estructura activa se asigna a comportamiento."
+  }
+ },
+ {
+  "id": "A03-012",
+  "area": "A03",
+  "subarea": "Comparación",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se necesita relacionar objetivos, procesos, aplicaciones y tecnología de varias unidades en un modelo coherente. ¿Qué notación es la más adecuada?",
+  "codigo": "",
+  "alternativas": [
+   "C4",
+   "BPMN",
+   "ArchiMate",
+   "Diagrama de clases UML"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Está diseñada para la arquitectura empresarial entre capas.",
+  "justificacion": "ArchiMate cubre motivación, estrategia, negocio, aplicación, tecnología y migración.",
+  "fuente": "archimate",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion",
+   "archimate",
+   "c4"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Se centra en la estructura de sistemas de software, no en motivación ni procesos empresariales.",
+   "1": "Se especializa en el flujo de procesos.",
+   "3": "Detalla estructura de software."
+  }
+ },
+ {
+  "id": "A03-013",
+  "area": "A03",
+  "subarea": "UML clases",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Según el diagrama de clases, ¿qué significa la relación?",
+  "codigo": "Encuesta \"1\" *----- \"1..*\" Pregunta      (* = rombo relleno en el extremo de Encuesta)",
+  "alternativas": [
+   "Una Encuesta puede no tener Preguntas",
+   "Cada Encuesta se compone de una o más Preguntas, cuyo ciclo de vida depende de ella",
+   "Una Pregunta es un subtipo de Encuesta",
+   "Cada Pregunta pertenece a muchas Encuestas y sobrevive a ellas"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El rombo relleno es composición y la multiplicidad 1..* exige al menos una.",
+  "justificacion": "En UML la composición es agregación compuesta: el todo es responsable de la existencia de las partes.",
+  "fuente": "uml",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "uml",
+   "clases",
+   "interpretacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "La multiplicidad 1..* lo impide.",
+   "2": "La generalización se dibuja con un triángulo hueco.",
+   "3": "En composición la parte pertenece a lo sumo a un compuesto a la vez."
+  }
+ },
+ {
+  "id": "A03-014",
+  "area": "A03",
+  "subarea": "UML clases",
+  "competencia": "C11",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cómo se representa en UML la generalización (herencia)?",
+  "codigo": "",
+  "alternativas": [
+   "Línea discontinua con triángulo hueco hacia una interfaz",
+   "Línea continua con rombo relleno en el todo",
+   "Línea continua con triángulo hueco apuntando a la clase general",
+   "Línea discontinua con flecha abierta que apunta hacia la clase de la que se toma el comportamiento"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La punta señala al supertipo.",
+  "justificacion": "Es la notación estándar de Generalization.",
+  "fuente": "uml",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "uml",
+   "clases"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Eso es realización de interfaz.",
+   "1": "Eso es composición.",
+   "3": "Eso es una dependencia."
+  }
+ },
+ {
+  "id": "A03-015",
+  "area": "A03",
+  "subarea": "UML clases",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un Equipo agrupa Personas que siguen existiendo si el equipo se disuelve. ¿Qué relación expresa mejor esta idea?",
+  "codigo": "",
+  "alternativas": [
+   "Composición, con rombo relleno en Equipo",
+   "Agregación compartida, con rombo hueco en Equipo",
+   "Generalización desde Persona hacia Equipo",
+   "Realización de Equipo por Persona"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Hay relación todo-parte sin dependencia de ciclo de vida.",
+  "justificacion": "La semántica exacta de la agregación compartida es débil en UML; una asociación simple también sería defendible si no importa el todo-parte.",
+  "fuente": "uml",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "uml",
+   "clases",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Implicaría que las partes dependen del todo.",
+   "2": "Una persona no es un tipo de equipo.",
+   "3": "Realización vincula un contrato con su implementación."
+  }
+ },
+ {
+  "id": "A03-016",
+  "area": "A03",
+  "subarea": "UML secuencia",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué ocurre en esta interacción cuando los datos son inválidos?",
+  "codigo": "Cliente -> API : POST /respuestas\nalt [datos válidos]\n    API -> BD : INSERT\n    API --> Cliente : 201\nelse [datos inválidos]\n    API --> Cliente : 400\nend",
+  "alternativas": [
+   "La API responde 400 y no ejecuta la inserción",
+   "La API repite la validación hasta que sea correcta",
+   "Se ejecutan ambas ramas en paralelo",
+   "La API inserta primero y luego responde 400"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El fragmento alt ejecuta solo el operando cuya guarda se cumple.",
+  "justificacion": "alt modela alternativas mutuamente excluyentes.",
+  "fuente": "uml",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "uml",
+   "secuencia",
+   "interpretacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "No hay fragmento loop.",
+   "2": "Para eso se usaría par.",
+   "3": "La inserción está solo en la rama válida."
+  }
+ },
+ {
+  "id": "A03-017",
+  "area": "A03",
+  "subarea": "UML secuencia",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué fragmento combinado usaría para representar que una notificación solo se envía si el usuario la activó, sin camino alternativo?",
+  "codigo": "",
+  "alternativas": [
+   "par",
+   "alt con dos ramas idénticas",
+   "loop",
+   "opt"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Representa un bloque opcional con guarda.",
+  "justificacion": "opt equivale a una alternativa con un único operando.",
+  "fuente": "uml",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "uml",
+   "secuencia",
+   "construir"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Representa ejecución concurrente.",
+   "1": "Añade una alternativa inexistente.",
+   "2": "Representa repetición."
+  }
+ },
+ {
+  "id": "A03-018",
+  "area": "A03",
+  "subarea": "UML secuencia",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un diagrama muestra un envío a una cola como mensaje síncrono con retorno del resultado del procesamiento del consumidor. ¿Cuál es la corrección?",
+  "codigo": "",
+  "alternativas": [
+   "Eliminar al consumidor porque no forma parte del sistema",
+   "Agregar un fragmento loop para que el productor consulte repetidamente hasta recibir el resultado del consumidor",
+   "Usar mensaje asíncrono al broker y modelar el consumo y el resultado como interacciones posteriores",
+   "Representar la cola como una generalización de la API"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El productor no queda esperando al consumidor.",
+  "justificacion": "En UML los mensajes asíncronos se dibujan con punta abierta; la confirmación del broker no equivale al resultado del negocio.",
+  "fuente": "uml",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "uml",
+   "secuencia",
+   "resolución-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Oculta quién procesa el mensaje.",
+   "1": "Mantiene la espera que contradice la mensajería.",
+   "3": "No es una relación de interacción."
+  }
+ },
+ {
+  "id": "A03-019",
+  "area": "A03",
+  "subarea": "UML despliegue",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En un diagrama de despliegue UML, ¿qué representa la asignación de «validador.jar» dentro del nodo «servidor de aplicaciones»?",
+  "codigo": "",
+  "alternativas": [
+   "Que ese artefacto se despliega y ejecuta en ese nodo",
+   "Que el servidor es un caso de uso del validador",
+   "Que validador.jar es una subclase del servidor",
+   "Que el código fuente se edita en ese servidor"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Relaciona software físico con recursos de ejecución.",
+  "justificacion": "UML modela artifacts desplegados sobre nodes, que pueden ser devices o entornos de ejecución.",
+  "fuente": "uml",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "uml",
+   "despliegue",
+   "interpretacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "No es un diagrama de casos de uso.",
+   "2": "No es herencia.",
+   "3": "El despliegue no indica dónde se desarrolla."
+  }
+ },
+ {
+  "id": "A03-020",
+  "area": "A03",
+  "subarea": "BPMN",
+  "competencia": "C11",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "En BPMN, ¿qué gateway permite seguir exactamente uno de varios caminos según condiciones?",
+  "codigo": "",
+  "alternativas": [
+   "Inclusivo (OR)",
+   "Ninguno: se debe usar un flujo de mensaje",
+   "Exclusivo (XOR)",
+   "Paralelo (AND)"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Selecciona una sola ruta.",
+  "justificacion": "El Exclusive Gateway evalúa condiciones y activa una salida.",
+  "fuente": "bpmn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "bpmn",
+   "gateway"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Puede activar una o varias salidas.",
+   "1": "El flujo de mensaje comunica participantes, no decide rutas.",
+   "3": "Activa todas las salidas."
+  }
+ },
+ {
+  "id": "A03-021",
+  "area": "A03",
+  "subarea": "BPMN",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Analice el proceso. ¿Qué problema tiene?",
+  "codigo": "Inicio -> <XOR> --[completo]--> Aprobar   --\\\n                                             <AND> -> Fin\n              --[incompleto]--> Devolver --/",
+  "alternativas": [
+   "No se permiten dos tareas entre gateways",
+   "El XOR activa ambas tareas y duplica resultados",
+   "La unión AND cancela automáticamente la rama no elegida",
+   "Un AND de unión espera ambas ramas, pero el XOR solo activa una: el proceso queda bloqueado"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La combinación de división y unión es incompatible.",
+  "justificacion": "La unión paralela requiere un token por cada flujo de entrada; debe usarse un XOR de convergencia.",
+  "fuente": "bpmn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "bpmn",
+   "resolución-errores",
+   "interpretacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Es una estructura normal.",
+   "1": "XOR activa una sola salida.",
+   "2": "La unión paralela no cancela ramas."
+  }
+ },
+ {
+  "id": "A03-022",
+  "area": "A03",
+  "subarea": "BPMN",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "La institución y una empresa informante intercambian un formulario. En BPMN, ¿cómo se representa la comunicación entre ambas?",
+  "codigo": "",
+  "alternativas": [
+   "Con pools separados unidos por message flow",
+   "Con un solo pool y sequence flow entre dos organizaciones autónomas",
+   "Con dos pools unidos por sequence flow",
+   "Con una asociación desde un data object a cada empresa"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Cada participante controla su propio proceso.",
+  "justificacion": "El sequence flow no puede cruzar límites de pool; la comunicación usa flujos de mensaje.",
+  "fuente": "bpmn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "bpmn",
+   "pools"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Sugiere un control único del proceso.",
+   "2": "BPMN no lo permite.",
+   "3": "La asociación vincula artefactos, no comunica participantes."
+  }
+ },
+ {
+  "id": "A03-023",
+  "area": "A03",
+  "subarea": "BPMN",
+  "competencia": "C11",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Para qué se usan las lanes dentro de un pool?",
+  "codigo": "",
+  "alternativas": [
+   "Para representar participantes externos con sus propios procesos",
+   "Para marcar el tiempo máximo de cada tarea",
+   "Para indicar la tecnología de base de datos",
+   "Para organizar actividades por rol, área o responsable"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Hacen visible quién realiza cada paso.",
+  "justificacion": "Las lanes son subparticiones de un proceso.",
+  "fuente": "bpmn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "bpmn",
+   "lanes"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Se usan pools separados.",
+   "1": "Los plazos se modelan con eventos de temporizador.",
+   "2": "No es su propósito."
+  }
+ },
+ {
+  "id": "A03-024",
+  "area": "A03",
+  "subarea": "BPMN",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Mientras la tarea «Esperar respuesta» sigue activa, a los 5 días se debe enviar un recordatorio sin cancelarla. ¿Qué modelo corresponde?",
+  "codigo": "",
+  "alternativas": [
+   "Evento temporizador de borde no interruptor que lleva a «Enviar recordatorio»",
+   "Evento temporizador de borde interruptor",
+   "Gateway paralelo antes de la tarea, sin temporizador",
+   "Evento de fin de terminación a los 5 días"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Lanza un camino adicional y la tarea continúa.",
+  "justificacion": "El boundary event no interruptor se dibuja con borde discontinuo.",
+  "fuente": "bpmn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "bpmn",
+   "eventos",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Cancelaría la espera.",
+   "2": "El recordatorio saldría de inmediato.",
+   "3": "Terminaría el proceso."
+  }
+ },
+ {
+  "id": "A03-025",
+  "area": "A03",
+  "subarea": "BPMN vs UML",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Negocio y TI deben acordar un proceso con roles, decisiones, plazos y mensajes a terceros. ¿Qué notación es la más apropiada?",
+  "codigo": "",
+  "alternativas": [
+   "Diagrama entidad-relación",
+   "Diagrama de componentes C4",
+   "Diagrama de despliegue UML",
+   "BPMN"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Está diseñada para procesos comprensibles por negocio y precisos para TI.",
+  "justificacion": "Cubre eventos, gateways, lanes, pools y flujos de mensaje.",
+  "fuente": "bpmn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion",
+   "bpmn"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Describe datos, no el flujo del proceso.",
+   "1": "Describe la estructura interna de un contenedor.",
+   "2": "Describe infraestructura."
+  }
+ },
+ {
+  "id": "A03-026",
+  "area": "A03",
+  "subarea": "4+1",
+  "competencia": "C11",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "En el modelo de vistas 4+1, ¿qué vista se ocupa principalmente de concurrencia, procesos en ejecución y sincronización?",
+  "codigo": "",
+  "alternativas": [
+   "Vista lógica",
+   "Vista de desarrollo",
+   "Vista física",
+   "Vista de procesos"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Describe el comportamiento dinámico del sistema en ejecución.",
+  "justificacion": "Kruchten distingue vistas lógica, de procesos, de desarrollo y física, más escenarios.",
+  "fuente": "uml",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "4+1",
+   "vistas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Describe la funcionalidad y abstracciones del dominio.",
+   "1": "Organiza módulos y código para construcción.",
+   "2": "Asigna software a hardware."
+  }
+ },
+ {
+  "id": "A03-027",
+  "area": "A03",
+  "subarea": "4+1",
+  "competencia": "C11",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es la función del «+1» en 4+1?",
+  "codigo": "",
+  "alternativas": [
+   "Escenarios o casos de uso que relacionan y validan las otras cuatro vistas",
+   "El diagrama de base de datos obligatorio",
+   "El plan de migración del proyecto",
+   "Una quinta capa de infraestructura que replica la vista física para redundancia"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Muestran que las vistas colaboran para cumplir necesidades reales.",
+  "justificacion": "Los escenarios ilustran y verifican la arquitectura.",
+  "fuente": "uml",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "4+1",
+   "vistas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "4+1 no lo define como la quinta vista.",
+   "2": "No es una vista del modelo.",
+   "3": "No es una capa técnica."
+  }
+ },
+ {
+  "id": "A03-028",
+  "area": "A03",
+  "subarea": "Flujos de datos",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Según las reglas habituales de diagramas de flujo de datos (DFD), ¿qué está mal?",
+  "codigo": "[Informante] --respuesta--> (1. Validar) --registro--> ||D1 Crudos|| --copia--> ||D2 Publicables||",
+  "alternativas": [
+   "Una entidad externa envía datos a un proceso",
+   "Un proceso escribe en un almacén",
+   "Un almacén transfiere datos directamente a otro sin un proceso intermedio",
+   "El proceso tiene una entrada y una salida"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Los datos solo se mueven o transforman mediante procesos.",
+  "justificacion": "En DFD no se permiten flujos directos entre almacenes, ni entre entidad externa y almacén.",
+  "fuente": "uml",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "dfd",
+   "interpretacion",
+   "resolución-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Es un flujo válido.",
+   "1": "Es un flujo válido.",
+   "3": "Es lo esperable."
+  }
+ },
+ {
+  "id": "A03-029",
+  "area": "A03",
+  "subarea": "Flujos de datos",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Al descomponer un proceso de un DFD de nivel superior, ¿qué regla de balanceo se debe respetar?",
+  "codigo": "",
+  "alternativas": [
+   "Las entradas y salidas externas del diagrama hijo deben corresponder a las del proceso padre",
+   "El hijo no puede incluir almacenes de datos",
+   "El hijo debe tener el mismo número de procesos que el padre",
+   "Cada subproceso debe conectarse con todas las entidades externas"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "La descomposición detalla sin cambiar la interfaz.",
+  "justificacion": "Los flujos pueden desagregarse, siempre que sean consistentes con el padre.",
+  "fuente": "uml",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "dfd",
+   "balanceo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Puede mostrar almacenes internos.",
+   "2": "Descomponer implica mostrar subprocesos.",
+   "3": "No se exige esa conexión."
+  }
+ },
+ {
+  "id": "A03-030",
+  "area": "A03",
+  "subarea": "ER",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Una persona puede participar en muchas encuestas y cada encuesta tiene muchas personas, registrando la fecha de cada participación. ¿Cómo se implementa en un modelo relacional?",
+  "codigo": "",
+  "alternativas": [
+   "Columna de texto en Encuesta que guarda los identificadores y fechas de las personas separados por comas",
+   "Columna encuesta_id en Persona",
+   "Columna persona_id en Encuesta",
+   "Tabla asociativa Participacion con claves foráneas a Persona y Encuesta y el atributo fecha"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La relación N:M con atributos se convierte en entidad asociativa.",
+  "justificacion": "La clave debe reflejar si se admite una o varias participaciones por par.",
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "er",
+   "cardinalidad",
+   "construir"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Rompe la primera forma normal e impide integridad referencial.",
+   "1": "Solo permite una encuesta por persona.",
+   "2": "Solo permite una persona por encuesta."
+  }
+ },
+ {
+  "id": "A03-031",
+  "area": "A03",
+  "subarea": "ER",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Interprete la cardinalidad en notación (mín, máx) leída como «participaciones de cada entidad».",
+  "codigo": "Hogar (1,N) ---- reside ---- (1,1) Persona",
+  "alternativas": [
+   "Cada hogar tiene exactamente una persona",
+   "Cada persona puede pertenecer a varios hogares, pero cada hogar tiene una sola persona",
+   "Cada hogar tiene una o más personas y cada persona pertenece exactamente a un hogar",
+   "Puede existir un hogar sin personas"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La pareja junto a cada entidad indica en cuántas relaciones participa.",
+  "justificacion": "Hogar (1,N) y Persona (1,1) define una relación uno a muchos obligatoria en ambos lados.",
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "er",
+   "interpretacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Hogar admite N.",
+   "1": "Persona tiene máximo 1.",
+   "3": "Hogar tiene mínimo 1."
+  }
+ },
+ {
+  "id": "A03-032",
+  "area": "A03",
+  "subarea": "ER",
+  "competencia": "C05",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Se tiene Respuesta(encuesta_id, pregunta_id, valor, nombre_encuesta), con clave (encuesta_id, pregunta_id). ¿Qué problema y corrección son correctos?",
+  "codigo": "",
+  "alternativas": [
+   "valor depende transitivamente de nombre_encuesta: crear tabla Valor",
+   "La tabla no cumple 1FN porque tiene clave compuesta",
+   "No hay problema, porque la duplicación mejora siempre el rendimiento",
+   "nombre_encuesta depende solo de parte de la clave: debe moverse a una tabla Encuesta (2FN)"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La dependencia parcial genera redundancia y anomalías.",
+  "justificacion": "La segunda forma normal exige que los atributos no clave dependan de la clave completa.",
+  "fuente": "postgresql",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "er",
+   "normalizacion",
+   "corregir"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "El valor depende de la clave completa.",
+   "1": "Una clave compuesta es válida en 1FN.",
+   "2": "Introduce anomalías de actualización y la mejora no está garantizada."
+  }
+ },
+ {
+  "id": "A03-033",
+  "area": "A03",
+  "subarea": "C4",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué información conviene incluir en un diagrama de contenedores C4? Seleccione todas.",
+  "codigo": "",
+  "alternativas": [
+   "Todos los métodos de cada clase",
+   "Tecnología principal de cada contenedor",
+   "Las contraseñas de conexión",
+   "Propósito y protocolo de las relaciones",
+   "Nombre y responsabilidad de cada contenedor"
+  ],
+  "correctas": [
+   1,
+   3,
+   4
+  ],
+  "explicacion": "Debe entenderse sin explicación verbal.",
+  "justificacion": "La notación de C4 pide elementos descritos y relaciones etiquetadas.",
+  "fuente": "c4",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "c4",
+   "contenedores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Es nivel de código.",
+   "2": "Nunca deben aparecer."
+  }
+ },
+ {
+  "id": "A03-034",
+  "area": "A03",
+  "subarea": "BPMN",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Cuáles afirmaciones sobre BPMN son correctas? Seleccione todas.",
+  "codigo": "",
+  "alternativas": [
+   "El message flow comunica participantes distintos",
+   "Un evento de inicio admite sequence flow entrante",
+   "Las lanes se comunican entre sí solo mediante message flow",
+   "Un gateway paralelo de unión sincroniza las ramas entrantes",
+   "El sequence flow no cruza los límites de un pool"
+  ],
+  "correctas": [
+   0,
+   3,
+   4
+  ],
+  "explicacion": "Son reglas básicas de flujo.",
+  "justificacion": "Corresponden a la semántica de conectores y gateways de BPMN.",
+  "fuente": "bpmn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "bpmn"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "El inicio no tiene flujo de secuencia entrante.",
+   "2": "Dentro de un pool se usa sequence flow."
+  }
+ },
+ {
+  "id": "A03-035",
+  "area": "A03",
+  "subarea": "4+1",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué asociaciones entre vista 4+1 e interés son razonables? Seleccione todas.",
+  "codigo": "",
+  "alternativas": [
+   "Vista de procesos: modelo de costos del proveedor",
+   "Vista física: topología y asignación a nodos",
+   "Vista de desarrollo: organización de módulos y dependencias de código",
+   "Vista lógica: abstracciones que entregan la funcionalidad",
+   "Escenarios: inventario de licencias"
+  ],
+  "correctas": [
+   1,
+   2,
+   3
+  ],
+  "explicacion": "Cada vista responde a inquietudes de distintos interesados.",
+  "justificacion": "Coincide con la definición de Kruchten.",
+  "fuente": "uml",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "4+1",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Trata ejecución y concurrencia.",
+   "4": "Son casos de uso representativos."
+  }
+ },
+ {
+  "id": "A03-036",
+  "area": "A03",
+  "subarea": "Construcción de diagramas",
+  "competencia": "C11",
+  "dificultad": 1,
+  "tipo": "multiple",
+  "enunciado": "¿Qué prácticas mejoran cualquier diagrama de arquitectura? Seleccione todas.",
+  "codigo": "",
+  "alternativas": [
+   "Dirección y etiqueta en las relaciones",
+   "Leyenda o notación consistente",
+   "Usar colores sin explicar su significado",
+   "Mezclar en una sola vista todos los niveles de detalle",
+   "Título que indique tipo y alcance"
+  ],
+  "correctas": [
+   0,
+   1,
+   4
+  ],
+  "explicacion": "Reducen la ambigüedad para el lector.",
+  "justificacion": "La guía de notación de C4 recomienda títulos, claves y relaciones unidireccionales etiquetadas.",
+  "fuente": "c4",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "calidad-diagramas",
+   "construir"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "2": "La semántica queda implícita.",
+   "3": "Sobrecarga y confunde audiencias."
+  }
+ },
+ {
+  "id": "A03-037",
+  "area": "A03",
+  "subarea": "Comparación",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "Se debe explicar un fallo de concurrencia en la confirmación de una respuesta. ¿Qué representaciones ayudan directamente? Seleccione todas.",
+  "codigo": "",
+  "alternativas": [
+   "Diagrama de paquetes como única evidencia",
+   "Vista de procesos del modelo 4+1",
+   "Diagrama de secuencia UML con los mensajes y el fragmento par",
+   "Mapa de capacidades de negocio",
+   "Diagrama dinámico C4 del escenario"
+  ],
+  "correctas": [
+   1,
+   2,
+   4
+  ],
+  "explicacion": "El problema es de comportamiento en ejecución.",
+  "justificacion": "Las tres muestran interacciones o concurrencia en tiempo de ejecución.",
+  "fuente": "uml",
+  "segundos": 150,
+  "puntaje": 2,
+  "etiquetas": [
+   "comparacion",
+   "seleccion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Muestra organización estática.",
+   "3": "No muestra interacciones."
+  }
+ },
+ {
+  "id": "A03-038",
+  "area": "A03",
+  "subarea": "C4",
+  "competencia": "C11",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "En C4, un «container» es necesariamente un contenedor Docker.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Es una unidad ejecutable o almacén de datos, con o sin Docker.",
+  "justificacion": "El término precede y es independiente de la tecnología de contenedorización.",
+  "fuente": "c4",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "c4",
+   "contenedores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Falso)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Da un ejemplo de container C4 que no use Docker",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A03-039",
+  "area": "A03",
+  "subarea": "BPMN",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Un gateway inclusivo (OR) puede activar una, varias o todas sus salidas según las condiciones evaluadas.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Se activan todas las condiciones verdaderas.",
+  "justificacion": "La unión inclusiva correspondiente espera solo las ramas activadas.",
+  "fuente": "bpmn",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "bpmn",
+   "gateway"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Verdadero)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Contrasta con XOR y AND",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A03-040",
+  "area": "A03",
+  "subarea": "UML secuencia",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "En un diagrama de secuencia, el fragmento par indica que sus operandos deben ejecutarse siempre uno después del otro en orden fijo.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "par permite ejecución intercalada o concurrente.",
+  "justificacion": "No impone orden entre operandos, aunque se respeta el orden dentro de cada uno.",
+  "fuente": "uml",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "uml",
+   "secuencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Falso)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Explica qué significa par y qué fragmento u orden expresaría secuencia",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A03-041",
+  "area": "A03",
+  "subarea": "ER",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Una entidad débil necesita la identidad de una entidad propietaria para identificarse de forma única.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Su identificador incluye la clave de la propietaria y un discriminador.",
+  "justificacion": "Ocurre, por ejemplo, con el ítem de un formulario numerado dentro de él.",
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "er"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Verdadero)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Da un ejemplo con su identificador compuesto",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A03-042",
+  "area": "A03",
+  "subarea": "ArchiMate vs BPMN",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "vf",
+  "enunciado": "ArchiMate reemplaza a BPMN para especificar con detalle gateways, eventos y excepciones de un proceso ejecutable.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "ArchiMate modela procesos a nivel de arquitectura; BPMN detalla el flujo.",
+  "justificacion": "Los lenguajes son complementarios: un proceso ArchiMate puede detallarse en BPMN.",
+  "fuente": "archimate",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Falso)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Explica la complementariedad entre ambos",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A03-043",
+  "area": "A03",
+  "subarea": "C4 contexto",
+  "competencia": "C11",
+  "dificultad": 1,
+  "tipo": "abierta",
+  "enunciado": "Construya en texto el diagrama de contexto de un portal de autorrespuesta de encuestas. Incluya personas, sistemas externos y relaciones.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Debe mostrar alcance sin detalles internos.",
+  "justificacion": "Nivel 1 de C4.",
+  "fuente": "c4",
+  "segundos": 240,
+  "puntaje": 5,
+  "etiquetas": [
+   "c4",
+   "construir-diagrama",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Personas: informante (responde), analista (monitorea). Sistema: Portal de autorrespuesta. Externos: proveedor de identidad (autentica), servicio de correo (envía avisos), repositorio institucional de datos (recibe respuestas validadas). Cada flecha con verbo y protocolo cuando aporte. Sin bases de datos internas ni clases.",
+  "rubrica": [
+   {
+    "criterio": "Sistema central único con alcance claro",
+    "puntos": 1
+   },
+   {
+    "criterio": "Incluye personas y sistemas externos pertinentes",
+    "puntos": 2
+   },
+   {
+    "criterio": "Relaciones dirigidas y etiquetadas, sin detalle interno",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A03-044",
+  "area": "A03",
+  "subarea": "C4 contenedores",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Describa el diagrama de contenedores de un servicio de carga de archivos que valida en segundo plano y notifica el resultado. Justifique cada contenedor.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Cada contenedor debe tener una razón de existir.",
+  "justificacion": "Nivel 2 de C4, separando lo interactivo del procesamiento diferido si se justifica.",
+  "fuente": "c4",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "c4",
+   "construir-diagrama",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Aplicación web (carga y estado), API (autorización, registra la carga), almacén de archivos, cola de trabajos, proceso validador, base de datos (estado y errores). Relaciones con protocolo; identidad y correo como externos. La cola desacopla validaciones largas; para volumen bajo, una tabla de trabajos puede sustituirla.",
+  "rubrica": [
+   {
+    "criterio": "Contenedores con responsabilidad y tecnología",
+    "puntos": 2
+   },
+   {
+    "criterio": "Relaciones etiquetadas y flujo coherente",
+    "puntos": 2
+   },
+   {
+    "criterio": "Justifica compromisos o alternativas",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A03-045",
+  "area": "A03",
+  "subarea": "Corrección de diagramas",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Critique y corrija este diagrama de contenedores.",
+  "codigo": "[Web] --- [(BD)]\n[Web] --- [API]\n[ClaseValidador] --- [API]",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa detectar errores de nivel, responsabilidad, seguridad y notación.",
+  "justificacion": "La corrección restablece encapsulamiento y etiquetas.",
+  "fuente": "c4",
+  "segundos": 480,
+  "puntaje": 6,
+  "etiquetas": [
+   "corregir",
+   "resolución-errores",
+   "c4"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Errores: la web accede directo a la BD, saltándose la API y obligando a entregarle credenciales de datos; una clase aparece como contenedor; relaciones sin dirección ni protocolo; falta actor y responsabilidades. Corrección: Usuario -> Web -> (HTTPS) API -> (SQL/TLS) BD; la clase pasa al diagrama de componentes o código de la API.",
+  "rubrica": [
+   {
+    "criterio": "Detecta el acceso directo a la base de datos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Detecta la mezcla de niveles y las etiquetas faltantes",
+    "puntos": 2
+   },
+   {
+    "criterio": "Entrega una versión corregida",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A03-046",
+  "area": "A03",
+  "subarea": "UML secuencia",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Escriba la secuencia (en texto) de un registro idempotente de respuestas, incluyendo el caso de reintento duplicado.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "La secuencia debe mostrar quién llama a quién y las alternativas.",
+  "justificacion": "Usa fragmentos alt y una clave de idempotencia con restricción única.",
+  "fuente": "uml",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "uml",
+   "secuencia",
+   "construir-diagrama"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Cliente->API: POST con Idempotency-Key. API->BD: registrar clave y respuesta en una transacción. alt clave nueva: confirmar, API-->Cliente 201. else clave ya existente: recuperar resultado previo y devolverlo sin insertar de nuevo. La restricción única resuelve reintentos concurrentes.",
+  "rubrica": [
+   {
+    "criterio": "Participantes y orden de mensajes correctos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Usa alt o equivalente para el duplicado",
+    "puntos": 2
+   },
+   {
+    "criterio": "Garantiza que no se duplica el registro",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A03-047",
+  "area": "A03",
+  "subarea": "BPMN",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Describa un proceso BPMN de revisión de una solicitud con rechazo por antecedentes incompletos, plazo de subsanación y aprobación.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa el uso correcto de eventos, gateways, lanes y mensajes.",
+  "justificacion": "El proceso debe tener finales en todos los caminos.",
+  "fuente": "bpmn",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "bpmn",
+   "construir-diagrama",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Pool institución con lanes recepción y revisor; solicitante en otro pool. Inicio por mensaje; revisar antecedentes; XOR ¿completo? Si no, enviar solicitud de subsanación y esperar con gateway basado en eventos: mensaje recibido (vuelve a revisar) o temporizador (cerrar por vencimiento, fin). Si completo, evaluar; XOR aprobar/rechazar; notificar; fin.",
+  "rubrica": [
+   {
+    "criterio": "Usa pools, lanes y message flow correctamente",
+    "puntos": 2
+   },
+   {
+    "criterio": "Modela la espera y el plazo con eventos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Todos los caminos terminan sin bloqueos",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A03-048",
+  "area": "A03",
+  "subarea": "Comparación",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Para comunicar una misma solución a dirección, desarrolladores y operaciones, indique qué diagramas usaría y por qué.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "El diagrama se elige según audiencia e inquietud.",
+  "justificacion": "Combina niveles C4, despliegue y vistas de comportamiento, evitando duplicación.",
+  "fuente": "c4",
+  "segundos": 360,
+  "puntaje": 5,
+  "etiquetas": [
+   "comparacion",
+   "seleccion-notacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Dirección: contexto C4 o vista ArchiMate de capacidades y servicios. Desarrollo: contenedores, componentes seleccionados y secuencias. Operaciones: despliegue con nodos, redes y redundancia. Mantener nombres consistentes entre vistas y propietarios.",
+  "rubrica": [
+   {
+    "criterio": "Asigna diagramas adecuados a las tres audiencias",
+    "puntos": 3
+   },
+   {
+    "criterio": "Justifica por inquietud y mantiene consistencia",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A03-049",
+  "area": "A03",
+  "subarea": "4+1",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Aplique 4+1 a un sistema de recolección en terreno que funciona sin conexión y sincroniza después. Indique qué mostraría cada vista.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Las vistas deben ser coherentes en torno al escenario.",
+  "justificacion": "La operación offline afecta todas las vistas.",
+  "fuente": "uml",
+  "segundos": 480,
+  "puntaje": 6,
+  "etiquetas": [
+   "4+1",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Lógica: cuestionario, respuesta, asignación, estado de sincronización. Procesos: cola local, sincronización, reintentos y conflictos. Desarrollo: módulos de captura, almacenamiento local, sincronizador, API. Física: dispositivos, red intermitente, servidores. Escenario: capturar sin red y sincronizar sin duplicados.",
+  "rubrica": [
+   {
+    "criterio": "Contenido correcto en las cuatro vistas",
+    "puntos": 4
+   },
+   {
+    "criterio": "Usa un escenario que las conecta",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A03-050",
+  "area": "A03",
+  "subarea": "ER",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Modele las entidades y cardinalidades de cuestionarios versionados, preguntas, aplicaciones a informantes y respuestas.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "El versionado evita que cambios alteren respuestas históricas.",
+  "justificacion": "Se requieren entidades asociativas, claves y restricciones de unicidad.",
+  "fuente": "postgresql",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "er",
+   "construir-diagrama",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Cuestionario 1:N Version; Version 1:N Pregunta; Informante 1:N Aplicacion; Version 1:N Aplicacion; Aplicacion 1:N Respuesta; Pregunta 1:N Respuesta. Unicidad (aplicacion_id, pregunta_id) para una respuesta por pregunta y validar que la pregunta pertenezca a la versión aplicada.",
+  "rubrica": [
+   {
+    "criterio": "Identifica entidades y claves",
+    "puntos": 2
+   },
+   {
+    "criterio": "Define cardinalidades correctas",
+    "puntos": 2
+   },
+   {
+    "criterio": "Resuelve el versionado y la unicidad",
+    "puntos": 2
+   }
+  ]
+ }
+]

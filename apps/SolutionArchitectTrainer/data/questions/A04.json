@@ -1,0 +1,2248 @@
+[
+ {
+  "id": "A04-001",
+  "area": "A04",
+  "subarea": "Idempotencia",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Según la semántica HTTP, ¿cuál de estos conjuntos contiene solo métodos idempotentes?",
+  "codigo": "",
+  "alternativas": [
+   "GET, PUT y DELETE",
+   "PUT, PATCH y POST",
+   "GET, POST y PUT",
+   "POST, PATCH y DELETE"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Repetir la petición tiene el mismo efecto pretendido que hacerla una vez.",
+  "justificacion": "La idempotencia se refiere al efecto en el servidor, no a que la respuesta sea idéntica.",
+  "porQueNo": {
+   "1": "PATCH y POST no garantizan idempotencia",
+   "2": "POST no es idempotente por definición",
+   "3": "POST y PATCH no garantizan idempotencia"
+  },
+  "fuente": "rfc9110",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "rest",
+   "idempotencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-002",
+  "area": "A04",
+  "subarea": "REST",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es la diferencia correcta entre 401 y 403?",
+  "codigo": "",
+  "alternativas": [
+   "401 es un error del servidor; 403 es una respuesta exitosa",
+   "401 indica que faltan credenciales válidas; 403, que el servidor entiende la petición pero rehúsa autorizarla",
+   "401 pide al cliente reintentar más tarde; 403 indica que el cuerpo enviado es demasiado grande para que el servidor lo procese",
+   "401 indica que el recurso no existe; 403, que el servidor está caído"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Distinguen autenticación de autorización.",
+  "justificacion": "Con 401 el cliente puede autenticarse; con 403 repetir las mismas credenciales no ayuda.",
+  "porQueNo": {
+   "0": "Ambos son códigos 4xx",
+   "2": "Eso se expresa con otros códigos, como 429, 503 o 413",
+   "3": "Esos casos corresponden a 404 y 5xx"
+  },
+  "fuente": "rfc9110",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "rest",
+   "errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-003",
+  "area": "A04",
+  "subarea": "REST",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Dos usuarios editan el mismo recurso. ¿Qué mecanismo HTTP evita sobrescribir sin aviso cambios del otro?",
+  "codigo": "",
+  "alternativas": [
+   "Añadir Cache-Control: no-store a la respuesta",
+   "Aumentar el tiempo máximo de la petición",
+   "Usar siempre PUT sin condiciones",
+   "Enviar If-Match con el ETag leído y responder 412 si no coincide"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Es control de concurrencia optimista.",
+  "justificacion": "La precondición solo permite actualizar la versión conocida.",
+  "porQueNo": {
+   "0": "Controla almacenamiento en caché, no concurrencia de escritura",
+   "1": "No detecta versiones obsoletas",
+   "2": "El último en escribir pisa al primero"
+  },
+  "fuente": "rfc9110",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "rest",
+   "concurrencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-004",
+  "area": "A04",
+  "subarea": "REST",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En una colección grande con inserciones frecuentes, ¿qué paginación es más estable y eficiente?",
+  "codigo": "",
+  "alternativas": [
+   "Por cursor basado en una clave ordenada y única",
+   "Devolver toda la colección en una respuesta",
+   "Por desplazamiento con offset muy grande",
+   "Elegir elementos al azar en cada página"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El cursor continúa desde el último elemento visto.",
+  "justificacion": "Requiere un orden determinista.",
+  "porQueNo": {
+   "1": "No escala y consume memoria y ancho de banda",
+   "2": "Puede saltar o repetir elementos y recorrer muchas filas",
+   "3": "No garantiza recorrido completo"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "rest",
+   "paginacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-005",
+  "area": "A04",
+  "subarea": "Idempotencia",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Que DELETE sea idempotente implica que todas sus repeticiones deben devolver el mismo código de estado.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La primera llamada puede devolver 204 y la siguiente 404.",
+  "justificacion": "El estado resultante es el mismo: el recurso no existe.",
+  "porQueNo": {},
+  "fuente": "rfc9110",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "rest",
+   "idempotencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige la opción correcta",
+    "puntos": 1
+   },
+   {
+    "criterio": "Explica que la idempotencia se refiere al efecto en el servidor",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A04-006",
+  "area": "A04",
+  "subarea": "SOAP",
+  "competencia": "C03",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué es SOAP?",
+  "codigo": "",
+  "alternativas": [
+   "Un protocolo de mensajería basado en XML, con sobre, cabecera opcional y cuerpo",
+   "Un sistema de almacenamiento de documentos XML que incorpora su propio lenguaje de consulta",
+   "Un estilo que obliga a usar JSON sobre WebSocket",
+   "Un formato binario exclusivo de navegadores web"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Define la estructura del mensaje.",
+  "justificacion": "El sobre (Envelope) contiene Header y Body, y los errores se expresan como Fault.",
+  "porQueNo": {
+   "1": "No es un sistema de almacenamiento",
+   "2": "SOAP se basa en XML y suele ir sobre HTTP",
+   "3": "SOAP usa XML y no es exclusivo de navegadores"
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "soap"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-007",
+  "area": "A04",
+  "subarea": "WSDL",
+  "competencia": "C03",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué describe un documento WSDL?",
+  "codigo": "",
+  "alternativas": [
+   "El plan de respaldo, recuperación y monitoreo del servidor donde se ejecuta la aplicación",
+   "Las operaciones, mensajes, tipos y puntos de acceso de un servicio web",
+   "El historial de despliegues de una versión",
+   "Las hojas de estilo de la interfaz de usuario"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Es el contrato legible por máquina de un servicio SOAP.",
+  "justificacion": "Permite generar clientes y validar la integración.",
+  "porQueNo": {
+   "0": "No describe operación de infraestructura",
+   "2": "No es un registro de cambios",
+   "3": "No trata de presentación"
+  },
+  "fuente": "wsdl",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "wsdl",
+   "contratos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-008",
+  "area": "A04",
+  "subarea": "SOAP",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se exige firmar y cifrar partes de un mensaje que atraviesa intermediarios. ¿Qué estándar del ecosistema SOAP lo aborda?",
+  "codigo": "",
+  "alternativas": [
+   "XSD, que valida la estructura de los documentos",
+   "TLS por sí solo, que protege cada tramo de transporte entre intermediarios",
+   "WS-Security, que aplica protección a nivel de mensaje",
+   "WSDL, que solo describe la interfaz del servicio"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La seguridad de mensaje persiste entre saltos.",
+  "justificacion": "Complementa, no reemplaza, la seguridad de transporte.",
+  "porQueNo": {
+   "0": "Validar estructura no firma ni cifra",
+   "1": "No mantiene protección de extremo a extremo a través de intermediarios que terminan TLS",
+   "3": "Describir no protege el mensaje"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "soap",
+   "seguridad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-009",
+  "area": "A04",
+  "subarea": "JSON/XML",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "El consumidor rechaza este mensaje como JSON inválido. ¿Cuál es el motivo?",
+  "codigo": "{\n  \"folio\": \"X-10\",\n  \"vigente\": true,\n  \"montos\": [10.5, 20],\n}",
+  "alternativas": [
+   "El valor true debe escribirse entre comillas",
+   "Hay una coma sobrante después del último elemento",
+   "Los números no pueden tener decimales",
+   "Un arreglo no puede estar dentro de un objeto"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "JSON no admite comas finales.",
+  "justificacion": "Validar contra la gramática y el esquema evita errores en tiempo de ejecución.",
+  "porQueNo": {
+   "0": "true es un literal booleano válido",
+   "2": "JSON admite decimales",
+   "3": "La anidación es válida"
+  },
+  "fuente": "openapi",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "formatos",
+   "codigo",
+   "errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-010",
+  "area": "A04",
+  "subarea": "GraphQL",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Una consulta que lista 100 trámites y su solicitante genera 101 consultas a la base. ¿Qué solución corresponde?",
+  "codigo": "",
+  "alternativas": [
+   "Cambiar el formato de respuesta de JSON a XML",
+   "Agrupar las cargas por lote en el resolver, por ejemplo con DataLoader",
+   "Eliminar los índices de la tabla de solicitantes",
+   "Aumentar el número máximo de conexiones que la aplicación puede abrir contra la base de datos"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Es el problema N+1.",
+  "justificacion": "El lote convierte muchas búsquedas puntuales en una.",
+  "porQueNo": {
+   "0": "No altera la cantidad de consultas",
+   "2": "Empeoraría cada consulta",
+   "3": "Oculta el problema y aumenta la presión"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "graphql",
+   "errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-011",
+  "area": "A04",
+  "subarea": "gRPC",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿En qué escenario gRPC es una opción especialmente adecuada?",
+  "codigo": "",
+  "alternativas": [
+   "Comunicación interna entre servicios con contratos tipados, baja latencia y streaming",
+   "Publicar datos abiertos para que cualquier navegador los consuma directamente sin proxies ni librerías",
+   "Integrar un legado que solo entiende archivos planos por lote",
+   "Intercambiar documentos firmados que deban leerse sin herramientas"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Usa HTTP/2 y Protocol Buffers.",
+  "justificacion": "El contrato .proto permite generar código en varios lenguajes.",
+  "porQueNo": {
+   "1": "Los navegadores requieren gRPC-Web o un proxy",
+   "2": "El legado no habla ese protocolo",
+   "3": "Protocol Buffers es binario"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "grpc",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-012",
+  "area": "A04",
+  "subarea": "gRPC",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "En un mensaje Protocol Buffers, ¿qué cambio rompe la compatibilidad con datos y clientes antiguos?",
+  "codigo": "",
+  "alternativas": [
+   "Agregar un campo nuevo con un número no usado",
+   "Cambiar un comentario del archivo .proto",
+   "Reservar el número de un campo que se eliminó",
+   "Reutilizar el número de un campo eliminado para otro significado"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "En el formato binario identifica el número, no el nombre.",
+  "justificacion": "Declarar reserved evita reutilizaciones accidentales.",
+  "porQueNo": {
+   "0": "Los lectores antiguos lo ignoran",
+   "1": "No afecta la serialización",
+   "2": "Es la práctica recomendada"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "grpc",
+   "versionamiento"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-013",
+  "area": "A04",
+  "subarea": "OpenAPI",
+  "competencia": "C03",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Para qué sirve principalmente una especificación OpenAPI?",
+  "codigo": "",
+  "alternativas": [
+   "Reemplazar las pruebas de la implementación",
+   "Describir de forma legible por máquina las operaciones y esquemas de una API HTTP",
+   "Persistir los mensajes hasta que se consuman",
+   "Cifrar y autenticar de extremo a extremo el tráfico que circula entre el cliente y el servidor"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Es la base para documentación, generación y validación.",
+  "justificacion": "El contrato puede acordarse antes de implementar.",
+  "porQueNo": {
+   "0": "Un contrato no prueba que se cumpla",
+   "2": "Eso es un broker",
+   "3": "El cifrado lo provee TLS"
+  },
+  "fuente": "openapi",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "openapi",
+   "contratos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-014",
+  "area": "A04",
+  "subarea": "Versionamiento",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué cambio en una respuesta de API es normalmente incompatible para los consumidores?",
+  "codigo": "",
+  "alternativas": [
+   "Mejorar la descripción de un campo en la documentación",
+   "Cambiar el tipo de un campo existente de número a texto",
+   "Agregar un campo opcional que los clientes puedan ignorar",
+   "Añadir un recurso nuevo en otra ruta"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Los consumidores dependen de tipos y significados.",
+  "justificacion": "Un cambio incompatible requiere nueva versión y periodo de transición.",
+  "porQueNo": {
+   "0": "No cambia el intercambio",
+   "2": "Es compatible con consumidores tolerantes",
+   "3": "No altera lo que ya consumen"
+  },
+  "fuente": "openapi",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "versionamiento",
+   "contratos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-015",
+  "area": "A04",
+  "subarea": "Versionamiento",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Debe retirarse una versión de una API usada por varios sistemas. ¿Cuál es el enfoque correcto?",
+  "codigo": "",
+  "alternativas": [
+   "Cambiar su comportamiento sin modificar el número",
+   "Publicar un calendario, avisar, medir el uso remanente y convivir con la nueva antes de retirar",
+   "Mantener todas las versiones publicadas en operación para siempre, sin revisar quién las sigue utilizando",
+   "Apagarla el día que se publique la nueva versión"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La obsolescencia es un proceso gobernado.",
+  "justificacion": "Medir consumidores evita retiros a ciegas.",
+  "porQueNo": {
+   "0": "Rompe el contrato de forma silenciosa",
+   "2": "Acumula costo y riesgo sin límite",
+   "3": "Interrumpe a consumidores sin tiempo de migrar"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "versionamiento",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-016",
+  "area": "A04",
+  "subarea": "Contratos",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "¿Qué detectan las pruebas de contrato dirigidas por el consumidor?",
+  "codigo": "",
+  "alternativas": [
+   "Cambios del proveedor que rompen expectativas concretas de sus consumidores",
+   "La facilidad con que las personas usuarias completan sus tareas en la interfaz gráfica",
+   "Toda falla posible de la red en producción",
+   "La capacidad máxima del proveedor bajo carga"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Verifican compatibilidad sin desplegar todo el sistema.",
+  "justificacion": "El proveedor ejecuta las expectativas publicadas por cada consumidor.",
+  "porQueNo": {
+   "1": "Requiere pruebas con usuarios",
+   "2": "No simulan la totalidad de fallos de infraestructura",
+   "3": "Eso se mide con pruebas de carga"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "contratos",
+   "pruebas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-017",
+  "area": "A04",
+  "subarea": "Contratos",
+  "competencia": "C03",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "Publicar un documento OpenAPI garantiza por sí solo que la implementación cumple el contrato.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La especificación y el código pueden divergir.",
+  "justificacion": "Debe validarse de forma automatizada.",
+  "porQueNo": {},
+  "fuente": "openapi",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "contratos",
+   "openapi"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige la opción correcta",
+    "puntos": 1
+   },
+   {
+    "criterio": "Menciona validación o pruebas de contrato",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A04-018",
+  "area": "A04",
+  "subarea": "API Gateway",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué responsabilidad es apropiada para un API gateway?",
+  "codigo": "",
+  "alternativas": [
+   "Reemplazar por completo la autorización sobre datos de negocio que hoy verifica cada servicio",
+   "Ser la base de datos compartida de los servicios",
+   "Aplicar de forma transversal enrutamiento, autenticación y límites de uso",
+   "Contener las reglas de negocio de cada trámite"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Centraliza preocupaciones comunes de entrada.",
+  "justificacion": "Debe ser redundante para no ser punto único de falla.",
+  "porQueNo": {
+   "0": "Los servicios deben seguir verificando permisos sobre sus datos",
+   "1": "No es almacenamiento de dominio",
+   "3": "Convierte el gateway en un monolito central"
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "gateway"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-019",
+  "area": "A04",
+  "subarea": "API Gateway",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Los clientes reciben este error tras muchas peticiones seguidas. ¿Qué deberían hacer?",
+  "codigo": "HTTP/1.1 429 Too Many Requests\nRetry-After: 30\nContent-Type: application/problem+json",
+  "alternativas": [
+   "Desactivar la verificación del certificado TLS",
+   "Cambiar GET por POST para evitar el límite",
+   "Respetar Retry-After y reducir la frecuencia de envío",
+   "Reintentar inmediatamente en un bucle continuo"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "429 indica exceso de solicitudes.",
+  "justificacion": "El cliente debe regular su ritmo según la señal del servidor.",
+  "porQueNo": {
+   "0": "No tiene relación y debilita la seguridad",
+   "1": "No es una solución y altera la semántica",
+   "3": "Agrava la saturación y prolonga el bloqueo"
+  },
+  "fuente": "rfc9110",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "gateway",
+   "errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-020",
+  "area": "A04",
+  "subarea": "ESB",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué riesgo es típico de un ESB cuando acumula lógica de negocio?",
+  "codigo": "",
+  "alternativas": [
+   "Obliga a que todos los sistemas usen una sola base",
+   "Impide transformar formatos entre sistemas",
+   "Elimina la posibilidad de enrutar mensajes",
+   "Se vuelve un cuello de botella central y acopla a todos los equipos"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La mediación útil puede convertirse en un monolito de integración.",
+  "justificacion": "La lógica de dominio debe permanecer en los sistemas responsables.",
+  "porQueNo": {
+   "0": "No impone un almacenamiento único",
+   "1": "La transformación es una función habitual de un ESB",
+   "2": "El enrutamiento es parte de sus capacidades"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "esb",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-021",
+  "area": "A04",
+  "subarea": "Webhooks",
+  "competencia": "C03",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué es un webhook?",
+  "codigo": "",
+  "alternativas": [
+   "Una conexión a la base de datos del proveedor",
+   "Un certificado que identifica al navegador",
+   "Una llamada HTTP que el proveedor envía al consumidor cuando ocurre un evento",
+   "Una consulta periódica que el consumidor repite cada minuto para saber si hay novedades"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Invierte la iniciativa de la comunicación.",
+  "justificacion": "El receptor expone un endpoint que debe asegurar y hacer idempotente.",
+  "porQueNo": {
+   "0": "No se accede a su almacenamiento",
+   "1": "No es un mecanismo de identidad de navegador",
+   "3": "Eso es polling"
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "webhooks"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-022",
+  "area": "A04",
+  "subarea": "Webhooks",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "Seleccione medidas adecuadas para recibir webhooks de un tercero.",
+  "codigo": "",
+  "alternativas": [
+   "Desactivar TLS para simplificar el diagnóstico",
+   "Verificar la firma del mensaje y su marca de tiempo",
+   "Responder pronto y procesar de forma asíncrona",
+   "Deduplicar por identificador de evento",
+   "Confiar en cualquier origen que conozca la URL"
+  ],
+  "correctas": [
+   1,
+   2,
+   3
+  ],
+  "explicacion": "El endpoint es una superficie pública que recibe reentregas.",
+  "justificacion": "Firma, ventana temporal y deduplicación mitigan suplantación y repetición.",
+  "porQueNo": {
+   "0": "Expone el contenido y permite alteraciones",
+   "4": "La URL puede filtrarse"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "webhooks",
+   "seguridad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-023",
+  "area": "A04",
+  "subarea": "Colas y tópicos",
+  "competencia": "C03",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué distingue en general a una cola de trabajo de la publicación a un tópico?",
+  "codigo": "",
+  "alternativas": [
+   "La cola usa siempre HTTP y el tópico siempre correo",
+   "La cola solo admite un productor y el tópico ninguno",
+   "En la cola cada mensaje lo procesa un consumidor competidor; en el tópico cada suscripción recibe su copia",
+   "La cola nunca conserva los mensajes en disco y el tópico garantiza que jamás se pierdan, sin importar su configuración"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Son modelos punto a punto y publicación/suscripción.",
+  "justificacion": "Varios consumidores de una misma cola reparten la carga.",
+  "porQueNo": {
+   "0": "El protocolo no define el modelo",
+   "1": "Ambos admiten productores",
+   "3": "La durabilidad depende de la configuración"
+  },
+  "fuente": "rabbitmq",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "mensajeria"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-024",
+  "area": "A04",
+  "subarea": "Kafka",
+  "competencia": "C03",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "En Kafka, ¿dónde se garantiza el orden de los registros?",
+  "codigo": "",
+  "alternativas": [
+   "Dentro de cada partición",
+   "En todo el tópico, con cualquier número de particiones",
+   "Solo entre consumidores de grupos distintos",
+   "En todo el clúster y entre todos los tópicos"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Cada partición es un registro secuencial.",
+  "justificacion": "Usar la misma clave envía los registros relacionados a la misma partición.",
+  "porQueNo": {
+   "1": "No hay orden global entre particiones",
+   "2": "El orden es propiedad del log de la partición",
+   "3": "No existe ese orden global"
+  },
+  "fuente": "kafka",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "kafka"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-025",
+  "area": "A04",
+  "subarea": "Kafka",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un tópico tiene 4 particiones y un grupo de consumidores tiene 6 instancias. ¿Qué ocurre normalmente?",
+  "codigo": "",
+  "alternativas": [
+   "Las seis procesan cada mensaje a la vez",
+   "El tópico crea dos particiones adicionales de forma automática para las ociosas",
+   "Cuatro consumen y dos quedan sin partición asignada",
+   "El grupo deja de consumir por completo"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El paralelismo del grupo está limitado por las particiones.",
+  "justificacion": "Las instancias sobrantes sirven de reserva.",
+  "porQueNo": {
+   "0": "En un grupo cada partición se asigna a un solo consumidor",
+   "1": "El grupo no altera las particiones",
+   "3": "Sigue funcionando con instancias ociosas"
+  },
+  "fuente": "kafka",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "kafka",
+   "escalabilidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-026",
+  "area": "A04",
+  "subarea": "Kafka",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué ocurre en Kafka con un registro después de que un grupo lo lee?",
+  "codigo": "",
+  "alternativas": [
+   "Se convierte en una fila de una base relacional",
+   "Permanece según la política de retención y puede releerse",
+   "Se elimina de inmediato del log para todos",
+   "Se traslada automáticamente a una cola de errores"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El consumidor avanza un offset, no destruye datos.",
+  "justificacion": "Permite reprocesar y agregar consumidores nuevos.",
+  "porQueNo": {
+   "0": "Kafka no hace esa conversión por sí mismo",
+   "2": "La lectura no borra registros",
+   "3": "Leer no implica error"
+  },
+  "fuente": "kafka",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "kafka",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-027",
+  "area": "A04",
+  "subarea": "Kafka",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Este consumidor puede perder eventos ante una caída. ¿Por qué?",
+  "codigo": "for registro in consumidor:\n    consumidor.commit()      # confirma\n    procesar(registro)       # puede fallar aquí",
+  "alternativas": [
+   "Confirma el offset antes de terminar el procesamiento",
+   "Procesa los registros de uno en uno",
+   "Pertenece a un grupo de consumidores",
+   "Usa una clave para elegir la partición"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Si cae tras confirmar, el registro no se vuelve a entregar al grupo.",
+  "justificacion": "Confirmar después de procesar da al menos una vez y exige idempotencia.",
+  "porQueNo": {
+   "1": "Afecta rendimiento, no provoca esa pérdida",
+   "2": "Los grupos son el uso normal",
+   "3": "La clave no causa pérdida al consumir"
+  },
+  "fuente": "kafka",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "kafka",
+   "codigo",
+   "errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-028",
+  "area": "A04",
+  "subarea": "RabbitMQ",
+  "competencia": "C03",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "En RabbitMQ con AMQP 0-9-1, ¿a qué publica normalmente un productor?",
+  "codigo": "",
+  "alternativas": [
+   "A una partición con offset permanente",
+   "Directamente a la memoria del consumidor que haya declarado primero su interés",
+   "A un exchange, que enruta hacia las colas según sus enlaces",
+   "A la tabla de una base de datos externa"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El exchange desacopla al productor de las colas.",
+  "justificacion": "Los tipos direct, topic, fanout y headers definen el enrutamiento.",
+  "porQueNo": {
+   "0": "Ese es el modelo del log de Kafka",
+   "1": "El broker intermedia la entrega",
+   "3": "No publica en bases externas"
+  },
+  "fuente": "rabbitmq",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "rabbitmq"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-029",
+  "area": "A04",
+  "subarea": "RabbitMQ",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un consumidor cae antes de enviar el ack manual. ¿Qué hace el broker con el mensaje?",
+  "codigo": "",
+  "alternativas": [
+   "Lo conserva bloqueado aunque el canal se cierre",
+   "Lo vuelve a poner disponible para entrega",
+   "Lo convierte en una respuesta al productor",
+   "Lo da por procesado y lo elimina"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El ack protege contra pérdidas por fallo del consumidor.",
+  "justificacion": "El consumidor puede recibirlo de nuevo, por lo que debe ser idempotente.",
+  "porQueNo": {
+   "0": "Al cerrarse el canal se reencola",
+   "2": "No genera respuestas automáticas",
+   "3": "Sin ack no se considera procesado"
+  },
+  "fuente": "rabbitmq",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "rabbitmq",
+   "errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-030",
+  "area": "A04",
+  "subarea": "RabbitMQ",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "Seleccione las medidas que contribuyen a no perder mensajes ante reinicio o fallo.",
+  "codigo": "",
+  "alternativas": [
+   "Colas durables o replicadas",
+   "Confirmaciones del publicador",
+   "Mensajes publicados como persistentes",
+   "Cola exclusiva y con borrado automático",
+   "Acknowledgement automático antes de procesar"
+  ],
+  "correctas": [
+   0,
+   1,
+   2
+  ],
+  "explicacion": "La durabilidad se asegura en cada tramo.",
+  "justificacion": "Cola, mensaje y confirmación cubren problemas distintos.",
+  "porQueNo": {
+   "3": "Desaparece junto con la conexión o sus consumidores",
+   "4": "Puede descartar mensajes aún no procesados"
+  },
+  "fuente": "rabbitmq",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "rabbitmq",
+   "configuracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-031",
+  "area": "A04",
+  "subarea": "Pub/sub",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Según el diagrama, se agrega un nuevo interesado en el evento. ¿Qué cambia?",
+  "codigo": "Registro --> [tópico SolicitudCreada] --> grupo Notificaciones\n                                      --> grupo Estadísticas",
+  "alternativas": [
+   "Deben repartirse los mensajes entre los tres grupos",
+   "Se crea otra suscripción; el productor no se modifica",
+   "Los consumidores actuales deben reenviarle el evento",
+   "El productor debe llamar al nuevo servicio"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La publicación/suscripción facilita extender el sistema.",
+  "justificacion": "El productor no conoce a sus suscriptores.",
+  "porQueNo": {
+   "0": "Cada grupo recibe el flujo completo",
+   "2": "Crearía dependencias en cadena",
+   "3": "Eso recupera el acoplamiento directo"
+  },
+  "fuente": "kafka",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "pubsub",
+   "diagrama"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-032",
+  "area": "A04",
+  "subarea": "Sagas",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un flujo tiene muchos pasos, condiciones y necesidad de ver su estado en un solo lugar. ¿Qué estilo de saga conviene?",
+  "codigo": "",
+  "alternativas": [
+   "Llamadas síncronas sin registrar el avance",
+   "Coreografía, con cada servicio reaccionando a eventos",
+   "Una sola base compartida con triggers",
+   "Orquestación, con un coordinador explícito del flujo"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La orquestación hace visible el proceso.",
+  "justificacion": "El coordinador debe persistir su estado y ser resiliente.",
+  "porQueNo": {
+   "0": "No permite recuperar ni compensar tras fallos",
+   "1": "En flujos complejos el recorrido queda disperso",
+   "2": "Acopla servicios y oculta el flujo"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "sagas",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-033",
+  "area": "A04",
+  "subarea": "Sagas",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "vf",
+  "enunciado": "Una saga ofrece el mismo aislamiento que una transacción ACID local.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Cada transacción local confirma antes de que termine la saga.",
+  "justificacion": "Se requieren contramedidas, como estados pendientes o bloqueos semánticos.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 150,
+  "puntaje": 2,
+  "etiquetas": [
+   "sagas",
+   "consistencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige la opción correcta",
+    "puntos": 1
+   },
+   {
+    "criterio": "Explica que los estados intermedios pueden ser visibles",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A04-034",
+  "area": "A04",
+  "subarea": "Outbox",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué problema resuelve el patrón transactional outbox?",
+  "codigo": "",
+  "alternativas": [
+   "La inconsistencia entre guardar un cambio y publicar su evento",
+   "La caducidad de los certificados del broker",
+   "La falta de índices adecuados en las tablas donde se consultan los eventos históricos",
+   "La lentitud de las consultas de reportes"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Cambio y evento se guardan en la misma transacción local.",
+  "justificacion": "Un publicador lee la tabla outbox y envía al broker.",
+  "porQueNo": {
+   "1": "No gestiona certificados",
+   "2": "No es un mecanismo de optimización de consultas",
+   "3": "Eso se aborda con otros patrones"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "outbox"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-035",
+  "area": "A04",
+  "subarea": "Outbox",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Con un outbox, el publicador envía el evento y cae antes de marcarlo como enviado. ¿Qué debe esperarse?",
+  "codigo": "evento = leer_pendiente()\nbroker.publicar(evento)\n# caída aquí\nmarcar_enviado(evento.id)",
+  "alternativas": [
+   "El evento desaparece y no puede recuperarse",
+   "La transacción de negocio original se revierte",
+   "El evento puede publicarse otra vez y el consumidor debe tolerarlo",
+   "El broker garantiza siempre una sola entrega"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El outbox garantiza al menos una publicación.",
+  "justificacion": "La idempotencia del consumidor completa el patrón.",
+  "porQueNo": {
+   "0": "Sigue registrado como pendiente",
+   "1": "Ya estaba confirmada",
+   "3": "El broker no conoce que la marca local no se grabó"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "outbox",
+   "codigo",
+   "errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-036",
+  "area": "A04",
+  "subarea": "Idempotencia",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un cliente reintenta un POST de pago simulado tras un timeout. ¿Qué diseño evita procesarlo dos veces?",
+  "codigo": "",
+  "alternativas": [
+   "Configurar un timeout mucho más largo en el cliente, sin agregar ningún otro control",
+   "Comparar solo la hora de llegada de las peticiones",
+   "Una clave de idempotencia única que el servidor registra junto con el resultado",
+   "Deshabilitar TLS para acelerar la respuesta"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El servidor reconoce la repetición y devuelve el resultado anterior.",
+  "justificacion": "El registro de la clave debe ser atómico, con restricción de unicidad.",
+  "porQueNo": {
+   "0": "Reduce reintentos pero no los elimina",
+   "1": "Dos operaciones legítimas pueden coincidir y un reintento llegar tarde",
+   "3": "No evita duplicados y expone datos"
+  },
+  "fuente": "rfc9110",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "idempotencia",
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-037",
+  "area": "A04",
+  "subarea": "Idempotencia",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Ante dos entregas concurrentes del mismo mensaje, ¿qué defecto tiene este código?",
+  "codigo": "if not existe(msg.id):\n    aplicar_efecto(msg)\n    guardar(msg.id)",
+  "alternativas": [
+   "El identificador del mensaje no puede ser texto",
+   "La cola impide consultar una base de datos",
+   "El efecto se aplica antes de recibir el mensaje",
+   "La verificación y el registro no son atómicos"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Ambas ejecuciones pueden no encontrar el registro.",
+  "justificacion": "Se necesita restricción única y transacción que incluya el efecto.",
+  "porQueNo": {
+   "0": "El tipo no causa el problema",
+   "1": "Un consumidor puede consultar bases",
+   "2": "El código opera sobre el mensaje recibido"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "idempotencia",
+   "codigo",
+   "errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-038",
+  "area": "A04",
+  "subarea": "Reintentos",
+  "competencia": "C03",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué errores es razonable reintentar, con límites?",
+  "codigo": "",
+  "alternativas": [
+   "Un 403 por falta de permisos, sin cambiarlos",
+   "Fallos transitorios, como un 503 o un timeout en una operación idempotente",
+   "Un 400 por datos mal formados, repitiendo exactamente la misma petición sin cambiarlos",
+   "Una validación de negocio rechazada"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Solo conviene reintentar lo que puede cambiar con el tiempo.",
+  "justificacion": "Además debe ser seguro repetir la operación.",
+  "porQueNo": {
+   "0": "Repetir no otorga autorización",
+   "2": "La misma petición volverá a fallar",
+   "3": "Es un resultado determinista"
+  },
+  "fuente": "rfc9110",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "reintentos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-039",
+  "area": "A04",
+  "subarea": "Backoff",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Por qué se añade jitter al backoff exponencial?",
+  "codigo": "",
+  "alternativas": [
+   "Para cifrar el contenido de cada reintento",
+   "Para que cada reintento ocurra sin ninguna espera",
+   "Para eliminar el límite máximo de intentos",
+   "Para dispersar los reintentos y evitar que muchos clientes golpeen a la vez"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La aleatoriedad rompe la sincronización.",
+  "justificacion": "Evita avalanchas cuando el servicio se recupera.",
+  "porQueNo": {
+   "0": "No tiene función criptográfica",
+   "1": "El backoff precisamente introduce esperas",
+   "2": "El límite sigue siendo necesario"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "backoff",
+   "resiliencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-040",
+  "area": "A04",
+  "subarea": "DLQ",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "En el log, el mismo mensaje falla sin fin y detiene el avance. ¿Qué tratamiento corresponde?",
+  "codigo": "offset=42 intento=1 error=CampoObligatorioAusente\noffset=42 intento=2 error=CampoObligatorioAusente\noffset=42 intento=3 error=CampoObligatorioAusente",
+  "alternativas": [
+   "Limitar intentos y derivarlo a DLQ con su causa, evaluando el impacto en el orden",
+   "Reintentarlo de inmediato hasta que funcione",
+   "Borrar todo el tópico y reiniciar el grupo",
+   "Agregar más consumidores del mismo grupo para que se repartan entre ellos la misma partición"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Es un mensaje envenenado.",
+  "justificacion": "Apartarlo desbloquea el flujo, pero puede alterar el orden por clave.",
+  "porQueNo": {
+   "1": "Un error permanente no se corrige solo",
+   "2": "Destruye mensajes válidos",
+   "3": "Un grupo no reparte una partición entre varios y el mensaje sigue fallando"
+  },
+  "fuente": "kafka",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "dlq",
+   "errores",
+   "kafka"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-041",
+  "area": "A04",
+  "subarea": "Circuit breaker",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué hace un circuit breaker en estado abierto?",
+  "codigo": "",
+  "alternativas": [
+   "Rechaza de inmediato las llamadas a la dependencia durante un periodo",
+   "Envía todas las llamadas con un timeout mayor",
+   "Guarda las respuestas como respaldo permanente",
+   "Duplica cada llamada hacia la misma dependencia"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Falla rápido para proteger recursos.",
+  "justificacion": "Luego pasa a semiabierto y prueba con pocas llamadas.",
+  "porQueNo": {
+   "1": "Seguiría presionando la dependencia",
+   "2": "No es su función",
+   "3": "Aumentaría la carga"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "resiliencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-042",
+  "area": "A04",
+  "subarea": "Correlación",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "Seleccione prácticas útiles para seguir una transacción a través de varios servicios.",
+  "codigo": "",
+  "alternativas": [
+   "Generar un identificador distinto y sin relación en cada salto",
+   "Depender solo de la hora de cada servidor",
+   "Usar datos personales como identificador de correlación",
+   "Incluir ese identificador en logs estructurados",
+   "Propagar un identificador de correlación o contexto de traza"
+  ],
+  "correctas": [
+   3,
+   4
+  ],
+  "explicacion": "La correlación permite reconstruir el recorrido.",
+  "justificacion": "W3C Trace Context es un formato habitual para propagar trazas.",
+  "porQueNo": {
+   "0": "Impide unir los registros",
+   "1": "No identifica de manera única una transacción",
+   "2": "Expone información en logs innecesariamente"
+  },
+  "fuente": "opentelemetry",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "correlacion",
+   "observabilidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-043",
+  "area": "A04",
+  "subarea": "Interoperabilidad",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué significa interoperabilidad semántica?",
+  "codigo": "",
+  "alternativas": [
+   "Que exista conectividad de red y protocolos comunes para que los sistemas puedan enviarse mensajes",
+   "Que los sistemas interpreten con el mismo significado los datos intercambiados",
+   "Que los equipos usen la misma marca de servidor",
+   "Que todos usen la misma interfaz gráfica"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Conectar no basta si cada uno entiende algo distinto.",
+  "justificacion": "Requiere definiciones, clasificaciones y catálogos de códigos compartidos.",
+  "porQueNo": {
+   "0": "Eso es interoperabilidad técnica",
+   "2": "El proveedor no asegura significado común",
+   "3": "La presentación no define el significado"
+  },
+  "fuente": "gobdigital",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "interoperabilidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-044",
+  "area": "A04",
+  "subarea": "Interoperabilidad",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Una institución pública necesita datos que administra otro organismo. ¿Qué debe establecerse antes de diseñar la llamada técnica?",
+  "codigo": "",
+  "alternativas": [
+   "La base legal y el acuerdo de intercambio: finalidad, datos mínimos, seguridad y responsables",
+   "El lenguaje de programación del otro organismo",
+   "El color institucional de la interfaz común",
+   "Una copia completa y periódica de toda la base del otro organismo para evitar hacerle consultas"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "En el sector público la interoperabilidad también es jurídica y organizacional.",
+  "justificacion": "Minimizar datos y definir finalidad reduce riesgo.",
+  "porQueNo": {
+   "1": "No condiciona un contrato bien definido",
+   "2": "Es irrelevante para el intercambio",
+   "3": "Excede la necesidad y multiplica el riesgo"
+  },
+  "fuente": "bcn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "interoperabilidad",
+   "caso",
+   "publico"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-045",
+  "area": "A04",
+  "subarea": "Interoperabilidad",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Para interoperar, basta con que dos organismos acuerden usar JSON sobre HTTPS.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El formato y el transporte solo cubren parte de la sintaxis y la técnica.",
+  "justificacion": "Faltan semántica, contratos, seguridad, responsabilidades y marco legal.",
+  "porQueNo": {},
+  "fuente": "gobdigital",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "interoperabilidad",
+   "publico"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige la opción correcta",
+    "puntos": 1
+   },
+   {
+    "criterio": "Menciona significado, base legal, gobierno u otra dimensión no técnica",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A04-046",
+  "area": "A04",
+  "subarea": "Interoperabilidad",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un sistema consume una API de otro sin intervención de usuario. ¿Qué flujo de OAuth 2.0 corresponde?",
+  "codigo": "",
+  "alternativas": [
+   "Compartir una misma clave de administrador entre todos",
+   "Resource Owner Password con la clave de un funcionario",
+   "Client Credentials, con permisos mínimos para el sistema cliente",
+   "Implicit, entregando el token en la URL del navegador"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El cliente se autentica en nombre propio.",
+  "justificacion": "Es el flujo definido para comunicación máquina a máquina.",
+  "porQueNo": {
+   "0": "Impide trazabilidad y mínimo privilegio",
+   "1": "Comparte credenciales personales",
+   "3": "Está pensado para navegador y se desaconseja"
+  },
+  "fuente": "oauth",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "seguridad",
+   "oauth",
+   "publico"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-047",
+  "area": "A04",
+  "subarea": "REST",
+  "competencia": "C03",
+  "dificultad": 1,
+  "tipo": "multiple",
+  "enunciado": "Seleccione códigos de estado que corresponden a errores del cliente.",
+  "codigo": "",
+  "alternativas": [
+   "404 Not Found",
+   "200 OK",
+   "409 Conflict",
+   "503 Service Unavailable"
+  ],
+  "correctas": [
+   0,
+   2
+  ],
+  "explicacion": "La familia 4xx atribuye el problema a la petición.",
+  "justificacion": "404 y 409 son respuestas de la clase 4xx.",
+  "porQueNo": {
+   "1": "Indica éxito",
+   "3": "Es un error del servidor"
+  },
+  "fuente": "rfc9110",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "rest"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-048",
+  "area": "A04",
+  "subarea": "Contratos",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "Seleccione prácticas que ayudan a evolucionar un esquema de eventos sin romper consumidores.",
+  "codigo": "",
+  "alternativas": [
+   "Eliminar campos obligatorios sin transición",
+   "Agregar campos opcionales o con valor por defecto",
+   "Cambiar el significado de un campo conservando su nombre",
+   "Validar compatibilidad antes de publicar la nueva versión",
+   "Hacer que los consumidores ignoren campos desconocidos"
+  ],
+  "correctas": [
+   1,
+   3,
+   4
+  ],
+  "explicacion": "Los eventos retenidos conviven con varias versiones.",
+  "justificacion": "Las reglas de compatibilidad deben automatizarse.",
+  "porQueNo": {
+   "0": "Los consumidores que los usan fallarán",
+   "2": "Rompe de forma silenciosa"
+  },
+  "fuente": "kafka",
+  "segundos": 150,
+  "puntaje": 2,
+  "etiquetas": [
+   "versionamiento",
+   "eventos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A04-049",
+  "area": "A04",
+  "subarea": "Kafka",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Aumentar las particiones de un tópico puede cambiar a qué partición se asigna una misma clave.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El particionador por hash depende del número de particiones.",
+  "justificacion": "Los registros nuevos de una clave podrían ir a otra partición.",
+  "porQueNo": {},
+  "fuente": "kafka",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "kafka",
+   "escalabilidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige la opción correcta",
+    "puntos": 1
+   },
+   {
+    "criterio": "Menciona el efecto sobre el orden por clave",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A04-050",
+  "area": "A04",
+  "subarea": "Reintentos",
+  "competencia": "C03",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "Reintentos ilimitados e inmediatos pueden agravar la caída de una dependencia.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Multiplican la carga justo cuando hay menos capacidad.",
+  "justificacion": "Se necesitan límites y esperas.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "reintentos",
+   "resiliencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige la opción correcta",
+    "puntos": 1
+   },
+   {
+    "criterio": "Menciona límite, backoff o circuit breaker como remedio",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A04-051",
+  "area": "A04",
+  "subarea": "Integración",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Debe integrar un registro que consulta en línea un dato puntual y además informa cambios a tres sistemas. Proponga el estilo de integración para cada necesidad.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Cada interacción tiene requisitos propios.",
+  "justificacion": "No hay un único estilo correcto para toda integración.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 360,
+  "puntaje": 5,
+  "etiquetas": [
+   "diseno",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Distingue consulta síncrona de difusión asíncrona",
+    "puntos": 2
+   },
+   {
+    "criterio": "Incluye resiliencia en la consulta",
+    "puntos": 1
+   },
+   {
+    "criterio": "Incluye entrega confiable de eventos",
+    "puntos": 2
+   }
+  ],
+  "respuestaModelo": "Consulta: API síncrona (REST o el contrato existente) con timeout, reintentos acotados y circuit breaker. Difusión: eventos en tópico con suscripciones, outbox, consumidores idempotentes, DLQ y versionamiento. Justificar por acoplamiento temporal y latencia."
+ },
+ {
+  "id": "A04-052",
+  "area": "A04",
+  "subarea": "Sagas",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Diseñe una saga para un trámite que reserva un cupo, registra la solicitud y genera un cobro simulado. Indique compensaciones.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Compensar no es un rollback físico.",
+  "justificacion": "Debe quedar registro auditable de cada paso.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 480,
+  "puntaje": 6,
+  "etiquetas": [
+   "sagas",
+   "diseno",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Define pasos y estados",
+    "puntos": 2
+   },
+   {
+    "criterio": "Define compensaciones correctas",
+    "puntos": 2
+   },
+   {
+    "criterio": "Trata idempotencia y fallo de compensación",
+    "puntos": 2
+   }
+  ],
+  "respuestaModelo": "Pasos con transacciones locales y estados pendientes; orquestador persistente; si falla el cobro, anular la solicitud y liberar el cupo; acciones idempotentes y reintentables; timeouts; tratamiento manual si falla una compensación; trazabilidad por correlación."
+ },
+ {
+  "id": "A04-053",
+  "area": "A04",
+  "subarea": "Idempotencia",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Explique cómo haría idempotente un consumidor que crea registros a partir de mensajes.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "La entrega al menos una vez exige tolerar duplicados.",
+  "justificacion": "La restricción única resuelve la concurrencia.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 360,
+  "puntaje": 4,
+  "etiquetas": [
+   "idempotencia",
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige un identificador estable",
+    "puntos": 1
+   },
+   {
+    "criterio": "Garantiza atomicidad",
+    "puntos": 2
+   },
+   {
+    "criterio": "Trata duplicados y efectos externos",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Usar un identificador estable del mensaje o de negocio; guardarlo con restricción única en la misma transacción que el efecto; ante duplicado, confirmar sin repetir; definir retención; considerar efectos externos con claves de idempotencia."
+ },
+ {
+  "id": "A04-054",
+  "area": "A04",
+  "subarea": "API Gateway",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Diseñe la exposición de una API institucional a terceros autorizados.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Exponer exige gobernar además de enrutar.",
+  "justificacion": "La autorización de negocio se verifica también en el servicio.",
+  "porQueNo": {},
+  "fuente": "openapi",
+  "segundos": 360,
+  "puntaje": 5,
+  "etiquetas": [
+   "gateway",
+   "seguridad",
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Controles de autenticación y autorización",
+    "puntos": 2
+   },
+   {
+    "criterio": "Protección y gestión del tráfico",
+    "puntos": 1
+   },
+   {
+    "criterio": "Contrato y versionamiento",
+    "puntos": 1
+   },
+   {
+    "criterio": "Trazabilidad y disponibilidad",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Gateway redundante; TLS; autenticación de clientes (OAuth 2.0 client credentials o mTLS según riesgo); autorización por alcance; límites y cuotas; validación de esquema; logs sin datos sensibles; OpenAPI publicado; versionamiento y acuerdos de servicio."
+ },
+ {
+  "id": "A04-055",
+  "area": "A04",
+  "subarea": "Errores",
+  "competencia": "C03",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Un servicio externo devuelve timeouts intermitentes y aparecen registros duplicados. Explique el diagnóstico y la corrección.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Un timeout deja el resultado desconocido.",
+  "justificacion": "La corrección debe actuar en cliente y servidor.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 360,
+  "puntaje": 5,
+  "etiquetas": [
+   "errores",
+   "caso",
+   "resiliencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Identifica el resultado incierto como causa",
+    "puntos": 2
+   },
+   {
+    "criterio": "Propone idempotencia y política de reintentos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Incluye conciliación y observabilidad",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "El timeout no indica que la operación no se ejecutó; los reintentos sin idempotencia duplican. Revisar trazas y correlación; agregar clave de idempotencia o consulta de estado; reintentos acotados con backoff y jitter; circuit breaker; conciliación y depuración de duplicados."
+ },
+ {
+  "id": "A04-056",
+  "area": "A04",
+  "subarea": "Versionamiento",
+  "competencia": "C03",
+  "dificultad": 1,
+  "tipo": "abierta",
+  "enunciado": "Explique qué es un cambio compatible hacia atrás y dé un ejemplo compatible y otro incompatible.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "La compatibilidad se juzga desde el consumidor existente.",
+  "justificacion": "Permite desplegar proveedor y consumidores por separado.",
+  "porQueNo": {},
+  "fuente": "openapi",
+  "segundos": 240,
+  "puntaje": 4,
+  "etiquetas": [
+   "versionamiento",
+   "contratos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Define compatibilidad",
+    "puntos": 2
+   },
+   {
+    "criterio": "Ejemplo compatible",
+    "puntos": 1
+   },
+   {
+    "criterio": "Ejemplo incompatible",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Un consumidor antiguo sigue funcionando sin modificaciones. Compatible: agregar un campo opcional en la respuesta. Incompatible: eliminar o renombrar un campo usado, o volver obligatorio un parámetro nuevo."
+ },
+ {
+  "id": "A04-057",
+  "area": "A04",
+  "subarea": "Comparación",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Compare Kafka y RabbitMQ y señale un caso donde elegiría cada uno.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "No son equivalentes aunque ambos muevan mensajes.",
+  "justificacion": "La experiencia operativa también es un criterio.",
+  "porQueNo": {},
+  "fuente": "kafka",
+  "segundos": 480,
+  "puntaje": 6,
+  "etiquetas": [
+   "comparacion",
+   "kafka",
+   "rabbitmq"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Describe correctamente Kafka",
+    "puntos": 2
+   },
+   {
+    "criterio": "Describe correctamente RabbitMQ",
+    "puntos": 2
+   },
+   {
+    "criterio": "Justifica un caso para cada uno",
+    "puntos": 2
+   }
+  ],
+  "respuestaModelo": "Kafka: log particionado con retención y relectura, alto volumen, múltiples grupos, orden por partición. RabbitMQ: broker con enrutamiento flexible por exchanges, colas de trabajo, confirmación por mensaje y DLX; también ofrece streams. Elegir según requisitos, volumen y capacidad de operación."
+ },
+ {
+  "id": "A04-058",
+  "area": "A04",
+  "subarea": "Interoperabilidad",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Escenario hipotético: tres organismos deben entregar mensualmente datos administrativos a una institución estadística. Diseñe el intercambio.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Un intercambio por lotes puede ser la opción correcta.",
+  "justificacion": "La arquitectura se ajusta a las capacidades de todas las partes.",
+  "porQueNo": {},
+  "fuente": "gobdigital",
+  "segundos": 480,
+  "puntaje": 8,
+  "etiquetas": [
+   "interoperabilidad",
+   "publico",
+   "diseno",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Aborda lo legal y organizacional",
+    "puntos": 2
+   },
+   {
+    "criterio": "Define semántica y contrato",
+    "puntos": 2
+   },
+   {
+    "criterio": "Diseña transporte seguro y reproceso",
+    "puntos": 2
+   },
+   {
+    "criterio": "Considera calidad y confidencialidad",
+    "puntos": 2
+   }
+  ],
+  "respuestaModelo": "Acuerdo con base legal, finalidad y minimización; diccionario y clasificaciones comunes; contrato versionado; transferencia por API o archivos según volumen y capacidad; cifrado y autenticación; validaciones de calidad con rechazo trazable; idempotencia por lote; seudonimización y secreto estadístico; monitoreo y responsables."
+ },
+ {
+  "id": "A04-059",
+  "area": "A04",
+  "subarea": "gRPC",
+  "competencia": "C03",
+  "dificultad": 1,
+  "tipo": "abierta",
+  "enunciado": "Indique un criterio para elegir entre REST, GraphQL y gRPC y un caso típico de cada uno.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "La elección depende del consumidor.",
+  "justificacion": "Pueden convivir en una misma arquitectura.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 240,
+  "puntaje": 4,
+  "etiquetas": [
+   "comparacion",
+   "rest",
+   "grpc",
+   "graphql"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Criterio de elección",
+    "puntos": 1
+   },
+   {
+    "criterio": "Caso adecuado de REST",
+    "puntos": 1
+   },
+   {
+    "criterio": "Caso adecuado de GraphQL",
+    "puntos": 1
+   },
+   {
+    "criterio": "Caso adecuado de gRPC",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Según consumidores y requisitos: REST para APIs públicas basadas en recursos y caché HTTP; GraphQL para clientes con necesidades de datos variadas; gRPC para comunicación interna tipada, eficiente o con streaming."
+ },
+ {
+  "id": "A04-060",
+  "area": "A04",
+  "subarea": "Circuit breaker",
+  "competencia": "C03",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "Al diseñar la protección de una llamada a un servicio remoto, seleccione las decisiones correctas.",
+  "codigo": "",
+  "alternativas": [
+   "Fijar el timeout según la latencia esperada y el plazo total de la operación",
+   "Reintentar en cada capa con el máximo de intentos posible",
+   "Coordinar los reintentos entre capas para no multiplicarlos",
+   "Definir qué respuesta se entrega cuando el circuito está abierto",
+   "Abrir el circuito ante el primer error de validación del cliente"
+  ],
+  "correctas": [
+   0,
+   2,
+   3
+  ],
+  "explicacion": "La resiliencia se diseña de extremo a extremo.",
+  "justificacion": "Timeouts, reintentos y breaker deben ser coherentes entre sí.",
+  "porQueNo": {
+   "1": "Los intentos se multiplican entre capas",
+   "4": "Un error del cliente no indica que la dependencia esté fallando"
+  },
+  "fuente": "mslearn",
+  "segundos": 150,
+  "puntaje": 2,
+  "etiquetas": [
+   "resiliencia",
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ }
+]

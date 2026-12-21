@@ -1,0 +1,32 @@
+{
+  "id": "CL-INE-SOLUTION-ARCHITECT-2026",
+  "version": "1.0.0",
+  "institucion": "Instituto Nacional de Estadísticas de Chile",
+  "cargo": "Arquitecto(a) de Soluciones TI",
+  "convocatoria": "144441",
+  "modalidad": "Presencial (informada por quien estudia)",
+  "duracionMinutos": 120,
+  "vacantes": 2,
+  "fuentes": ["convocatoria", "empleospublicos"],
+  "advertencia": "Esta ponderación corresponde a los criterios de conocimientos publicados en la convocatoria y no representa necesariamente la ponderación del examen técnico real. Las preguntas y simulaciones son material de entrenamiento original, no un examen oficial.",
+  "competencias": [
+    {"id":"C01","nombre":"Arquitectura empresarial y de soluciones","puntos":5,"nivel":"Avanzado","areas":["A01","A02"]},
+    {"id":"C02","nombre":"Arquitectura de aplicaciones, datos e integración","puntos":5,"nivel":"Avanzado","areas":["A02","A05","A04"]},
+    {"id":"C03","nombre":"REST, SOAP, eventos y mensajería","puntos":3,"nivel":"Avanzado","areas":["A04"]},
+    {"id":"C04","nombre":"Gobierno e integración de datos","puntos":3,"nivel":"Avanzado","areas":["A05","A12"]},
+    {"id":"C05","nombre":"Modelamiento, SQL Server, PostgreSQL, MariaDB y Data Lake","puntos":3,"nivel":"Avanzado","areas":["A05"]},
+    {"id":"C06","nombre":"Linux, Docker y Kubernetes","puntos":3,"nivel":"Intermedio","areas":["A06","A07"]},
+    {"id":"C07","nombre":"DevOps y CI/CD","puntos":2,"nivel":"Intermedio","areas":["A08"]},
+    {"id":"C08","nombre":"Seguridad de la información","puntos":2,"nivel":"Intermedio","areas":["A09"]},
+    {"id":"C09","nombre":"Observabilidad y monitoreo","puntos":1,"nivel":"Intermedio","areas":["A10"]},
+    {"id":"C10","nombre":"Continuidad operacional","puntos":1,"nivel":"Intermedio","areas":["A11"]},
+    {"id":"C11","nombre":"ArchiMate, BPMN, C4 y UML","puntos":2,"nivel":"Intermedio","areas":["A03"]}
+  ],
+  "areas": {
+    "A01":"Arquitectura empresarial","A02":"Arquitectura de soluciones y software","A03":"Modelamiento de arquitectura",
+    "A04":"Integración e interoperabilidad","A05":"Arquitectura y gobierno de datos","A06":"Linux e infraestructura",
+    "A07":"Docker y Kubernetes","A08":"DevOps y DevSecOps","A09":"Seguridad de la información",
+    "A10":"Observabilidad y SRE","A11":"Continuidad operacional","A12":"Producción estadística institucional"
+  },
+  "prioritarios": ["TOGAF","ArchiMate","Arquitectura empresarial","Arquitectura de referencia","Gobierno de datos","Data Lake","Kubernetes","GSBPM","Arquitectura orientada a eventos","Observabilidad","Continuidad operacional"]
+}

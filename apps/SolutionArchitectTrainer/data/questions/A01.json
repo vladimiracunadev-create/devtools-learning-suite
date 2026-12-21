@@ -1,0 +1,2943 @@
+[
+ {
+  "id": "A01-001",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "En el ADM de TOGAF, ¿qué fase se ocupa de acordar el alcance, identificar interesados y obtener la aprobación del Statement of Architecture Work para un ciclo concreto?",
+  "codigo": "",
+  "alternativas": [
+   "Fase G: Implementation Governance",
+   "Fase E: Opportunities and Solutions",
+   "Fase Preliminar",
+   "Fase A: Architecture Vision"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La Fase A abre un ciclo: delimita alcance, interesados, inquietudes y visión, y formaliza el encargo.",
+  "justificacion": "El Statement of Architecture Work es la salida contractual de la Fase A y se aprueba antes de desarrollar los dominios B, C y D.",
+  "fuente": "togaf",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "adm",
+   "fases"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Supervisa que la implementación cumpla la arquitectura ya aprobada.",
+   "1": "Agrupa brechas en paquetes de trabajo cuando los dominios ya fueron desarrollados.",
+   "2": "Prepara la capacidad de arquitectura (marco, principios, organismo de gobierno), no el encargo de un ciclo concreto."
+  }
+ },
+ {
+  "id": "A01-002",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál fase del ADM desarrolla las arquitecturas de datos y de aplicaciones?",
+  "codigo": "",
+  "alternativas": [
+   "Fase F: Migration Planning",
+   "Fase D: Technology Architecture, que incluye los datos y aplicaciones alojados",
+   "Fase B: Business Architecture",
+   "Fase C: Information Systems Architectures"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "TOGAF agrupa datos y aplicaciones bajo sistemas de información.",
+  "justificacion": "La Fase C contiene Data Architecture y Application Architecture; el orden entre ambas puede adaptarse.",
+  "fuente": "togaf",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "adm",
+   "fases"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Prioriza y secuencia la migración; no define los modelos de datos ni de aplicaciones.",
+   "1": "Trata plataformas, infraestructura y servicios tecnológicos que soportan aplicaciones y datos.",
+   "2": "Describe estrategia, capacidades, procesos y organización del negocio."
+  }
+ },
+ {
+  "id": "A01-003",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Ya existen las brechas de negocio, datos, aplicaciones y tecnología. El equipo debe consolidarlas, evaluar dependencias y agruparlas en paquetes de trabajo y arquitecturas de transición candidatas. ¿En qué fase está?",
+  "codigo": "",
+  "alternativas": [
+   "Fase F: Migration Planning",
+   "Fase D: Technology Architecture",
+   "Fase E: Opportunities and Solutions",
+   "Fase H: Architecture Change Management"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La Fase E convierte las brechas en un primer roadmap de paquetes de trabajo.",
+  "justificacion": "La consolidación de brechas entre dominios y la identificación de Transition Architectures son actividades propias de la Fase E.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "adm",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Toma los paquetes ya identificados y los prioriza por valor, costo y riesgo para cerrar el plan detallado.",
+   "1": "Produce las brechas tecnológicas, pero no consolida las de todos los dominios.",
+   "3": "Gestiona cambios sobre una arquitectura ya establecida."
+  }
+ },
+ {
+  "id": "A01-004",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Con los paquetes de trabajo definidos, se requiere asignar prioridad según valor, costo y riesgo, y cerrar el Implementation and Migration Plan. ¿Qué fase corresponde?",
+  "codigo": "",
+  "alternativas": [
+   "Fase G: Implementation Governance",
+   "Fase A: Architecture Vision",
+   "Fase E: Opportunities and Solutions",
+   "Fase F: Migration Planning"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La Fase F transforma el roadmap preliminar en un plan de migración priorizado y coordinado con la gestión de proyectos.",
+  "justificacion": "El análisis costo/beneficio y riesgo de los proyectos de migración y la finalización del plan son objetivos de la Fase F.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "adm",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Comienza cuando se ejecuta el plan y controla la conformidad.",
+   "1": "Define la visión y el alcance al inicio del ciclo.",
+   "2": "Identifica y agrupa los paquetes, pero el plan priorizado se completa después."
+  }
+ },
+ {
+  "id": "A01-005",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un proveedor está implementando una solución y cambió el mecanismo de integración acordado sin aviso. ¿Qué fase del ADM aporta el mecanismo para detectarlo y resolverlo?",
+  "codigo": "",
+  "alternativas": [
+   "Fase G: Implementation Governance",
+   "Fase B: Business Architecture",
+   "Fase F: Migration Planning",
+   "Fase Preliminar"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "La Fase G asegura que los proyectos se ajusten a la arquitectura mediante contratos y revisiones de cumplimiento.",
+  "justificacion": "Los Architecture Contracts y las Compliance Assessments pertenecen a la Fase G.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "adm",
+   "resolución-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "No supervisa la ejecución de proveedores.",
+   "2": "Planifica secuencia y recursos; no verifica la construcción.",
+   "3": "Establece cómo se gobernará, pero la verificación sobre el proyecto ocurre en la Fase G."
+  }
+ },
+ {
+  "id": "A01-006",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Dos años después de la puesta en producción, una nueva obligación legal cambia un proceso central. ¿Qué fase evalúa el impacto y decide si basta un ajuste o se requiere un nuevo ciclo ADM?",
+  "codigo": "",
+  "alternativas": [
+   "Fase E: Opportunities and Solutions del ciclo original",
+   "Fase A: Architecture Vision",
+   "Fase D: Technology Architecture",
+   "Fase H: Architecture Change Management"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La Fase H vigila los disparadores de cambio y clasifica su respuesta.",
+  "justificacion": "TOGAF distingue cambios de simplificación, incrementales y de rearquitectura; estos últimos pueden originar una nueva Request for Architecture Work.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "adm",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Opera dentro de un ciclo en curso para agrupar brechas.",
+   "1": "Puede iniciarse después, si la evaluación de cambio concluye que hace falta un ciclo nuevo.",
+   "2": "Solo cubre el dominio tecnológico y no gestiona la vigencia global."
+  }
+ },
+ {
+  "id": "A01-007",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cómo se posiciona Requirements Management respecto de las demás fases del ADM?",
+  "codigo": "",
+  "alternativas": [
+   "Es la primera fase secuencial y debe cerrarse antes de iniciar la Fase A",
+   "Es un proceso continuo y central que alimenta y recibe cambios de todas las fases",
+   "Es una actividad exclusiva de la Fase B, donde se levantan necesidades de negocio",
+   "Es un control posterior a la implementación a cargo de la mesa de soporte"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Los requisitos se descubren y cambian durante todo el ciclo.",
+  "justificacion": "En el diagrama del ADM Requirements Management está al centro: no es un paso secuencial, sino un proceso dinámico.",
+  "fuente": "togaf",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "adm"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Congelar requisitos antes de la visión contradice el carácter iterativo del ADM.",
+   "2": "Cada dominio y la implementación generan o modifican requisitos.",
+   "3": "La gestión de requisitos de arquitectura no es soporte operativo."
+  }
+ },
+ {
+  "id": "A01-008",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es el propósito de la Fase Preliminar del ADM?",
+  "codigo": "",
+  "alternativas": [
+   "Diseñar la arquitectura tecnológica objetivo completa y seleccionar los productos concretos que se comprarán",
+   "Preparar la capacidad de arquitectura: adaptar el marco, fijar principios y definir el gobierno",
+   "Auditar el código de los sistemas existentes para medir su deuda técnica",
+   "Ejecutar el primer proyecto de migración como piloto del marco adoptado"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Antes de ejecutar ciclos, la organización define cómo hará arquitectura.",
+  "justificacion": "La Fase Preliminar define la organización de arquitectura, adapta TOGAF y establece principios y herramientas.",
+  "fuente": "togaf",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "adm"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Eso se aborda en la Fase D y las decisiones de solución en la Fase E.",
+   "2": "Una auditoría de código puede ser un insumo, pero no es el objetivo de la fase.",
+   "3": "La fase no implementa proyectos."
+  }
+ },
+ {
+  "id": "A01-009",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Una institución pequeña debe entregar en seis semanas una respuesta arquitectónica acotada a un solo servicio. ¿Cuál es el uso más adecuado del ADM?",
+  "codigo": "",
+  "alternativas": [
+   "Ejecutar todas las fases con todos los catálogos, matrices y diagramas para no perder conformidad",
+   "Adaptar el ADM: limitar alcance y profundidad, producir solo los artefactos necesarios e iterar",
+   "Posponer todo trabajo hasta disponer del inventario completo de la institución",
+   "Omitir la arquitectura y entregar directamente el diseño de la base de datos"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "TOGAF es un marco adaptable, no una lista obligatoria de entregables.",
+  "justificacion": "El estándar indica ajustar fases, orden, iteraciones y entregables al contexto, manteniendo trazabilidad y gobierno.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "adm",
+   "iteracion",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "No se exige producir todos los artefactos; hacerlo consumiría el plazo sin valor.",
+   "2": "El alcance acotado permite avanzar con la línea base relevante al servicio.",
+   "3": "Se perderían alcance, interesados y requisitos que condicionan el diseño."
+  }
+ },
+ {
+  "id": "A01-010",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "En TOGAF, ¿qué distingue a un deliverable de un artifact?",
+  "codigo": "",
+  "alternativas": [
+   "El deliverable es siempre código ejecutable y el artifact es siempre documentación",
+   "Son sinónimos y la elección depende de la herramienta de modelado",
+   "El deliverable es un producto formalmente revisado y acordado; puede contener varios artifacts como catálogos, matrices o diagramas",
+   "El artifact se firma con el proveedor y el deliverable es un borrador interno sin aprobación"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La distinción separa el compromiso contractual de las piezas de descripción.",
+  "justificacion": "El Content Framework define artifacts como descripciones específicas y deliverables como productos contractuales aprobados por interesados.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "adm",
+   "entregables"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Un deliverable de arquitectura suele ser documental; no se define por ser código.",
+   "1": "El estándar los diferencia explícitamente.",
+   "3": "Invierte los papeles: el formalmente acordado es el deliverable."
+  }
+ },
+ {
+  "id": "A01-011",
+  "area": "A01",
+  "subarea": "Building Blocks",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cuál opción ejemplifica correctamente la relación entre un Architecture Building Block (ABB) y un Solution Building Block (SBB)?",
+  "codigo": "",
+  "alternativas": [
+   "ABB: el plan de proyecto; SBB: el equipo que lo ejecuta",
+   "ABB: el diagrama de red; SBB: el documento que explica ese diagrama",
+   "ABB: capacidad de autenticación federada requerida; SBB: el producto o componente concreto de identidad que la implementa",
+   "ABB: el servidor adquirido a un proveedor para autenticar; SBB: el principio de seguridad que justifica su compra ante la dirección"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El ABB expresa qué se necesita; el SBB, con qué se realiza.",
+  "justificacion": "Los ABB capturan requisitos funcionales y de interoperabilidad independientes del producto; los SBB son implementables o adquiribles.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "building-blocks",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Ninguno describe un bloque de arquitectura o de solución.",
+   "1": "Son representaciones documentales, no capacidad y realización.",
+   "3": "Un producto adquirido es un SBB y un principio no es un building block de solución."
+  }
+ },
+ {
+  "id": "A01-012",
+  "area": "A01",
+  "subarea": "Enterprise Continuum",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "En el Architecture Continuum, ¿cuál es el orden desde lo más genérico a lo más específico?",
+  "codigo": "",
+  "alternativas": [
+   "Industry, Foundation, Organization-Specific y Common Systems",
+   "Organization-Specific, Industry, Common Systems y Foundation",
+   "Common Systems, Foundation, Industry y Organization-Specific",
+   "Foundation, Common Systems, Industry y Organization-Specific"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El continuo clasifica arquitecturas reutilizables según su grado de especialización.",
+  "justificacion": "TOGAF ordena: Foundation Architectures, Common Systems Architectures, Industry Architectures y Organization-Specific Architectures.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "continuum"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Mezcla los niveles: Foundation es el más genérico.",
+   "1": "Es el orden inverso al pedido.",
+   "2": "Common Systems se construye sobre Foundation, no la precede."
+  }
+ },
+ {
+  "id": "A01-013",
+  "area": "A01",
+  "subarea": "Architecture Repository",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un arquitecto necesita saber qué estándares tecnológicos vigentes deben cumplir los proyectos nuevos. ¿Dónde debe buscarlos en el Architecture Repository?",
+  "codigo": "",
+  "alternativas": [
+   "En la Architecture Landscape, que muestra lo desplegado en cada nivel",
+   "En el Governance Log",
+   "En la Standards Library (Standards Information Base)",
+   "En la Reference Library"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Ese componente registra los estándares que las arquitecturas deben cumplir.",
+  "justificacion": "Incluye estándares industriales, productos y servicios seleccionados y servicios compartidos de la organización.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "repository"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Muestra los bloques desplegados y las arquitecturas en distintos niveles, no el catálogo normativo.",
+   "1": "Registra la actividad de gobierno: decisiones, evaluaciones y dispensas.",
+   "3": "Contiene guías, plantillas y patrones reutilizables, que orientan sin ser necesariamente obligatorios."
+  }
+ },
+ {
+  "id": "A01-014",
+  "area": "A01",
+  "subarea": "Architecture Repository",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué componente del Architecture Repository conserva las actas, evaluaciones de cumplimiento y dispensas concedidas?",
+  "codigo": "",
+  "alternativas": [
+   "Architecture Metamodel",
+   "Governance Log",
+   "Reference Library",
+   "Architecture Capability"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Permite auditar qué se decidió, cuándo y bajo qué condiciones.",
+  "justificacion": "El registro de gobierno almacena la traza de la actividad de gobierno de arquitectura.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "repository",
+   "gobierno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Define los tipos de entidades y relaciones con que se describe la arquitectura.",
+   "2": "Reúne material reutilizable, no la historia de decisiones.",
+   "3": "Describe parámetros, estructuras y procesos que sustentan la función de arquitectura."
+  }
+ },
+ {
+  "id": "A01-015",
+  "area": "A01",
+  "subarea": "Architecture Repository",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Distintos equipos llaman «servicio» a cosas incompatibles y los modelos no pueden relacionarse. ¿Qué elemento del repositorio corrige la causa?",
+  "codigo": "",
+  "alternativas": [
+   "El Architecture Metamodel, que define los tipos de entidades y sus relaciones",
+   "El plan de migración, priorizando el equipo con más sistemas",
+   "El Governance Log, registrando las discrepancias encontradas",
+   "La Architecture Landscape, agregando más diagramas de cada equipo"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Un vocabulario formal permite comparar y enlazar modelos.",
+  "justificacion": "El metamodelo establece qué es cada concepto, sus atributos y relaciones admitidas.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "repository",
+   "metamodelo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "No tiene relación con la semántica de los modelos.",
+   "2": "Deja constancia, pero no define los conceptos.",
+   "3": "Más modelos con significados distintos aumentan la inconsistencia."
+  }
+ },
+ {
+  "id": "A01-016",
+  "area": "A01",
+  "subarea": "BDAT",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿A qué dominios corresponde la sigla BDAT?",
+  "codigo": "",
+  "alternativas": [
+   "Business, Data, Application y Technology",
+   "Business, Development, Architecture y Testing",
+   "Backup, Disaster, Availability y Tolerance",
+   "Behavior, Data, Actor y Trigger"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Son los cuatro dominios clásicos de la arquitectura empresarial en TOGAF.",
+  "justificacion": "Las Fases B, C y D del ADM desarrollan estos cuatro dominios.",
+  "fuente": "togaf",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "bdat"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Desarrollo y pruebas son actividades, no dominios de arquitectura.",
+   "2": "Son conceptos de continuidad.",
+   "3": "Recuerda conceptos de modelado, no los dominios BDAT."
+  }
+ },
+ {
+  "id": "A01-017",
+  "area": "A01",
+  "subarea": "BDAT",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se define qué entidad es dueña de la definición de «hogar», cómo se clasifica y quién puede usarla. ¿En qué dominio se ubica principalmente esta decisión?",
+  "codigo": "",
+  "alternativas": [
+   "Arquitectura física de red",
+   "Arquitectura de aplicaciones",
+   "Arquitectura de datos",
+   "Arquitectura de tecnología"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Trata entidades de información, su significado, gestión y uso.",
+  "justificacion": "La arquitectura de datos describe activos lógicos y físicos de datos y sus recursos de gestión.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "bdat",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Es un detalle de conectividad.",
+   "1": "Describe los sistemas y sus interacciones, que consumen la entidad.",
+   "3": "Trata la infraestructura que almacena y procesa, no el significado de la entidad."
+  }
+ },
+ {
+  "id": "A01-018",
+  "area": "A01",
+  "subarea": "AS-IS / TO-BE",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "El tiempo disponible es limitado y la línea base actual es enorme y mal documentada. ¿Qué enfoque es más razonable para describir el AS-IS?",
+  "codigo": "",
+  "alternativas": [
+   "Usar como línea base el folleto comercial del nuevo producto",
+   "Ignorar la situación actual y diseñar solo el estado objetivo",
+   "Describirlo con el detalle suficiente para analizar brechas y riesgos en el alcance del objetivo",
+   "Documentar exhaustivamente cada componente, interfaz y servidor actual antes de conversar sobre el objetivo"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La línea base es un medio para decidir el cambio, no un inventario total.",
+  "justificacion": "TOGAF sugiere ajustar la descripción de baseline a lo necesario para sustentar el análisis de brechas.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "as-is",
+   "to-be",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Eso describe una solución propuesta, no la realidad actual.",
+   "1": "Sin línea base no se conocen brechas, dependencias ni costo de migración.",
+   "3": "Retrasa las decisiones y gran parte del detalle no influirá en ellas."
+  }
+ },
+ {
+  "id": "A01-019",
+  "area": "A01",
+  "subarea": "Gap analysis",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Interprete la matriz. ¿Qué indica la fila «Validación manual»?",
+  "codigo": "BASE \\ OBJETIVO    | API Validación | Portal  | Eliminado\nValidación manual  |                |         |    X\nSitio web          |                |  Incluido |\nNuevo              |     X          |         |",
+  "alternativas": [
+   "Una capacidad nueva que debe desarrollarse o adquirirse",
+   "Un bloque de la línea base que no aparece en el objetivo: debe confirmarse si se elimina deliberadamente u omitió",
+   "Un componente que se conserva sin cambios en el objetivo",
+   "Un requisito no funcional incumplido por la plataforma actual"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La columna «Eliminado» obliga a justificar cada capacidad que desaparece.",
+  "justificacion": "En la técnica de gap analysis, lo que está en baseline y no en target es eliminado; si fue un olvido hay que reincorporarlo.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "gap",
+   "interpretacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Las nuevas aparecen en la fila «Nuevo», sin origen en la línea base.",
+   "2": "Lo conservado aparece en la intersección con su equivalente en el objetivo.",
+   "3": "La matriz compara bloques, no mide atributos de calidad."
+  }
+ },
+ {
+  "id": "A01-020",
+  "area": "A01",
+  "subarea": "Gap analysis",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es el objetivo del análisis de brechas?",
+  "codigo": "",
+  "alternativas": [
+   "Identificar diferencias entre línea base y objetivo para derivar el trabajo necesario",
+   "Ordenar a los proveedores según su participación de mercado",
+   "Demostrar que la arquitectura actual no tiene ningún elemento reutilizable",
+   "Calcular el presupuesto anual completo del área de tecnología"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "La brecha conecta el diagnóstico con el roadmap.",
+  "justificacion": "Cada brecha se traduce en construir, adquirir, modificar o retirar bloques.",
+  "fuente": "togaf",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "gap"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Es evaluación de mercado, no comparación de arquitecturas.",
+   "2": "Parte del resultado suele ser identificar lo que se conserva.",
+   "3": "El costo se estima después y solo para el cambio considerado."
+  }
+ },
+ {
+  "id": "A01-021",
+  "area": "A01",
+  "subarea": "Roadmaps",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué es una Transition Architecture?",
+  "codigo": "",
+  "alternativas": [
+   "Un estado intermedio coherente y operable entre la línea base y el objetivo, que entrega valor",
+   "El documento de traspaso entre desarrollo y operaciones que describe el sistema nuevo antes de habilitarlo",
+   "La arquitectura temporal de pruebas que se descarta antes de producción",
+   "La arquitectura de la red utilizada para mover los datos durante la carga"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Permite migrar por etapas sin perder capacidad de operación.",
+  "justificacion": "TOGAF la define como descripción formal de un estado significativo desde el punto de vista arquitectónico entre baseline y target.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "roadmap",
+   "transicion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Es un entregable operativo, no un estado de arquitectura.",
+   "2": "Un entorno de pruebas no representa un estado de la empresa.",
+   "3": "Describe solo un mecanismo de la migración."
+  }
+ },
+ {
+  "id": "A01-022",
+  "area": "A01",
+  "subarea": "Roadmaps",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un roadmap agenda para el trimestre 1 los tableros analíticos y para el trimestre 3 la creación del identificador único de unidades que esos tableros necesitan para cruzar fuentes. ¿Cuál es la corrección apropiada?",
+  "codigo": "",
+  "alternativas": [
+   "Eliminar el identificador del roadmap porque es trabajo sin usuarios finales",
+   "Mantener fechas y cruzar provisionalmente por nombre, sin advertir a los usuarios",
+   "Reordenar por dependencias: entregar primero el identificador, o reducir el primer tablero a fuentes que no lo requieran",
+   "Ejecutar ambos paquetes en paralelo duplicando al equipo, sin cambiar el plan"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Un roadmap debe respetar precedencias y mantener cada incremento útil.",
+  "justificacion": "La secuenciación de la Fase F considera dependencias, valor y riesgo.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "roadmap",
+   "dependencias",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Es un habilitador necesario para el valor comprometido.",
+   "1": "Produce resultados incorrectos y oculta el riesgo.",
+   "3": "La dependencia técnica no desaparece con más personas."
+  }
+ },
+ {
+  "id": "A01-023",
+  "area": "A01",
+  "subarea": "Capability planning",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué enunciado describe mejor una capacidad de negocio?",
+  "codigo": "",
+  "alternativas": [
+   "La secuencia detallada de tareas, responsables y plazos con que un equipo ejecuta cada solicitud que recibe en su bandeja",
+   "Lo que la organización es capaz de hacer, por ejemplo «gestionar muestras», con independencia de cómo se organice",
+   "El sistema informático utilizado para registrar las muestras",
+   "La gerencia responsable según el organigrama vigente"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La capacidad es estable frente a cambios de estructura o tecnología.",
+  "justificacion": "Se realiza mediante la combinación de personas, procesos, información y tecnología.",
+  "fuente": "togaf",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "capacidades"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Eso es un proceso.",
+   "2": "Es un recurso que apoya la capacidad.",
+   "3": "Es una unidad organizacional y puede cambiar sin que cambie la capacidad."
+  }
+ },
+ {
+  "id": "A01-024",
+  "area": "A01",
+  "subarea": "Principios",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué cuatro componentes propone TOGAF para redactar un principio de arquitectura?",
+  "codigo": "",
+  "alternativas": [
+   "Riesgo, Probabilidad, Impacto y Mitigación",
+   "Name, Statement, Rationale e Implications",
+   "Contexto, Contenedor, Componente y Código",
+   "Actor, Caso de uso, Flujo y Excepción"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El formato obliga a explicar por qué existe el principio y qué cuesta cumplirlo.",
+  "justificacion": "La plantilla estándar de principios usa nombre, enunciado, fundamento e implicancias.",
+  "fuente": "togaf",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "principios"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Corresponde a un registro de riesgos.",
+   "2": "Son niveles del modelo C4.",
+   "3": "Corresponde a especificación de casos de uso."
+  }
+ },
+ {
+  "id": "A01-025",
+  "area": "A01",
+  "subarea": "Principios",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cuál enunciado funciona mejor como principio de arquitectura y no como decisión de solución?",
+  "codigo": "",
+  "alternativas": [
+   "El proyecto de censos usará RabbitMQ, instalado en el servidor 3, para su cola de ingreso de respuestas",
+   "Los sistemas deben ser buenos, modernos y fáciles de usar",
+   "La próxima versión del portal se publicará el primer viernes de marzo",
+   "Los datos se capturan una vez en su fuente autoritativa y se comparten para otros usos"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Es duradero, transversal y orienta muchas decisiones.",
+  "justificacion": "Un principio expresa una regla general con fundamento e implicancias; la elección de producto es una decisión particular.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "principios",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Es una decisión específica y de corta vida.",
+   "1": "No es verificable ni resuelve disyuntivas.",
+   "2": "Es un hito de planificación."
+  }
+ },
+ {
+  "id": "A01-026",
+  "area": "A01",
+  "subarea": "Principios",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "El principio «reutilizar antes que comprar o construir» choca con un requisito legal que el componente reutilizable no cumple y cuya adecuación costaría más que reemplazarlo. ¿Qué corresponde?",
+  "codigo": "",
+  "alternativas": [
+   "Eliminar el principio de reutilización porque tuvo una excepción",
+   "Aplicar el requisito legal y tramitar una excepción justificada y registrada al principio",
+   "Construir la alternativa sin informar, para no retrasar el proyecto",
+   "Reutilizar el componente y dejar el incumplimiento para una versión futura sin registrarlo"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Los principios guían, pero no autorizan incumplir obligaciones; la desviación debe ser visible.",
+  "justificacion": "El gobierno de arquitectura gestiona dispensas con fundamento, condiciones y revisión.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "principios",
+   "conflicto",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Una excepción justificada no invalida la regla general.",
+   "2": "Elude el gobierno y destruye la trazabilidad.",
+   "3": "Expone a la institución a un incumplimiento no gestionado."
+  }
+ },
+ {
+  "id": "A01-027",
+  "area": "A01",
+  "subarea": "Arquitectura de referencia",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es la utilidad principal de una arquitectura de referencia institucional para integraciones?",
+  "codigo": "",
+  "alternativas": [
+   "Describir el inventario exacto de servidores actualmente en producción",
+   "Ofrecer patrones, componentes y restricciones reutilizables que cada proyecto especializa",
+   "Reemplazar el diseño de cada solución, que se copia sin modificaciones",
+   "Registrar el avance y el gasto de los proyectos en ejecución"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Acelera el diseño y mejora la consistencia sin reemplazar el análisis del caso.",
+  "justificacion": "Es un activo de la Reference Library que se particulariza en arquitecturas de solución.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "referencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Eso es parte del panorama desplegado, no una referencia.",
+   "2": "Cada solución tiene requisitos propios que pueden exigir adaptaciones.",
+   "3": "Es seguimiento de cartera."
+  }
+ },
+ {
+  "id": "A01-028",
+  "area": "A01",
+  "subarea": "Architecture Board",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es una responsabilidad propia de un Architecture Board?",
+  "codigo": "",
+  "alternativas": [
+   "Velar por el cumplimiento de la arquitectura, resolver conflictos y autorizar dispensas",
+   "Administrar diariamente los respaldos y parches de los servidores",
+   "Aprobar las vacaciones y evaluar el desempeño de los desarrolladores",
+   "Escribir el código de los componentes críticos de cada proyecto"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Es el órgano de decisión y supervisión del gobierno de arquitectura.",
+  "justificacion": "TOGAF le asigna consistencia entre arquitecturas, reutilización, cumplimiento, escalamiento y excepciones.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "architecture-board",
+   "gobierno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Es operación de infraestructura.",
+   "2": "Es gestión de personas, ajena a su mandato.",
+   "3": "La construcción corresponde a los equipos de desarrollo."
+  }
+ },
+ {
+  "id": "A01-029",
+  "area": "A01",
+  "subarea": "Architecture Board",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "El comité de arquitectura revisa hasta el más pequeño cambio y acumula seis semanas de espera; los equipos comenzaron a saltárselo. ¿Cuál es la mejor corrección?",
+  "codigo": "",
+  "alternativas": [
+   "Exigir que todo cambio, además de la revisión del comité, cuente con la firma de la jefatura superior antes de desplegarse",
+   "Disolver el comité y dejar que cada equipo decida cualquier asunto",
+   "Mantener el proceso y sancionar a quienes no asistan",
+   "Graduar la revisión por riesgo: criterios y estándares preaprobados para lo rutinario, comité para lo significativo"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El gobierno efectivo es proporcional y facilita cumplir.",
+  "justificacion": "Delegar decisiones de bajo riesgo dentro de límites explícitos mantiene control sin cuello de botella.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "architecture-board",
+   "resolución-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Alarga la cola y aumenta los incentivos a eludirla.",
+   "1": "Se pierde coherencia en decisiones transversales.",
+   "2": "No corrige la causa de la espera."
+  }
+ },
+ {
+  "id": "A01-030",
+  "area": "A01",
+  "subarea": "Cumplimiento",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Una implementación contiene todo lo que pide la especificación de arquitectura, implementado según ella, y además agrega funciones que no se ajustan a la especificación. Según los niveles de TOGAF, ¿cómo se clasifica?",
+  "codigo": "",
+  "alternativas": [
+   "Conformant",
+   "Fully Conformant",
+   "Compliant",
+   "Irrelevant"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Cubre toda la especificación, pero tiene extras fuera de correspondencia.",
+  "justificacion": "Conformant: todas las características especificadas están implementadas según la especificación, con otras adicionales no conformes a ella; Fully Conformant exige correspondencia total.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "cumplimiento",
+   "niveles"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Exige correspondencia completa, sin funciones adicionales fuera de la especificación.",
+   "2": "Compliant admite características especificadas sin implementar, pero todo lo implementado está cubierto y es conforme.",
+   "3": "Se usa cuando no hay características en común con la especificación."
+  }
+ },
+ {
+  "id": "A01-031",
+  "area": "A01",
+  "subarea": "Cumplimiento",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un proyecto no puede cumplir a tiempo un estándar de autenticación. ¿Qué debe incluir una dispensa bien gestionada?",
+  "codigo": "",
+  "alternativas": [
+   "La eliminación del estándar para todos los proyectos",
+   "Solo el nombre del proyecto y la firma de su jefatura, sin fijar plazo para no presionar al equipo",
+   "Fundamento, alcance, controles compensatorios, responsable y fecha de expiración",
+   "Un acuerdo verbal registrado por el equipo cuando termine"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La excepción queda acotada y con camino de regularización.",
+  "justificacion": "Una dispensa temporal evita que la desviación se vuelva permanente e invisible.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "cumplimiento",
+   "dispensa"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Una dificultad puntual no justifica retirar el estándar.",
+   "1": "Sin plazo ni controles la excepción se perpetúa.",
+   "3": "No deja evidencia ni condiciones verificables."
+  }
+ },
+ {
+  "id": "A01-032",
+  "area": "A01",
+  "subarea": "Cumplimiento",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Para qué sirve un Architecture Contract?",
+  "codigo": "",
+  "alternativas": [
+   "Acordar entre arquitectura y quienes implementan los entregables, calidad y condiciones de conformidad",
+   "Fijar las remuneraciones del equipo de arquitectura",
+   "Reemplazar las bases de licitación y el contrato legal con el proveedor",
+   "Documentar el modelo físico de la base de datos"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Hace exigible y verificable la arquitectura durante la ejecución.",
+  "justificacion": "Son acuerdos conjuntos usados en la gobernanza de la implementación.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "contrato"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "No regula condiciones laborales.",
+   "2": "Puede apoyarlos, pero no sustituye el instrumento jurídico.",
+   "3": "Es un artefacto de diseño."
+  }
+ },
+ {
+  "id": "A01-033",
+  "area": "A01",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "En ArchiMate 3.2, ¿a qué capa pertenecen normalmente Node, Device y System Software?",
+  "codigo": "",
+  "alternativas": [
+   "Business",
+   "Technology",
+   "Application",
+   "Implementation and Migration"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La capa tecnológica describe la plataforma sobre la que se ejecutan y alojan las aplicaciones.",
+  "justificacion": "Node, Device y System Software son elementos de estructura activa tecnológica.",
+  "fuente": "archimate",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "archimate",
+   "capas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Contiene actores, roles, procesos y objetos de negocio.",
+   "2": "Contiene componentes, servicios de aplicación y objetos de datos.",
+   "3": "Contiene paquetes de trabajo, entregables, plateaus y brechas."
+  }
+ },
+ {
+  "id": "A01-034",
+  "area": "A01",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un Application Component ofrece funcionalidad que un Business Process utiliza. En ArchiMate, ¿qué relación expresa mejor ese apoyo, normalmente a través de un Application Service?",
+  "codigo": "",
+  "alternativas": [
+   "Specialization, desde el componente de aplicación hacia el proceso de negocio",
+   "Composition, desde el proceso hacia el componente",
+   "Serving, orientada desde quien presta hacia quien es servido",
+   "Access, desde el proceso hacia el componente"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La dirección va del proveedor del servicio al consumidor.",
+  "justificacion": "Serving modela que un elemento presta su funcionalidad a otro.",
+  "fuente": "archimate",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "archimate",
+   "relaciones"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Specialization relaciona un tipo específico con uno general.",
+   "1": "Composition indica que un elemento forma parte de otro.",
+   "3": "Access vincula comportamiento o estructura activa con elementos pasivos, como datos."
+  }
+ },
+ {
+  "id": "A01-035",
+  "area": "A01",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "«La ley exige publicar en plazos definidos» influye en la organización y motiva objetivos. ¿Con qué elemento de motivación de ArchiMate se representa mejor esa condición externa?",
+  "codigo": "",
+  "alternativas": [
+   "Plateau",
+   "Deliverable",
+   "Business Object",
+   "Driver"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Un driver es una condición que mueve a la organización a definir objetivos y cambios.",
+  "justificacion": "Goal expresa el resultado deseado y Requirement la necesidad que debe cumplirse.",
+  "fuente": "archimate",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "archimate",
+   "motivacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Representa un estado relativamente estable de la arquitectura.",
+   "1": "Es un resultado definido de un paquete de trabajo.",
+   "2": "Es un concepto de información usado en el dominio de negocio."
+  }
+ },
+ {
+  "id": "A01-036",
+  "area": "A01",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Se desea mostrar tres estados sucesivos de la arquitectura y lo que falta entre ellos. ¿Qué elementos de ArchiMate son los adecuados?",
+  "codigo": "",
+  "alternativas": [
+   "Event y Process",
+   "Node y Path",
+   "Plateau y Gap",
+   "Actor y Role"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Plateau representa estados estables y Gap la diferencia entre dos de ellos.",
+  "justificacion": "Ambos pertenecen a Implementation and Migration y se relacionan con Work Package y Deliverable.",
+  "fuente": "archimate",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "archimate",
+   "migracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Describen comportamiento en operación.",
+   "1": "Describen plataforma y conectividad tecnológica.",
+   "3": "Describen quién actúa, no estados de la arquitectura."
+  }
+ },
+ {
+  "id": "A01-037",
+  "area": "A01",
+  "subarea": "ADR",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué debe registrar esencialmente un Architecture Decision Record (ADR)?",
+  "codigo": "",
+  "alternativas": [
+   "Todas las líneas de código modificadas por el equipo durante la semana, con su autor y fecha",
+   "El contexto, la decisión tomada, las alternativas relevantes y sus consecuencias",
+   "La lista de tareas pendientes y horas de cada integrante",
+   "El manual de usuario del sistema resultante"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Permite entender después por qué se decidió así.",
+  "justificacion": "Un ADR es un registro breve y versionado de una decisión significativa y sus compromisos.",
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "adr"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Eso lo registra el control de versiones.",
+   "2": "Es gestión de proyecto.",
+   "3": "Explica cómo usar, no por qué se decidió."
+  }
+ },
+ {
+  "id": "A01-038",
+  "area": "A01",
+  "subarea": "ADR",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Una decisión aceptada en ADR-007 queda superada por nuevos volúmenes de datos. ¿Qué práctica conserva mejor la trazabilidad?",
+  "codigo": "",
+  "alternativas": [
+   "Borrar ADR-007 para evitar confusiones",
+   "Comunicar el cambio en una reunión sin modificar el repositorio",
+   "Editar ADR-007 para que parezca que siempre se eligió la opción nueva",
+   "Crear un ADR nuevo que la sustituya y marcar ADR-007 como reemplazado, con enlace entre ambos"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La historia de decisiones se conserva.",
+  "justificacion": "Los ADR aceptados se tratan como registro histórico: se superan, no se reescriben.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "adr",
+   "resolución-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Desaparece la evidencia de por qué el sistema quedó como está.",
+   "1": "La decisión queda sin registro consultable.",
+   "2": "Se pierde el contexto que explicaba la decisión original."
+  }
+ },
+ {
+  "id": "A01-039",
+  "area": "A01",
+  "subarea": "ADR",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Analice el ADR. ¿Cuál es su principal defecto?",
+  "codigo": "ADR-012  Estado: Aceptada\nContexto: las cargas nocturnas tardan demasiado.\nDecisión: usaremos una base NoSQL.",
+  "alternativas": [
+   "No puede tener estado «Aceptada» hasta que el sistema se retire",
+   "No debe registrar el contexto, solo la decisión",
+   "Debería reemplazar el texto por un diagrama de clases",
+   "No expone alternativas evaluadas ni consecuencias, por lo que la decisión no puede revisarse críticamente"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Sin compromisos explícitos el registro es solo un anuncio.",
+  "justificacion": "Un ADR útil muestra por qué se descartaron otras opciones y qué costos se aceptan.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "adr",
+   "interpretacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "El estado refleja la vigencia de la decisión, no la vida del sistema.",
+   "1": "El contexto es parte esencial del registro.",
+   "2": "Un diagrama de clases no justifica una decisión."
+  }
+ },
+ {
+  "id": "A01-040",
+  "area": "A01",
+  "subarea": "Trazabilidad",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué cadena ofrece la mejor trazabilidad arquitectónica?",
+  "codigo": "",
+  "alternativas": [
+   "Producto adquirido → proveedor → orden de compra → factura → número de inventario del activo",
+   "Driver → objetivo → requisito → componente → paquete de trabajo → evidencia de prueba",
+   "Commit → rama → etiqueta → servidor",
+   "Diagrama → color → leyenda → autor"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Permite justificar cada componente y evaluar el impacto de un cambio.",
+  "justificacion": "La trazabilidad enlaza la motivación con la realización y su verificación en ambos sentidos.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "trazabilidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Es trazabilidad administrativa de compra.",
+   "2": "Sigue el código, pero no la razón de negocio.",
+   "3": "Describe la notación, no la relación entre necesidades y soluciones."
+  }
+ },
+ {
+  "id": "A01-041",
+  "area": "A01",
+  "subarea": "Trazabilidad",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Según la matriz, ¿qué hallazgo debe revisarse primero?",
+  "codigo": "      C1  C2  C3\nR1    X   X\nR2    X\nR3",
+  "alternativas": [
+   "R3 no está cubierto y el componente C3 no responde a ningún requisito",
+   "No hay hallazgos porque cada requisito tiene una fila",
+   "C1 cubre dos requisitos, por lo que debe dividirse obligatoriamente",
+   "R1 está cubierto por dos componentes, lo que siempre es un error"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Hay a la vez una necesidad sin solución y una solución sin necesidad conocida.",
+  "justificacion": "La lectura por filas detecta requisitos huérfanos y por columnas, componentes sin justificación.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "trazabilidad",
+   "matriz",
+   "interpretacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Tener fila no significa estar cubierto.",
+   "2": "Un componente puede atender varios requisitos cohesionados.",
+   "3": "La cobertura compartida puede ser legítima."
+  }
+ },
+ {
+  "id": "A01-042",
+  "area": "A01",
+  "subarea": "Deuda técnica",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué es la deuda técnica?",
+  "codigo": "",
+  "alternativas": [
+   "El costo futuro generado por elecciones de diseño o implementación que facilitan hoy y dificultan cambios después",
+   "El monto pendiente de pago por licencias de software",
+   "Todo sistema escrito en un lenguaje antiguo",
+   "Cualquier defecto visible para el usuario en producción que todavía no tenga una corrección programada en el calendario"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Como una deuda, acumula intereses en mantenimiento y riesgo.",
+  "justificacion": "Puede ser deliberada o inadvertida; lo relevante es hacerla visible y gestionarla.",
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "deuda-tecnica"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Es una obligación financiera, no deuda técnica.",
+   "2": "La antigüedad por sí sola no implica deuda significativa.",
+   "3": "Un defecto puede existir sin decisión de diseño que lo origine."
+  }
+ },
+ {
+  "id": "A01-043",
+  "area": "A01",
+  "subarea": "Deuda técnica",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Hay recursos para remediar una sola deuda. ¿Cuál conviene priorizar?",
+  "codigo": "",
+  "alternativas": [
+   "La deuda más sencilla, sin considerar su efecto",
+   "Un componente sin soporte y expuesto, que se modifica con frecuencia y soporta un proceso crítico",
+   "Un reporte retirado del uso con código poco elegante",
+   "El módulo más antiguo, aunque sea estable, aislado y no cambie"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Combina alto riesgo y alto «interés» pagado.",
+  "justificacion": "La priorización considera impacto, probabilidad, frecuencia de cambio y costo de remediación.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "deuda-tecnica",
+   "priorizacion",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "La facilidad puede ordenar empates, no sustituir el análisis de riesgo.",
+   "2": "Su remediación casi no aporta; convendría eliminarlo.",
+   "3": "Antigüedad sin riesgo ni cambios tiene bajo interés."
+  }
+ },
+ {
+  "id": "A01-044",
+  "area": "A01",
+  "subarea": "Legacy",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un sistema crítico y monolítico debe modernizarse sin detener su operación. ¿Qué estrategia reduce más el riesgo?",
+  "codigo": "",
+  "alternativas": [
+   "Big bang: reescribir todo y sustituirlo en una sola noche",
+   "Strangler Fig: desviar funciones gradualmente a componentes nuevos detrás de una fachada",
+   "Congelar el sistema actual durante dos años, sin admitir cambios, mientras se reescribe por completo",
+   "Mover el monolito a un contenedor y declararlo modernizado"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Cada incremento es verificable y reversible.",
+  "justificacion": "El patrón permite coexistencia y retiro progresivo del sistema anterior.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "modernizacion",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Concentra el riesgo y retrasa la retroalimentación.",
+   "2": "La operación seguirá exigiendo cambios.",
+   "3": "Cambia el empaquetado, no los problemas de estructura."
+  }
+ },
+ {
+  "id": "A01-045",
+  "area": "A01",
+  "subarea": "Stakeholders",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En una matriz poder/interés, ¿cómo conviene tratar a un interesado con alto poder y alto interés?",
+  "codigo": "",
+  "alternativas": [
+   "Excluirlo hasta la entrega para evitar cambios",
+   "Gestionarlo de cerca, involucrándolo en decisiones y validaciones",
+   "Solo monitorearlo con un boletín ocasional",
+   "Entregarle únicamente diagramas técnicos de despliegue"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Puede determinar el éxito de la iniciativa y quiere participar.",
+  "justificacion": "La gestión de interesados de TOGAF usa esta clasificación para definir comunicación y compromiso.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "interesados"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Aumenta el riesgo de rechazo tardío.",
+   "2": "Corresponde a bajo poder y bajo interés.",
+   "3": "Los puntos de vista deben responder a sus inquietudes."
+  }
+ },
+ {
+  "id": "A01-046",
+  "area": "A01",
+  "subarea": "Viewpoints",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es la relación correcta entre view y viewpoint?",
+  "codigo": "",
+  "alternativas": [
+   "La view define la notación y los colores permitidos, y el viewpoint es la imagen exportada que se entrega a los interesados",
+   "Ambos nombran el mismo diagrama en distintos idiomas",
+   "El viewpoint define la convención y la inquietud que se atiende; la view es su aplicación a una arquitectura concreta",
+   "Viewpoint es la opinión personal del arquitecto sobre el proyecto"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El viewpoint es la plantilla y la view el contenido.",
+  "justificacion": "La distinción proviene de la práctica recogida en ISO/IEC/IEEE 42010 y usada por TOGAF.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "vistas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Invierte los conceptos.",
+   "1": "Son conceptos diferentes.",
+   "3": "No es un juicio personal."
+  }
+ },
+ {
+  "id": "A01-047",
+  "area": "A01",
+  "subarea": "Riesgos",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En la gestión de riesgos de una transformación, ¿qué es el riesgo residual?",
+  "codigo": "",
+  "alternativas": [
+   "El que permanece después de aplicar las acciones de mitigación",
+   "El que se transfiere por completo y deja de existir",
+   "El que existía antes de cualquier acción",
+   "El que solo afecta a sistemas retirados"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Debe ser aceptado explícitamente por quien tiene autoridad.",
+  "justificacion": "TOGAF distingue el nivel de riesgo inicial y el residual.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "riesgo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Transferir no elimina necesariamente la responsabilidad ni el riesgo.",
+   "2": "Ese es el riesgo inicial.",
+   "3": "No depende del retiro de sistemas."
+  }
+ },
+ {
+  "id": "A01-048",
+  "area": "A01",
+  "subarea": "Alineamiento estratégico",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Dos proyectos compiten: uno usa tecnología muy atractiva sin vínculo claro con objetivos; otro habilita una capacidad crítica con brecha reconocida. ¿Qué argumento arquitectónico es más sólido?",
+  "codigo": "",
+  "alternativas": [
+   "Priorizar el que tenga más páginas de documentación",
+   "Priorizar el primero para que la institución sea vista como innovadora y atraiga mayor presupuesto",
+   "Priorizar el segundo, mostrando la traza objetivo → capacidad → brecha, con costo y riesgo",
+   "Ejecutar ambos sin priorizar, para no generar conflictos"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La arquitectura sustenta la inversión en resultados.",
+  "justificacion": "La planificación basada en capacidades prioriza incrementos que cierran brechas estratégicas.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "caso",
+   "priorizacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "El volumen documental no mide valor.",
+   "1": "La novedad no demuestra contribución a objetivos.",
+   "3": "Ignora restricciones de recursos."
+  }
+ },
+ {
+  "id": "A01-049",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Cuáles son actividades o productos propios de las fases B, C o D del ADM? Seleccione todas las correctas.",
+  "codigo": "",
+  "alternativas": [
+   "Ejecutar las revisiones de cumplimiento de la implementación",
+   "Realizar el gap analysis entre baseline y target",
+   "Describir la arquitectura target del dominio",
+   "Aprobar el Implementation and Migration Plan definitivo",
+   "Describir la arquitectura baseline del dominio"
+  ],
+  "correctas": [
+   1,
+   2,
+   4
+  ],
+  "explicacion": "Las tres fases de dominio siguen un patrón común.",
+  "justificacion": "Cada dominio elabora baseline, target, brechas y componentes candidatos del roadmap.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "adm",
+   "fases"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Pertenecen a la Fase G.",
+   "3": "El plan se finaliza en la Fase F."
+  }
+ },
+ {
+  "id": "A01-050",
+  "area": "A01",
+  "subarea": "Principios",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "multiple",
+  "enunciado": "¿Qué criterios de calidad deben cumplir los principios de arquitectura según TOGAF? Seleccione todos.",
+  "codigo": "",
+  "alternativas": [
+   "Ser comprensibles para quienes deben aplicarlos",
+   "Cambiar con cada proyecto para adaptarse a su equipo",
+   "Ser consistentes entre sí",
+   "Ser estables, con un proceso definido para modificarlos",
+   "Nombrar el producto y la versión que cada proyecto debe comprar"
+  ],
+  "correctas": [
+   0,
+   2,
+   3
+  ],
+  "explicacion": "Un buen conjunto de principios permite decidir de forma coherente.",
+  "justificacion": "TOGAF lista comprensibles, robustos, completos, consistentes y estables.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "principios",
+   "calidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Contradice la estabilidad.",
+   "4": "Ata el principio a decisiones volátiles."
+  }
+ },
+ {
+  "id": "A01-051",
+  "area": "A01",
+  "subarea": "Gobierno",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué elementos contribuyen a un gobierno de arquitectura efectivo? Seleccione todos.",
+  "codigo": "",
+  "alternativas": [
+   "Revisiones de cumplimiento proporcionales al riesgo",
+   "Prohibir cualquier cambio a la arquitectura aprobada",
+   "Proceso de excepciones con registro y vencimiento",
+   "Mantener las decisiones solo en la memoria de la persona más experta",
+   "Roles y derechos de decisión explícitos"
+  ],
+  "correctas": [
+   0,
+   2,
+   4
+  ],
+  "explicacion": "Gobernar es decidir, verificar y gestionar desviaciones de forma transparente.",
+  "justificacion": "Responsabilidad, transparencia y disciplina son características del gobierno según TOGAF.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "gobierno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "La arquitectura debe evolucionar mediante gestión de cambios.",
+   "3": "Genera dependencia e impide auditar."
+  }
+ },
+ {
+  "id": "A01-052",
+  "area": "A01",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Cuáles de estos son elementos de la capa de aplicación en ArchiMate? Seleccione todos.",
+  "codigo": "",
+  "alternativas": [
+   "Data Object",
+   "Device",
+   "Application Service",
+   "Application Component",
+   "Business Role",
+   "Work Package"
+  ],
+  "correctas": [
+   0,
+   2,
+   3
+  ],
+  "explicacion": "La capa de aplicación incluye estructura, comportamiento y datos de aplicación.",
+  "justificacion": "Los tres elementos pertenecen a Application Layer.",
+  "fuente": "archimate",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "archimate",
+   "capas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Es de la capa tecnológica.",
+   "4": "Es de la capa de negocio.",
+   "5": "Es de Implementation and Migration."
+  }
+ },
+ {
+  "id": "A01-053",
+  "area": "A01",
+  "subarea": "Deuda técnica",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué prácticas permiten gestionar la deuda técnica? Seleccione todas.",
+  "codigo": "",
+  "alternativas": [
+   "Relacionar la deuda deliberada con un ADR que explique el compromiso",
+   "Registrarla con impacto, responsable y condición de revisión",
+   "Ocultarla en los informes hasta que cause un incidente",
+   "Reservar capacidad periódica para remediarla",
+   "Exigir deuda cero antes de cualquier entrega"
+  ],
+  "correctas": [
+   0,
+   1,
+   3
+  ],
+  "explicacion": "Lo visible y priorizado se puede gestionar.",
+  "justificacion": "La gestión combina inventario, priorización y capacidad asignada.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "deuda-tecnica"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "2": "Elimina la posibilidad de prevenir.",
+   "4": "Es irreal e impide decidir compromisos razonables."
+  }
+ },
+ {
+  "id": "A01-054",
+  "area": "A01",
+  "subarea": "Roadmaps",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué información debe considerar un roadmap de arquitectura bien sustentado? Seleccione todas.",
+  "codigo": "",
+  "alternativas": [
+   "El color preferido de cada gerencia en los diagramas",
+   "Dependencias entre paquetes de trabajo",
+   "Riesgos y capacidad disponible para ejecutar",
+   "Solo la fecha de publicación comercial de cada producto",
+   "Valor de negocio entregado en cada incremento"
+  ],
+  "correctas": [
+   1,
+   2,
+   4
+  ],
+  "explicacion": "El orden de ejecución equilibra valor, factibilidad y riesgo.",
+  "justificacion": "Las Fases E y F evalúan dependencias, valor, costo, riesgo y preparación.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "roadmap"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "No afecta la secuencia.",
+   "3": "Es un dato posible, pero por sí solo no define un roadmap institucional."
+  }
+ },
+ {
+  "id": "A01-055",
+  "area": "A01",
+  "subarea": "Requisitos",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "Cambia un requisito de retención de datos a mitad del ciclo ADM. ¿Qué acciones son apropiadas? Seleccione todas.",
+  "codigo": "",
+  "alternativas": [
+   "Ignorarlo hasta el siguiente ciclo anual sin evaluar obligatoriedad",
+   "Reiniciar todo el programa descartando el trabajo previo",
+   "Revisar el roadmap si cambian paquetes o dependencias",
+   "Registrar el cambio y su aprobación en Requirements Management",
+   "Evaluar el impacto en los dominios y componentes trazados"
+  ],
+  "correctas": [
+   2,
+   3,
+   4
+  ],
+  "explicacion": "La trazabilidad permite acotar el impacto del cambio.",
+  "justificacion": "Requirements Management distribuye el cambio a las fases afectadas.",
+  "fuente": "togaf",
+  "segundos": 150,
+  "puntaje": 2,
+  "etiquetas": [
+   "requisitos",
+   "trazabilidad",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Puede implicar incumplimiento.",
+   "1": "Solo corresponde si el análisis de impacto lo justifica."
+  }
+ },
+ {
+  "id": "A01-056",
+  "area": "A01",
+  "subarea": "Arquitectura de referencia",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué puede contener razonablemente una arquitectura de referencia? Seleccione todas.",
+  "codigo": "",
+  "alternativas": [
+   "El registro diario de incidentes de cada sistema",
+   "Patrones de integración recomendados y condiciones de uso",
+   "Building blocks reutilizables y sus interfaces",
+   "Atributos de calidad y controles mínimos",
+   "Las contraseñas de administración de producción"
+  ],
+  "correctas": [
+   1,
+   2,
+   3
+  ],
+  "explicacion": "Proporciona una base común que se especializa.",
+  "justificacion": "Es un activo reutilizable de la Reference Library.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "referencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Es información operativa.",
+   "4": "Los secretos nunca forman parte de un activo de referencia."
+  }
+ },
+ {
+  "id": "A01-057",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "El ADM de TOGAF obliga a ejecutar las fases una sola vez y en orden estrictamente lineal.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El ADM es iterativo y adaptable.",
+  "justificacion": "Se permiten iteraciones entre fases, dentro de una fase y de ciclos completos.",
+  "fuente": "togaf",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "adm"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Falso)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica que el ADM es iterativo y que puede adaptarse el orden y alcance",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A01-058",
+  "area": "A01",
+  "subarea": "BDAT",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "La arquitectura empresarial se limita a la infraestructura tecnológica y a los servidores.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Abarca negocio, datos, aplicaciones y tecnología.",
+  "justificacion": "La tecnología es solo uno de los dominios y debe justificarse desde el negocio.",
+  "fuente": "togaf",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "bdat"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Falso)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Menciona los demás dominios y su relación con el negocio",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A01-059",
+  "area": "A01",
+  "subarea": "Principios",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Un principio de arquitectura debe explicitar sus implicancias, incluidas las obligaciones o costos que impone.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Sin implicancias el principio parece gratuito y no se aplica.",
+  "justificacion": "Implications es un componente de la plantilla de principios de TOGAF.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "principios"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Verdadero)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Explica por qué las implicancias permiten evaluar y cumplir el principio",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A01-060",
+  "area": "A01",
+  "subarea": "ADR",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Solo deben documentarse en ADR las decisiones que resultaron exitosas.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Los ADR registran decisiones cuando se toman, con sus riesgos, no a posteriori según resultado.",
+  "justificacion": "Las decisiones rechazadas o reemplazadas también aportan contexto.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "adr"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Falso)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Argumenta el valor de registrar decisiones reemplazadas o rechazadas",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A01-061",
+  "area": "A01",
+  "subarea": "Building Blocks",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Un Architecture Building Block debe identificar obligatoriamente una marca y versión de producto.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El ABB describe capacidad e interfaces sin comprometer producto.",
+  "justificacion": "La concreción en productos corresponde a los Solution Building Blocks.",
+  "fuente": "togaf",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "building-blocks"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Falso)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Distingue ABB de SBB con un ejemplo",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A01-062",
+  "area": "A01",
+  "subarea": "Cumplimiento",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "vf",
+  "enunciado": "En los niveles de TOGAF, una implementación «Compliant» puede no haber implementado algunas características especificadas, siempre que lo implementado esté cubierto por la especificación y sea conforme con ella.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Compliant es parcial pero sin desviaciones en lo construido.",
+  "justificacion": "Se diferencia de Conformant, que implementa todo lo especificado y puede añadir extras no conformes.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "cumplimiento"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Verdadero)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Diferencia Compliant de Conformant",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A01-063",
+  "area": "A01",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "En ArchiMate, la relación Realization puede indicar que un Application Component o su comportamiento hace efectivo un servicio más abstracto.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Realization une lo concreto con lo abstracto.",
+  "justificacion": "La relación expresa que un elemento desempeña un papel crítico en la creación o materialización de otro.",
+  "fuente": "archimate",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "archimate",
+   "relaciones"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Verdadero)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Da un ejemplo de elemento concreto que realiza uno abstracto",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A01-064",
+  "area": "A01",
+  "subarea": "Deuda técnica",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "Toda deuda técnica es producto de negligencia y nunca puede ser una decisión razonable.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "A veces se asume conscientemente para cumplir un plazo crítico.",
+  "justificacion": "Es aceptable si se registra, acota y planifica su pago.",
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "deuda-tecnica"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Falso)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Describe una condición para asumirla responsablemente",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A01-065",
+  "area": "A01",
+  "subarea": "Gap analysis",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Caso hipotético: una institución recibe encuestas en planillas por correo y las consolida manualmente. Quiere captura web con validación en línea. Describa AS-IS, TO-BE, tres brechas y la primera transición.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa la capacidad de conectar estado actual, objetivo y camino incremental.",
+  "justificacion": "El gap analysis identifica bloques nuevos, modificados y retirados y alimenta el roadmap.",
+  "fuente": "togaf",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "gap",
+   "caso",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "AS-IS: planillas por correo, consolidación manual, sin control de versiones ni validación temprana. TO-BE: captura web autenticada, reglas de validación centralizadas, almacenamiento único y trazabilidad. Brechas: canal de captura, motor de reglas, repositorio e identidad. Transición 1: formulario web para una encuesta acotada con validaciones básicas y carga automática, manteniendo el correo como contingencia; se mide tasa de errores y tiempo de consolidación antes de ampliar.",
+  "rubrica": [
+   {
+    "criterio": "Describe AS-IS y TO-BE de forma coherente",
+    "puntos": 2
+   },
+   {
+    "criterio": "Identifica al menos tres brechas accionables",
+    "puntos": 2
+   },
+   {
+    "criterio": "Propone una transición operable con medida de éxito y contingencia",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A01-066",
+  "area": "A01",
+  "subarea": "ADR",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Redacte un ADR breve para decidir entre integrar dos sistemas mediante API síncrona o mensajería asíncrona. Declare supuestos.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "La calidad está en el contexto y los compromisos, no en elegir una opción universal.",
+  "justificacion": "Un ADR incluye estado, contexto, alternativas, decisión y consecuencias.",
+  "fuente": "mslearn",
+  "segundos": 360,
+  "puntaje": 5,
+  "etiquetas": [
+   "adr",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Estado: propuesta. Contexto (supuesto): el destino tiene ventanas de indisponibilidad y el usuario no requiere respuesta inmediata. Alternativas: REST síncrono (simple, acopla disponibilidad) o cola (desacopla, exige idempotencia y monitoreo). Decisión: mensajería. Consecuencias: consistencia eventual, manejo de duplicados y dead-letter queue, más operación. Revisar si se exige confirmación en línea.",
+  "rubrica": [
+   {
+    "criterio": "Declara contexto y supuestos verificables",
+    "puntos": 1
+   },
+   {
+    "criterio": "Compara ambas alternativas con ventajas y costos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Enuncia decisión coherente y consecuencias, incluida la negativa",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A01-067",
+  "area": "A01",
+  "subarea": "Principios",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "abierta",
+  "enunciado": "Redacte un principio de arquitectura sobre reutilización de datos usando nombre, enunciado, fundamento e implicancias.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Un principio útil es general, justificado y exigible.",
+  "justificacion": "Sigue la plantilla de principios de TOGAF.",
+  "fuente": "togaf",
+  "segundos": 240,
+  "puntaje": 5,
+  "etiquetas": [
+   "principios",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Nombre: Datos como activo compartido. Enunciado: cada dato se obtiene de su fuente autoritativa y se comparte para usos autorizados. Fundamento: reduce inconsistencias y carga de captura. Implicancias: definir propietarios y catálogo, publicar interfaces, controlar accesos y eliminar copias no gobernadas.",
+  "rubrica": [
+   {
+    "criterio": "Incluye los cuatro componentes",
+    "puntos": 2
+   },
+   {
+    "criterio": "El enunciado es claro, duradero y sin producto específico",
+    "puntos": 1
+   },
+   {
+    "criterio": "Las implicancias son concretas",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A01-068",
+  "area": "A01",
+  "subarea": "Architecture Board",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Diseñe el funcionamiento mínimo de un Architecture Board: composición, qué revisa, criterios, resultados posibles y excepciones.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Gobernanza proporcional y con trazabilidad.",
+  "justificacion": "El órgano requiere mandato, criterios y registro para ser efectivo.",
+  "fuente": "togaf",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "gobierno",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Composición: responsable de arquitectura, representantes de negocio, datos, seguridad y operaciones. Revisa iniciativas de impacto transversal o alto riesgo; lo rutinario se autoevalúa con lista. Criterios: principios, estándares, seguridad, operabilidad, costo. Resultados: aprobar, aprobar con condiciones, devolver, rechazar. Excepciones con fundamento, controles, responsable y vencimiento; actas en el Governance Log; plazo máximo de respuesta.",
+  "rubrica": [
+   {
+    "criterio": "Define composición y mandato con representación adecuada",
+    "puntos": 1
+   },
+   {
+    "criterio": "Establece criterios y gradualidad por riesgo",
+    "puntos": 2
+   },
+   {
+    "criterio": "Define resultados y plazos",
+    "puntos": 1
+   },
+   {
+    "criterio": "Describe excepciones registradas y con vencimiento",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A01-069",
+  "area": "A01",
+  "subarea": "Roadmaps",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Caso hipotético: debe modernizar en 18 meses identidad, integración y un sistema de recolección, con un equipo pequeño. Proponga tres etapas, dependencias, valor por etapa y riesgos.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se valora secuencia justificada más que fechas exactas.",
+  "justificacion": "Las transiciones deben ser operables y ordenadas por dependencias, valor y riesgo.",
+  "fuente": "togaf",
+  "segundos": 480,
+  "puntaje": 6,
+  "etiquetas": [
+   "roadmap",
+   "caso",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Etapa 1 (0-6): identidad central y contrato de integración para un flujo piloto; valor: acceso único y menos cargas manuales. Etapa 2 (7-12): nuevo módulo de recolección de un instrumento, coexistiendo con el anterior; valor: validación temprana. Etapa 3 (13-18): migración restante y retiro. Dependencias: identidad antes de exponer captura; contratos antes de migrar. Riesgos: capacidad, calidad de datos, temporada de levantamiento; mitigación: piloto, reversa y congelamiento en periodos críticos.",
+  "rubrica": [
+   {
+    "criterio": "Propone etapas operables con valor propio",
+    "puntos": 2
+   },
+   {
+    "criterio": "Explica dependencias y el orden",
+    "puntos": 2
+   },
+   {
+    "criterio": "Identifica riesgos con mitigación y reversa",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A01-070",
+  "area": "A01",
+  "subarea": "Trazabilidad",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Explique cómo trazaría el objetivo «reducir el tiempo de publicación» hasta componentes, trabajo y evidencia.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "La trazabilidad justifica y verifica.",
+  "justificacion": "Cadena bidireccional entre motivación, requisitos, realización y prueba.",
+  "fuente": "togaf",
+  "segundos": 360,
+  "puntaje": 5,
+  "etiquetas": [
+   "trazabilidad",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Objetivo con métrica (días entre cierre de levantamiento y publicación). Capacidad de procesamiento. Requisito: validación automática dentro de un plazo definido. Componente: motor de validación y orquestador. Paquete de trabajo y entregable. Evidencia: prueba de rendimiento y medición en producción. Se mantiene en una matriz para analizar impacto.",
+  "rubrica": [
+   {
+    "criterio": "Define objetivo medible",
+    "puntos": 1
+   },
+   {
+    "criterio": "Construye la cadena hasta componente y trabajo",
+    "puntos": 2
+   },
+   {
+    "criterio": "Indica evidencia de verificación e impacto de cambios",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A01-071",
+  "area": "A01",
+  "subarea": "Deuda técnica",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Un jefe pide «reescribir todo» porque el sistema heredado tiene deuda. Explique cómo evaluaría la petición y presentaría alternativas.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Modernizar es una decisión de riesgo y valor, no de gusto tecnológico.",
+  "justificacion": "Se comparan opciones como mantener, reemplazar la plataforma, refactorizar, reemplazar gradualmente o adquirir.",
+  "fuente": "mslearn",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "deuda-tecnica",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Inventariar deuda y su impacto (incidentes, tiempo de cambio, soporte, seguridad), criticidad y conocimiento disponible. Alternativas: contener, refactorizar por módulos, Strangler Fig, reemplazo comercial, reescritura. Comparar costo, riesgo, plazo y coexistencia; recomendar incrementos con métricas y puntos de decisión.",
+  "rubrica": [
+   {
+    "criterio": "Propone diagnóstico con evidencia",
+    "puntos": 2
+   },
+   {
+    "criterio": "Compara al menos tres alternativas",
+    "puntos": 2
+   },
+   {
+    "criterio": "Recomienda con compromisos, métricas y puntos de control",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A01-072",
+  "area": "A01",
+  "subarea": "Cumplimiento",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Poco antes del paso a producción se detecta que un proveedor no integró la autenticación institucional y usa usuarios locales. ¿Cómo lo gestiona desde el gobierno de arquitectura?",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Requiere decidir con riesgo explícito, no solo aprobar o bloquear.",
+  "justificacion": "Fase G: evaluación de cumplimiento, contrato de arquitectura, escalamiento y eventual dispensa.",
+  "fuente": "togaf",
+  "segundos": 480,
+  "puntaje": 6,
+  "etiquetas": [
+   "cumplimiento",
+   "caso",
+   "resolución-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Documentar la desviación contra requisito y contrato; evaluar riesgo (altas y bajas, contraseñas, auditoría). Escalar al Board con opciones: postergar, salida limitada con controles (población acotada, MFA, revisión de cuentas) o corrección. La dispensa exige responsable y vencimiento; aplicar condiciones contractuales y actualizar el proceso para verificar antes.",
+  "rubrica": [
+   {
+    "criterio": "Evalúa la desviación y el riesgo con evidencia",
+    "puntos": 2
+   },
+   {
+    "criterio": "Presenta opciones y quién decide",
+    "puntos": 2
+   },
+   {
+    "criterio": "Define condiciones de excepción y corrección preventiva",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A01-073",
+  "area": "A01",
+  "subarea": "Capability planning",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Construya un mini mapa de capacidades para una oficina de producción de estadísticas y explique cómo detectaría dónde invertir.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "El mapa debe nombrar capacidades, no sistemas ni unidades.",
+  "justificacion": "La planificación basada en capacidades evalúa madurez e importancia.",
+  "fuente": "togaf",
+  "segundos": 360,
+  "puntaje": 4,
+  "etiquetas": [
+   "capacidades",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Capacidades: diseñar operaciones, gestionar marcos y muestras, recolectar, validar y codificar, analizar, difundir, gobernar datos. Calificar importancia estratégica y desempeño; priorizar alta importancia y bajo desempeño (mapa de calor), considerando dependencias, y derivar brechas y paquetes.",
+  "rubrica": [
+   {
+    "criterio": "Enumera capacidades bien formuladas",
+    "puntos": 2
+   },
+   {
+    "criterio": "Define criterio de evaluación",
+    "puntos": 1
+   },
+   {
+    "criterio": "Vincula la priorización con brechas y roadmap",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A01-074",
+  "area": "A01",
+  "subarea": "BDAT",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "abierta",
+  "enunciado": "Para un servicio de solicitud de certificados en línea, entregue un ejemplo de decisión en cada dominio BDAT y muestre cómo se relacionan.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Los dominios se condicionan entre sí.",
+  "justificacion": "BDAT permite ver el efecto de una necesidad de negocio hasta la plataforma.",
+  "fuente": "togaf",
+  "segundos": 240,
+  "puntaje": 5,
+  "etiquetas": [
+   "bdat",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Business: proceso sin atención presencial con plazo definido. Data: registro autoritativo de solicitante y certificado con retención. Application: portal, API de emisión e integración con identidad. Technology: plataforma con disponibilidad y respaldos acordes. El plazo de negocio condiciona las integraciones y la disponibilidad.",
+  "rubrica": [
+   {
+    "criterio": "Da una decisión pertinente por dominio",
+    "puntos": 4
+   },
+   {
+    "criterio": "Explica al menos una cadena de dependencia",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A01-075",
+  "area": "A01",
+  "subarea": "Arquitectura de referencia",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Proponga el contenido de una arquitectura de referencia de integración y cómo controlaría su adopción sin frenar proyectos.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Una referencia sirve si se usa y evoluciona.",
+  "justificacion": "Combina patrones, estándares, activos y gobierno proporcional.",
+  "fuente": "togaf",
+  "segundos": 480,
+  "puntaje": 6,
+  "etiquetas": [
+   "referencia",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Contenido: principios, patrones (API, eventos, lotes) con criterios de elección, seguridad, observabilidad, versionado, plantillas y ejemplos. Adopción: plantillas y servicios listos, revisión ligera temprana, excepciones registradas, métricas de reutilización y revisión periódica con retroalimentación de equipos.",
+  "rubrica": [
+   {
+    "criterio": "Incluye patrones con criterios de uso y requisitos transversales",
+    "puntos": 2
+   },
+   {
+    "criterio": "Propone adopción facilitada y verificable",
+    "puntos": 2
+   },
+   {
+    "criterio": "Contempla excepciones y evolución",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A01-076",
+  "area": "A01",
+  "subarea": "ArchiMate",
+  "competencia": "C11",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Describa en texto un modelo ArchiMate que conecte un proceso de negocio con su aplicación, datos y tecnología, nombrando elementos y relaciones.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Debe recorrer capas con relaciones correctas.",
+  "justificacion": "Los servicios desacoplan capas: realization hacia el servicio y serving hacia el consumidor.",
+  "fuente": "archimate",
+  "segundos": 360,
+  "puntaje": 5,
+  "etiquetas": [
+   "archimate",
+   "diseño",
+   "construir-diagrama"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Business Role asignado a Business Process. Application Component realiza Application Service, que sirve al proceso. La función o proceso de aplicación accede a Data Object. Technology Service sirve al componente; un Node con System Software lo realiza, y un Artifact desplegado en el nodo realiza el componente.",
+  "rubrica": [
+   {
+    "criterio": "Usa elementos correctos de al menos tres capas",
+    "puntos": 2
+   },
+   {
+    "criterio": "Aplica relaciones y direcciones correctas",
+    "puntos": 2
+   },
+   {
+    "criterio": "Incluye datos y acceso",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A01-077",
+  "area": "A01",
+  "subarea": "TOGAF ADM",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué representa la sigla ADM en TOGAF?",
+  "codigo": "",
+  "alternativas": [
+   "Architecture Development Method",
+   "Automated Delivery Mechanism",
+   "Architecture Data Management",
+   "Application Deployment Model"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Es el método iterativo para desarrollar y gestionar la arquitectura.",
+  "justificacion": "El ADM es el núcleo del TOGAF Standard.",
+  "fuente": "togaf",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "adm"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Se asemeja a conceptos de DevOps, no de TOGAF.",
+   "2": "La gestión de datos es solo una parte de uno de los dominios.",
+   "3": "No es un modelo de despliegue de aplicaciones."
+  }
+ },
+ {
+  "id": "A01-078",
+  "area": "A01",
+  "subarea": "Architecture Repository",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué es el Architecture Repository?",
+  "codigo": "",
+  "alternativas": [
+   "El almacén organizado de activos, modelos, estándares y registros de la función de arquitectura",
+   "El registro de contenedores publicados por los equipos",
+   "El repositorio Git institucional donde se guardan únicamente el código y los scripts de las aplicaciones",
+   "La base de datos transaccional principal de la institución"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Permite encontrar y reutilizar lo producido y decidido.",
+  "justificacion": "Estructura los resultados de arquitectura a distintos niveles de abstracción.",
+  "fuente": "togaf",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "repository"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Es un almacén de artefactos de despliegue.",
+   "2": "El código puede relacionarse, pero el repositorio de arquitectura es más amplio.",
+   "3": "Almacena datos de negocio, no activos de arquitectura."
+  }
+ },
+ {
+  "id": "A01-079",
+  "area": "A01",
+  "subarea": "AS-IS / TO-BE",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "En una iniciativa de transformación, ¿qué describe el TO-BE (arquitectura objetivo)?",
+  "codigo": "",
+  "alternativas": [
+   "La lista priorizada de incidentes y mejoras pendientes que mantiene la mesa de ayuda",
+   "El código fuente de la próxima versión",
+   "El inventario de los sistemas tal como operan hoy",
+   "El estado futuro deseado, coherente con objetivos y restricciones"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Orienta el cambio y permite comparar con la situación actual.",
+  "justificacion": "La arquitectura target se contrasta con la baseline para hallar brechas.",
+  "fuente": "togaf",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "as-is",
+   "to-be"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Es información operativa.",
+   "1": "La arquitectura objetivo es de mayor nivel que el código.",
+   "2": "Eso es el AS-IS."
+  }
+ },
+ {
+  "id": "A01-080",
+  "area": "A01",
+  "subarea": "Trazabilidad",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Se retirará un servicio de datos usado por varias soluciones. ¿Qué activo permite determinar con mayor confiabilidad el impacto antes de decidir?",
+  "codigo": "",
+  "alternativas": [
+   "El organigrama vigente de la institución",
+   "La factura mensual de infraestructura",
+   "Una matriz actualizada de dependencias entre servicio, aplicaciones, procesos y requisitos",
+   "El plan de proyecto original con sus fechas"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Seguir las relaciones permite identificar consumidores y necesidades afectadas.",
+  "justificacion": "El análisis de impacto requiere trazabilidad mantenida y, para confirmarla, contraste con registros de uso.",
+  "fuente": "togaf",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "trazabilidad",
+   "impacto",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Muestra jerarquías, no dependencias entre servicios.",
+   "1": "Indica consumo de recursos, no quién depende del servicio.",
+   "3": "Puede estar desactualizado y no lista consumidores actuales."
+  }
+ }
+]

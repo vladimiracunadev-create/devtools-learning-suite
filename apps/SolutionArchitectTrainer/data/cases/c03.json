@@ -1,0 +1,1061 @@
+[
+ {
+  "id": "CASO-13",
+  "titulo": "Recuperación ante desastres",
+  "dificultad": 3,
+  "areas": [
+   "A11",
+   "A09",
+   "A01"
+  ],
+  "contexto": "Escenario hipotético: los sistemas de producción estadística están en un único centro de datos y los respaldos quedan en la misma sala.",
+  "problema": "Definir una estrategia de recuperación ante desastres diferenciada por criticidad.",
+  "restricciones": [
+   "Existe una sede secundaria con enlace de 500 Mbps",
+   "Presupuesto no permite duplicar todo",
+   "Exigencia de protección frente a ransomware"
+  ],
+  "funcionales": [
+   "Clasificar sistemas",
+   "Respaldar fuera del sitio",
+   "Restaurar en orden de dependencias",
+   "Ejecutar simulacros"
+  ],
+  "noFuncionales": [
+   "Críticos: RPO 15 min y RTO 4 h",
+   "Importantes: RPO 24 h y RTO 48 h",
+   "Respaldos inmutables"
+  ],
+  "cifras": [
+   "Base crítica de 2 TB con 40 GB de cambios diarios",
+   "500 Mbps son 62,5 MB/s teóricos; al 70 %, 43,75 MB/s",
+   "Restaurar 2 TB por el enlace: 2.000.000/43,75 = 45.714 s, 12,7 h",
+   "Cambios cada 15 min: media 0,42 GB, 9,5 s de envío"
+  ],
+  "preguntas": [
+   "¿Puede cumplir RTO de 4 h restaurando por el enlace?",
+   "¿Qué diferencia replicar de respaldar?",
+   "¿Qué orden de recuperación usa?",
+   "¿Cómo prueba?"
+  ],
+  "diagrama": {
+   "titulo": "Sitio secundario",
+   "nodos": [
+    {
+     "id": "prd",
+     "label": "Producción",
+     "tipo": "servicio",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "bd",
+     "label": "Base primaria",
+     "tipo": "datos",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "rep",
+     "label": "Réplica en sede 2",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "bak",
+     "label": "Respaldo inmutable",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 2
+    },
+    {
+     "id": "dr",
+     "label": "Servidores espera",
+     "tipo": "servicio",
+     "col": 4,
+     "fila": 1
+    },
+    {
+     "id": "idp",
+     "label": "Identidad y DNS",
+     "tipo": "seguridad",
+     "col": 4,
+     "fila": 0
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "prd",
+     "a": "bd",
+     "label": "escribe"
+    },
+    {
+     "de": "bd",
+     "a": "rep",
+     "label": "WAL continuo"
+    },
+    {
+     "de": "bd",
+     "a": "bak",
+     "label": "copia programada"
+    },
+    {
+     "de": "rep",
+     "a": "dr",
+     "label": "promueve"
+    },
+    {
+     "de": "idp",
+     "a": "dr",
+     "label": "habilita acceso"
+    }
+   ]
+  },
+  "solucion": [
+   "Se hace un análisis de impacto para fijar RPO y RTO por proceso con sus dueños. Para los críticos se mantiene una réplica ya restaurada en la sede secundaria con envío continuo de WAL: 40 GB diarios son 0,46 MB/s en promedio, muy bajo el enlace.",
+   "Restaurar 2 TB por la red tomaría 12,7 h, incompatible con RTO de 4 h; por eso se necesitan datos ya presentes en el destino (réplica o copia local de respaldos).",
+   "La réplica copia también borrados y cifrado malicioso, así que se mantienen respaldos inmutables con credenciales separadas y recuperación a un punto en el tiempo, siguiendo la regla 3-2-1.",
+   "El orden es red, identidad, DNS, bases, aplicaciones e integraciones. Se declara el desastre por una persona autorizada, se ensaya al menos dos veces al año midiendo RTO y RPO reales y se planifica el retorno."
+  ],
+  "alternativas": [
+   "Activo activo entre sitios: RTO menor, costo y complejidad altos",
+   "Recuperación en nube bajo demanda: paga poco en reposo, requiere automatizar y revisar datos",
+   "Solo respaldos externos: barato, RTO de días"
+  ],
+  "compromisos": [
+   "Menor RTO cuesta más capacidad ociosa",
+   "Inmutabilidad limita borrar antes de tiempo",
+   "Conmutación manual evita falsos positivos y tarda más"
+  ],
+  "riesgos": [
+   "Claves de cifrado perdidas con el sitio",
+   "Documentación alojada solo en el sitio caído",
+   "Sede secundaria afectada por el mismo evento"
+  ],
+  "implementacion": [
+   "Fase 1: impacto y respaldo externo inmutable",
+   "Fase 2: réplica de críticos",
+   "Fase 3: automatizar y documentar",
+   "Fase 4: simulacros y mejora"
+  ],
+  "rubrica": [
+   {
+    "criterio": "RPO y RTO por criticidad",
+    "puntos": 20,
+    "evidencia": "Acordados con el negocio"
+   },
+   {
+    "criterio": "Cálculo de restauración",
+    "puntos": 25,
+    "evidencia": "Detecta las 12,7 h"
+   },
+   {
+    "criterio": "Respaldo frente a réplica",
+    "puntos": 20,
+    "evidencia": "Cubre corrupción y ransomware"
+   },
+   {
+    "criterio": "Procedimiento",
+    "puntos": 20,
+    "evidencia": "Dependencias, decisión y retorno"
+   },
+   {
+    "criterio": "Simulacros",
+    "puntos": 15,
+    "evidencia": "Medición real"
+   }
+  ]
+ },
+ {
+  "id": "CASO-14",
+  "titulo": "Estandarización de CI/CD",
+  "dificultad": 1,
+  "areas": [
+   "A08",
+   "A09"
+  ],
+  "contexto": "Escenario hipotético: cinco equipos despliegan cada uno a su manera, algunos copiando archivos por FTP al servidor.",
+  "problema": "Establecer un flujo común de integración y entrega, con controles y sin frenar a los equipos.",
+  "restricciones": [
+   "Lenguajes PHP, Python y Java",
+   "Repositorios Git ya disponibles",
+   "Aprobación humana para producción"
+  ],
+  "funcionales": [
+   "Construir y probar en cada cambio",
+   "Analizar dependencias y secretos",
+   "Promover el mismo artefacto",
+   "Volver a la versión anterior"
+  ],
+  "noFuncionales": [
+   "Trazabilidad de commit a producción",
+   "Pipeline bajo 15 minutos",
+   "Credenciales fuera del repositorio"
+  ],
+  "cifras": [
+   "5 equipos y 25 aplicaciones",
+   "Frecuencia actual: 2 despliegues al mes por equipo",
+   "Fallos: 6 de 30 despliegues, 20 %",
+   "Pipeline: construir 3 min, pruebas 7, análisis 3, desplegar 2: 15 min en serie"
+  ],
+  "preguntas": [
+   "¿Qué etapas obliga a todos?",
+   "¿Cómo maneja secretos?",
+   "¿Qué es promover el mismo artefacto?",
+   "¿Cómo introduce el cambio?"
+  ],
+  "diagrama": {
+   "titulo": "Pipeline común",
+   "nodos": [
+    {
+     "id": "git",
+     "label": "Repositorio",
+     "tipo": "datos",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "ci",
+     "label": "Construir y probar",
+     "tipo": "proceso",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "sec",
+     "label": "Análisis seguridad",
+     "tipo": "seguridad",
+     "col": 1,
+     "fila": 2
+    },
+    {
+     "id": "art",
+     "label": "Artefactos",
+     "tipo": "datos",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "qa",
+     "label": "Pruebas",
+     "tipo": "servicio",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "prd",
+     "label": "Producción",
+     "tipo": "servicio",
+     "col": 4,
+     "fila": 1
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "git",
+     "a": "ci",
+     "label": "cambio"
+    },
+    {
+     "de": "ci",
+     "a": "sec",
+     "label": "revisa"
+    },
+    {
+     "de": "ci",
+     "a": "art",
+     "label": "publica"
+    },
+    {
+     "de": "art",
+     "a": "qa",
+     "label": "despliega"
+    },
+    {
+     "de": "qa",
+     "a": "prd",
+     "label": "aprobación"
+    }
+   ]
+  },
+  "solucion": [
+   "Se publica una plantilla de pipeline con etapas obligatorias mínimas: construcción, pruebas, análisis de secretos y dependencias, publicación de artefacto versionado, despliegue automatizado y verificación.",
+   "El artefacto se construye una sola vez y se promueve entre ambientes; cambia la configuración, no el binario. Los secretos se inyectan desde el gestor de la herramienta o un vault, con permisos mínimos y rotación.",
+   "Ejecutar análisis en paralelo con pruebas reduce los 15 min a 12 (3 + 7 + 2). Las reglas de bloqueo se introducen gradualmente: primero informan, luego bloquean hallazgos críticos nuevos.",
+   "Se comienza con un equipo voluntario y se miden frecuencia, plazo, tasa de fallos y tiempo de recuperación. El FTP se cierra cuando el pipeline cubre la aplicación."
+  ],
+  "alternativas": [
+   "Jenkins propio: flexible, exige mantener plugins",
+   "CI integrado al repositorio: simple, revisar ejecutores y residencia de código",
+   "Scripts de despliegue comunes: primer paso barato, sin trazabilidad completa"
+  ],
+  "compromisos": [
+   "Plantilla común frente a particularidades",
+   "Controles estrictos frente a velocidad",
+   "Aprobación manual frente a entrega continua"
+  ],
+  "riesgos": [
+   "Ejecutores con exceso de permisos",
+   "Pruebas inestables que se ignoran",
+   "Migraciones de base no reversibles"
+  ],
+  "implementacion": [
+   "Fase 1: versionar todo y pipeline piloto",
+   "Fase 2: artefactos y secretos",
+   "Fase 3: controles de seguridad",
+   "Fase 4: extender y retirar FTP"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Etapas del flujo",
+    "puntos": 25,
+    "evidencia": "Construcción a verificación"
+   },
+   {
+    "criterio": "Artefacto y ambientes",
+    "puntos": 20,
+    "evidencia": "Promoción única"
+   },
+   {
+    "criterio": "Secretos y seguridad",
+    "puntos": 25,
+    "evidencia": "Gestor y análisis gradual"
+   },
+   {
+    "criterio": "Vuelta atrás y datos",
+    "puntos": 15,
+    "evidencia": "Incluye migraciones"
+   },
+   {
+    "criterio": "Adopción y métricas",
+    "puntos": 15,
+    "evidencia": "Piloto y línea base"
+   }
+  ]
+ },
+ {
+  "id": "CASO-15",
+  "titulo": "Arquitectura híbrida",
+  "dificultad": 2,
+  "areas": [
+   "A01",
+   "A04",
+   "A09"
+  ],
+  "contexto": "Escenario hipotético: la institución mantiene sus datos sensibles en centro propio y quiere usar nube para difusión pública y picos de cómputo sobre datos anonimizados.",
+  "problema": "Diseñar la arquitectura híbrida y las reglas de qué puede salir.",
+  "restricciones": [
+   "Microdatos identificables no salen del centro propio",
+   "Contratación pública con plazos",
+   "Un solo enlace a internet de 1 Gbps"
+  ],
+  "funcionales": [
+   "Publicar agregados en la nube",
+   "Ejecutar cargas temporales",
+   "Autenticación unificada del personal",
+   "Controlar costos"
+  ],
+  "noFuncionales": [
+   "Cifrado en tránsito y reposo",
+   "Operación del portal aunque caiga el enlace",
+   "Salida de proveedor documentada"
+  ],
+  "cifras": [
+   "Sincronización diaria de 50 GB",
+   "A 500 Mbps disponibles (62,5 MB/s): 800 s, 13,3 min",
+   "Cómputo de 100 horas-nodo al mes",
+   "Egreso estimado de 3 TB mensuales"
+  ],
+  "preguntas": [
+   "¿Qué criterios deciden la ubicación?",
+   "¿Qué pasa si se corta el enlace?",
+   "¿Cómo verifica la anonimización antes de enviar?",
+   "¿Qué costos se olvidan?"
+  ],
+  "diagrama": {
+   "titulo": "Zonas propia y nube",
+   "nodos": [
+    {
+     "id": "int",
+     "label": "Sistemas internos",
+     "tipo": "servicio",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "micro",
+     "label": "Microdatos",
+     "tipo": "datos",
+     "col": 0,
+     "fila": 2
+    },
+    {
+     "id": "anon",
+     "label": "Anonimización",
+     "tipo": "seguridad",
+     "col": 1,
+     "fila": 2
+    },
+    {
+     "id": "link",
+     "label": "Enlace cifrado",
+     "tipo": "seguridad",
+     "col": 2,
+     "fila": 2
+    },
+    {
+     "id": "pub",
+     "label": "Portal en nube",
+     "tipo": "servicio",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "obj",
+     "label": "Agregados",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 2
+    },
+    {
+     "id": "usr",
+     "label": "Público",
+     "tipo": "cliente",
+     "col": 4,
+     "fila": 1
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "int",
+     "a": "micro",
+     "label": "usa"
+    },
+    {
+     "de": "micro",
+     "a": "anon",
+     "label": "extrae"
+    },
+    {
+     "de": "anon",
+     "a": "link",
+     "label": "aprobado"
+    },
+    {
+     "de": "link",
+     "a": "obj",
+     "label": "publica"
+    },
+    {
+     "de": "pub",
+     "a": "obj",
+     "label": "lee"
+    },
+    {
+     "de": "usr",
+     "a": "pub",
+     "label": "HTTPS"
+    }
+   ]
+  },
+  "solucion": [
+   "La ubicación se decide por clasificación del dato, variabilidad de la carga, latencia, dependencia y costo total. La nube recibe solo productos aprobados.",
+   "El flujo es unidireccional y se inicia desde el centro propio. Antes de enviar, un control automático y una revisión estadística verifican supresión, umbrales de celdas y riesgo de reidentificación; quitar el nombre no basta para anonimizar.",
+   "El portal usa copias propias en la nube, de modo que sigue sirviendo si cae el enlace, con datos hasta la última publicación. La transferencia de 50 GB toma unos 13 minutos.",
+   "Se presupuestan egreso, soporte, registros, capacitación y el enlace redundante; se definen cuotas, etiquetas y alertas de gasto, formatos portables y plan de salida."
+  ],
+  "alternativas": [
+   "Todo en centro propio con caché externa: menos cambio, picos limitados",
+   "Todo en nube: elasticidad, contraría la restricción de microdatos",
+   "Solo CDN: resuelve difusión, no cómputo"
+  ],
+  "compromisos": [
+   "Portabilidad frente a servicios nativos",
+   "Latencia y complejidad de dos entornos",
+   "Elasticidad frente a gasto variable"
+  ],
+  "riesgos": [
+   "Configuración pública de almacenamiento",
+   "Envío accidental de datos identificables",
+   "Identidad desincronizada"
+  ],
+  "implementacion": [
+   "Fase 1: clasificación y reglas",
+   "Fase 2: difusión en nube",
+   "Fase 3: cómputo temporal",
+   "Fase 4: revisión de costos y salida"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Criterios de ubicación",
+    "puntos": 25,
+    "evidencia": "Basados en datos y carga"
+   },
+   {
+    "criterio": "Protección y flujo",
+    "puntos": 30,
+    "evidencia": "Control de anonimización"
+   },
+   {
+    "criterio": "Resiliencia del enlace",
+    "puntos": 15,
+    "evidencia": "Comportamiento ante corte"
+   },
+   {
+    "criterio": "Costos y contratación",
+    "puntos": 15,
+    "evidencia": "Egreso y gobierno de gasto"
+   },
+   {
+    "criterio": "Salida de proveedor",
+    "puntos": 15,
+    "evidencia": "Plan concreto"
+   }
+  ]
+ },
+ {
+  "id": "CASO-16",
+  "titulo": "Convivencia de REST y SOAP",
+  "dificultad": 1,
+  "areas": [
+   "A04",
+   "A02"
+  ],
+  "contexto": "Escenario hipotético: un servicio SOAP antiguo entrega códigos de clasificación a ocho sistemas y los nuevos desarrollos piden REST.",
+  "problema": "Ofrecer REST sin romper a los consumidores actuales.",
+  "restricciones": [
+   "El servicio SOAP no puede modificarse este año",
+   "Ocho consumidores con contratos WSDL",
+   "Datos cambian una vez al mes"
+  ],
+  "funcionales": [
+   "Consultar código y jerarquía por REST",
+   "Mantener SOAP",
+   "Documentar el contrato",
+   "Medir uso por consumidor"
+  ],
+  "noFuncionales": [
+   "Latencia p95 bajo 300 ms",
+   "Errores coherentes",
+   "Autenticación por sistema"
+  ],
+  "cifras": [
+   "8 consumidores",
+   "200.000 consultas diarias: 2,3 por segundo en promedio",
+   "Pico de 10 veces: 23 por segundo",
+   "Con 95 % de aciertos en caché, el SOAP recibe 1,2 por segundo en el pico"
+  ],
+  "preguntas": [
+   "¿Qué hace el adaptador?",
+   "¿Cómo traduce un SOAP Fault?",
+   "¿Qué versiona y cómo?",
+   "¿Cuándo retira SOAP?"
+  ],
+  "diagrama": {
+   "titulo": "Adaptador REST",
+   "nodos": [
+    {
+     "id": "viejo",
+     "label": "Consumidores SOAP",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 0
+    },
+    {
+     "id": "nuevo",
+     "label": "Consumidores REST",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 2
+    },
+    {
+     "id": "ad",
+     "label": "Adaptador REST",
+     "tipo": "servicio",
+     "col": 1,
+     "fila": 2
+    },
+    {
+     "id": "cache",
+     "label": "Caché",
+     "tipo": "datos",
+     "col": 2,
+     "fila": 3
+    },
+    {
+     "id": "soap",
+     "label": "Servicio SOAP",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "bd",
+     "label": "Clasificadores",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 1
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "viejo",
+     "a": "soap",
+     "label": "SOAP"
+    },
+    {
+     "de": "nuevo",
+     "a": "ad",
+     "label": "GET JSON"
+    },
+    {
+     "de": "ad",
+     "a": "soap",
+     "label": "llama"
+    },
+    {
+     "de": "ad",
+     "a": "cache",
+     "label": "lee y guarda"
+    },
+    {
+     "de": "soap",
+     "a": "bd",
+     "label": "consulta"
+    }
+   ]
+  },
+  "solucion": [
+   "Se crea un adaptador que expone recursos como GET /clasificadores/{version}/codigos/{codigo} con contrato OpenAPI, y llama al SOAP existente. No replica la lógica de negocio.",
+   "Los Fault se traducen a códigos HTTP correctos: no encontrado 404, dato inválido 400, falla del servicio de origen 502 o 504, con un cuerpo de error uniforme que no filtre trazas.",
+   "Como los datos cambian mensualmente, la caché con clave que incluye versión del clasificador y ETag reduce la carga a cerca de 1,2 llamadas por segundo en el pico.",
+   "SOAP se retira solo cuando las métricas muestren cero uso, tras avisos y plazo acordado. Mantenerlo es válido si sus consumidores no tienen razón para migrar."
+  ],
+  "alternativas": [
+   "Puerta de API con transformación: poco código, mapeos complejos difíciles de probar",
+   "Implementar REST directo sobre la base: rápido, duplica reglas",
+   "Forzar migración de todos a REST: un contrato, costo alto sin beneficio claro"
+  ],
+  "compromisos": [
+   "Adaptador agrega un salto",
+   "Caché puede servir datos antiguos tras publicar",
+   "Dos contratos que mantener"
+  ],
+  "riesgos": [
+   "Diferencias de codificación y nulos",
+   "Timeouts sin definir que acumulan hilos",
+   "Caché sin versión"
+  ],
+  "implementacion": [
+   "Fase 1: contrato y pruebas",
+   "Fase 2: adaptador y caché",
+   "Fase 3: piloto con consumidor nuevo",
+   "Fase 4: medir y planificar retiro"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Diseño sin ruptura",
+    "puntos": 30,
+    "evidencia": "Adaptador y contrato"
+   },
+   {
+    "criterio": "Semántica HTTP y errores",
+    "puntos": 25,
+    "evidencia": "Códigos apropiados"
+   },
+   {
+    "criterio": "Caché y cálculo",
+    "puntos": 20,
+    "evidencia": "Invalidación por versión"
+   },
+   {
+    "criterio": "Seguridad y observación",
+    "puntos": 15,
+    "evidencia": "Identidad por consumidor"
+   },
+   {
+    "criterio": "Ciclo de vida",
+    "puntos": 10,
+    "evidencia": "Criterio de retiro"
+   }
+  ]
+ },
+ {
+  "id": "CASO-17",
+  "titulo": "Integración basada en eventos",
+  "dificultad": 3,
+  "areas": [
+   "A04",
+   "A02",
+   "A10"
+  ],
+  "contexto": "Escenario hipotético: al cerrar una entrevista, tres sistemas (cobertura, pagos y depuración) deben enterarse; hoy consultan la base cada cinco minutos.",
+  "problema": "Diseñar una integración por eventos confiable.",
+  "restricciones": [
+   "Base PostgreSQL de captura",
+   "Consumidores con distintos ritmos",
+   "Pagos no puede duplicarse",
+   "Equipo pequeño"
+  ],
+  "funcionales": [
+   "Publicar el cierre de entrevista",
+   "Permitir reproceso",
+   "Gestionar mensajes fallidos"
+  ],
+  "noFuncionales": [
+   "Entrega al menos una vez",
+   "Orden por entrevista",
+   "Latencia habitual bajo 30 s"
+  ],
+  "cifras": [
+   "100.000 eventos diarios de 2 KB: 200 MB al día",
+   "Retención de 7 días: 1,4 GB sin réplica; 4,2 GB con 3",
+   "Pico de 20 por segundo; un consumidor procesa 8 por segundo",
+   "Atraso en pico de 30 min: (20-8) x 1800 = 21.600 eventos; drenaje sin nuevas llegadas: 45 min"
+  ],
+  "preguntas": [
+   "¿Cómo evita perder el evento si falla el broker?",
+   "¿Cómo evita pagar dos veces?",
+   "¿Cuántos consumidores necesita?",
+   "¿Broker o tabla de cola?"
+  ],
+  "diagrama": {
+   "titulo": "Outbox y consumidores",
+   "nodos": [
+    {
+     "id": "cap",
+     "label": "Captura",
+     "tipo": "servicio",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "bd",
+     "label": "Datos y outbox",
+     "tipo": "datos",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "pub",
+     "label": "Publicador",
+     "tipo": "proceso",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "bus",
+     "label": "Broker",
+     "tipo": "mensajeria",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "cob",
+     "label": "Cobertura",
+     "tipo": "servicio",
+     "col": 4,
+     "fila": 0
+    },
+    {
+     "id": "pag",
+     "label": "Pagos",
+     "tipo": "servicio",
+     "col": 4,
+     "fila": 1
+    },
+    {
+     "id": "dep",
+     "label": "Depuración",
+     "tipo": "servicio",
+     "col": 4,
+     "fila": 2
+    },
+    {
+     "id": "dlq",
+     "label": "Mensajes fallidos",
+     "tipo": "mensajeria",
+     "col": 3,
+     "fila": 3
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "cap",
+     "a": "bd",
+     "label": "una transacción"
+    },
+    {
+     "de": "bd",
+     "a": "pub",
+     "label": "lee outbox"
+    },
+    {
+     "de": "pub",
+     "a": "bus",
+     "label": "publica"
+    },
+    {
+     "de": "bus",
+     "a": "cob",
+     "label": "suscribe"
+    },
+    {
+     "de": "bus",
+     "a": "pag",
+     "label": "suscribe"
+    },
+    {
+     "de": "bus",
+     "a": "dep",
+     "label": "suscribe"
+    },
+    {
+     "de": "bus",
+     "a": "dlq",
+     "label": "tras reintentos"
+    }
+   ]
+  },
+  "solucion": [
+   "El cierre y el evento se guardan en la misma transacción (outbox). Un publicador lo envía y marca; puede repetir, así que los consumidores son idempotentes: pagos registra el identificador del evento o de la entrevista con restricción única.",
+   "El orden se garantiza solo dentro de la clave de entrevista (partición o cola por clave). El evento tiene tipo, versión, fecha e identificador, sin datos personales innecesarios.",
+   "Un consumidor de 8 por segundo se atrasa 21.600 eventos tras 30 minutos de pico y tarda 45 minutos en drenar. Con tres consumidores en paralelo se procesan 24 por segundo y se supera el pico, si hay particiones suficientes y el destino lo soporta.",
+   "Los errores permanentes pasan a una cola de fallidos con alerta y reproceso controlado. Se monitorea el retraso del consumidor."
+  ],
+  "alternativas": [
+   "RabbitMQ: colas y enrutamiento simples, retención orientada a consumo",
+   "Kafka: registro reproducible y alto volumen, excesivo y costoso de operar para este caso",
+   "Tabla outbox leída por los tres: sin broker, válida a este volumen con más acoplamiento"
+  ],
+  "compromisos": [
+   "Consistencia eventual frente a desacoplo",
+   "Idempotencia en cada consumidor",
+   "Más infraestructura frente a sondeo simple"
+  ],
+  "riesgos": [
+   "Evento con esquema incompatible",
+   "Outbox que crece sin purga",
+   "Cola de fallidos sin responsable"
+  ],
+  "implementacion": [
+   "Fase 1: contrato de evento y outbox",
+   "Fase 2: broker y cobertura",
+   "Fase 3: pagos con idempotencia probada",
+   "Fase 4: retirar sondeo"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Publicación confiable",
+    "puntos": 25,
+    "evidencia": "Outbox transaccional"
+   },
+   {
+    "criterio": "Idempotencia y orden",
+    "puntos": 25,
+    "evidencia": "Restricción en pagos"
+   },
+   {
+    "criterio": "Capacidad",
+    "puntos": 20,
+    "evidencia": "Atraso y consumidores correctos"
+   },
+   {
+    "criterio": "Fallos y observación",
+    "puntos": 15,
+    "evidencia": "DLQ y retraso"
+   },
+   {
+    "criterio": "Elección del broker",
+    "puntos": 15,
+    "evidencia": "Proporcional y justificada"
+   }
+  ]
+ },
+ {
+  "id": "CASO-18",
+  "titulo": "Autenticación centralizada",
+  "dificultad": 2,
+  "areas": [
+   "A09",
+   "A01"
+  ],
+  "contexto": "Escenario hipotético: doce aplicaciones internas tienen usuarios y contraseñas propias; las bajas de personal no se reflejan a tiempo.",
+  "problema": "Centralizar la autenticación con un proveedor de identidad.",
+  "restricciones": [
+   "Directorio institucional LDAP existente",
+   "Dos aplicaciones antiguas sin soporte de estándares",
+   "No se puede migrar todo de una vez"
+  ],
+  "funcionales": [
+   "Inicio de sesión único",
+   "MFA para perfiles sensibles",
+   "Baja que corte accesos",
+   "Auditoría"
+  ],
+  "noFuncionales": [
+   "Disponibilidad del proveedor de 99,9 %",
+   "Sesiones con vencimiento",
+   "Cuentas de emergencia controladas"
+  ],
+  "cifras": [
+   "900 usuarios",
+   "12 aplicaciones",
+   "Contraseñas actuales: hasta 10.800 cuentas",
+   "Inicio masivo: 900 en 15 min, 1 por segundo",
+   "Token de acceso de 10 minutos: ventana máxima tras la baja sin revocación"
+  ],
+  "preguntas": [
+   "¿OIDC o SAML?",
+   "¿Dónde se autoriza?",
+   "¿Qué hace con las dos antiguas?",
+   "¿Qué pasa si cae el proveedor?"
+  ],
+  "diagrama": {
+   "titulo": "Federación de identidad",
+   "nodos": [
+    {
+     "id": "usr",
+     "label": "Funcionarios",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "idp",
+     "label": "Proveedor identidad",
+     "tipo": "seguridad",
+     "col": 2,
+     "fila": 0
+    },
+    {
+     "id": "dir",
+     "label": "Directorio",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 0
+    },
+    {
+     "id": "app",
+     "label": "Apps modernas",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "prox",
+     "label": "Proxy autenticador",
+     "tipo": "seguridad",
+     "col": 1,
+     "fila": 2
+    },
+    {
+     "id": "leg",
+     "label": "Apps antiguas",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 2
+    },
+    {
+     "id": "log",
+     "label": "Auditoría",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 1
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "usr",
+     "a": "app",
+     "label": "accede"
+    },
+    {
+     "de": "app",
+     "a": "idp",
+     "label": "OIDC"
+    },
+    {
+     "de": "idp",
+     "a": "dir",
+     "label": "consulta"
+    },
+    {
+     "de": "usr",
+     "a": "prox",
+     "label": "accede"
+    },
+    {
+     "de": "prox",
+     "a": "idp",
+     "label": "OIDC"
+    },
+    {
+     "de": "prox",
+     "a": "leg",
+     "label": "cabecera segura"
+    },
+    {
+     "de": "idp",
+     "a": "log",
+     "label": "eventos"
+    }
+   ]
+  },
+  "solucion": [
+   "Se instala un proveedor de identidad redundante conectado al directorio. Las aplicaciones nuevas usan OIDC con flujo de código y PKCE; SAML es válido para productos que solo lo soporten.",
+   "La autenticación se centraliza, la autorización fina permanece en cada aplicación, que recibe roles o grupos. Las dos antiguas van detrás de un proxy autenticador, con la red cerrada para que no se puedan alcanzar saltándose el proxy.",
+   "La baja se hace en el directorio; los tokens cortos y la revocación de sesiones limitan la ventana a 10 minutos, pero las sesiones locales de cada aplicación también deben vencer o invalidarse.",
+   "El proveedor es crítico: dos nodos, base replicada, respaldo y cuenta de emergencia con MFA, custodiada y auditada."
+  ],
+  "alternativas": [
+   "Proveedor de código abierto autogestionado: sin licencias, requiere operarlo",
+   "Servicio de identidad en nube: menos operación, dependencia de internet",
+   "LDAP directo en cada app: simple, sin SSO y expone contraseñas a cada aplicación"
+  ],
+  "compromisos": [
+   "SSO mejora uso y concentra el riesgo",
+   "Tokens cortos frente a carga de renovación",
+   "Proxy evita reescribir y limita control fino"
+  ],
+  "riesgos": [
+   "Cabeceras falsificables si el proxy se evade",
+   "Grupos sin revisión periódica",
+   "Caída del proveedor bloquea todo"
+  ],
+  "implementacion": [
+   "Fase 1: depurar directorio y roles",
+   "Fase 2: proveedor y dos apps piloto",
+   "Fase 3: resto con estándares",
+   "Fase 4: proxy, MFA y retiro de contraseñas locales"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Protocolos y federación",
+    "puntos": 25,
+    "evidencia": "Uso correcto de OIDC o SAML"
+   },
+   {
+    "criterio": "Autorización y ciclo de vida",
+    "puntos": 25,
+    "evidencia": "Baja y sesiones"
+   },
+   {
+    "criterio": "Aplicaciones antiguas",
+    "puntos": 20,
+    "evidencia": "Proxy sin evasión"
+   },
+   {
+    "criterio": "Disponibilidad",
+    "puntos": 15,
+    "evidencia": "Redundancia y emergencia"
+   },
+   {
+    "criterio": "Migración",
+    "puntos": 15,
+    "evidencia": "Por etapas"
+   }
+  ]
+ }
+]

@@ -91,3 +91,10 @@ El servidor pre-carga un mapa de URI Resources bajo el esquema `repo://` permiti
 
 ---
 *Este MCP sienta las bases para futuras implementaciones de V2 con mutaciones controladas, pero en la V1 el pacto sagrado es mantener el repositorio 100% inalterado por la Inteligencia Artificial.*
+
+## Solution Architect Trainer
+
+Herramientas de solo lectura: `sat_temario`, `sat_competencias`,
+`sat_buscar_concepto`, `sat_caso`, `sat_referencias` y
+`sat_esquema_evaluaciones`. No entregan respuestas correctas, soluciones ni
+rubricas, y no leen ni modifican los intentos (viven solo en el navegador).

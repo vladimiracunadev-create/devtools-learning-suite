@@ -1,0 +1,751 @@
+[
+ {
+  "id": "A12-001",
+  "area": "A12",
+  "subarea": "GSBPM",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué describe principalmente el GSBPM?",
+  "codigo": "",
+  "alternativas": [
+   "Las fases y subprocesos de la producción estadística",
+   "El metamodelo de objetos de información estadística",
+   "El formato de intercambio de datos agregados",
+   "Un producto de software para recolectar encuestas"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Es un lenguaje común sobre las actividades de producción.",
+  "justificacion": "No impone un orden estrictamente secuencial ni tecnología.",
+  "porQueNo": {
+   "1": "Corresponde a GSIM.",
+   "2": "Esa es la función de SDMX.",
+   "3": "GSBPM es un modelo de referencia, no un programa."
+  },
+  "fuente": "unece-gsbpm",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "gsbpm",
+   "proceso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-002",
+  "area": "A12",
+  "subarea": "GSBPM",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En GSBPM, codificar respuestas, editar, imputar y calcular ponderadores pertenece principalmente a la fase de:",
+  "codigo": "",
+  "alternativas": [
+   "Difundir",
+   "Procesar",
+   "Diseñar",
+   "Recolectar"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La fase Process prepara los datos para el análisis.",
+  "justificacion": "GSBPM ubica allí codificación, validación y edición, imputación, ponderación y agregados.",
+  "porQueNo": {
+   "0": "Publica y comunica los productos.",
+   "2": "Define métodos e instrumentos antes de ejecutar.",
+   "3": "Recolectar obtiene los datos; aún no los transforma para análisis."
+  },
+  "fuente": "unece-gsbpm",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "gsbpm",
+   "fases",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-003",
+  "area": "A12",
+  "subarea": "GSBPM",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Según el diagrama, tres operaciones implementan por separado la misma validación. ¿Qué propuesta usa mejor GSBPM como herramienta de arquitectura?",
+  "codigo": "encuesta A: captura -> validador A -> análisis\nencuesta B: captura -> validador B -> análisis\nencuesta C: captura -> validador C -> análisis",
+  "alternativas": [
+   "Eliminar la validación para reducir duplicación",
+   "Declarar que GSBPM exige construir un microservicio independiente por cada subproceso y por cada encuesta",
+   "Obligar a las tres a usar exactamente las mismas reglas de negocio",
+   "Mapear capacidades por subproceso y compartir un servicio de reglas configurable por operación"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Un modelo común permite detectar redundancias.",
+  "justificacion": "Se comparte la capacidad y se parametrizan las reglas.",
+  "porQueNo": {
+   "0": "Degrada la calidad.",
+   "1": "GSBPM no prescribe arquitectura técnica.",
+   "2": "Cada operación puede requerir reglas propias."
+  },
+  "fuente": "unece-gsbpm",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "gsbpm",
+   "arquitectura",
+   "diagrama"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-004",
+  "area": "A12",
+  "subarea": "GSIM",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es la relación correcta entre GSIM y GSBPM?",
+  "codigo": "",
+  "alternativas": [
+   "GSBPM es el formato XML de GSIM",
+   "GSIM reemplaza a GSBPM como lista de fases",
+   "GSIM define objetos de información; GSBPM describe los procesos que los usan y producen",
+   "Ambos son protocolos de red definidos para transmitir microdatos entre instituciones"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Uno cubre la información y el otro el proceso.",
+  "justificacion": "Se complementan dentro de los estándares de modernización.",
+  "porQueNo": {
+   "0": "GSBPM no es un formato.",
+   "1": "GSIM no es un modelo de fases.",
+   "3": "Son modelos conceptuales."
+  },
+  "fuente": "unece-gsbpm",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "gsim",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-005",
+  "area": "A12",
+  "subarea": "CSPA",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué busca la Common Statistical Production Architecture (CSPA)?",
+  "codigo": "",
+  "alternativas": [
+   "Favorecer servicios estadísticos reutilizables e interoperables entre organizaciones",
+   "Reemplazar el secreto estadístico por acuerdos de intercambio entre las organizaciones",
+   "Imponer un único proveedor de base de datos",
+   "Definir la muestra obligatoria de cada encuesta nacional"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Es una arquitectura de referencia orientada a servicios.",
+  "justificacion": "Promueve compartir componentes mediante interfaces acordadas.",
+  "porQueNo": {
+   "1": "No tiene ese alcance.",
+   "2": "Es independiente de productos.",
+   "3": "No regula muestreo."
+  },
+  "fuente": "unece-gsbpm",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "cspa",
+   "arquitectura"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-006",
+  "area": "A12",
+  "subarea": "SDMX",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En la estructura del fragmento, ¿qué papel cumplen AREA y PERIODO?",
+  "codigo": "DSD: dimensiones = FRECUENCIA, AREA, INDICADOR, PERIODO\n     medida      = OBS_VALUE\n     atributo    = ESTADO_OBS",
+  "alternativas": [
+   "Son las medidas observadas",
+   "Son dimensiones que identifican cada observación",
+   "Son atributos opcionales sin efecto en la identificación",
+   "Son el protocolo de transporte del mensaje"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Una DSD define dimensiones, atributos y medidas.",
+  "justificacion": "La combinación de valores de las dimensiones identifica la observación.",
+  "porQueNo": {
+   "0": "La medida es OBS_VALUE.",
+   "2": "Las dimensiones forman la clave de la observación.",
+   "3": "No describen transporte."
+  },
+  "fuente": "sdmx",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "sdmx",
+   "estructura",
+   "codigo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-007",
+  "area": "A12",
+  "subarea": "DDI",
+  "competencia": "C04",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Para qué se usa principalmente DDI?",
+  "codigo": "",
+  "alternativas": [
+   "Documentar microdatos, variables, cuestionarios y el ciclo de vida de estudios",
+   "Cifrar microdatos antes de publicarlos",
+   "Modelar procesos de negocio con compuertas",
+   "Balancear la carga entre los servidores que publican los productos de difusión"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "DDI describe el contenido y contexto de los datos de estudios.",
+  "justificacion": "SDMX se orienta más al intercambio de datos y metadatos agregados.",
+  "porQueNo": {
+   "1": "Es un estándar de metadatos, no de cifrado.",
+   "2": "Corresponde a BPMN.",
+   "3": "No es un componente de infraestructura."
+  },
+  "fuente": "ddi",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "ddi",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-008",
+  "area": "A12",
+  "subarea": "Encuestas",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "En una encuesta probabilística, ¿para qué se usan los factores de expansión?",
+  "codigo": "",
+  "alternativas": [
+   "Para aumentar el número efectivo de entrevistas y reemplazar las no realizadas",
+   "Para eliminar la necesidad de validar datos",
+   "Para que las estimaciones representen a la población según el diseño muestral",
+   "Para cifrar las respuestas individuales"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Cada unidad representa a cierto número de unidades de la población.",
+  "justificacion": "Los ponderadores parten de las probabilidades de selección y se ajustan, por ejemplo, por no respuesta.",
+  "porQueNo": {
+   "0": "No crean observaciones nuevas.",
+   "1": "La validación sigue siendo necesaria.",
+   "3": "No tienen función criptográfica."
+  },
+  "fuente": "ine",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "encuestas",
+   "calidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-009",
+  "area": "A12",
+  "subarea": "Validación",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "La regla del fragmento detecta un registro. ¿Cuál es el tratamiento correcto?",
+  "codigo": "IF edad < 15 AND anios_experiencia > 20 THEN inconsistente\nfolio=F-000 (sintético)  edad=9  anios_experiencia=25",
+  "alternativas": [
+   "Marcarlo, conservar el original y resolverlo según una regla de edición documentada",
+   "Borrarlo en silencio para que no afecte los promedios",
+   "Publicarlo sin revisión, porque lo capturado en terreno no admite cuestionamiento",
+   "Cambiar la edad a cero directamente en la fuente"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "La edición debe ser trazable.",
+  "justificacion": "Separar dato original, marca y valor editado permite auditar y reproducir.",
+  "porQueNo": {
+   "1": "Sesga resultados y elimina trazabilidad.",
+   "2": "Ignora una inconsistencia detectada.",
+   "3": "Inventa un valor y altera el original."
+  },
+  "fuente": "unece-gsbpm",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "validacion",
+   "codigo",
+   "error"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-010",
+  "area": "A12",
+  "subarea": "Registros administrativos",
+  "competencia": "C04",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Se quiere usar un registro administrativo externo para producir un indicador. ¿Qué riesgo conceptual debe evaluarse antes de reemplazar una encuesta?",
+  "codigo": "",
+  "alternativas": [
+   "Que los datos administrativos no puedan almacenarse en bases relacionales",
+   "Que el organismo proveedor deba desarrollar sus sistemas con el mismo lenguaje de programación que el receptor",
+   "Que un registro grande sea insesgado por su tamaño",
+   "Que cobertura, unidades y definiciones del registro difieran de la población y concepto objetivo"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Los registros nacen para fines distintos a los estadísticos.",
+  "justificacion": "Se evalúan cobertura, oportunidad, definiciones, calidad, estabilidad y acuerdos de acceso.",
+  "porQueNo": {
+   "0": "No existe tal limitación.",
+   "1": "No es relevante para la validez del indicador.",
+   "2": "El volumen no corrige errores de cobertura."
+  },
+  "fuente": "unece-gsbpm",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "registros-administrativos",
+   "integracion",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-011",
+  "area": "A12",
+  "subarea": "Indicadores",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En un ejercicio sintético hay 90 personas desocupadas y 1.000 en la fuerza de trabajo, dentro de una población en edad de trabajar de 1.500. ¿Cuál es la tasa de desocupación?",
+  "codigo": "",
+  "alternativas": [
+   "66,7 %",
+   "18,0 %",
+   "6,0 %",
+   "9,0 %"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La tasa usa la fuerza de trabajo como denominador.",
+  "justificacion": "90 / 1.000 × 100 = 9 %.",
+  "porQueNo": {
+   "0": "Es la participación laboral: 1.000 sobre 1.500.",
+   "1": "Usa un denominador de 500, que no corresponde.",
+   "2": "Divide por la población en edad de trabajar."
+  },
+  "fuente": "ine",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "indicadores",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-012",
+  "area": "A12",
+  "subarea": "Secreto estadístico",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un tabulado sintético muestra una celda con una sola empresa y su facturación total. ¿Qué corresponde antes de difundirlo?",
+  "codigo": "",
+  "alternativas": [
+   "Ocultar únicamente esa celda y mantener publicados todos los totales de fila y columna que permiten calcularla",
+   "Aplicar control de divulgación, como agrupar o suprimir celdas, cuidando que no se deduzca por totales",
+   "Publicarlo porque no aparece el nombre de la empresa",
+   "Cambiar el color de la celda para advertir que es sensible"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El secreto estadístico también rige sobre agregados identificables.",
+  "justificacion": "El INE describe el secreto estadístico como la reserva de datos que permitan identificar informantes; la supresión complementaria evita la deducción.",
+  "porQueNo": {
+   "0": "Permite reconstruir el valor por diferencia.",
+   "2": "La empresa puede deducirse por sus características.",
+   "3": "No impide la divulgación."
+  },
+  "fuente": "ine-secreto",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "secreto-estadistico",
+   "difusion",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-013",
+  "area": "A12",
+  "subarea": "GSBPM e INE",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un informe de calidad de la ENUSC publicado por el INE incluye un anexo sobre GSBPM. ¿Qué afirmación es prudente?",
+  "codigo": "",
+  "alternativas": [
+   "GSBPM es una norma creada por el INE para la ENUSC",
+   "Hay evidencia de su uso en la documentación de esa operación; no basta para afirmar adopción en todo el INE",
+   "El anexo demuestra que el INE ya opera toda su producción estadística con servicios reutilizables basados en CSPA",
+   "Toda operación del INE tiene GSBPM implementado en software"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Hay que distinguir el estándar internacional de su adopción documentada.",
+  "justificacion": "La conclusión no debe exceder lo que muestra la fuente.",
+  "porQueNo": {
+   "0": "GSBPM es un estándar internacional promovido por UNECE.",
+   "2": "Documentar fases no demuestra una arquitectura técnica.",
+   "3": "La evidencia de un informe no permite generalizar."
+  },
+  "fuente": "ine-gsbpm",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "ine",
+   "gsbpm",
+   "documentacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-014",
+  "area": "A12",
+  "subarea": "Difusión",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué elementos favorecen una difusión estadística comprensible y confiable?",
+  "codigo": "",
+  "alternativas": [
+   "Calendario de publicación y política de revisiones",
+   "Metadatos con definiciones, cobertura y metodología",
+   "Cambiar cifras publicadas sin avisar cuando se detecten errores",
+   "Publicar microdatos identificables para demostrar transparencia"
+  ],
+  "correctas": [
+   0,
+   1
+  ],
+  "explicacion": "El usuario necesita saber qué mide la cifra y cuándo cambia.",
+  "justificacion": "La transparencia se apoya en metadatos y revisiones explícitas.",
+  "porQueNo": {
+   "2": "Las revisiones deben comunicarse.",
+   "3": "Vulnera el secreto estadístico."
+  },
+  "fuente": "unece-gsbpm",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "difusion",
+   "metadatos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-015",
+  "area": "A12",
+  "subarea": "Reproducibilidad",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "Para reproducir meses después una estimación publicada, ¿qué se debe conservar identificado?",
+  "codigo": "",
+  "alternativas": [
+   "La contraseña personal del analista",
+   "Versión del código, parámetros y reglas",
+   "Solo la imagen del gráfico publicado",
+   "Versión de los datos de entrada",
+   "Entorno o dependencias utilizadas"
+  ],
+  "correctas": [
+   1,
+   3,
+   4
+  ],
+  "explicacion": "Mismo insumo, código y entorno deben dar el mismo resultado.",
+  "justificacion": "También se fijan semillas cuando hay procesos aleatorios.",
+  "porQueNo": {
+   "0": "No es parte de la reproducibilidad y no debe conservarse así.",
+   "2": "No permite recalcular."
+  },
+  "fuente": "unece-gsbpm",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "reproducibilidad",
+   "versionado"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A12-016",
+  "area": "A12",
+  "subarea": "GSBPM",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "El GSBPM obliga a ejecutar todas sus fases y subprocesos en secuencia estricta.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Las fases son una referencia, no un flujo rígido.",
+  "justificacion": "La especificación admite iteraciones y caminos diferentes.",
+  "fuente": "unece-gsbpm",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "gsbpm",
+   "secuencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Falso",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: es un modelo flexible: los subprocesos pueden omitirse, repetirse o ejecutarse en distinto orden.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A12-017",
+  "area": "A12",
+  "subarea": "SDMX",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "SDMX y DDI pueden usarse de forma complementaria, por ejemplo documentando microdatos con DDI e intercambiando agregados con SDMX.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "No es necesario elegir uno solo.",
+  "justificacion": "Se requiere mantener el mapeo entre variables y conceptos.",
+  "fuente": "sdmx",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "sdmx",
+   "ddi",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Verdadero",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: cubren necesidades distintas del ciclo de datos: documentación de estudios y microdatos frente a intercambio estructurado de agregados.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A12-018",
+  "area": "A12",
+  "subarea": "Producción estadística",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Diseña a alto nivel la arquitectura de una operación estadística ficticia con captura web y en terreno sin conexión, hasta la difusión.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se valora una solución proporcionada y sin tecnología impuesta.",
+  "justificacion": "La arquitectura debe sostener calidad, confidencialidad y reproducibilidad.",
+  "fuente": "unece-gsbpm",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "diseño",
+   "arquitectura",
+   "gsbpm",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Cubre el flujo y lo relaciona con GSBPM",
+    "puntos": 2
+   },
+   {
+    "criterio": "Resuelve captura offline y trazabilidad",
+    "puntos": 2
+   },
+   {
+    "criterio": "Protege el secreto estadístico",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Mapear fases; diseño de cuestionario y metadatos; captura web y móvil offline con sincronización idempotente; zona cruda inmutable; validación, codificación, imputación y ponderación versionadas; análisis; control de divulgación; difusión de agregados; identificadores separados, roles, auditoría, respaldos y monitoreo."
+ },
+ {
+  "id": "A12-019",
+  "area": "A12",
+  "subarea": "Reproducibilidad",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "El proceso descrito produce resultados distintos en cada ejecución. Explica las causas y cómo corregirlo.",
+  "codigo": "datos = leer_tabla_en_linea()\ndatos = imputar_aleatorio(datos)   # sin semilla\npip install libreria               # sin versión",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Sin controlar insumos y azar no se puede auditar.",
+  "justificacion": "La reproducibilidad permite explicar cifras y revisiones.",
+  "fuente": "unece-gsbpm",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "reproducibilidad",
+   "codigo",
+   "resolucion-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Identifica entrada mutable y aleatoriedad",
+    "puntos": 2
+   },
+   {
+    "criterio": "Fija versiones, semilla y orden",
+    "puntos": 2
+   },
+   {
+    "criterio": "Agrega registro y verificación",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Lee una tabla que cambia, imputa al azar sin semilla y no fija versiones. Usar un corte versionado de datos, semilla y método documentados, orden determinista, dependencias fijadas, código en control de versiones, parámetros registrados y comparación de resultados."
+ },
+ {
+  "id": "A12-020",
+  "area": "A12",
+  "subarea": "Registros administrativos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Propón cómo evaluar e integrar un registro administrativo sintético como insumo estadístico.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Integrar exige más que cargar archivos.",
+  "justificacion": "La aptitud para el uso estadístico se demuestra y se vigila.",
+  "fuente": "unece-gsbpm",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "integracion",
+   "calidad",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Evalúa calidad y adecuación conceptual",
+    "puntos": 2
+   },
+   {
+    "criterio": "Define integración y enlace con protección de datos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Prevé cambios del proveedor y documentación",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Acordar acceso y base legal; analizar definiciones, cobertura, oportunidad y calidad; perfilar; armonizar clasificaciones; enlazar con seudónimos y medir errores de enlace; comparar con fuentes de referencia; monitorear cambios de esquema y reglas del proveedor; documentar linaje y limitaciones."
+ }
+]

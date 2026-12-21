@@ -1,0 +1,1518 @@
+[
+ {
+  "id": "A06-001",
+  "area": "A06",
+  "subarea": "Permisos",
+  "competencia": "C06",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué permisos concede chmod 640 sobre un archivo regular?",
+  "codigo": "",
+  "alternativas": [
+   "Propietario todo, grupo escribe, otros nada",
+   "Propietario lee, grupo lee y escribe, otros ejecutan",
+   "Propietario lee y escribe, grupo lee, otros nada",
+   "Propietario y grupo leen y escriben, otros leen"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Cada dígito suma lectura 4, escritura 2 y ejecución 1.",
+  "justificacion": "6 es rw para el propietario, 4 es r para el grupo y 0 nada para otros.",
+  "porQueNo": {
+   "0": "Eso correspondería a 720.",
+   "1": "Eso sería 461.",
+   "3": "Eso correspondería a 664."
+  },
+  "fuente": "linux",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "linux",
+   "permisos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-002",
+  "area": "A06",
+  "subarea": "Permisos",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "El usuario del servicio puede leer el archivo según sus bits, pero recibe Permission denied. ¿Cuál es la causa según la salida?",
+  "codigo": "drw-r----- root  appsvc /srv/app\n-rw-r----- appsvc appsvc /srv/app/config.ini\n# proceso: usuario appsvc (grupo appsvc)",
+  "alternativas": [
+   "Falta permiso de ejecución en el archivo de configuración",
+   "El archivo necesita el sticky bit",
+   "Falta permiso de ejecución (travesía) en el directorio /srv/app",
+   "El propietario del archivo debe ser root"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Para llegar a un archivo hay que poder atravesar cada directorio de la ruta.",
+  "justificacion": "El bit x en un directorio permite acceder a sus entradas.",
+  "porQueNo": {
+   "0": "Para leer un archivo no se necesita ejecutarlo.",
+   "1": "El sticky bit regula borrado en directorios.",
+   "3": "La salida muestra que appsvc ya tiene lectura."
+  },
+  "fuente": "linux",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "linux",
+   "permisos",
+   "error",
+   "codigo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-003",
+  "area": "A06",
+  "subarea": "Permisos",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un equipo necesita que los archivos nuevos en un directorio compartido hereden el grupo del directorio. ¿Qué configuración corresponde?",
+  "codigo": "",
+  "alternativas": [
+   "Activar SGID en el directorio y usar una umask que permita escritura de grupo",
+   "Activar el sticky bit en cada archivo",
+   "Activar SUID en el directorio",
+   "Aplicar chmod 777 de forma recursiva sobre todo el directorio compartido"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "SGID en un directorio propaga el grupo.",
+  "justificacion": "chmod g+s junto con umask 002 o ACL por defecto mantiene la colaboración con mínimo privilegio.",
+  "porQueNo": {
+   "1": "No cambia el grupo de los archivos nuevos.",
+   "2": "SUID en directorios no produce esa herencia en Linux.",
+   "3": "Abre el acceso a todos y no fija el grupo."
+  },
+  "fuente": "linux",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "linux",
+   "permisos",
+   "sgid",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-004",
+  "area": "A06",
+  "subarea": "Procesos",
+  "competencia": "C06",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es la forma correcta de pedir primero a un proceso que termine ordenadamente?",
+  "codigo": "",
+  "alternativas": [
+   "Enviar SIGTERM",
+   "Enviar SIGSTOP",
+   "Reiniciar el servidor",
+   "Enviar SIGKILL"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "SIGTERM permite ejecutar la rutina de cierre.",
+  "justificacion": "SIGKILL se reserva para procesos que no responden.",
+  "porQueNo": {
+   "1": "Suspende el proceso, no lo termina.",
+   "2": "Es desproporcionado y afecta otros servicios.",
+   "3": "No puede capturarse y no permite liberar recursos."
+  },
+  "fuente": "linux",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "linux",
+   "procesos",
+   "señales"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-005",
+  "area": "A06",
+  "subarea": "Procesos",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Con el estado mostrado, load average alto y CPU mayormente ociosa, ¿qué hipótesis investigar primero?",
+  "codigo": "load average: 24.1, 22.8, 20.3   (4 CPU)\n%Cpu: 3.0 us, 2.0 sy, 10.0 id, 85.0 wa\nSTAT D: 19 procesos",
+  "alternativas": [
+   "Saturación de CPU por cálculo intensivo",
+   "Certificado TLS vencido",
+   "Reglas de firewall que descartan el tráfico entrante y acumulan procesos",
+   "Procesos esperando entrada/salida en estado D, por disco o almacenamiento de red"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "En Linux la carga también cuenta tareas en espera ininterrumpible.",
+  "justificacion": "Con wa alto y procesos en D, se revisan latencia de disco y montajes.",
+  "porQueNo": {
+   "0": "La CPU está ociosa en la mayor parte.",
+   "1": "Produce errores de conexión, no procesos en estado D.",
+   "2": "No genera carga de ese tipo."
+  },
+  "fuente": "linux",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "linux",
+   "capacidad",
+   "log",
+   "resolucion-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-006",
+  "area": "A06",
+  "subarea": "Servicios",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se ejecutó systemctl start app y tras reiniciar el servidor el servicio no inició. ¿Qué faltó?",
+  "codigo": "",
+  "alternativas": [
+   "Configurar Restart=always en el cliente",
+   "Habilitarlo con systemctl enable",
+   "Dar permisos 777 al binario",
+   "Ejecutar systemctl daemon-reload tras cada reinicio"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "start actúa ahora; enable configura el arranque.",
+  "justificacion": "enable crea los enlaces según la sección [Install] de la unidad.",
+  "porQueNo": {
+   "0": "Restart actúa sobre un servicio ya iniciado y se define en la unidad.",
+   "2": "No influye en el arranque automático.",
+   "3": "Recarga definiciones de unidades; no habilita el arranque."
+  },
+  "fuente": "linux",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "linux",
+   "systemd",
+   "configuracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-007",
+  "area": "A06",
+  "subarea": "Servicios",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "El servicio falla tras editar su archivo de unidad y systemd avisa que el archivo cambió en disco. ¿Qué secuencia es la adecuada?",
+  "codigo": "Warning: The unit file of app.service changed on disk.",
+  "alternativas": [
+   "Ejecutar systemctl enable repetidamente",
+   "Borrar el journal completo y reinstalar el paquete desde cero",
+   "Reiniciar solo la interfaz de red",
+   "systemctl daemon-reload, reiniciar el servicio y revisar journalctl -u"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "systemd mantiene en memoria la definición cargada.",
+  "justificacion": "daemon-reload relee las unidades y el journal muestra la causa del fallo.",
+  "porQueNo": {
+   "0": "No aplica los cambios al proceso en ejecución.",
+   "1": "Destruye evidencia sin diagnosticar.",
+   "2": "No recarga unidades."
+  },
+  "fuente": "linux",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "linux",
+   "systemd",
+   "log",
+   "codigo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-008",
+  "area": "A06",
+  "subarea": "Red",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "La aplicación responde con curl local, pero desde otro equipo la conexión es rechazada. Según la salida, ¿por qué?",
+  "codigo": "$ ss -ltnp\nLISTEN 0 128 127.0.0.1:8080  users:((\"app\"))",
+  "alternativas": [
+   "El puerto supera el rango permitido para servicios",
+   "Escucha solo en la interfaz de loopback",
+   "El DNS del cliente tiene un TTL alto",
+   "El certificado TLS está autofirmado"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "127.0.0.1 no es accesible desde la red.",
+  "justificacion": "Debe enlazarse a una dirección de red, o publicarse tras un proxy local, con firewall apropiado.",
+  "porQueNo": {
+   "0": "8080 es un puerto válido.",
+   "2": "Con conexión rechazada se alcanzó el host.",
+   "3": "Se produciría un error TLS, no un rechazo TCP."
+  },
+  "fuente": "linux",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "linux",
+   "red",
+   "configuracion",
+   "error"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-009",
+  "area": "A06",
+  "subarea": "DNS",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se cambiará la IP de un servicio mañana. ¿Qué acción reduce el tiempo de convergencia de los clientes?",
+  "codigo": "",
+  "alternativas": [
+   "Borrar el registro DNS durante un día antes de crear el nuevo",
+   "Bajar el TTL con anticipación, al menos un TTL anterior antes del cambio",
+   "Bajar el TTL cinco minutos después del cambio",
+   "Subir el TTL justo al momento del cambio"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Las cachés respetan el TTL con que recibieron la respuesta.",
+  "justificacion": "La reducción debe propagarse antes de modificar la dirección.",
+  "porQueNo": {
+   "0": "Genera indisponibilidad y caché negativa.",
+   "2": "Las cachés ya guardaron el registro con el TTL previo.",
+   "3": "Prolonga la permanencia de respuestas en caché."
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "dns",
+   "migracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-010",
+  "area": "A06",
+  "subarea": "HTTP",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "El proxy registra que el servicio de aplicación no respondió dentro del tiempo de espera. ¿Qué código HTTP es el apropiado?",
+  "codigo": "",
+  "alternativas": [
+   "502 Bad Gateway",
+   "504 Gateway Timeout",
+   "404 Not Found",
+   "401 Unauthorized"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El intermediario agotó la espera.",
+  "justificacion": "RFC 9110 define 504 para la falta de respuesta oportuna del upstream.",
+  "porQueNo": {
+   "0": "Indica una respuesta inválida del servidor de origen.",
+   "2": "Indica recurso inexistente.",
+   "3": "Se refiere a credenciales."
+  },
+  "fuente": "rfc9110",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "http",
+   "proxy",
+   "log"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-011",
+  "area": "A06",
+  "subarea": "TLS",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un navegador valida el sitio, pero un cliente automatizado falla con el error mostrado. ¿Cuál es la causa más probable?",
+  "codigo": "curl: (60) SSL certificate problem: unable to get local issuer certificate",
+  "alternativas": [
+   "El DNS responde con un registro AAAA",
+   "La clave privada no se entregó al cliente",
+   "El servidor no envía el certificado intermedio de la cadena",
+   "El servidor usa HTTP/1.1 en vez de HTTP/2"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Algunos navegadores completan intermedios por caché o AIA.",
+  "justificacion": "El servidor debe presentar la cadena completa; desactivar la verificación no es solución.",
+  "porQueNo": {
+   "0": "La resolución no determina la confianza en el emisor.",
+   "1": "La clave privada nunca debe entregarse.",
+   "3": "La versión HTTP no afecta la validación de la cadena."
+  },
+  "fuente": "rfc9110",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "tls",
+   "error",
+   "codigo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-012",
+  "area": "A06",
+  "subarea": "Firewall",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Desde un cliente, el puerto A responde de inmediato 'connection refused' y el B agota el tiempo. ¿Cuál es la interpretación más probable?",
+  "codigo": "",
+  "alternativas": [
+   "A llega a un host sin servicio o con regla de rechazo; B probablemente descarta paquetes en el camino",
+   "A está descartando los paquetes en silencio, mientras B recibe la conexión pero no tiene ningún servicio escuchando",
+   "A tiene un certificado vencido y B usa UDP",
+   "Ambos casos prueban que el DNS está caído"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Un RST produce rechazo; el silencio produce timeout.",
+  "justificacion": "Es un indicio, que se confirma con capturas y revisión de reglas y rutas.",
+  "porQueNo": {
+   "1": "Es al revés: el descarte no responde.",
+   "2": "El rechazo TCP ocurre antes de TLS.",
+   "3": "Hubo resolución o se usó IP, y los síntomas difieren."
+  },
+  "fuente": "linux",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "firewall",
+   "resolucion-errores",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-013",
+  "area": "A06",
+  "subarea": "Proxy y balanceo",
+  "competencia": "C06",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué función caracteriza a un proxy inverso?",
+  "codigo": "",
+  "alternativas": [
+   "Almacena las copias de respaldo de las aplicaciones y las restaura cuando fallan",
+   "Representa a los clientes internos al salir a internet",
+   "Traduce nombres de dominio a direcciones",
+   "Recibe solicitudes en nombre de los servidores internos y las reenvía"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Se ubica delante del servidor.",
+  "justificacion": "Permite terminar TLS, enrutar y aplicar controles de forma central.",
+  "porQueNo": {
+   "0": "No es un sistema de respaldo.",
+   "1": "Ese es un proxy directo.",
+   "2": "Esa es la función del DNS."
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "proxy",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-014",
+  "area": "A06",
+  "subarea": "Proxy y balanceo",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En el diagrama, una instancia responde en TCP pero falla al acceder a la base y el balanceador le sigue enviando tráfico. ¿Qué mejora es la adecuada?",
+  "codigo": "cliente -> LB (check TCP) -> app1 (OK)\n                          -> app2 (puerto abre, consultas a BD fallan)",
+  "alternativas": [
+   "Aumentar el TTL del DNS del balanceador",
+   "Verificación de salud en la aplicación que refleje su capacidad de atender",
+   "Mantener la comprobación de puerto TCP, pero con intervalos más largos entre intentos",
+   "Activar afinidad de sesión para esa instancia"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El chequeo TCP solo prueba que hay un proceso escuchando.",
+  "justificacion": "Un endpoint de readiness permite sacar del grupo a la instancia incapaz, evitando que una falla de una dependencia compartida retire todas sin criterio.",
+  "porQueNo": {
+   "0": "No retira instancias defectuosas.",
+   "2": "El puerto ya responde; no detecta la falla.",
+   "3": "Fijaría usuarios en la instancia que falla."
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "balanceo",
+   "health-check",
+   "diagrama"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-015",
+  "area": "A06",
+  "subarea": "Almacenamiento",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Por qué un arreglo RAID no sustituye a los respaldos?",
+  "codigo": "",
+  "alternativas": [
+   "No tolera la falla de ningún disco",
+   "Replica también borrados y corrupción lógica y no ofrece versiones anteriores",
+   "Solo funciona con discos de estado sólido",
+   "Impide crear sobre el arreglo sistemas de archivos que admitan copias"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "RAID aporta disponibilidad, no recuperación histórica.",
+  "justificacion": "Se necesitan copias independientes, preferentemente fuera del sitio, y pruebas de restauración.",
+  "porQueNo": {
+   "0": "Varios niveles toleran fallas de disco.",
+   "2": "RAID no depende del tipo de disco.",
+   "3": "Sobre RAID se crean sistemas de archivos."
+  },
+  "fuente": "linux",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "almacenamiento",
+   "raid",
+   "respaldo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-016",
+  "area": "A06",
+  "subarea": "Almacenamiento",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "df muestra el volumen al 100 % pero du suma mucho menos tras borrar un log grande. ¿Qué explica la diferencia?",
+  "codigo": "$ df -h /var   -> 100%\n$ du -sh /var  -> 12G de 100G\n$ rm /var/log/app.log  (hecho antes)",
+  "alternativas": [
+   "Un proceso mantiene abierto el archivo borrado y el espacio no se libera",
+   "du no cuenta archivos pertenecientes a root al ejecutarse como root",
+   "El DNS aún apunta al volumen anterior",
+   "La umask impide liberar bloques"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El inodo persiste mientras haya un descriptor abierto.",
+  "justificacion": "lsof +L1 identifica el proceso; reiniciarlo o hacer que reabra el log libera el espacio.",
+  "porQueNo": {
+   "1": "Como root puede leer esos archivos.",
+   "2": "DNS no interviene en el espacio local.",
+   "3": "La umask solo afecta permisos de archivos nuevos."
+  },
+  "fuente": "linux",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "linux",
+   "disco",
+   "error",
+   "codigo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-017",
+  "area": "A06",
+  "subarea": "Virtualización",
+  "competencia": "C06",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué distingue a una máquina virtual de un contenedor Linux?",
+  "codigo": "",
+  "alternativas": [
+   "La máquina virtual no puede ejecutarse en la nube",
+   "El contenedor siempre ofrece mayor aislamiento de seguridad porque empaqueta sus dependencias",
+   "La máquina virtual ejecuta su propio kernel; el contenedor comparte el del anfitrión",
+   "El contenedor incluye un hipervisor propio"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Difieren en el nivel en que se virtualiza.",
+  "justificacion": "Los contenedores usan namespaces y cgroups sobre un kernel común.",
+  "porQueNo": {
+   "0": "Es la base de gran parte del cómputo en nube.",
+   "1": "Compartir kernel suele implicar menor aislamiento.",
+   "3": "No virtualiza hardware."
+  },
+  "fuente": "cncf",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "virtualizacion",
+   "contenedores",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-018",
+  "area": "A06",
+  "subarea": "Modelos de nube",
+  "competencia": "C06",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "El equipo solo quiere entregar código y que el proveedor administre sistema operativo y runtime. ¿Qué modelo describe esto?",
+  "codigo": "",
+  "alternativas": [
+   "SaaS",
+   "On-premises",
+   "IaaS",
+   "PaaS"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Cada modelo desplaza responsabilidades hacia el proveedor.",
+  "justificacion": "En PaaS el cliente gestiona la aplicación y sus datos.",
+  "porQueNo": {
+   "0": "Se consume una aplicación terminada.",
+   "1": "La institución administra toda la pila.",
+   "2": "El cliente administra sistema operativo y runtime."
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "nube",
+   "iaas",
+   "paas",
+   "saas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-019",
+  "area": "A06",
+  "subarea": "Modelos de nube",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En IaaS, ¿qué tarea sigue siendo normalmente responsabilidad del cliente?",
+  "codigo": "",
+  "alternativas": [
+   "Reemplazar discos defectuosos del proveedor",
+   "Parchear el sistema operativo de sus máquinas virtuales",
+   "Controlar el acceso físico a las salas",
+   "Mantener el hardware físico del centro de datos"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La responsabilidad es compartida y depende del modelo.",
+  "justificacion": "En IaaS el invitado, la configuración, las identidades y los datos son del cliente.",
+  "porQueNo": {
+   "0": "Es infraestructura física del proveedor.",
+   "2": "Lo gestiona el proveedor.",
+   "3": "Corresponde al proveedor."
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "nube",
+   "responsabilidad-compartida",
+   "seguridad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-020",
+  "area": "A06",
+  "subarea": "Nube híbrida",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Datos sensibles deben permanecer en instalaciones propias, pero hay picos estacionales de procesamiento sobre datos ya desidentificados. ¿Qué enfoque es coherente?",
+  "codigo": "",
+  "alternativas": [
+   "Permanecer solo on-premises, comprando de inmediato capacidad propia permanente para diez veces el máximo histórico observado",
+   "Híbrido: sistema de registro on-premises y ráfagas en nube de datos autorizados, con conectividad cifrada y costos acotados",
+   "Copiar toda la base identificada a un servicio público sin revisar clasificación",
+   "Publicar la base local en internet para que la nube la consulte"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La ubicación de cada carga se decide por datos, latencia y costo.",
+  "justificacion": "El diseño debe validar la desidentificación, la red, la identidad y el apagado de recursos.",
+  "porQueNo": {
+   "0": "Sobredimensiona sin evaluar alternativas.",
+   "2": "Viola la restricción de permanencia.",
+   "3": "Expone datos sensibles."
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "nube-hibrida",
+   "arquitectura",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-021",
+  "area": "A06",
+  "subarea": "IaC",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Al revisar el plan de Terraform mostrado sobre una base de datos, ¿qué se debe concluir?",
+  "codigo": "# db_instance.principal must be replaced\n-/+ resource \"db_instance\" \"principal\" {\n    ~ storage_encrypted = false -> true # forces replacement",
+  "alternativas": [
+   "El recurso se importará al estado sin cambios",
+   "Solo se actualizará una etiqueta sin interrupción",
+   "El recurso se destruirá y se creará de nuevo; hay que detenerse y revisar la pérdida de datos",
+   "El plan ya fue aplicado sobre la base de datos y la salida solo informa el resultado final obtenido"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "-/+ significa reemplazo.",
+  "justificacion": "Se revisa el atributo que fuerza el reemplazo, respaldos y protecciones como prevent_destroy.",
+  "porQueNo": {
+   "0": "Una importación no aparece como reemplazo.",
+   "1": "El símbolo -/+ indica reemplazo.",
+   "3": "plan muestra cambios propuestos."
+  },
+  "fuente": "terraform",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "terraform",
+   "plan",
+   "codigo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-022",
+  "area": "A06",
+  "subarea": "IaC",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Varias personas aplican Terraform sobre la misma infraestructura. ¿Qué práctica es necesaria?",
+  "codigo": "",
+  "alternativas": [
+   "Backend remoto compartido con bloqueo de estado y acceso restringido",
+   "Publicar el estado en el repositorio público",
+   "Borrar el archivo de estado antes de cada aplicación para partir de cero",
+   "Cada persona con su propio archivo de estado local"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El estado es la referencia compartida de lo administrado.",
+  "justificacion": "El bloqueo evita escrituras concurrentes y el control de acceso protege valores sensibles.",
+  "porQueNo": {
+   "1": "El estado puede contener secretos.",
+   "2": "Terraform perdería la relación con los recursos.",
+   "3": "Provoca divergencias y recursos duplicados."
+  },
+  "fuente": "terraform",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "terraform",
+   "estado",
+   "configuracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-023",
+  "area": "A06",
+  "subarea": "Costos y FinOps",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "La factura de nube subió y nadie sabe qué equipo consume. ¿Qué primer paso de FinOps es el adecuado?",
+  "codigo": "",
+  "alternativas": [
+   "Apagar recursos al azar hasta que baje la cuenta",
+   "Lograr visibilidad y asignación mediante etiquetas, responsables y presupuestos",
+   "Trasladar de inmediato todas las cargas de vuelta a instalaciones propias de la institución",
+   "Comprar compromisos a tres años para todo el consumo actual"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Primero se informa, luego se optimiza y se opera de forma continua.",
+  "justificacion": "Sin atribución no hay responsables ni decisiones de optimización.",
+  "porQueNo": {
+   "0": "Arriesga la operación.",
+   "2": "Es una decisión sin análisis.",
+   "3": "Puede fijar desperdicio antes de entenderlo."
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "finops",
+   "costos",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-024",
+  "area": "A06",
+  "subarea": "Capacidad",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un servicio recibe 200 solicitudes/s con tiempo medio en el sistema de 0,25 s, en régimen estable. Según la ley de Little, ¿cuántas solicitudes hay en curso en promedio?",
+  "codigo": "",
+  "alternativas": [
+   "800",
+   "200",
+   "25",
+   "50"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "L = λ × W = 200 × 0,25.",
+  "justificacion": "La ley de Little relaciona concurrencia, tasa y tiempo en sistemas estables; los picos requieren margen adicional.",
+  "porQueNo": {
+   "0": "Resulta de dividir 200 por 0,25; la ley multiplica.",
+   "1": "Es la tasa de llegada por segundo, no la concurrencia.",
+   "2": "Corresponde a 100 solicitudes/s, la mitad de la tasa."
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "capacidad",
+   "calculo",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-025",
+  "area": "A06",
+  "subarea": "Capacidad",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es una condición habitual para escalar horizontalmente una aplicación web?",
+  "codigo": "",
+  "alternativas": [
+   "Que las instancias no guarden en memoria local estado de sesión imprescindible",
+   "Que todas las instancias escriban el estado de sesión en un archivo local de su propio disco",
+   "Que exista exactamente una instancia activa",
+   "Que se desactiven las verificaciones de salud"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Las instancias intercambiables pueden agregarse y quitarse.",
+  "justificacion": "El estado se externaliza a un almacén compartido o al cliente de forma segura.",
+  "porQueNo": {
+   "1": "Cada instancia tiene su disco y habría conflictos.",
+   "2": "Eso contradice el escalamiento horizontal.",
+   "3": "Se necesitan para enrutar correctamente."
+  },
+  "fuente": "12factor",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "capacidad",
+   "escalamiento"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-026",
+  "area": "A06",
+  "subarea": "HTTP",
+  "competencia": "C06",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál de estos métodos HTTP está definido como idempotente?",
+  "codigo": "",
+  "alternativas": [
+   "POST",
+   "PATCH",
+   "CONNECT",
+   "PUT"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Repetir un PUT idéntico pretende el mismo efecto que una vez.",
+  "justificacion": "RFC 9110 clasifica PUT, DELETE y los métodos seguros como idempotentes.",
+  "porQueNo": {
+   "0": "No es idempotente por definición.",
+   "1": "No está definido como idempotente.",
+   "2": "No es un método idempotente."
+  },
+  "fuente": "rfc9110",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "http",
+   "metodos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-027",
+  "area": "A06",
+  "subarea": "Proxy y balanceo",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "Sobre balanceo de capa 4 y capa 7, selecciona las afirmaciones correctas.",
+  "codigo": "",
+  "alternativas": [
+   "Un balanceador L4 decide con datos de transporte, como direcciones y puertos",
+   "Un balanceador L4 reescribe rutas HTTP cifradas sin terminar TLS",
+   "Un balanceador L7 puede enrutar según ruta o encabezados HTTP",
+   "Un balanceador L7 no puede terminar TLS"
+  ],
+  "correctas": [
+   0,
+   2
+  ],
+  "explicacion": "La capa determina qué información puede usar.",
+  "justificacion": "L7 ofrece más control a cambio de procesar el protocolo de aplicación.",
+  "porQueNo": {
+   "1": "Sin descifrar no puede ver la ruta.",
+   "3": "Es una función habitual."
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "balanceo",
+   "L4",
+   "L7",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-028",
+  "area": "A06",
+  "subarea": "TLS",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué garantiza TLS correctamente configurado y validado entre cliente y servidor?",
+  "codigo": "",
+  "alternativas": [
+   "Que la aplicación no tenga vulnerabilidades de inyección",
+   "Confidencialidad de los datos en tránsito",
+   "Autenticación del servidor mediante su certificado",
+   "El cifrado de los datos almacenados en el servidor",
+   "Integridad de los datos en tránsito"
+  ],
+  "correctas": [
+   1,
+   2,
+   4
+  ],
+  "explicacion": "TLS protege el canal.",
+  "justificacion": "La protección de datos en reposo y la seguridad de la aplicación son controles distintos.",
+  "porQueNo": {
+   "0": "Las entradas maliciosas viajan cifradas e igual llegan.",
+   "3": "TLS protege el canal, no el reposo."
+  },
+  "fuente": "rfc9110",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "tls",
+   "seguridad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-029",
+  "area": "A06",
+  "subarea": "IaC",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué beneficios aporta administrar infraestructura como código con revisión en control de versiones?",
+  "codigo": "",
+  "alternativas": [
+   "Elimina cualquier posibilidad de cambios manuales en la consola",
+   "Entornos reproducibles a partir de definiciones",
+   "Reemplaza los respaldos de datos",
+   "Cambios revisables y con historial"
+  ],
+  "correctas": [
+   1,
+   3
+  ],
+  "explicacion": "El código describe el estado deseado.",
+  "justificacion": "La revisión y el plan permiten evaluar impacto antes de aplicar.",
+  "porQueNo": {
+   "0": "La deriva sigue siendo posible y debe detectarse.",
+   "2": "Recrear infraestructura no recupera sus datos."
+  },
+  "fuente": "terraform",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "iac",
+   "terraform",
+   "buenas-practicas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-030",
+  "area": "A06",
+  "subarea": "Red",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "Para la arquitectura del diagrama, ¿qué cambios reducen la exposición?",
+  "codigo": "internet -> [app :22, :8080]\ninternet -> [bd  :5432]",
+  "alternativas": [
+   "Ubicar la base en una subred privada accesible solo desde la aplicación",
+   "Restringir la administración SSH a una red o bastión controlado, con llaves",
+   "Abrir el puerto de la base a internet y confiar en una contraseña larga",
+   "Desactivar el firewall entre capas para simplificar",
+   "Exponer únicamente el proxy o balanceador en HTTPS"
+  ],
+  "correctas": [
+   0,
+   1,
+   4
+  ],
+  "explicacion": "Segmentar limita el alcance de un compromiso.",
+  "justificacion": "Se permiten solo los flujos necesarios entre capas.",
+  "porQueNo": {
+   "2": "La exposición directa sigue siendo innecesaria.",
+   "3": "Permite movimiento lateral."
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "red",
+   "diagrama",
+   "seguridad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A06-031",
+  "area": "A06",
+  "subarea": "Procesos",
+  "competencia": "C06",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "Un proceso zombie sigue consumiendo CPU hasta que se le envía SIGKILL.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Matarlo no tiene efecto; se atiende al proceso padre.",
+  "justificacion": "La acumulación puede agotar identificadores de proceso.",
+  "fuente": "linux",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "linux",
+   "zombie"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Falso",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: el zombie ya terminó; solo conserva su entrada hasta que el padre recoge su estado.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A06-032",
+  "area": "A06",
+  "subarea": "Almacenamiento",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Un snapshot de disco almacenado en el mismo sistema de almacenamiento es suficiente como único respaldo.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Un respaldo debe sobrevivir a la falla que busca cubrir.",
+  "justificacion": "Se requieren copias separadas y restauraciones probadas.",
+  "fuente": "linux",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "snapshot",
+   "respaldo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Falso",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: comparte dominio de falla con el original y puede perderse junto con él; además puede no ser consistente para la aplicación.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A06-033",
+  "area": "A06",
+  "subarea": "DNS",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Un registro CNAME apunta un nombre a otro nombre, no directamente a una dirección IP.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Permite cambiar la IP en un solo lugar.",
+  "justificacion": "Un CNAME define el nombre canónico de un alias.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "dns",
+   "cname",
+   "red"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Verdadero",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: es un alias; la dirección se obtiene resolviendo el nombre canónico mediante registros A o AAAA.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A06-034",
+  "area": "A06",
+  "subarea": "Costos y FinOps",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "vf",
+  "enunciado": "El autoescalado garantiza por sí solo que el gasto en nube disminuya.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Elasticidad no equivale a ahorro.",
+  "justificacion": "El costo depende de mínimos, máximos, métricas y componentes que no escalan a la baja.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "finops",
+   "autoscaling",
+   "costos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Falso",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: ajusta recursos según reglas; sin límites, métricas adecuadas y diseño puede aumentar el gasto.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A06-035",
+  "area": "A06",
+  "subarea": "Red",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Usuarios reportan que un portal interno no carga. Describe un diagnóstico por capas desde un cliente Linux.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "El orden evita suposiciones.",
+  "justificacion": "Cada prueba descarta una capa.",
+  "fuente": "linux",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "resolucion-errores",
+   "red",
+   "http"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Sigue un orden DNS, red, TLS, HTTP y aplicación",
+    "puntos": 2
+   },
+   {
+    "criterio": "Nombra herramientas y qué prueba cada una",
+    "puntos": 2
+   },
+   {
+    "criterio": "Revisa servidor y confirma la solución",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Delimitar alcance y cambios recientes; resolver nombre (dig/getent); probar ruta y puerto (ip route, nc); revisar TLS (openssl s_client); probar HTTP (curl -v) y leer código; en el servidor revisar servicio, puertos (ss), firewall, proxy, logs, disco y memoria; documentar y verificar la solución."
+ },
+ {
+  "id": "A06-036",
+  "area": "A06",
+  "subarea": "Proxy y balanceo",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Analiza la configuración del fragmento e indica problemas y correcciones.",
+  "codigo": "upstream app { server 10.0.0.5:8080; }\nserver {\n  listen 80;\n  location / {\n    proxy_pass http://app;\n    proxy_read_timeout 600s;\n  }\n}",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Un proxy mal configurado puede ocultar fallas y perder contexto.",
+  "justificacion": "La configuración debe responder a requisitos de seguridad y disponibilidad.",
+  "fuente": "mslearn",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "configuracion",
+   "nginx",
+   "diseño",
+   "error"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Identifica falta de TLS y redundancia",
+    "puntos": 2
+   },
+   {
+    "criterio": "Corrige timeouts y cabeceras",
+    "puntos": 2
+   },
+   {
+    "criterio": "Justifica y menciona cómo validar el cambio",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Un único upstream es punto de falla; no hay TLS; el timeout de 600s retiene conexiones; no se reenvían Host ni cabeceras de origen del cliente. Proponer TLS, al menos dos instancias con verificación, timeouts acordes, proxy_set_header Host y X-Forwarded-*, confiando en ellas solo desde el proxy, y logs."
+ },
+ {
+  "id": "A06-037",
+  "area": "A06",
+  "subarea": "Modelos de nube",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Compara IaaS, PaaS y SaaS para una institución que necesita un sistema de mesa de ayuda y propone cómo decidir.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Elegir el modelo es elegir qué se administra.",
+  "justificacion": "Las funciones no diferenciadoras suelen favorecer SaaS si cumple requisitos.",
+  "fuente": "mslearn",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "nube",
+   "comparacion",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Distingue responsabilidades de cada modelo",
+    "puntos": 2
+   },
+   {
+    "criterio": "Decide según requisitos y costo total",
+    "puntos": 2
+   },
+   {
+    "criterio": "Considera datos y estrategia de salida",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "SaaS entrega la aplicación con menor operación pero menos control; PaaS permite desarrollar sin administrar el sistema operativo; IaaS da control con mayor carga. Para una necesidad estándar conviene evaluar SaaS, considerando datos, ubicación, integración, costo total, salida y requisitos normativos."
+ },
+ {
+  "id": "A06-038",
+  "area": "A06",
+  "subarea": "Capacidad",
+  "competencia": "C06",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Un formulario en línea tendrá un pico anual de diez veces el tráfico normal. Explica cómo planificarías capacidad y costo.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Planificar es validar antes del pico.",
+  "justificacion": "Escalar la capa web no resuelve un límite en la base de datos.",
+  "fuente": "mslearn",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "capacidad",
+   "costos",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Basa la estimación en mediciones y supuestos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Identifica cuellos de botella y mecanismos de escalamiento",
+    "puntos": 2
+   },
+   {
+    "criterio": "Controla costo y prevé reducción y contingencia",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Estimar demanda y concurrencia con supuestos explícitos, medir con pruebas de carga, identificar el cuello de botella (base, conexiones), definir SLO, escalar horizontalmente donde sea posible, usar colas o caché cuando corresponda, preescalar, fijar límites y presupuestos, ensayar, monitorear y reducir después."
+ },
+ {
+  "id": "A06-039",
+  "area": "A06",
+  "subarea": "IaC",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "El fragmento de Terraform define una regla de acceso y una clave. Indica los riesgos y cómo los corregirías.",
+  "codigo": "cidr_blocks = [\"0.0.0.0/0\"]\nfrom_port   = 22\ndb_password = \"ejemplo-no-real\"",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "El código de infraestructura puede introducir riesgos a escala.",
+  "justificacion": "Un secreto ya versionado debe considerarse comprometido.",
+  "fuente": "terraform",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "terraform",
+   "configuracion",
+   "seguridad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Detecta la exposición de SSH",
+    "puntos": 1
+   },
+   {
+    "criterio": "Detecta el secreto y exige rotarlo",
+    "puntos": 2
+   },
+   {
+    "criterio": "Protege estado y previene con controles automáticos",
+    "puntos": 2
+   }
+  ],
+  "respuestaModelo": "SSH abierto a todo internet y secreto escrito en el código. Restringir a redes autorizadas o bastión/VPN, usar gestor de secretos, rotar la credencial expuesta, marcar variables sensibles sabiendo que el estado puede contenerlas, proteger el estado y analizar el código en la canalización."
+ },
+ {
+  "id": "A06-040",
+  "area": "A06",
+  "subarea": "Procesos",
+  "competencia": "C06",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Un servicio se reinicia solo y el kernel registra lo mostrado. Explica la causa y el plan de acción.",
+  "codigo": "kernel: Out of memory: Killed process 2314 (app) anon-rss:7812344kB",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "El reinicio es un síntoma.",
+  "justificacion": "Aumentar memoria sin entender el consumo puede solo retrasar la falla.",
+  "fuente": "linux",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "linux",
+   "log",
+   "memoria",
+   "resolucion-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Identifica el OOM killer",
+    "puntos": 1
+   },
+   {
+    "criterio": "Investiga la causa con evidencia",
+    "puntos": 2
+   },
+   {
+    "criterio": "Propone corrección y prevención",
+    "puntos": 2
+   }
+  ],
+  "respuestaModelo": "El OOM killer terminó el proceso por falta de memoria. Confirmar con journalctl -k y métricas, distinguir límite de cgroup o agotamiento del host, buscar fuga o configuración de memoria excesiva, ajustar límites o capacidad, y alertar antes del agotamiento; el reinicio automático solo mitiga."
+ }
+]

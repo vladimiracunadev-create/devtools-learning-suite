@@ -1,0 +1,1438 @@
+[
+ {
+  "id": "A08-001",
+  "area": "A08",
+  "subarea": "Cultura DevOps",
+  "competencia": "C07",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál describe mejor el propósito de DevOps?",
+  "codigo": "",
+  "alternativas": [
+   "Integrar desarrollo y operación para entregar cambios frecuentes, confiables y con retroalimentación",
+   "Crear un cargo que ejecute los despliegues en reemplazo de los equipos de desarrollo y de operación",
+   "Eliminar los controles de cambio para acelerar la publicación de nuevas versiones",
+   "Adoptar una herramienta única de pipelines que sustituya los procesos de operación"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Es cultura, prácticas y automatización compartidas.",
+  "justificacion": "El objetivo es flujo y estabilidad a la vez.",
+  "porQueNo": {
+   "1": "DevOps no es un silo adicional.",
+   "2": "Los controles se automatizan, no desaparecen.",
+   "3": "Las herramientas apoyan, no definen DevOps."
+  },
+  "fuente": "12factor",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-002",
+  "area": "A08",
+  "subarea": "CI/CD",
+  "competencia": "C07",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué distingue la entrega continua del despliegue continuo?",
+  "codigo": "",
+  "alternativas": [
+   "La entrega continua aplica solo a aplicaciones y el despliegue continuo solo a bases",
+   "La entrega continua omite pruebas automatizadas y el despliegue continuo las exige",
+   "La entrega continua publica a producción en cada commit y el despliegue requiere comité de cambios previo",
+   "En entrega continua el cambio queda listo para producción con aprobación; en despliegue continuo sale automáticamente"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La diferencia está en la decisión final de pasar a producción.",
+  "justificacion": "Ambas mantienen el software siempre desplegable.",
+  "porQueNo": {
+   "0": "No se distinguen por el tipo de sistema.",
+   "1": "Ambas requieren pruebas automatizadas.",
+   "2": "Los términos están invertidos."
+  },
+  "fuente": "gha",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-003",
+  "area": "A08",
+  "subarea": "Artefactos",
+  "competencia": "C07",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es el principio \"construir una vez, desplegar muchas\"?",
+  "codigo": "",
+  "alternativas": [
+   "Promover el mismo artefacto entre ambientes, cambiando solo la configuración externa",
+   "Construir una sola imagen por año y aplicar los parches dentro de los servidores",
+   "Usar la misma configuración y las mismas credenciales en todos los ambientes",
+   "Compilar de nuevo en cada ambiente para adaptar el binario a sus parámetros locales"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Lo probado es lo que llega a producción.",
+  "justificacion": "Separar artefacto y configuración asegura trazabilidad.",
+  "porQueNo": {
+   "1": "Genera deriva y es inseguro.",
+   "2": "La configuración debe variar por ambiente.",
+   "3": "Se desplegaría algo distinto de lo probado."
+  },
+  "fuente": "12factor",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-004",
+  "area": "A08",
+  "subarea": "Pipelines",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En este workflow de GitHub Actions, ¿qué logra needs?",
+  "codigo": "jobs:\n  test: {runs-on: ubuntu-latest, steps: [...]}\n  deploy:\n    needs: test\n    runs-on: ubuntu-latest",
+  "alternativas": [
+   "deploy se ejecuta solo después de que test termine con éxito",
+   "deploy reutiliza automáticamente los archivos generados por test",
+   "deploy se ejecuta siempre, incluso si test termina en falla",
+   "deploy y test se ejecutan en paralelo compartiendo el mismo runner"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "needs define el grafo de dependencias entre jobs.",
+  "justificacion": "Actúa como puerta de calidad básica.",
+  "porQueNo": {
+   "1": "Los archivos deben pasarse como artefactos.",
+   "2": "Por defecto se omite si el job requerido falla.",
+   "3": "needs crea dependencia secuencial."
+  },
+  "fuente": "gha",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "analisis-configuracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-005",
+  "area": "A08",
+  "subarea": "Pipelines",
+  "competencia": "C07",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "Un pipeline falla de forma intermitente por una prueba que depende del orden de ejecución. ¿Qué acción es correcta?",
+  "codigo": "",
+  "alternativas": [
+   "Ampliar el tiempo máximo del job para que las pruebas terminen en cualquier orden en que se ejecuten",
+   "Aislar el estado de la prueba y corregirla, registrando temporalmente su cuarentena si bloquea",
+   "Reintentar el pipeline hasta que termine en verde y publicar la versión obtenida",
+   "Eliminar la etapa de pruebas en la rama principal para no retrasar las entregas"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Las pruebas inestables deben tratarse como defectos.",
+  "justificacion": "Cada prueba debe preparar y limpiar su propio estado.",
+  "porQueNo": {
+   "0": "El problema es de dependencia, no de tiempo.",
+   "2": "Oculta el defecto y destruye la confianza.",
+   "3": "Quita el control de calidad."
+  },
+  "fuente": "gha",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "resolucion-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-006",
+  "area": "A08",
+  "subarea": "Estrategias de despliegue",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué estrategia expone la versión nueva a un porcentaje pequeño de usuarios y amplía según las métricas?",
+  "codigo": "",
+  "alternativas": [
+   "Big bang",
+   "Blue-green",
+   "Recreate",
+   "Canary"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El canary limita el radio de impacto.",
+  "justificacion": "Requiere métricas comparables y criterio de reversión.",
+  "porQueNo": {
+   "0": "Publica a todos a la vez.",
+   "1": "Cambia todo el tráfico entre dos entornos completos.",
+   "2": "Detiene la versión anterior antes de iniciar la nueva."
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-007",
+  "area": "A08",
+  "subarea": "Estrategias de despliegue",
+  "competencia": "C07",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "Se necesita revertir en segundos un despliegue, con presupuesto para duplicar temporalmente la infraestructura. ¿Qué estrategia conviene?",
+  "codigo": "",
+  "alternativas": [
+   "Blue-green, conmutando el tráfico de vuelta al entorno anterior",
+   "Recreate con respaldo del servidor antes de cada publicación",
+   "Feature branches de larga duración fusionadas tras la aprobación",
+   "Rolling update sin conservar la versión previa de la imagen"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Ambos entornos coexisten y el cambio es de enrutamiento.",
+  "justificacion": "Los cambios de esquema deben ser compatibles hacia atrás.",
+  "porQueNo": {
+   "1": "Implica indisponibilidad y restauración lenta.",
+   "2": "Es gestión de código, no despliegue.",
+   "3": "La reversión sería gradual y sin origen claro."
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-008",
+  "area": "A08",
+  "subarea": "Base de datos",
+  "competencia": "C07",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Se renombrará una columna usada por la aplicación sin interrumpir el servicio durante un rolling update. ¿Qué secuencia es adecuada?",
+  "codigo": "",
+  "alternativas": [
+   "Eliminar la columna antigua primero para forzar que todos usen el nombre nuevo",
+   "Renombrar la columna y desplegar la aplicación nueva en la misma ventana sin más pasos previos de migración",
+   "Desplegar la aplicación nueva primero y renombrar la columna al reiniciar cada réplica",
+   "Expandir agregando la columna nueva, migrar datos y código, y contraer eliminando la antigua después"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El patrón expand and contract mantiene compatibilidad.",
+  "justificacion": "Durante el despliegue conviven dos versiones del código.",
+  "porQueNo": {
+   "0": "Rompe la versión en ejecución y arriesga datos.",
+   "1": "Las instancias antiguas fallarían.",
+   "2": "La nueva fallaría antes del cambio y las antiguas después."
+  },
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-009",
+  "area": "A08",
+  "subarea": "Feature flags",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué permite un feature flag?",
+  "codigo": "",
+  "alternativas": [
+   "Cifrar las secciones de código que aún no han sido aprobadas para producción",
+   "Eliminar las pruebas de las funciones que permanecen desactivadas",
+   "Reemplazar el control de versiones por configuraciones en tiempo de ejecución",
+   "Separar el despliegue del código de la activación de la funcionalidad"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Permite activar gradualmente y desactivar rápido.",
+  "justificacion": "Los flags deben retirarse para no acumular deuda.",
+  "porQueNo": {
+   "0": "No cifra nada.",
+   "1": "Deben probarse ambos estados.",
+   "2": "No sustituye a Git."
+  },
+  "fuente": "12factor",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-010",
+  "area": "A08",
+  "subarea": "IaC",
+  "competencia": "C07",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es el principal beneficio de la infraestructura como código?",
+  "codigo": "",
+  "alternativas": [
+   "Sustituir la necesidad de respaldar los datos",
+   "Definir entornos versionados, revisables y reproducibles",
+   "Evitar cualquier costo de infraestructura en la nube",
+   "Garantizar que no existan vulnerabilidades en los servidores"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El código describe la infraestructura deseada.",
+  "justificacion": "Reduce configuración manual y deriva.",
+  "porQueNo": {
+   "0": "Los datos requieren respaldo aparte.",
+   "2": "No elimina el costo.",
+   "3": "Puede replicar errores; requiere análisis."
+  },
+  "fuente": "terraform",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-011",
+  "area": "A08",
+  "subarea": "IaC",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué diferencia un enfoque declarativo de uno imperativo?",
+  "codigo": "",
+  "alternativas": [
+   "El declarativo no permite versionado; el imperativo sí se guarda en repositorios",
+   "El declarativo ejecuta comandos en orden; el imperativo calcula solo las diferencias",
+   "El declarativo describe el estado deseado; el imperativo detalla los pasos para alcanzarlo",
+   "El declarativo sirve solo para contenedores; el imperativo, solo para máquinas"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La herramienta calcula cómo converger al estado declarado.",
+  "justificacion": "Facilita idempotencia.",
+  "porQueNo": {
+   "0": "Ambos pueden versionarse.",
+   "1": "Está invertido.",
+   "3": "No depende del tipo de recurso."
+  },
+  "fuente": "terraform",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-012",
+  "area": "A08",
+  "subarea": "IaC",
+  "competencia": "C07",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Alguien modificó manualmente un recurso administrado por Terraform. ¿Qué muestra el siguiente plan y qué corresponde?",
+  "codigo": "~ resource \"firewall\" \"api\"\n    ~ allowed_cidr = \"0.0.0.0/0\" -> \"10.0.0.0/8\"\nPlan: 0 to add, 1 to change, 0 to destroy.",
+  "alternativas": [
+   "Hay deriva: aplicar restauraría la red interna; antes se confirma el origen del cambio y se corrige",
+   "El plan no hará cambios porque las modificaciones manuales prevalecen sobre el código",
+   "El recurso será destruido y creado de nuevo: se debe programar una ventana larga",
+   "El plan abrirá el acceso a todo Internet: se debe rechazar y borrar el archivo de estado antes de volver a planificar"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El signo ~ indica modificación; a la izquierda está el valor actual.",
+  "justificacion": "La deriva debe investigarse por riesgo de seguridad y para evitar repetición.",
+  "porQueNo": {
+   "1": "Terraform propone reconciliar con el código.",
+   "2": "El plan indica un cambio en sitio.",
+   "3": "La flecha va de 0.0.0.0/0 hacia 10.0.0.0/8, es decir, restringe."
+  },
+  "fuente": "terraform",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "resolucion-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-013",
+  "area": "A08",
+  "subarea": "IaC",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Por qué el estado de Terraform debe guardarse en un backend remoto con bloqueo?",
+  "codigo": "",
+  "alternativas": [
+   "Para que el proveedor de nube ejecute los planes sin necesidad de credenciales configuradas en cada equipo",
+   "Para que los recursos creados queden replicados automáticamente en otra región",
+   "Para compartirlo, evitar ejecuciones concurrentes que lo corrompan y proteger datos sensibles",
+   "Para eliminar la necesidad de guardar el código de infraestructura en Git"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El estado mapea código y recursos reales.",
+  "justificacion": "Puede contener secretos, por lo que requiere control de acceso.",
+  "porQueNo": {
+   "0": "Las credenciales siguen siendo necesarias.",
+   "1": "El estado no replica recursos.",
+   "3": "El código sigue versionándose."
+  },
+  "fuente": "terraform",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-014",
+  "area": "A08",
+  "subarea": "Versionado",
+  "competencia": "C07",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "En versionado semántico, ¿qué número se incrementa ante un cambio incompatible en la API pública?",
+  "codigo": "",
+  "alternativas": [
+   "El identificador de build",
+   "El de parche (PATCH)",
+   "El mayor (MAJOR)",
+   "El menor (MINOR)"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "MAJOR.MINOR.PATCH comunica compatibilidad.",
+  "justificacion": "Permite a consumidores decidir actualizaciones.",
+  "porQueNo": {
+   "0": "Es metadato y no expresa compatibilidad.",
+   "1": "Se usa para correcciones compatibles.",
+   "3": "Se usa para funciones compatibles."
+  },
+  "fuente": "git",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-015",
+  "area": "A08",
+  "subarea": "Git",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se publicó en una rama compartida un commit defectuoso. ¿Cómo revertirlo sin reescribir la historia?",
+  "codigo": "",
+  "alternativas": [
+   "git reset --hard al commit previo seguido de push forzado",
+   "git rebase -i para eliminar el commit y publicar de nuevo",
+   "git checkout del commit anterior en modo detached",
+   "git revert del commit, que crea un commit inverso"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "revert conserva trazabilidad.",
+  "justificacion": "No rompe los clones de los demás.",
+  "porQueNo": {
+   "0": "Reescribe la historia compartida.",
+   "1": "También reescribe la historia.",
+   "2": "No modifica la rama remota."
+  },
+  "fuente": "git",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "resolucion-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-016",
+  "area": "A08",
+  "subarea": "DevSecOps",
+  "competencia": "C07",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué significa \"shift left\" en seguridad?",
+  "codigo": "",
+  "alternativas": [
+   "Ejecutar las pruebas de seguridad solo después de publicar en producción",
+   "Incorporar controles de seguridad desde etapas tempranas del ciclo de desarrollo",
+   "Trasladar la responsabilidad de seguridad exclusivamente al área de operaciones",
+   "Reemplazar las revisiones humanas por un firewall perimetral más estricto"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Detectar antes abarata la corrección.",
+  "justificacion": "No elimina controles en ejecución.",
+  "porQueNo": {
+   "0": "Es lo contrario.",
+   "2": "La responsabilidad es compartida.",
+   "3": "No se refiere a la red."
+  },
+  "fuente": "owasp",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-017",
+  "area": "A08",
+  "subarea": "DevSecOps",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué diferencia a SAST de DAST?",
+  "codigo": "",
+  "alternativas": [
+   "SAST requiere producción; DAST puede usarse solo en el equipo del desarrollador",
+   "SAST prueba la aplicación en ejecución; DAST revisa el código fuente estáticamente",
+   "SAST revisa solo licencias; DAST revisa solo dependencias de terceros",
+   "SAST analiza código sin ejecutarlo; DAST prueba la aplicación en ejecución desde fuera"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Son complementarios.",
+  "justificacion": "Detectan clases distintas de problemas.",
+  "porQueNo": {
+   "0": "SAST no requiere ejecución.",
+   "1": "Está invertido.",
+   "2": "Eso es parte del análisis de composición."
+  },
+  "fuente": "owasp",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-018",
+  "area": "A08",
+  "subarea": "DevSecOps",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se publica una vulnerabilidad crítica en una librería y se debe saber qué sistemas la usan. ¿Qué práctica ayuda más?",
+  "codigo": "",
+  "alternativas": [
+   "Mantener un SBOM por artefacto y análisis de composición de software",
+   "Ejecutar pruebas unitarias con cobertura superior al noventa por ciento",
+   "Guardar en una wiki el diagrama lógico de cada aplicación institucional",
+   "Aplicar un linter de estilo en todos los repositorios de la organización"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El SBOM lista componentes y versiones.",
+  "justificacion": "Permite localizar exposición y priorizar.",
+  "porQueNo": {
+   "1": "La cobertura no inventaría componentes.",
+   "2": "Raramente registra versiones de librerías.",
+   "3": "No detecta dependencias vulnerables."
+  },
+  "fuente": "owasp",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-019",
+  "area": "A08",
+  "subarea": "Secretos",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un desarrollador subió una clave de API a un repositorio. ¿Cuál es la primera medida efectiva?",
+  "codigo": "",
+  "alternativas": [
+   "Codificar la clave en base64 y volver a subir el archivo corregido",
+   "Volver privado el repositorio y conservar la misma clave activa",
+   "Revocar o rotar la clave, y luego limpiar el historial y revisar su uso",
+   "Borrar el archivo en un nuevo commit y dar el incidente por cerrado"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Una clave expuesta debe considerarse comprometida.",
+  "justificacion": "Rotar elimina el riesgo; reescribir historia es complementario.",
+  "porQueNo": {
+   "0": "base64 no protege.",
+   "1": "Pudo haber sido copiada.",
+   "3": "La clave sigue en el historial."
+  },
+  "fuente": "git",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "resolucion-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-020",
+  "area": "A08",
+  "subarea": "Secretos",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué problema tiene este paso de un pipeline?",
+  "codigo": "- run: |\n    curl -H \"Authorization: Bearer ghp_9f3a...\" \\\n      https://registry.example/deploy",
+  "alternativas": [
+   "El paso necesita ejecutarse como root para que la cabecera se transmita cifrada",
+   "curl no admite cabeceras de autorización dentro de un bloque run multilínea",
+   "El token está escrito en el código; debe inyectarse desde un almacén de secretos con mínimo privilegio",
+   "El uso de Bearer obliga a enviar el token como parámetro en la URL del servicio para que sea aceptado"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Un secreto en el repositorio queda expuesto a quien lo lea.",
+  "justificacion": "Idealmente credenciales efímeras mediante OIDC.",
+  "porQueNo": {
+   "0": "El cifrado depende de TLS, no de root.",
+   "1": "curl las admite.",
+   "3": "Enviarlo en URL sería peor."
+  },
+  "fuente": "gha",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "analisis-configuracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-021",
+  "area": "A08",
+  "subarea": "Cadena de suministro",
+  "competencia": "C07",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "¿Qué control permite verificar que la imagen desplegada fue producida por el pipeline autorizado?",
+  "codigo": "",
+  "alternativas": [
+   "Restringir el acceso SSH a los nodos donde se ejecutan los contenedores",
+   "Analizar la imagen con antivirus después de que el contenedor esté en ejecución",
+   "Firmar el artefacto y su procedencia, y exigir la verificación en la admisión",
+   "Nombrar la imagen con el identificador del ticket de cambio aprobado"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La firma vincula digest e identidad del emisor.",
+  "justificacion": "La política de admisión impide desplegar artefactos no verificados.",
+  "porQueNo": {
+   "0": "No prueba el origen del artefacto.",
+   "1": "Es tardío y no acredita procedencia.",
+   "3": "El nombre puede ser falsificado."
+  },
+  "fuente": "cncf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-022",
+  "area": "A08",
+  "subarea": "Métricas DORA",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es una métrica de estabilidad de la entrega según DORA?",
+  "codigo": "",
+  "alternativas": [
+   "Cantidad de líneas de código por persona",
+   "Horas extraordinarias del equipo de operación",
+   "Tasa de fallos de los cambios desplegados",
+   "Número de reuniones de coordinación semanales"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Se complementa con frecuencia de despliegue, lead time y tiempo de recuperación.",
+  "justificacion": "Equilibra velocidad y estabilidad.",
+  "porQueNo": {
+   "0": "No mide entrega ni estabilidad.",
+   "1": "No es métrica de DORA.",
+   "3": "No es métrica de DORA."
+  },
+  "fuente": "cncf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-023",
+  "area": "A08",
+  "subarea": "Métricas DORA",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En un mes hubo 40 despliegues y 6 causaron incidentes que requirieron corrección. ¿Cuál es la tasa de fallo de cambios?",
+  "codigo": "",
+  "alternativas": [
+   "15 %",
+   "6 %",
+   "85 %",
+   "17,6 %"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Tasa = despliegues fallidos / despliegues totales.",
+  "justificacion": "6/40 = 0,15.",
+  "porQueNo": {
+   "1": "Confunde cantidad de fallos con porcentaje.",
+   "2": "Es la proporción exitosa.",
+   "3": "Divide 6 por 34 en lugar de 40."
+  },
+  "fuente": "cncf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-024",
+  "area": "A08",
+  "subarea": "Gobierno de cambios",
+  "competencia": "C07",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Una institución exige segregación de funciones en los pases a producción. ¿Cómo cumplirla sin perder automatización?",
+  "codigo": "",
+  "alternativas": [
+   "Prohibir los pipelines y ejecutar los despliegues por consola con dos personas presentes durante cada publicación",
+   "Permitir que el autor apruebe su cambio si las pruebas automáticas terminan en verde",
+   "Entregar a cada desarrollador acceso administrador a producción con bitácora manual",
+   "Pipeline con aprobación por una persona distinta del autor, permisos acotados y registro auditable"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Los controles se codifican en el flujo.",
+  "justificacion": "La plataforma deja evidencia de quién, qué y cuándo.",
+  "porQueNo": {
+   "0": "Menos trazable y más propenso a error.",
+   "1": "El autor no debe autoaprobar.",
+   "2": "Contradice la segregación."
+  },
+  "fuente": "gha",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-025",
+  "area": "A08",
+  "subarea": "GitOps",
+  "competencia": "C07",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "¿Qué caracteriza a GitOps en modalidad pull?",
+  "codigo": "",
+  "alternativas": [
+   "Cada operador edita el clúster y luego documenta el cambio en el repositorio",
+   "Git almacena los datos productivos y los replica hacia las bases de datos",
+   "Un agente en el entorno reconcilia continuamente con el estado declarado en Git",
+   "El pipeline empuja cambios por SSH a cada servidor cuando alguien lo ejecuta"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El repositorio es la fuente de verdad.",
+  "justificacion": "Permite detectar deriva y revertir mediante commits.",
+  "porQueNo": {
+   "0": "La fuente de verdad es Git, no el clúster.",
+   "1": "Git no es para datos productivos.",
+   "3": "Eso es un modelo push."
+  },
+  "fuente": "cncf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-026",
+  "area": "A08",
+  "subarea": "Pruebas",
+  "competencia": "C07",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "En una arquitectura con varios equipos, ¿qué pruebas detectan temprano incompatibilidades entre consumidor y proveedor de una API?",
+  "codigo": "",
+  "alternativas": [
+   "Pruebas manuales de aceptación realizadas antes de cada entrega trimestral",
+   "Pruebas de carga sobre el proveedor en un ambiente de preproducción",
+   "Pruebas unitarias del proveedor con dependencias simuladas por él mismo",
+   "Pruebas de contrato ejecutadas en los pipelines de ambos"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El contrato expresa lo que el consumidor requiere.",
+  "justificacion": "Falla el pipeline antes de desplegar un cambio rompedor.",
+  "porQueNo": {
+   "0": "Son tardías.",
+   "1": "Miden capacidad, no compatibilidad.",
+   "2": "No reflejan expectativas del consumidor."
+  },
+  "fuente": "openapi",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-027",
+  "area": "A08",
+  "subarea": "DevSecOps",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué controles automatizados son propios de un pipeline DevSecOps?",
+  "codigo": "",
+  "alternativas": [
+   "Desactivar TLS en pruebas para acelerar las validaciones",
+   "Detección de secretos en commits",
+   "Análisis de imágenes y de infraestructura como código",
+   "Usar datos personales reales en ambientes de prueba sin protección",
+   "Análisis de dependencias vulnerables"
+  ],
+  "correctas": [
+   1,
+   2,
+   4
+  ],
+  "explicacion": "Cada control cubre un riesgo del ciclo.",
+  "justificacion": "Automatizar entrega retroalimentación temprana.",
+  "porQueNo": {
+   "0": "Introduce riesgo y no valida el entorno real.",
+   "3": "Vulnera minimización y protección de datos."
+  },
+  "fuente": "owasp",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-028",
+  "area": "A08",
+  "subarea": "CI/CD",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué prácticas reducen el riesgo de un pipeline comprometido?",
+  "codigo": "",
+  "alternativas": [
+   "Fijar las acciones de terceros a un commit SHA",
+   "Usar una credencial administradora compartida y permanente",
+   "Otorgar permisos mínimos al token del workflow",
+   "Ejecutar código de forks externos con acceso a los secretos de producción"
+  ],
+  "correctas": [
+   0,
+   2
+  ],
+  "explicacion": "El pipeline es un objetivo de la cadena de suministro.",
+  "justificacion": "Inmutabilidad y mínimo privilegio limitan el daño.",
+  "porQueNo": {
+   "1": "Aumenta impacto y pierde atribución.",
+   "3": "Permite exfiltración."
+  },
+  "fuente": "gha",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "analisis-configuracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-029",
+  "area": "A08",
+  "subarea": "Estrategias de despliegue",
+  "competencia": "C07",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "¿Qué se requiere para que un canary con reversión automática sea confiable?",
+  "codigo": "",
+  "alternativas": [
+   "Métricas de error y latencia separadas por versión",
+   "Cambios de datos compatibles con la versión anterior",
+   "Enviar el total del tráfico a la versión nueva desde el inicio",
+   "Ausencia de monitoreo para no sesgar el resultado",
+   "Criterios de aborto definidos de antemano"
+  ],
+  "correctas": [
+   0,
+   1,
+   4
+  ],
+  "explicacion": "La automatización necesita señales y umbrales.",
+  "justificacion": "La compatibilidad permite revertir.",
+  "porQueNo": {
+   "2": "Deja de ser canary.",
+   "3": "Sin medición no hay decisión."
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-030",
+  "area": "A08",
+  "subarea": "IaC",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué beneficios aporta revisar la infraestructura mediante pull requests?",
+  "codigo": "",
+  "alternativas": [
+   "Eliminación de la necesidad de controles de acceso al repositorio",
+   "Validación automática del plan antes de aplicar",
+   "Garantía de que nunca habrá incidentes en producción",
+   "Trazabilidad de quién cambió qué y por qué"
+  ],
+  "correctas": [
+   1,
+   3
+  ],
+  "explicacion": "Los cambios se discuten y validan antes de aplicarse.",
+  "justificacion": "Es control de cambios basado en evidencia.",
+  "porQueNo": {
+   "0": "Siguen siendo necesarios.",
+   "2": "Ningún proceso lo garantiza."
+  },
+  "fuente": "terraform",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A08-031",
+  "area": "A08",
+  "subarea": "CI/CD",
+  "competencia": "C07",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "La integración continua favorece ramas de vida corta.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Reducen la divergencia y los conflictos.",
+  "justificacion": "La integración frecuente es su base.",
+  "porQueNo": {},
+  "fuente": "git",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige el valor de verdad correcto",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: La integración frecuente es su base.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A08-032",
+  "area": "A08",
+  "subarea": "IaC",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Una operación idempotente produce el mismo estado final aunque se ejecute varias veces.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Repetirla no acumula efectos.",
+  "justificacion": "Es clave para reintentar automatizaciones con seguridad.",
+  "porQueNo": {},
+  "fuente": "terraform",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige el valor de verdad correcto",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: Repetir una operación idempotente no acumula efectos: el estado final es el mismo que tras ejecutarla una vez.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A08-033",
+  "area": "A08",
+  "subarea": "DevSecOps",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Si el análisis estático no reporta hallazgos, se puede afirmar que la aplicación es segura.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "SAST tiene falsos negativos y no cubre diseño ni configuración.",
+  "justificacion": "Se requieren controles complementarios.",
+  "porQueNo": {},
+  "fuente": "owasp",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige el valor de verdad correcto",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: SAST tiene falsos negativos y no cubre diseño, configuración ni fallas que solo aparecen en ejecución.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A08-034",
+  "area": "A08",
+  "subarea": "Estrategias de despliegue",
+  "competencia": "C07",
+  "dificultad": 3,
+  "tipo": "vf",
+  "enunciado": "Revertir la imagen de la aplicación revierte también los cambios ya aplicados al esquema de la base de datos.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El rollback del artefacto no deshace migraciones.",
+  "justificacion": "Las migraciones requieren compatibilidad o un plan de reversión propio.",
+  "porQueNo": {},
+  "fuente": "postgresql",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige el valor de verdad correcto",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: Las migraciones requieren compatibilidad o un plan de reversión propio.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A08-035",
+  "area": "A08",
+  "subarea": "Diseño de pipeline",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Diseñe un pipeline para una API en contenedor desde el commit hasta producción, con controles de calidad y seguridad.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Un solo artefacto avanza por puertas de calidad.",
+  "justificacion": "Cada etapa entrega retroalimentación y evidencia.",
+  "porQueNo": {},
+  "fuente": "gha",
+  "segundos": 300,
+  "puntaje": 6,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Commit/PR con revisión; build; lint y pruebas unitarias; SAST, secretos y dependencias; imagen, SBOM, escaneo y firma; despliegue a pruebas; integración y contrato; aprobación; despliegue canary o blue-green; smoke tests; monitoreo y rollback.",
+  "rubrica": [
+   {
+    "criterio": "Etapas ordenadas con un artefacto único",
+    "puntos": 2
+   },
+   {
+    "criterio": "Controles de seguridad integrados",
+    "puntos": 2
+   },
+   {
+    "criterio": "Despliegue con verificación y rollback",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A08-036",
+  "area": "A08",
+  "subarea": "Modernización",
+  "competencia": "C07",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Un sistema legacy se publica copiando archivos manualmente los viernes. Proponga una ruta incremental de mejora.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se avanza por pasos de alto valor y bajo riesgo.",
+  "justificacion": "La automatización se construye sobre lo existente.",
+  "porQueNo": {},
+  "fuente": "git",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Versionar código y configuración; documentar y automatizar build; pruebas de humo; artefacto único; script de despliegue repetible y rollback; ambientes consistentes; CI; métricas; capacitación; sin reescribir de inicio.",
+  "rubrica": [
+   {
+    "criterio": "Prioriza control de versiones y repetibilidad",
+    "puntos": 2
+   },
+   {
+    "criterio": "Incluye rollback y pruebas",
+    "puntos": 2
+   },
+   {
+    "criterio": "Plan por etapas con métricas y personas",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A08-037",
+  "area": "A08",
+  "subarea": "Incidentes",
+  "competencia": "C07",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Un despliegue eleva los errores 500 de 0,1 % a 8 %. Explique cómo actúa y qué deja como aprendizaje.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Primero restaurar, después investigar.",
+  "justificacion": "Reduce impacto y evita recurrencia.",
+  "porQueNo": {},
+  "fuente": "gha",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "resolucion-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Declarar incidente, detener el rollout, revertir o desactivar flag, verificar métricas, comunicar; luego analizar logs y diferencias, causa raíz, postmortem sin culpas y agregar prueba o gate.",
+  "rubrica": [
+   {
+    "criterio": "Mitiga rápidamente y verifica",
+    "puntos": 2
+   },
+   {
+    "criterio": "Comunica y conserva evidencia",
+    "puntos": 1
+   },
+   {
+    "criterio": "Postmortem con acción preventiva",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A08-038",
+  "area": "A08",
+  "subarea": "Secretos",
+  "competencia": "C07",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Proponga una gestión de secretos para pipelines y aplicaciones en tres ambientes.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Los secretos se entregan en ejecución y se rotan.",
+  "justificacion": "Limita exposición y permite atribución.",
+  "porQueNo": {},
+  "fuente": "cncf",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Gestor central, separación por ambiente, identidades de carga de trabajo y credenciales efímeras (OIDC), mínimo privilegio, rotación, auditoría, sin secretos en Git ni imágenes, escaneo y plan de revocación.",
+  "rubrica": [
+   {
+    "criterio": "Almacenamiento central e inyección en ejecución",
+    "puntos": 2
+   },
+   {
+    "criterio": "Separación y mínimo privilegio",
+    "puntos": 2
+   },
+   {
+    "criterio": "Rotación, auditoría y revocación",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A08-039",
+  "area": "A08",
+  "subarea": "Cultura DevOps",
+  "competencia": "C07",
+  "dificultad": 1,
+  "tipo": "abierta",
+  "enunciado": "Desarrollo quiere publicar a diario y operación quiere congelar cambios. Proponga cómo alinear a ambos.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "El conflicto se gestiona con datos y objetivos comunes.",
+  "justificacion": "El error budget regula el ritmo de cambio.",
+  "porQueNo": {},
+  "fuente": "sre",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Objetivos compartidos de estabilidad y flujo, SLO y error budget, cambios pequeños, automatización, responsabilidad conjunta, métricas DORA y revisiones conjuntas.",
+  "rubrica": [
+   {
+    "criterio": "Define objetivos y métricas compartidas",
+    "puntos": 3
+   },
+   {
+    "criterio": "Propone prácticas concretas de reducción de riesgo",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A08-040",
+  "area": "A08",
+  "subarea": "Comparación",
+  "competencia": "C07",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Compare rolling, blue-green y canary para un sistema de recolección de datos con campañas de alta demanda.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "La elección depende de riesgo, costo y observabilidad.",
+  "justificacion": "Todas requieren compatibilidad de datos.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Rolling: económico, reversión gradual, convive versiones. Blue-green: reversión rápida, costo doble. Canary: menor impacto, exige métricas. Recomendar evitar cambios riesgosos en campaña y elegir según capacidad.",
+  "rubrica": [
+   {
+    "criterio": "Compara ventajas y costos de las tres",
+    "puntos": 3
+   },
+   {
+    "criterio": "Recomienda según el contexto de campaña",
+    "puntos": 2
+   }
+  ]
+ }
+]

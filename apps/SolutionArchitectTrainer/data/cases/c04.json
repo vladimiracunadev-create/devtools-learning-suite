@@ -1,0 +1,1052 @@
+[
+ {
+  "id": "CASO-19",
+  "titulo": "Protección de datos estadísticos",
+  "dificultad": 3,
+  "areas": [
+   "A09",
+   "A05",
+   "A12"
+  ],
+  "contexto": "Escenario hipotético: investigadores externos piden microdatos de una encuesta de ingresos para un estudio académico.",
+  "problema": "Definir cómo dar acceso útil sin permitir identificar personas u hogares.",
+  "restricciones": [
+   "Secreto estadístico y ley de protección de datos vigentes",
+   "No se entregan identificadores directos",
+   "Los investigadores usan R"
+  ],
+  "funcionales": [
+   "Solicitar y aprobar acceso",
+   "Analizar en entorno controlado",
+   "Revisar resultados antes de salir",
+   "Registrar actividad"
+  ],
+  "noFuncionales": [
+   "Riesgo de reidentificación evaluado",
+   "Acceso temporal",
+   "Trazabilidad"
+  ],
+  "cifras": [
+   "Muestra de 50.000 hogares",
+   "Tabla de 5 regiones x 4 tramos x 5 actividades: 100 celdas",
+   "Media de 500 hogares por celda, con algunas bajo el umbral de 10",
+   "Una celda con 3 casos no cumple el umbral"
+  ],
+  "preguntas": [
+   "¿Seudonimizar es anonimizar?",
+   "¿Qué hace con la celda de 3 casos?",
+   "¿Qué controles aplica a la salida?",
+   "¿Cómo equilibra utilidad y riesgo?"
+  ],
+  "diagrama": {
+   "titulo": "Enclave de investigación",
+   "nodos": [
+    {
+     "id": "inv",
+     "label": "Investigador",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "idp",
+     "label": "Acceso con MFA",
+     "tipo": "seguridad",
+     "col": 1,
+     "fila": 0
+    },
+    {
+     "id": "env",
+     "label": "Entorno cerrado",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "micro",
+     "label": "Microdatos tratados",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "rev",
+     "label": "Revisión de salida",
+     "tipo": "seguridad",
+     "col": 2,
+     "fila": 3
+    },
+    {
+     "id": "key",
+     "label": "Claves de seudónimo",
+     "tipo": "seguridad",
+     "col": 4,
+     "fila": 2
+    },
+    {
+     "id": "aud",
+     "label": "Auditoría",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 0
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "inv",
+     "a": "idp",
+     "label": "autentica"
+    },
+    {
+     "de": "inv",
+     "a": "env",
+     "label": "escritorio remoto"
+    },
+    {
+     "de": "env",
+     "a": "micro",
+     "label": "solo lectura"
+    },
+    {
+     "de": "env",
+     "a": "rev",
+     "label": "resultados"
+    },
+    {
+     "de": "rev",
+     "a": "inv",
+     "label": "aprobados"
+    },
+    {
+     "de": "key",
+     "a": "micro",
+     "label": "seudonimiza"
+    },
+    {
+     "de": "env",
+     "a": "aud",
+     "label": "registra"
+    }
+   ]
+  },
+  "solucion": [
+   "Se aplica el enfoque de cinco salvaguardas: proyecto, personas, entorno, datos y resultados. El acceso se aprueba por finalidad, con compromiso de confidencialidad y plazo.",
+   "La seudonimización sustituye identificadores pero sigue siendo reversible o enlazable, así que no equivale a anonimizar. Se eliminan identificadores directos, se generalizan cuasiidentificadores y se tratan valores extremos.",
+   "La celda de 3 casos se suprime o agrupa, y se aplica supresión secundaria para que no se recalcule desde los totales. También se revisan diferencias entre tablas sucesivas.",
+   "El análisis ocurre en un enclave sin internet ni copia al exterior; solo salen resultados revisados. Si se entrega archivo público, requiere mayor transformación y una evaluación de riesgo propia."
+  ],
+  "alternativas": [
+   "Archivo de uso público: máximo alcance, menos detalle",
+   "Datos sintéticos: menor riesgo, validez analítica limitada",
+   "Ejecución remota de código por el instituto: datos nunca visibles, ciclo lento"
+  ],
+  "compromisos": [
+   "Más protección reduce precisión",
+   "Revisión manual agrega demora",
+   "Enclave cuesta operar"
+  ],
+  "riesgos": [
+   "Reidentificación por cruce externo",
+   "Fotografías de pantalla",
+   "Acumulación de salidas que permite diferenciar"
+  ],
+  "implementacion": [
+   "Fase 1: política y evaluación de riesgo",
+   "Fase 2: enclave",
+   "Fase 3: piloto con un proyecto",
+   "Fase 4: revisión periódica"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Conceptos de anonimización",
+    "puntos": 25,
+    "evidencia": "Distingue seudónimos"
+   },
+   {
+    "criterio": "Control de revelación",
+    "puntos": 25,
+    "evidencia": "Supresión secundaria"
+   },
+   {
+    "criterio": "Entorno y acceso",
+    "puntos": 20,
+    "evidencia": "Enclave y mínimo privilegio"
+   },
+   {
+    "criterio": "Revisión y auditoría",
+    "puntos": 20,
+    "evidencia": "Salidas controladas"
+   },
+   {
+    "criterio": "Utilidad y gobierno",
+    "puntos": 10,
+    "evidencia": "Finalidad y alternativas"
+   }
+  ]
+ },
+ {
+  "id": "CASO-20",
+  "titulo": "Observabilidad de la plataforma de encuestas",
+  "dificultad": 1,
+  "areas": [
+   "A10",
+   "A06"
+  ],
+  "contexto": "Escenario hipotético: los usuarios avisan las fallas antes que el equipo y para diagnosticar se revisan archivos de log servidor por servidor.",
+  "problema": "Diseñar observabilidad con objetivos de servicio y alertas útiles.",
+  "restricciones": [
+   "Cuatro servidores y una base",
+   "Herramientas de código abierto preferidas",
+   "Sin guardia 24x7 para todo"
+  ],
+  "funcionales": [
+   "Recolectar métricas, logs y trazas",
+   "Tableros por servicio",
+   "Alertas con responsable",
+   "Correlacionar por identificador"
+  ],
+  "noFuncionales": [
+   "Retención definida",
+   "Sin datos personales en logs",
+   "SLO de 99,5 % de envíos exitosos"
+  ],
+  "cifras": [
+   "1.000.000 de envíos en 30 días",
+   "SLO 99,5 %: presupuesto de 5.000 fallidos",
+   "Fallos de 2.000 en 3 días: 40 % del presupuesto consumido en 10 % del período",
+   "Logs: 20 GB al día por 30 días: 600 GB sin compresión"
+  ],
+  "preguntas": [
+   "¿Qué SLI define?",
+   "¿Cuándo alerta?",
+   "¿Qué es el presupuesto de error?",
+   "¿Qué no registraría?"
+  ],
+  "diagrama": {
+   "titulo": "Flujo de telemetría",
+   "nodos": [
+    {
+     "id": "app",
+     "label": "Aplicaciones",
+     "tipo": "servicio",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "agt",
+     "label": "Agente recolector",
+     "tipo": "proceso",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "met",
+     "label": "Métricas",
+     "tipo": "datos",
+     "col": 2,
+     "fila": 0
+    },
+    {
+     "id": "log",
+     "label": "Logs",
+     "tipo": "datos",
+     "col": 2,
+     "fila": 2
+    },
+    {
+     "id": "dash",
+     "label": "Tableros",
+     "tipo": "cliente",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "al",
+     "label": "Alertas",
+     "tipo": "servicio",
+     "col": 3,
+     "fila": 0
+    },
+    {
+     "id": "op",
+     "label": "Equipo de turno",
+     "tipo": "cliente",
+     "col": 4,
+     "fila": 0
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "app",
+     "a": "agt",
+     "label": "telemetría"
+    },
+    {
+     "de": "agt",
+     "a": "met",
+     "label": "series"
+    },
+    {
+     "de": "agt",
+     "a": "log",
+     "label": "eventos"
+    },
+    {
+     "de": "met",
+     "a": "al",
+     "label": "reglas"
+    },
+    {
+     "de": "al",
+     "a": "op",
+     "label": "avisa"
+    },
+    {
+     "de": "met",
+     "a": "dash",
+     "label": "consulta"
+    },
+    {
+     "de": "log",
+     "a": "dash",
+     "label": "consulta"
+    }
+   ]
+  },
+  "solucion": [
+   "Se parte de lo que percibe el usuario: proporción de envíos exitosos y latencia p95. A esto se suman las señales doradas (latencia, tráfico, errores y saturación) y métricas de la base.",
+   "Las alertas se basan en síntomas y en la velocidad de consumo del presupuesto: aquí se gastó 40 % en 10 % del tiempo, cuatro veces el ritmo sostenible, lo que amerita intervenir. Las causas como CPU alta quedan como diagnóstico salvo riesgo inminente, como disco casi lleno.",
+   "Los logs son estructurados con identificador de correlación, sin contenido de cuestionarios, credenciales ni datos personales. Los 600 GB justifican compresión y retención por niveles.",
+   "OpenTelemetry con Prometheus, Loki y Grafana es una opción; las trazas se agregan donde hay varias llamadas encadenadas. Cada alerta tiene guía de acción y dueño."
+  ],
+  "alternativas": [
+   "Pila abierta autogestionada: flexible, hay que operarla",
+   "Servicio comercial: rápido, costo por volumen y datos fuera",
+   "Logs centralizados y sondas simples: primer paso suficiente, menos diagnóstico"
+  ],
+  "compromisos": [
+   "Más retención frente a costo",
+   "Alertas sensibles frente a fatiga",
+   "Muestreo de trazas pierde casos raros"
+  ],
+  "riesgos": [
+   "Cardinalidad explosiva en etiquetas",
+   "Monitoreo alojado en el mismo punto que falla",
+   "Alertas sin dueño"
+  ],
+  "implementacion": [
+   "Fase 1: sondas y errores",
+   "Fase 2: métricas y logs centrales",
+   "Fase 3: SLO y alertas",
+   "Fase 4: trazas y revisión posterior de incidentes"
+  ],
+  "rubrica": [
+   {
+    "criterio": "SLI y SLO",
+    "puntos": 30,
+    "evidencia": "Orientados al usuario"
+   },
+   {
+    "criterio": "Presupuesto de error",
+    "puntos": 25,
+    "evidencia": "Cálculo correcto"
+   },
+   {
+    "criterio": "Telemetría y privacidad",
+    "puntos": 20,
+    "evidencia": "Correlación sin datos personales"
+   },
+   {
+    "criterio": "Alertas accionables",
+    "puntos": 15,
+    "evidencia": "Dueño y guía"
+   },
+   {
+    "criterio": "Implantación",
+    "puntos": 10,
+    "evidencia": "Gradual"
+   }
+  ]
+ },
+ {
+  "id": "CASO-21",
+  "titulo": "Cuellos de botella en un sistema de consultas",
+  "dificultad": 2,
+  "areas": [
+   "A02",
+   "A05",
+   "A10"
+  ],
+  "contexto": "Escenario hipotético: un reporte de avance de terreno tarda 40 segundos y los lunes bloquea el ingreso de datos.",
+  "problema": "Diagnosticar y resolver con evidencia.",
+  "restricciones": [
+   "Base PostgreSQL",
+   "No se puede cambiar de motor",
+   "Sin ventana larga de mantención"
+  ],
+  "funcionales": [
+   "Consultar avance por región y fecha",
+   "Permitir captura simultánea"
+  ],
+  "noFuncionales": [
+   "Reporte bajo 3 s",
+   "Captura sin degradación",
+   "Datos con hasta 10 minutos de atraso"
+  ],
+  "cifras": [
+   "Tabla de 80.000.000 de filas de 200 bytes: 16 GB",
+   "El filtro de una semana devuelve 0,5 %: 400.000 filas",
+   "Recorrido secuencial a 400 MB/s: 40 s",
+   "200 usuarios los lunes",
+   "Vista materializada: 16 regiones x 365 días = 5.840 filas"
+  ],
+  "preguntas": [
+   "¿Qué examina primero?",
+   "¿Qué índice crearía?",
+   "¿Cuándo una réplica ayuda?",
+   "¿Cómo confirma la mejora?"
+  ],
+  "diagrama": {
+   "titulo": "Separar lectura agregada",
+   "nodos": [
+    {
+     "id": "usr",
+     "label": "Supervisores",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 2
+    },
+    {
+     "id": "app",
+     "label": "Aplicación",
+     "tipo": "servicio",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "cap",
+     "label": "Captura",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 0
+    },
+    {
+     "id": "p",
+     "label": "Base primaria",
+     "tipo": "datos",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "job",
+     "label": "Refresco 10 min",
+     "tipo": "proceso",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "mv",
+     "label": "Resumen de avance",
+     "tipo": "datos",
+     "col": 4,
+     "fila": 2
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "cap",
+     "a": "app",
+     "label": "envía"
+    },
+    {
+     "de": "usr",
+     "a": "app",
+     "label": "consulta"
+    },
+    {
+     "de": "app",
+     "a": "p",
+     "label": "escribe"
+    },
+    {
+     "de": "p",
+     "a": "job",
+     "label": "lee cambios"
+    },
+    {
+     "de": "job",
+     "a": "mv",
+     "label": "actualiza"
+    },
+    {
+     "de": "app",
+     "a": "mv",
+     "label": "reporte"
+    }
+   ]
+  },
+  "solucion": [
+   "Se mide con EXPLAIN (ANALYZE, BUFFERS), pg_stat_statements y eventos de espera, para distinguir CPU, disco, bloqueos o conexiones. 16 GB a 400 MB/s explican los 40 s si se recorre toda la tabla.",
+   "Un índice en las columnas de filtro y agrupación, creado con CREATE INDEX CONCURRENTLY, evita leer la tabla completa. Con 400.000 filas el planificador decide si conviene; se verifica, no se supone.",
+   "Si el reporte tolera 10 minutos de atraso, un resumen de 5.840 filas como máximo se consulta en milisegundos. Se refresca de forma incremental o con REFRESH CONCURRENTLY, que exige un índice único.",
+   "Los bloqueos pueden venir de transacciones largas o DDL, no solo de lecturas: se revisa pg_locks. Una réplica descarga lecturas pero no arregla una consulta mala y agrega atraso. Se valida con datos y concurrencia reales."
+  ],
+  "alternativas": [
+   "Particionar por fecha: ayuda a podar y retener, cambia operación",
+   "Caché en la aplicación: rápida, invalidación a cargo del código",
+   "Más memoria o disco: inmediato, no corrige el plan"
+  ],
+  "compromisos": [
+   "Índices aceleran lecturas y encarecen escrituras",
+   "Resumen con atraso frente a dato exacto",
+   "Réplica agrega costo"
+  ],
+  "riesgos": [
+   "Índice inválido tras fallo de creación concurrente",
+   "Refresco más largo que su intervalo",
+   "Agotamiento de conexiones"
+  ],
+  "implementacion": [
+   "Fase 1: medir y línea base",
+   "Fase 2: consulta e índice",
+   "Fase 3: resumen",
+   "Fase 4: prueba de carga y alerta"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Diagnóstico con evidencia",
+    "puntos": 30,
+    "evidencia": "Plan y esperas"
+   },
+   {
+    "criterio": "Solución de consulta",
+    "puntos": 25,
+    "evidencia": "Índice justificado y seguro"
+   },
+   {
+    "criterio": "Modelo de lectura",
+    "puntos": 20,
+    "evidencia": "Atraso aceptado"
+   },
+   {
+    "criterio": "Verificación",
+    "puntos": 15,
+    "evidencia": "Medición comparada"
+   },
+   {
+    "criterio": "Alternativas",
+    "puntos": 10,
+    "evidencia": "Réplica y partición bien ubicadas"
+   }
+  ]
+ },
+ {
+  "id": "CASO-22",
+  "titulo": "Concurrencia en asignación de muestra",
+  "dificultad": 3,
+  "areas": [
+   "A02",
+   "A05"
+  ],
+  "contexto": "Escenario hipotético: dos supervisores asignan a la vez la misma vivienda a encuestadores distintos y se pierden cambios.",
+  "problema": "Garantizar asignaciones coherentes bajo concurrencia.",
+  "restricciones": [
+   "Aplicación web con varias instancias",
+   "PostgreSQL",
+   "No se admite bloquear todo el proceso"
+  ],
+  "funcionales": [
+   "Asignar y reasignar",
+   "Avisar conflictos",
+   "Asignar en bloque",
+   "Mantener historial"
+  ],
+  "noFuncionales": [
+   "Nunca dos asignaciones activas por vivienda",
+   "Respuesta p95 bajo 1 s",
+   "Reintentos seguros"
+  ],
+  "cifras": [
+   "120.000 viviendas",
+   "50 supervisores",
+   "Bloques de 40 viviendas",
+   "3 asignaciones masivas por supervisor y día: 6.000 viviendas diarias",
+   "Con pool de 20 conexiones y transacción de 50 ms: hasta 400 transacciones por segundo"
+  ],
+  "preguntas": [
+   "¿Bloqueo optimista o pesimista?",
+   "¿Qué restricción pone en la base?",
+   "¿Cómo evita deadlocks en bloque?",
+   "¿Por qué no un candado en memoria?"
+  ],
+  "diagrama": {
+   "titulo": "Control de concurrencia en la base",
+   "nodos": [
+    {
+     "id": "s1",
+     "label": "Supervisor A",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 0
+    },
+    {
+     "id": "s2",
+     "label": "Supervisor B",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 2
+    },
+    {
+     "id": "app",
+     "label": "Instancias web",
+     "tipo": "servicio",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "bd",
+     "label": "PostgreSQL",
+     "tipo": "datos",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "uq",
+     "label": "Índice único activo",
+     "tipo": "seguridad",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "hist",
+     "label": "Historial",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 2
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "s1",
+     "a": "app",
+     "label": "asigna v.3"
+    },
+    {
+     "de": "s2",
+     "a": "app",
+     "label": "asigna v.3"
+    },
+    {
+     "de": "app",
+     "a": "bd",
+     "label": "UPDATE con versión"
+    },
+    {
+     "de": "bd",
+     "a": "uq",
+     "label": "verifica"
+    },
+    {
+     "de": "bd",
+     "a": "hist",
+     "label": "registra"
+    }
+   ]
+  },
+  "solucion": [
+   "La garantía final está en la base: un índice único parcial sobre vivienda donde la asignación esté activa. Las validaciones previas en la aplicación no bastan, porque dos instancias pueden leer libre a la vez.",
+   "Para edición humana se usa bloqueo optimista: UPDATE con WHERE id y version; si afecta cero filas se informa conflicto y se muestra el estado vigente.",
+   "Para bloques, una transacción corta toma filas en orden fijo por identificador, lo que reduce deadlocks; se puede usar SELECT FOR UPDATE, y SKIP LOCKED cuando cualquier vivienda disponible sirve. Ante error de serialización o deadlock se reintenta toda la transacción.",
+   "Un candado en memoria solo vale dentro de un proceso. Los reintentos usan clave de idempotencia. El volumen es bajo: la prioridad es la corrección."
+  ],
+  "alternativas": [
+   "Aislamiento SERIALIZABLE: razonamiento simple, exige reintentos",
+   "Cola única de asignación: serializa, agrega latencia",
+   "Candado distribuido: coordina instancias, frágil frente a expiraciones"
+  ],
+  "compromisos": [
+   "Optimista informa tarde el conflicto",
+   "Pesimista puede hacer esperar",
+   "Bloques atómicos frente a resultados parciales"
+  ],
+  "riesgos": [
+   "Transacciones abiertas mientras el usuario piensa",
+   "Historial no transaccional",
+   "Reintento infinito"
+  ],
+  "implementacion": [
+   "Fase 1: restricción y limpieza de duplicados",
+   "Fase 2: versión y conflictos",
+   "Fase 3: asignación masiva",
+   "Fase 4: pruebas concurrentes"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Garantía en la base",
+    "puntos": 30,
+    "evidencia": "Restricción única"
+   },
+   {
+    "criterio": "Estrategia de bloqueo",
+    "puntos": 25,
+    "evidencia": "Elección justificada"
+   },
+   {
+    "criterio": "Deadlocks y reintentos",
+    "puntos": 20,
+    "evidencia": "Orden y transacción completa"
+   },
+   {
+    "criterio": "Experiencia de conflicto",
+    "puntos": 10,
+    "evidencia": "Mensaje útil"
+   },
+   {
+    "criterio": "Pruebas concurrentes",
+    "puntos": 15,
+    "evidencia": "Casos reproducibles"
+   }
+  ]
+ },
+ {
+  "id": "CASO-23",
+  "titulo": "Duplicidad de registros en el directorio",
+  "dificultad": 1,
+  "areas": [
+   "A05",
+   "A12"
+  ],
+  "contexto": "Escenario hipotético: el marco de empresas tiene la misma firma repetida con nombres y direcciones escritos de formas distintas, lo que sesga la muestra.",
+  "problema": "Reducir duplicados y evitar que vuelvan.",
+  "restricciones": [
+   "El identificador tributario falta o está mal en parte de los registros",
+   "No se pueden borrar datos originales",
+   "Revisión manual limitada"
+  ],
+  "funcionales": [
+   "Normalizar datos",
+   "Detectar candidatos",
+   "Revisar casos dudosos",
+   "Fusionar y poder deshacer"
+  ],
+  "noFuncionales": [
+   "Reglas documentadas",
+   "Fusiones auditables",
+   "Precisión medida"
+  ],
+  "cifras": [
+   "300.000 registros",
+   "8 % sin identificador: 24.000",
+   "Comparar todos con todos: 300.000 x 299.999 / 2 = 44.999.850.000 pares",
+   "Bloques de 100: 3.000 bloques x 4.950 = 14.850.000 pares",
+   "5.000 dudosos a 2 min: 167 horas"
+  ],
+  "preguntas": [
+   "¿Qué es el bloqueo en detección de duplicados?",
+   "¿Cómo fija umbrales?",
+   "¿Qué hace con la fusión?",
+   "¿Cómo previene nuevos duplicados?"
+  ],
+  "diagrama": {
+   "titulo": "Resolución de entidades",
+   "nodos": [
+    {
+     "id": "src",
+     "label": "Registros",
+     "tipo": "datos",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "norm",
+     "label": "Normalización",
+     "tipo": "proceso",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "match",
+     "label": "Comparación",
+     "tipo": "proceso",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "rev",
+     "label": "Revisión humana",
+     "tipo": "cliente",
+     "col": 3,
+     "fila": 0
+    },
+    {
+     "id": "gold",
+     "label": "Registro maestro",
+     "tipo": "datos",
+     "col": 4,
+     "fila": 1
+    },
+    {
+     "id": "map",
+     "label": "Tabla de equivalencia",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 2
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "src",
+     "a": "norm",
+     "label": "lee"
+    },
+    {
+     "de": "norm",
+     "a": "match",
+     "label": "por bloques"
+    },
+    {
+     "de": "match",
+     "a": "rev",
+     "label": "dudosos"
+    },
+    {
+     "de": "match",
+     "a": "map",
+     "label": "seguros"
+    },
+    {
+     "de": "rev",
+     "a": "map",
+     "label": "decisión"
+    },
+    {
+     "de": "map",
+     "a": "gold",
+     "label": "consolida"
+    }
+   ]
+  },
+  "solucion": [
+   "Primero se normalizan nombres, direcciones e identificadores y se valida el dígito verificador. Los identificadores válidos e iguales son coincidencia determinista, con revisión de casos como cambios de razón social.",
+   "Para el resto se compara solo dentro de bloques (por comuna y prefijo, con varias pasadas), lo que baja de casi 45.000 millones a 14,85 millones de pares en el ejemplo ideal de bloques iguales.",
+   "Se usan dos umbrales: fusión automática, revisión y rechazo, calibrados con una muestra etiquetada midiendo precisión y exhaustividad. Los 5.000 dudosos requieren 167 horas, así que se priorizan por impacto en la muestra.",
+   "No se borra: una tabla de equivalencias enlaza originales con el registro maestro y permite deshacer. Se previene con validación y búsqueda de similares al ingresar."
+  ],
+  "alternativas": [
+   "Solo reglas exactas: explicables, dejan muchos duplicados",
+   "Modelo probabilístico o de aprendizaje: mejor cobertura, requiere etiquetas y explicación",
+   "Producto de gestión de datos maestros: completo, costo y adaptación"
+  ],
+  "compromisos": [
+   "Umbral bajo une empresas distintas",
+   "Revisión humana frente a plazos",
+   "Bloqueo reduce costo y puede perder pares"
+  ],
+  "riesgos": [
+   "Fusión errónea de sucursales y casa matriz",
+   "Reglas sin versión",
+   "Duplicados reintroducidos por cargas"
+  ],
+  "implementacion": [
+   "Fase 1: perfilado y muestra etiquetada",
+   "Fase 2: normalización y reglas",
+   "Fase 3: revisión y maestro",
+   "Fase 4: prevención en la ingesta"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Normalización y coincidencia",
+    "puntos": 25,
+    "evidencia": "Determinista y aproximada"
+   },
+   {
+    "criterio": "Cálculo y bloqueo",
+    "puntos": 20,
+    "evidencia": "Orden de magnitud correcto"
+   },
+   {
+    "criterio": "Calibración",
+    "puntos": 20,
+    "evidencia": "Precisión y exhaustividad"
+   },
+   {
+    "criterio": "Reversibilidad",
+    "puntos": 25,
+    "evidencia": "Sin borrar originales"
+   },
+   {
+    "criterio": "Prevención",
+    "puntos": 10,
+    "evidencia": "Control en origen"
+   }
+  ]
+ },
+ {
+  "id": "CASO-24",
+  "titulo": "PWA offline para encuestadores",
+  "dificultad": 2,
+  "areas": [
+   "A02",
+   "A09",
+   "A04"
+  ],
+  "contexto": "Escenario hipotético: se quiere reemplazar formularios en papel por una aplicación web instalable que funcione sin señal en teléfonos variados.",
+  "problema": "Definir la arquitectura de la PWA y sus límites.",
+  "restricciones": [
+   "Navegadores móviles distintos",
+   "No habrá aplicación nativa este año",
+   "Datos personales en el dispositivo"
+  ],
+  "funcionales": [
+   "Instalar y abrir sin conexión",
+   "Guardar borradores",
+   "Sincronizar pendientes",
+   "Actualizar sin perder datos"
+  ],
+  "noFuncionales": [
+   "Arranque sin red",
+   "Aviso claro de pendientes",
+   "Actualización controlada"
+  ],
+  "cifras": [
+   "Recursos de la app: 4 MB",
+   "100 formularios de 10 KB: 1 MB",
+   "20 fotos de 500 KB: 10 MB",
+   "Total aproximado 15 MB por dispositivo"
+  ],
+  "preguntas": [
+   "¿Qué guarda cada mecanismo?",
+   "¿Puede confiar en la sincronización en segundo plano?",
+   "¿Cómo actualiza el service worker?",
+   "¿Qué riesgos de datos hay?"
+  ],
+  "diagrama": {
+   "titulo": "PWA con almacenamiento local",
+   "nodos": [
+    {
+     "id": "ui",
+     "label": "Interfaz PWA",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "sw",
+     "label": "Service Worker",
+     "tipo": "proceso",
+     "col": 1,
+     "fila": 0
+    },
+    {
+     "id": "cache",
+     "label": "Cache de recursos",
+     "tipo": "datos",
+     "col": 2,
+     "fila": 0
+    },
+    {
+     "id": "idb",
+     "label": "IndexedDB",
+     "tipo": "datos",
+     "col": 1,
+     "fila": 2
+    },
+    {
+     "id": "api",
+     "label": "API de envíos",
+     "tipo": "servicio",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "bd",
+     "label": "Base central",
+     "tipo": "datos",
+     "col": 4,
+     "fila": 1
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "ui",
+     "a": "sw",
+     "label": "peticiones"
+    },
+    {
+     "de": "sw",
+     "a": "cache",
+     "label": "sirve app"
+    },
+    {
+     "de": "ui",
+     "a": "idb",
+     "label": "borradores"
+    },
+    {
+     "de": "ui",
+     "a": "api",
+     "label": "sincroniza"
+    },
+    {
+     "de": "api",
+     "a": "bd",
+     "label": "guarda una vez"
+    }
+   ]
+  },
+  "solucion": [
+   "El service worker precarga la interfaz en Cache Storage; los datos de negocio van en IndexedDB con estado por registro. Se requiere HTTPS.",
+   "La sincronización en segundo plano no está disponible en todos los navegadores: debe existir envío al abrir, al recuperar red y un botón manual, con UUID para no duplicar. El indicador de conexión del navegador no garantiza que la API responda.",
+   "El almacenamiento puede ser desalojado o borrado; se solicita persistencia, se muestra la cuota y se advierte que solo lo confirmado por el servidor está seguro. 15 MB son pocos, pero la cuota debe comprobarse.",
+   "Las versiones nuevas se activan cuando no hay formulario abierto y la base local se migra conservando pendientes. El cifrado en el navegador tiene límites si la clave vive en el mismo dispositivo: se exige bloqueo del equipo, sesiones con vencimiento y CSP estricta."
+  ],
+  "alternativas": [
+   "Aplicación nativa o híbrida: mejor almacenamiento y sincronía, mayor costo",
+   "Formulario de producto especializado: rápido, menos control",
+   "Web con borradores solo en memoria: simple, pierde datos"
+  ],
+  "compromisos": [
+   "Alcance multiplataforma frente a capacidades limitadas",
+   "Retener datos mejora resiliencia y expone más",
+   "Actualizar rápido frente a no interrumpir"
+  ],
+  "riesgos": [
+   "Desalojo del almacenamiento",
+   "Versión antigua atascada en caché",
+   "Script inyectado que lea IndexedDB"
+  ],
+  "implementacion": [
+   "Fase 1: prototipo en equipos reales",
+   "Fase 2: sincronización e idempotencia",
+   "Fase 3: actualización y seguridad",
+   "Fase 4: piloto de terreno"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Arquitectura offline",
+    "puntos": 30,
+    "evidencia": "Caché y base local bien usadas"
+   },
+   {
+    "criterio": "Sincronización",
+    "puntos": 25,
+    "evidencia": "Sin depender de segundo plano"
+   },
+   {
+    "criterio": "Actualizaciones",
+    "puntos": 15,
+    "evidencia": "Migración sin pérdida"
+   },
+   {
+    "criterio": "Seguridad y límites",
+    "puntos": 20,
+    "evidencia": "Reconoce límites reales"
+   },
+   {
+    "criterio": "Pruebas en terreno",
+    "puntos": 10,
+    "evidencia": "Dispositivos reales"
+   }
+  ]
+ }
+]

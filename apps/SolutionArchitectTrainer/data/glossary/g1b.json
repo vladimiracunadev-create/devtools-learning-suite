@@ -1,0 +1,1011 @@
+[
+ {
+  "id": "arquitectura-soluciones",
+  "area": "A02",
+  "es": "Arquitectura de soluciones",
+  "en": "Solution Architecture",
+  "sigla": "",
+  "simple": "El diseño que resuelve un problema concreto combinando aplicaciones, datos e infraestructura.",
+  "formal": "Disciplina que define la estructura de una solución específica a partir de requisitos funcionales, atributos de calidad y restricciones, coherente con la arquitectura empresarial.",
+  "proposito": "Traducir necesidades en un diseño construible y operable.",
+  "funcionamiento": "Se levantan requisitos, se evalúan opciones, se documentan vistas y decisiones y se acompaña la implementación.",
+  "componentes": [
+   "Requisitos",
+   "Vistas",
+   "Decisiones",
+   "Riesgos",
+   "Plan de implementación"
+  ],
+  "ventajas": [
+   "Coherencia entre equipos",
+   "Riesgos detectados temprano"
+  ],
+  "limitaciones": [
+   "Puede desligarse de la realidad si no acompaña la construcción"
+  ],
+  "comparacion": "La arquitectura de software detalla la estructura interna de las aplicaciones; la de soluciones incluye además integración, operación y costos.",
+  "usar": "En iniciativas que combinan varios sistemas o proveedores.",
+  "evitar": "Como documento entregado y abandonado.",
+  "ejemploSimple": "Diseñar cómo un formulario web llega hasta la base con validación y auditoría.",
+  "ejemploProfesional": "Para una encuesta multimodo se define captura web y móvil, sincronización, validación y monitoreo.",
+  "pregunta": "¿Qué preguntas haría antes de proponer tecnología?",
+  "refs": [
+   "togaf",
+   "mslearn"
+  ]
+ },
+ {
+  "id": "arquitectura-software",
+  "area": "A02",
+  "es": "Arquitectura de software",
+  "en": "Software Architecture",
+  "sigla": "",
+  "simple": "Las decisiones importantes sobre cómo se divide un programa y cómo se comunican sus partes.",
+  "formal": "Conjunto de estructuras de un sistema: elementos, sus relaciones y propiedades visibles, junto con las decisiones que los gobiernan.",
+  "proposito": "Lograr los atributos de calidad y permitir evolucionar el software.",
+  "funcionamiento": "Se definen módulos, dependencias, datos y mecanismos transversales y se verifican con pruebas y revisiones.",
+  "componentes": [
+   "Módulos",
+   "Conectores",
+   "Datos",
+   "Mecanismos transversales"
+  ],
+  "ventajas": [
+   "Mantenibilidad",
+   "Trabajo paralelo de equipos"
+  ],
+  "limitaciones": [
+   "Cambiar decisiones estructurales es costoso"
+  ],
+  "comparacion": "El diseño detallado trata clases y funciones; la arquitectura, lo difícil de revertir.",
+  "usar": "En todo sistema que vaya a mantenerse.",
+  "evitar": "Sobredimensionada para un guion descartable.",
+  "ejemploSimple": "Separar la lógica de negocio de la pantalla.",
+  "ejemploProfesional": "Se decide un monolito modular con límites explícitos para permitir extraer un servicio después.",
+  "pregunta": "¿Qué hace que una decisión sea arquitectónica?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "monolito",
+  "area": "A02",
+  "es": "Aplicación monolítica",
+  "en": "Monolith",
+  "sigla": "",
+  "simple": "Un sistema que se despliega como una sola pieza.",
+  "formal": "Estilo en que la funcionalidad se construye y despliega como una única unidad ejecutable, normalmente con una base de datos común.",
+  "proposito": "Simplificar desarrollo, pruebas y operación.",
+  "funcionamiento": "Las partes se llaman dentro del mismo proceso y se escalan replicando la unidad completa.",
+  "componentes": [
+   "Capa de interfaz",
+   "Lógica",
+   "Acceso a datos",
+   "Base común"
+  ],
+  "ventajas": [
+   "Simple",
+   "Transacciones locales",
+   "Menor latencia interna"
+  ],
+  "limitaciones": [
+   "Despliegue conjunto",
+   "Escalado poco selectivo",
+   "Se enreda sin límites internos"
+  ],
+  "comparacion": "Los microservicios separan el despliegue a cambio de complejidad distribuida.",
+  "usar": "Con equipos pequeños o dominio aún poco conocido.",
+  "evitar": "Cuando partes con necesidades muy distintas de escala y ciclo bloquean a varios equipos.",
+  "ejemploSimple": "Un sistema de reservas en un solo servidor de aplicación.",
+  "ejemploProfesional": "Una aplicación institucional se replica tras un balanceador y cumple la demanda sin dividirse.",
+  "pregunta": "¿Un monolito es necesariamente mala arquitectura?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "monolito-modular",
+  "area": "A02",
+  "es": "Monolito modular",
+  "en": "Modular Monolith",
+  "sigla": "",
+  "simple": "Una sola aplicación, pero ordenada en módulos con fronteras claras.",
+  "formal": "Monolito organizado en módulos de dominio que se comunican por interfaces internas y no acceden a los datos ajenos directamente.",
+  "proposito": "Obtener cohesión y límites sin costo de distribución.",
+  "funcionamiento": "Cada módulo expone una interfaz, posee su esquema y las reglas de dependencia se verifican automáticamente.",
+  "componentes": [
+   "Módulos",
+   "Interfaces internas",
+   "Esquemas separados",
+   "Pruebas de dependencia"
+  ],
+  "ventajas": [
+   "Despliegue simple",
+   "Extracción posterior más fácil"
+  ],
+  "limitaciones": [
+   "Disciplina necesaria",
+   "Sigue siendo una unidad de despliegue"
+  ],
+  "comparacion": "A diferencia de microservicios, los módulos comparten proceso y fallan juntos.",
+  "usar": "Como punto de partida de sistemas medianos.",
+  "evitar": "Si se exige aislamiento de fallos o despliegue independiente.",
+  "ejemploSimple": "Módulos de muestra, encuesta y reportes en una misma aplicación.",
+  "ejemploProfesional": "El equipo impide en integración continua que reportes importe clases internas de muestra.",
+  "pregunta": "¿Cómo comprobaría que los límites se respetan?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "microservicios",
+  "area": "A02",
+  "es": "Microservicios",
+  "en": "Microservices",
+  "sigla": "",
+  "simple": "Varios servicios pequeños e independientes que juntos forman la aplicación.",
+  "formal": "Estilo en que el sistema se compone de servicios desplegables de forma independiente, organizados por capacidad de negocio, cada uno dueño de sus datos.",
+  "proposito": "Permitir a equipos autónomos cambiar y escalar partes por separado.",
+  "funcionamiento": "Los servicios se comunican por red mediante API o eventos y requieren observabilidad y automatización.",
+  "componentes": [
+   "Servicios",
+   "Bases propias",
+   "API Gateway",
+   "Descubrimiento",
+   "Observabilidad"
+  ],
+  "ventajas": [
+   "Despliegue independiente",
+   "Aislamiento de fallos posible"
+  ],
+  "limitaciones": [
+   "Latencia y fallos de red",
+   "Consistencia eventual",
+   "Operación compleja"
+  ],
+  "comparacion": "SOA (Service-Oriented Architecture) suele compartir más infraestructura y contratos corporativos; los microservicios priorizan autonomía.",
+  "usar": "Con varios equipos, dominios claros y madurez de entrega.",
+  "evitar": "Con equipo pequeño o límites de dominio confusos.",
+  "ejemploSimple": "Pagos e inventario publicados como servicios distintos.",
+  "ejemploProfesional": "Se separa el servicio de publicación, con picos altos, del procesamiento interno de baja demanda.",
+  "pregunta": "¿Qué condiciones exigiría antes de adoptar microservicios?",
+  "refs": [
+   "mslearn",
+   "cncf"
+  ]
+ },
+ {
+  "id": "soa",
+  "area": "A02",
+  "es": "Arquitectura orientada a servicios",
+  "en": "Service-Oriented Architecture",
+  "sigla": "SOA",
+  "simple": "Organizar capacidades como servicios reutilizables que distintos sistemas consumen.",
+  "formal": "SOA (Service-Oriented Architecture): estilo que expone funciones de negocio como servicios con contratos, débilmente acoplados y reutilizables, a veces mediados por un bus.",
+  "proposito": "Reutilizar e integrar sistemas heterogéneos.",
+  "funcionamiento": "Los proveedores publican contratos; los consumidores invocan directamente o mediante un intermediario que enruta y transforma.",
+  "componentes": [
+   "Proveedor",
+   "Consumidor",
+   "Contrato",
+   "Registro",
+   "Bus opcional"
+  ],
+  "ventajas": [
+   "Reutilización",
+   "Integra sistemas antiguos"
+  ],
+  "limitaciones": [
+   "Gobierno exigente",
+   "El bus puede concentrar lógica"
+  ],
+  "comparacion": "No se limita a SOAP: es un estilo, no un protocolo.",
+  "usar": "Para integrar capacidades corporativas compartidas.",
+  "evitar": "Para una aplicación aislada.",
+  "ejemploSimple": "Un servicio único de validación de identificadores.",
+  "ejemploProfesional": "Sistemas antiguos se exponen como servicios con WSDL y los portales nuevos los consumen.",
+  "pregunta": "¿En qué se diferencia SOA de microservicios?",
+  "refs": [
+   "wsdl",
+   "togaf"
+  ]
+ },
+ {
+  "id": "arquitectura-capas",
+  "area": "A02",
+  "es": "Arquitectura en capas",
+  "en": "Layered Architecture",
+  "sigla": "",
+  "simple": "Separar el sistema en niveles donde cada uno usa al de abajo.",
+  "formal": "Estilo que organiza responsabilidades en capas (presentación, aplicación, dominio, persistencia) con dependencias dirigidas.",
+  "proposito": "Separar preocupaciones y facilitar reemplazos.",
+  "funcionamiento": "Una petición atraviesa las capas en orden y la respuesta vuelve por el mismo camino.",
+  "componentes": [
+   "Presentación",
+   "Aplicación",
+   "Dominio",
+   "Persistencia"
+  ],
+  "ventajas": [
+   "Conocida",
+   "Ordenada"
+  ],
+  "limitaciones": [
+   "Cambios funcionales cruzan capas",
+   "Puede generar capas que solo delegan"
+  ],
+  "comparacion": "Layer es separación lógica; tier es separación física de despliegue.",
+  "usar": "En aplicaciones empresariales convencionales.",
+  "evitar": "Cuando las capas solo agregan traspaso sin lógica.",
+  "ejemploSimple": "La pantalla no consulta la base directamente.",
+  "ejemploProfesional": "Aplicación web de tres niveles físicos: navegador, servidor de aplicación y base de datos en red interna.",
+  "pregunta": "¿Qué diferencia hay entre layer y tier?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "arquitectura-hexagonal",
+  "area": "A02",
+  "es": "Arquitectura hexagonal",
+  "en": "Ports and Adapters",
+  "sigla": "",
+  "simple": "El núcleo del negocio no depende de bases ni pantallas: se conecta a ellas por enchufes.",
+  "formal": "Estilo en que el dominio define puertos (interfaces) y los adaptadores implementan la comunicación con el exterior, apuntando las dependencias hacia adentro.",
+  "proposito": "Aislar reglas de negocio de la tecnología.",
+  "funcionamiento": "Los adaptadores de entrada invocan puertos; el dominio usa puertos de salida que implementan adaptadores de persistencia o mensajería.",
+  "componentes": [
+   "Dominio",
+   "Puertos",
+   "Adaptadores de entrada",
+   "Adaptadores de salida"
+  ],
+  "ventajas": [
+   "Pruebas sin infraestructura",
+   "Sustitución de tecnología"
+  ],
+  "limitaciones": [
+   "Más interfaces y código",
+   "Exceso en aplicaciones de solo registro"
+  ],
+  "comparacion": "En capas clásicas el dominio suele depender de persistencia; aquí se invierte.",
+  "usar": "Con reglas complejas y varias integraciones.",
+  "evitar": "En un mantenedor simple de datos.",
+  "ejemploSimple": "La regla de cálculo se prueba con un repositorio en memoria.",
+  "ejemploProfesional": "El motor de validación recibe datos por API o por archivo sin cambiar sus reglas.",
+  "pregunta": "¿Qué problema resuelve la inversión de dependencias?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "ddd",
+  "area": "A02",
+  "es": "Diseño guiado por el dominio",
+  "en": "Domain-Driven Design",
+  "sigla": "DDD",
+  "simple": "Diseñar el software siguiendo el lenguaje y las reglas del área de negocio.",
+  "formal": "DDD (Domain-Driven Design): enfoque que modela el dominio con expertos, usando un lenguaje ubicuo y delimitando contextos.",
+  "proposito": "Manejar complejidad de negocio.",
+  "funcionamiento": "Se conversa con expertos, se delimitan contextos y dentro de cada uno se modelan entidades, objetos de valor y agregados.",
+  "componentes": [
+   "Lenguaje ubicuo",
+   "Contextos delimitados",
+   "Entidades",
+   "Agregados",
+   "Eventos de dominio"
+  ],
+  "ventajas": [
+   "Modelo alineado al negocio",
+   "Fronteras claras"
+  ],
+  "limitaciones": [
+   "Curva de aprendizaje",
+   "Exige acceso a expertos"
+  ],
+  "comparacion": "El diseño guiado por datos parte de las tablas; DDD parte del comportamiento.",
+  "usar": "En dominios con reglas ricas y cambiantes.",
+  "evitar": "En aplicaciones de captura y consulta sin reglas.",
+  "ejemploSimple": "Unidad significa algo distinto en muestreo y en recursos humanos.",
+  "ejemploProfesional": "Se separan los contextos de recolección y diseminación, cada uno con su modelo de publicación.",
+  "pregunta": "¿Cómo descubriría los límites de contexto?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "contexto-delimitado",
+  "area": "A02",
+  "es": "Contexto delimitado",
+  "en": "Bounded Context",
+  "sigla": "",
+  "simple": "La zona donde un término tiene un solo significado.",
+  "formal": "Frontera explícita dentro de la cual un modelo de dominio y su lenguaje son consistentes.",
+  "proposito": "Evitar un modelo único ambiguo y acoplamiento entre equipos.",
+  "funcionamiento": "Cada contexto tiene su modelo y se relaciona con otros mediante contratos o traducciones.",
+  "componentes": [
+   "Modelo",
+   "Lenguaje",
+   "Mapa de contextos",
+   "Capa anticorrupción"
+  ],
+  "ventajas": [
+   "Autonomía",
+   "Claridad"
+  ],
+  "limitaciones": [
+   "Duplica algunos datos",
+   "Requiere traducción"
+  ],
+  "comparacion": "Puede implementarse como módulo o microservicio; no es sinónimo de ninguno.",
+  "usar": "Al dividir sistemas o equipos.",
+  "evitar": "Creando un contexto por tabla.",
+  "ejemploSimple": "Cliente en ventas no es igual a cliente en soporte.",
+  "ejemploProfesional": "Registro de unidades expone datos al contexto de muestreo mediante un contrato traducido.",
+  "pregunta": "¿Qué es una capa anticorrupción?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "capa-anticorrupcion",
+  "area": "A02",
+  "es": "Capa anticorrupción",
+  "en": "Anti-Corruption Layer",
+  "sigla": "ACL",
+  "simple": "Un traductor que impide que las rarezas de un sistema antiguo contaminen el nuevo.",
+  "formal": "ACL (Anti-Corruption Layer): adaptador que traduce modelos y protocolos entre contextos para proteger el diseño propio. La sigla ACL también significa lista de control de acceso.",
+  "proposito": "Integrar sin heredar el modelo ajeno.",
+  "funcionamiento": "Las llamadas pasan por fachadas y traductores que convierten códigos, formatos y semántica.",
+  "componentes": [
+   "Fachada",
+   "Traductor",
+   "Adaptador de protocolo"
+  ],
+  "ventajas": [
+   "Aísla cambios",
+   "Facilita migrar"
+  ],
+  "limitaciones": [
+   "Latencia y mantención adicionales"
+  ],
+  "comparacion": "Un adaptador simple cambia formato; la ACL preserva además el significado del dominio propio.",
+  "usar": "Al convivir con sistemas heredados o externos.",
+  "evitar": "Cuando ambos comparten modelo y dueño.",
+  "ejemploSimple": "Convertir códigos 1 y 2 antiguos en estados con nombre.",
+  "ejemploProfesional": "Un servicio traduce archivos de ancho fijo de un sistema antiguo a objetos del nuevo dominio.",
+  "pregunta": "¿Cuándo eliminaría la capa?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "strangler-fig",
+  "area": "A02",
+  "es": "Patrón higuera estranguladora",
+  "en": "Strangler Fig Pattern",
+  "sigla": "",
+  "simple": "Reemplazar un sistema viejo de a poco, rodeándolo con el nuevo.",
+  "formal": "Estrategia de migración incremental que enruta funciones progresivamente desde el sistema heredado a componentes nuevos hasta retirarlo.",
+  "proposito": "Modernizar reduciendo el riesgo de un reemplazo total.",
+  "funcionamiento": "Una fachada dirige cada petición al sistema antiguo o nuevo; se migra por capacidad y se desactiva lo reemplazado.",
+  "componentes": [
+   "Fachada de enrutamiento",
+   "Componentes nuevos",
+   "Sistema heredado",
+   "Sincronización de datos"
+  ],
+  "ventajas": [
+   "Valor temprano",
+   "Reversible por función"
+  ],
+  "limitaciones": [
+   "Coexistencia costosa",
+   "Datos duplicados"
+  ],
+  "comparacion": "El reemplazo big bang cambia todo en una fecha, con mayor riesgo.",
+  "usar": "En sistemas críticos que no pueden detenerse.",
+  "evitar": "Si no es posible interceptar peticiones o el sistema es muy pequeño.",
+  "ejemploSimple": "Primero se migran las consultas y después los registros.",
+  "ejemploProfesional": "Un proxy envía los reportes al nuevo servicio y mantiene la carga de datos en el heredado.",
+  "pregunta": "¿Cómo manejaría los datos compartidos durante la transición?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "api-gateway",
+  "area": "A02",
+  "es": "Puerta de enlace de API",
+  "en": "API Gateway",
+  "sigla": "",
+  "simple": "La entrada única que recibe las llamadas y las reparte.",
+  "formal": "API (Application Programming Interface) Gateway: intermediario que centraliza enrutamiento, autenticación, cuotas, transformación ligera y telemetría.",
+  "proposito": "Simplificar a los consumidores y aplicar políticas uniformes.",
+  "funcionamiento": "El cliente llama a la puerta, ésta valida y limita y reenvía al servicio correspondiente.",
+  "componentes": [
+   "Rutas",
+   "Políticas",
+   "Autenticación",
+   "Límites de tasa",
+   "Registros"
+  ],
+  "ventajas": [
+   "Control centralizado",
+   "Oculta la topología"
+  ],
+  "limitaciones": [
+   "Punto único de falla si no se replica",
+   "Riesgo de acumular lógica de negocio"
+  ],
+  "comparacion": "El balanceador reparte carga entre réplicas; la puerta aplica políticas por API.",
+  "usar": "Con varios servicios o consumidores externos.",
+  "evitar": "Para una única aplicación interna simple.",
+  "ejemploSimple": "Limitar a 100 solicitudes por minuto a cada consumidor.",
+  "ejemploProfesional": "La puerta exige token, aplica cuota por institución y registra un identificador de correlación.",
+  "pregunta": "¿Qué lógica no pondría en el gateway?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "escalado-horizontal",
+  "area": "A02",
+  "es": "Escalado horizontal y vertical",
+  "en": "Horizontal and Vertical Scaling",
+  "sigla": "",
+  "simple": "Agregar más máquinas o agrandar la que se tiene.",
+  "formal": "Escalar horizontalmente añade instancias; verticalmente añade recursos (CPU, unidad central de proceso, o memoria) a una instancia.",
+  "proposito": "Ajustar capacidad a la demanda.",
+  "funcionamiento": "El horizontal requiere instancias sin estado y balanceo; el vertical suele requerir reinicio o límites de hardware.",
+  "componentes": [
+   "Instancias",
+   "Balanceador",
+   "Estado externo",
+   "Métricas de escalado"
+  ],
+  "ventajas": [
+   "Horizontal: redundancia",
+   "Vertical: simplicidad"
+  ],
+  "limitaciones": [
+   "Horizontal: complejidad y datos compartidos",
+   "Vertical: techo físico"
+  ],
+  "comparacion": "Elasticidad es hacerlo automáticamente según demanda, en ambos sentidos.",
+  "usar": "Ante crecimiento o picos medidos.",
+  "evitar": "Sin identificar antes el recurso saturado.",
+  "ejemploSimple": "Pasar de 8 a 16 GB es vertical; de 2 a 4 servidores, horizontal.",
+  "ejemploProfesional": "Antes del plazo de una encuesta se aumentan réplicas web y se escala verticalmente la base.",
+  "pregunta": "¿Qué requisito debe cumplir una aplicación para escalar horizontalmente?",
+  "refs": [
+   "mslearn",
+   "12factor"
+  ]
+ },
+ {
+  "id": "sin-estado",
+  "area": "A02",
+  "es": "Servicio sin estado",
+  "en": "Stateless Service",
+  "sigla": "",
+  "simple": "Un servicio que no recuerda nada entre una petición y otra.",
+  "formal": "Componente cuyas instancias no conservan estado de sesión local; todo estado persistente reside en almacenes externos o viaja en la petición.",
+  "proposito": "Permitir replicar, reiniciar y reemplazar instancias libremente.",
+  "funcionamiento": "Cada petición trae la información necesaria o la recupera de un almacén compartido.",
+  "componentes": [
+   "Instancias intercambiables",
+   "Almacén de sesión",
+   "Token"
+  ],
+  "ventajas": [
+   "Escalado y recuperación sencillos"
+  ],
+  "limitaciones": [
+   "Traslada presión al almacén",
+   "Peticiones más grandes"
+  ],
+  "comparacion": "Un servicio con estado, como una base de datos, necesita replicación y coordinación.",
+  "usar": "En capas web y API.",
+  "evitar": "Cuando mantener estado local es esencial por rendimiento y se gestiona explícitamente.",
+  "ejemploSimple": "Cerrar un servidor no desconecta a los usuarios.",
+  "ejemploProfesional": "Los archivos subidos van a almacenamiento de objetos y no al disco del contenedor.",
+  "pregunta": "¿Dónde guardaría la sesión?",
+  "refs": [
+   "12factor"
+  ]
+ },
+ {
+  "id": "cache",
+  "area": "A02",
+  "es": "Caché",
+  "en": "Cache",
+  "sigla": "",
+  "simple": "Guardar una copia a mano para no calcular o consultar de nuevo.",
+  "formal": "Almacenamiento rápido de copias de datos o resultados, con política de expiración e invalidación.",
+  "proposito": "Reducir latencia y carga del origen.",
+  "funcionamiento": "Se busca en caché; si falta (cache miss) se obtiene del origen y se guarda (cache-aside).",
+  "componentes": [
+   "Almacén",
+   "Clave",
+   "TTL (Time To Live, tiempo de vida)",
+   "Política de desalojo"
+  ],
+  "ventajas": [
+   "Respuestas rápidas",
+   "Protege la base"
+  ],
+  "limitaciones": [
+   "Datos desactualizados",
+   "Invalidación compleja",
+   "Avalanchas al expirar"
+  ],
+  "comparacion": "Una réplica mantiene la base completa y consultable; la caché guarda subconjuntos desechables.",
+  "usar": "Con lecturas frecuentes y tolerancia a cierta antigüedad.",
+  "evitar": "Con datos que deben ser exactos al instante o sin repetición.",
+  "ejemploSimple": "Guardar la lista de regiones por una hora.",
+  "ejemploProfesional": "El portal cachea tabulados publicados y los invalida al publicar una revisión.",
+  "pregunta": "¿Cómo evitaría la avalancha cuando expira una clave muy usada?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "latencia",
+  "area": "A02",
+  "es": "Latencia",
+  "en": "Latency",
+  "sigla": "",
+  "simple": "Cuánto se demora una operación.",
+  "formal": "Tiempo entre el envío de una solicitud y la recepción de la respuesta (o el efecto), expresado mediante percentiles.",
+  "proposito": "Medir la experiencia de respuesta y fijar objetivos.",
+  "funcionamiento": "Se mide cada solicitud y se resume con percentiles como p50, p95 y p99.",
+  "componentes": [
+   "Red",
+   "Espera en cola",
+   "Procesamiento",
+   "Acceso a datos"
+  ],
+  "ventajas": [
+   "Métrica directa para el usuario"
+  ],
+  "limitaciones": [
+   "El promedio oculta colas largas",
+   "Depende del punto de medición"
+  ],
+  "comparacion": "La latencia mide tiempo por operación; el throughput, operaciones por unidad de tiempo.",
+  "usar": "En requisitos de respuesta interactiva.",
+  "evitar": "Usando solo el promedio para decidir.",
+  "ejemploSimple": "Una página que tarda 800 milisegundos en responder.",
+  "ejemploProfesional": "p95 de 1,2 s significa que 95 % de las consultas termina en ese tiempo o menos.",
+  "pregunta": "¿Por qué preferir percentiles al promedio?",
+  "refs": [
+   "sre"
+  ],
+  "formula": {
+   "expresion": "L = t_red + t_cola + t_proceso + t_datos",
+   "variables": "t_red: transmisión y propagación; t_cola: espera; t_proceso: cómputo; t_datos: acceso a almacenamiento",
+   "unidades": "milisegundos, para pasos secuenciales",
+   "ejemplo": "20 + 30 + 40 + 60 = 150 ms"
+  }
+ },
+ {
+  "id": "throughput",
+  "area": "A02",
+  "es": "Rendimiento o tasa de procesamiento",
+  "en": "Throughput",
+  "sigla": "",
+  "simple": "Cuánto trabajo se completa por unidad de tiempo.",
+  "formal": "Cantidad de operaciones, mensajes o bytes procesados exitosamente por unidad de tiempo.",
+  "proposito": "Dimensionar capacidad.",
+  "funcionamiento": "Se cuenta trabajo completado en una ventana y se compara con la tasa de llegada.",
+  "componentes": [
+   "Tasa de llegada",
+   "Capacidad por instancia",
+   "Cuello de botella"
+  ],
+  "ventajas": [
+   "Base de cálculo de capacidad"
+  ],
+  "limitaciones": [
+   "No refleja demora individual",
+   "Varía con el tamaño de las operaciones"
+  ],
+  "comparacion": "Ancho de banda es capacidad máxima del canal; throughput es lo efectivamente logrado.",
+  "usar": "En pruebas de carga y colas.",
+  "evitar": "Sin indicar tipo de operación y condiciones.",
+  "ejemploSimple": "600 solicitudes en un minuto equivalen a 10 por segundo.",
+  "ejemploProfesional": "Si llegan 500 mensajes por segundo y cada consumidor procesa 80, se requieren al menos 7 consumidores, más holgura.",
+  "pregunta": "¿Qué pasa si la llegada supera el throughput?",
+  "refs": [
+   "sre"
+  ],
+  "formula": {
+   "expresion": "X = N / T",
+   "variables": "X: throughput; N: operaciones completadas; T: duración de la ventana",
+   "unidades": "operaciones por segundo",
+   "ejemplo": "18000 operaciones en 60 s dan 300 por segundo"
+  }
+ },
+ {
+  "id": "concurrencia",
+  "area": "A02",
+  "es": "Concurrencia",
+  "en": "Concurrency",
+  "sigla": "",
+  "simple": "Cuántas cosas están en curso al mismo tiempo.",
+  "formal": "Número de operaciones simultáneamente en progreso; en régimen estable se estima con la ley de Little. No implica ejecución paralela.",
+  "proposito": "Dimensionar hilos, conexiones y memoria.",
+  "funcionamiento": "Se multiplica la tasa de llegada por el tiempo medio en el sistema y se contrasta con límites de cada recurso.",
+  "componentes": [
+   "Solicitudes en curso",
+   "Grupos de conexiones",
+   "Colas",
+   "Límites"
+  ],
+  "ventajas": [
+   "Cálculo simple y general"
+  ],
+  "limitaciones": [
+   "Usa promedios",
+   "No cubre picos sin margen"
+  ],
+  "comparacion": "Usuarios registrados o conectados no son solicitudes concurrentes.",
+  "usar": "Al estimar pools y réplicas.",
+  "evitar": "Aplicando la fórmula a un sistema cuya cola crece sin control.",
+  "ejemploSimple": "A 50 solicitudes por segundo de 0,2 s hay 10 en curso.",
+  "ejemploProfesional": "Con 200 solicitudes por segundo y 100 ms en base de datos se esperan 20 conexiones activas en promedio.",
+  "pregunta": "¿Cuántas solicitudes concurrentes hay con 300 por segundo y 400 ms?",
+  "refs": [
+   "sre"
+  ],
+  "formula": {
+   "expresion": "L = λ × W",
+   "variables": "L: concurrencia media; λ: tasa de llegada; W: tiempo medio en el sistema",
+   "unidades": "λ en solicitudes por segundo, W en segundos",
+   "ejemplo": "300 × 0,4 = 120 solicitudes en curso"
+  }
+ },
+ {
+  "id": "idempotencia",
+  "area": "A02",
+  "es": "Idempotencia",
+  "en": "Idempotency",
+  "sigla": "",
+  "simple": "Repetir la operación deja el mismo resultado que hacerla una vez.",
+  "formal": "Propiedad por la cual varias solicitudes idénticas producen el mismo efecto pretendido en el servidor que una sola.",
+  "proposito": "Permitir reintentos seguros.",
+  "funcionamiento": "Se usa una clave de idempotencia o una restricción de unicidad para reconocer repeticiones y devolver el resultado previo.",
+  "componentes": [
+   "Clave",
+   "Registro de procesados",
+   "Vigencia"
+  ],
+  "ventajas": [
+   "Tolera duplicados y fallos de red"
+  ],
+  "limitaciones": [
+   "Requiere almacenamiento y manejo de concurrencia"
+  ],
+  "comparacion": "En HTTP (Hypertext Transfer Protocol) GET, PUT y DELETE son idempotentes por definición; POST no lo es.",
+  "usar": "En pagos, altas y consumo de mensajes.",
+  "evitar": "Suponiendo que cualquier operación lo es sin diseñarlo.",
+  "ejemploSimple": "Presionar dos veces enviar no crea dos formularios.",
+  "ejemploProfesional": "El consumidor guarda el identificador del evento en la misma transacción que aplica el cambio.",
+  "pregunta": "¿Cómo haría idempotente un POST?",
+  "refs": [
+   "rfc9110"
+  ]
+ },
+ {
+  "id": "circuit-breaker",
+  "area": "A02",
+  "es": "Cortacircuitos",
+  "en": "Circuit Breaker",
+  "sigla": "",
+  "simple": "Dejar de llamar por un rato a algo que está fallando.",
+  "formal": "Patrón con estados cerrado, abierto y semiabierto que corta llamadas cuando los errores superan un umbral.",
+  "proposito": "Evitar fallos en cascada y dar tiempo de recuperación.",
+  "funcionamiento": "Cerrado deja pasar; abierto falla rápido; semiabierto prueba unas pocas llamadas antes de cerrar.",
+  "componentes": [
+   "Contador de fallos",
+   "Umbral",
+   "Temporizador",
+   "Respuesta alternativa"
+  ],
+  "ventajas": [
+   "Libera recursos",
+   "Respuesta rápida ante falla"
+  ],
+  "limitaciones": [
+   "Umbrales mal elegidos cortan de más",
+   "Necesita observabilidad"
+  ],
+  "comparacion": "El reintento insiste; el cortacircuitos deja de insistir.",
+  "usar": "En llamadas remotas a dependencias inestables.",
+  "evitar": "En llamadas locales en memoria.",
+  "ejemploSimple": "Si el servicio de correo falla, se encola y no se sigue intentando de inmediato.",
+  "ejemploProfesional": "Tras 50 % de errores en 20 llamadas se abre 30 segundos y se muestra información en caché.",
+  "pregunta": "¿Qué combinaría con un cortacircuitos?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "reintento-backoff",
+  "area": "A02",
+  "es": "Reintento con retroceso exponencial",
+  "en": "Retry with Exponential Backoff",
+  "sigla": "",
+  "simple": "Volver a intentar esperando cada vez más.",
+  "formal": "Política que reintenta fallos transitorios con esperas crecientes, variación aleatoria (jitter) y un máximo.",
+  "proposito": "Superar errores temporales sin agravar la sobrecarga.",
+  "funcionamiento": "Tras fallar, espera base por dos elevado al intento, con tope y aleatoriedad.",
+  "componentes": [
+   "Máximo de intentos",
+   "Espera base",
+   "Tope",
+   "Jitter",
+   "Clasificación de errores"
+  ],
+  "ventajas": [
+   "Recupera sin intervención"
+  ],
+  "limitaciones": [
+   "Aumenta latencia",
+   "Multiplica carga si se anida en varias capas"
+  ],
+  "comparacion": "No sustituye la cola durable para fallos prolongados.",
+  "usar": "Con errores transitorios y operaciones idempotentes.",
+  "evitar": "Ante errores permanentes como datos inválidos o falta de permiso.",
+  "ejemploSimple": "Esperar 1, 2 y 4 segundos.",
+  "ejemploProfesional": "La integración reintenta respuestas 503 hasta cuatro veces y luego envía a una cola de errores.",
+  "pregunta": "¿Por qué agregar jitter?",
+  "refs": [
+   "mslearn"
+  ],
+  "formula": {
+   "expresion": "espera_n = min(tope, base × 2^n)",
+   "variables": "n: número de intento desde 0; base: espera inicial; tope: máximo",
+   "unidades": "segundos",
+   "ejemplo": "base 1, n 3, tope 30: 8 s"
+  }
+ },
+ {
+  "id": "timeout",
+  "area": "A02",
+  "es": "Tiempo límite de espera",
+  "en": "Timeout",
+  "sigla": "",
+  "simple": "Cuánto se espera antes de dar por fallida una llamada.",
+  "formal": "Límite de duración para una operación, tras el cual se abandona y se liberan recursos.",
+  "proposito": "Evitar que dependencias lentas agoten hilos y conexiones.",
+  "funcionamiento": "Se fija según percentiles observados y el presupuesto total de la petición, menor en capas internas.",
+  "componentes": [
+   "Tiempo de conexión",
+   "Tiempo de respuesta",
+   "Presupuesto total"
+  ],
+  "ventajas": [
+   "Acota el daño"
+  ],
+  "limitaciones": [
+   "Muy corto genera falsos errores",
+   "Muy largo acumula espera",
+   "No garantiza que el servidor no ejecutó"
+  ],
+  "comparacion": "Timeout limita una llamada; el cortacircuitos decide no hacerla.",
+  "usar": "En toda llamada remota.",
+  "evitar": "Dejando el valor infinito por omisión.",
+  "ejemploSimple": "Abandonar una consulta a los 3 segundos.",
+  "ejemploProfesional": "El navegador espera 10 s, la puerta 8 s y el servicio interno 5 s.",
+  "pregunta": "Si expira un timeout, ¿puede asumir que la operación no se hizo?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "bulkhead",
+  "area": "A02",
+  "es": "Mamparos",
+  "en": "Bulkhead Pattern",
+  "sigla": "",
+  "simple": "Separar recursos para que una falla no hunda todo.",
+  "formal": "Patrón que aísla grupos de hilos, conexiones o instancias por consumidor o función.",
+  "proposito": "Contener fallos y consumo excesivo.",
+  "funcionamiento": "Cada partición tiene cuota propia; al agotarse, solo ella se degrada.",
+  "componentes": [
+   "Particiones",
+   "Cuotas",
+   "Colas separadas"
+  ],
+  "ventajas": [
+   "Aislamiento",
+   "Prioriza lo crítico"
+  ],
+  "limitaciones": [
+   "Menor aprovechamiento",
+   "Dimensionamiento más complejo"
+  ],
+  "comparacion": "El limitador de tasa controla la entrada; el mamparo reparte recursos internos.",
+  "usar": "Cuando cargas distintas comparten proceso.",
+  "evitar": "En sistemas con una sola carga y recursos escasos.",
+  "ejemploSimple": "Conexiones separadas para reportes y para registro.",
+  "ejemploProfesional": "Los reportes pesados tienen su propio pool y no bloquean la captura de encuestas.",
+  "pregunta": "¿Qué recurso aislaría primero?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "rate-limiting",
+  "area": "A02",
+  "es": "Limitación de tasa",
+  "en": "Rate Limiting",
+  "sigla": "",
+  "simple": "Poner un máximo de peticiones por periodo.",
+  "formal": "Control que restringe solicitudes por consumidor o recurso mediante algoritmos como balde de fichas o ventana deslizante.",
+  "proposito": "Proteger capacidad y repartir con equidad.",
+  "funcionamiento": "Se descuenta una ficha por petición; sin fichas se responde 429 (Too Many Requests), idealmente con Retry-After.",
+  "componentes": [
+   "Límite",
+   "Ventana",
+   "Identidad del consumidor",
+   "Respuesta"
+  ],
+  "ventajas": [
+   "Estabilidad",
+   "Mitiga abuso"
+  ],
+  "limitaciones": [
+   "Requiere estado compartido entre réplicas",
+   "Puede afectar usuarios legítimos"
+  ],
+  "comparacion": "Throttling suele referirse a ralentizar; rate limiting a rechazar sobre el límite.",
+  "usar": "En API expuestas a terceros.",
+  "evitar": "Como única defensa contra ataques distribuidos.",
+  "ejemploSimple": "Cinco intentos de acceso por minuto.",
+  "ejemploProfesional": "Balde de 100 fichas con reposición de 10 por segundo permite ráfagas controladas.",
+  "pregunta": "¿Cómo aplicaría el límite con varias réplicas?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "doce-factores",
+  "area": "A02",
+  "es": "Aplicación de doce factores",
+  "en": "Twelve-Factor App",
+  "sigla": "",
+  "simple": "Doce prácticas para construir aplicaciones fáciles de desplegar y escalar.",
+  "formal": "Metodología que incluye código en control de versiones, dependencias declaradas, configuración en el entorno, procesos sin estado y registros como flujo, entre otros.",
+  "proposito": "Portabilidad y paridad entre entornos.",
+  "funcionamiento": "El mismo artefacto se despliega en cada ambiente variando solo la configuración.",
+  "componentes": [
+   "Base de código",
+   "Dependencias",
+   "Configuración",
+   "Procesos",
+   "Logs"
+  ],
+  "ventajas": [
+   "Automatizable",
+   "Apta para nube y contenedores"
+  ],
+  "limitaciones": [
+   "No cubre seguridad ni modelado de datos",
+   "Algunas aplicaciones heredadas no se adaptan"
+  ],
+  "comparacion": "Es guía de prácticas, no un estilo como microservicios.",
+  "usar": "En servicios web nuevos.",
+  "evitar": "Como lista rígida para software de escritorio.",
+  "ejemploSimple": "La clave de la base no está escrita en el código.",
+  "ejemploProfesional": "Una imagen se promueve de pruebas a producción cambiando variables y secretos inyectados.",
+  "pregunta": "¿Por qué separar configuración del código?",
+  "refs": [
+   "12factor"
+  ]
+ },
+ {
+  "id": "bff",
+  "area": "A02",
+  "es": "Backend para frontend",
+  "en": "Backend for Frontend",
+  "sigla": "BFF",
+  "simple": "Un servidor intermedio hecho a la medida de cada tipo de cliente.",
+  "formal": "BFF (Backend for Frontend): servicio dedicado a una interfaz que agrega y adapta datos de servicios internos.",
+  "proposito": "Evitar una API genérica que sirve mal a todos.",
+  "funcionamiento": "La aplicación móvil y la web tienen su propio backend, que compone respuestas.",
+  "componentes": [
+   "Cliente",
+   "BFF",
+   "Servicios internos"
+  ],
+  "ventajas": [
+   "Menos viajes de red",
+   "Evolución por equipo"
+  ],
+  "limitaciones": [
+   "Duplicación",
+   "Más componentes"
+  ],
+  "comparacion": "El API Gateway aplica políticas comunes; el BFF contiene adaptación específica.",
+  "usar": "Con clientes de necesidades muy distintas.",
+  "evitar": "Con un solo cliente sencillo.",
+  "ejemploSimple": "El móvil recibe un resumen y la web el detalle.",
+  "ejemploProfesional": "El BFF móvil entrega al encuestador su carga de trabajo en una sola llamada comprimida.",
+  "pregunta": "¿En qué se distingue de un gateway?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "offline-first",
+  "area": "A02",
+  "es": "Diseño sin conexión primero",
+  "en": "Offline-first",
+  "sigla": "",
+  "simple": "La aplicación funciona sin internet y sincroniza después.",
+  "formal": "Enfoque que toma el almacenamiento local como base de operación y sincroniza con el servidor cuando hay conectividad, gestionando conflictos.",
+  "proposito": "Continuar trabajando en zonas con mala señal.",
+  "funcionamiento": "Las operaciones se guardan localmente en una cola, se envían con identificadores únicos y se resuelven conflictos.",
+  "componentes": [
+   "Base local",
+   "Cola de salida",
+   "Sincronización",
+   "Resolución de conflictos",
+   "Cifrado"
+  ],
+  "ventajas": [
+   "Resiliencia",
+   "Respuesta inmediata"
+  ],
+  "limitaciones": [
+   "Conflictos",
+   "Seguridad del dispositivo",
+   "Versionado de formularios"
+  ],
+  "comparacion": "Una simple caché permite leer; offline-first permite además escribir.",
+  "usar": "En trabajo de terreno.",
+  "evitar": "Si la operación exige verificación central instantánea.",
+  "ejemploSimple": "Guardar una encuesta en la tableta y enviarla al volver a la ciudad.",
+  "ejemploProfesional": "Cada entrevista lleva un identificador único para que reenviar no la duplique.",
+  "pregunta": "¿Cómo resolvería dos ediciones del mismo registro?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "multitenencia",
+  "area": "A02",
+  "es": "Multiinquilino",
+  "en": "Multi-tenancy",
+  "sigla": "",
+  "simple": "Un mismo sistema atiende a varias organizaciones manteniéndolas separadas.",
+  "formal": "Arquitectura en que varios inquilinos comparten recursos con aislamiento lógico o físico de datos y configuración.",
+  "proposito": "Aprovechar infraestructura y operar una sola versión.",
+  "funcionamiento": "Cada petición lleva el identificador de inquilino, que se aplica en autorización y consultas; los datos se separan por fila, esquema o base.",
+  "componentes": [
+   "Identificación",
+   "Aislamiento",
+   "Cuotas",
+   "Configuración por inquilino"
+  ],
+  "ventajas": [
+   "Economía de escala"
+  ],
+  "limitaciones": [
+   "Riesgo de fuga entre inquilinos",
+   "Vecino ruidoso"
+  ],
+  "comparacion": "Instancia por cliente aísla más y cuesta más.",
+  "usar": "En plataformas compartidas entre varias unidades.",
+  "evitar": "Con exigencias de aislamiento que la plataforma no puede garantizar.",
+  "ejemploSimple": "Dos oficinas usan la misma aplicación y no ven datos ajenos.",
+  "ejemploProfesional": "Se aplica seguridad por fila en la base además del filtro de la aplicación.",
+  "pregunta": "¿Cómo probaría que no hay fugas entre inquilinos?",
+  "refs": [
+   "mslearn"
+  ]
+ }
+]

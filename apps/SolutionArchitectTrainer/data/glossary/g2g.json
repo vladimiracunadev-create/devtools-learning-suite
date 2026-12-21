@@ -1,0 +1,552 @@
+[
+ {
+  "id": "disponibilidad",
+  "area": "A11",
+  "es": "Disponibilidad",
+  "en": "Availability",
+  "sigla": "",
+  "simple": "El porcentaje de tiempo en que el servicio funciona.",
+  "formal": "Proporción de tiempo o de solicitudes en que el sistema cumple su función en una ventana. Siglas: MTBF: Mean Time Between Failures, tiempo medio entre fallas; MTTR: Mean Time To Recovery, tiempo medio de recuperación.",
+  "proposito": "Cuantificar continuidad y diseñar redundancia.",
+  "funcionamiento": "Se mide desde el usuario; en serie se multiplican y en paralelo independiente mejora.",
+  "componentes": [
+   "Tiempo operativo",
+   "Tiempo caído",
+   "Ventana",
+   "Dependencias"
+  ],
+  "ventajas": [
+   "Métrica comprensible"
+  ],
+  "limitaciones": [
+   "El promedio oculta horarios críticos",
+   "Redundancia no cubre fallas comunes"
+  ],
+  "comparacion": "Confiabilidad es no fallar; disponibilidad incluye recuperarse rápido.",
+  "usar": "Al fijar objetivos y arquitectura.",
+  "evitar": "Prometer nueves sin costo ni mediciones.",
+  "ejemploSimple": "Una tienda abierta 99 de 100 horas.",
+  "ejemploProfesional": "Portal con instancias redundantes pero base única: la base domina la disponibilidad.",
+  "pregunta": "¿Cuánto tiempo caído permite 99,9 % en 30 días?",
+  "refs": [
+   "sre",
+   "mslearn"
+  ],
+  "formula": {
+   "expresion": "A = (T - I) / T x 100 ; A = MTBF / (MTBF + MTTR) ; serie: A = A1 x A2 ; paralelo: A = 1 - (1 - A1) x (1 - A2)",
+   "variables": "A: disponibilidad; T: tiempo de la ventana; I: tiempo indisponible; MTBF: tiempo medio entre fallas; MTTR: tiempo medio de recuperación; A1, A2: disponibilidad de componentes",
+   "unidades": "T, I, MTBF, MTTR en horas o minutos; A en fracción o %",
+   "ejemplo": "Ventana 43.200 min con 43,2 min caídos: 99,9 %. Serie 0,999 x 0,999 = 99,8001 %. Dos nodos 0,99 en paralelo: 99,99 % (si fallan de forma independiente)"
+  }
+ },
+ {
+  "id": "mttr",
+  "area": "A11",
+  "es": "Tiempo medio de recuperación",
+  "en": "Mean Time To Recovery",
+  "sigla": "MTTR",
+  "simple": "Cuánto se demora en promedio volver a funcionar.",
+  "formal": "Promedio del tiempo desde el inicio de la falla hasta la restauración del servicio. Siglas: MTTR: Mean Time To Recovery, tiempo medio de recuperación; MTTD: Mean Time To Detect, tiempo medio de detección; MTBF: Mean Time Between Failures, tiempo medio entre fallas.",
+  "proposito": "Medir capacidad de recuperación.",
+  "funcionamiento": "Se suman duraciones de incidentes y se divide por su número.",
+  "componentes": [
+   "Detección",
+   "Diagnóstico",
+   "Reparación",
+   "Verificación"
+  ],
+  "ventajas": [
+   "Orienta mejoras"
+  ],
+  "limitaciones": [
+   "La sigla también se usa como reparar o resolver",
+   "El promedio oculta casos extremos"
+  ],
+  "comparacion": "MTTD mide detectar; MTBF, separación entre fallas.",
+  "usar": "Para evaluar operación.",
+  "evitar": "Comparar equipos con definiciones distintas.",
+  "ejemploSimple": "Tres arreglos de 20, 30 y 40 minutos dan 30.",
+  "ejemploProfesional": "Reducir el MTTR con alertas tempranas, runbooks y reversión automática.",
+  "pregunta": "¿Qué significa la R y por qué aclararlo?",
+  "refs": [
+   "sre"
+  ],
+  "formula": {
+   "expresion": "MTTR = Σ duración_indisponibilidad / n",
+   "variables": "duración: de inicio de falla a restauración; n: número de fallas",
+   "unidades": "minutos u horas",
+   "ejemplo": "(20 + 30 + 40) min / 3 = 30 min"
+  }
+ },
+ {
+  "id": "mtbf",
+  "area": "A11",
+  "es": "Tiempo medio entre fallas",
+  "en": "Mean Time Between Failures",
+  "sigla": "MTBF",
+  "simple": "Cuánto funciona en promedio entre una falla y otra.",
+  "formal": "Tiempo operativo total de un sistema reparable dividido por el número de fallas. Siglas: MTBF: Mean Time Between Failures, tiempo medio entre fallas; MTTF: Mean Time To Failure, tiempo medio hasta la falla; MTTR: Mean Time To Recovery, tiempo medio de recuperación.",
+  "proposito": "Estimar confiabilidad.",
+  "funcionamiento": "Se excluye el tiempo de reparación y se divide por las fallas.",
+  "componentes": [
+   "Tiempo operativo",
+   "Fallas",
+   "Ventana"
+  ],
+  "ventajas": [
+   "Planificación de repuestos y redundancia"
+  ],
+  "limitaciones": [
+   "No predice una falla concreta",
+   "Pocas muestras engañan"
+  ],
+  "comparacion": "MTTF (Mean Time To Failure) aplica a elementos no reparables.",
+  "usar": "En componentes reparables con historial.",
+  "evitar": "Con uno o dos eventos como base de decisión.",
+  "ejemploSimple": "Un auto que se avería cada tantos meses.",
+  "ejemploProfesional": "Seguimiento de fallas de un servicio de integración por trimestre.",
+  "pregunta": "¿Cómo se relaciona con la disponibilidad?",
+  "refs": [
+   "sre"
+  ],
+  "formula": {
+   "expresion": "MTBF = (T - Σ reparación) / n",
+   "variables": "T: periodo observado; reparación: tiempo caído por falla; n: número de fallas",
+   "unidades": "horas",
+   "ejemplo": "720 h observadas, 3 h caídas en total y 3 fallas: MTBF = 717/3 = 239 h; con MTTR 1 h, A = 239/240 = 99,58 %"
+  }
+ },
+ {
+  "id": "rto",
+  "area": "A11",
+  "es": "Objetivo de tiempo de recuperación",
+  "en": "Recovery Time Objective",
+  "sigla": "RTO",
+  "simple": "En cuánto tiempo debe volver el servicio.",
+  "formal": "Tiempo máximo aceptable entre la interrupción y el restablecimiento. Siglas: RTO: Recovery Time Objective, tiempo máximo de recuperación; RPO: Recovery Point Objective, pérdida de datos máxima en tiempo.",
+  "proposito": "Elegir estrategia de recuperación.",
+  "funcionamiento": "Se deriva del análisis de impacto y se comprueba con ensayos.",
+  "componentes": [
+   "Meta",
+   "Procedimiento",
+   "Recursos",
+   "Pruebas"
+  ],
+  "ventajas": [
+   "Diseño proporcional al impacto"
+  ],
+  "limitaciones": [
+   "Metas bajas cuestan caro",
+   "Sin pruebas es un deseo"
+  ],
+  "comparacion": "RTO es tiempo de volver; RPO es cuántos datos se pueden perder.",
+  "usar": "Por cada proceso o servicio crítico.",
+  "evitar": "Asignar el mismo a todo.",
+  "ejemploSimple": "El banco debe volver en dos horas.",
+  "ejemploProfesional": "Portal crítico en plazo de declaración con RTO de 1 hora y ensayo semestral.",
+  "pregunta": "¿Cómo verifica que se cumple?",
+  "refs": [
+   "nist-cont"
+  ]
+ },
+ {
+  "id": "rpo",
+  "area": "A11",
+  "es": "Objetivo de punto de recuperación",
+  "en": "Recovery Point Objective",
+  "sigla": "RPO",
+  "simple": "Cuántos datos se pueden perder, medidos en tiempo.",
+  "formal": "Antigüedad máxima aceptable de los datos recuperados respecto del momento de la falla. Siglas: RPO: Recovery Point Objective, pérdida de datos máxima en tiempo; RTO: Recovery Time Objective, tiempo máximo de recuperación; WAL: Write-Ahead Log, registro de escritura anticipada.",
+  "proposito": "Definir frecuencia de respaldo y replicación.",
+  "funcionamiento": "El intervalo entre copias utilizables debe ser menor o igual al RPO.",
+  "componentes": [
+   "Meta",
+   "Respaldos",
+   "Archivado de log",
+   "Replicación"
+  ],
+  "ventajas": [
+   "Define mecanismos"
+  ],
+  "limitaciones": [
+   "RPO cero exige replicación síncrona y latencia",
+   "Corrupción lógica requiere otro punto"
+  ],
+  "comparacion": "Respaldo diario implica hasta 24 horas de pérdida.",
+  "usar": "En cada almacén de datos.",
+  "evitar": "Confundirlo con RTO.",
+  "ejemploSimple": "Si guardas cada hora, pierdes a lo más una hora.",
+  "ejemploProfesional": "Archivado continuo del WAL de PostgreSQL para RPO de minutos.",
+  "pregunta": "¿Qué mecanismo cumple un RPO de 5 minutos?",
+  "refs": [
+   "nist-cont",
+   "postgresql"
+  ]
+ },
+ {
+  "id": "bia",
+  "area": "A11",
+  "es": "Análisis de impacto en el negocio",
+  "en": "Business Impact Analysis",
+  "sigla": "BIA",
+  "simple": "Saber qué procesos duelen más si se detienen.",
+  "formal": "Evaluación de procesos críticos, impacto en el tiempo y dependencias para fijar prioridades y objetivos. Siglas: BIA: Business Impact Analysis, análisis de impacto en el negocio; RTO: Recovery Time Objective, tiempo máximo de recuperación; RPO: Recovery Point Objective, pérdida de datos máxima en tiempo.",
+  "proposito": "Sustentar RTO, RPO e inversión.",
+  "funcionamiento": "Se entrevista a las áreas, se estima impacto por duración y se identifican periodos críticos.",
+  "componentes": [
+   "Procesos",
+   "Impactos",
+   "Dependencias",
+   "Prioridades"
+  ],
+  "ventajas": [
+   "Decisiones de negocio"
+  ],
+  "limitaciones": [
+   "Estimaciones subjetivas",
+   "Caduca"
+  ],
+  "comparacion": "El análisis de riesgos mira causas; el BIA, consecuencias.",
+  "usar": "Antes del plan de continuidad.",
+  "evitar": "Que lo decida solo informática.",
+  "ejemploSimple": "Decidir qué salvar primero en un incendio.",
+  "ejemploProfesional": "Recolección en terreno con impacto mayor durante el periodo de levantamiento.",
+  "pregunta": "¿Quién define la criticidad?",
+  "refs": [
+   "nist-cont"
+  ]
+ },
+ {
+  "id": "bcp",
+  "area": "A11",
+  "es": "Plan de continuidad del negocio",
+  "en": "Business Continuity Plan",
+  "sigla": "BCP",
+  "simple": "Cómo seguir trabajando durante una interrupción.",
+  "formal": "Procedimientos y recursos para mantener procesos críticos ante disrupciones. Siglas: BCP: Business Continuity Plan, plan de continuidad del negocio; DRP: Disaster Recovery Plan, plan de recuperación ante desastres.",
+  "proposito": "Proteger la misión institucional.",
+  "funcionamiento": "Define activación, roles, alternativas manuales, comunicación y retorno.",
+  "componentes": [
+   "Procesos críticos",
+   "Roles",
+   "Alternativas",
+   "Comunicación"
+  ],
+  "ventajas": [
+   "Respuesta coordinada"
+  ],
+  "limitaciones": [
+   "Requiere ensayo",
+   "Mantenimiento"
+  ],
+  "comparacion": "El BCP cubre el negocio; el DRP, la tecnología.",
+  "usar": "En toda organización con servicios esenciales.",
+  "evitar": "Guardarlo solo en el sistema que puede caer.",
+  "ejemploSimple": "Plan de qué hacer si se corta la luz.",
+  "ejemploProfesional": "Captura en papel o fuera de línea con sincronización posterior.",
+  "pregunta": "¿En qué difiere del DRP?",
+  "refs": [
+   "nist-cont"
+  ]
+ },
+ {
+  "id": "drp",
+  "area": "A11",
+  "es": "Plan de recuperación ante desastres",
+  "en": "Disaster Recovery Plan",
+  "sigla": "DRP",
+  "simple": "Cómo restaurar la tecnología tras un desastre.",
+  "formal": "Plan para recuperar sistemas, datos e infraestructura en un sitio o entorno alterno. Siglas: DRP: Disaster Recovery Plan, plan de recuperación ante desastres; RTO: Recovery Time Objective, tiempo máximo de recuperación; RPO: Recovery Point Objective, pérdida de datos máxima en tiempo; DNS: Domain Name System, sistema de nombres de dominio.",
+  "proposito": "Cumplir RTO y RPO.",
+  "funcionamiento": "Se restaura por orden de dependencias y se valida antes de abrir.",
+  "componentes": [
+   "Inventario",
+   "Orden de recuperación",
+   "Sitio alterno",
+   "Pruebas"
+  ],
+  "ventajas": [
+   "Recuperación ordenada"
+  ],
+  "limitaciones": [
+   "Costoso",
+   "Dependencias ocultas"
+  ],
+  "comparacion": "Es parte de la continuidad, no toda.",
+  "usar": "Para sistemas críticos.",
+  "evitar": "Sin probar restauraciones.",
+  "ejemploSimple": "Instrucciones para reconstruir la casa.",
+  "ejemploProfesional": "Restaurar identidad, DNS y base antes que el portal.",
+  "pregunta": "¿En qué orden recuperaría los servicios?",
+  "refs": [
+   "nist-cont"
+  ]
+ },
+ {
+  "id": "respaldo",
+  "area": "A11",
+  "es": "Respaldo y restauración",
+  "en": "Backup and restore",
+  "sigla": "",
+  "simple": "Copias para recuperar datos perdidos.",
+  "formal": "Copias completas, incrementales o diferenciales con retención y verificación.",
+  "proposito": "Recuperar ante borrado, corrupción o ataque.",
+  "funcionamiento": "Regla 3-2-1: tres copias, dos medios, una fuera del sitio, idealmente inmutable.",
+  "componentes": [
+   "Copias",
+   "Retención",
+   "Cifrado",
+   "Prueba de restauración"
+  ],
+  "ventajas": [
+   "Protege de pérdida lógica"
+  ],
+  "limitaciones": [
+   "Restaurar puede tardar",
+   "Respaldo no probado no es confiable"
+  ],
+  "comparacion": "Incremental copia cambios desde el último respaldo; diferencial desde el último completo.",
+  "usar": "Para todo dato necesario.",
+  "evitar": "Guardar las copias con las mismas credenciales del origen.",
+  "ejemploSimple": "Fotocopias guardadas en otra casa.",
+  "ejemploProfesional": "Completo semanal, incrementales diarios y log continuo con restauración mensual.",
+  "pregunta": "¿Cómo restaura hasta un instante previo al error?",
+  "refs": [
+   "nist-cont",
+   "postgresql"
+  ]
+ },
+ {
+  "id": "recuperacion-punto-tiempo",
+  "area": "A11",
+  "es": "Recuperación a un punto en el tiempo",
+  "en": "Point-In-Time Recovery",
+  "sigla": "PITR",
+  "simple": "Volver la base a un minuto específico.",
+  "formal": "Restauración de un respaldo base y reproducción del log hasta una marca. Siglas: PITR: Point-In-Time Recovery, recuperación a un punto en el tiempo; WAL: Write-Ahead Log, registro de escritura anticipada; DELETE: orden SQL de borrado.",
+  "proposito": "Deshacer corrupción o borrados.",
+  "funcionamiento": "Se restaura la copia y se aplican WAL o logs hasta antes del incidente.",
+  "componentes": [
+   "Respaldo base",
+   "Log archivado",
+   "Marca objetivo"
+  ],
+  "ventajas": [
+   "Pérdida mínima"
+  ],
+  "limitaciones": [
+   "Requiere cadena completa de logs",
+   "Toma tiempo"
+  ],
+  "comparacion": "La réplica copia el error; PITR permite volver antes.",
+  "usar": "En bases críticas.",
+  "evitar": "Sin archivado verificado.",
+  "ejemploSimple": "Rebobinar una película.",
+  "ejemploProfesional": "Recuperar en un servidor aparte el estado previo a un DELETE masivo.",
+  "pregunta": "¿Qué ocurre si falta un segmento de log?",
+  "refs": [
+   "postgresql"
+  ]
+ },
+ {
+  "id": "alta-disponibilidad",
+  "area": "A11",
+  "es": "Alta disponibilidad",
+  "en": "High Availability",
+  "sigla": "HA",
+  "simple": "Diseño para que una falla no detenga el servicio.",
+  "formal": "Redundancia con detección y conmutación que elimina puntos únicos de falla. Siglas: HA: High Availability, alta disponibilidad; RTO: Recovery Time Objective, tiempo máximo de recuperación.",
+  "proposito": "Reducir interrupciones por fallas previsibles.",
+  "funcionamiento": "Instancias redundantes reciben salud y el tráfico se redirige.",
+  "componentes": [
+   "Redundancia",
+   "Detección",
+   "Conmutación",
+   "Quórum"
+  ],
+  "ventajas": [
+   "Menos caídas"
+  ],
+  "limitaciones": [
+   "Complejidad y costo",
+   "No cubre desastre de sitio ni errores lógicos"
+  ],
+  "comparacion": "La recuperación ante desastres asume pérdida mayor y tarda más.",
+  "usar": "En servicios con RTO bajo.",
+  "evitar": "Duplicar servidores dejando un disco o red única.",
+  "ejemploSimple": "Dos motores en un avión.",
+  "ejemploProfesional": "Instancias en dos zonas y base con conmutación automática con quórum.",
+  "pregunta": "¿Dónde queda el punto único de falla?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "conmutacion-failover",
+  "area": "A11",
+  "es": "Conmutación por falla",
+  "en": "Failover and failback",
+  "sigla": "",
+  "simple": "Pasar al respaldo cuando cae el principal, y volver.",
+  "formal": "Traspaso automático o manual de la función a un recurso de reserva y posterior retorno.",
+  "proposito": "Restablecer servicio rápido.",
+  "funcionamiento": "Se detecta la falla, se aísla el nodo antiguo, se promueve y redirige.",
+  "componentes": [
+   "Detector",
+   "Aislamiento",
+   "Promoción",
+   "Redirección"
+  ],
+  "ventajas": [
+   "Menor interrupción"
+  ],
+  "limitaciones": [
+   "Cerebro dividido sin aislamiento",
+   "Falsas detecciones"
+  ],
+  "comparacion": "Activo-pasivo tiene reserva; activo-activo comparte carga.",
+  "usar": "Con redundancia ensayada.",
+  "evitar": "Automatizar sin quórum.",
+  "ejemploSimple": "El piloto suplente toma el mando.",
+  "ejemploProfesional": "Promoción de réplica con bloqueo del primario anterior para evitar doble escritura.",
+  "pregunta": "¿Cómo evita el cerebro dividido?",
+  "refs": [
+   "postgresql",
+   "mslearn"
+  ]
+ },
+ {
+  "id": "sitio-alterno",
+  "area": "A11",
+  "es": "Sitio alterno caliente, tibio o frío",
+  "en": "Hot, warm and cold site",
+  "sigla": "",
+  "simple": "Lugar de respaldo más o menos preparado.",
+  "formal": "Estrategias de recuperación según grado de preparación del entorno alterno. Siglas: RTO: Recovery Time Objective, tiempo máximo de recuperación; RPO: Recovery Point Objective, pérdida de datos máxima en tiempo; BIA: Business Impact Analysis, análisis de impacto en el negocio.",
+  "proposito": "Ajustar costo a RTO y RPO.",
+  "funcionamiento": "Caliente opera sincronizado; tibio tiene base mínima; frío requiere instalar y restaurar.",
+  "componentes": [
+   "Infraestructura",
+   "Datos",
+   "Red",
+   "Procedimientos"
+  ],
+  "ventajas": [
+   "Opciones de costo"
+  ],
+  "limitaciones": [
+   "Caliente es caro",
+   "Frío es lento"
+  ],
+  "comparacion": "Menor RTO exige más preparación.",
+  "usar": "Al diseñar recuperación.",
+  "evitar": "Elegir sin BIA.",
+  "ejemploSimple": "Casa amoblada, semiamoblada o vacía.",
+  "ejemploProfesional": "Sitio tibio con datos replicados y cómputo que se escala al activar.",
+  "pregunta": "¿Qué opción corresponde a RTO de 24 horas?",
+  "refs": [
+   "nist-cont"
+  ]
+ },
+ {
+  "id": "prueba-recuperacion",
+  "area": "A11",
+  "es": "Ejercicio de continuidad",
+  "en": "Disaster recovery exercise",
+  "sigla": "",
+  "simple": "Ensayar la recuperación antes de necesitarla.",
+  "formal": "Simulaciones de mesa, técnicas o completas para validar planes y tiempos. Siglas: RTO: Recovery Time Objective, tiempo máximo de recuperación.",
+  "proposito": "Demostrar que se cumplen objetivos.",
+  "funcionamiento": "Se define escenario, se ejecuta, se miden tiempos y se corrigen brechas.",
+  "componentes": [
+   "Escenario",
+   "Participantes",
+   "Mediciones",
+   "Acciones"
+  ],
+  "ventajas": [
+   "Confianza real"
+  ],
+  "limitaciones": [
+   "Consume tiempo",
+   "Riesgo si es en producción"
+  ],
+  "comparacion": "El ejercicio de mesa discute; el técnico restaura de verdad.",
+  "usar": "Periódicamente y tras cambios mayores.",
+  "evitar": "Declarar cumplido sin evidencia.",
+  "ejemploSimple": "Un simulacro de incendio.",
+  "ejemploProfesional": "Restauración trimestral cronometrada comparada con el RTO.",
+  "pregunta": "¿Qué evidencia conservaría?",
+  "refs": [
+   "nist-cont"
+  ]
+ },
+ {
+  "id": "resiliencia-patrones",
+  "area": "A11",
+  "es": "Patrones de resiliencia",
+  "en": "Resilience patterns",
+  "sigla": "",
+  "simple": "Técnicas para aguantar fallas de dependencias.",
+  "formal": "Timeouts, reintentos con espera exponencial, cortacircuitos, mamparos y degradación controlada.",
+  "proposito": "Evitar fallas en cascada.",
+  "funcionamiento": "Se limita la espera, se reintenta lo idempotente y se corta el circuito ante errores repetidos.",
+  "componentes": [
+   "Timeout",
+   "Retry",
+   "Circuit breaker",
+   "Bulkhead"
+  ],
+  "ventajas": [
+   "Estabilidad",
+   "Degradación elegante"
+  ],
+  "limitaciones": [
+   "Reintentos mal hechos amplifican la carga",
+   "Configurar umbrales es difícil"
+  ],
+  "comparacion": "La redundancia agrega copias; la resiliencia controla el efecto de las fallas.",
+  "usar": "En llamadas remotas.",
+  "evitar": "Reintentar sin límite ni idempotencia.",
+  "ejemploSimple": "Un fusible que salta.",
+  "ejemploProfesional": "Si falla la geocodificación, se acepta el registro y se procesa después mediante una cola.",
+  "pregunta": "¿Qué hace un cortacircuitos semiabierto?",
+  "refs": [
+   "mslearn",
+   "sre"
+  ]
+ },
+ {
+  "id": "punto-unico-falla",
+  "area": "A11",
+  "es": "Punto único de falla",
+  "en": "Single Point Of Failure",
+  "sigla": "SPOF",
+  "simple": "Una pieza cuya caída detiene todo.",
+  "formal": "Componente sin redundancia del que depende la función completa. Siglas: SPOF: Single Point Of Failure, punto único de falla.",
+  "proposito": "Identificar y mitigar fragilidades.",
+  "funcionamiento": "Se recorre la cadena de dependencias preguntando qué pasa si cada elemento falla.",
+  "componentes": [
+   "Dependencias",
+   "Impacto",
+   "Mitigación"
+  ],
+  "ventajas": [
+   "Análisis sencillo"
+  ],
+  "limitaciones": [
+   "También puede ser una persona o proveedor",
+   "Eliminar todos es costoso"
+  ],
+  "comparacion": "La redundancia en la misma zona puede compartir causa de falla.",
+  "usar": "En revisiones de arquitectura.",
+  "evitar": "Mirar solo servidores.",
+  "ejemploSimple": "La única llave de la oficina.",
+  "ejemploProfesional": "Balanceadores duplicados pero un solo servidor de autenticación.",
+  "pregunta": "¿Qué puntos únicos no son técnicos?",
+  "refs": [
+   "mslearn",
+   "nist-cont"
+  ]
+ }
+]

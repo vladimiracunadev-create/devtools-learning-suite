@@ -122,3 +122,12 @@ Este proyecto nacio para convertir el desarrollo individual en un **proceso indu
 
 - Cada sistema creado resuelve un **"dolor de cabeza"** especifico del dia a dia de un programador.
 - La union de todos estos microsistemas bajo una arquitectura profesional (**Composer + Docker + CI/CD**) significa que ahora tienes una herramienta que no solo es util, sino que es **robusta, escalable y digna de un entorno de ingenieria senior**.
+
+---
+
+### 🎓 Solution Architect Trainer (Evaluaciones Profesionales)
+
+Entrenador estatico y offline para pruebas tecnicas de Arquitectura de Soluciones TI.
+Incluye el perfil `CL-INE-SOLUTION-ARCHITECT-2026`, banco de preguntas original,
+simulacros cronometrados, casos, laboratorios en Python y documentos PDF.
+No es un examen oficial. Guia: [README del modulo](../apps/SolutionArchitectTrainer/README.md).
