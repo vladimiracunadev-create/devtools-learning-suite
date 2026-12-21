@@ -5,6 +5,7 @@
   "description": "Preparacion de evaluaciones de arquitectura de soluciones TI (sin conexion)",
   "author": "Microsistemas",
   "license": "MIT",
+  "homepage": "https://vladimiracunadev-create.github.io/devtools-learning-suite/trainer/",
   "main": "main.js",
   "private": true,
   "build": {
