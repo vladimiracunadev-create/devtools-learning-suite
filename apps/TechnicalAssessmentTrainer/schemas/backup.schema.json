@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Respaldo: intentos, respuestas, resultados, progreso e importaciones",
+  "type": "object",
+  "required": ["app", "version"],
+  "properties": {
+    "app": { "const": "TechnicalAssessmentTrainer" },
+    "version": { "type": "integer", "maximum": 1 },
+    "attempts": {
+      "type": "array",
+      "items": { "type": "object", "required": ["id", "config", "questionIds", "responses", "startedAt", "result"] }
+    },
+    "progress": { "type": "object", "additionalProperties": { "type": "object", "required": ["box", "seen", "wrong", "due"] } },
+    "favorites": { "type": "array", "items": { "type": "string" } },
+    "flagged": { "type": "array", "items": { "type": "string" } },
+    "profiles": { "type": "array" },
+    "banks": { "type": "array", "items": { "$ref": "bank.schema.json" } }
+  }
+}

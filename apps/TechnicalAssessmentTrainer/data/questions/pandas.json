@@ -1,0 +1,3065 @@
+{
+ "schemaVersion": 1,
+ "area": "pandas",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "pd-io",
+   "title": "pandas: IO tools",
+   "url": "https://pandas.pydata.org/docs/user_guide/io.html"
+  },
+  {
+   "id": "pd-indexing",
+   "title": "pandas: Indexing and selecting data",
+   "url": "https://pandas.pydata.org/docs/user_guide/indexing.html"
+  },
+  {
+   "id": "pd-cow",
+   "title": "pandas: Copy-on-Write",
+   "url": "https://pandas.pydata.org/docs/user_guide/copy_on_write.html"
+  },
+  {
+   "id": "pd-str",
+   "title": "pandas: Migration guide for the new string dtype",
+   "url": "https://pandas.pydata.org/docs/user_guide/migration-3-strings.html"
+  },
+  {
+   "id": "pd-dtypes",
+   "title": "pandas: Essential basic functionality",
+   "url": "https://pandas.pydata.org/docs/user_guide/basics.html"
+  },
+  {
+   "id": "pd-missing",
+   "title": "pandas: Working with missing data",
+   "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+  },
+  {
+   "id": "pd-dup",
+   "title": "pandas: DataFrame.drop_duplicates",
+   "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html"
+  },
+  {
+   "id": "pd-groupby",
+   "title": "pandas: Group by",
+   "url": "https://pandas.pydata.org/docs/user_guide/groupby.html"
+  },
+  {
+   "id": "pd-merge",
+   "title": "pandas: Merge, join, concatenate and compare",
+   "url": "https://pandas.pydata.org/docs/user_guide/merging.html"
+  },
+  {
+   "id": "pd-reshape",
+   "title": "pandas: Reshaping and pivot tables",
+   "url": "https://pandas.pydata.org/docs/user_guide/reshaping.html"
+  },
+  {
+   "id": "pd-ts",
+   "title": "pandas: Time series",
+   "url": "https://pandas.pydata.org/docs/user_guide/timeseries.html"
+  },
+  {
+   "id": "pd-perf",
+   "title": "pandas: Enhancing performance",
+   "url": "https://pandas.pydata.org/docs/user_guide/enhancingperf.html"
+  },
+  {
+   "id": "pd-cut",
+   "title": "pandas: qcut",
+   "url": "https://pandas.pydata.org/docs/reference/api/pandas.qcut.html"
+  },
+  {
+   "id": "pd-asof",
+   "title": "pandas: merge_asof",
+   "url": "https://pandas.pydata.org/docs/reference/api/pandas.merge_asof.html"
+  },
+  {
+   "id": "pd-explode",
+   "title": "pandas: DataFrame.explode",
+   "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.explode.html"
+  },
+  {
+   "id": "pd-rank",
+   "title": "pandas: DataFrame.rank",
+   "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rank.html"
+  },
+  {
+   "id": "pd-tz",
+   "title": "pandas: Series.dt.tz_convert",
+   "url": "https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.tz_convert.html"
+  },
+  {
+   "id": "pd-tocsv",
+   "title": "pandas: DataFrame.to_csv",
+   "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_csv.html"
+  },
+  {
+   "id": "pd-json",
+   "title": "pandas: json_normalize",
+   "url": "https://pandas.pydata.org/docs/reference/api/pandas.json_normalize.html"
+  },
+  {
+   "id": "pd-crosstab",
+   "title": "pandas: crosstab",
+   "url": "https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html"
+  },
+  {
+   "id": "pd-valuecounts",
+   "title": "pandas: Series.value_counts",
+   "url": "https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html"
+  },
+  {
+   "id": "pd-combine",
+   "title": "pandas: Series.combine_first",
+   "url": "https://pandas.pydata.org/docs/reference/api/pandas.Series.combine_first.html"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "DataFrame",
+   "def": "Tabla bidimensional con filas indexadas y columnas que pueden tener distintos tipos."
+  },
+  {
+   "term": "Series",
+   "def": "Arreglo unidimensional con índice; cada columna de un DataFrame es una Series."
+  },
+  {
+   "term": "Copy-on-Write",
+   "def": "Regla de pandas 3 según la cual todo objeto derivado se comporta como una copia al modificarlo."
+  },
+  {
+   "term": "dtype str",
+   "def": "Tipo de texto que pandas 3 infiere por defecto en lugar de object."
+  },
+  {
+   "term": "NaT",
+   "def": "Marcador de valor faltante para fechas y duraciones."
+  },
+  {
+   "term": "Formato largo",
+   "def": "Disposición con una observación por fila y columnas de variable y valor."
+  }
+ ],
+ "questions": [
+  {
+   "id": "pandas-001",
+   "sub": "Lectura",
+   "comp": "Leer un CSV con separador y decimal chilenos",
+   "level": 1,
+   "type": "single",
+   "stem": "Un CSV exportado desde Excel en Chile usa ';' como separador y ',' como decimal. ¿Qué llamada deja la columna monto como número?",
+   "options": [
+    {
+     "t": "pd.read_csv('ventas.csv', sep=';', dtype=float)",
+     "ok": false,
+     "why": "Fuerza float en todas las columnas sin indicar el decimal, y falla con '1,5'."
+    },
+    {
+     "t": "pd.read_csv('ventas.csv', sep=';', decimal=',')",
+     "ok": true,
+     "why": "sep define el separador de campos y decimal el símbolo decimal, así monto se lee como float."
+    },
+    {
+     "t": "pd.read_csv('ventas.csv', sep=',', decimal=';')",
+     "ok": false,
+     "why": "Invierte los papeles: separaría los campos por coma."
+    },
+    {
+     "t": "pd.read_csv('ventas.csv', sep=';', thousands=',')",
+     "ok": false,
+     "why": "Trata la coma como separador de miles, por lo que 1,5 se leería como 15."
+    }
+   ],
+   "concept": "read_csv permite declarar separador, decimal y miles para respetar la convención regional.",
+   "pitfall": "Leer con los valores por defecto y obtener una sola columna o montos como texto.",
+   "sec": 40,
+   "refs": [
+    "pd-io"
+   ],
+   "tags": [
+    "lectura"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-002",
+   "sub": "Lectura",
+   "comp": "Preservar ceros iniciales al leer códigos",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\nimport io\n\ncsv = io.StringIO('codigo,n\\n007,1\\n042,2')\ndf = pd.read_csv(csv, dtype={'codigo': str})\nprint(df.loc[0, 'codigo'])"
+   },
+   "options": [
+    {
+     "t": "Lanza ValueError",
+     "ok": false,
+     "why": "read_csv acepta dtype por columna sin problema."
+    },
+    {
+     "t": "7",
+     "ok": false,
+     "why": "Ocurriría sin dtype, porque la columna se inferiría como entero."
+    },
+    {
+     "t": "007",
+     "ok": true,
+     "why": "dtype={'codigo': str} lee la columna como texto y conserva los ceros."
+    },
+    {
+     "t": "7.0",
+     "ok": false,
+     "why": "No hay nulos ni decimales que conviertan la columna a float."
+    }
+   ],
+   "concept": "El argumento dtype fija el tipo de una columna antes de la inferencia.",
+   "pitfall": "Convertir a texto después de leer: los ceros ya se perdieron.",
+   "sec": 40,
+   "refs": [
+    "pd-io"
+   ],
+   "tags": [
+    "lectura"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-003",
+   "sub": "Lectura",
+   "comp": "Procesar archivos grandes por bloques",
+   "level": 3,
+   "type": "single",
+   "stem": "Un CSV no cabe en memoria y solo necesitas la suma de una columna. ¿Cuál es el enfoque adecuado?",
+   "options": [
+    {
+     "t": "Usar nrows con un valor grande y sumar ese único DataFrame",
+     "ok": false,
+     "why": "nrows lee solo las primeras filas; el total quedaría incompleto."
+    },
+    {
+     "t": "Usar usecols y chunksize, y acumular la suma de cada bloque",
+     "ok": true,
+     "why": "usecols reduce columnas y chunksize entrega DataFrames parciales que se agregan de forma incremental."
+    },
+    {
+     "t": "Leer todo y aplicar astype('float32') antes de sumar",
+     "ok": false,
+     "why": "La conversión ocurre después de cargar el archivo, cuando la memoria ya se agotó."
+    },
+    {
+     "t": "Leer todo con low_memory=True y luego sumar la columna",
+     "ok": false,
+     "why": "low_memory afecta el parseo interno, pero el resultado completo igual se carga en memoria."
+    }
+   ],
+   "concept": "Con chunksize, read_csv devuelve un iterador de DataFrames.",
+   "pitfall": "Creer que low_memory evita cargar el archivo completo.",
+   "sec": 75,
+   "refs": [
+    "pd-io"
+   ],
+   "tags": [
+    "lectura"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-004",
+   "sub": "Selección",
+   "comp": "Distinguir selección por etiqueta y por posición",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ndf = pd.DataFrame({'v': [10, 20, 30]}, index=[10, 20, 30])\nprint(df.loc[20, 'v'], df.iloc[2, 0])"
+   },
+   "options": [
+    {
+     "t": "30 30",
+     "ok": false,
+     "why": "loc[20] busca la etiqueta 20, que corresponde a la segunda fila."
+    },
+    {
+     "t": "20 30",
+     "ok": true,
+     "why": "loc usa la etiqueta 20 (valor 20) e iloc la posición 2, la tercera fila (valor 30)."
+    },
+    {
+     "t": "10 30",
+     "ok": false,
+     "why": "La etiqueta 20 no apunta a la primera fila."
+    },
+    {
+     "t": "20 20",
+     "ok": false,
+     "why": "iloc[2] es la tercera posición, no la segunda."
+    }
+   ],
+   "concept": "loc selecciona por etiquetas; iloc, por posiciones enteras desde 0.",
+   "pitfall": "Asumir que con índice numérico loc e iloc coinciden.",
+   "sec": 40,
+   "refs": [
+    "pd-indexing"
+   ],
+   "tags": [
+    "selección"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-005",
+   "sub": "Selección",
+   "comp": "Conocer los límites de un slice con loc e iloc",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué número imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ns = pd.Series([1, 2, 3, 4], index=[0, 1, 2, 3])\nprint(len(s.loc[0:2]) + len(s.iloc[0:2]))"
+   },
+   "answer": 5,
+   "tol": 0,
+   "why": "s.loc[0:2] toma las etiquetas 0, 1 y 2 (3 elementos); s.iloc[0:2] toma las posiciones 0 y 1 (2 elementos). 3 + 2 = 5.",
+   "concept": "Los slices de loc incluyen el extremo final; los de iloc lo excluyen.",
+   "pitfall": "Aplicar la regla de slicing de Python a loc.",
+   "sec": 55,
+   "refs": [
+    "pd-indexing"
+   ],
+   "tags": [
+    "selección"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-006",
+   "sub": "Filtrado",
+   "comp": "Combinar condiciones booleanas",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué expresión filtra las filas de Santiago con monto mayor a 100?",
+   "options": [
+    {
+     "t": "df[df['ciudad'] == 'Santiago' and df['monto'] > 100]",
+     "ok": false,
+     "why": "and pide un único valor de verdad de la Series y lanza ValueError."
+    },
+    {
+     "t": "df[df['ciudad'] == 'Santiago' & df['monto'] > 100]",
+     "ok": false,
+     "why": "Sin paréntesis, & se evalúa antes que las comparaciones."
+    },
+    {
+     "t": "df[(df['ciudad'] == 'Santiago') & (df['monto'] > 100)]",
+     "ok": true,
+     "why": "& combina elemento a elemento y los paréntesis respetan la precedencia."
+    },
+    {
+     "t": "df[(df['ciudad'] == 'Santiago') | (df['monto'] > 100)]",
+     "ok": false,
+     "why": "| es el O lógico: incluye filas que cumplen solo una condición."
+    }
+   ],
+   "concept": "El filtrado booleano usa &, | y ~ con cada condición entre paréntesis.",
+   "pitfall": "Usar and/or con Series.",
+   "sec": 40,
+   "refs": [
+    "pd-indexing"
+   ],
+   "tags": [
+    "filtrado"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-007",
+   "sub": "Filtrado",
+   "comp": "Elegir formas válidas de filtrar por pertenencia",
+   "level": 2,
+   "type": "multi",
+   "stem": "df tiene la columna region con valores 'RM', 'V' y 'VIII'. ¿Qué expresiones devuelven exactamente las filas de RM o V? Selecciona todas las correctas.",
+   "options": [
+    {
+     "t": "df.query(\"region in ['RM', 'V']\")",
+     "ok": true,
+     "why": "query admite el operador in con una lista."
+    },
+    {
+     "t": "df[~df['region'].isin(['VIII'])]",
+     "ok": true,
+     "why": "Con esos tres valores posibles, excluir VIII deja RM y V."
+    },
+    {
+     "t": "df[df['region'] in ['RM', 'V']]",
+     "ok": false,
+     "why": "El operador in de Python no trabaja elemento a elemento y falla."
+    },
+    {
+     "t": "df[df['region'].isin(['RM', 'V'])]",
+     "ok": true,
+     "why": "isin evalúa pertenencia fila a fila."
+    },
+    {
+     "t": "df[df['region'] == ['RM', 'V']]",
+     "ok": false,
+     "why": "Compara posición a posición y exige igual largo; no es pertenencia."
+    }
+   ],
+   "concept": "isin y query expresan filtros de pertenencia de forma vectorizada.",
+   "pitfall": "Usar in de Python sobre una Series.",
+   "sec": 55,
+   "refs": [
+    "pd-indexing"
+   ],
+   "tags": [
+    "filtrado"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-008",
+   "sub": "Copy-on-Write",
+   "comp": "Predecir el efecto de modificar un subconjunto en pandas 3",
+   "level": 3,
+   "type": "single",
+   "stem": "Con pandas 3, ¿qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ndf = pd.DataFrame({'a': [1, 2, 3]})\nsub = df['a']\nsub.iloc[0] = 100\nprint(df['a'].tolist())"
+   },
+   "options": [
+    {
+     "t": "[1, 2, 3]",
+     "ok": true,
+     "why": "Con Copy-on-Write, sub se comporta como una copia: modificarlo no altera df."
+    },
+    {
+     "t": "[100]",
+     "ok": false,
+     "why": "Se imprime la columna de df, que tiene tres elementos."
+    },
+    {
+     "t": "Lanza SettingWithCopyError",
+     "ok": false,
+     "why": "pandas 3 eliminó la advertencia SettingWithCopy; la asignación en sub es válida."
+    },
+    {
+     "t": "[100, 2, 3]",
+     "ok": false,
+     "why": "En pandas 3 un objeto derivado nunca propaga cambios al original."
+    }
+   ],
+   "concept": "Copy-on-Write: todo resultado de una selección actúa como copia al escribir.",
+   "pitfall": "Esperar que modificar un slice cambie el DataFrame original.",
+   "sec": 75,
+   "refs": [
+    "pd-cow"
+   ],
+   "tags": [
+    "copy-on-write"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-009",
+   "sub": "Copy-on-Write",
+   "comp": "Asignar valores condicionales correctamente",
+   "level": 2,
+   "type": "single",
+   "stem": "Con pandas 3, quieres poner estado='alto' donde monto > 100 en el propio df. ¿Qué instrucción lo logra?",
+   "options": [
+    {
+     "t": "df['estado'][df['monto'] > 100] = 'alto'",
+     "ok": false,
+     "why": "También es encadenada: en pandas 3 nunca actualiza df."
+    },
+    {
+     "t": "df.query('monto > 100')['estado'] = 'alto'",
+     "ok": false,
+     "why": "query devuelve un DataFrame nuevo; se modifica ese resultado descartado."
+    },
+    {
+     "t": "df.loc[df['monto'] > 100, 'estado'] = 'alto'",
+     "ok": true,
+     "why": "Una sola operación loc sobre df selecciona filas y columna y asigna."
+    },
+    {
+     "t": "df[df['monto'] > 100]['estado'] = 'alto'",
+     "ok": false,
+     "why": "La asignación encadenada escribe sobre un objeto temporal; df no cambia."
+    }
+   ],
+   "concept": "En pandas 3 la asignación encadenada no modifica el original.",
+   "pitfall": "Encadenar corchetes al asignar.",
+   "sec": 55,
+   "refs": [
+    "pd-cow"
+   ],
+   "tags": [
+    "copy-on-write"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-010",
+   "sub": "Tipos",
+   "comp": "Reconocer el dtype de texto de pandas 3",
+   "level": 2,
+   "type": "single",
+   "stem": "Con pandas 3 y la configuración por defecto, ¿qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ns = pd.Series(['a', 'b', None])\nprint(s.dtype)"
+   },
+   "options": [
+    {
+     "t": "string",
+     "ok": false,
+     "why": "\"string\" es otro dtype opcional que usa pd.NA; no es el inferido."
+    },
+    {
+     "t": "category",
+     "ok": false,
+     "why": "category solo se obtiene si se pide explícitamente."
+    },
+    {
+     "t": "str",
+     "ok": true,
+     "why": "pandas 3 infiere las columnas de texto con el nuevo dtype str."
+    },
+    {
+     "t": "object",
+     "ok": false,
+     "why": "Era el comportamiento por defecto antes de pandas 3."
+    }
+   ],
+   "concept": "El dtype str guarda texto y representa faltantes como NaN.",
+   "pitfall": "Detectar texto con dtype == object, que en pandas 3 deja de funcionar.",
+   "sec": 55,
+   "refs": [
+    "pd-str"
+   ],
+   "tags": [
+    "tipos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-011",
+   "sub": "Tipos",
+   "comp": "Convertir texto sucio a número",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ns = pd.Series(['10', 'N/D', '30', ''])\nn = pd.to_numeric(s, errors='coerce')\nprint(n.isna().sum(), n.sum())"
+   },
+   "options": [
+    {
+     "t": "2 nan",
+     "ok": false,
+     "why": "sum omite NaN por defecto."
+    },
+    {
+     "t": "2 40.0",
+     "ok": true,
+     "why": "errors='coerce' convierte lo no interpretable en NaN; sum ignora NaN: 10 + 30 = 40."
+    },
+    {
+     "t": "1 40.0",
+     "ok": false,
+     "why": "Tanto 'N/D' como la cadena vacía terminan como NaN."
+    },
+    {
+     "t": "0 40.0",
+     "ok": false,
+     "why": "Los valores 'N/D' y '' sí quedan como faltantes."
+    }
+   ],
+   "concept": "to_numeric con errors='coerce' transforma valores inválidos en NaN.",
+   "pitfall": "Usar coerce sin contar cuántos datos se perdieron.",
+   "sec": 55,
+   "refs": [
+    "pd-dtypes"
+   ],
+   "tags": [
+    "tipos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-012",
+   "sub": "Tipos",
+   "comp": "Limpiar montos con formato chileno",
+   "level": 3,
+   "type": "order",
+   "stem": "Ordena los pasos para convertir textos como '$ 1.234,50' en números.",
+   "items": [
+    "Quitar el símbolo $ y los espacios con str.replace",
+    "Eliminar los puntos de miles",
+    "Reemplazar la coma decimal por punto",
+    "Convertir con pd.to_numeric"
+   ],
+   "why": "Si la coma se cambiara primero, quitar los puntos borraría también el decimal. La conversión va al final, cuando el texto ya es numérico.",
+   "concept": "Los símbolos y separadores se normalizan antes de convertir el tipo.",
+   "pitfall": "Cambiar la coma por punto antes de quitar los puntos de miles.",
+   "sec": 75,
+   "refs": [
+    "pd-dtypes",
+    "pd-str"
+   ],
+   "tags": [
+    "tipos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-013",
+   "sub": "Tipos",
+   "comp": "Admitir nulos en columnas enteras",
+   "level": 2,
+   "type": "single",
+   "stem": "Una columna de edades tiene faltantes y quieres que siga siendo entera. ¿Qué conversión usas?",
+   "options": [
+    {
+     "t": "s.fillna(0).astype('int64')",
+     "ok": false,
+     "why": "Es entera, pero inventa edades 0 y borra la información de faltante."
+    },
+    {
+     "t": "s.astype('int64')",
+     "ok": false,
+     "why": "int64 de NumPy no admite NaN y la conversión falla."
+    },
+    {
+     "t": "s.astype('float64')",
+     "ok": false,
+     "why": "Admite NaN, pero la columna deja de ser entera."
+    },
+    {
+     "t": "s.astype('Int64')",
+     "ok": true,
+     "why": "Int64 (con I mayúscula) es el entero anulable que representa faltantes como pd.NA."
+    }
+   ],
+   "concept": "Los dtypes anulables de pandas combinan enteros con pd.NA.",
+   "pitfall": "Confundir int64 con Int64.",
+   "sec": 55,
+   "refs": [
+    "pd-missing"
+   ],
+   "tags": [
+    "tipos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-014",
+   "sub": "Tipos",
+   "comp": "Usar category para ahorrar memoria",
+   "level": 2,
+   "type": "single",
+   "stem": "¿En qué caso conviene más convertir una columna de texto a category?",
+   "options": [
+    {
+     "t": "Un campo de comentarios libres que casi nunca se repite",
+     "ok": false,
+     "why": "No hay repetición que comprimir."
+    },
+    {
+     "t": "Montos numéricos continuos que luego se van a sumar",
+     "ok": false,
+     "why": "Las categorías no están pensadas para aritmética."
+    },
+    {
+     "t": "Un identificador de texto distinto en cada fila",
+     "ok": false,
+     "why": "Con cardinalidad total se guardan todas las categorías más los códigos."
+    },
+    {
+     "t": "Muchas filas con pocos valores distintos que se repiten",
+     "ok": true,
+     "why": "Se guardan los valores únicos una vez y cada fila almacena un código pequeño."
+    }
+   ],
+   "concept": "category codifica valores repetidos mediante enteros.",
+   "pitfall": "Convertir columnas de alta cardinalidad.",
+   "sec": 55,
+   "refs": [
+    "pd-dtypes"
+   ],
+   "tags": [
+    "tipos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-015",
+   "sub": "Fechas",
+   "comp": "Interpretar fechas día/mes/año",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\nf = pd.to_datetime(pd.Series(['03/04/2026']), format='%d/%m/%Y')\nprint(f.dt.month[0], f.dt.day[0])"
+   },
+   "options": [
+    {
+     "t": "3 4",
+     "ok": false,
+     "why": "Sería el resultado de leer como mes/día."
+    },
+    {
+     "t": "4 2026",
+     "ok": false,
+     "why": "Se imprimen mes y día, no el año."
+    },
+    {
+     "t": "Lanza ValueError",
+     "ok": false,
+     "why": "El texto calza con el formato indicado."
+    },
+    {
+     "t": "4 3",
+     "ok": true,
+     "why": "El formato explícito %d/%m/%Y indica día 3 y mes 4."
+    }
+   ],
+   "concept": "to_datetime con format evita ambigüedad entre día y mes.",
+   "pitfall": "Dejar que '03/04/2026' se lea como 4 de marzo.",
+   "sec": 55,
+   "refs": [
+    "pd-ts"
+   ],
+   "tags": [
+    "fechas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-016",
+   "sub": "Fechas",
+   "comp": "Tratar fechas inválidas",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué obtiene pd.to_datetime(pd.Series(['2026-02-30']), errors='coerce')?",
+   "options": [
+    {
+     "t": "Una Series datetime con NaT",
+     "ok": true,
+     "why": "El 30 de febrero no existe y coerce lo convierte en NaT."
+    },
+    {
+     "t": "Una Series con la fecha 2026-03-02",
+     "ok": false,
+     "why": "pandas no desplaza fechas imposibles al mes siguiente."
+    },
+    {
+     "t": "Una excepción por fecha fuera de rango",
+     "ok": false,
+     "why": "Eso ocurre con errors='raise', el valor por defecto."
+    },
+    {
+     "t": "Una Series de texto sin cambios",
+     "ok": false,
+     "why": "coerce siempre devuelve tipo datetime."
+    }
+   ],
+   "concept": "NaT es el faltante de las columnas de fecha.",
+   "pitfall": "No revisar los NaT generados.",
+   "sec": 55,
+   "refs": [
+    "pd-ts"
+   ],
+   "tags": [
+    "fechas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-017",
+   "sub": "Fechas",
+   "comp": "Calcular diferencias entre fechas",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué número imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\nini = pd.to_datetime(pd.Series(['2026-01-28']))\nfin = pd.to_datetime(pd.Series(['2026-03-02']))\nprint((fin - ini).dt.days.iloc[0])"
+   },
+   "answer": 33,
+   "tol": 0,
+   "why": "Quedan 3 días de enero (29, 30 y 31), 28 de febrero y 2 de marzo: 3 + 28 + 2 = 33.",
+   "concept": "Restar fechas produce Timedelta; .dt.days extrae los días.",
+   "pitfall": "Contar ambos extremos o suponer meses de 30 días.",
+   "sec": 55,
+   "refs": [
+    "pd-ts"
+   ],
+   "tags": [
+    "fechas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-018",
+   "sub": "Nulos",
+   "comp": "Detectar valores faltantes",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\nimport numpy as np\n\ns = pd.Series([1.0, np.nan, 3.0])\nprint((s == np.nan).sum(), s.isna().sum())"
+   },
+   "options": [
+    {
+     "t": "1 0",
+     "ok": false,
+     "why": "Es al revés: == falla e isna acierta."
+    },
+    {
+     "t": "0 0",
+     "ok": false,
+     "why": "isna reconoce el NaN."
+    },
+    {
+     "t": "1 1",
+     "ok": false,
+     "why": "La comparación == np.nan siempre da False."
+    },
+    {
+     "t": "0 1",
+     "ok": true,
+     "why": "NaN no es igual a nada, ni a sí mismo; isna sí lo detecta."
+    }
+   ],
+   "concept": "Los faltantes se detectan con isna/notna.",
+   "pitfall": "Filtrar con == np.nan.",
+   "sec": 40,
+   "refs": [
+    "pd-missing"
+   ],
+   "tags": [
+    "nulos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-019",
+   "sub": "Nulos",
+   "comp": "Entender cómo la media ignora nulos",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Cuánto vale la diferencia a - b que imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\nimport numpy as np\n\ns = pd.Series([10, np.nan, 20])\na = s.mean()\nb = s.fillna(0).mean()\nprint(a - b)"
+   },
+   "answer": 5,
+   "tol": 0.01,
+   "why": "a = (10 + 20) / 2 = 15. b = (10 + 0 + 20) / 3 = 10. a - b = 5.",
+   "concept": "Las agregaciones omiten NaN; imputar 0 cambia el denominador y el resultado.",
+   "pitfall": "Rellenar con 0 antes de promediar sin justificarlo.",
+   "sec": 55,
+   "refs": [
+    "pd-missing"
+   ],
+   "tags": [
+    "nulos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-020",
+   "sub": "Nulos",
+   "comp": "Eliminar filas según columnas clave",
+   "level": 2,
+   "type": "single",
+   "stem": "Quieres eliminar solo las filas sin rut, aunque falten otros datos. ¿Qué usas?",
+   "options": [
+    {
+     "t": "df.dropna(axis=1)",
+     "ok": false,
+     "why": "Elimina columnas, no filas."
+    },
+    {
+     "t": "df.dropna(how='all')",
+     "ok": false,
+     "why": "Solo elimina filas completamente vacías."
+    },
+    {
+     "t": "df.dropna(how='any')",
+     "ok": false,
+     "why": "Elimina filas con un faltante en cualquier columna."
+    },
+    {
+     "t": "df.dropna(subset=['rut'])",
+     "ok": true,
+     "why": "subset limita la revisión de faltantes a las columnas indicadas."
+    }
+   ],
+   "concept": "dropna controla eje, criterio y columnas evaluadas.",
+   "pitfall": "Borrar filas válidas por nulos en columnas irrelevantes.",
+   "sec": 55,
+   "refs": [
+    "pd-missing"
+   ],
+   "tags": [
+    "nulos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-021",
+   "sub": "Nulos",
+   "comp": "Imputar con el valor de su grupo",
+   "level": 3,
+   "type": "single",
+   "stem": "Quieres rellenar cada sueldo faltante con la mediana de su área, conservando todas las filas. ¿Qué código sirve?",
+   "options": [
+    {
+     "t": "df['sueldo'].fillna(df['sueldo'].median())",
+     "ok": false,
+     "why": "Usa la mediana global, no la de cada área."
+    },
+    {
+     "t": "df['sueldo'].fillna(df.groupby('area')['sueldo'].transform('median'))",
+     "ok": true,
+     "why": "transform devuelve una mediana por fila, alineada con el índice original."
+    },
+    {
+     "t": "df.groupby('area')['sueldo'].transform('median')",
+     "ok": false,
+     "why": "Reemplaza todos los sueldos, no solo los faltantes."
+    },
+    {
+     "t": "df['sueldo'].fillna(df.groupby('area')['sueldo'].agg('median'))",
+     "ok": false,
+     "why": "agg devuelve un valor por área, indexado por área; no calza con el índice de filas."
+    }
+   ],
+   "concept": "transform conserva la forma original y permite imputación por grupo.",
+   "pitfall": "Usar agg y no obtener ninguna imputación.",
+   "sec": 75,
+   "refs": [
+    "pd-groupby",
+    "pd-missing"
+   ],
+   "tags": [
+    "nulos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-022",
+   "sub": "Duplicados",
+   "comp": "Conservar el registro más reciente por clave",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ndf = pd.DataFrame({'id': [1, 2, 1],\n                   'fecha': ['2026-03-01', '2026-02-01', '2026-01-01'],\n                   'v': [20, 30, 10]})\nr = df.sort_values('fecha').drop_duplicates('id', keep='last')\nprint(r.sort_values('id')['v'].tolist())"
+   },
+   "options": [
+    {
+     "t": "[10, 20, 30]",
+     "ok": false,
+     "why": "subset=['id'] considera duplicado el id repetido."
+    },
+    {
+     "t": "[30]",
+     "ok": false,
+     "why": "keep='last' conserva una fila por id, no elimina ambos grupos."
+    },
+    {
+     "t": "[10, 30]",
+     "ok": false,
+     "why": "Sería conservar el registro más antiguo del id 1."
+    },
+    {
+     "t": "[20, 30]",
+     "ok": true,
+     "why": "Al ordenar por fecha y usar keep='last' queda la fila más reciente de cada id; el id 1 conserva 20."
+    }
+   ],
+   "concept": "drop_duplicates con subset y keep define qué fila sobrevive.",
+   "pitfall": "Deduplicar sin ordenar antes y conservar una versión arbitraria.",
+   "sec": 75,
+   "refs": [
+    "pd-dup"
+   ],
+   "tags": [
+    "duplicados"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-023",
+   "sub": "Duplicados",
+   "comp": "Contar filas marcadas como duplicadas",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué número imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ns = pd.Series(['a', 'b', 'a', 'a', 'c', 'b'])\nprint(s.duplicated(keep=False).sum() + s.nunique() - 1)"
+   },
+   "answer": 7,
+   "tol": 0,
+   "why": "keep=False marca las tres 'a' y las dos 'b' (5). nunique es 3 (a, b, c). 5 + 3 - 1 = 7.",
+   "concept": "duplicated(keep=False) marca todas las apariciones de valores repetidos.",
+   "pitfall": "Creer que duplicated() marca también la primera aparición.",
+   "sec": 55,
+   "refs": [
+    "pd-dup"
+   ],
+   "tags": [
+    "duplicados"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-024",
+   "sub": "GroupBy",
+   "comp": "Calcular varias métricas con nombres propios",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué expresión genera por tienda las columnas total y promedio de monto?",
+   "options": [
+    {
+     "t": "df.groupby('monto').agg(total=('tienda', 'sum'), promedio=('tienda', 'mean'))",
+     "ok": false,
+     "why": "Agrupa por monto y agrega la tienda, al revés."
+    },
+    {
+     "t": "df.groupby('tienda').agg(total=('monto', 'sum'), promedio=('monto', 'mean'))",
+     "ok": true,
+     "why": "La agregación con nombre define columna de salida = (columna, función)."
+    },
+    {
+     "t": "df.groupby('tienda').agg(total='sum', promedio='mean')",
+     "ok": false,
+     "why": "Sin indicar la columna de origen la agregación con nombre falla en un DataFrame."
+    },
+    {
+     "t": "df.groupby('tienda').transform(['sum', 'mean'])",
+     "ok": false,
+     "why": "transform conserva la forma original; no resume una fila por tienda."
+    }
+   ],
+   "concept": "La named aggregation produce columnas planas y descriptivas.",
+   "pitfall": "Terminar con columnas multinivel difíciles de usar.",
+   "sec": 55,
+   "refs": [
+    "pd-groupby"
+   ],
+   "tags": [
+    "groupby"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-025",
+   "sub": "GroupBy",
+   "comp": "Calcular la participación dentro del grupo",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ndf = pd.DataFrame({'g': ['a', 'a', 'b'], 'v': [10, 30, 50]})\np = df['v'] / df.groupby('g')['v'].transform('sum')\nprint(p.round(2).tolist())"
+   },
+   "options": [
+    {
+     "t": "[0.11, 0.33, 0.56]",
+     "ok": false,
+     "why": "Sería la participación sobre el total general (90)."
+    },
+    {
+     "t": "[0.25, 0.75]",
+     "ok": false,
+     "why": "El resultado conserva las tres filas."
+    },
+    {
+     "t": "[40, 40, 50]",
+     "ok": false,
+     "why": "Esos son los totales que devuelve transform, antes de dividir."
+    },
+    {
+     "t": "[0.25, 0.75, 1.0]",
+     "ok": true,
+     "why": "transform('sum') da 40, 40 y 50; cada valor se divide por el total de su grupo."
+    }
+   ],
+   "concept": "transform difunde la agregación a cada fila del grupo.",
+   "pitfall": "Dividir por un resultado de agg que no está alineado.",
+   "sec": 55,
+   "refs": [
+    "pd-groupby"
+   ],
+   "tags": [
+    "groupby"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-026",
+   "sub": "GroupBy",
+   "comp": "Distinguir size de count",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\nimport numpy as np\n\ndf = pd.DataFrame({'g': ['a', 'a', 'a'], 'v': [1.0, np.nan, 3.0]})\ng = df.groupby('g')['v']\nprint(g.size()['a'], g.count()['a'])"
+   },
+   "options": [
+    {
+     "t": "2 3",
+     "ok": false,
+     "why": "Los métodos funcionan al revés."
+    },
+    {
+     "t": "3 2",
+     "ok": true,
+     "why": "size cuenta filas incluyendo faltantes; count solo valores no nulos."
+    },
+    {
+     "t": "3 3",
+     "ok": false,
+     "why": "count excluye el NaN."
+    },
+    {
+     "t": "2 2",
+     "ok": false,
+     "why": "size incluye la fila con NaN."
+    }
+   ],
+   "concept": "size mide el tamaño del grupo; count, los datos disponibles.",
+   "pitfall": "Informar count como número de registros.",
+   "sec": 55,
+   "refs": [
+    "pd-groupby"
+   ],
+   "tags": [
+    "groupby"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-027",
+   "sub": "GroupBy",
+   "comp": "Incluir claves nulas al agrupar",
+   "level": 3,
+   "type": "single",
+   "stem": "La columna comuna tiene faltantes y la suma de df.groupby('comuna')['venta'].sum() no cuadra con el total. ¿Por qué y cómo se corrige?",
+   "options": [
+    {
+     "t": "groupby deja claves fuera del índice; usar as_index=False",
+     "ok": false,
+     "why": "as_index cambia la forma de salida, no recupera filas con clave nula."
+    },
+    {
+     "t": "groupby descarta grupos pequeños; usar sort=False",
+     "ok": false,
+     "why": "sort solo controla el orden; no se descartan grupos por tamaño."
+    },
+    {
+     "t": "groupby omite claves nulas por defecto; usar dropna=False",
+     "ok": true,
+     "why": "dropna=False crea un grupo para las claves faltantes y el total cuadra."
+    },
+    {
+     "t": "sum omite los montos de claves nulas; usar skipna=False",
+     "ok": false,
+     "why": "El problema está en la clave del grupo, no en los valores sumados."
+    }
+   ],
+   "concept": "Por defecto groupby excluye las filas cuya clave es NaN.",
+   "pitfall": "Perder ventas silenciosamente en un reporte.",
+   "sec": 75,
+   "refs": [
+    "pd-groupby"
+   ],
+   "tags": [
+    "groupby"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-028",
+   "sub": "GroupBy",
+   "comp": "Filtrar grupos completos",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ndf = pd.DataFrame({'g': ['a', 'a', 'b'], 'v': [10, 30, 35]})\nr = df.groupby('g').filter(lambda x: x['v'].sum() > 35)\nprint(r['v'].tolist())"
+   },
+   "options": [
+    {
+     "t": "[40]",
+     "ok": false,
+     "why": "filter no agrega: devuelve filas originales."
+    },
+    {
+     "t": "[30, 35]",
+     "ok": false,
+     "why": "filter evalúa el grupo completo, no cada fila."
+    },
+    {
+     "t": "[10, 30]",
+     "ok": true,
+     "why": "filter conserva todas las filas de los grupos cuya condición es True; solo 'a' suma más de 35."
+    },
+    {
+     "t": "[10, 30, 35]",
+     "ok": false,
+     "why": "El grupo 'b' suma 35, que no es mayor que 35."
+    }
+   ],
+   "concept": "groupby.filter equivale a un HAVING que devuelve las filas.",
+   "pitfall": "Confundir filter de grupos con un filtro fila a fila.",
+   "sec": 75,
+   "refs": [
+    "pd-groupby"
+   ],
+   "tags": [
+    "groupby"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-029",
+   "sub": "apply y map",
+   "comp": "Recodificar valores con un diccionario",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ns = pd.Series(['F', 'M', 'X'])\nr = s.map({'F': 'Femenino', 'M': 'Masculino'})\nprint(r.isna().sum())"
+   },
+   "options": [
+    {
+     "t": "0",
+     "ok": false,
+     "why": "map no conserva el valor original cuando falta la clave."
+    },
+    {
+     "t": "3",
+     "ok": false,
+     "why": "Las claves existentes se traducen correctamente."
+    },
+    {
+     "t": "2",
+     "ok": false,
+     "why": "'F' y 'M' sí están en el diccionario."
+    },
+    {
+     "t": "1",
+     "ok": true,
+     "why": "map devuelve NaN para las claves ausentes del diccionario; solo 'X' no está."
+    }
+   ],
+   "concept": "Series.map con dict traduce valores y deja NaN en los no mapeados.",
+   "pitfall": "Perder categorías no contempladas; replace las habría conservado.",
+   "sec": 40,
+   "refs": [
+    "pd-dtypes"
+   ],
+   "tags": [
+    "apply y map"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-030",
+   "sub": "apply y map",
+   "comp": "Entender el eje de DataFrame.apply",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ndf = pd.DataFrame({'a': [1, 2], 'b': [10, 20]})\nprint(df.apply(lambda f: f['a'] + f['b'], axis=1).tolist())"
+   },
+   "options": [
+    {
+     "t": "[11, 22]",
+     "ok": true,
+     "why": "axis=1 entrega cada fila a la función: 1+10 y 2+20."
+    },
+    {
+     "t": "[3, 30]",
+     "ok": false,
+     "why": "Sería axis=0, que opera por columna."
+    },
+    {
+     "t": "[1, 2]",
+     "ok": false,
+     "why": "La función suma ambas columnas."
+    },
+    {
+     "t": "[33]",
+     "ok": false,
+     "why": "apply devuelve un resultado por fila, no el total."
+    }
+   ],
+   "concept": "axis=1 aplica por fila; axis=0, por columna.",
+   "pitfall": "Leer axis=1 como 'por columna'.",
+   "sec": 55,
+   "refs": [
+    "pd-dtypes"
+   ],
+   "tags": [
+    "apply y map"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-031",
+   "sub": "Vectorización",
+   "comp": "Reemplazar apply por operaciones vectorizadas",
+   "level": 2,
+   "type": "single",
+   "stem": "Debes calcular neto * 1.19 en dos millones de filas. ¿Qué opción es preferible?",
+   "options": [
+    {
+     "t": "df['total'] = df['neto'] * 1.19",
+     "ok": true,
+     "why": "La operación se ejecuta sobre el arreglo completo en código compilado."
+    },
+    {
+     "t": "df['total'] = df['neto'].apply(lambda x: x * 1.19)",
+     "ok": false,
+     "why": "Llama una función Python por elemento."
+    },
+    {
+     "t": "df['total'] = df.apply(lambda f: f['neto'] * 1.19, axis=1)",
+     "ok": false,
+     "why": "Construye cada fila y llama Python; es de las opciones más lentas."
+    },
+    {
+     "t": "df['total'] = [f.neto * 1.19 for f in df.itertuples()]",
+     "ok": false,
+     "why": "Sigue siendo un ciclo Python sobre cada fila."
+    }
+   ],
+   "concept": "Vectorizar es operar sobre columnas completas.",
+   "pitfall": "Usar apply para aritmética simple.",
+   "sec": 55,
+   "refs": [
+    "pd-perf"
+   ],
+   "tags": [
+    "vectorización"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-032",
+   "sub": "Vectorización",
+   "comp": "Crear columnas condicionales múltiples",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\nimport numpy as np\n\ns = pd.Series([10, 50, 200])\nr = np.select([s < 50, s < 100], ['baja', 'media'], default='alta')\nprint(r.tolist())"
+   },
+   "options": [
+    {
+     "t": "['baja', 'baja', 'alta']",
+     "ok": false,
+     "why": "50 no es menor que 50, así que cae en la condición siguiente."
+    },
+    {
+     "t": "['baja', 'media', 'alta']",
+     "ok": true,
+     "why": "np.select usa la primera condición verdadera y default para el resto."
+    },
+    {
+     "t": "['media', 'media', 'alta']",
+     "ok": false,
+     "why": "10 cumple la primera condición, que tiene prioridad."
+    },
+    {
+     "t": "['baja', 'media', 'media']",
+     "ok": false,
+     "why": "200 no cumple ninguna condición y toma default."
+    }
+   ],
+   "concept": "np.select expresa varias reglas sin apply ni ciclos.",
+   "pitfall": "Ignorar que el orden de las condiciones importa.",
+   "sec": 75,
+   "refs": [
+    "pd-perf"
+   ],
+   "tags": [
+    "vectorización"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-033",
+   "sub": "Merge",
+   "comp": "Predecir filas de un left join",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\nc = pd.DataFrame({'id': [1, 2, 3]})\np = pd.DataFrame({'id': [1, 1, 2], 'monto': [5, 6, 7]})\nr = c.merge(p, on='id', how='left')\nprint(len(r), r['monto'].isna().sum())"
+   },
+   "options": [
+    {
+     "t": "3 1",
+     "ok": false,
+     "why": "Un left join repite la fila izquierda por cada coincidencia."
+    },
+    {
+     "t": "3 0",
+     "ok": false,
+     "why": "Sería el resultado de un inner join."
+    },
+    {
+     "t": "4 1",
+     "ok": true,
+     "why": "El cliente 1 tiene dos pedidos (2 filas), el 2 uno y el 3 ninguno (1 fila con NaN): 4 filas y 1 nulo."
+    },
+    {
+     "t": "4 0",
+     "ok": false,
+     "why": "El cliente 3 no tiene pedido y queda con NaN."
+    }
+   ],
+   "concept": "how='left' conserva todas las filas izquierdas y multiplica las coincidencias.",
+   "pitfall": "Suponer que un left join nunca aumenta las filas.",
+   "sec": 55,
+   "refs": [
+    "pd-merge"
+   ],
+   "tags": [
+    "merge"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-034",
+   "sub": "Merge",
+   "comp": "Validar la cardinalidad de un cruce",
+   "level": 3,
+   "type": "single",
+   "stem": "Al cruzar ventas con un maestro de productos, quieres que falle si el maestro tiene códigos repetidos. ¿Qué argumento usas en ventas.merge(maestro, on='cod', ...)?",
+   "options": [
+    {
+     "t": "indicator=True",
+     "ok": false,
+     "why": "Informa el origen de cada fila, pero no falla ante duplicados."
+    },
+    {
+     "t": "how='inner'",
+     "ok": false,
+     "why": "Define qué claves se conservan; no controla la unicidad."
+    },
+    {
+     "t": "validate='one_to_many'",
+     "ok": false,
+     "why": "Exige unicidad en ventas, que naturalmente repite códigos."
+    },
+    {
+     "t": "validate='many_to_one'",
+     "ok": true,
+     "why": "Exige claves únicas en el lado derecho y lanza MergeError si no lo son."
+    }
+   ],
+   "concept": "validate comprueba la cardinalidad esperada del merge.",
+   "pitfall": "Duplicar montos por un maestro sucio sin notarlo.",
+   "sec": 75,
+   "refs": [
+    "pd-merge"
+   ],
+   "tags": [
+    "merge"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-035",
+   "sub": "Merge",
+   "comp": "Encontrar registros sin correspondencia",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\na = pd.DataFrame({'id': [1, 2, 3]})\nb = pd.DataFrame({'id': [1, 2, 4]})\nr = a.merge(b, on='id', how='left', indicator=True)\nprint(r.loc[r['_merge'] == 'left_only', 'id'].tolist())"
+   },
+   "options": [
+    {
+     "t": "[4]",
+     "ok": false,
+     "why": "La clave 4 es right_only y un left join ni siquiera la incluye."
+    },
+    {
+     "t": "[1, 2]",
+     "ok": false,
+     "why": "Esas claves tienen _merge igual a 'both'."
+    },
+    {
+     "t": "[3]",
+     "ok": true,
+     "why": "left_only marca las claves presentes solo en la tabla izquierda: un anti join."
+    },
+    {
+     "t": "[3, 4]",
+     "ok": false,
+     "why": "how='left' no trae las claves exclusivas de la derecha."
+    }
+   ],
+   "concept": "indicator=True agrega la columna _merge y permite construir anti joins.",
+   "pitfall": "Usar inner y creer que se pueden ver los no cruzados.",
+   "sec": 75,
+   "refs": [
+    "pd-merge"
+   ],
+   "tags": [
+    "merge"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-036",
+   "sub": "Concat",
+   "comp": "Apilar tablas sin repetir el índice",
+   "level": 1,
+   "type": "single",
+   "stem": "Quieres apilar enero y febrero, ambos con índice 0..n-1, y obtener un índice nuevo sin repetidos. ¿Qué usas?",
+   "options": [
+    {
+     "t": "pd.merge(enero, febrero, how='outer')",
+     "ok": false,
+     "why": "Cruza por columnas comunes; no es un apilado y puede alterar filas repetidas."
+    },
+    {
+     "t": "enero.join(febrero, how='outer')",
+     "ok": false,
+     "why": "join combina columnas alineando índices."
+    },
+    {
+     "t": "pd.concat([enero, febrero], ignore_index=True)",
+     "ok": true,
+     "why": "Apila por filas y genera un índice consecutivo."
+    },
+    {
+     "t": "pd.concat([enero, febrero], axis=1)",
+     "ok": false,
+     "why": "Une las tablas lado a lado."
+    }
+   ],
+   "concept": "concat apila objetos a lo largo de un eje.",
+   "pitfall": "Dejar índices duplicados que complican loc.",
+   "sec": 40,
+   "refs": [
+    "pd-merge"
+   ],
+   "tags": [
+    "concat"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-037",
+   "sub": "Merge",
+   "comp": "Elegir el tipo de join según la necesidad",
+   "level": 1,
+   "type": "match",
+   "stem": "Asocia cada valor de how en a.merge(b) con las claves que conserva.",
+   "pairs": [
+    [
+     "inner",
+     "Solo las claves presentes en ambas tablas"
+    ],
+    [
+     "left",
+     "Todas las claves de a"
+    ],
+    [
+     "right",
+     "Todas las claves de b"
+    ],
+    [
+     "outer",
+     "La unión de las claves de ambas"
+    ]
+   ],
+   "why": "merge usa inner si no se indica how; left, right y outer conservan filas sin pareja rellenando con faltantes.",
+   "concept": "how define qué claves sobreviven al cruce.",
+   "pitfall": "Usar inner por defecto y perder filas.",
+   "sec": 40,
+   "refs": [
+    "pd-merge"
+   ],
+   "tags": [
+    "merge"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-038",
+   "sub": "Reshape",
+   "comp": "Resumir en tabla cruzada",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ndf = pd.DataFrame({'zona': ['Norte', 'Norte', 'Sur'],\n                   'mes': ['ene', 'ene', 'ene'], 'v': [5, 10, 8]})\nt = df.pivot_table(index='zona', columns='mes', values='v', aggfunc='sum')\nprint(t.loc['Norte', 'ene'])"
+   },
+   "options": [
+    {
+     "t": "10",
+     "ok": false,
+     "why": "No toma solo el último registro."
+    },
+    {
+     "t": "7.5",
+     "ok": false,
+     "why": "Sería el resultado con aggfunc='mean', el valor por defecto."
+    },
+    {
+     "t": "2",
+     "ok": false,
+     "why": "Sería el conteo de registros."
+    },
+    {
+     "t": "15",
+     "ok": true,
+     "why": "aggfunc='sum' suma los dos registros de Norte en enero: 5 + 10."
+    }
+   ],
+   "concept": "pivot_table agrega los valores de cada combinación fila-columna.",
+   "pitfall": "Olvidar que la agregación por defecto es el promedio.",
+   "sec": 55,
+   "refs": [
+    "pd-reshape"
+   ],
+   "tags": [
+    "reshape"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-039",
+   "sub": "Reshape",
+   "comp": "Diferenciar pivot de pivot_table",
+   "level": 3,
+   "type": "single",
+   "stem": "df.pivot(index='id', columns='var', values='val') falla porque hay combinaciones id-var repetidas. ¿Qué corresponde hacer?",
+   "options": [
+    {
+     "t": "Usar pivot sobre df.reset_index() para volver únicas las parejas",
+     "ok": false,
+     "why": "Un índice nuevo no cambia las combinaciones id-var repetidas."
+    },
+    {
+     "t": "Usar pivot_table e indicar la función de agregación que tenga sentido",
+     "ok": true,
+     "why": "pivot_table resuelve las repeticiones agregándolas."
+    },
+    {
+     "t": "Usar set_index(['id', 'var']) seguido de unstack sobre val",
+     "ok": false,
+     "why": "unstack tampoco admite entradas duplicadas en el índice."
+    },
+    {
+     "t": "Usar melt con las mismas columnas para que acepte los repetidos",
+     "ok": false,
+     "why": "melt hace la operación inversa, de ancho a largo."
+    }
+   ],
+   "concept": "pivot solo reorganiza; pivot_table además agrega.",
+   "pitfall": "Agregar sin revisar por qué había duplicados.",
+   "sec": 75,
+   "refs": [
+    "pd-reshape"
+   ],
+   "tags": [
+    "reshape"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-040",
+   "sub": "Reshape",
+   "comp": "Calcular el tamaño tras un melt",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Cuántas filas tiene el resultado que imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ndf = pd.DataFrame({'tienda': list('ABCD'),\n                   'ene': [1, 2, 3, 4], 'feb': [5, 6, 7, 8], 'mar': [9, 8, 7, 6]})\nlargo = df.melt(id_vars='tienda', var_name='mes', value_name='venta')\nprint(len(largo))"
+   },
+   "answer": 12,
+   "tol": 0,
+   "why": "4 tiendas x 3 columnas de mes = 12 filas.",
+   "concept": "melt genera una fila por cada combinación de identificador y columna de valor.",
+   "pitfall": "Esperar que conserve el número de filas original.",
+   "sec": 55,
+   "refs": [
+    "pd-reshape"
+   ],
+   "tags": [
+    "reshape"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-041",
+   "sub": "Índices",
+   "comp": "Prever la alineación por índice",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\na = pd.Series([1, 2], index=['a', 'b'])\nb = pd.Series([10, 20], index=['b', 'c'])\nprint((a + b).tolist())"
+   },
+   "options": [
+    {
+     "t": "[nan, 12.0, nan]",
+     "ok": true,
+     "why": "La suma alinea por etiqueta; solo 'b' existe en ambas Series."
+    },
+    {
+     "t": "[12.0]",
+     "ok": false,
+     "why": "El resultado usa la unión de etiquetas, no la intersección."
+    },
+    {
+     "t": "[11.0, 22.0]",
+     "ok": false,
+     "why": "pandas no suma por posición cuando hay etiquetas distintas."
+    },
+    {
+     "t": "[1.0, 12.0, 20.0]",
+     "ok": false,
+     "why": "Eso requeriría add con fill_value=0."
+    }
+   ],
+   "concept": "Las operaciones entre Series alinean por índice.",
+   "pitfall": "Esperar operaciones por posición.",
+   "sec": 75,
+   "refs": [
+    "pd-dtypes"
+   ],
+   "tags": [
+    "índices"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-042",
+   "sub": "Índices",
+   "comp": "Reconocer el efecto de set_index y reset_index",
+   "level": 1,
+   "type": "single",
+   "stem": "Tras r = df.groupby('area')['sueldo'].sum(), ¿cómo obtienes un DataFrame con area y sueldo como columnas?",
+   "options": [
+    {
+     "t": "r.reset_index(drop=True)",
+     "ok": false,
+     "why": "drop=True descarta area en vez de convertirla en columna."
+    },
+    {
+     "t": "r.to_frame()",
+     "ok": false,
+     "why": "Crea un DataFrame, pero area sigue siendo el índice."
+    },
+    {
+     "t": "r.set_index('area')",
+     "ok": false,
+     "why": "r es una Series y area ya es su índice."
+    },
+    {
+     "t": "r.reset_index()",
+     "ok": true,
+     "why": "Convierte el índice area en columna y devuelve un DataFrame."
+    }
+   ],
+   "concept": "reset_index mueve niveles del índice a columnas.",
+   "pitfall": "Buscar r['area'] cuando area es el índice.",
+   "sec": 40,
+   "refs": [
+    "pd-indexing",
+    "pd-groupby"
+   ],
+   "tags": [
+    "índices"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-043",
+   "sub": "Series temporales",
+   "comp": "Agregar datos diarios a nivel mensual",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ni = pd.to_datetime(['2026-01-10', '2026-01-20', '2026-02-05', '2026-02-25'])\ns = pd.Series([1, 2, 3, 4], index=i)\nprint(s.resample('MS').sum().tolist())"
+   },
+   "options": [
+    {
+     "t": "[1.5, 3.5]",
+     "ok": false,
+     "why": "Se pidió sum, no mean."
+    },
+    {
+     "t": "[1, 2, 3, 4]",
+     "ok": false,
+     "why": "resample cambia la frecuencia y agrega."
+    },
+    {
+     "t": "[3, 7]",
+     "ok": true,
+     "why": "resample('MS') agrupa por mes calendario: enero 1+2 y febrero 3+4."
+    },
+    {
+     "t": "[10]",
+     "ok": false,
+     "why": "Los datos abarcan dos meses distintos."
+    }
+   ],
+   "concept": "resample es un groupby por intervalos de tiempo sobre un índice de fechas.",
+   "pitfall": "Agrupar por el número de mes y mezclar años distintos.",
+   "sec": 55,
+   "refs": [
+    "pd-ts"
+   ],
+   "tags": [
+    "series temporales"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-044",
+   "sub": "Series temporales",
+   "comp": "Calcular promedios móviles",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ns = pd.Series([2, 4, 6, 8])\nprint(s.rolling(3).mean().tolist())"
+   },
+   "options": [
+    {
+     "t": "[nan, 3.0, 5.0, 7.0]",
+     "ok": false,
+     "why": "Corresponde a una ventana de 2."
+    },
+    {
+     "t": "[2.0, 3.0, 4.0, 6.0]",
+     "ok": false,
+     "why": "Eso ocurriría con min_periods=1."
+    },
+    {
+     "t": "[nan, nan, 4.0, 6.0]",
+     "ok": true,
+     "why": "La ventana de 3 necesita tres datos: (2+4+6)/3=4 y (4+6+8)/3=6."
+    },
+    {
+     "t": "[4.0, 6.0]",
+     "ok": false,
+     "why": "rolling conserva el largo de la serie."
+    }
+   ],
+   "concept": "rolling(n) calcula sobre la ventana de n observaciones que termina en cada fila.",
+   "pitfall": "No ordenar por fecha antes de calcular.",
+   "sec": 55,
+   "refs": [
+    "pd-ts"
+   ],
+   "tags": [
+    "series temporales"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-045",
+   "sub": "Series temporales",
+   "comp": "Calcular variación respecto del periodo anterior",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué porcentaje de variación imprime este código para el último mes?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\nv = pd.Series([100, 160, 120])\nvar = (v / v.shift(1) - 1) * 100\nprint(round(var.iloc[-1], 1))"
+   },
+   "answer": -25,
+   "tol": 0.01,
+   "why": "(120 / 160 - 1) x 100 = (0,75 - 1) x 100 = -25 %.",
+   "concept": "shift(1) trae el valor anterior: variación = (actual / anterior - 1) x 100.",
+   "pitfall": "Dividir la diferencia por el valor actual.",
+   "sec": 55,
+   "refs": [
+    "pd-ts"
+   ],
+   "tags": [
+    "series temporales"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-046",
+   "sub": "Exportación",
+   "comp": "Exportar un CSV sin columnas sobrantes",
+   "level": 1,
+   "type": "single",
+   "stem": "Al volver a leer un CSV generado con df.to_csv('r.csv') aparece una columna 'Unnamed: 0'. ¿Cómo se evita al exportar?",
+   "options": [
+    {
+     "t": "df.to_csv('r.csv', index_label=None)",
+     "ok": false,
+     "why": "Es el valor por defecto: el índice se escribe igual."
+    },
+    {
+     "t": "df.to_csv('r.csv', index=False)",
+     "ok": true,
+     "why": "index=False no escribe el índice como columna."
+    },
+    {
+     "t": "df.to_csv('r.csv', header=False)",
+     "ok": false,
+     "why": "Quita los nombres de columna, pero sigue escribiendo el índice."
+    },
+    {
+     "t": "df.to_csv('r.csv', columns=None)",
+     "ok": false,
+     "why": "Es el valor por defecto y exporta además el índice."
+    }
+   ],
+   "concept": "to_csv escribe el índice salvo que se indique lo contrario.",
+   "pitfall": "Acumular columnas Unnamed en cada ciclo de lectura y escritura.",
+   "sec": 40,
+   "refs": [
+    "pd-tocsv"
+   ],
+   "tags": [
+    "exportación"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-047",
+   "sub": "JSON",
+   "comp": "Aplanar registros anidados",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ndatos = [{'id': 1, 'cliente': {'comuna': 'Maipú'}}]\nprint(pd.json_normalize(datos).columns.tolist())"
+   },
+   "options": [
+    {
+     "t": "['id', 'cliente.comuna']",
+     "ok": true,
+     "why": "json_normalize aplana el diccionario anidado y une los nombres con un punto."
+    },
+    {
+     "t": "['id', 'comuna']",
+     "ok": false,
+     "why": "El nombre conserva el prefijo del nivel superior."
+    },
+    {
+     "t": "['id', 'cliente_comuna']",
+     "ok": false,
+     "why": "El separador por defecto es el punto, no el guion bajo."
+    },
+    {
+     "t": "['id', 'cliente']",
+     "ok": false,
+     "why": "Eso entregaría pd.DataFrame, que deja el diccionario en una celda."
+    }
+   ],
+   "concept": "json_normalize convierte estructuras anidadas en columnas planas.",
+   "pitfall": "Dejar diccionarios dentro de celdas.",
+   "sec": 55,
+   "refs": [
+    "pd-json"
+   ],
+   "tags": [
+    "json"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-048",
+   "sub": "Texto",
+   "comp": "Extraer partes de un texto con expresiones regulares",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ns = pd.Series(['OC-2026-15', 'sin orden'])\nprint(s.str.extract(r'OC-(\\d{4})', expand=False).tolist())"
+   },
+   "options": [
+    {
+     "t": "['2026', nan]",
+     "ok": true,
+     "why": "extract devuelve el grupo capturado y un faltante donde no hay coincidencia."
+    },
+    {
+     "t": "['2026']",
+     "ok": false,
+     "why": "Se conserva una fila por cada elemento original."
+    },
+    {
+     "t": "['OC-2026', nan]",
+     "ok": false,
+     "why": "Solo se devuelve lo que está dentro de los paréntesis."
+    },
+    {
+     "t": "['2026', '']",
+     "ok": false,
+     "why": "Sin coincidencia no se genera una cadena vacía."
+    }
+   ],
+   "concept": "str.extract obtiene los grupos de una expresión regular.",
+   "pitfall": "Olvidar los paréntesis de captura.",
+   "sec": 55,
+   "refs": [
+    "pd-str"
+   ],
+   "tags": [
+    "texto"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-049",
+   "sub": "Texto",
+   "comp": "Buscar texto en columnas con faltantes",
+   "level": 2,
+   "type": "single",
+   "stem": "En una columna de texto con faltantes quieres las filas que contienen 'spa', sin importar mayúsculas y tratando los faltantes como no coincidencia. ¿Qué máscara usas?",
+   "options": [
+    {
+     "t": "s.str.startswith(('spa', 'SPA'), na=False)",
+     "ok": false,
+     "why": "Solo mira el inicio del texto."
+    },
+    {
+     "t": "s.str.contains('spa', case=False, na=False)",
+     "ok": true,
+     "why": "case=False ignora mayúsculas y na=False excluye los faltantes."
+    },
+    {
+     "t": "s.str.fullmatch('spa', case=False, na=False)",
+     "ok": false,
+     "why": "Exige que el texto completo sea 'spa'."
+    },
+    {
+     "t": "s.str.contains('spa', case=True, na=False)",
+     "ok": false,
+     "why": "Distingue mayúsculas y no encontraría 'SpA'."
+    }
+   ],
+   "concept": "Los métodos .str operan elemento a elemento y permiten definir el trato de faltantes.",
+   "pitfall": "No normalizar mayúsculas al buscar.",
+   "sec": 55,
+   "refs": [
+    "pd-str"
+   ],
+   "tags": [
+    "texto"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-050",
+   "sub": "Discretización",
+   "comp": "Diferenciar cortes por ancho y por cuantiles",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ns = pd.Series([1, 2, 3, 4, 5, 100])\na = pd.cut(s, 2).value_counts(sort=False).tolist()\nb = pd.qcut(s, 2).value_counts(sort=False).tolist()\nprint(a, b)"
+   },
+   "options": [
+    {
+     "t": "[5, 1] [5, 1]",
+     "ok": false,
+     "why": "qcut corta en la mediana y deja tres datos por lado."
+    },
+    {
+     "t": "[5, 1] [3, 3]",
+     "ok": true,
+     "why": "cut divide el rango en dos anchos iguales (5 datos abajo y 1 arriba); qcut reparte cantidades iguales."
+    },
+    {
+     "t": "[3, 3] [5, 1]",
+     "ok": false,
+     "why": "Están intercambiados: cut usa anchos y qcut cuantiles."
+    },
+    {
+     "t": "[3, 3] [3, 3]",
+     "ok": false,
+     "why": "cut no equilibra la cantidad de datos."
+    }
+   ],
+   "concept": "cut define intervalos por valor; qcut, por proporción de observaciones.",
+   "pitfall": "Llamar quintiles a intervalos de igual ancho.",
+   "sec": 75,
+   "refs": [
+    "pd-cut"
+   ],
+   "tags": [
+    "discretización"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-051",
+   "sub": "Frecuencias",
+   "comp": "Calcular proporciones con y sin faltantes",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Cuántos puntos porcentuales de diferencia imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ns = pd.Series(['si', 'si', 'si', 'no', None])\na = s.value_counts(normalize=True)['si']\nb = s.value_counts(normalize=True, dropna=False)['si']\nprint(round((a - b) * 100, 1))"
+   },
+   "answer": 15,
+   "tol": 0.01,
+   "why": "a = 3/4 = 0,75 y b = 3/5 = 0,60. (0,75 - 0,60) x 100 = 15.",
+   "concept": "value_counts excluye faltantes por defecto; con dropna=False entran en el denominador.",
+   "pitfall": "Reportar porcentajes sin declarar qué hay en el denominador.",
+   "sec": 55,
+   "refs": [
+    "pd-valuecounts"
+   ],
+   "tags": [
+    "frecuencias"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-052",
+   "sub": "Ranking",
+   "comp": "Elegir el método de empate",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\nventas = pd.Series([90, 80, 80, 70])\nprint(ventas.rank(method='dense', ascending=False).astype(int).tolist())"
+   },
+   "options": [
+    {
+     "t": "[1, 2, 2, 4]",
+     "ok": false,
+     "why": "Sería method='min', que salta posiciones tras un empate."
+    },
+    {
+     "t": "[1, 3, 3, 4]",
+     "ok": false,
+     "why": "Sería method='max', que asigna el puesto más alto del empate."
+    },
+    {
+     "t": "[1, 2, 3, 4]",
+     "ok": false,
+     "why": "Sería method='first', que desempata por orden."
+    },
+    {
+     "t": "[1, 2, 2, 3]",
+     "ok": true,
+     "why": "method='dense' da el mismo puesto a los empates y no deja saltos."
+    }
+   ],
+   "concept": "rank admite distintos criterios para empates.",
+   "pitfall": "Usar el método por defecto (average) y obtener puestos decimales.",
+   "sec": 55,
+   "refs": [
+    "pd-rank"
+   ],
+   "tags": [
+    "ranking"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-053",
+   "sub": "GroupBy",
+   "comp": "Obtener la fila máxima de cada grupo",
+   "level": 3,
+   "type": "single",
+   "stem": "Quieres la fila completa con el mayor monto de cada vendedor (índice único). ¿Qué código la entrega?",
+   "options": [
+    {
+     "t": "df.loc[df.groupby('vendedor')['monto'].max()]",
+     "ok": false,
+     "why": "Usa los montos como si fueran etiquetas de fila."
+    },
+    {
+     "t": "df.groupby('vendedor', as_index=False).max()",
+     "ok": false,
+     "why": "Calcula el máximo de cada columna por separado y puede mezclar filas."
+    },
+    {
+     "t": "df.loc[df.groupby('vendedor')['monto'].idxmax()]",
+     "ok": true,
+     "why": "idxmax entrega la etiqueta de la fila máxima de cada grupo y loc la recupera."
+    },
+    {
+     "t": "df.sort_values('monto').groupby('vendedor').head(1)",
+     "ok": false,
+     "why": "Con orden ascendente toma el menor monto de cada grupo."
+    }
+   ],
+   "concept": "idxmax permite recuperar registros completos.",
+   "pitfall": "Usar max() y combinar datos de filas distintas.",
+   "sec": 75,
+   "refs": [
+    "pd-groupby"
+   ],
+   "tags": [
+    "groupby"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-054",
+   "sub": "GroupBy",
+   "comp": "Calcular diferencias dentro de cada grupo",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ndf = pd.DataFrame({'cliente': ['a', 'a', 'b', 'b'], 'saldo': [10, 15, 20, 18]})\nprint(df.groupby('cliente')['saldo'].diff().tolist())"
+   },
+   "options": [
+    {
+     "t": "[nan, 5.0, nan, -2.0]",
+     "ok": true,
+     "why": "diff se calcula dentro de cada cliente: la primera fila de cada uno no tiene anterior."
+    },
+    {
+     "t": "[0.0, 5.0, 0.0, -2.0]",
+     "ok": false,
+     "why": "La primera fila queda como faltante, no como cero."
+    },
+    {
+     "t": "[nan, 5.0, 5.0, -2.0]",
+     "ok": false,
+     "why": "No se resta entre clientes distintos."
+    },
+    {
+     "t": "[nan, -5.0, nan, 2.0]",
+     "ok": false,
+     "why": "diff resta el anterior al actual, no al revés."
+    }
+   ],
+   "concept": "Las operaciones de ventana sobre groupby se reinician en cada grupo.",
+   "pitfall": "Usar diff sin agrupar y mezclar entidades.",
+   "sec": 75,
+   "refs": [
+    "pd-groupby"
+   ],
+   "tags": [
+    "groupby"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-055",
+   "sub": "GroupBy",
+   "comp": "Controlar categorías sin datos en pandas 3",
+   "level": 4,
+   "type": "single",
+   "stem": "Con pandas 3, ¿qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\nzona = pd.Categorical(['Norte', 'Norte'], categories=['Norte', 'Sur'])\ndf = pd.DataFrame({'zona': zona, 'v': [1, 2]})\na = df.groupby('zona')['v'].sum()\nb = df.groupby('zona', observed=False)['v'].sum()\nprint(len(a), len(b))"
+   },
+   "options": [
+    {
+     "t": "2 2",
+     "ok": false,
+     "why": "El valor por defecto ya no incluye categorías no observadas."
+    },
+    {
+     "t": "2 1",
+     "ok": false,
+     "why": "Los dos comportamientos están intercambiados."
+    },
+    {
+     "t": "1 1",
+     "ok": false,
+     "why": "observed=False sí incluye la categoría 'Sur'."
+    },
+    {
+     "t": "1 2",
+     "ok": true,
+     "why": "En pandas 3 observed=True es el valor por defecto; con observed=False aparece también la categoría sin datos."
+    }
+   ],
+   "concept": "observed decide si el resultado incluye todas las categorías declaradas.",
+   "pitfall": "Perder filas con total cero en un reporte tras actualizar pandas.",
+   "sec": 90,
+   "refs": [
+    "pd-groupby"
+   ],
+   "tags": [
+    "groupby"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-056",
+   "sub": "Nulos",
+   "comp": "Evitar totales cero cuando no hay datos",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\nimport numpy as np\n\ns = pd.Series([np.nan, np.nan])\nprint(s.sum(), s.sum(min_count=1))"
+   },
+   "options": [
+    {
+     "t": "0.0 0.0",
+     "ok": false,
+     "why": "min_count=1 cambia el resultado cuando no hay valores."
+    },
+    {
+     "t": "nan 0.0",
+     "ok": false,
+     "why": "El comportamiento está invertido."
+    },
+    {
+     "t": "nan nan",
+     "ok": false,
+     "why": "Por defecto sum omite los faltantes y entrega 0."
+    },
+    {
+     "t": "0.0 nan",
+     "ok": true,
+     "why": "La suma de solo faltantes es 0; min_count=1 exige al menos un dato y devuelve NaN."
+    }
+   ],
+   "concept": "min_count distingue 'sin información' de 'suma igual a cero'.",
+   "pitfall": "Informar ventas 0 donde en realidad no se cargaron datos.",
+   "sec": 90,
+   "refs": [
+    "pd-missing"
+   ],
+   "tags": [
+    "nulos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-057",
+   "sub": "Merge",
+   "comp": "Anticipar el cruce entre claves nulas",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\nizq = pd.DataFrame({'k': ['a', None], 'x': [1, 2]})\nder = pd.DataFrame({'k': ['b', None], 'y': [3, 4]})\nprint(len(izq.merge(der, on='k')))"
+   },
+   "options": [
+    {
+     "t": "4",
+     "ok": false,
+     "why": "Un inner join no produce el producto cartesiano completo."
+    },
+    {
+     "t": "1",
+     "ok": true,
+     "why": "pandas empareja claves faltantes entre sí, a diferencia del JOIN de SQL."
+    },
+    {
+     "t": "0",
+     "ok": false,
+     "why": "Así se comportaría SQL, donde NULL no iguala a NULL."
+    },
+    {
+     "t": "2",
+     "ok": false,
+     "why": "Solo existe un par de claves faltantes y 'a' no cruza con 'b'."
+    }
+   ],
+   "concept": "merge considera iguales las claves faltantes.",
+   "pitfall": "Replicar una consulta SQL y obtener filas extra.",
+   "sec": 90,
+   "refs": [
+    "pd-merge"
+   ],
+   "tags": [
+    "merge"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-058",
+   "sub": "Merge",
+   "comp": "Resolver claves con tipos distintos",
+   "level": 3,
+   "type": "single",
+   "stem": "Cruzas dos tablas por codigo: en una es int64 y en la otra str. ¿Qué ocurre al hacer merge?",
+   "options": [
+    {
+     "t": "Lanza ValueError y exige unificar tipos",
+     "ok": true,
+     "why": "pandas rechaza el cruce entre una clave numérica y una de texto."
+    },
+    {
+     "t": "Cruza las filas según su posición en la tabla",
+     "ok": false,
+     "why": "merge nunca reemplaza la clave por la posición."
+    },
+    {
+     "t": "Devuelve una tabla vacía sin mostrar avisos",
+     "ok": false,
+     "why": "El problema se detecta y se informa con una excepción."
+    },
+    {
+     "t": "Convierte el texto a número y cruza igual",
+     "ok": false,
+     "why": "No hay conversión automática de la clave."
+    }
+   ],
+   "concept": "Las claves de un cruce deben tener tipos compatibles.",
+   "pitfall": "Convertir a texto sin cuidar ceros iniciales o decimales '.0'.",
+   "sec": 75,
+   "refs": [
+    "pd-merge"
+   ],
+   "tags": [
+    "merge"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-059",
+   "sub": "Series temporales",
+   "comp": "Cruzar con el último valor vigente",
+   "level": 4,
+   "type": "single",
+   "stem": "Cada venta debe tomar el precio vigente: el último publicado en su fecha o antes. Ambas tablas están ordenadas por fecha. ¿Qué usas?",
+   "options": [
+    {
+     "t": "pd.merge_asof(ventas, precios, on='fecha')",
+     "ok": true,
+     "why": "Por defecto busca hacia atrás la clave más cercana menor o igual."
+    },
+    {
+     "t": "pd.merge_asof(ventas, precios, on='fecha', direction='forward')",
+     "ok": false,
+     "why": "Tomaría el siguiente precio publicado, es decir, uno futuro."
+    },
+    {
+     "t": "pd.merge(ventas, precios, on='fecha', how='left')",
+     "ok": false,
+     "why": "Solo cruza fechas exactas y deja faltantes en el resto."
+    },
+    {
+     "t": "pd.merge_asof(ventas, precios, on='fecha', direction='nearest')",
+     "ok": false,
+     "why": "Puede elegir un precio posterior si está más cerca."
+    }
+   ],
+   "concept": "merge_asof hace un cruce por proximidad sobre claves ordenadas.",
+   "pitfall": "Usar precios que aún no existían en la fecha de la venta.",
+   "sec": 90,
+   "refs": [
+    "pd-asof"
+   ],
+   "tags": [
+    "series temporales"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-060",
+   "sub": "Zonas horarias",
+   "comp": "Convertir marcas UTC a hora de Chile",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\nt = pd.Series(pd.to_datetime(['2026-01-15 12:00', '2026-07-15 12:00'], utc=True))\nh = t.dt.tz_convert('America/Santiago').dt.hour\nprint(h[0], h[1])"
+   },
+   "options": [
+    {
+     "t": "9 8",
+     "ok": true,
+     "why": "Santiago está en UTC-3 en enero (horario de verano) y en UTC-4 en julio."
+    },
+    {
+     "t": "9 9",
+     "ok": false,
+     "why": "El desfase de Santiago cambia durante el año."
+    },
+    {
+     "t": "15 16",
+     "ok": false,
+     "why": "Convertir desde UTC a Chile resta horas, no las suma."
+    },
+    {
+     "t": "12 12",
+     "ok": false,
+     "why": "tz_convert sí cambia la hora local mostrada."
+    }
+   ],
+   "concept": "tz_convert traduce un instante a otra zona aplicando las reglas de cada fecha.",
+   "pitfall": "Restar un desfase fijo a todo el año.",
+   "sec": 90,
+   "refs": [
+    "pd-tz"
+   ],
+   "tags": [
+    "zonas horarias"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-061",
+   "sub": "Fechas",
+   "comp": "Agrupar por mes sin mezclar años",
+   "level": 2,
+   "type": "single",
+   "stem": "df tiene fechas de 2025 y 2026. ¿Qué clave de agrupación separa enero de 2025 de enero de 2026?",
+   "options": [
+    {
+     "t": "df['fecha'].dt.to_period('M')",
+     "ok": true,
+     "why": "El periodo mensual conserva año y mes."
+    },
+    {
+     "t": "df['fecha'].dt.month_name()",
+     "ok": false,
+     "why": "Entrega el nombre del mes, sin el año."
+    },
+    {
+     "t": "df['fecha'].dt.is_month_start",
+     "ok": false,
+     "why": "Es un booleano sobre el día, no identifica el mes."
+    },
+    {
+     "t": "df['fecha'].dt.month",
+     "ok": false,
+     "why": "Solo conserva el número de mes y junta ambos eneros."
+    }
+   ],
+   "concept": "Un periodo representa un intervalo de calendario como '2026-01'.",
+   "pitfall": "Sumar meses homónimos de años distintos.",
+   "sec": 55,
+   "refs": [
+    "pd-ts"
+   ],
+   "tags": [
+    "fechas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-062",
+   "sub": "Listas",
+   "comp": "Expandir celdas con listas",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Cuántas filas tiene el resultado que imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ndf = pd.DataFrame({'pedido': [1, 2, 3], 'items': [['a', 'b'], [], ['c']]})\nprint(len(df.explode('items')))"
+   },
+   "answer": 4,
+   "tol": 0,
+   "why": "El pedido 1 genera 2 filas, el 2 una fila con NaN y el 3 una: 4.",
+   "concept": "explode crea una fila por elemento; una lista vacía produce una fila con faltante.",
+   "pitfall": "Suponer que las listas vacías desaparecen.",
+   "sec": 55,
+   "refs": [
+    "pd-explode"
+   ],
+   "tags": [
+    "listas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-063",
+   "sub": "Nulos",
+   "comp": "Completar un dato con una fuente secundaria",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ncrm = pd.Series(['a@x.cl', None, None])\nweb = pd.Series(['b@y.cl', 'c@y.cl', None])\nprint(crm.combine_first(web).tolist())"
+   },
+   "options": [
+    {
+     "t": "['a@x.cl', 'c@y.cl', '']",
+     "ok": false,
+     "why": "Si ambas faltan, el resultado sigue siendo faltante."
+    },
+    {
+     "t": "['a@x.cl', 'c@y.cl', nan]",
+     "ok": true,
+     "why": "combine_first mantiene los valores de la primera Series y usa la segunda solo donde faltan."
+    },
+    {
+     "t": "['b@y.cl', 'c@y.cl', nan]",
+     "ok": false,
+     "why": "La fuente principal tiene prioridad cuando trae dato."
+    },
+    {
+     "t": "['a@x.cl', nan, nan]",
+     "ok": false,
+     "why": "El faltante de la segunda posición se completa."
+    }
+   ],
+   "concept": "combine_first aplica una prioridad entre fuentes alineadas por índice.",
+   "pitfall": "Sobrescribir datos buenos con la fuente secundaria.",
+   "sec": 75,
+   "refs": [
+    "pd-combine"
+   ],
+   "tags": [
+    "nulos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-064",
+   "sub": "Reshape",
+   "comp": "Calcular porcentajes en una tabla de contingencia",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué porcentaje imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ndf = pd.DataFrame({'canal': ['web'] * 4 + ['tienda'] * 4,\n                   'pago': ['si', 'si', 'si', 'no', 'si', 'no', 'no', 'no']})\nt = pd.crosstab(df['canal'], df['pago'], normalize='index')\nprint(t.loc['web', 'si'] * 100)"
+   },
+   "answer": 75,
+   "tol": 0.01,
+   "why": "En web hay 3 'si' de 4 registros: 75 %.",
+   "concept": "crosstab con normalize='index' expresa cada fila como proporción de su total.",
+   "pitfall": "Confundir porcentaje por fila con porcentaje del total.",
+   "sec": 55,
+   "refs": [
+    "pd-crosstab"
+   ],
+   "tags": [
+    "reshape"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-065",
+   "sub": "Valores atípicos",
+   "comp": "Marcar atípicos con el rango intercuartílico",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ns = pd.Series([10, 11, 11, 12, 13, 14, 40])\nq1, q3 = s.quantile([0.25, 0.75])\nlim = 1.5 * (q3 - q1)\nprint(s[(s < q1 - lim) | (s > q3 + lim)].tolist())"
+   },
+   "options": [
+    {
+     "t": "[40]",
+     "ok": true,
+     "why": "Q1 = 11, Q3 = 13,5 e IQR = 2,5: el límite superior es 17,25 y solo 40 lo supera."
+    },
+    {
+     "t": "[]",
+     "ok": false,
+     "why": "40 supera claramente el límite superior."
+    },
+    {
+     "t": "[10, 40]",
+     "ok": false,
+     "why": "El límite inferior es 7,25, así que 10 no es atípico."
+    },
+    {
+     "t": "[14, 40]",
+     "ok": false,
+     "why": "14 está bajo el límite superior."
+    }
+   ],
+   "concept": "La regla de Tukey marca valores fuera de Q1 - 1,5 IQR y Q3 + 1,5 IQR.",
+   "pitfall": "Eliminar atípicos sin revisar si son datos reales.",
+   "sec": 75,
+   "refs": [
+    "pd-dtypes"
+   ],
+   "tags": [
+    "valores atípicos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-066",
+   "sub": "Encadenamiento",
+   "comp": "Usar assign con columnas recién creadas",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ndf = pd.DataFrame({'neto': [100]})\nr = df.assign(iva=lambda d: d['neto'] * 0.19,\n              total=lambda d: d['neto'] + d['iva'])\nprint(r['total'].tolist(), df.columns.tolist())"
+   },
+   "options": [
+    {
+     "t": "Lanza KeyError: 'iva'",
+     "ok": false,
+     "why": "La lambda recibe el DataFrame que ya incluye iva."
+    },
+    {
+     "t": "[119.0] ['neto']",
+     "ok": true,
+     "why": "assign evalúa los argumentos en orden, permite usar iva en total y no modifica df."
+    },
+    {
+     "t": "[100.0] ['neto']",
+     "ok": false,
+     "why": "total suma el iva recién calculado."
+    },
+    {
+     "t": "[119.0] ['neto', 'iva', 'total']",
+     "ok": false,
+     "why": "assign devuelve un DataFrame nuevo; df queda igual."
+    }
+   ],
+   "concept": "assign agrega columnas devolviendo un objeto nuevo, útil para encadenar.",
+   "pitfall": "Olvidar guardar el resultado.",
+   "sec": 75,
+   "refs": [
+    "pd-indexing"
+   ],
+   "tags": [
+    "encadenamiento"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-067",
+   "sub": "Selección condicional",
+   "comp": "Distinguir where de mask",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import pandas as pd\n\ns = pd.Series([3, 5, 7])\nprint(s.where(s > 5, 0).tolist(), s.mask(s > 5, 0).tolist())"
+   },
+   "options": [
+    {
+     "t": "[0, 0, 7] [3, 5, 0]",
+     "ok": true,
+     "why": "where conserva donde la condición es verdadera; mask reemplaza donde es verdadera."
+    },
+    {
+     "t": "[0, 0, 7] [0, 0, 7]",
+     "ok": false,
+     "why": "mask es el complemento de where."
+    },
+    {
+     "t": "[3, 5, 0] [0, 0, 7]",
+     "ok": false,
+     "why": "Los comportamientos están intercambiados."
+    },
+    {
+     "t": "[7, 0, 0] [3, 5, 0]",
+     "ok": false,
+     "why": "Ningún método reordena los elementos."
+    }
+   ],
+   "concept": "where y mask son operaciones opuestas.",
+   "pitfall": "Leer where de pandas como np.where.",
+   "sec": 55,
+   "refs": [
+    "pd-indexing"
+   ],
+   "tags": [
+    "selección condicional"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-068",
+   "sub": "Calidad de datos",
+   "comp": "Elegir controles que detectan un cruce defectuoso",
+   "level": 4,
+   "type": "multi",
+   "stem": "Tras un left join de ventas con un maestro de productos, ¿qué comprobaciones detectan filas duplicadas o ventas sin producto? Selecciona todas las correctas.",
+   "options": [
+    {
+     "t": "Revisar que resultado.index no tenga repetidos",
+     "ok": false,
+     "why": "merge genera un índice único aunque duplique filas."
+    },
+    {
+     "t": "Buscar left_only usando indicator=True",
+     "ok": true,
+     "why": "Muestra ventas sin correspondencia."
+    },
+    {
+     "t": "Comparar las columnas de resultado y ventas",
+     "ok": false,
+     "why": "El cruce agrega columnas aunque esté correcto o defectuoso."
+    },
+    {
+     "t": "Comparar len(resultado) con len(ventas)",
+     "ok": true,
+     "why": "Un aumento revela claves repetidas en el maestro."
+    },
+    {
+     "t": "Usar validate='many_to_one' en el merge",
+     "ok": true,
+     "why": "Falla si el maestro tiene claves repetidas."
+    }
+   ],
+   "concept": "Un cruce se controla por cardinalidad y cobertura.",
+   "pitfall": "Confiar en que no hubo error porque no hubo excepción.",
+   "sec": 90,
+   "refs": [
+    "pd-merge"
+   ],
+   "tags": [
+    "calidad de datos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-069",
+   "sub": "Rendimiento",
+   "comp": "Reducir el uso de memoria de un DataFrame",
+   "level": 4,
+   "type": "open",
+   "stem": "Un proceso diario falla por memoria al cargar un CSV de ventas con millones de filas y 60 columnas. Explica cómo lo diagnosticarías y qué cambios harías en pandas.",
+   "model": "Medir con df.info(memory_usage='deep') o df.memory_usage(deep=True) sobre una muestra. Cargar solo las columnas necesarias con usecols, declarar dtype al leer, usar category en textos de baja cardinalidad y tipos numéricos más pequeños cuando el rango lo permita. Si aún no cabe, procesar con chunksize y agregar por bloques, o filtrar y agregar antes en la base de datos. Verificar que los totales no cambien.",
+   "rubric": [
+    "Mide el consumo por columna antes de cambiar",
+    "Limita columnas y declara dtypes en la lectura",
+    "Propone category o downcast con revisión de rangos",
+    "Considera bloques o agregación previa y valida resultados"
+   ],
+   "concept": "La memoria depende de las columnas cargadas y de sus dtypes.",
+   "pitfall": "Cambiar tipos sin comprobar rangos ni medir el efecto.",
+   "sec": 90,
+   "refs": [
+    "pd-io",
+    "pd-dtypes"
+   ],
+   "tags": [
+    "rendimiento"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "pandas-070",
+   "sub": "Ordenamiento",
+   "comp": "Ordenar por varios criterios",
+   "level": 1,
+   "type": "single",
+   "stem": "Quieres ordenar por region de la A a la Z y, dentro de cada región, por venta de mayor a menor. ¿Qué usas?",
+   "options": [
+    {
+     "t": "df.sort_values(['region', 'venta'], ascending=False)",
+     "ok": false,
+     "why": "Ordena ambas columnas de forma descendente."
+    },
+    {
+     "t": "df.sort_values(['region', 'venta'], ascending=[True, False])",
+     "ok": true,
+     "why": "Cada columna recibe su propio sentido de orden."
+    },
+    {
+     "t": "df.sort_values(['venta', 'region'], ascending=[False, True])",
+     "ok": false,
+     "why": "Prioriza venta, así que las regiones quedan mezcladas."
+    },
+    {
+     "t": "df.sort_values('region').sort_values('venta', ascending=False)",
+     "ok": false,
+     "why": "El segundo orden pasa a ser el criterio principal."
+    }
+   ],
+   "concept": "sort_values admite listas de columnas y de sentidos.",
+   "pitfall": "Encadenar dos ordenamientos.",
+   "sec": 40,
+   "refs": [
+    "pd-dtypes"
+   ],
+   "tags": [
+    "ordenamiento"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  }
+ ],
+ "mixed": [
+  "pandas-001",
+  "pandas-002",
+  "pandas-003",
+  "pandas-004",
+  "pandas-005",
+  "pandas-006",
+  "pandas-007",
+  "pandas-008",
+  "pandas-009",
+  "pandas-010",
+  "pandas-011",
+  "pandas-012",
+  "pandas-013",
+  "pandas-014",
+  "pandas-015",
+  "pandas-016",
+  "pandas-017",
+  "pandas-018",
+  "pandas-019",
+  "pandas-020",
+  "pandas-021",
+  "pandas-022",
+  "pandas-023",
+  "pandas-024",
+  "pandas-025",
+  "pandas-026",
+  "pandas-027",
+  "pandas-028",
+  "pandas-029",
+  "pandas-030",
+  "pandas-031",
+  "pandas-032",
+  "pandas-033",
+  "pandas-034",
+  "pandas-035",
+  "pandas-036",
+  "pandas-037",
+  "pandas-038",
+  "pandas-039",
+  "pandas-040",
+  "pandas-041",
+  "pandas-042",
+  "pandas-043",
+  "pandas-044",
+  "pandas-045",
+  "pandas-046",
+  "pandas-047",
+  "pandas-048",
+  "pandas-049",
+  "pandas-050",
+  "pandas-051",
+  "pandas-052",
+  "pandas-053",
+  "pandas-054",
+  "pandas-055",
+  "pandas-056",
+  "pandas-057",
+  "pandas-058",
+  "pandas-059",
+  "pandas-060",
+  "pandas-061",
+  "pandas-062",
+  "pandas-063",
+  "pandas-064",
+  "pandas-065",
+  "pandas-066",
+  "pandas-067",
+  "pandas-068",
+  "pandas-069",
+  "pandas-070"
+ ]
+}

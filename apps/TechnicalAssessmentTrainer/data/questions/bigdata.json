@@ -1,0 +1,1879 @@
+{
+ "schemaVersion": 1,
+ "area": "bigdata",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "hdfs",
+   "title": "HDFS Architecture",
+   "url": "https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html"
+  },
+  {
+   "id": "mr",
+   "title": "MapReduce Tutorial",
+   "url": "https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html"
+  },
+  {
+   "id": "yarn",
+   "title": "Apache Hadoop YARN",
+   "url": "https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-site/YARN.html"
+  },
+  {
+   "id": "rdd",
+   "title": "Spark RDD Programming Guide",
+   "url": "https://spark.apache.org/docs/latest/rdd-programming-guide.html"
+  },
+  {
+   "id": "tuning",
+   "title": "Spark SQL Performance Tuning",
+   "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html"
+  },
+  {
+   "id": "stream",
+   "title": "Spark Structured Streaming Programming Guide",
+   "url": "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html"
+  },
+  {
+   "id": "delta",
+   "title": "Delta Lake Documentation",
+   "url": "https://docs.delta.io/"
+  },
+  {
+   "id": "nist",
+   "title": "NIST SP 800-145: The NIST Definition of Cloud Computing",
+   "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
+  },
+  {
+   "id": "sstream",
+   "title": "Spark Structured Streaming: APIs on DataFrames and Datasets",
+   "url": "https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html"
+  },
+  {
+   "id": "dbatch",
+   "title": "Delta Lake: Table batch reads and writes",
+   "url": "https://docs.delta.io/latest/delta-batch.html"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "NameNode",
+   "def": "Servicio de HDFS que administra el espacio de nombres y los metadatos de los bloques."
+  },
+  {
+   "term": "Shuffle",
+   "def": "Redistribución de datos entre particiones, normalmente a través de la red y del disco."
+  },
+  {
+   "term": "Transformación",
+   "def": "Operación de Spark que define un nuevo conjunto de datos sin ejecutarlo todavía."
+  },
+  {
+   "term": "Acción",
+   "def": "Operación de Spark que dispara la ejecución y devuelve o escribe un resultado."
+  },
+  {
+   "term": "Watermark",
+   "def": "Umbral de tiempo de evento que limita cuánto se esperan los datos atrasados."
+  },
+  {
+   "term": "Lakehouse",
+   "def": "Arquitectura que agrega tablas transaccionales y gobierno sobre el almacenamiento de un data lake."
+  }
+ ],
+ "questions": [
+  {
+   "id": "bigdata-001",
+   "sub": "HDFS",
+   "comp": "Distinguir los roles de NameNode y DataNode",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué componente de HDFS mantiene el árbol de directorios y la ubicación de los bloques de cada archivo?",
+   "options": [
+    {
+     "t": "NameNode",
+     "ok": true,
+     "why": "Administra el espacio de nombres y el mapeo de bloques a DataNodes."
+    },
+    {
+     "t": "DataNode",
+     "ok": false,
+     "why": "Almacena el contenido de los bloques y atiende lecturas y escrituras, pero no gobierna el espacio de nombres."
+    },
+    {
+     "t": "ResourceManager",
+     "ok": false,
+     "why": "Es el componente de YARN que asigna recursos de cómputo."
+    },
+    {
+     "t": "NodeManager",
+     "ok": false,
+     "why": "Es el agente de YARN en cada nodo; supervisa contenedores."
+    }
+   ],
+   "concept": "HDFS separa metadatos (NameNode) de datos (DataNodes).",
+   "pitfall": "Creer que los datos de los archivos pasan a través del NameNode.",
+   "sec": 45,
+   "refs": [
+    "hdfs"
+   ],
+   "tags": [
+    "hdfs"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-002",
+   "sub": "HDFS",
+   "comp": "Calcular bloques y almacenamiento con replicación",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Un archivo de 1000 MB se guarda en HDFS con bloques de 128 MB. ¿En cuántos bloques lógicos se divide (sin contar réplicas)?",
+   "answer": 8,
+   "tol": 0,
+   "why": "ceil(1000 / 128) = ceil(7,8125) = 8. Son 7 bloques de 128 MB y uno de 104 MB.",
+   "concept": "El último bloque ocupa solo el tamaño real de sus datos.",
+   "pitfall": "Redondear hacia abajo o suponer que el último bloque ocupa 128 MB en disco.",
+   "sec": 100,
+   "refs": [
+    "hdfs"
+   ],
+   "tags": [
+    "hdfs"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "bigdata-003",
+   "sub": "HDFS",
+   "comp": "Estimar almacenamiento físico replicado",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Se cargan 600 GB en HDFS con factor de replicación 3, sin erasure coding ni compresión. ¿Cuántos GB físicos ocupan las réplicas?",
+   "answer": 1800,
+   "tol": 0,
+   "why": "Almacenamiento físico = datos × factor de replicación = 600 × 3 = 1800 GB.",
+   "concept": "La replicación da tolerancia a fallos a cambio de espacio.",
+   "pitfall": "Sumar solo dos copias adicionales y olvidar la original, o contar cuatro copias.",
+   "sec": 100,
+   "refs": [
+    "hdfs"
+   ],
+   "tags": [
+    "hdfs"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "bigdata-004",
+   "sub": "HDFS",
+   "comp": "Reconocer el problema de los archivos pequeños",
+   "level": 2,
+   "type": "single",
+   "stem": "Un proceso genera millones de archivos de pocos KB en HDFS. ¿Cuál es el principal problema?",
+   "options": [
+    {
+     "t": "Cada archivo pequeño ocupa en disco un bloque completo de 128 MB",
+     "ok": false,
+     "why": "Un archivo menor que el bloque solo usa el espacio de sus datos."
+    },
+    {
+     "t": "La memoria del NameNode crece por los metadatos de cada archivo y bloque",
+     "ok": true,
+     "why": "Cada archivo y bloque se representa en los metadatos del NameNode, y además se generan muchas tareas pequeñas."
+    },
+    {
+     "t": "Los DataNodes rechazan archivos menores que el tamaño de bloque",
+     "ok": false,
+     "why": "No existe ese rechazo; se pueden escribir."
+    },
+    {
+     "t": "HDFS deja de replicar los archivos que no llenan un bloque completo",
+     "ok": false,
+     "why": "La replicación se aplica sin importar el tamaño."
+    }
+   ],
+   "concept": "HDFS está pensado para pocos archivos grandes más que para muchos diminutos.",
+   "pitfall": "Confundir tamaño de bloque con espacio mínimo reservado.",
+   "example": "Compactar los registros diarios en archivos Parquet de mayor tamaño.",
+   "sec": 55,
+   "refs": [
+    "hdfs"
+   ],
+   "tags": [
+    "hdfs"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-005",
+   "sub": "MapReduce",
+   "comp": "Ordenar las fases de un trabajo MapReduce",
+   "level": 2,
+   "type": "order",
+   "stem": "Ordena las etapas de un trabajo MapReduce clásico de conteo de palabras.",
+   "items": [
+    "División de la entrada en splits",
+    "Map: emisión de pares (palabra, 1)",
+    "Shuffle y ordenamiento por clave",
+    "Reduce: suma de los valores de cada palabra",
+    "Escritura del resultado en el sistema de archivos"
+   ],
+   "why": "Cada split alimenta una tarea map; sus salidas se agrupan por clave antes de reducirse y escribirse.",
+   "concept": "MapReduce expresa el cómputo como funciones sobre pares clave-valor.",
+   "pitfall": "Creer que reduce recibe los datos sin agrupar.",
+   "sec": 70,
+   "refs": [
+    "mr"
+   ],
+   "tags": [
+    "mapreduce"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-006",
+   "sub": "MapReduce",
+   "comp": "Aplicar correctamente un combiner",
+   "level": 3,
+   "type": "single",
+   "stem": "¿En qué operación es seguro reutilizar el reducer como combiner sin cambiar el resultado?",
+   "options": [
+    {
+     "t": "Calcular la mediana exacta por clave",
+     "ok": false,
+     "why": "La mediana de medianas parciales no es la mediana global."
+    },
+    {
+     "t": "Calcular el promedio por clave emitiendo solo promedios",
+     "ok": false,
+     "why": "El promedio de promedios parciales ignora el número de elementos de cada grupo."
+    },
+    {
+     "t": "Sumar cantidades por clave",
+     "ok": true,
+     "why": "La suma es asociativa y conmutativa: agregar parcialmente no altera el total."
+    },
+    {
+     "t": "Contar valores distintos devolviendo solo el conteo",
+     "ok": false,
+     "why": "Los conteos parciales pueden contar dos veces un mismo valor."
+    }
+   ],
+   "concept": "El combiner es una agregación local opcional que reduce el shuffle; puede ejecutarse cero o varias veces.",
+   "pitfall": "Suponer que el combiner siempre se ejecuta exactamente una vez.",
+   "example": "Para promedios, emitir (suma, conteo) y dividir al final.",
+   "sec": 65,
+   "refs": [
+    "mr"
+   ],
+   "tags": [
+    "mapreduce"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-007",
+   "sub": "YARN",
+   "comp": "Identificar responsabilidades en YARN",
+   "level": 2,
+   "type": "single",
+   "stem": "En YARN, ¿quién negocia contenedores y coordina las tareas de una aplicación específica?",
+   "options": [
+    {
+     "t": "DataNode",
+     "ok": false,
+     "why": "Almacena bloques; no coordina aplicaciones."
+    },
+    {
+     "t": "Secondary NameNode",
+     "ok": false,
+     "why": "Genera puntos de control de metadatos; no coordina aplicaciones."
+    },
+    {
+     "t": "NameNode",
+     "ok": false,
+     "why": "Pertenece a HDFS y gestiona metadatos de archivos."
+    },
+    {
+     "t": "ApplicationMaster",
+     "ok": true,
+     "why": "Hay uno por aplicación; solicita recursos al ResourceManager y coordina su ejecución con los NodeManagers."
+    }
+   ],
+   "concept": "YARN separa la gestión global de recursos de la coordinación de cada aplicación.",
+   "pitfall": "Atribuir al ResourceManager el seguimiento de cada tarea individual.",
+   "sec": 55,
+   "refs": [
+    "yarn"
+   ],
+   "tags": [
+    "yarn"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-008",
+   "sub": "YARN",
+   "comp": "Relacionar componentes de Hadoop con su función",
+   "level": 2,
+   "type": "match",
+   "stem": "Relaciona cada componente de Hadoop con su función principal.",
+   "pairs": [
+    [
+     "HDFS",
+     "Almacenamiento distribuido de archivos"
+    ],
+    [
+     "YARN",
+     "Gestión de recursos y planificación en el clúster"
+    ],
+    [
+     "MapReduce",
+     "Modelo de procesamiento por lotes con claves y valores"
+    ],
+    [
+     "NodeManager",
+     "Agente que ejecuta y vigila contenedores en un nodo"
+    ]
+   ],
+   "why": "Almacenamiento, recursos y modelo de cómputo son capas distintas.",
+   "concept": "Hadoop reúne componentes que pueden usarse con distintos motores.",
+   "pitfall": "Usar \"Hadoop\" y \"MapReduce\" como sinónimos.",
+   "sec": 70,
+   "refs": [
+    "hdfs",
+    "yarn",
+    "mr"
+   ],
+   "tags": [
+    "yarn"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-009",
+   "sub": "Spark",
+   "comp": "Comprender la evaluación perezosa",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué ocurre al ejecutar solo `filtrado = df.filter(df.monto > 100)` en PySpark, siendo `df` un DataFrame ya definido?",
+   "options": [
+    {
+     "t": "Se envían al driver las filas que cumplen la condición",
+     "ok": false,
+     "why": "Traer filas al driver requiere una acción como collect."
+    },
+    {
+     "t": "Se agrega un paso al plan lógico sin procesar todavía las filas",
+     "ok": true,
+     "why": "filter es una transformación; se ejecutará cuando una acción lo requiera."
+    },
+    {
+     "t": "Se escribe en disco un archivo temporal con las filas filtradas",
+     "ok": false,
+     "why": "La transformación no escribe nada."
+    },
+    {
+     "t": "Se leen todas las filas y se guarda el resultado en memoria",
+     "ok": false,
+     "why": "No hay materialización ni caché sin una acción y una petición de persistencia."
+    }
+   ],
+   "concept": "La evaluación perezosa permite optimizar el plan completo antes de ejecutarlo.",
+   "pitfall": "Medir el tiempo de una transformación y creer que mide el procesamiento.",
+   "sec": 45,
+   "refs": [
+    "rdd"
+   ],
+   "tags": [
+    "spark"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-010",
+   "sub": "Spark",
+   "comp": "Distinguir acciones de transformaciones",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Cuáles de las siguientes operaciones sobre un DataFrame de Spark son acciones que disparan ejecución?",
+   "options": [
+    {
+     "t": "select(\"region\")",
+     "ok": false,
+     "why": "Es una transformación de proyección."
+    },
+    {
+     "t": "count()",
+     "ok": true,
+     "why": "Devuelve el número de filas al driver, por lo que ejecuta el plan."
+    },
+    {
+     "t": "filter(\"monto > 0\")",
+     "ok": false,
+     "why": "Es una transformación."
+    },
+    {
+     "t": "withColumn(\"doble\", col(\"monto\") * 2)",
+     "ok": false,
+     "why": "Define una columna nueva sin ejecutar."
+    },
+    {
+     "t": "collect()",
+     "ok": true,
+     "why": "Trae las filas al driver y ejecuta el plan."
+    }
+   ],
+   "concept": "Las acciones producen resultados fuera del plan; las transformaciones lo extienden.",
+   "pitfall": "Pensar que withColumn modifica el DataFrame original.",
+   "sec": 70,
+   "refs": [
+    "rdd"
+   ],
+   "tags": [
+    "spark"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-011",
+   "sub": "Spark",
+   "comp": "Decidir cuándo persistir un resultado",
+   "level": 2,
+   "type": "single",
+   "stem": "Un DataFrame obtenido tras joins costosos se usa en cuatro acciones consecutivas. ¿Qué medida suele evitar recalcularlo?",
+   "options": [
+    {
+     "t": "Llamar a collect() y repetir las operaciones en el driver",
+     "ok": false,
+     "why": "Puede agotar la memoria del driver y pierde el procesamiento distribuido."
+    },
+    {
+     "t": "Persistirlo con persist() o cache() y liberarlo al terminar",
+     "ok": true,
+     "why": "Se materializa en la primera acción y las siguientes pueden reutilizarlo."
+    },
+    {
+     "t": "Convertirlo a una sola partición antes de cada acción",
+     "ok": false,
+     "why": "Elimina paralelismo y no guarda el resultado."
+    },
+    {
+     "t": "Aumentar el número de acciones para calentar el plan lógico",
+     "ok": false,
+     "why": "Más acciones sin persistencia repiten el cómputo."
+    }
+   ],
+   "concept": "Persistir conviene cuando hay reutilización y el recálculo es caro.",
+   "pitfall": "Cachear todo y saturar la memoria de los ejecutores.",
+   "sec": 55,
+   "refs": [
+    "rdd"
+   ],
+   "tags": [
+    "spark"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-012",
+   "sub": "Particiones",
+   "comp": "Elegir entre repartition y coalesce",
+   "level": 2,
+   "type": "single",
+   "stem": "Después de un filtro quedan 200 particiones casi vacías y se quiere reducirlas a 10 evitando un shuffle completo. ¿Qué operación de DataFrame corresponde?",
+   "options": [
+    {
+     "t": "repartition(10)",
+     "ok": false,
+     "why": "Reduce a 10, pero fuerza un shuffle completo."
+    },
+    {
+     "t": "partitionBy(\"fecha\") en el escritor",
+     "ok": false,
+     "why": "Organiza directorios de salida; no fija 10 particiones de procesamiento."
+    },
+    {
+     "t": "orderBy(\"fecha\")",
+     "ok": false,
+     "why": "Ordenar provoca un shuffle y no fija el número a 10."
+    },
+    {
+     "t": "coalesce(10)",
+     "ok": true,
+     "why": "Combina particiones existentes con una dependencia estrecha."
+    }
+   ],
+   "concept": "repartition redistribuye; coalesce principalmente agrupa para reducir.",
+   "pitfall": "Usar coalesce(1) en cargas grandes y dejar todo el trabajo en una tarea.",
+   "sec": 55,
+   "refs": [
+    "tuning",
+    "rdd"
+   ],
+   "tags": [
+    "particiones"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "bigdata-013",
+   "sub": "Particiones",
+   "comp": "Diagnosticar sesgo de datos",
+   "level": 3,
+   "type": "single",
+   "stem": "En un join, 199 tareas terminan en segundos y una tarda 40 minutos. Una clave concentra la mayoría de las filas. ¿Cuál es el diagnóstico más probable?",
+   "options": [
+    {
+     "t": "Evaluación perezosa mal configurada en el driver",
+     "ok": false,
+     "why": "La pereza es el comportamiento normal y no explica una tarea desbalanceada."
+    },
+    {
+     "t": "Factor de replicación de HDFS demasiado alto",
+     "ok": false,
+     "why": "La replicación no concentra una clave en una tarea."
+    },
+    {
+     "t": "Falta de un esquema explícito al leer los archivos",
+     "ok": false,
+     "why": "Afecta la lectura, no la distribución de una clave en el join."
+    },
+    {
+     "t": "Sesgo de datos (data skew) en la clave del join",
+     "ok": true,
+     "why": "Las filas de la clave dominante caen en la misma partición."
+    }
+   ],
+   "concept": "El sesgo desbalancea las particiones; puede tratarse con salting, broadcast del lado pequeño o la gestión adaptativa.",
+   "pitfall": "Agregar ejecutores sin cambiar la distribución de la clave.",
+   "sec": 65,
+   "refs": [
+    "tuning"
+   ],
+   "tags": [
+    "particiones"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-014",
+   "sub": "Joins",
+   "comp": "Aprovechar un broadcast join",
+   "level": 3,
+   "type": "single",
+   "stem": "Se une una tabla de hechos de 2 TB con un catálogo de 5 MB. ¿Qué estrategia suele minimizar el movimiento de datos?",
+   "options": [
+    {
+     "t": "Sort-merge join forzado entre ambas tablas",
+     "ok": false,
+     "why": "Exige particionar y ordenar los dos lados, incluida la tabla grande."
+    },
+    {
+     "t": "Broadcast de la tabla de hechos completa",
+     "ok": false,
+     "why": "No cabe razonablemente en memoria y multiplicaría su transferencia."
+    },
+    {
+     "t": "Producto cartesiano seguido de un filtro",
+     "ok": false,
+     "why": "Genera una enorme cantidad de combinaciones innecesarias."
+    },
+    {
+     "t": "Broadcast del catálogo a los ejecutores",
+     "ok": true,
+     "why": "Evita redistribuir la tabla grande por la clave."
+    }
+   ],
+   "concept": "El broadcast join replica el lado pequeño para unir localmente.",
+   "pitfall": "Forzar broadcast de tablas que no caben en memoria.",
+   "sec": 65,
+   "refs": [
+    "tuning"
+   ],
+   "tags": [
+    "joins"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-015",
+   "sub": "Spark",
+   "comp": "Reconocer qué operaciones provocan shuffle",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Cuál de estas operaciones requiere normalmente redistribuir datos entre particiones?",
+   "options": [
+    {
+     "t": "df.filter(\"monto > 0\")",
+     "ok": false,
+     "why": "Cada partición filtra sus propias filas."
+    },
+    {
+     "t": "df.groupBy(\"region\").sum(\"monto\")",
+     "ok": true,
+     "why": "Las filas de una misma región deben reunirse para la agregación final."
+    },
+    {
+     "t": "df.withColumn(\"iva\", df.monto * 0.19)",
+     "ok": false,
+     "why": "El cálculo se hace fila a fila sin mover datos."
+    },
+    {
+     "t": "df.select(\"region\", \"monto\")",
+     "ok": false,
+     "why": "La proyección es local a cada partición."
+    }
+   ],
+   "concept": "El shuffle separa etapas y suele ser costoso en red y disco.",
+   "pitfall": "Optimizar filtros mientras el costo real está en el shuffle.",
+   "sec": 65,
+   "refs": [
+    "rdd",
+    "tuning"
+   ],
+   "tags": [
+    "spark"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-016",
+   "sub": "Formatos",
+   "comp": "Justificar el uso de formatos columnares",
+   "level": 2,
+   "type": "single",
+   "stem": "Una consulta analítica lee 3 de 120 columnas de una tabla grande. ¿Por qué Parquet suele ser más eficiente que CSV?",
+   "options": [
+    {
+     "t": "Guarda los datos como texto plano fácil de editar línea por línea",
+     "ok": false,
+     "why": "Parquet es binario; esa descripción se acerca a CSV."
+    },
+    {
+     "t": "Permite leer solo las columnas necesarias y usar estadísticas para omitir datos",
+     "ok": true,
+     "why": "El almacenamiento columnar habilita poda de columnas y filtrado según metadatos."
+    },
+    {
+     "t": "Elimina la necesidad de particionar o distribuir el procesamiento",
+     "ok": false,
+     "why": "El formato no reemplaza la distribución del cómputo."
+    },
+    {
+     "t": "Carga siempre la tabla completa en la memoria del clúster antes de aplicar los filtros",
+     "ok": false,
+     "why": "Eso sería una desventaja y no es su funcionamiento."
+    }
+   ],
+   "concept": "Los formatos columnares favorecen lecturas selectivas y compresión.",
+   "pitfall": "Suponer que un formato columnar es ideal para actualizar filas individuales.",
+   "sec": 55,
+   "refs": [
+    "tuning"
+   ],
+   "tags": [
+    "formatos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-017",
+   "sub": "Streaming",
+   "comp": "Manejar datos atrasados con watermark",
+   "level": 3,
+   "type": "single",
+   "stem": "En un agregado por ventanas de tiempo de evento, ¿para qué sirve definir un watermark en Structured Streaming?",
+   "options": [
+    {
+     "t": "Reemplazar la hora del evento por la hora de llegada al clúster",
+     "ok": false,
+     "why": "El watermark se calcula sobre el tiempo de evento declarado."
+    },
+    {
+     "t": "Cifrar los eventos mientras permanecen en el estado de la consulta",
+     "ok": false,
+     "why": "No es un mecanismo de seguridad."
+    },
+    {
+     "t": "Garantizar que todo evento atrasado, sin límite, se incorpore al agregado",
+     "ok": false,
+     "why": "Sin límite de espera el estado crecería; los datos muy atrasados pueden descartarse."
+    },
+    {
+     "t": "Acotar cuánto se esperan datos atrasados y permitir limpiar estado antiguo",
+     "ok": true,
+     "why": "El motor usa el umbral para decidir cuándo el estado de una ventana puede descartarse."
+    }
+   ],
+   "concept": "Tiempo de evento y tiempo de procesamiento son distintos; el watermark gestiona el retraso.",
+   "pitfall": "Creer que todo dato posterior al umbral se descarta con certeza absoluta.",
+   "sec": 65,
+   "refs": [
+    "sstream"
+   ],
+   "tags": [
+    "streaming"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-018",
+   "sub": "Streaming",
+   "comp": "Entender checkpoint y recuperación",
+   "level": 3,
+   "type": "single",
+   "stem": "Una consulta de Structured Streaming se reinicia tras una caída. ¿Qué elemento permite retomar offsets y estado?",
+   "options": [
+    {
+     "t": "La caché en memoria creada con cache() antes de la caída",
+     "ok": false,
+     "why": "La memoria de los ejecutores no sobrevive de forma fiable a una caída."
+    },
+    {
+     "t": "El nombre de la aplicación configurado en la sesión",
+     "ok": false,
+     "why": "El nombre no contiene offsets ni estado."
+    },
+    {
+     "t": "El número de particiones usado en la escritura",
+     "ok": false,
+     "why": "No registra qué se procesó."
+    },
+    {
+     "t": "Un directorio de checkpoint persistente asociado a la consulta",
+     "ok": true,
+     "why": "Guarda el progreso y el estado necesarios para recuperarse."
+    }
+   ],
+   "concept": "La tolerancia a fallos depende de checkpoint, fuente reproducible y destino idempotente o transaccional.",
+   "pitfall": "Reutilizar el mismo checkpoint para consultas distintas.",
+   "sec": 65,
+   "refs": [
+    "sstream"
+   ],
+   "tags": [
+    "streaming"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-019",
+   "sub": "Streaming",
+   "comp": "Delimitar las garantías exactly-once",
+   "level": 3,
+   "type": "tf",
+   "stem": "Activar un checkpoint basta para garantizar escritura exactamente una vez en cualquier destino externo, aunque se use foreachBatch con inserciones simples.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "Es falso: foreachBatch puede reejecutar un lote tras una falla; la escritura debe ser idempotente o transaccional, por ejemplo usando el identificador de lote."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Es falso: foreachBatch puede reejecutar un lote tras una falla; la escritura debe ser idempotente o transaccional, por ejemplo usando el identificador de lote."
+    }
+   ],
+   "concept": "La garantía extremo a extremo involucra fuente, motor y destino.",
+   "pitfall": "Atribuir al checkpoint una garantía que el destino no ofrece.",
+   "sec": 50,
+   "refs": [
+    "sstream"
+   ],
+   "tags": [
+    "streaming"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-020",
+   "sub": "Arquitecturas",
+   "comp": "Comparar data lake y data warehouse",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué caracteriza principalmente a un data warehouse frente a un data lake sin capa adicional de tablas?",
+   "options": [
+    {
+     "t": "Registro transaccional de operaciones diarias, optimizado para actualizar fila por fila",
+     "ok": false,
+     "why": "Eso corresponde a un sistema transaccional (OLTP)."
+    },
+    {
+     "t": "Archivos de cualquier tipo guardados en bruto, con esquema aplicado al leer",
+     "ok": false,
+     "why": "Eso describe el enfoque habitual de un data lake."
+    },
+    {
+     "t": "Caché temporal en memoria que se borra al cerrar la sesión",
+     "ok": false,
+     "why": "Un warehouse conserva datos históricos de forma persistente."
+    },
+    {
+     "t": "Datos estructurados y modelados para consultas analíticas, con esquema aplicado al cargar",
+     "ok": true,
+     "why": "Prioriza consistencia y consumo analítico mediante esquema al escribir."
+    }
+   ],
+   "concept": "Lake: flexibilidad con datos diversos; warehouse: modelo y consulta analítica gobernados.",
+   "pitfall": "Creer que un lake no necesita catálogo ni calidad.",
+   "sec": 45,
+   "refs": [
+    "delta"
+   ],
+   "tags": [
+    "arquitecturas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "bigdata-021",
+   "sub": "Arquitecturas",
+   "comp": "Explicar el aporte de un lakehouse",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué agrega un formato de tabla como Delta Lake a archivos Parquet en almacenamiento de objetos?",
+   "options": [
+    {
+     "t": "Anonimización automática de los datos personales almacenados",
+     "ok": false,
+     "why": "No anonimiza por sí mismo."
+    },
+    {
+     "t": "Un reemplazo del motor de cómputo para ejecutar las consultas",
+     "ok": false,
+     "why": "Es una capa de almacenamiento; se necesita un motor como Spark."
+    },
+    {
+     "t": "Transacciones ACID y un registro de cambios sobre las tablas",
+     "ok": true,
+     "why": "El log transaccional permite escrituras consistentes, control de esquema y versiones."
+    },
+    {
+     "t": "Corrección automática de valores erróneos en las fuentes",
+     "ok": false,
+     "why": "Puede aplicar restricciones, pero no corrige la fuente."
+    }
+   ],
+   "concept": "El lakehouse combina almacenamiento abierto y económico con capacidades de tabla administrada.",
+   "pitfall": "Pensar que adoptar un formato resuelve el gobierno de datos.",
+   "sec": 55,
+   "refs": [
+    "delta"
+   ],
+   "tags": [
+    "arquitecturas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-022",
+   "sub": "Nube",
+   "comp": "Clasificar modelos de servicio en la nube",
+   "level": 1,
+   "type": "match",
+   "stem": "Relaciona cada modelo de nube con lo que principalmente entrega al consumidor.",
+   "pairs": [
+    [
+     "IaaS",
+     "Cómputo, almacenamiento y redes sobre los que instala sus sistemas"
+    ],
+    [
+     "PaaS",
+     "Plataforma para desplegar aplicaciones sin administrar el sistema operativo"
+    ],
+    [
+     "SaaS",
+     "Aplicación terminada que se usa como servicio"
+    ]
+   ],
+   "why": "La diferencia está en cuánto de la pila administra el proveedor.",
+   "concept": "NIST SP 800-145 describe tres modelos de servicio: IaaS, PaaS y SaaS.",
+   "pitfall": "Creer que en la nube toda la responsabilidad de seguridad pasa al proveedor.",
+   "sec": 60,
+   "refs": [
+    "nist"
+   ],
+   "tags": [
+    "nube"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "bigdata-023",
+   "sub": "Nube",
+   "comp": "Reconocer la separación de cómputo y almacenamiento",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál es una ventaja de separar almacenamiento de objetos y clústeres de cómputo en la nube?",
+   "options": [
+    {
+     "t": "Eliminar por completo la latencia de red entre datos y cómputo",
+     "ok": false,
+     "why": "La separación suele introducir acceso por red."
+    },
+    {
+     "t": "Escalar o apagar el cómputo sin perder los datos almacenados",
+     "ok": true,
+     "why": "Cada recurso se dimensiona y paga según su propio uso."
+    },
+    {
+     "t": "Evitar la necesidad de controlar permisos sobre los datos",
+     "ok": false,
+     "why": "El control de acceso sigue siendo indispensable."
+    },
+    {
+     "t": "Obtener transacciones entre tablas sin ningún formato ni motor",
+     "ok": false,
+     "why": "El almacenamiento de objetos no entrega eso por sí solo."
+    }
+   ],
+   "concept": "La elasticidad permite ajustar recursos según demanda.",
+   "pitfall": "Dejar clústeres encendidos y asumir que la nube siempre es más barata.",
+   "sec": 55,
+   "refs": [
+    "nist"
+   ],
+   "tags": [
+    "nube"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "bigdata-024",
+   "sub": "Spark",
+   "comp": "Interpretar un fallo de memoria en el driver",
+   "level": 4,
+   "type": "single",
+   "stem": "Un trabajo falla por falta de memoria en el driver justo al ejecutar `filas = df.collect()` sobre cientos de millones de filas, cuando solo se necesita guardar el resultado. ¿Qué corrección es adecuada?",
+   "options": [
+    {
+     "t": "Escribir el DataFrame desde los ejecutores con df.write hacia el destino",
+     "ok": true,
+     "why": "La salida se produce distribuida sin concentrar filas en el driver."
+    },
+    {
+     "t": "Cachear el DataFrame y volver a llamar a collect",
+     "ok": false,
+     "why": "La caché no reduce lo que debe caber en el driver."
+    },
+    {
+     "t": "Reemplazar collect por toPandas sobre el mismo DataFrame",
+     "ok": false,
+     "why": "toPandas también reúne los datos en el driver."
+    },
+    {
+     "t": "Aplicar repartition(1) antes de collect para ordenar la llegada",
+     "ok": false,
+     "why": "Concentra aún más el trabajo y collect sigue trayendo todo."
+    }
+   ],
+   "concept": "El driver coordina; los volúmenes grandes deben permanecer distribuidos.",
+   "pitfall": "Subir la memoria del driver como única respuesta.",
+   "sec": 75,
+   "refs": [
+    "rdd"
+   ],
+   "tags": [
+    "spark"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-025",
+   "sub": "HDFS",
+   "comp": "Conocer la ubicación de réplicas por rack",
+   "level": 3,
+   "type": "single",
+   "stem": "Con factor de replicación 3 y rack awareness, ¿cómo ubica HDFS por defecto las réplicas de un bloque escrito desde un DataNode?",
+   "options": [
+    {
+     "t": "Dos en discos del nodo escritor y la tercera en cualquier otro nodo del clúster",
+     "ok": false,
+     "why": "No se colocan dos réplicas en el mismo nodo."
+    },
+    {
+     "t": "Una en el nodo escritor y dos en nodos distintos de un rack remoto",
+     "ok": true,
+     "why": "Equilibra tolerancia a la caída de un rack con menor tráfico entre racks."
+    },
+    {
+     "t": "Las tres en nodos distintos del mismo rack del escritor, para no cruzar la red",
+     "ok": false,
+     "why": "La pérdida del rack dejaría el bloque sin copias."
+    },
+    {
+     "t": "Una en cada uno de tres racks distintos, escogidos siempre al azar por bloque",
+     "ok": false,
+     "why": "No es la política por defecto y aumentaría el tráfico entre racks."
+    }
+   ],
+   "concept": "La política considera la topología de racks.",
+   "pitfall": "Creer que replicar basta sin considerar dónde quedan las copias.",
+   "sec": 65,
+   "refs": [
+    "hdfs"
+   ],
+   "tags": [
+    "hdfs"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "bigdata-026",
+   "sub": "HDFS",
+   "comp": "Interpretar el modo seguro del NameNode",
+   "level": 3,
+   "type": "single",
+   "stem": "Recién iniciado, un NameNode está en safemode. ¿Qué está ocurriendo?",
+   "options": [
+    {
+     "t": "Perdió los metadatos y reconstruye los archivos a partir de sus nombres",
+     "ok": false,
+     "why": "Los metadatos se cargan desde FsImage y EditLog."
+    },
+    {
+     "t": "Está cifrando los bloques antiguos antes de permitir que los clientes los lean",
+     "ok": false,
+     "why": "Safemode no es un proceso de cifrado."
+    },
+    {
+     "t": "Rechaza todos los DataNodes hasta que un administrador apruebe cada uno",
+     "ok": false,
+     "why": "Precisamente espera sus reportes."
+    },
+    {
+     "t": "Espera que los DataNodes reporten suficientes bloques y mientras tanto no replica",
+     "ok": true,
+     "why": "Sale cuando un porcentaje configurado de bloques alcanzó su mínimo de réplicas."
+    }
+   ],
+   "concept": "Safemode es un estado de arranque en que no se replican bloques.",
+   "pitfall": "Tratarlo como una falla sin esperar los reportes.",
+   "sec": 65,
+   "refs": [
+    "hdfs"
+   ],
+   "tags": [
+    "hdfs"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "bigdata-027",
+   "sub": "HDFS",
+   "comp": "Relacionar mecanismos de HDFS",
+   "level": 3,
+   "type": "match",
+   "stem": "Relaciona cada mecanismo de HDFS con su propósito.",
+   "pairs": [
+    [
+     "EditLog",
+     "Registrar cada cambio de metadatos"
+    ],
+    [
+     "FsImage",
+     "Persistir una imagen del espacio de nombres"
+    ],
+    [
+     "Heartbeat",
+     "Indicar que un DataNode sigue activo"
+    ],
+    [
+     "Checksum",
+     "Detectar bloques corruptos al leer"
+    ]
+   ],
+   "why": "Los checkpoints incorporan el EditLog a la FsImage.",
+   "concept": "Cada mecanismo cubre metadatos, disponibilidad o integridad.",
+   "pitfall": "Confundir FsImage con una copia del contenido de los archivos.",
+   "sec": 80,
+   "refs": [
+    "hdfs"
+   ],
+   "tags": [
+    "hdfs"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "bigdata-028",
+   "sub": "MapReduce",
+   "comp": "Reconocer trabajos sin fase reduce",
+   "level": 2,
+   "type": "tf",
+   "stem": "Un trabajo MapReduce puede configurarse con cero reducers, y entonces la salida de los map se escribe directamente sin ordenarse por clave.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": true,
+     "why": "Es verdadero: con cero reducers no hay shuffle ni ordenamiento para reducir."
+    },
+    {
+     "t": "Falso",
+     "ok": false,
+     "why": "Es verdadero: con cero reducers no hay shuffle ni ordenamiento para reducir."
+    }
+   ],
+   "concept": "Los trabajos de solo map sirven para filtrar o transformar registro a registro.",
+   "pitfall": "Agregar un reducer identidad que solo añade costo.",
+   "sec": 40,
+   "refs": [
+    "mr"
+   ],
+   "tags": [
+    "mapreduce"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "bigdata-029",
+   "sub": "MapReduce",
+   "comp": "Entender el rol del partitioner",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué decide el Partitioner en un trabajo MapReduce?",
+   "options": [
+    {
+     "t": "En cuántos InputSplits se divide cada archivo de entrada antes de la fase map",
+     "ok": false,
+     "why": "Eso depende del InputFormat."
+    },
+    {
+     "t": "Qué nodo del clúster conserva la réplica principal de cada bloque de salida",
+     "ok": false,
+     "why": "La ubicación de bloques es asunto de HDFS."
+    },
+    {
+     "t": "Cuántas veces se reintenta una tarea map que falló durante la ejecución",
+     "ok": false,
+     "why": "Los reintentos se configuran aparte."
+    },
+    {
+     "t": "Qué reducer recibe cada clave intermedia emitida por las tareas map",
+     "ok": true,
+     "why": "El número de particiones coincide con el de reducers; por defecto se usa un hash."
+    }
+   ],
+   "concept": "Una clave siempre va a la misma partición dentro del trabajo.",
+   "pitfall": "Esperar equilibrio cuando una clave domina.",
+   "sec": 65,
+   "refs": [
+    "mr"
+   ],
+   "tags": [
+    "mapreduce"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "bigdata-030",
+   "sub": "Spark",
+   "comp": "Preferir reducción en el origen",
+   "level": 2,
+   "type": "single",
+   "stem": "En un RDD de pares (comuna, monto) se necesita el total por comuna. ¿Qué operación suele ser más eficiente?",
+   "options": [
+    {
+     "t": "reduceByKey con una suma, que combina los montos antes de moverlos",
+     "ok": true,
+     "why": "Combina valores en cada partición antes del shuffle."
+    },
+    {
+     "t": "sortByKey seguido de un recorrido secuencial de las filas en el driver",
+     "ok": false,
+     "why": "Agrega un ordenamiento y centraliza el cálculo."
+    },
+    {
+     "t": "groupByKey y luego sumar cada iterable de montos en un map posterior",
+     "ok": false,
+     "why": "Traslada todos los valores antes de sumar."
+    },
+    {
+     "t": "collect y acumular los montos en un diccionario dentro del driver",
+     "ok": false,
+     "why": "Concentra todo en un proceso."
+    }
+   ],
+   "concept": "La agregación del lado map reduce los datos transferidos.",
+   "pitfall": "Usar groupByKey para agregar.",
+   "sec": 55,
+   "refs": [
+    "rdd"
+   ],
+   "tags": [
+    "spark"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "bigdata-031",
+   "sub": "Spark",
+   "comp": "Evitar variables capturadas en closures",
+   "level": 3,
+   "type": "single",
+   "stem": "En modo clúster se ejecuta este código, siendo `sc` un SparkContext. ¿Por qué el total impreso no refleja la suma?",
+   "code": {
+    "lang": "python",
+    "text": "total = 0\ndef sumar(x):\n    global total\n    total += x\n\nsc.parallelize([1, 2, 3]).foreach(sumar)\nprint(total)"
+   },
+   "options": [
+    {
+     "t": "print en el driver se ejecuta antes de que el RDD exista en la sesión",
+     "ok": false,
+     "why": "foreach termina antes de continuar."
+    },
+    {
+     "t": "foreach es una transformación perezosa y por eso nunca llega a ejecutarse",
+     "ok": false,
+     "why": "foreach es una acción."
+    },
+    {
+     "t": "parallelize descarta los elementos al repartirlos entre las particiones",
+     "ok": false,
+     "why": "No descarta elementos."
+    },
+    {
+     "t": "Cada ejecutor modifica su propia copia de la variable total",
+     "ok": true,
+     "why": "El closure se serializa; el valor del driver no se actualiza."
+    }
+   ],
+   "concept": "Para agregados se usan acciones como sum o reduce, o acumuladores.",
+   "pitfall": "Confiar en que el modo local reproduce el comportamiento del clúster.",
+   "sec": 65,
+   "refs": [
+    "rdd"
+   ],
+   "tags": [
+    "spark"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "bigdata-032",
+   "sub": "Spark",
+   "comp": "Conocer las garantías de los acumuladores",
+   "level": 4,
+   "type": "single",
+   "stem": "Un acumulador se incrementa dentro de un map y el valor final resulta mayor que el número de filas. ¿Cuál es la explicación plausible?",
+   "options": [
+    {
+     "t": "Los acumuladores redondean hacia arriba cada suma parcial de los ejecutores",
+     "ok": false,
+     "why": "No hay redondeo así."
+    },
+    {
+     "t": "El driver suma además una vez el valor inicial por cada partición del RDD",
+     "ok": false,
+     "why": "Con valor inicial cero no explica el comportamiento ni es el mecanismo."
+    },
+    {
+     "t": "Hubo tareas o etapas que se recalcularon y volvieron a sumar las mismas filas",
+     "ok": true,
+     "why": "En transformaciones, una actualización puede aplicarse más de una vez."
+    },
+    {
+     "t": "La evaluación perezosa duplica siempre las filas antes de aplicar el map",
+     "ok": false,
+     "why": "La pereza no duplica filas."
+    }
+   ],
+   "concept": "Solo en acciones Spark garantiza que la actualización de cada tarea se aplique una vez.",
+   "pitfall": "Usar acumuladores de transformaciones como cifra de negocio.",
+   "sec": 75,
+   "refs": [
+    "rdd"
+   ],
+   "tags": [
+    "spark"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "bigdata-033",
+   "sub": "Spark",
+   "comp": "Usar variables broadcast",
+   "level": 2,
+   "type": "single",
+   "stem": "Una función aplicada en varias etapas consulta un diccionario de códigos de solo lectura. ¿Qué conviene?",
+   "options": [
+    {
+     "t": "Distribuirlo con sc.broadcast y leerlo en las tareas con .value",
+     "ok": true,
+     "why": "Queda cacheado en cada máquina en lugar de viajar con cada tarea."
+    },
+    {
+     "t": "Modificarlo en los ejecutores para que se sincronice con el driver",
+     "ok": false,
+     "why": "No hay sincronización de cambios."
+    },
+    {
+     "t": "Convertirlo en un acumulador para que todas las tareas puedan leerlo",
+     "ok": false,
+     "why": "Las tareas no leen el valor de un acumulador."
+    },
+    {
+     "t": "Escribirlo en HDFS y volver a abrir el archivo por cada fila procesada",
+     "ok": false,
+     "why": "Multiplica la lectura."
+    }
+   ],
+   "concept": "Broadcast es para datos compartidos de solo lectura.",
+   "pitfall": "Cambiar el objeto después de difundirlo.",
+   "sec": 55,
+   "refs": [
+    "rdd"
+   ],
+   "tags": [
+    "spark"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "bigdata-034",
+   "sub": "Spark",
+   "comp": "Estimar particiones al leer desde HDFS",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Se lee con `sc.textFile`, sin pedir un mínimo, un único archivo sin comprimir de 1024 MB en HDFS con bloques de 128 MB. ¿Cuántas particiones se esperan?",
+   "answer": 8,
+   "tol": 0,
+   "why": "Por defecto hay una partición por bloque: 1024 / 128 = 8.",
+   "concept": "El número de particiones fija el paralelismo inicial.",
+   "pitfall": "Suponer que un archivo equivale a una partición.",
+   "sec": 100,
+   "refs": [
+    "rdd"
+   ],
+   "tags": [
+    "spark"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "bigdata-035",
+   "sub": "Ejecución adaptativa",
+   "comp": "Reconocer funciones de AQE",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué puede hacer Adaptive Query Execution de Spark SQL usando estadísticas obtenidas durante la ejecución?",
+   "options": [
+    {
+     "t": "Fusionar particiones pequeñas contiguas que quedaron después de un shuffle",
+     "ok": true,
+     "why": "Ajusta el plan según tamaños reales; también trata sesgo y cambia estrategias de join."
+    },
+    {
+     "t": "Reescribir las consultas SQL del usuario para devolver menos columnas",
+     "ok": false,
+     "why": "No cambia el resultado pedido."
+    },
+    {
+     "t": "Corregir en la fuente los valores inválidos que detecta mientras ejecuta",
+     "ok": false,
+     "why": "AQE optimiza planes, no datos."
+    },
+    {
+     "t": "Agregar nuevos nodos físicos al clúster cuando una etapa va muy lenta",
+     "ok": false,
+     "why": "La escala de recursos es otro mecanismo."
+    }
+   ],
+   "concept": "AQE reoptimiza en tiempo de ejecución y está activado por defecto en versiones actuales.",
+   "pitfall": "Fijar muchos parámetros manuales sin revisar lo que ya adapta.",
+   "sec": 65,
+   "refs": [
+    "tuning"
+   ],
+   "tags": [
+    "ejecución adaptativa"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "bigdata-036",
+   "sub": "Joins",
+   "comp": "Conocer el umbral de broadcast automático",
+   "level": 3,
+   "type": "numeric",
+   "stem": "¿Cuál es, en MB, el valor por defecto de `spark.sql.autoBroadcastJoinThreshold`?",
+   "answer": 10,
+   "tol": 0,
+   "why": "El valor por defecto es 10485760 bytes, es decir, 10 MB; -1 lo desactiva.",
+   "concept": "Bajo ese tamaño estimado Spark puede difundir una tabla.",
+   "pitfall": "Creer que el umbral mide filas.",
+   "sec": 110,
+   "refs": [
+    "tuning"
+   ],
+   "tags": [
+    "joins"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "bigdata-037",
+   "sub": "Streaming",
+   "comp": "Elegir el modo de salida",
+   "level": 3,
+   "type": "single",
+   "stem": "Una consulta cuenta eventos por dispositivo sin watermark y el destino debe recibir solo las filas que cambiaron en cada disparo. ¿Qué modo de salida corresponde?",
+   "options": [
+    {
+     "t": "append",
+     "ok": false,
+     "why": "No admite agregaciones sin watermark, pues los conteos aún cambian."
+    },
+    {
+     "t": "overwrite",
+     "ok": false,
+     "why": "No es un modo de salida de Structured Streaming."
+    },
+    {
+     "t": "complete",
+     "ok": false,
+     "why": "Reescribe la tabla de resultados completa en cada disparo."
+    },
+    {
+     "t": "update",
+     "ok": true,
+     "why": "Emite las filas del resultado actualizadas desde el último disparo."
+    }
+   ],
+   "concept": "Los modos son append, update y complete.",
+   "pitfall": "Usar append con agregaciones sin watermark.",
+   "sec": 65,
+   "refs": [
+    "sstream"
+   ],
+   "tags": [
+    "streaming"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "bigdata-038",
+   "sub": "Streaming",
+   "comp": "Distinguir tipos de ventana",
+   "level": 2,
+   "type": "single",
+   "stem": "Se quiere calcular cada 5 minutos el total de los últimos 10 minutos de eventos. ¿Qué ventana se usa?",
+   "options": [
+    {
+     "t": "Fija (tumbling) de 10 minutos, que no se solapa con la siguiente",
+     "ok": false,
+     "why": "Entregaría un resultado por cada 10 minutos sin solape."
+    },
+    {
+     "t": "De sesión con una brecha de inactividad de 5 minutos",
+     "ok": false,
+     "why": "Su tamaño depende de la actividad."
+    },
+    {
+     "t": "Deslizante de 10 minutos de ancho que avanza en pasos de 5 minutos",
+     "ok": true,
+     "why": "Las ventanas se solapan y un evento puede contar en dos."
+    },
+    {
+     "t": "Fija (tumbling) de 5 minutos, sin sumar la anterior",
+     "ok": false,
+     "why": "Cubriría solo 5 minutos."
+    }
+   ],
+   "concept": "Tumbling no se solapa, sliding sí y session depende de la inactividad.",
+   "pitfall": "Confundir frecuencia de emisión con ancho de ventana.",
+   "sec": 55,
+   "refs": [
+    "sstream"
+   ],
+   "tags": [
+    "streaming"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "bigdata-039",
+   "sub": "Streaming",
+   "comp": "Deduplicar con estado acotado",
+   "level": 4,
+   "type": "single",
+   "stem": "Una fuente reenvía eventos con el mismo `guid`, pero a veces con una marca de tiempo algo distinta. ¿Qué operación detecta esos duplicados manteniendo el estado acotado?",
+   "options": [
+    {
+     "t": "distinct() sobre todas las columnas, incluida la marca de tiempo",
+     "ok": false,
+     "why": "No reconoce copias que difieren en la hora."
+    },
+    {
+     "t": "withWatermark y dropDuplicates([\"guid\", \"eventTime\"])",
+     "ok": false,
+     "why": "Copias con distinta hora no coinciden."
+    },
+    {
+     "t": "withWatermark y dropDuplicatesWithinWatermark([\"guid\"])",
+     "ok": true,
+     "why": "La clave es el guid y el estado se limita por el retraso declarado."
+    },
+    {
+     "t": "dropDuplicates([\"guid\"]) sin watermark, para recordar todo lo visto",
+     "ok": false,
+     "why": "El estado crece sin límite."
+    }
+   ],
+   "concept": "El retraso del watermark debe superar la diferencia máxima entre copias.",
+   "pitfall": "Incluir en la clave un campo que varía entre reenvíos.",
+   "sec": 75,
+   "refs": [
+    "sstream"
+   ],
+   "tags": [
+    "streaming"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "bigdata-040",
+   "sub": "Streaming",
+   "comp": "Procesar lo disponible y terminar",
+   "level": 3,
+   "type": "single",
+   "stem": "Se quiere ejecutar cada noche una consulta de streaming que procese todo lo pendiente y luego se detenga. ¿Qué trigger corresponde?",
+   "options": [
+    {
+     "t": "processingTime=\"0 seconds\" con salida en modo complete",
+     "ok": false,
+     "why": "Sigue ejecutando indefinidamente."
+    },
+    {
+     "t": "processingTime=\"24 hours\", dejando la consulta siempre encendida",
+     "ok": false,
+     "why": "No se detiene al terminar."
+    },
+    {
+     "t": "availableNow=True",
+     "ok": true,
+     "why": "Procesa los datos disponibles en uno o más lotes y se detiene."
+    },
+    {
+     "t": "Sin trigger definido, para que apenas termine un lote finalice",
+     "ok": false,
+     "why": "Por defecto sigue buscando datos."
+    }
+   ],
+   "concept": "Un mismo código incremental puede operar por tandas.",
+   "pitfall": "Mantener un clúster encendido para una carga diaria.",
+   "sec": 65,
+   "refs": [
+    "sstream"
+   ],
+   "tags": [
+    "streaming"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-041",
+   "sub": "Lakehouse",
+   "comp": "Consultar versiones anteriores",
+   "level": 2,
+   "type": "single",
+   "stem": "Una carga errónea sobrescribió una tabla Delta ayer. ¿Qué capacidad permite consultar su estado previo, si los archivos aún se conservan?",
+   "options": [
+    {
+     "t": "La caché de Spark de la sesión que ejecutó la carga del día anterior",
+     "ok": false,
+     "why": "La caché no es historial persistente."
+    },
+    {
+     "t": "Time travel, leyendo la tabla por número de versión o por marca de tiempo",
+     "ok": true,
+     "why": "Se puede leer con VERSION AS OF o TIMESTAMP AS OF."
+    },
+    {
+     "t": "El checkpoint de la consulta que leyó la tabla por última vez",
+     "ok": false,
+     "why": "Guarda progreso, no versiones de la tabla."
+    },
+    {
+     "t": "La poda de particiones aplicada sobre la columna de fecha",
+     "ok": false,
+     "why": "Solo reduce lo que se lee."
+    }
+   ],
+   "concept": "El historial depende de conservar el log y los archivos.",
+   "pitfall": "Considerarlo un respaldo permanente.",
+   "sec": 55,
+   "refs": [
+    "dbatch"
+   ],
+   "tags": [
+    "lakehouse"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "bigdata-042",
+   "sub": "Lakehouse",
+   "comp": "Prever el efecto de VACUUM",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué consecuencia tiene ejecutar VACUUM en una tabla Delta?",
+   "options": [
+    {
+     "t": "Actualiza el esquema para que admita las columnas nuevas de las fuentes",
+     "ok": false,
+     "why": "Eso es evolución de esquema."
+    },
+    {
+     "t": "Comprime el log de transacciones y conserva intactas todas las versiones",
+     "ok": false,
+     "why": "VACUUM no borra el log y sí quita archivos de datos antiguos."
+    },
+    {
+     "t": "Elimina las filas duplicadas que existan en la versión actual de la tabla",
+     "ok": false,
+     "why": "No deduplica."
+    },
+    {
+     "t": "Borra archivos antiguos y con ello limita el time travel",
+     "ok": true,
+     "why": "Las versiones que dependían de esos archivos dejan de poder leerse."
+    }
+   ],
+   "concept": "La retención equilibra costo de almacenamiento e historial.",
+   "pitfall": "Reducir la retención sin considerar auditoría ni recuperación.",
+   "sec": 65,
+   "refs": [
+    "dbatch"
+   ],
+   "tags": [
+    "lakehouse"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "bigdata-043",
+   "sub": "Lakehouse",
+   "comp": "Aplicar control de esquema",
+   "level": 3,
+   "type": "single",
+   "stem": "Se intenta agregar a una tabla Delta un DataFrame con una columna que la tabla no tiene, sin habilitar evolución de esquema. ¿Qué ocurre?",
+   "options": [
+    {
+     "t": "La escritura falla con una excepción y la tabla conserva su esquema",
+     "ok": true,
+     "why": "El control de esquema rechaza columnas desconocidas."
+    },
+    {
+     "t": "La tabla completa se recrea usando el esquema del nuevo DataFrame",
+     "ok": false,
+     "why": "Agregar no recrea la tabla."
+    },
+    {
+     "t": "La columna se agrega automáticamente al final y se rellenan los nulos",
+     "ok": false,
+     "why": "Eso requiere habilitar mergeSchema o equivalente."
+    },
+    {
+     "t": "La columna extra se descarta en silencio y se insertan las demás",
+     "ok": false,
+     "why": "No se descarta silenciosamente."
+    }
+   ],
+   "concept": "La evolución de esquema debe ser una decisión explícita.",
+   "pitfall": "Activarla globalmente sin control.",
+   "sec": 65,
+   "refs": [
+    "dbatch"
+   ],
+   "tags": [
+    "lakehouse"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "bigdata-044",
+   "sub": "Particiones",
+   "comp": "Elegir columna de particionado",
+   "level": 3,
+   "type": "single",
+   "stem": "Una tabla grande se consulta casi siempre por fecha. ¿Cuál es una elección razonable de particionado físico?",
+   "options": [
+    {
+     "t": "Por identificador único de transacción, para tener particiones diminutas",
+     "ok": false,
+     "why": "Genera una enorme cantidad de archivos pequeños."
+    },
+    {
+     "t": "Por fecha",
+     "ok": true,
+     "why": "Las consultas filtran por ella y pueden omitir particiones."
+    },
+    {
+     "t": "Por el monto exacto, de modo que cada valor tenga su propio directorio",
+     "ok": false,
+     "why": "Alta cardinalidad y poco uso como filtro."
+    },
+    {
+     "t": "Por una columna con un valor aleatorio distinto en cada nueva carga",
+     "ok": false,
+     "why": "Las consultas no podrían podar con ella."
+    }
+   ],
+   "concept": "Particionar por columnas usadas en los filtros, de cardinalidad moderada y con volumen suficiente por partición (Delta Lake sugiere al menos 1 GB); en tablas Delta, liquid clustering es una alternativa al particionado.",
+   "pitfall": "Creer que más particiones siempre aceleran.",
+   "sec": 65,
+   "refs": [
+    "dbatch"
+   ],
+   "tags": [
+    "particiones"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "bigdata-045",
+   "sub": "Diseño",
+   "comp": "Diagnosticar un trabajo lento",
+   "level": 4,
+   "type": "open",
+   "stem": "Un trabajo Spark diario ficticio pasó de 20 minutos a 3 horas. Explica cómo lo investigarías.",
+   "model": "Comparar volumen y distribución de la entrada con ejecuciones anteriores; revisar en la Spark UI las etapas más lentas, tiempos por tarea, shuffle, spill y sesgo; examinar el plan de ejecución, la estrategia de join y los archivos pequeños; revisar cambios de código, configuración y recursos. Cambiar una cosa a la vez, medir y verificar que el resultado siga siendo correcto.",
+   "rubric": [
+    "Parte de evidencia y comparación histórica",
+    "Usa etapas y tareas para localizar el cuello de botella",
+    "Considera sesgo, shuffle, joins y archivos",
+    "Revisa cambios recientes y verifica el resultado"
+   ],
+   "concept": "Medir antes de optimizar.",
+   "pitfall": "Agregar recursos sin diagnóstico.",
+   "sec": 420,
+   "refs": [
+    "tuning"
+   ],
+   "tags": [
+    "diseño"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  }
+ ],
+ "mixed": [
+  "bigdata-001",
+  "bigdata-002",
+  "bigdata-003",
+  "bigdata-004",
+  "bigdata-005",
+  "bigdata-006",
+  "bigdata-007",
+  "bigdata-008",
+  "bigdata-009",
+  "bigdata-010",
+  "bigdata-011",
+  "bigdata-012",
+  "bigdata-013",
+  "bigdata-014",
+  "bigdata-015",
+  "bigdata-016",
+  "bigdata-017",
+  "bigdata-018",
+  "bigdata-019",
+  "bigdata-020",
+  "bigdata-021",
+  "bigdata-022",
+  "bigdata-023",
+  "bigdata-024",
+  "bigdata-025",
+  "bigdata-026",
+  "bigdata-027",
+  "bigdata-028",
+  "bigdata-029",
+  "bigdata-030",
+  "bigdata-031",
+  "bigdata-032",
+  "bigdata-033",
+  "bigdata-034",
+  "bigdata-035",
+  "bigdata-036",
+  "bigdata-037",
+  "bigdata-038",
+  "bigdata-039",
+  "bigdata-040",
+  "bigdata-041",
+  "bigdata-042",
+  "bigdata-043",
+  "bigdata-044",
+  "bigdata-045"
+ ]
+}

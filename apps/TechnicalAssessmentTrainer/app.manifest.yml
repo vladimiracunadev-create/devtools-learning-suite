@@ -1,0 +1,7 @@
+name: TechnicalAssessmentTrainer
+type: static
+description: Preparación y evaluación profesional con simulaciones cronometradas, estudio, diagnóstico y planes por convocatoria, sobre un banco local de preguntas explicadas.
+ports:
+  - 80
+healthcheck: /
+run_cmd: null

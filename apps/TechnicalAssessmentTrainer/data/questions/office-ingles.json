@@ -1,0 +1,646 @@
+{
+ "schemaVersion": 1,
+ "area": "office-ingles",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "xlookup",
+   "title": "XLOOKUP function (Microsoft)",
+   "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+  },
+  {
+   "id": "sumifs",
+   "title": "SUMIFS function (Microsoft)",
+   "url": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "id": "pivot",
+   "title": "Create a PivotTable (Microsoft)",
+   "url": "https://support.microsoft.com/en-us/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576"
+  },
+  {
+   "id": "toc",
+   "title": "Insert a table of contents (Microsoft)",
+   "url": "https://support.microsoft.com/en-us/office/insert-a-table-of-contents-882e8564-0edb-435e-84b5-1d8552ccf0c0"
+  },
+  {
+   "id": "master",
+   "title": "What is a slide master? (Microsoft)",
+   "url": "https://support.microsoft.com/en-us/office/what-is-a-slide-master-b9abb2a0-7aef-4257-a14e-4329c904da54"
+  },
+  {
+   "id": "mdn-status",
+   "title": "HTTP response status codes (MDN)",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+  },
+  {
+   "id": "mailmerge",
+   "title": "Use mail merge for bulk email, letters, labels (Microsoft)",
+   "url": "https://support.microsoft.com/en-us/office/use-mail-merge-for-bulk-email-letters-labels-and-envelopes-f488ed5b-b849-4c11-9cff-932c49474705"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Tabla dinámica",
+   "def": "Resumen interactivo que agrupa y agrega datos."
+  },
+  {
+   "term": "Patrón de diapositivas",
+   "def": "Diapositiva base que define diseño común en PowerPoint."
+  },
+  {
+   "term": "Deprecated",
+   "def": "Obsoleto: aún puede funcionar, pero se desaconseja su uso."
+  },
+  {
+   "term": "Deploy",
+   "def": "Desplegar: publicar una versión en un ambiente."
+  }
+ ],
+ "questions": [
+  {
+   "id": "office-ingles-001",
+   "sub": "Excel",
+   "comp": "Buscar datos relacionados",
+   "level": 2,
+   "type": "single",
+   "stem": "En A2:A100 hay códigos de carrera y en C2:C100 sus nombres. En F2 se escribe un código. ¿Qué fórmula devuelve el nombre, con un aviso si no existe? (Excel con separador de argumentos punto y coma)",
+   "options": [
+    {
+     "t": "=BUSCARX(F2; C2:C100; A2:A100; \"No existe\")",
+     "ok": false,
+     "why": "Invierte la matriz de búsqueda y la de devolución."
+    },
+    {
+     "t": "=BUSCARX(F2; A2:A100; C2:C100; \"No existe\")",
+     "ok": true,
+     "why": "Busca F2 en los códigos, devuelve el nombre de la misma fila y usa el texto si no hay coincidencia."
+    },
+    {
+     "t": "=BUSCARV(F2; A2:C100; 2; VERDADERO)",
+     "ok": false,
+     "why": "Devuelve la columna B y con coincidencia aproximada."
+    },
+    {
+     "t": "=SI(F2=A2:A100; C2:C100; \"No existe\")",
+     "ok": false,
+     "why": "Compara toda la matriz en vez de buscar un único resultado."
+    }
+   ],
+   "concept": "BUSCARX (XLOOKUP) hace coincidencia exacta de forma predeterminada.",
+   "pitfall": "Usar BUSCARV con coincidencia aproximada en códigos no ordenados.",
+   "example": "BUSCARX está disponible en Microsoft 365 y Excel 2021 o posterior.",
+   "sec": 50,
+   "refs": [
+    "xlookup"
+   ],
+   "tags": [
+    "excel"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "office-ingles-002",
+   "sub": "Excel",
+   "comp": "Sumar con varios criterios",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué valor devuelve la fórmula con los datos indicados?",
+   "code": {
+    "lang": "text",
+    "text": "Fila  A (canal)  B (mes)  C (visitas)\n2     Web        Mayo     120\n3     Redes      Mayo     300\n4     Web        Junio    150\n5     Web        Mayo     80\n\n=SUMAR.SI.CONJUNTO(C2:C5; A2:A5; \"Web\"; B2:B5; \"Mayo\")"
+   },
+   "answer": 200,
+   "tol": 0,
+   "why": "Cumplen \"Web\" y \"Mayo\" las filas 2 y 5: 120 + 80 = 200.",
+   "concept": "SUMAR.SI.CONJUNTO suma las filas que cumplen todos los criterios.",
+   "pitfall": "Poner el rango de suma al final, como en SUMAR.SI.",
+   "sec": 50,
+   "refs": [
+    "sumifs"
+   ],
+   "tags": [
+    "excel"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "office-ingles-003",
+   "sub": "Excel",
+   "comp": "Resumir datos con tablas dinámicas",
+   "level": 1,
+   "type": "single",
+   "stem": "Hay miles de filas con fecha, sección y visitas de noticias. ¿Qué herramienta permite resumir las visitas por sección sin escribir fórmulas y reorganizar el análisis?",
+   "options": [
+    {
+     "t": "El formato condicional",
+     "ok": false,
+     "why": "Resalta celdas, no resume."
+    },
+    {
+     "t": "La inmovilización de paneles",
+     "ok": false,
+     "why": "Solo mantiene visibles filas o columnas."
+    },
+    {
+     "t": "La validación de datos",
+     "ok": false,
+     "why": "Restringe lo que se puede ingresar."
+    },
+    {
+     "t": "Una tabla dinámica",
+     "ok": true,
+     "why": "Agrupa por sección y suma visitas, con campos intercambiables."
+    }
+   ],
+   "concept": "Las tablas dinámicas resumen datos tabulares.",
+   "pitfall": "Olvidar actualizar la tabla dinámica tras cambiar el origen.",
+   "sec": 35,
+   "refs": [
+    "pivot"
+   ],
+   "tags": [
+    "excel"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "office-ingles-004",
+   "sub": "Word",
+   "comp": "Estructurar documentos largos",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué práctica permite generar y actualizar automáticamente la tabla de contenido en Word?",
+   "options": [
+    {
+     "t": "Insertar un cuadro de texto por cada capítulo",
+     "ok": false,
+     "why": "No crea estructura de encabezados."
+    },
+    {
+     "t": "Escribir los títulos en negrita y con letra más grande",
+     "ok": false,
+     "why": "El formato manual no marca niveles."
+    },
+    {
+     "t": "Numerar a mano las páginas junto a cada título",
+     "ok": false,
+     "why": "Se desactualiza al cambiar el texto."
+    },
+    {
+     "t": "Aplicar los estilos de Título a los encabezados",
+     "ok": true,
+     "why": "La tabla se construye a partir de esos niveles."
+    }
+   ],
+   "concept": "Los estilos aportan estructura, navegación y accesibilidad.",
+   "pitfall": "Armar el índice con puntos y números a mano.",
+   "sec": 35,
+   "refs": [
+    "toc"
+   ],
+   "tags": [
+    "word"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "office-ingles-005",
+   "sub": "PowerPoint",
+   "comp": "Aplicar un diseño común",
+   "level": 1,
+   "type": "single",
+   "stem": "Se debe cambiar el logo y la tipografía de todas las diapositivas de una presentación institucional. ¿Dónde conviene hacerlo?",
+   "options": [
+    {
+     "t": "En las notas del orador",
+     "ok": false,
+     "why": "No afectan el diseño visible."
+    },
+    {
+     "t": "En el patrón de diapositivas",
+     "ok": true,
+     "why": "Los diseños y diapositivas heredan el cambio."
+    },
+    {
+     "t": "En las transiciones",
+     "ok": false,
+     "why": "Definen el paso entre diapositivas."
+    },
+    {
+     "t": "En cada diapositiva por separado",
+     "ok": false,
+     "why": "Es lento y propenso a inconsistencias."
+    }
+   ],
+   "concept": "El patrón centraliza fondo, fuentes, colores y posiciones.",
+   "pitfall": "Pegar el logo manualmente en cada diapositiva.",
+   "sec": 35,
+   "refs": [
+    "master"
+   ],
+   "tags": [
+    "powerpoint"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "office-ingles-006",
+   "sub": "Inglés técnico",
+   "comp": "Comprender avisos de documentación",
+   "level": 1,
+   "type": "single",
+   "stem": "La documentación dice: \"This function is deprecated and will be removed in a future release.\" ¿Qué significa?",
+   "options": [
+    {
+     "t": "Está obsoleta y se eliminará, así que conviene planificar su reemplazo",
+     "ok": true,
+     "why": "Traducción: \"Esta función está obsoleta y será eliminada en una versión futura\"."
+    },
+    {
+     "t": "Es nueva y estará disponible a partir de la próxima versión",
+     "ok": false,
+     "why": "\"Deprecated\" no significa nueva."
+    },
+    {
+     "t": "Está en mantenimiento y volverá mejorada en una versión posterior",
+     "ok": false,
+     "why": "No se anuncia mejora, sino retiro."
+    },
+    {
+     "t": "Fue eliminada y cualquier página que la use dejó de funcionar hoy",
+     "ok": false,
+     "why": "\"Will be removed\" indica futuro; aún no se ha eliminado."
+    }
+   ],
+   "concept": "\"Deprecated\": desaconsejado; \"release\": versión publicada.",
+   "pitfall": "Traducir \"deprecated\" como \"depreciado\" en sentido contable.",
+   "sec": 35,
+   "refs": [],
+   "tags": [
+    "inglés técnico"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "office-ingles-007",
+   "sub": "Inglés técnico",
+   "comp": "Interpretar un mensaje de error",
+   "level": 2,
+   "type": "single",
+   "stem": "El servidor responde \"403 Forbidden: you don't have permission to access this resource\". ¿Qué indica?",
+   "options": [
+    {
+     "t": "El servidor entendió la solicitud, pero niega el acceso al recurso",
+     "ok": true,
+     "why": "Traducción: \"Prohibido: no tienes permiso para acceder a este recurso\"."
+    },
+    {
+     "t": "El recurso no existe en el servidor o cambió de dirección",
+     "ok": false,
+     "why": "Eso corresponde habitualmente a 404 Not Found."
+    },
+    {
+     "t": "El servidor tuvo un error interno al procesar la solicitud",
+     "ok": false,
+     "why": "Eso es 500 Internal Server Error."
+    },
+    {
+     "t": "El servicio está temporalmente fuera de línea por mantenimiento",
+     "ok": false,
+     "why": "Eso suele ser 503 Service Unavailable."
+    }
+   ],
+   "concept": "\"Permission\": permiso; \"resource\": recurso.",
+   "pitfall": "Confundir 403 con 401, que refiere a autenticación faltante o inválida.",
+   "sec": 50,
+   "refs": [
+    "mdn-status"
+   ],
+   "tags": [
+    "inglés técnico"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "office-ingles-008",
+   "sub": "Inglés técnico",
+   "comp": "Reconocer vocabulario de trabajo web",
+   "level": 1,
+   "type": "match",
+   "stem": "Relaciona cada término en inglés con su significado.",
+   "pairs": [
+    [
+     "Deploy",
+     "Publicar una versión en un ambiente"
+    ],
+    [
+     "Rollback",
+     "Volver a una versión anterior"
+    ],
+    [
+     "Backup",
+     "Copia de respaldo"
+    ],
+    [
+     "Deadline",
+     "Fecha límite"
+    ]
+   ],
+   "why": "Traducciones: deploy = desplegar; rollback = revertir; backup = respaldo; deadline = plazo final.",
+   "concept": "Vocabulario habitual en tickets y documentación.",
+   "pitfall": "Confundir backup con rollback: uno es la copia y el otro la acción de volver atrás.",
+   "sec": 35,
+   "refs": [],
+   "tags": [
+    "inglés técnico"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "office-ingles-009",
+   "sub": "Inglés técnico",
+   "comp": "Seguir una instrucción en inglés",
+   "level": 2,
+   "type": "single",
+   "stem": "Un proveedor escribe: \"Please back up the database before updating the plugin; otherwise you may lose data.\" ¿Qué hay que hacer?",
+   "options": [
+    {
+     "t": "Borrar la base de datos antes de actualizar el plugin",
+     "ok": false,
+     "why": "\"Back up\" significa respaldar, no borrar."
+    },
+    {
+     "t": "Actualizar el plugin y respaldar la base de datos después",
+     "ok": false,
+     "why": "\"Before\" indica que el respaldo va primero."
+    },
+    {
+     "t": "Respaldar el plugin solo si la actualización pierde datos",
+     "ok": false,
+     "why": "El objeto del respaldo es la base de datos y es preventivo."
+    },
+    {
+     "t": "Respaldar la base de datos antes de actualizar el plugin",
+     "ok": true,
+     "why": "Traducción: \"Respalda la base de datos antes de actualizar el plugin; de lo contrario podrías perder datos\"."
+    }
+   ],
+   "concept": "\"Before\": antes de; \"otherwise\": de lo contrario.",
+   "pitfall": "Leer solo las palabras conocidas y alterar el orden de los pasos.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "inglés técnico"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "office-ingles-010",
+   "sub": "Excel",
+   "comp": "Usar referencias absolutas",
+   "level": 3,
+   "type": "single",
+   "stem": "En C2 se calcula la participación de cada fila con =B2/B10, donde B10 es el total. Al copiar hacia abajo aparecen errores. ¿Cuál es la fórmula correcta para C2?",
+   "options": [
+    {
+     "t": "=$B$2/$B$10",
+     "ok": false,
+     "why": "Todas las filas repetirían la participación de la fila 2."
+    },
+    {
+     "t": "=B2/$B$10",
+     "ok": true,
+     "why": "La referencia al total queda fija y la de cada fila se ajusta."
+    },
+    {
+     "t": "=$B$2/B10",
+     "ok": false,
+     "why": "Fija el dato y mueve el total, al revés de lo necesario."
+    },
+    {
+     "t": "=$B2/B10",
+     "ok": false,
+     "why": "Fija solo la columna; al copiar hacia abajo el total se desplaza."
+    }
+   ],
+   "concept": "El signo $ fija columna o fila al copiar una fórmula.",
+   "pitfall": "No fijar la celda del total.",
+   "sec": 70,
+   "refs": [],
+   "tags": [
+    "excel"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "office-ingles-011",
+   "sub": "Excel",
+   "comp": "Contar con varios criterios",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué valor devuelve la fórmula con los datos indicados?",
+   "code": {
+    "lang": "text",
+    "text": "Fila  A (estado)   B (visitas)\n2     Publicada    250\n3     Borrador     300\n4     Publicada    100\n5     Publicada    101\n\n=CONTAR.SI.CONJUNTO(A2:A5; \"Publicada\"; B2:B5; \">100\")"
+   },
+   "answer": 2,
+   "tol": 0,
+   "why": "Son \"Publicada\" y tienen más de 100 visitas las filas 2 y 5 (250 y 101). La fila 4 tiene exactamente 100 y no cumple \">100\".",
+   "concept": "CONTAR.SI.CONJUNTO cuenta las filas que cumplen todos los criterios.",
+   "pitfall": "Confundir \">100\" con \">=100\".",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "excel"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "office-ingles-012",
+   "sub": "Word",
+   "comp": "Generar cartas personalizadas",
+   "level": 2,
+   "type": "single",
+   "stem": "Hay que enviar la misma invitación a 200 personas, con su nombre y cargo tomados de una planilla. ¿Qué función de Word sirve?",
+   "options": [
+    {
+     "t": "Comparar documentos",
+     "ok": false,
+     "why": "Muestra diferencias entre versiones."
+    },
+    {
+     "t": "Combinar correspondencia",
+     "ok": true,
+     "why": "Inserta campos desde la lista de datos."
+    },
+    {
+     "t": "Control de cambios",
+     "ok": false,
+     "why": "Registra ediciones."
+    },
+    {
+     "t": "Buscar y reemplazar",
+     "ok": false,
+     "why": "Requeriría repetirlo por persona."
+    }
+   ],
+   "concept": "La combinación une una plantilla con una fuente de datos.",
+   "pitfall": "Copiar y editar 200 documentos.",
+   "sec": 50,
+   "refs": [
+    "mailmerge"
+   ],
+   "tags": [
+    "word"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "office-ingles-013",
+   "sub": "Word",
+   "comp": "Revisar documentos en equipo",
+   "level": 1,
+   "type": "single",
+   "stem": "Una jefatura debe ver qué modificaste en un comunicado y aceptar o rechazar cada cambio. ¿Qué activas?",
+   "options": [
+    {
+     "t": "Marca de agua",
+     "ok": false,
+     "why": "Agrega un fondo identificador."
+    },
+    {
+     "t": "Corrector ortográfico",
+     "ok": false,
+     "why": "No registra el historial para aprobar."
+    },
+    {
+     "t": "Control de cambios",
+     "ok": true,
+     "why": "Marca inserciones y eliminaciones."
+    },
+    {
+     "t": "Modo de lectura",
+     "ok": false,
+     "why": "Solo facilita leer."
+    }
+   ],
+   "concept": "Los cambios marcados se aceptan o rechazan uno a uno.",
+   "pitfall": "Enviar versiones sin señalar diferencias.",
+   "sec": 35,
+   "refs": [],
+   "tags": [
+    "word"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "office-ingles-014",
+   "sub": "Inglés técnico",
+   "comp": "Entender una advertencia de caducidad",
+   "level": 2,
+   "type": "single",
+   "stem": "Llega el aviso: \"Your SSL certificate expires in 7 days. Renew it to avoid browser warnings.\" ¿Qué pide?",
+   "options": [
+    {
+     "t": "Esperar siete días antes de renovar el dominio",
+     "ok": false,
+     "why": "Trata del certificado y hay que actuar antes del vencimiento."
+    },
+    {
+     "t": "Desactivar las advertencias en los navegadores",
+     "ok": false,
+     "why": "El objetivo es evitarlas renovando."
+    },
+    {
+     "t": "Eliminar el certificado antes de siete días",
+     "ok": false,
+     "why": "\"Renew\" es renovar, no eliminar."
+    },
+    {
+     "t": "Renovar el certificado dentro de siete días",
+     "ok": true,
+     "why": "Traducción: \"Tu certificado SSL vence en 7 días. Renuévalo para evitar advertencias del navegador\"."
+    }
+   ],
+   "concept": "\"Expires\": vence; \"renew\": renovar.",
+   "pitfall": "Confundir el certificado con el dominio.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "inglés técnico"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "office-ingles-015",
+   "sub": "Inglés técnico",
+   "comp": "Interpretar una restricción",
+   "level": 3,
+   "type": "single",
+   "stem": "La documentación indica: \"Uploads larger than 10 MB are rejected unless chunked upload is enabled.\" ¿Qué significa?",
+   "options": [
+    {
+     "t": "Toda carga se divide en archivos de 10 MB exactos",
+     "ok": false,
+     "why": "No se afirma eso."
+    },
+    {
+     "t": "Sobre 10 MB se rechazan, salvo con carga por partes",
+     "ok": true,
+     "why": "Traducción: \"Las cargas de más de 10 MB se rechazan a menos que esté habilitada la carga por fragmentos\"."
+    },
+    {
+     "t": "Sobre 10 MB se aceptan únicamente sin la carga por partes",
+     "ok": false,
+     "why": "Invierte la condición de \"unless\"."
+    },
+    {
+     "t": "Bajo 10 MB se rechazan si no hay carga por partes",
+     "ok": false,
+     "why": "\"Larger than\" se refiere a mayores."
+    }
+   ],
+   "concept": "\"Unless\": a menos que.",
+   "pitfall": "Leer \"unless\" como \"si\".",
+   "sec": 70,
+   "refs": [],
+   "tags": [
+    "inglés técnico"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  }
+ ],
+ "mixed": [
+  "office-ingles-001",
+  "office-ingles-002",
+  "office-ingles-003",
+  "office-ingles-004",
+  "office-ingles-005",
+  "office-ingles-006",
+  "office-ingles-007",
+  "office-ingles-008",
+  "office-ingles-009",
+  "office-ingles-010",
+  "office-ingles-011",
+  "office-ingles-012",
+  "office-ingles-013",
+  "office-ingles-014",
+  "office-ingles-015"
+ ]
+}

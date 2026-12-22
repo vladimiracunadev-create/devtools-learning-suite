@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0",
+  "consultedAt": "2026-12-07",
+  "areas": {
+    "prontus": "Prontus CMS",
+    "wordpress": "WordPress",
+    "frontend": "HTML, CSS, SASS y Bootstrap",
+    "javascript": "JavaScript",
+    "php": "PHP",
+    "node-mvc": "Node.js, MVC y Eloquent",
+    "bases-datos": "MySQL, MariaDB y MongoDB",
+    "infraestructura": "Servidores, sistemas y redes",
+    "seguridad": "Seguridad web y OWASP",
+    "git": "Git",
+    "analitica": "Google Analytics y Data Studio (ex Looker Studio)",
+    "seo": "SEO, SEM y rendimiento",
+    "diseno": "Diseño y multimedia",
+    "gestion": "Scrum, Kanban y ciclo de vida",
+    "office-ingles": "Office e inglés técnico",
+    "python": "Python",
+    "r": "R",
+    "pandas": "Pandas",
+    "numpy": "NumPy",
+    "sql-datos": "SQL aplicado a datos",
+    "estadistica": "Estadística",
+    "probabilidad": "Probabilidad y matemáticas",
+    "machine-learning": "Machine Learning",
+    "sklearn": "Scikit-learn y evaluación",
+    "powerbi": "Power BI, DAX y Power Query",
+    "bigdata": "Big Data y nube",
+    "etl": "ETL y calidad de datos",
+    "visualizacion": "Visualización y comunicación",
+    "ia-aplicada": "IA y casos aplicados",
+    "transversal": "Complementario: ética, normativa y razonamiento"
+  },
+  "profiles": [
+    {
+      "id": "fach-computacion-informatica-2935-2936",
+      "institution": "Fuerza Aérea de Chile",
+      "unit": "Departamento de Asuntos Públicos",
+      "role": "Ingeniero en Computación e Informática",
+      "folio": "2935 - 2936",
+      "url": "https://www.trabajando.cl/trabajo/6158080-ingeniero-en-computacion-e-informatica-folio-2935-2936",
+      "opens": "2026-12-03",
+      "closes": "2026-12-12",
+      "examMinutes": 15,
+      "bankTarget": 700,
+      "requirements": [
+        "Título profesional de al menos 8 semestres en Computación, Informática o afín",
+        "Más de 5 años en desarrollo web, administración de sistemas y soporte",
+        "HTML5, CSS3, JavaScript, PHP, SASS y Bootstrap",
+        "Prontus CMS: certificación o experiencia avanzada (excluyente)",
+        "WordPress: temas, plugins y optimización",
+        "MySQL, MariaDB y MongoDB",
+        "Apache Tomcat y NGINX en Linux y Windows",
+        "Dreamweaver y Photoshop avanzados, Illustrator intermedio, Canva y CapCut",
+        "Google Analytics, Looker Studio, SEO y SEM",
+        "Git, Scrum o Kanban, integración con Active Directory, soporte Windows y macOS",
+        "Inglés medio y Microsoft Office avanzado",
+        "Deseable: Node.js, MVC, Eloquent, automatización, seguridad web y OWASP Top 10"
+      ],
+      "functions": [
+        "Desarrollo y programación web (frontend y backend)",
+        "Administración de CMS y bases de datos",
+        "Analítica web, rendimiento y SEO",
+        "Infraestructura, servidores y soporte TI",
+        "Integración multimedia y gestión de contenidos digitales"
+      ],
+      "weights": {
+        "prontus": 16, "bases-datos": 9, "infraestructura": 9, "php": 8, "javascript": 8, "seguridad": 7,
+        "frontend": 7, "wordpress": 6, "analitica": 5, "seo": 5, "diseno": 5, "node-mvc": 4, "git": 4,
+        "gestion": 4, "office-ingles": 3
+      }
+    },
+    {
+      "id": "fach-analisis-datos-2948-2949",
+      "institution": "Fuerza Aérea de Chile",
+      "unit": "Comando Logístico",
+      "role": "Ingeniero en Análisis de Datos",
+      "folio": "2948 - 2949",
+      "url": "https://www.trabajando.cl/trabajo/6156718-ingeniero-en-analisis-de-datos-folio-2948-2949",
+      "opens": "2026-12-01",
+      "closes": "2026-12-10",
+      "examMinutes": 15,
+      "bankTarget": 700,
+      "requirements": [
+        "Título en Informática, Ciencia de Datos, Estadística o afín con especialización en datos",
+        "2 años de experiencia",
+        "Python o R con librerías de ciencia de datos (Pandas, NumPy, Scikit-learn)",
+        "SQL para bases de datos relacionales",
+        "Diseño y construcción de modelos de Machine Learning",
+        "Power BI",
+        "Estadística, probabilidad y matemáticas aplicadas",
+        "Big Data (Hadoop, Spark) y/o plataformas on-premise o en la nube",
+        "Limpieza, transformación y preparación de datos",
+        "Deseable: postgrado en Ciencia de Datos, Big Data, IA o Machine Learning"
+      ],
+      "functions": [
+        "Modelos de análisis de datos y Machine Learning",
+        "Extracción, limpieza y transformación de grandes volúmenes",
+        "Visualizaciones interactivas y dashboards",
+        "Trabajo multidisciplinario y traducción de necesidades a soluciones de datos"
+      ],
+      "weights": {
+        "sql-datos": 11, "pandas": 10, "estadistica": 10, "powerbi": 10, "python": 9, "machine-learning": 9,
+        "sklearn": 6, "probabilidad": 6, "r": 6, "numpy": 5, "etl": 6, "bigdata": 5, "visualizacion": 4,
+        "ia-aplicada": 3
+      }
+    },
+    {
+      "id": "complementario-transversal",
+      "institution": "Material complementario",
+      "unit": "No confirmado como parte de ninguna evaluación",
+      "role": "Ética, normativa, razonamiento e inglés",
+      "folio": "",
+      "url": "",
+      "examMinutes": 15,
+      "bankTarget": 100,
+      "requirements": ["Contenido de apoyo para procesos en el sector público"],
+      "functions": [],
+      "weights": { "transversal": 1 }
+    }
+  ]
+}

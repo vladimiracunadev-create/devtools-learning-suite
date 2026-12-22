@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Pruebas de L20. Usa --starter para evaluar tu versión."""
+import contextlib
 import importlib
 import pathlib
 import sys
@@ -20,10 +21,8 @@ def atomicidad():
         raise AssertionError("cerró dos veces")
     assert db.execute("SELECT COUNT(*) FROM outbox").fetchone() == (1,)
     db.execute("DROP TABLE outbox")
-    try:
+    with contextlib.suppress(Exception):  # sin la tabla outbox el cierre debe fallar y deshacerse
         m.cerrar_encuesta(db, 2)
-    except Exception:
-        pass
     assert db.execute("SELECT estado FROM encuesta WHERE id=2").fetchone() == ("abierta",)
 
 

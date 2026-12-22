@@ -1,0 +1,1068 @@
+{
+ "total": 1470,
+ "areas": {
+  "analitica": 35,
+  "bases-datos": 65,
+  "bigdata": 45,
+  "diseno": 35,
+  "estadistica": 65,
+  "etl": 45,
+  "frontend": 45,
+  "gestion": 25,
+  "git": 25,
+  "ia-aplicada": 15,
+  "infraestructura": 65,
+  "javascript": 55,
+  "machine-learning": 65,
+  "node-mvc": 30,
+  "numpy": 40,
+  "office-ingles": 15,
+  "pandas": 70,
+  "php": 60,
+  "powerbi": 65,
+  "probabilidad": 45,
+  "prontus": 70,
+  "python": 65,
+  "r": 45,
+  "seguridad": 65,
+  "seo": 35,
+  "sklearn": 50,
+  "sql-datos": 65,
+  "transversal": 100,
+  "visualizacion": 20,
+  "wordpress": 45
+ },
+ "levels": {
+  "1": 225,
+  "2": 654,
+  "3": 494,
+  "4": 97
+ },
+ "types": {
+  "single": 1095,
+  "tf": 54,
+  "multi": 55,
+  "numeric": 172,
+  "match": 51,
+  "order": 33,
+  "open": 10
+ },
+ "verified": {
+  "razonado": 790,
+  "doc": 200,
+  "exec": 480
+ },
+ "evidence": {
+  "requisito": 1170,
+  "complementario": 223,
+  "funcion": 27,
+  "institucional": 50
+ },
+ "withoutSource": 138,
+ "secondReading": {
+  "doc": 92,
+  "razonado": 112,
+  "exec": 46
+ },
+ "correctPosition": {
+  "1": 262,
+  "2": 293,
+  "3": 273,
+  "4": 267
+ },
+ "singleWithLongestCorrect": 272,
+ "humanReviewPending": 1470,
+ "profiles": [
+  {
+   "id": "fach-computacion-informatica-2935-2936",
+   "role": "Ingeniero en Computación e Informática",
+   "total": 670,
+   "target": 700,
+   "missing": 30,
+   "byLevel": {
+    "1": 123,
+    "2": 310,
+    "3": 207,
+    "4": 30
+   },
+   "byEvidence": {
+    "requisito": 505,
+    "complementario": 158,
+    "funcion": 7
+   },
+   "byVerified": {
+    "razonado": 509,
+    "doc": 61,
+    "exec": 100
+   }
+  },
+  {
+   "id": "fach-analisis-datos-2948-2949",
+   "role": "Ingeniero en Análisis de Datos",
+   "total": 700,
+   "target": 700,
+   "missing": 0,
+   "byLevel": {
+    "1": 93,
+    "2": 292,
+    "3": 252,
+    "4": 63
+   },
+   "byEvidence": {
+    "requisito": 665,
+    "complementario": 15,
+    "funcion": 20
+   },
+   "byVerified": {
+    "razonado": 250,
+    "exec": 360,
+    "doc": 90
+   }
+  },
+  {
+   "id": "complementario-transversal",
+   "role": "Ética, normativa, razonamiento e inglés",
+   "total": 100,
+   "target": 100,
+   "missing": 0,
+   "byLevel": {
+    "1": 9,
+    "2": 52,
+    "3": 35,
+    "4": 4
+   },
+   "byEvidence": {
+    "institucional": 50,
+    "complementario": 50
+   },
+   "byVerified": {
+    "doc": 49,
+    "razonado": 31,
+    "exec": 20
+   }
+  }
+ ],
+ "similar": [
+  [
+   "bigdata-027",
+   "seguridad-020",
+   0.71
+  ],
+  [
+   "javascript-003",
+   "javascript-009",
+   0.71
+  ],
+  [
+   "javascript-003",
+   "javascript-041",
+   0.71
+  ],
+  [
+   "javascript-003",
+   "javascript-043",
+   0.71
+  ],
+  [
+   "javascript-005",
+   "javascript-012",
+   0.71
+  ],
+  [
+   "javascript-005",
+   "javascript-033",
+   0.71
+  ],
+  [
+   "javascript-005",
+   "javascript-034",
+   0.76
+  ],
+  [
+   "javascript-005",
+   "javascript-048",
+   0.72
+  ],
+  [
+   "javascript-009",
+   "javascript-043",
+   0.76
+  ],
+  [
+   "javascript-012",
+   "javascript-039",
+   0.72
+  ],
+  [
+   "javascript-031",
+   "javascript-032",
+   0.7
+  ],
+  [
+   "javascript-035",
+   "javascript-036",
+   0.71
+  ],
+  [
+   "numpy-001",
+   "numpy-003",
+   0.73
+  ],
+  [
+   "numpy-001",
+   "numpy-006",
+   0.73
+  ],
+  [
+   "numpy-001",
+   "numpy-008",
+   0.73
+  ],
+  [
+   "numpy-001",
+   "numpy-040",
+   0.75
+  ],
+  [
+   "numpy-002",
+   "numpy-003",
+   0.89
+  ],
+  [
+   "numpy-002",
+   "numpy-004",
+   0.82
+  ],
+  [
+   "numpy-002",
+   "numpy-006",
+   0.89
+  ],
+  [
+   "numpy-002",
+   "numpy-008",
+   0.89
+  ],
+  [
+   "numpy-002",
+   "numpy-014",
+   0.73
+  ],
+  [
+   "numpy-002",
+   "numpy-016",
+   0.73
+  ],
+  [
+   "numpy-002",
+   "numpy-019",
+   0.8
+  ],
+  [
+   "numpy-002",
+   "numpy-025",
+   0.8
+  ],
+  [
+   "numpy-002",
+   "numpy-029",
+   0.7
+  ],
+  [
+   "numpy-002",
+   "numpy-031",
+   0.73
+  ],
+  [
+   "numpy-002",
+   "numpy-040",
+   0.73
+  ],
+  [
+   "numpy-003",
+   "numpy-004",
+   0.73
+  ],
+  [
+   "numpy-003",
+   "numpy-005",
+   0.7
+  ],
+  [
+   "numpy-003",
+   "numpy-006",
+   1
+  ],
+  [
+   "numpy-003",
+   "numpy-008",
+   1
+  ],
+  [
+   "numpy-003",
+   "numpy-014",
+   0.8
+  ],
+  [
+   "numpy-003",
+   "numpy-015",
+   0.73
+  ],
+  [
+   "numpy-003",
+   "numpy-016",
+   0.8
+  ],
+  [
+   "numpy-003",
+   "numpy-017",
+   0.73
+  ],
+  [
+   "numpy-003",
+   "numpy-019",
+   0.89
+  ],
+  [
+   "numpy-003",
+   "numpy-025",
+   0.89
+  ],
+  [
+   "numpy-003",
+   "numpy-026",
+   0.73
+  ],
+  [
+   "numpy-003",
+   "numpy-027",
+   0.73
+  ],
+  [
+   "numpy-003",
+   "numpy-029",
+   0.78
+  ],
+  [
+   "numpy-003",
+   "numpy-031",
+   0.8
+  ],
+  [
+   "numpy-003",
+   "numpy-040",
+   0.8
+  ],
+  [
+   "numpy-004",
+   "numpy-006",
+   0.73
+  ],
+  [
+   "numpy-004",
+   "numpy-008",
+   0.73
+  ],
+  [
+   "numpy-005",
+   "numpy-006",
+   0.7
+  ],
+  [
+   "numpy-005",
+   "numpy-008",
+   0.7
+  ],
+  [
+   "numpy-005",
+   "numpy-009",
+   0.73
+  ],
+  [
+   "numpy-005",
+   "numpy-012",
+   0.9
+  ],
+  [
+   "numpy-005",
+   "numpy-013",
+   0.9
+  ],
+  [
+   "numpy-005",
+   "numpy-029",
+   0.7
+  ],
+  [
+   "numpy-006",
+   "numpy-008",
+   1
+  ],
+  [
+   "numpy-006",
+   "numpy-014",
+   0.8
+  ],
+  [
+   "numpy-006",
+   "numpy-015",
+   0.73
+  ],
+  [
+   "numpy-006",
+   "numpy-016",
+   0.8
+  ],
+  [
+   "numpy-006",
+   "numpy-017",
+   0.73
+  ],
+  [
+   "numpy-006",
+   "numpy-019",
+   0.89
+  ],
+  [
+   "numpy-006",
+   "numpy-025",
+   0.89
+  ],
+  [
+   "numpy-006",
+   "numpy-026",
+   0.73
+  ],
+  [
+   "numpy-006",
+   "numpy-027",
+   0.73
+  ],
+  [
+   "numpy-006",
+   "numpy-029",
+   0.78
+  ],
+  [
+   "numpy-006",
+   "numpy-031",
+   0.8
+  ],
+  [
+   "numpy-006",
+   "numpy-040",
+   0.8
+  ],
+  [
+   "numpy-008",
+   "numpy-014",
+   0.8
+  ],
+  [
+   "numpy-008",
+   "numpy-015",
+   0.73
+  ],
+  [
+   "numpy-008",
+   "numpy-016",
+   0.8
+  ],
+  [
+   "numpy-008",
+   "numpy-017",
+   0.73
+  ],
+  [
+   "numpy-008",
+   "numpy-019",
+   0.89
+  ],
+  [
+   "numpy-008",
+   "numpy-025",
+   0.89
+  ],
+  [
+   "numpy-008",
+   "numpy-026",
+   0.73
+  ],
+  [
+   "numpy-008",
+   "numpy-027",
+   0.73
+  ],
+  [
+   "numpy-008",
+   "numpy-029",
+   0.78
+  ],
+  [
+   "numpy-008",
+   "numpy-031",
+   0.8
+  ],
+  [
+   "numpy-008",
+   "numpy-040",
+   0.8
+  ],
+  [
+   "numpy-009",
+   "numpy-012",
+   0.82
+  ],
+  [
+   "numpy-012",
+   "numpy-013",
+   0.82
+  ],
+  [
+   "numpy-014",
+   "numpy-019",
+   0.73
+  ],
+  [
+   "numpy-014",
+   "numpy-025",
+   0.73
+  ],
+  [
+   "numpy-016",
+   "numpy-019",
+   0.73
+  ],
+  [
+   "numpy-016",
+   "numpy-025",
+   0.73
+  ],
+  [
+   "numpy-019",
+   "numpy-025",
+   0.8
+  ],
+  [
+   "numpy-019",
+   "numpy-029",
+   0.7
+  ],
+  [
+   "numpy-019",
+   "numpy-031",
+   0.9
+  ],
+  [
+   "numpy-019",
+   "numpy-040",
+   0.73
+  ],
+  [
+   "numpy-025",
+   "numpy-029",
+   0.7
+  ],
+  [
+   "numpy-025",
+   "numpy-031",
+   0.73
+  ],
+  [
+   "numpy-025",
+   "numpy-040",
+   0.73
+  ],
+  [
+   "numpy-026",
+   "numpy-040",
+   0.75
+  ],
+  [
+   "numpy-029",
+   "python-002",
+   0.7
+  ],
+  [
+   "office-ingles-008",
+   "transversal-047",
+   0.71
+  ],
+  [
+   "pandas-004",
+   "pandas-005",
+   0.71
+  ],
+  [
+   "pandas-018",
+   "pandas-056",
+   0.85
+  ],
+  [
+   "pandas-025",
+   "pandas-028",
+   0.73
+  ],
+  [
+   "pandas-041",
+   "pandas-043",
+   0.71
+  ],
+  [
+   "pandas-041",
+   "pandas-044",
+   0.75
+  ],
+  [
+   "pandas-041",
+   "pandas-065",
+   0.75
+  ],
+  [
+   "pandas-041",
+   "pandas-067",
+   0.75
+  ],
+  [
+   "php-002",
+   "php-003",
+   0.75
+  ],
+  [
+   "php-002",
+   "php-004",
+   0.75
+  ],
+  [
+   "php-002",
+   "php-005",
+   0.75
+  ],
+  [
+   "php-002",
+   "php-034",
+   0.75
+  ],
+  [
+   "php-002",
+   "php-036",
+   0.75
+  ],
+  [
+   "php-002",
+   "php-058",
+   0.75
+  ],
+  [
+   "php-003",
+   "php-031",
+   0.7
+  ],
+  [
+   "php-003",
+   "php-036",
+   0.78
+  ],
+  [
+   "php-031",
+   "php-034",
+   0.7
+  ],
+  [
+   "php-032",
+   "php-033",
+   0.8
+  ],
+  [
+   "php-032",
+   "php-034",
+   0.89
+  ],
+  [
+   "php-033",
+   "php-034",
+   0.89
+  ],
+  [
+   "powerbi-002",
+   "powerbi-003",
+   0.95
+  ],
+  [
+   "powerbi-002",
+   "powerbi-004",
+   0.91
+  ],
+  [
+   "powerbi-002",
+   "powerbi-005",
+   0.72
+  ],
+  [
+   "powerbi-002",
+   "powerbi-006",
+   0.71
+  ],
+  [
+   "powerbi-003",
+   "powerbi-004",
+   0.95
+  ],
+  [
+   "powerbi-003",
+   "powerbi-006",
+   0.74
+  ],
+  [
+   "powerbi-004",
+   "powerbi-006",
+   0.71
+  ],
+  [
+   "powerbi-017",
+   "powerbi-019",
+   0.7
+  ],
+  [
+   "python-006",
+   "python-045",
+   0.71
+  ],
+  [
+   "python-011",
+   "python-049",
+   0.75
+  ],
+  [
+   "r-002",
+   "r-003",
+   1
+  ],
+  [
+   "sklearn-018",
+   "sklearn-044",
+   0.77
+  ],
+  [
+   "sklearn-028",
+   "sklearn-029",
+   0.71
+  ],
+  [
+   "sklearn-042",
+   "sklearn-044",
+   0.71
+  ],
+  [
+   "sql-datos-002",
+   "sql-datos-004",
+   0.8
+  ],
+  [
+   "sql-datos-002",
+   "sql-datos-005",
+   0.78
+  ],
+  [
+   "sql-datos-002",
+   "sql-datos-009",
+   0.75
+  ],
+  [
+   "sql-datos-002",
+   "sql-datos-013",
+   0.74
+  ],
+  [
+   "sql-datos-002",
+   "sql-datos-014",
+   0.77
+  ],
+  [
+   "sql-datos-002",
+   "sql-datos-015",
+   0.78
+  ],
+  [
+   "sql-datos-002",
+   "sql-datos-024",
+   0.86
+  ],
+  [
+   "sql-datos-004",
+   "sql-datos-005",
+   0.97
+  ],
+  [
+   "sql-datos-004",
+   "sql-datos-006",
+   0.74
+  ],
+  [
+   "sql-datos-004",
+   "sql-datos-007",
+   0.71
+  ],
+  [
+   "sql-datos-004",
+   "sql-datos-009",
+   0.82
+  ],
+  [
+   "sql-datos-004",
+   "sql-datos-012",
+   0.71
+  ],
+  [
+   "sql-datos-004",
+   "sql-datos-013",
+   0.87
+  ],
+  [
+   "sql-datos-004",
+   "sql-datos-014",
+   0.97
+  ],
+  [
+   "sql-datos-004",
+   "sql-datos-015",
+   0.91
+  ],
+  [
+   "sql-datos-004",
+   "sql-datos-017",
+   0.76
+  ],
+  [
+   "sql-datos-004",
+   "sql-datos-021",
+   0.75
+  ],
+  [
+   "sql-datos-004",
+   "sql-datos-024",
+   0.78
+  ],
+  [
+   "sql-datos-005",
+   "sql-datos-006",
+   0.71
+  ],
+  [
+   "sql-datos-005",
+   "sql-datos-009",
+   0.79
+  ],
+  [
+   "sql-datos-005",
+   "sql-datos-013",
+   0.84
+  ],
+  [
+   "sql-datos-005",
+   "sql-datos-014",
+   0.94
+  ],
+  [
+   "sql-datos-005",
+   "sql-datos-015",
+   0.88
+  ],
+  [
+   "sql-datos-005",
+   "sql-datos-017",
+   0.74
+  ],
+  [
+   "sql-datos-005",
+   "sql-datos-021",
+   0.73
+  ],
+  [
+   "sql-datos-005",
+   "sql-datos-024",
+   0.76
+  ],
+  [
+   "sql-datos-006",
+   "sql-datos-007",
+   0.97
+  ],
+  [
+   "sql-datos-006",
+   "sql-datos-009",
+   0.74
+  ],
+  [
+   "sql-datos-006",
+   "sql-datos-012",
+   0.97
+  ],
+  [
+   "sql-datos-006",
+   "sql-datos-013",
+   0.78
+  ],
+  [
+   "sql-datos-006",
+   "sql-datos-014",
+   0.76
+  ],
+  [
+   "sql-datos-006",
+   "sql-datos-015",
+   0.71
+  ],
+  [
+   "sql-datos-007",
+   "sql-datos-009",
+   0.76
+  ],
+  [
+   "sql-datos-007",
+   "sql-datos-012",
+   0.94
+  ],
+  [
+   "sql-datos-007",
+   "sql-datos-013",
+   0.76
+  ],
+  [
+   "sql-datos-007",
+   "sql-datos-014",
+   0.74
+  ],
+  [
+   "sql-datos-009",
+   "sql-datos-012",
+   0.71
+  ],
+  [
+   "sql-datos-009",
+   "sql-datos-013",
+   0.81
+  ],
+  [
+   "sql-datos-009",
+   "sql-datos-014",
+   0.84
+  ],
+  [
+   "sql-datos-009",
+   "sql-datos-015",
+   0.79
+  ],
+  [
+   "sql-datos-009",
+   "sql-datos-017",
+   0.76
+  ],
+  [
+   "sql-datos-009",
+   "sql-datos-021",
+   0.7
+  ],
+  [
+   "sql-datos-009",
+   "sql-datos-024",
+   0.73
+  ],
+  [
+   "sql-datos-012",
+   "sql-datos-013",
+   0.76
+  ],
+  [
+   "sql-datos-012",
+   "sql-datos-014",
+   0.74
+  ],
+  [
+   "sql-datos-013",
+   "sql-datos-014",
+   0.9
+  ],
+  [
+   "sql-datos-013",
+   "sql-datos-015",
+   0.84
+  ],
+  [
+   "sql-datos-013",
+   "sql-datos-017",
+   0.87
+  ],
+  [
+   "sql-datos-013",
+   "sql-datos-021",
+   0.79
+  ],
+  [
+   "sql-datos-013",
+   "sql-datos-022",
+   0.71
+  ],
+  [
+   "sql-datos-013",
+   "sql-datos-024",
+   0.77
+  ],
+  [
+   "sql-datos-014",
+   "sql-datos-015",
+   0.94
+  ],
+  [
+   "sql-datos-014",
+   "sql-datos-017",
+   0.78
+  ],
+  [
+   "sql-datos-014",
+   "sql-datos-021",
+   0.77
+  ],
+  [
+   "sql-datos-014",
+   "sql-datos-024",
+   0.75
+  ],
+  [
+   "sql-datos-015",
+   "sql-datos-017",
+   0.74
+  ],
+  [
+   "sql-datos-015",
+   "sql-datos-021",
+   0.73
+  ],
+  [
+   "sql-datos-015",
+   "sql-datos-024",
+   0.76
+  ],
+  [
+   "sql-datos-017",
+   "sql-datos-022",
+   0.71
+  ],
+  [
+   "sql-datos-017",
+   "sql-datos-024",
+   0.77
+  ],
+  [
+   "sql-datos-021",
+   "sql-datos-022",
+   0.85
+  ],
+  [
+   "transversal-087",
+   "transversal-088",
+   0.72
+  ]
+ ],
+ "errors": []
+}

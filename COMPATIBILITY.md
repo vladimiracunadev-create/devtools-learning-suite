@@ -1,6 +1,6 @@
 # Matriz de Compatibilidad (COMPATIBILITY)
 
-El objetivo de **Microsistemas** es mantener un umbral lo mas universal posible reduciendo la dependencia de componentes de servidor pesados, sin sacrificar metodologias modernas.
+El objetivo de **DevTools Learning Suite** es mantener un umbral lo mas universal posible reduciendo la dependencia de componentes de servidor pesados, sin sacrificar metodologias modernas.
 
 A continuacion se detalla el nivel de compatibilidad documentado y evidenciado a traves de nuestra automatizacion y pruebas empiricas.
 

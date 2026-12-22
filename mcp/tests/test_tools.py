@@ -25,7 +25,7 @@ def test_get_app_path_validation():
 
 def test_get_skill_path_validation():
     """Valida los nombres de playbooks/skills"""
-    assert get_skill_path("integrar-microsistema") is not None
+    assert get_skill_path("integrar-microapp") is not None
     assert get_skill_path("sudo rm -rf") is None
 
 

@@ -1,7 +1,6 @@
 """L10 - SOAP: construir, leer y responder Fault."""
 import xml.etree.ElementTree as ET
 
-
 SOAP = "http://schemas.xmlsoap.org/soap/envelope/"
 NS = "urn:ejemplo:encuestas"
 

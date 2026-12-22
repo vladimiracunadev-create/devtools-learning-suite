@@ -1,12 +1,12 @@
 # Arquitectura del Sistema (ARCHITECTURE)
 
-Este documento describe la estructura interna de **Microsistemas Suite**, los patrones arquitectonicos implementados, y el flujo de automatizacion del proyecto.
+Este documento describe la estructura interna de **DevTools Learning Suite**, los patrones arquitectonicos implementados, y el flujo de automatizacion del proyecto.
 
 ---
 
 ## 🧬 Patrones Arquitectonicos Identificados
 
-Microsistemas no sigue una unica arquitectura, sino una **combinacion deliberada** de patrones que resuelven distintas necesidades del sistema:
+DevTools Learning Suite no sigue una unica arquitectura, sino una **combinacion deliberada** de patrones que resuelven distintas necesidades del sistema:
 
 ### 1. 🧩 Monolito Modular (Modular Monolith)
 
@@ -48,7 +48,7 @@ graph LR
 ```
 
 **Por que Monolito Modular y no Microservicios?**
-Un verdadero microservicio requiere despliegue independiente, su propia base de datos y comunicacion por red. Microsistemas comparte un unico Apache y una BD MySQL, pero mantiene la **independencia logica** de cada app. Esto ofrece la simplicidad de un monolito con la organizacion de microservicios.
+Un verdadero microservicio requiere despliegue independiente, su propia base de datos y comunicacion por red. DevTools Learning Suite comparte un unico Apache y una BD MySQL, pero mantiene la **independencia logica** de cada app. Esto ofrece la simplicidad de un monolito con la organizacion de microservicios.
 
 ---
 
@@ -67,7 +67,7 @@ Las clases `Config` y `Database` implementan el **patron Singleton**, garantizan
 
 El proyecto sigue los principios de la metodologia [12-Factor App](https://12factor.net) disenada para aplicaciones SaaS modernas:
 
-| Factor                     | Implementacion en Microsistemas                              |
+| Factor                     | Implementacion en DevTools Learning Suite                              |
 | :------------------------- | :------------------------------------------------------------ |
 | **I. Codebase**            | Un repositorio Git, multiples despliegues (Docker, PHP CLI o servidor administrado). |
 | **II. Dependencies**       | Explicitas en `composer.json`, instaladas via `composer install`. |
@@ -82,12 +82,12 @@ El proyecto sigue los principios de la metodologia [12-Factor App](https://12fac
 
 ### 4. 📦 PHP Package Pattern (PSR-4)
 
-El directorio `src/` funciona como un **paquete PHP** con namespace `Microsistemas\` y autoloading PSR-4 via Composer:
+El directorio `src/` funciona como un **paquete PHP** con namespace `DevToolsSuite\` y autoloading PSR-4 via Composer:
 
 ```json
 "autoload": {
     "psr-4": {
-        "Microsistemas\\": "src/"
+        "DevToolsSuite\\": "src/"
     }
 }
 ```
@@ -152,8 +152,8 @@ graph TD
 
     subgraph "Capa de Aplicacion (Package Core)"
         Autoloader["Composer Autoloader"]
-        Config["Microsistemas\Core\Config"]
-        Database["Microsistemas\Core\Database"]
+        Config["DevToolsSuite\Core\Config"]
+        Database["DevToolsSuite\Core\Database"]
     end
 
     subgraph "Infraestructura"
@@ -173,9 +173,9 @@ graph TD
 
 ## 📦 El Paquete PHP (`src/`)
 
-La logica compartida se organiza bajo el namespace `Microsistemas\`.
+La logica compartida se organiza bajo el namespace `DevToolsSuite\`.
 
-### `Microsistemas\Core\Config`
+### `DevToolsSuite\Core\Config`
 
 Centraliza el acceso a la configuracion.
 
@@ -183,7 +183,7 @@ Centraliza el acceso a la configuracion.
 - Metodo `get($key, $default)` para recuperacion segura.
 - Patron Singleton con `getInstance()`.
 
-### `Microsistemas\Core\Database`
+### `DevToolsSuite\Core\Database`
 
 Gestiona el ciclo de vida de las conexiones a base de datos.
 
@@ -232,4 +232,4 @@ CVE-2026-109618 y CVE-2026-109619:
 
 ## Conclusion
 
-Microsistemas es un **Monolito Modular** con Core compartido, infraestructura containerizada y CI/CD automatizado. No es un microservicio puro (todo corre en un unico Apache), pero cada app es suficientemente independiente como para extraerse a su propio servicio si la escala lo requiere en el futuro. Esta arquitectura ofrece el **mejor balance entre simplicidad operativa y flexibilidad de evolucion**.
+DevTools Learning Suite es un **Monolito Modular** con Core compartido, infraestructura containerizada y CI/CD automatizado. No es un microservicio puro (todo corre en un unico Apache), pero cada app es suficientemente independiente como para extraerse a su propio servicio si la escala lo requiere en el futuro. Esta arquitectura ofrece el **mejor balance entre simplicidad operativa y flexibilidad de evolucion**.

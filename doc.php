@@ -29,7 +29,7 @@ $documentBasePath = $appBasePath . ($isDocsDocument ? 'docs/' : '');
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="<?php echo htmlspecialchars($documentBasePath); ?>">
     <title>
-        <?php echo htmlspecialchars($file); ?> | Documentación Microsistemas
+        <?php echo htmlspecialchars($file); ?> | Documentación DevTools Learning Suite
     </title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap"
         rel="stylesheet">

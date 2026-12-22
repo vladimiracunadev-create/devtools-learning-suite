@@ -1,7 +1,7 @@
 services:
   web:
     build: .
-    container_name: microsistemas-web
+    container_name: devtools-suite-web
     ports:
       # SEGURIDAD: bind a loopback para evitar exposicion en red local o Internet.
       # Apache corre en puerto interno 8080 (no-root). Solo cambia a
@@ -30,7 +30,7 @@ services:
       db:
         condition: service_healthy
     networks:
-      - microsistemas-net
+      - devtools-suite-net
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/apps/CapacitySim/health/"]
       interval: 30s
@@ -45,7 +45,7 @@ services:
 
   db:
     image: mysql:8.4.13
-    container_name: microsistemas-db
+    container_name: devtools-suite-db
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_PASS:?Copia .env.example a .env y define DB_PASS antes de levantar}
       MYSQL_DATABASE: ${DB_NAME:-portal_portafolio}
@@ -63,7 +63,7 @@ services:
       # Nunca exponer 0.0.0.0:3306 — permite conexion directa desde la red.
       - "127.0.0.1:3306:3306"
     networks:
-      - microsistemas-net
+      - devtools-suite-net
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_PASS}"]
       interval: 10s
@@ -77,7 +77,7 @@ services:
           memory: 512M
 
 networks:
-  microsistemas-net:
+  devtools-suite-net:
     driver: bridge
 
 volumes:

@@ -1,7 +1,6 @@
 """L03 - Optimización de consultas con EXPLAIN QUERY PLAN."""
 import sqlite3
 
-
 LENTA = "SELECT COUNT(*) FROM evento WHERE region = 'R2' AND substr(fecha, 1, 7) = '2026-03'"
 
 

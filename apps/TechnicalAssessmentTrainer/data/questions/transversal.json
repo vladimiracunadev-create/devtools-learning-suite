@@ -1,0 +1,3791 @@
+{
+ "schemaVersion": 1,
+ "area": "transversal",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "lbgae",
+   "title": "DFL 1/19.653: Ley Orgánica Constitucional de Bases Generales de la Administración del Estado (BCN)",
+   "url": "https://www.bcn.cl/leychile/navegar?idNorma=191865"
+  },
+  {
+   "id": "probidad",
+   "title": "Ley 20.880 sobre probidad en la función pública (BCN)",
+   "url": "https://www.bcn.cl/leychile/navegar?idNorma=1086062"
+  },
+  {
+   "id": "estatuto",
+   "title": "DFL 29: texto refundido de la Ley 18.834, Estatuto Administrativo (BCN)",
+   "url": "https://www.bcn.cl/leychile/navegar?idNorma=236392"
+  },
+  {
+   "id": "transp",
+   "title": "Ley 20.285 sobre acceso a la información pública (BCN)",
+   "url": "https://www.bcn.cl/leychile/navegar?idNorma=276363"
+  },
+  {
+   "id": "proc",
+   "title": "Ley 19.880 de procedimientos administrativos (BCN)",
+   "url": "https://www.bcn.cl/leychile/navegar?idNorma=210676"
+  },
+  {
+   "id": "l19628",
+   "title": "Ley 19.628 sobre protección de la vida privada (BCN)",
+   "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599"
+  },
+  {
+   "id": "l21719",
+   "title": "Ley 21.719 de protección de datos personales (BCN)",
+   "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+  },
+  {
+   "id": "l21855",
+   "title": "Ley 21.855, Diario Oficial del 23 de noviembre de 2026",
+   "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf"
+  },
+  {
+   "id": "ciber",
+   "title": "Ley 21.663 marco de ciberseguridad (BCN)",
+   "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Probidad administrativa",
+   "def": "Conducta funcionaria intachable y desempeño honesto y leal, con preeminencia del interés general sobre el particular."
+  },
+  {
+   "term": "Transparencia activa",
+   "def": "Publicación permanente de información en sitios electrónicos sin que nadie la solicite."
+  },
+  {
+   "term": "Transparencia pasiva",
+   "def": "Entrega de información en respuesta a una solicitud de acceso."
+  },
+  {
+   "term": "Dato personal",
+   "def": "Información concerniente a personas naturales identificadas o identificables."
+  },
+  {
+   "term": "Dato sensible",
+   "def": "Dato personal sobre características físicas o morales, o sobre la vida privada o intimidad."
+  },
+  {
+   "term": "Días hábiles",
+   "def": "En la Ley 19.880, todos salvo sábados, domingos y festivos."
+  }
+ ],
+ "questions": [
+  {
+   "id": "transversal-001",
+   "sub": "Probidad",
+   "comp": "Definir el principio de probidad",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué exige principalmente el principio de probidad administrativa en Chile?",
+   "options": [
+    {
+     "t": "Obediencia sin reservas a cualquier instrucción de la jefatura directa",
+     "ok": false,
+     "why": "La obediencia tiene límites y no define la probidad."
+    },
+    {
+     "t": "Conducta intachable, desempeño honesto y leal, y preeminencia del interés general",
+     "ok": true,
+     "why": "Es la formulación legal del principio."
+    },
+    {
+     "t": "Cumplimiento de metas institucionales por sobre los procedimientos legales",
+     "ok": false,
+     "why": "Las metas no autorizan saltarse la ley."
+    },
+    {
+     "t": "Reserva absoluta de toda la información que se produce en el servicio",
+     "ok": false,
+     "why": "La regla general es la publicidad, con excepciones."
+    }
+   ],
+   "concept": "La probidad aplica a autoridades y funcionarios, de planta o a contrata.",
+   "pitfall": "Reducir la probidad a no robar.",
+   "sec": 45,
+   "refs": [
+    "lbgae",
+    "probidad"
+   ],
+   "tags": [
+    "probidad"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-002",
+   "sub": "Probidad",
+   "comp": "Actuar ante un conflicto de interés",
+   "level": 2,
+   "type": "single",
+   "stem": "Caso ficticio: debes evaluar una cotización y descubres que la empresa pertenece a tu hermano. ¿Qué corresponde?",
+   "options": [
+    {
+     "t": "Informarlo por escrito a la jefatura y abstenerte de intervenir",
+     "ok": true,
+     "why": "Se debe evitar participar en asuntos con interés personal o de parientes cercanos."
+    },
+    {
+     "t": "Evaluar con especial rigor y no mencionar el parentesco",
+     "ok": false,
+     "why": "La objetividad declarada por uno mismo no elimina el conflicto."
+    },
+    {
+     "t": "Pedir a tu hermano que mejore el precio para justificar la elección",
+     "ok": false,
+     "why": "Agrava la falta al usar la posición en favor de un tercero."
+    },
+    {
+     "t": "Evaluar y mencionarlo solo si la empresa resulta adjudicada",
+     "ok": false,
+     "why": "La abstención debe ser previa a la intervención."
+    }
+   ],
+   "concept": "El conflicto de interés se gestiona declarando y absteniéndose, no confiando en la buena intención.",
+   "pitfall": "Creer que solo hay falta si existe daño económico.",
+   "sec": 55,
+   "refs": [
+    "lbgae",
+    "probidad"
+   ],
+   "tags": [
+    "probidad"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-003",
+   "sub": "Probidad",
+   "comp": "Evaluar regalos de proveedores",
+   "level": 2,
+   "type": "single",
+   "stem": "Un proveedor con un contrato en evaluación te ofrece un computador portátil \"como atención\". ¿Qué haces?",
+   "options": [
+    {
+     "t": "Aceptarlo después de que se firme el contrato",
+     "ok": false,
+     "why": "Se ofrece en razón del cargo, antes o después."
+    },
+    {
+     "t": "Rechazarlo y dejar constancia ante la jefatura",
+     "ok": true,
+     "why": "No se pueden solicitar ni aceptar donativos o ventajas en razón del cargo; las excepciones son protocolares o de mera cortesía."
+    },
+    {
+     "t": "Aceptarlo si compartes su uso con tu equipo",
+     "ok": false,
+     "why": "Compartir el beneficio no lo vuelve lícito."
+    },
+    {
+     "t": "Aceptarlo y usarlo solo para tareas del servicio",
+     "ok": false,
+     "why": "Sigue siendo una ventaja recibida fuera de los canales formales."
+    }
+   ],
+   "concept": "La excepción de cortesía no cubre bienes de valor ofrecidos por interesados.",
+   "pitfall": "Pensar que no hay problema si no se pidió.",
+   "sec": 55,
+   "refs": [
+    "lbgae"
+   ],
+   "tags": [
+    "probidad"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-004",
+   "sub": "Probidad",
+   "comp": "Reconocer conductas contrarias a la probidad",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Cuáles de estas conductas contravienen especialmente el principio de probidad según la ley de bases?",
+   "options": [
+    {
+     "t": "Solicitar una aclaración escrita sobre una instrucción ambigua",
+     "ok": false,
+     "why": "Es una práctica diligente."
+    },
+    {
+     "t": "Informar un error propio en un reporte ya entregado",
+     "ok": false,
+     "why": "Es coherente con un desempeño honesto."
+    },
+    {
+     "t": "Presentar una denuncia a sabiendas de que es falsa para perjudicar",
+     "ok": true,
+     "why": "Las denuncias infundadas con ánimo de perjudicar también se sancionan."
+    },
+    {
+     "t": "Usar información reservada en beneficio propio o de terceros",
+     "ok": true,
+     "why": "Está entre las conductas enumeradas."
+    },
+    {
+     "t": "Utilizar bienes o tiempo de la institución para fines particulares",
+     "ok": true,
+     "why": "Está entre las conductas enumeradas."
+    }
+   ],
+   "concept": "La ley enumera conductas que contravienen especialmente la probidad.",
+   "pitfall": "Creer que el uso particular menor de recursos es irrelevante.",
+   "sec": 70,
+   "refs": [
+    "lbgae"
+   ],
+   "tags": [
+    "probidad"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-005",
+   "sub": "Probidad",
+   "comp": "Conocer plazos de la declaración de intereses y patrimonio",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Para quien está obligado a presentarla, ¿dentro de cuántos días desde que asume el cargo debe entregar la declaración de intereses y patrimonio según la Ley 20.880?",
+   "answer": 30,
+   "tol": 0,
+   "why": "El plazo es de 30 días desde la asunción; además se actualiza en marzo de cada año y tras el cese de funciones.",
+   "concept": "La declaración permite detectar y prevenir conflictos de interés; no todo trabajador está obligado.",
+   "pitfall": "Suponer que todos los funcionarios deben declarar.",
+   "sec": 110,
+   "refs": [
+    "probidad"
+   ],
+   "tags": [
+    "probidad"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-006",
+   "sub": "Deberes funcionarios",
+   "comp": "Actuar ante una orden que se estima ilegal",
+   "level": 3,
+   "type": "single",
+   "stem": "Un funcionario regido por el Estatuto Administrativo recibe una orden que considera ilegal. ¿Qué establece el Estatuto?",
+   "options": [
+    {
+     "t": "Publicar la orden en redes sociales para que se revise",
+     "ok": false,
+     "why": "No es el canal previsto y puede vulnerar la reserva."
+    },
+    {
+     "t": "Cumplirla de inmediato y comentar la duda solo con colegas",
+     "ok": false,
+     "why": "Omite el deber de representar."
+    },
+    {
+     "t": "Negarse verbalmente a cumplirla y abandonar la tarea sin dejar registro alguno, quedando la responsabilidad en la jefatura",
+     "ok": false,
+     "why": "La representación debe ser escrita."
+    },
+    {
+     "t": "Representarla por escrito; si la jefatura la reitera por escrito, cumplirla y la responsabilidad es de quien insistió",
+     "ok": true,
+     "why": "Es el mecanismo de representación, con copia posterior a la jefatura superior."
+    }
+   ],
+   "concept": "La representación protege la legalidad y delimita responsabilidades.",
+   "pitfall": "Confundir representar con desobedecer. Esto no cubre el deber de denunciar hechos delictuosos.",
+   "sec": 65,
+   "refs": [
+    "estatuto"
+   ],
+   "tags": [
+    "deberes funcionarios"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-007",
+   "sub": "Deberes funcionarios",
+   "comp": "Denunciar hechos con caracteres de delito",
+   "level": 2,
+   "type": "single",
+   "stem": "Caso ficticio: en tu trabajo detectas facturas que parecen falsificadas para desviar fondos. Si te rige el Estatuto Administrativo, ¿qué deber tienes?",
+   "options": [
+    {
+     "t": "Investigar por tu cuenta hasta reunir una prueba completa y recién entonces avisar",
+     "ok": false,
+     "why": "No te corresponde investigar y se puede perder evidencia."
+    },
+    {
+     "t": "Informar solo a la empresa que emitió las facturas",
+     "ok": false,
+     "why": "Alerta a un posible involucrado y no cumple el deber."
+    },
+    {
+     "t": "Corregir los registros para que no se siga pagando",
+     "ok": false,
+     "why": "Alterar registros puede destruir evidencia."
+    },
+    {
+     "t": "Denunciar con prontitud ante el Ministerio Público, las policías o un tribunal penal",
+     "ok": true,
+     "why": "El Estatuto obliga a denunciar hechos con caracteres de delito conocidos en el cargo."
+    }
+   ],
+   "concept": "El deber de denunciar no exige certeza del delito, sino conocimiento de hechos que revistan esos caracteres.",
+   "pitfall": "Creer que avisar informalmente a un colega basta.",
+   "sec": 55,
+   "refs": [
+    "estatuto"
+   ],
+   "tags": [
+    "deberes funcionarios"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-008",
+   "sub": "Ética",
+   "comp": "Informar errores en datos",
+   "level": 2,
+   "type": "single",
+   "stem": "Detectas que un indicador que entregaste ayer tenía un error y ya se presentó a la jefatura. ¿Cuál es la mejor actuación?",
+   "options": [
+    {
+     "t": "Esperar a que otra persona lo detecte, para no generar una alarma innecesaria",
+     "ok": false,
+     "why": "Aumenta el daño y afecta la confianza."
+    },
+    {
+     "t": "Ajustar la base para que coincida con lo presentado",
+     "ok": false,
+     "why": "Es manipular datos."
+    },
+    {
+     "t": "Corregirlo en la próxima entrega sin mencionarlo",
+     "ok": false,
+     "why": "Mantiene decisiones basadas en información falsa."
+    },
+    {
+     "t": "Avisar de inmediato, explicar el impacto y entregar la cifra corregida",
+     "ok": true,
+     "why": "Permite revisar decisiones tomadas con el dato erróneo."
+    }
+   ],
+   "concept": "La honestidad profesional incluye comunicar errores propios.",
+   "pitfall": "Confundir lealtad con ocultar problemas.",
+   "sec": 55,
+   "refs": [
+    "lbgae"
+   ],
+   "tags": [
+    "ética"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-009",
+   "sub": "Confidencialidad",
+   "comp": "Responder a solicitudes informales de datos",
+   "level": 1,
+   "type": "single",
+   "stem": "Un colega de otra área te pide por mensajería personal un listado con datos de funcionarios \"para avanzar rápido\". ¿Qué haces?",
+   "options": [
+    {
+     "t": "Enviarlo por la misma mensajería, pero eliminando antes la columna de los nombres",
+     "ok": false,
+     "why": "Los datos pueden seguir identificando y el canal no es adecuado."
+    },
+    {
+     "t": "Enviarlo porque es de la misma institución",
+     "ok": false,
+     "why": "Pertenecer a la institución no da acceso a todo."
+    },
+    {
+     "t": "Pedir que lo solicite por el canal formal, indicando finalidad y autorización",
+     "ok": true,
+     "why": "Permite verificar competencia, finalidad y necesidad."
+    },
+    {
+     "t": "Enviarlo a su correo particular para dejar registro",
+     "ok": false,
+     "why": "Saca la información del entorno institucional."
+    }
+   ],
+   "concept": "Principio de necesidad de saber y canales controlados.",
+   "pitfall": "Asumir que la confianza personal reemplaza la autorización.",
+   "sec": 45,
+   "refs": [
+    "l19628",
+    "estatuto"
+   ],
+   "tags": [
+    "confidencialidad"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-010",
+   "sub": "Confidencialidad",
+   "comp": "Reconocer la duración del deber de secreto",
+   "level": 2,
+   "type": "tf",
+   "stem": "Según la Ley 19.628, la obligación de secreto de quienes trabajan en el tratamiento de datos personales de fuentes no accesibles al público termina cuando dejan sus funciones.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "Es falso: la obligación subsiste después de terminadas las actividades en ese campo."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Es falso: la obligación subsiste después de terminadas las actividades en ese campo."
+    }
+   ],
+   "concept": "El deber de reserva sobre datos personales persiste en el tiempo.",
+   "pitfall": "Llevarse bases de datos al cambiar de trabajo.",
+   "sec": 40,
+   "refs": [
+    "l19628"
+   ],
+   "tags": [
+    "confidencialidad"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-011",
+   "sub": "Seguridad de la información",
+   "comp": "Reaccionar ante un envío erróneo",
+   "level": 2,
+   "type": "single",
+   "stem": "Enviaste por error un archivo con datos personales a un destinatario externo. ¿Qué haces primero?",
+   "options": [
+    {
+     "t": "Borrar el correo de tu bandeja de enviados",
+     "ok": false,
+     "why": "No lo elimina del destinatario y destruye evidencia."
+    },
+    {
+     "t": "Avisar de inmediato según el protocolo de incidentes y aportar los detalles",
+     "ok": true,
+     "why": "Permite contener el daño y cumplir las obligaciones que correspondan."
+    },
+    {
+     "t": "Pedir al destinatario que lo borre y, si confirma, no informar a nadie más",
+     "ok": false,
+     "why": "La gestión del incidente no es individual."
+    },
+    {
+     "t": "Esperar a ver si el destinatario responde",
+     "ok": false,
+     "why": "Pierde tiempo de contención."
+    }
+   ],
+   "concept": "Reportar pronto es parte de la protección de la información.",
+   "pitfall": "Ocultar el incidente por temor.",
+   "sec": 55,
+   "refs": [
+    "l19628"
+   ],
+   "tags": [
+    "seguridad de la información"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-012",
+   "sub": "Seguridad de la información",
+   "comp": "Conocer la alerta temprana de ciberincidentes",
+   "level": 3,
+   "type": "single",
+   "stem": "Según la Ley 21.663, ¿cuál es el plazo máximo de la alerta temprana al CSIRT Nacional que deben enviar las instituciones obligadas ante un incidente significativo?",
+   "options": [
+    {
+     "t": "15 días corridos desde que ocurre",
+     "ok": false,
+     "why": "Es el plazo asociado al informe final, contado desde la alerta temprana."
+    },
+    {
+     "t": "72 horas desde que se tiene conocimiento",
+     "ok": false,
+     "why": "Corresponde, como regla general, a la actualización con evaluación inicial."
+    },
+    {
+     "t": "10 días hábiles desde la notificación",
+     "ok": false,
+     "why": "No es un plazo de la alerta temprana."
+    },
+    {
+     "t": "3 horas desde que se tiene conocimiento",
+     "ok": true,
+     "why": "Es el plazo de la alerta temprana; luego vienen una actualización y un informe final."
+    }
+   ],
+   "concept": "El reporte es escalonado: alerta, actualización e informe final.",
+   "pitfall": "Esperar el diagnóstico completo para avisar. El funcionario debe avisar de inmediato por su canal interno.",
+   "sec": 65,
+   "refs": [
+    "ciber"
+   ],
+   "tags": [
+    "seguridad de la información"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-013",
+   "sub": "Datos personales",
+   "comp": "Identificar la ley aplicable a diciembre de 2026",
+   "level": 3,
+   "type": "single",
+   "stem": "A diciembre de 2026, ¿desde cuándo rige la reforma de la Ley 21.719 sobre protección de datos personales?",
+   "options": [
+    {
+     "t": "Desde el 15 de octubre de 2027, por la modificación de la Ley 21.855",
+     "ok": true,
+     "why": "La Ley 21.855, publicada el 23 de noviembre de 2026, reemplazó la fecha original."
+    },
+    {
+     "t": "Desde el 1 de diciembre de 2026, como disponía el texto original",
+     "ok": false,
+     "why": "Esa fecha fue reemplazada antes de cumplirse."
+    },
+    {
+     "t": "Desde su publicación en diciembre de 2024, sin periodo diferido",
+     "ok": false,
+     "why": "La ley se publicó con vigencia diferida."
+    },
+    {
+     "t": "Desde el 1 de diciembre de 2027, como proponía el proyecto inicial",
+     "ok": false,
+     "why": "El texto aprobado fijó el 15 de octubre de 2027."
+    }
+   ],
+   "concept": "Hasta que entre en vigor la reforma, rige la Ley 19.628 en su texto actual. Conviene preparar el cumplimiento desde ya.",
+   "pitfall": "Estudiar con material anterior a noviembre de 2026 que da por vigente la reforma.",
+   "sec": 65,
+   "refs": [
+    "l21855"
+   ],
+   "tags": [
+    "datos personales"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-014",
+   "sub": "Datos personales",
+   "comp": "Reconocer un dato sensible",
+   "level": 1,
+   "type": "single",
+   "stem": "Según la Ley 19.628, ¿cuál de estos es un dato sensible?",
+   "options": [
+    {
+     "t": "El número de inventario de un escritorio",
+     "ok": false,
+     "why": "No se refiere a una persona."
+    },
+    {
+     "t": "El total anual de solicitudes recibidas",
+     "ok": false,
+     "why": "Es un agregado estadístico."
+    },
+    {
+     "t": "El stock mensual agregado de una bodega",
+     "ok": false,
+     "why": "No concierne a una persona identificable."
+    },
+    {
+     "t": "El diagnóstico médico de una persona",
+     "ok": true,
+     "why": "Los estados de salud son datos sensibles."
+    }
+   ],
+   "concept": "Los datos sensibles tienen protección reforzada.",
+   "pitfall": "Tratar los datos de salud como cualquier columna.",
+   "sec": 45,
+   "refs": [
+    "l19628"
+   ],
+   "tags": [
+    "datos personales"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-015",
+   "sub": "Datos personales",
+   "comp": "Conocer cuándo se pueden tratar datos sensibles",
+   "level": 2,
+   "type": "multi",
+   "stem": "Según el artículo 10 de la Ley 19.628, ¿en qué casos se admite tratar datos sensibles?",
+   "options": [
+    {
+     "t": "Cuando facilitan un análisis interno de interés",
+     "ok": false,
+     "why": "El interés analítico no es una excepción."
+    },
+    {
+     "t": "Cuando la ley lo autoriza",
+     "ok": true,
+     "why": "Es una de las excepciones."
+    },
+    {
+     "t": "Cuando quien los trata promete guardar reserva",
+     "ok": false,
+     "why": "La reserva es obligatoria, pero no autoriza el tratamiento."
+    },
+    {
+     "t": "Cuando existe consentimiento del titular",
+     "ok": true,
+     "why": "Es una de las excepciones."
+    },
+    {
+     "t": "Cuando son necesarios para determinar u otorgar beneficios de salud a sus titulares",
+     "ok": true,
+     "why": "Es una de las excepciones."
+    }
+   ],
+   "concept": "La regla general es la prohibición, con excepciones.",
+   "pitfall": "Usar datos de salud en modelos porque \"ya están en la base\".",
+   "sec": 70,
+   "refs": [
+    "l19628"
+   ],
+   "tags": [
+    "datos personales"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-016",
+   "sub": "Datos personales",
+   "comp": "Respetar la finalidad",
+   "level": 2,
+   "type": "single",
+   "stem": "Se recolectaron teléfonos de personas para coordinar entregas. Otra área quiere usarlos para una campaña distinta. ¿Qué principio está en juego?",
+   "options": [
+    {
+     "t": "Celeridad: pueden usarse si la campaña es urgente",
+     "ok": false,
+     "why": "La urgencia no cambia la finalidad."
+    },
+    {
+     "t": "Finalidad: usarlos para los fines de su recolección, salvo habilitación legal",
+     "ok": true,
+     "why": "La Ley 19.628 limita el uso a la finalidad de la recolección, con excepciones como fuentes accesibles al público."
+    },
+    {
+     "t": "Gratuidad: pueden reutilizarse porque no se pagó por obtenerlos",
+     "ok": false,
+     "why": "El costo no determina la licitud."
+    },
+    {
+     "t": "Publicidad: todo dato en poder del Estado puede difundirse y reutilizarse libremente",
+     "ok": false,
+     "why": "La publicidad de actos no libera los datos personales."
+    }
+   ],
+   "concept": "Cada tratamiento debe tener fundamento y finalidad.",
+   "pitfall": "Creer que la institución \"es dueña\" de los datos.",
+   "sec": 55,
+   "refs": [
+    "l19628"
+   ],
+   "tags": [
+    "datos personales"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-017",
+   "sub": "Datos personales",
+   "comp": "Conocer la regla para organismos públicos",
+   "level": 3,
+   "type": "single",
+   "stem": "Según la Ley 19.628, ¿bajo qué condición un organismo público puede tratar datos personales sin consentimiento del titular?",
+   "options": [
+    {
+     "t": "Respecto de cualquier materia, por ser parte del Estado",
+     "ok": false,
+     "why": "La habilitación se limita a su competencia."
+    },
+    {
+     "t": "Respecto de materias de su competencia y sujetándose a las reglas de la ley",
+     "ok": true,
+     "why": "Es la regla del artículo 20."
+    },
+    {
+     "t": "Nunca, porque siempre requiere consentimiento escrito",
+     "ok": false,
+     "why": "La ley exime del consentimiento en el ámbito de competencia."
+    },
+    {
+     "t": "Solamente cuando los datos provienen de redes sociales abiertas a todo el público",
+     "ok": false,
+     "why": "No es la condición establecida."
+    }
+   ],
+   "concept": "Competencia y finalidad delimitan el tratamiento estatal.",
+   "pitfall": "Interpretar la exención del consentimiento como libertad total de uso.",
+   "sec": 65,
+   "refs": [
+    "l19628"
+   ],
+   "tags": [
+    "datos personales"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-018",
+   "sub": "Datos personales",
+   "comp": "Reconocer derechos del titular vigentes",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Cuáles de estos derechos reconoce al titular la Ley 19.628 vigente?",
+   "options": [
+    {
+     "t": "Exigir la modificación de datos erróneos o inexactos",
+     "ok": true,
+     "why": "Procede cuando se acredita el error."
+    },
+    {
+     "t": "Pedir información sobre sus datos, su procedencia y destinatarios",
+     "ok": true,
+     "why": "Es el derecho de información o acceso."
+    },
+    {
+     "t": "Modificar directamente la base de datos del responsable",
+     "ok": false,
+     "why": "Se ejerce mediante solicitud, no accediendo al sistema."
+    },
+    {
+     "t": "Pedir la eliminación de datos sin fundamento legal o caducos",
+     "ok": true,
+     "why": "Está previsto en la ley."
+    },
+    {
+     "t": "Cobrar una indemnización automática por cada consulta de sus datos",
+     "ok": false,
+     "why": "No existe tal pago automático."
+    }
+   ],
+   "concept": "Acceso, modificación, eliminación y bloqueo son gestiones gratuitas.",
+   "pitfall": "Mezclar los derechos nuevos de la Ley 21.719 con el régimen vigente.",
+   "sec": 70,
+   "refs": [
+    "l19628"
+   ],
+   "tags": [
+    "datos personales"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-019",
+   "sub": "Datos personales",
+   "comp": "Anticipar derechos del nuevo régimen",
+   "level": 4,
+   "type": "single",
+   "stem": "Entre las novedades que la Ley 21.719 incorporará cuando entre en vigor, ¿cuál se refiere a recibir una copia de los datos en un formato estructurado y de uso común?",
+   "options": [
+    {
+     "t": "Rectificación",
+     "ok": false,
+     "why": "Corrige datos inexactos o incompletos."
+    },
+    {
+     "t": "Supresión",
+     "ok": false,
+     "why": "Elimina datos en los casos previstos."
+    },
+    {
+     "t": "Portabilidad",
+     "ok": true,
+     "why": "Permite recibir y trasladar los datos."
+    },
+    {
+     "t": "Oposición",
+     "ok": false,
+     "why": "Permite oponerse a un tratamiento específico."
+    }
+   ],
+   "concept": "La Ley 21.719 agrega portabilidad y reglas sobre decisiones automatizadas; rige desde el 15 de octubre de 2027.",
+   "pitfall": "Presentar estos derechos como exigibles bajo esa ley antes de su vigencia.",
+   "sec": 75,
+   "refs": [
+    "l21719",
+    "l21855"
+   ],
+   "tags": [
+    "datos personales"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-020",
+   "sub": "Transparencia",
+   "comp": "Distinguir transparencia activa y pasiva",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Cuál es un ejemplo de transparencia activa?",
+   "options": [
+    {
+     "t": "Notificar a un tercero que otra persona solicitó acceder a información que le afecta",
+     "ok": false,
+     "why": "Es una etapa de una solicitud de acceso."
+    },
+    {
+     "t": "Reclamar ante el Consejo para la Transparencia",
+     "ok": false,
+     "why": "Es un recurso del solicitante."
+    },
+    {
+     "t": "Responder a una persona que pidió copia de un contrato",
+     "ok": false,
+     "why": "Es transparencia pasiva."
+    },
+    {
+     "t": "Publicar y actualizar mensualmente en el sitio web la información que exige la ley",
+     "ok": true,
+     "why": "Se publica sin necesidad de solicitud."
+    }
+   ],
+   "concept": "Activa: publicar de oficio. Pasiva: responder solicitudes.",
+   "pitfall": "Creer que publicar en la web reemplaza responder solicitudes en todos los casos.",
+   "sec": 45,
+   "refs": [
+    "transp"
+   ],
+   "tags": [
+    "transparencia"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-021",
+   "sub": "Transparencia",
+   "comp": "Conocer el plazo de respuesta de acceso",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Cuál es el plazo ordinario, en días hábiles y sin prórroga, para responder una solicitud de acceso a la información según la Ley 20.285?",
+   "answer": 20,
+   "tol": 0,
+   "why": "El artículo 14 fija 20 días hábiles, prorrogables excepcionalmente por otros 10 si se comunica antes del vencimiento.",
+   "concept": "El plazo corre desde la recepción de una solicitud que cumpla los requisitos.",
+   "pitfall": "Contarlos como días corridos.",
+   "sec": 100,
+   "refs": [
+    "transp"
+   ],
+   "tags": [
+    "transparencia"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-022",
+   "sub": "Transparencia",
+   "comp": "Aplicar el principio de divisibilidad",
+   "level": 3,
+   "type": "single",
+   "stem": "Un documento solicitado contiene partes públicas y otras sujetas a reserva. ¿Qué corresponde en general?",
+   "options": [
+    {
+     "t": "Redactar un documento nuevo que resuma solo las conclusiones favorables",
+     "ok": false,
+     "why": "No reemplaza la entrega de la información pública."
+    },
+    {
+     "t": "Denegar todo el documento para evitar errores",
+     "ok": false,
+     "why": "La reserva parcial no justifica ocultarlo completo."
+    },
+    {
+     "t": "Entregar todo porque existe una parte pública",
+     "ok": false,
+     "why": "Vulneraría la reserva."
+    },
+    {
+     "t": "Entregar las partes públicas resguardando las reservadas, de forma fundada",
+     "ok": true,
+     "why": "Es el principio de divisibilidad."
+    }
+   ],
+   "concept": "La reserva se limita a lo que efectivamente la requiere.",
+   "pitfall": "Aplicar el secreto por comodidad.",
+   "sec": 65,
+   "refs": [
+    "transp"
+   ],
+   "tags": [
+    "transparencia"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-023",
+   "sub": "Transparencia",
+   "comp": "Reconocer causales de reserva",
+   "level": 3,
+   "type": "multi",
+   "stem": "¿Cuáles de estas son causales de secreto o reserva contempladas en la Ley 20.285?",
+   "options": [
+    {
+     "t": "Que la información pueda generar críticas a la autoridad",
+     "ok": false,
+     "why": "La incomodidad no es causal."
+    },
+    {
+     "t": "Que el solicitante no explique para qué la quiere",
+     "ok": false,
+     "why": "No se exige justificar el interés."
+    },
+    {
+     "t": "Afectación de la seguridad de la Nación",
+     "ok": true,
+     "why": "Está en el artículo 21."
+    },
+    {
+     "t": "Afectación de los derechos de las personas",
+     "ok": true,
+     "why": "Está en el artículo 21."
+    },
+    {
+     "t": "Afectación del debido cumplimiento de las funciones del órgano",
+     "ok": true,
+     "why": "Está en el artículo 21."
+    }
+   ],
+   "concept": "Las causales son las que la ley establece y se fundamentan en el caso.",
+   "pitfall": "Crear reservas por simple instrucción informal.",
+   "sec": 80,
+   "refs": [
+    "transp"
+   ],
+   "tags": [
+    "transparencia"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-024",
+   "sub": "Transparencia",
+   "comp": "Identificar el órgano de reclamo",
+   "level": 2,
+   "type": "single",
+   "stem": "Vencido el plazo sin respuesta a una solicitud de acceso a un servicio sujeto a esa vía, ¿ante quién puede recurrir la persona?",
+   "options": [
+    {
+     "t": "Servicio de Registro Civil",
+     "ok": false,
+     "why": "No resuelve amparos de acceso."
+    },
+    {
+     "t": "Dirección Nacional del Servicio Civil",
+     "ok": false,
+     "why": "Gestiona materias de empleo público, no estos amparos."
+    },
+    {
+     "t": "Consejo para la Transparencia",
+     "ok": true,
+     "why": "La Ley 20.285 prevé el amparo ante el Consejo, dentro de 15 días."
+    },
+    {
+     "t": "Biblioteca del Congreso Nacional",
+     "ok": false,
+     "why": "Difunde la legislación, no resuelve reclamos."
+    }
+   ],
+   "concept": "El amparo es el mecanismo ante denegación o falta de respuesta.",
+   "pitfall": "Pensar que sin respuesta no hay recurso.",
+   "sec": 55,
+   "refs": [
+    "transp"
+   ],
+   "tags": [
+    "transparencia"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-025",
+   "sub": "Gestión documental",
+   "comp": "Conocer la forma del procedimiento administrativo",
+   "level": 2,
+   "type": "single",
+   "stem": "Según la Ley 19.880 vigente, ¿cómo deben constar por regla general el procedimiento y sus actos?",
+   "options": [
+    {
+     "t": "Por escrito a través de medios electrónicos, salvo excepción legal",
+     "ok": true,
+     "why": "Es el principio de escrituración vigente."
+    },
+    {
+     "t": "De forma verbal, con registro solo del acto final",
+     "ok": false,
+     "why": "La regla es la escrituración."
+    },
+    {
+     "t": "En papel y con firma manuscrita, aunque exista plataforma electrónica",
+     "ok": false,
+     "why": "La regla general es el medio electrónico."
+    },
+    {
+     "t": "En el medio que prefiera cada funcionario",
+     "ok": false,
+     "why": "No queda a elección individual."
+    }
+   ],
+   "concept": "El procedimiento se registra en expediente electrónico.",
+   "pitfall": "Resolver asuntos por mensajería sin incorporarlos al expediente.",
+   "sec": 55,
+   "refs": [
+    "proc"
+   ],
+   "tags": [
+    "gestión documental"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-026",
+   "sub": "Gestión documental",
+   "comp": "Ordenar etapas del procedimiento",
+   "level": 2,
+   "type": "order",
+   "stem": "Ordena las etapas del procedimiento administrativo según la Ley 19.880.",
+   "items": [
+    "Iniciación",
+    "Instrucción",
+    "Finalización"
+   ],
+   "why": "El artículo 18 define una secuencia de iniciación, instrucción y finalización.",
+   "concept": "El procedimiento es una serie de actos vinculados que culmina en un acto final.",
+   "pitfall": "Confundir un acto de trámite con la resolución final.",
+   "sec": 70,
+   "refs": [
+    "proc"
+   ],
+   "tags": [
+    "gestión documental"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-027",
+   "sub": "Gestión documental",
+   "comp": "Controlar versiones de documentos",
+   "level": 2,
+   "type": "single",
+   "stem": "Circulan tres copias distintas de un informe llamadas \"final\", \"final2\" y \"final_ok\". ¿Qué práctica evita el problema?",
+   "options": [
+    {
+     "t": "Un repositorio oficial con versión, fecha, responsable e historial de cambios",
+     "ok": true,
+     "why": "Identifica la versión vigente y su trazabilidad."
+    },
+    {
+     "t": "Borrar las versiones antiguas apenas aparezca una nueva",
+     "ok": false,
+     "why": "Se pierde historial y puede haber obligaciones de conservación."
+    },
+    {
+     "t": "Enviar cada cambio por correo a todo el equipo",
+     "ok": false,
+     "why": "Multiplica copias."
+    },
+    {
+     "t": "Guardar la versión vigente únicamente en el computador de una persona del equipo",
+     "ok": false,
+     "why": "Crea dependencia y riesgo de pérdida."
+    }
+   ],
+   "concept": "La gestión documental asegura integridad, disponibilidad y trazabilidad.",
+   "pitfall": "Usar el nombre del archivo como único control.",
+   "sec": 55,
+   "refs": [
+    "proc"
+   ],
+   "tags": [
+    "gestión documental"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-028",
+   "sub": "Plazos administrativos",
+   "comp": "Computar plazos en días hábiles",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Caso ficticio: se notifica un acto el lunes 7 de un mes y hay un plazo de 5 días hábiles de la Ley 19.880. El viernes 11 es festivo. ¿Qué número de día del mes vence el plazo?",
+   "answer": 15,
+   "tol": 0,
+   "why": "Se cuenta desde el día siguiente: martes 8, miércoles 9, jueves 10, (viernes 11 festivo, sábado 12 y domingo 13 no cuentan), lunes 14 y martes 15. Vence el 15.",
+   "concept": "En la Ley 19.880 son inhábiles sábados, domingos y festivos.",
+   "pitfall": "Contar el día de la notificación o el sábado.",
+   "sec": 110,
+   "refs": [
+    "proc"
+   ],
+   "tags": [
+    "plazos administrativos"
+   ],
+   "evidence": "institucional",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-029",
+   "sub": "Servicio público",
+   "comp": "Orientar la función al servicio de las personas",
+   "level": 1,
+   "type": "single",
+   "stem": "Según la ley de bases, ¿cuál es la orientación de la Administración del Estado?",
+   "options": [
+    {
+     "t": "Estar al servicio de la persona humana y promover el bien común",
+     "ok": true,
+     "why": "Es su finalidad declarada."
+    },
+    {
+     "t": "Defender los intereses del gobierno de turno ante las personas",
+     "ok": false,
+     "why": "El interés general prevalece."
+    },
+    {
+     "t": "Maximizar los ingresos de cada servicio público",
+     "ok": false,
+     "why": "No es un fin general de la Administración."
+    },
+    {
+     "t": "Atender solo a quienes conocen los procedimientos",
+     "ok": false,
+     "why": "El servicio debe ser continuo y para todas las personas."
+    }
+   ],
+   "concept": "Rigen principios como eficiencia, probidad, transparencia y participación.",
+   "pitfall": "Ver el trámite como un fin en sí mismo.",
+   "sec": 45,
+   "refs": [
+    "lbgae"
+   ],
+   "tags": [
+    "servicio público"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-030",
+   "sub": "Servicio público",
+   "comp": "Atender con imparcialidad",
+   "level": 2,
+   "type": "single",
+   "stem": "Un conocido te pide adelantar su solicitud respecto de otras ingresadas antes y sin urgencia justificada. ¿Qué haces?",
+   "options": [
+    {
+     "t": "Adelantarla si no perjudica gravemente a nadie",
+     "ok": false,
+     "why": "Otorga una ventaja indebida."
+    },
+    {
+     "t": "Adelantarla y dejar registrada una urgencia que permita respaldar la decisión",
+     "ok": false,
+     "why": "Además falsea el registro."
+    },
+    {
+     "t": "Rechazarla para evitar sospechas de favoritismo",
+     "ok": false,
+     "why": "También es un trato desigual."
+    },
+    {
+     "t": "Mantener el orden y criterios establecidos y explicarle el canal de consulta",
+     "ok": true,
+     "why": "Resguarda igualdad e imparcialidad."
+    }
+   ],
+   "concept": "La posición funcionaria no puede usarse para favorecer a terceros.",
+   "pitfall": "Creer que los favores pequeños no importan.",
+   "sec": 55,
+   "refs": [
+    "lbgae"
+   ],
+   "tags": [
+    "servicio público"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-031",
+   "sub": "Convivencia laboral",
+   "comp": "Actuar ante acoso",
+   "level": 2,
+   "type": "single",
+   "stem": "Observas que una jefatura humilla de forma reiterada a un integrante del equipo. ¿Cuál es la actuación adecuada?",
+   "options": [
+    {
+     "t": "Ignorarlo porque es un estilo de liderazgo",
+     "ok": false,
+     "why": "La humillación reiterada no es un estilo aceptable."
+    },
+    {
+     "t": "Confrontar públicamente a la jefatura con descalificaciones hasta que se detenga",
+     "ok": false,
+     "why": "Genera otra conducta indebida."
+    },
+    {
+     "t": "Difundir una grabación en redes sociales",
+     "ok": false,
+     "why": "Puede vulnerar derechos y no activa el procedimiento."
+    },
+    {
+     "t": "Orientar a la persona y usar los canales de denuncia del protocolo institucional",
+     "ok": true,
+     "why": "La ley reconoce el derecho a un trabajo libre de acoso y violencia, con deber de prevenir y sancionar."
+    }
+   ],
+   "concept": "La prevención del acoso laboral y sexual es obligación de los órganos del Estado.",
+   "pitfall": "Esperar que la persona afectada lo resuelva sola.",
+   "sec": 55,
+   "refs": [
+    "lbgae"
+   ],
+   "tags": [
+    "convivencia laboral"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-032",
+   "sub": "Razonamiento numérico",
+   "comp": "Calcular porcentajes sucesivos",
+   "level": 1,
+   "type": "numeric",
+   "stem": "Un presupuesto ficticio de 200 unidades monetarias sube 10 % y luego baja 10 %. ¿Cuál es el valor final?",
+   "answer": 198,
+   "tol": 0.01,
+   "why": "200 × 1,10 = 220; 220 × 0,90 = 198.",
+   "concept": "Los porcentajes sucesivos se multiplican, cada uno sobre la nueva base.",
+   "pitfall": "Suponer que vuelve a 200.",
+   "sec": 90,
+   "refs": [],
+   "tags": [
+    "razonamiento numérico"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-033",
+   "sub": "Razonamiento numérico",
+   "comp": "Resolver proporcionalidad inversa",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Con igual rendimiento, 4 personas revisan un lote en 6 horas. ¿Cuántas horas tardan 8 personas?",
+   "answer": 3,
+   "tol": 0.01,
+   "why": "El trabajo es 4 × 6 = 24 horas-persona; 24 / 8 = 3 horas.",
+   "concept": "A más personas, menos tiempo, si el trabajo es divisible.",
+   "pitfall": "Aplicar regla de tres directa y responder 12.",
+   "sec": 100,
+   "refs": [],
+   "tags": [
+    "razonamiento numérico"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-034",
+   "sub": "Razonamiento numérico",
+   "comp": "Calcular autonomía de stock",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Una bodega ficticia tiene 900 raciones, consume 60 por día y debe conservar una reserva de 180. ¿Cuántos días puede operar antes de tocar la reserva?",
+   "answer": 12,
+   "tol": 0.01,
+   "why": "(900 − 180) / 60 = 720 / 60 = 12 días.",
+   "concept": "La reserva se descuenta antes de dividir.",
+   "pitfall": "Calcular 900 / 60 = 15.",
+   "sec": 100,
+   "refs": [],
+   "tags": [
+    "razonamiento numérico"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-035",
+   "sub": "Razonamiento numérico",
+   "comp": "Combinar tasas de trabajo",
+   "level": 3,
+   "type": "numeric",
+   "stem": "El proceso A termina una carga en 3 horas y el proceso B en 6 horas. Trabajando en paralelo sobre partes distintas de la misma carga y sin pérdidas, ¿cuántas horas tardan?",
+   "answer": 2,
+   "tol": 0.01,
+   "why": "Tasas: 1/3 + 1/6 = 1/2 de carga por hora; tiempo = 2 horas.",
+   "concept": "Se suman las tasas, no los tiempos.",
+   "pitfall": "Promediar 3 y 6 para obtener 4,5.",
+   "sec": 110,
+   "refs": [],
+   "tags": [
+    "razonamiento numérico"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-036",
+   "sub": "Razonamiento lógico",
+   "comp": "Evaluar un condicional",
+   "level": 2,
+   "type": "single",
+   "stem": "Es cierta la regla \"si un pedido es urgente, tiene folio rojo\". Un pedido no tiene folio rojo. ¿Qué se concluye?",
+   "options": [
+    {
+     "t": "Puede o no ser urgente",
+     "ok": false,
+     "why": "Si fuera urgente tendría folio rojo, así que está determinado."
+    },
+    {
+     "t": "No es urgente",
+     "ok": true,
+     "why": "Es la contrapositiva del condicional."
+    },
+    {
+     "t": "Es urgente",
+     "ok": false,
+     "why": "Contradice la regla, pues tendría folio rojo."
+    },
+    {
+     "t": "Todos los folios rojos son urgentes",
+     "ok": false,
+     "why": "Es la recíproca, que la regla no afirma."
+    }
+   ],
+   "concept": "De \"si P entonces Q\" se deduce \"si no Q entonces no P\".",
+   "pitfall": "Confundir la regla con su recíproca.",
+   "sec": 55,
+   "refs": [],
+   "tags": [
+    "razonamiento lógico"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-037",
+   "sub": "Razonamiento lógico",
+   "comp": "Reconocer un patrón",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué número continúa la serie 3, 7, 15, 31, 63?",
+   "options": [
+    {
+     "t": "125",
+     "ok": false,
+     "why": "Resta 1 al doble en lugar de sumarlo."
+    },
+    {
+     "t": "127",
+     "ok": true,
+     "why": "Cada término es el doble del anterior más 1: 63 × 2 + 1 = 127."
+    },
+    {
+     "t": "126",
+     "ok": false,
+     "why": "Duplica 63 sin sumar 1."
+    },
+    {
+     "t": "95",
+     "ok": false,
+     "why": "Suma 32 repitiendo la última diferencia, pero las diferencias se duplican."
+    }
+   ],
+   "concept": "Las diferencias 4, 8, 16, 32 se duplican; la siguiente es 64.",
+   "pitfall": "Fijarse solo en la última diferencia.",
+   "sec": 55,
+   "refs": [],
+   "tags": [
+    "razonamiento lógico"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-038",
+   "sub": "Razonamiento lógico",
+   "comp": "Ordenar con restricciones",
+   "level": 3,
+   "type": "single",
+   "stem": "Cuatro tareas A, B, C y D se hacen una por vez. A va antes que B, C va inmediatamente después de B, y D va primero. ¿Cuál es el orden?",
+   "options": [
+    {
+     "t": "D, A, B, C",
+     "ok": true,
+     "why": "D es primera, A precede a B y C sigue de inmediato a B."
+    },
+    {
+     "t": "D, B, A, C",
+     "ok": false,
+     "why": "B quedaría antes que A."
+    },
+    {
+     "t": "A, D, B, C",
+     "ok": false,
+     "why": "D no está primera."
+    },
+    {
+     "t": "D, B, C, A",
+     "ok": false,
+     "why": "A quedaría después de B."
+    }
+   ],
+   "concept": "Aplicar primero las restricciones fijas reduce las opciones.",
+   "pitfall": "Verificar solo una de las condiciones.",
+   "sec": 65,
+   "refs": [],
+   "tags": [
+    "razonamiento lógico"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-039",
+   "sub": "Razonamiento numérico",
+   "comp": "Calcular un promedio ponderado",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Una evaluación ficticia pondera prueba 50 %, entrevista 30 % y antecedentes 20 %. Con notas 6,0; 5,0 y 4,0 respectivamente, ¿cuál es el puntaje final?",
+   "answer": 5.3,
+   "tol": 0.01,
+   "why": "6,0×0,5 + 5,0×0,3 + 4,0×0,2 = 3,0 + 1,5 + 0,8 = 5,3.",
+   "concept": "Cada nota aporta según su peso.",
+   "pitfall": "Promediar sin ponderar (5,0).",
+   "sec": 110,
+   "refs": [],
+   "tags": [
+    "razonamiento numérico"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-040",
+   "sub": "Tablas",
+   "comp": "Comparar tasas en una tabla",
+   "level": 2,
+   "type": "single",
+   "stem": "Con la tabla ficticia, ¿qué bodega tiene la mayor proporción de entregas cumplidas?",
+   "code": {
+    "lang": "text",
+    "text": "Bodega | Solicitados | Entregados | Atraso promedio (días)\nNorte  |         80 |         72 | 2\nCentro |        200 |        170 | 1\nSur    |         50 |         47 | 4"
+   },
+   "options": [
+    {
+     "t": "Sur",
+     "ok": true,
+     "why": "47/50 = 94 %."
+    },
+    {
+     "t": "Norte y Sur empatan",
+     "ok": false,
+     "why": "90 % y 94 % son distintos."
+    },
+    {
+     "t": "Norte",
+     "ok": false,
+     "why": "72/80 = 90 %."
+    },
+    {
+     "t": "Centro",
+     "ok": false,
+     "why": "170/200 = 85 %, aunque entrega más unidades."
+    }
+   ],
+   "concept": "Comparar proporciones exige dividir por el total de cada fila.",
+   "pitfall": "Elegir el mayor valor absoluto.",
+   "sec": 55,
+   "refs": [],
+   "tags": [
+    "tablas"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-041",
+   "sub": "Tablas",
+   "comp": "Calcular pendientes totales",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Con la tabla ficticia, ¿cuántas solicitudes quedaron sin entregar en total?",
+   "code": {
+    "lang": "text",
+    "text": "Bodega | Solicitados | Entregados | Atraso promedio (días)\nNorte  |         80 |         72 | 2\nCentro |        200 |        170 | 1\nSur    |         50 |         47 | 4"
+   },
+   "answer": 41,
+   "tol": 0,
+   "why": "(80−72) + (200−170) + (50−47) = 8 + 30 + 3 = 41.",
+   "concept": "Pendiente = solicitado − entregado.",
+   "pitfall": "Sumar una columna equivocada.",
+   "sec": 100,
+   "refs": [],
+   "tags": [
+    "tablas"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-042",
+   "sub": "Instrucciones",
+   "comp": "Seguir instrucciones con condiciones",
+   "level": 2,
+   "type": "single",
+   "stem": "Instrucción: \"Marque como PRIORIDAD los pedidos de salud, o los que tengan más de 5 días de atraso; excepto los anulados\". ¿Cuál se marca?",
+   "options": [
+    {
+     "t": "Un pedido de oficina, 5 días de atraso, vigente",
+     "ok": false,
+     "why": "Se exige más de 5 días."
+    },
+    {
+     "t": "Un pedido de oficina, 7 días de atraso, vigente",
+     "ok": true,
+     "why": "Cumple el atraso y no está anulado."
+    },
+    {
+     "t": "Un pedido de salud, 9 días de atraso, anulado",
+     "ok": false,
+     "why": "La excepción de anulados prevalece."
+    },
+    {
+     "t": "Un pedido de aseo, 2 días de atraso, vigente",
+     "ok": false,
+     "why": "No cumple ninguna condición."
+    }
+   ],
+   "concept": "Distinguir \"o\", \"más de\" y excepciones.",
+   "pitfall": "Leer \"más de 5\" como \"5 o más\".",
+   "sec": 55,
+   "refs": [],
+   "tags": [
+    "instrucciones"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-043",
+   "sub": "Instrucciones",
+   "comp": "Ordenar la atención de un encargo",
+   "level": 1,
+   "type": "order",
+   "stem": "Recibes un encargo de datos con alcance ambiguo y plazo corto. Ordena los pasos.",
+   "items": [
+    "Aclarar objetivo, alcance y plazo con quien solicita",
+    "Verificar autorización y fuentes de los datos",
+    "Preparar y analizar los datos",
+    "Validar los resultados",
+    "Entregar indicando supuestos y limitaciones"
+   ],
+   "why": "Primero se entiende y autoriza; luego se produce, valida y comunica.",
+   "concept": "Un encargo bien definido evita retrabajo.",
+   "pitfall": "Empezar a programar antes de entender la pregunta.",
+   "sec": 60,
+   "refs": [],
+   "tags": [
+    "instrucciones"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-044",
+   "sub": "Inglés técnico",
+   "comp": "Comprender una advertencia",
+   "level": 1,
+   "type": "single",
+   "stem": "Un manual dice: \"Do not run this script against production without a verified backup.\" ¿Qué indica?",
+   "options": [
+    {
+     "t": "No respaldar producción mientras se ejecuta el script",
+     "ok": false,
+     "why": "No prohíbe respaldar."
+    },
+    {
+     "t": "Ejecutarlo solo sobre la copia de respaldo ya verificada",
+     "ok": false,
+     "why": "La frase no dice que el destino sea la copia."
+    },
+    {
+     "t": "Ejecutarlo en producción para crear un respaldo verificado",
+     "ok": false,
+     "why": "Invierte la condición."
+    },
+    {
+     "t": "No ejecutarlo en producción sin un respaldo verificado",
+     "ok": true,
+     "why": "Condiciona la ejecución a un respaldo comprobado."
+    }
+   ],
+   "concept": "\"Without\" introduce una condición necesaria.",
+   "pitfall": "Traducir palabra por palabra y perder la negación.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "inglés técnico"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-045",
+   "sub": "Inglés técnico",
+   "comp": "Interpretar un término obsoleto",
+   "level": 2,
+   "type": "single",
+   "stem": "La documentación señala que una función es \"deprecated\". ¿Qué significa?",
+   "options": [
+    {
+     "t": "Se desaconseja su uso y podría eliminarse en una versión futura",
+     "ok": true,
+     "why": "Sigue pudiendo existir, pero conviene migrar."
+    },
+    {
+     "t": "Fue eliminada por completo y ya produce un error en la versión actual",
+     "ok": false,
+     "why": "Eso sería \"removed\"."
+    },
+    {
+     "t": "Es experimental y aún no está lista para usarse",
+     "ok": false,
+     "why": "Eso sería \"experimental\" o \"beta\"."
+    },
+    {
+     "t": "Es de pago y requiere una licencia adicional",
+     "ok": false,
+     "why": "No se refiere a licenciamiento."
+    }
+   ],
+   "concept": "Deprecated: vigente pero en retirada.",
+   "pitfall": "Ignorar las advertencias hasta que el sistema se rompa.",
+   "sec": 55,
+   "refs": [],
+   "tags": [
+    "inglés técnico"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-046",
+   "sub": "Inglés técnico",
+   "comp": "Comprender un mensaje de error",
+   "level": 2,
+   "type": "single",
+   "stem": "Un proceso muestra \"Permission denied: the service account cannot write to the target table.\" ¿Cuál es el problema?",
+   "options": [
+    {
+     "t": "La cuenta de servicio no tiene permiso de escritura en la tabla destino",
+     "ok": true,
+     "why": "Es lo que indica el mensaje."
+    },
+    {
+     "t": "La tabla destino no existe en la base de datos",
+     "ok": false,
+     "why": "El error habla de permisos."
+    },
+    {
+     "t": "La cuenta de servicio no tiene permiso de lectura sobre la tabla de origen",
+     "ok": false,
+     "why": "Se refiere a escritura en destino."
+    },
+    {
+     "t": "La contraseña de la cuenta de servicio venció",
+     "ok": false,
+     "why": "No lo menciona."
+    }
+   ],
+   "concept": "\"Write\", \"target\" y \"denied\" definen el problema.",
+   "pitfall": "Pedir permisos de administrador en vez del mínimo necesario.",
+   "sec": 55,
+   "refs": [],
+   "tags": [
+    "inglés técnico"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-047",
+   "sub": "Inglés técnico",
+   "comp": "Reconocer vocabulario de datos",
+   "level": 1,
+   "type": "match",
+   "stem": "Relaciona cada término en inglés con su equivalente.",
+   "pairs": [
+    [
+     "Dataset",
+     "Conjunto de datos"
+    ],
+    [
+     "Row",
+     "Fila"
+    ],
+    [
+     "Outlier",
+     "Valor atípico"
+    ],
+    [
+     "Backup",
+     "Copia de respaldo"
+    ],
+    [
+     "Deadline",
+     "Fecha límite"
+    ]
+   ],
+   "why": "Son términos habituales en documentación técnica.",
+   "concept": "El vocabulario base facilita leer documentación primaria.",
+   "pitfall": "Confundir \"row\" con \"column\".",
+   "sec": 60,
+   "refs": [],
+   "tags": [
+    "inglés técnico"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-048",
+   "sub": "Inglés técnico",
+   "comp": "Distinguir niveles de obligatoriedad",
+   "level": 3,
+   "type": "single",
+   "stem": "En una especificación: \"The client MUST encrypt the file and SHOULD log the transfer.\" ¿Qué lectura es correcta?",
+   "options": [
+    {
+     "t": "Cifrar y registrar son opcionales para el cliente",
+     "ok": false,
+     "why": "MUST no es opcional."
+    },
+    {
+     "t": "Cifrar y registrar son igualmente obligatorios",
+     "ok": false,
+     "why": "SHOULD admite excepciones justificadas."
+    },
+    {
+     "t": "Cifrar es recomendado; registrar es obligatorio",
+     "ok": false,
+     "why": "Invierte los términos."
+    },
+    {
+     "t": "Cifrar es obligatorio; registrar es recomendado",
+     "ok": true,
+     "why": "MUST expresa requisito y SHOULD recomendación."
+    }
+   ],
+   "concept": "En especificaciones técnicas estas palabras suelen tener sentido normativo.",
+   "pitfall": "Tratar \"should\" como irrelevante.",
+   "sec": 65,
+   "refs": [],
+   "tags": [
+    "inglés técnico"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-049",
+   "sub": "Inglés técnico",
+   "comp": "Entender una instrucción de entrega",
+   "level": 2,
+   "type": "single",
+   "stem": "\"Please submit the report no later than Friday; late submissions will not be reviewed.\" ¿Qué se pide?",
+   "options": [
+    {
+     "t": "Entregar el informe a más tardar el viernes, o no será revisado",
+     "ok": true,
+     "why": "Fija el plazo máximo y la consecuencia."
+    },
+    {
+     "t": "Revisar los informes atrasados durante el viernes",
+     "ok": false,
+     "why": "Los atrasados no se revisan."
+    },
+    {
+     "t": "Entregar el informe después del viernes para su revisión",
+     "ok": false,
+     "why": "Invierte el plazo."
+    },
+    {
+     "t": "Enviar el informe solo el viernes y no antes",
+     "ok": false,
+     "why": "\"No later than\" permite entregarlo antes."
+    }
+   ],
+   "concept": "\"No later than\" significa \"a más tardar\".",
+   "pitfall": "Leerlo como \"no antes de\".",
+   "sec": 55,
+   "refs": [],
+   "tags": [
+    "inglés técnico"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-050",
+   "sub": "Datos personales",
+   "comp": "Distinguir dato estadístico de dato personal",
+   "level": 2,
+   "type": "single",
+   "stem": "Según la Ley 19.628, ¿cuál de estos corresponde a un dato estadístico?",
+   "options": [
+    {
+     "t": "Cualquier dato numérico o codificado que un organismo público almacene para elaborar sus informes",
+     "ok": false,
+     "why": "Ser numérico no impide la identificación."
+    },
+    {
+     "t": "Un dato de una persona identificada que se usa para calcular un promedio",
+     "ok": false,
+     "why": "El uso estadístico no le quita su vínculo con la persona."
+    },
+    {
+     "t": "Un dato personal que figura en una planilla sin el nombre, pero con su RUN",
+     "ok": false,
+     "why": "El RUN permite identificar."
+    },
+    {
+     "t": "Un dato que, en origen o por su tratamiento, no puede asociarse a un titular identificado o identificable",
+     "ok": true,
+     "why": "Es la definición legal."
+    }
+   ],
+   "concept": "Si no se puede vincular a una persona, no opera como dato personal.",
+   "pitfall": "Creer que agregar grupos muy pequeños siempre impide identificar.",
+   "sec": 55,
+   "refs": [
+    "l19628"
+   ],
+   "tags": [
+    "datos personales"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-051",
+   "sub": "Procedimiento",
+   "comp": "Aplicar el deber de abstención por amistad",
+   "level": 2,
+   "type": "single",
+   "stem": "Según la Ley 19.880, además del parentesco e interés personal, ¿qué situación obliga a un funcionario a abstenerse de intervenir?",
+   "options": [
+    {
+     "t": "Tener una carga de trabajo mayor que la de sus compañeros de unidad",
+     "ok": false,
+     "why": "No es un motivo de abstención."
+    },
+    {
+     "t": "Amistad íntima o enemistad manifiesta con un interesado",
+     "ok": true,
+     "why": "Es un motivo de abstención y debe comunicarse al superior."
+    },
+    {
+     "t": "Considerar que la norma aplicable al caso le parece poco conveniente",
+     "ok": false,
+     "why": "La opinión sobre la norma no exime."
+    },
+    {
+     "t": "Haber atendido antes a otra persona de la misma comuna del interesado",
+     "ok": false,
+     "why": "No compromete la imparcialidad."
+    }
+   ],
+   "concept": "La abstención protege la imparcialidad; omitirla puede generar responsabilidad.",
+   "pitfall": "Creer que la omisión anula automáticamente el acto.",
+   "sec": 55,
+   "refs": [
+    "proc"
+   ],
+   "tags": [
+    "procedimiento"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-052",
+   "sub": "Procedimiento",
+   "comp": "Subsanar una solicitud incompleta",
+   "level": 3,
+   "type": "single",
+   "stem": "Según la Ley 19.880, si una solicitud que inicia un procedimiento no reúne los requisitos, ¿qué corresponde?",
+   "options": [
+    {
+     "t": "Completar la Administración los datos que falten según su criterio",
+     "ok": false,
+     "why": "No puede suplir la voluntad del interesado."
+    },
+    {
+     "t": "Dejarla pendiente de forma indefinida hasta que el interesado consulte",
+     "ok": false,
+     "why": "El procedimiento tiene plazos."
+    },
+    {
+     "t": "Rechazarla de inmediato sin informar al solicitante qué le faltaba",
+     "ok": false,
+     "why": "Debe darse oportunidad de subsanar."
+    },
+    {
+     "t": "Pedir al interesado que la subsane en un plazo de cinco días",
+     "ok": true,
+     "why": "Si no lo hace, se le tiene por desistido."
+    }
+   ],
+   "concept": "La subsanación evita rechazos por defectos corregibles.",
+   "pitfall": "Confundir con el plazo de 20 días de transparencia.",
+   "sec": 65,
+   "refs": [
+    "proc"
+   ],
+   "tags": [
+    "procedimiento"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-053",
+   "sub": "Procedimiento",
+   "comp": "Cumplir el deber de resolver",
+   "level": 3,
+   "type": "single",
+   "stem": "Un órgano recibe una solicitud que no es de su competencia. Según la Ley 19.880, ¿qué debe hacer?",
+   "options": [
+    {
+     "t": "Devolverla sin explicación para que la persona busque dónde presentarla",
+     "ok": false,
+     "why": "Incumple el deber de remitir."
+    },
+    {
+     "t": "Resolverla igualmente para no hacer esperar a la persona",
+     "ok": false,
+     "why": "Actuaría fuera de su competencia."
+    },
+    {
+     "t": "Derivarla a la autoridad competente e informar",
+     "ok": true,
+     "why": "No puede simplemente dejarla sin respuesta."
+    },
+    {
+     "t": "Archivarla, porque solo responde por materias de su competencia",
+     "ok": false,
+     "why": "Debe derivar e informar."
+    }
+   ],
+   "concept": "La Administración debe resolver expresamente o encaminar la solicitud.",
+   "pitfall": "Responder \"no nos corresponde\" y cerrar.",
+   "sec": 65,
+   "refs": [
+    "proc"
+   ],
+   "tags": [
+    "procedimiento"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-054",
+   "sub": "Procedimiento",
+   "comp": "Motivar actos que afectan derechos",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué exige el principio de imparcialidad de la Ley 19.880 respecto de un acto que afecta derechos de particulares?",
+   "options": [
+    {
+     "t": "Ser firmado por dos funcionarios de distintas instituciones",
+     "ok": false,
+     "why": "No es la exigencia."
+    },
+    {
+     "t": "Contar con la aprobación previa y escrita de la persona afectada",
+     "ok": false,
+     "why": "No se requiere su consentimiento."
+    },
+    {
+     "t": "Mantener en reserva las razones para evitar impugnaciones",
+     "ok": false,
+     "why": "Contradice la transparencia."
+    },
+    {
+     "t": "Expresar los hechos y fundamentos de derecho del acto",
+     "ok": true,
+     "why": "La motivación permite controlar y recurrir."
+    }
+   ],
+   "concept": "Un acto sin fundamentos es difícil de controlar.",
+   "pitfall": "Usar fórmulas genéricas en vez de razones.",
+   "sec": 65,
+   "refs": [
+    "proc"
+   ],
+   "tags": [
+    "procedimiento"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-055",
+   "sub": "Procedimiento",
+   "comp": "Conocer el plazo de invalidación",
+   "level": 4,
+   "type": "numeric",
+   "stem": "Según la Ley 19.880, ¿dentro de cuántos años desde la notificación o publicación puede la Administración invalidar un acto contrario a derecho?",
+   "answer": 1,
+   "tol": 0,
+   "why": "El plazo es de un año, previa audiencia del interesado.",
+   "concept": "La invalidación equilibra legalidad y certeza.",
+   "pitfall": "Creer que puede invalidar en cualquier momento.",
+   "sec": 120,
+   "refs": [
+    "proc"
+   ],
+   "tags": [
+    "procedimiento"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-056",
+   "sub": "Procedimiento",
+   "comp": "Distinguir silencio positivo y negativo",
+   "level": 4,
+   "type": "single",
+   "stem": "Según la Ley 19.880, ¿en cuál de estos casos la falta de resolución en plazo se entiende como rechazo?",
+   "options": [
+    {
+     "t": "Cuando la solicitud fue presentada por medios electrónicos",
+     "ok": false,
+     "why": "El medio no determina el efecto."
+    },
+    {
+     "t": "Cuando el interesado olvidó pedir copia de su propia solicitud",
+     "ok": false,
+     "why": "No es un criterio legal."
+    },
+    {
+     "t": "Cuando el funcionario a cargo se encuentra haciendo uso de vacaciones",
+     "ok": false,
+     "why": "La ausencia no determina el sentido del silencio."
+    },
+    {
+     "t": "Cuando la solicitud afecta el patrimonio fiscal",
+     "ok": true,
+     "why": "Es uno de los casos de silencio negativo."
+    }
+   ],
+   "concept": "El silencio positivo requiere denuncia del incumplimiento; hay excepciones de silencio negativo.",
+   "pitfall": "Suponer que todo silencio equivale a aprobación automática.",
+   "sec": 75,
+   "refs": [
+    "proc"
+   ],
+   "tags": [
+    "procedimiento"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-057",
+   "sub": "Procedimiento",
+   "comp": "Reconocer derechos de las personas ante la Administración",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Cuáles son derechos de las personas en un procedimiento según la Ley 19.880?",
+   "options": [
+    {
+     "t": "Identificar a las autoridades responsables",
+     "ok": true,
+     "why": "Permite saber quién tramita."
+    },
+    {
+     "t": "Ser tratadas con respeto",
+     "ok": true,
+     "why": "Es un derecho explícito."
+    },
+    {
+     "t": "Conocer el estado de tramitación",
+     "ok": true,
+     "why": "Está reconocido expresamente."
+    },
+    {
+     "t": "Elegir al funcionario que resolverá",
+     "ok": false,
+     "why": "No existe tal derecho."
+    },
+    {
+     "t": "Obtener siempre una respuesta favorable",
+     "ok": false,
+     "why": "Se garantiza respuesta, no su sentido."
+    }
+   ],
+   "concept": "Los derechos del procedimiento aseguran participación y control.",
+   "pitfall": "Confundir derecho a respuesta con derecho a aprobación.",
+   "sec": 70,
+   "refs": [
+    "proc"
+   ],
+   "tags": [
+    "procedimiento"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-058",
+   "sub": "Procedimiento",
+   "comp": "Aplicar la economía procedimental",
+   "level": 2,
+   "type": "single",
+   "stem": "Un expediente requiere dos informes independientes entre sí. ¿Cómo se actúa conforme a la economía procedimental?",
+   "options": [
+    {
+     "t": "Esperar a que el interesado solicite cada informe por separado",
+     "ok": false,
+     "why": "La Administración impulsa el procedimiento."
+    },
+    {
+     "t": "Pedir ambos informes simultáneamente, sin esperar uno para el otro",
+     "ok": true,
+     "why": "Los trámites que pueden impulsarse a la vez deben concentrarse."
+    },
+    {
+     "t": "Prescindir del segundo informe para terminar antes el trámite",
+     "ok": false,
+     "why": "No autoriza omitir antecedentes necesarios."
+    },
+    {
+     "t": "Pedir el segundo solo cuando el primero haya sido recibido y archivado",
+     "ok": false,
+     "why": "Alarga el procedimiento sin necesidad."
+    }
+   ],
+   "concept": "Eficiencia sin sacrificar garantías.",
+   "pitfall": "Tramitar en serie lo que puede ir en paralelo.",
+   "sec": 55,
+   "refs": [
+    "proc"
+   ],
+   "tags": [
+    "procedimiento"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-059",
+   "sub": "Transparencia",
+   "comp": "Responder sobre información ya publicada",
+   "level": 3,
+   "type": "single",
+   "stem": "Piden por transparencia un documento que ya está permanentemente disponible en un sitio web. ¿Cómo se cumple según la Ley 20.285?",
+   "options": [
+    {
+     "t": "Pidiendo al solicitante justificar por qué no lo encontró antes",
+     "ok": false,
+     "why": "No se exige justificación."
+    },
+    {
+     "t": "Negando la solicitud por tratarse de información que ya es pública",
+     "ok": false,
+     "why": "No corresponde una negativa."
+    },
+    {
+     "t": "Indicando la fuente, el lugar y cómo acceder",
+     "ok": true,
+     "why": "Con ello se tiene por cumplida la obligación."
+    },
+    {
+     "t": "Respondiendo solo que debe buscarlo en internet",
+     "ok": false,
+     "why": "No identifica la fuente ni la forma de acceso."
+    }
+   ],
+   "concept": "La respuesta debe permitir llegar efectivamente a la información.",
+   "pitfall": "Entregar un enlace genérico a la portada.",
+   "sec": 65,
+   "refs": [
+    "transp"
+   ],
+   "tags": [
+    "transparencia"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-060",
+   "sub": "Transparencia",
+   "comp": "Actuar si el órgano no es competente",
+   "level": 2,
+   "type": "single",
+   "stem": "Una solicitud de acceso llega a un órgano que no posee los documentos, pero se sabe cuál es el competente. ¿Qué hace según la Ley 20.285?",
+   "options": [
+    {
+     "t": "Espera que venza el plazo para que la persona presente un amparo",
+     "ok": false,
+     "why": "Incumple la oportunidad."
+    },
+    {
+     "t": "La rechaza y archiva sin necesidad de informar nada al solicitante",
+     "ok": false,
+     "why": "Debe derivar e informar."
+    },
+    {
+     "t": "Solicita al otro órgano la información y la presenta como propia",
+     "ok": false,
+     "why": "No es el procedimiento."
+    },
+    {
+     "t": "La deriva de inmediato al órgano competente e informa de ello al solicitante",
+     "ok": true,
+     "why": "Es la regla de derivación."
+    }
+   ],
+   "concept": "La persona no debe soportar la distribución interna de competencias.",
+   "pitfall": "Demorar la derivación.",
+   "sec": 55,
+   "refs": [
+    "transp"
+   ],
+   "tags": [
+    "transparencia"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-061",
+   "sub": "Transparencia",
+   "comp": "Tratar información que afecta a terceros",
+   "level": 3,
+   "type": "single",
+   "stem": "La información solicitada puede afectar derechos de un tercero. Según la Ley 20.285, ¿qué corresponde?",
+   "options": [
+    {
+     "t": "Entregar sin avisar, porque la publicidad prevalece en todo caso",
+     "ok": false,
+     "why": "Omite el derecho del tercero."
+    },
+    {
+     "t": "Comunicarle la solicitud para que pueda oponerse dentro del plazo legal",
+     "ok": true,
+     "why": "El tercero tiene tres días hábiles para oponerse fundadamente por escrito."
+    },
+    {
+     "t": "Pedir al solicitante que obtenga él mismo la autorización",
+     "ok": false,
+     "why": "La notificación corresponde al órgano."
+    },
+    {
+     "t": "Denegar automáticamente sin consultar al tercero afectado",
+     "ok": false,
+     "why": "La afectación posible no basta para denegar sin trámite."
+    }
+   ],
+   "concept": "Si hay oposición oportuna, el órgano en general no entrega salvo decisión del Consejo.",
+   "pitfall": "Confundir notificar con denegar.",
+   "sec": 65,
+   "refs": [
+    "transp"
+   ],
+   "tags": [
+    "transparencia"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-062",
+   "sub": "Transparencia",
+   "comp": "Fundamentar una negativa",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cómo debe formularse la negativa a entregar información según la Ley 20.285?",
+   "options": [
+    {
+     "t": "Por escrito, indicando la causal y sus razones",
+     "ok": true,
+     "why": "La denegación debe ser fundada."
+    },
+    {
+     "t": "Mediante la simple omisión de respuesta al vencer el plazo",
+     "ok": false,
+     "why": "La omisión es un incumplimiento."
+    },
+    {
+     "t": "Con una frase estándar sin referencia a ninguna disposición legal",
+     "ok": false,
+     "why": "Debe especificar la causal."
+    },
+    {
+     "t": "Verbalmente, para no dejar constancia de una información reservada",
+     "ok": false,
+     "why": "Debe constar por escrito."
+    }
+   ],
+   "concept": "La fundamentación permite reclamar.",
+   "pitfall": "Invocar \"reserva\" sin indicar causal.",
+   "sec": 55,
+   "refs": [
+    "transp"
+   ],
+   "tags": [
+    "transparencia"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-063",
+   "sub": "Transparencia",
+   "comp": "Cobrar costos de entrega",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué puede cobrar un órgano al entregar información solicitada, según la Ley 20.285?",
+   "options": [
+    {
+     "t": "Una tarifa fijada libremente por cada jefatura según la dificultad",
+     "ok": false,
+     "why": "No hay libertad tarifaria."
+    },
+    {
+     "t": "El sueldo proporcional de quienes buscaron y revisaron los antecedentes",
+     "ok": false,
+     "why": "No es un costo directo de reproducción."
+    },
+    {
+     "t": "Costos directos de reproducción y lo autorizado por ley",
+     "ok": true,
+     "why": "No puede cobrar el trabajo de buscar como si fuera un servicio."
+    },
+    {
+     "t": "Nada en ningún caso, incluso si se piden miles de copias en papel",
+     "ok": false,
+     "why": "Los costos directos pueden cobrarse."
+    }
+   ],
+   "concept": "La gratuidad admite costos directos de reproducción.",
+   "pitfall": "Usar el cobro como barrera de acceso.",
+   "sec": 65,
+   "refs": [
+    "transp"
+   ],
+   "tags": [
+    "transparencia"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-064",
+   "sub": "Transparencia",
+   "comp": "Conocer el plazo de oposición de terceros",
+   "level": 3,
+   "type": "numeric",
+   "stem": "¿De cuántos días hábiles dispone un tercero notificado para oponerse a la entrega según la Ley 20.285?",
+   "answer": 3,
+   "tol": 0,
+   "why": "El artículo 20 otorga tres días hábiles para la oposición por escrito y con expresión de causa.",
+   "concept": "El procedimiento resguarda derechos de terceros.",
+   "pitfall": "Confundirlo con los 20 días para responder.",
+   "sec": 110,
+   "refs": [
+    "transp"
+   ],
+   "tags": [
+    "transparencia"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-065",
+   "sub": "Empleo público",
+   "comp": "Distinguir planta y contrata",
+   "level": 2,
+   "type": "single",
+   "stem": "Según el Estatuto Administrativo, ¿qué caracteriza a un empleo a contrata?",
+   "options": [
+    {
+     "t": "Es un cargo permanente asignado por ley a la institución",
+     "ok": false,
+     "why": "Eso describe la planta."
+    },
+    {
+     "t": "Es vitalicio una vez superado el primer año de funciones",
+     "ok": false,
+     "why": "No es vitalicio."
+    },
+    {
+     "t": "Es transitorio y se consulta en la dotación",
+     "ok": true,
+     "why": "Se distingue de los cargos permanentes de planta."
+    },
+    {
+     "t": "Es un contrato civil por producto, sin pertenecer a la dotación",
+     "ok": false,
+     "why": "Describe otra forma de contratación."
+    }
+   ],
+   "concept": "Planta: cargos permanentes; contrata: transitorios.",
+   "pitfall": "Confundir contrata con honorarios.",
+   "sec": 55,
+   "refs": [
+    "estatuto"
+   ],
+   "tags": [
+    "empleo público"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-066",
+   "sub": "Empleo público",
+   "comp": "Conocer la duración de la contrata",
+   "level": 3,
+   "type": "single",
+   "stem": "Según la regla del Estatuto Administrativo, ¿hasta cuándo dura como máximo un empleo a contrata si no se propone su prórroga con la debida anticipación?",
+   "options": [
+    {
+     "t": "Hasta el 31 de diciembre del año",
+     "ok": true,
+     "why": "Expira por el solo ministerio de la ley."
+    },
+    {
+     "t": "Hasta el 31 de marzo del año siguiente",
+     "ok": false,
+     "why": "No es la fecha establecida."
+    },
+    {
+     "t": "Hasta que la persona decida presentar su renuncia voluntaria",
+     "ok": false,
+     "why": "Tiene término legal."
+    },
+    {
+     "t": "Hasta cumplir doce meses desde la fecha exacta del ingreso",
+     "ok": false,
+     "why": "El corte es a fin del año calendario."
+    }
+   ],
+   "concept": "La prórroga debe proponerse con al menos treinta días de anticipación.",
+   "pitfall": "Suponer renovación automática. Pueden existir criterios jurisprudenciales adicionales no cubiertos aquí.",
+   "sec": 65,
+   "refs": [
+    "estatuto"
+   ],
+   "tags": [
+    "empleo público"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-067",
+   "sub": "Deberes funcionarios",
+   "comp": "Reconocer obligaciones de una jefatura",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál es una obligación especial de las jefaturas según el Estatuto Administrativo?",
+   "options": [
+    {
+     "t": "Aprobar las solicitudes de sus colaboradores sin examinarlas",
+     "ok": false,
+     "why": "Contradice el control."
+    },
+    {
+     "t": "Mantener en secreto los criterios con que distribuye el trabajo",
+     "ok": false,
+     "why": "Las instrucciones deben ser claras y objetivas."
+    },
+    {
+     "t": "Ejercer un control jerárquico permanente sobre la actuación de su personal",
+     "ok": true,
+     "why": "Abarca el funcionamiento de los órganos y la actuación del personal."
+    },
+    {
+     "t": "Resolver personalmente todas las tareas operativas de su equipo",
+     "ok": false,
+     "why": "Dirigir no es hacer todo."
+    }
+   ],
+   "concept": "Jefaturas responden por planes, normas y trato ecuánime.",
+   "pitfall": "Delegar y desentenderse.",
+   "sec": 55,
+   "refs": [
+    "estatuto"
+   ],
+   "tags": [
+    "deberes funcionarios"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-068",
+   "sub": "Probidad",
+   "comp": "Reconocer uso de información privilegiada",
+   "level": 3,
+   "type": "single",
+   "stem": "Caso ficticio: sabes, por tu cargo, que se licitará un servicio y un amigo te pide adelantarle las bases. ¿Qué haces?",
+   "options": [
+    {
+     "t": "Negarte a entregarlas y esperar a que se publiquen por el canal oficial",
+     "ok": true,
+     "why": "Adelantarlas entrega ventaja con información no disponible para los demás."
+    },
+    {
+     "t": "Entregárselas si promete presentar una oferta conveniente",
+     "ok": false,
+     "why": "El resultado esperado no lo justifica."
+    },
+    {
+     "t": "Enviarle un resumen sin cifras para no entregar el documento exacto",
+     "ok": false,
+     "why": "El adelanto sigue siendo una ventaja."
+    },
+    {
+     "t": "Contarle de forma verbal para que no exista registro del adelanto",
+     "ok": false,
+     "why": "Es igual de indebido y además oculto."
+    }
+   ],
+   "concept": "La igualdad de los oferentes depende de acceder a la misma información.",
+   "pitfall": "Creer que ayudar sin cobrar no afecta la probidad.",
+   "sec": 65,
+   "refs": [
+    "lbgae"
+   ],
+   "tags": [
+    "probidad"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-069",
+   "sub": "Probidad",
+   "comp": "Distinguir cortesía de ventaja indebida",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Cuál es la excepción que la ley de bases contempla a la prohibición de aceptar donativos en razón del cargo?",
+   "options": [
+    {
+     "t": "Los que entrega un proveedor después de recibir el último pago",
+     "ok": false,
+     "why": "El momento no los hace admisibles."
+    },
+    {
+     "t": "Los de cualquier valor cuando se informan solo a los compañeros",
+     "ok": false,
+     "why": "Informar a colegas no legaliza."
+    },
+    {
+     "t": "Los ofrecidos a un familiar directo en lugar del funcionario",
+     "ok": false,
+     "why": "Es una ventaja para un tercero, también prohibida."
+    },
+    {
+     "t": "Los protocolares y los de mera cortesía",
+     "ok": true,
+     "why": "Son los oficiales y los que autoriza la costumbre como buena educación."
+    }
+   ],
+   "concept": "La excepción es estrecha y no cubre beneficios relevantes.",
+   "pitfall": "Ampliar \"cortesía\" a viajes o equipos.",
+   "sec": 65,
+   "refs": [
+    "lbgae"
+   ],
+   "tags": [
+    "probidad"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-070",
+   "sub": "Datos personales",
+   "comp": "Conocer el registro de transmisiones",
+   "level": 3,
+   "type": "single",
+   "stem": "Según la Ley 19.628, ante un requerimiento de datos por red electrónica, ¿qué debe quedar registrado en un procedimiento automatizado de transmisión?",
+   "options": [
+    {
+     "t": "Una copia pública del listado completo entregado",
+     "ok": false,
+     "why": "Expondría los datos."
+    },
+    {
+     "t": "Requirente, motivo y datos transmitidos",
+     "ok": true,
+     "why": "Permite controlar quién pidió qué y para qué."
+    },
+    {
+     "t": "La contraseña usada por el requirente para ingresar al sistema",
+     "ok": false,
+     "why": "Nunca debe registrarse la contraseña."
+    },
+    {
+     "t": "Solo la hora de la transmisión, sin identificar a quién se entregó",
+     "ok": false,
+     "why": "No permite controlar."
+    }
+   ],
+   "concept": "El receptor solo puede usar los datos para el fin que justificó la transmisión.",
+   "pitfall": "Transmitir sin dejar rastro.",
+   "sec": 65,
+   "refs": [
+    "l19628"
+   ],
+   "tags": [
+    "datos personales"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-071",
+   "sub": "Datos personales",
+   "comp": "Mantener datos exactos",
+   "level": 2,
+   "type": "single",
+   "stem": "Detectas que el domicilio registrado de una persona está desactualizado y ella lo acredita. Según la Ley 19.628, ¿qué corresponde?",
+   "options": [
+    {
+     "t": "Borrar todo su registro, incluidos los antecedentes vigentes",
+     "ok": false,
+     "why": "Excede lo solicitado."
+    },
+    {
+     "t": "Cobrarle el costo de la actualización antes de realizarla",
+     "ok": false,
+     "why": "La gestión es gratuita."
+    },
+    {
+     "t": "Mantenerlo, porque el dato era correcto cuando se recolectó",
+     "ok": false,
+     "why": "La exactitud es un deber continuo."
+    },
+    {
+     "t": "Modificar el dato mediante el canal formal",
+     "ok": true,
+     "why": "Los datos deben ser exactos y actualizados; el titular puede exigir modificación."
+    }
+   ],
+   "concept": "Calidad del dato también es un deber legal.",
+   "pitfall": "Ver la corrección como un favor.",
+   "sec": 55,
+   "refs": [
+    "l19628"
+   ],
+   "tags": [
+    "datos personales"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-072",
+   "sub": "Datos personales",
+   "comp": "Anticipar la notificación de vulneraciones",
+   "level": 4,
+   "type": "single",
+   "stem": "En el régimen de la Ley 21.719 (vigente desde el 15 de octubre de 2027), ¿ante quién deberá reportar el responsable las vulneraciones de seguridad que generen riesgo razonable para los titulares?",
+   "options": [
+    {
+     "t": "Biblioteca del Congreso Nacional",
+     "ok": false,
+     "why": "No fiscaliza."
+    },
+    {
+     "t": "Consejo para la Transparencia",
+     "ok": false,
+     "why": "Su ámbito principal es el acceso a la información pública."
+    },
+    {
+     "t": "Agencia de Protección de Datos Personales",
+     "ok": true,
+     "why": "El reporte debe hacerse sin dilaciones indebidas."
+    },
+    {
+     "t": "Dirección Nacional del Servicio Civil",
+     "ok": false,
+     "why": "No es la autoridad de datos personales."
+    }
+   ],
+   "concept": "En ciertos casos, como datos sensibles, también se avisa a los titulares.",
+   "pitfall": "Presentarlo como obligación de esa ley antes de su vigencia.",
+   "sec": 75,
+   "refs": [
+    "l21719",
+    "l21855"
+   ],
+   "tags": [
+    "datos personales"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-073",
+   "sub": "Seguridad de la información",
+   "comp": "Reconocer phishing",
+   "level": 2,
+   "type": "single",
+   "stem": "Recibes un correo \"urgente\" de una jefatura, desde un dominio extraño, que pide tu contraseña para no bloquear tu cuenta. ¿Qué haces?",
+   "options": [
+    {
+     "t": "Abrir el enlace desde el teléfono, que es menos vulnerable",
+     "ok": false,
+     "why": "El dispositivo no elimina el riesgo."
+    },
+    {
+     "t": "No responder y reportarlo por el canal de seguridad",
+     "ok": true,
+     "why": "Presión, dominio extraño y pedido de credenciales son señales de engaño."
+    },
+    {
+     "t": "Reenviarlo a todo el equipo para que cada uno opine",
+     "ok": false,
+     "why": "Propaga el enlace."
+    },
+    {
+     "t": "Enviar una contraseña antigua para comprobar si el correo es real",
+     "ok": false,
+     "why": "Entrega información y confirma que la cuenta está activa."
+    }
+   ],
+   "concept": "Ninguna jefatura necesita tu contraseña.",
+   "pitfall": "Confiar en el nombre visible del remitente.",
+   "sec": 55,
+   "refs": [
+    "ciber"
+   ],
+   "tags": [
+    "seguridad de la información"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-074",
+   "sub": "Seguridad de la información",
+   "comp": "Aplicar autenticación multifactor",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué combinación constituye autenticación con dos factores distintos?",
+   "options": [
+    {
+     "t": "Contraseña y respuesta a una pregunta secreta",
+     "ok": false,
+     "why": "Ambas son conocimiento."
+    },
+    {
+     "t": "Contraseña y código de una aplicación",
+     "ok": true,
+     "why": "Algo que sabes y algo que tienes."
+    },
+    {
+     "t": "Nombre de usuario y correo electrónico",
+     "ok": false,
+     "why": "Son identificadores."
+    },
+    {
+     "t": "Contraseña y una segunda contraseña distinta",
+     "ok": false,
+     "why": "Ambas son algo que sabes."
+    }
+   ],
+   "concept": "Los factores son conocimiento, posesión e inherencia.",
+   "pitfall": "Contar dos secretos como dos factores.",
+   "sec": 55,
+   "refs": [],
+   "tags": [
+    "seguridad de la información"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-075",
+   "sub": "Gestión documental",
+   "comp": "Nombrar archivos de forma ordenable",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué nombre permite ordenar cronológicamente y entender el contenido de un informe?",
+   "options": [
+    {
+     "t": "07-12-26 inf",
+     "ok": false,
+     "why": "El formato día-mes no ordena bien y es ambiguo."
+    },
+    {
+     "t": "documento1_copia_final_final",
+     "ok": false,
+     "why": "No describe nada."
+    },
+    {
+     "t": "informe nuevo definitivo ahora sí",
+     "ok": false,
+     "why": "No informa contenido, fecha ni versión."
+    },
+    {
+     "t": "2026-12-07_informe-stock_v02",
+     "ok": true,
+     "why": "La fecha año-mes-día ordena correctamente."
+    }
+   ],
+   "concept": "Una convención consistente facilita recuperar documentos.",
+   "pitfall": "Usar \"final\" como versión.",
+   "sec": 55,
+   "refs": [],
+   "tags": [
+    "gestión documental"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-076",
+   "sub": "Razonamiento numérico",
+   "comp": "Recuperar el valor antes de un porcentaje",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Un valor ficticio con un recargo de 19 % quedó en 11.900. ¿Cuál era el valor sin recargo?",
+   "answer": 10000,
+   "tol": 0.01,
+   "why": "11.900 / 1,19 = 10.000.",
+   "concept": "Se divide por el factor, no se resta el porcentaje al total.",
+   "pitfall": "Calcular 11.900 × 0,81.",
+   "sec": 100,
+   "refs": [],
+   "tags": [
+    "razonamiento numérico"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-077",
+   "sub": "Razonamiento numérico",
+   "comp": "Repartir en proporción",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Se reparten 420 insumos entre las bodegas A, B y C en razón 3 : 2 : 1. ¿Cuántos recibe A?",
+   "answer": 210,
+   "tol": 0,
+   "why": "Hay 6 partes de 70; A recibe 3 × 70 = 210.",
+   "concept": "Se divide por la suma de las partes.",
+   "pitfall": "Dividir 420 por 3.",
+   "sec": 100,
+   "refs": [],
+   "tags": [
+    "razonamiento numérico"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-078",
+   "sub": "Razonamiento numérico",
+   "comp": "Calcular velocidad media",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Un vehículo recorre 120 km a 60 km/h y regresa los mismos 120 km a 40 km/h. ¿Cuál es la velocidad media del viaje completo, en km/h?",
+   "answer": 48,
+   "tol": 0.01,
+   "why": "Tiempos: 2 h y 3 h. Velocidad media = 240 km / 5 h = 48 km/h.",
+   "concept": "Velocidad media = distancia total / tiempo total.",
+   "pitfall": "Promediar 60 y 40 y responder 50.",
+   "sec": 110,
+   "refs": [],
+   "tags": [
+    "razonamiento numérico"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-079",
+   "sub": "Razonamiento numérico",
+   "comp": "Calcular el punto de reposición",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Una bodega consume 25 unidades diarias, la reposición tarda 8 días y se exige un stock de seguridad de 60. ¿Con cuántas unidades en stock debe pedirse?",
+   "answer": 260,
+   "tol": 0,
+   "why": "25 × 8 + 60 = 260.",
+   "concept": "Punto de reorden = consumo durante la espera + seguridad.",
+   "pitfall": "Olvidar el consumo mientras llega el pedido.",
+   "sec": 110,
+   "refs": [],
+   "tags": [
+    "razonamiento numérico"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-080",
+   "sub": "Razonamiento numérico",
+   "comp": "Convertir unidades de tiempo",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Un proceso trata 150 registros por minuto. ¿Cuántas horas tarda en tratar 27.000?",
+   "answer": 3,
+   "tol": 0.01,
+   "why": "27.000 / 150 = 180 minutos = 3 horas.",
+   "concept": "Mantener las unidades en cada paso.",
+   "pitfall": "Responder 180 sin convertir.",
+   "sec": 100,
+   "refs": [],
+   "tags": [
+    "razonamiento numérico"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-081",
+   "sub": "Razonamiento numérico",
+   "comp": "Contar combinaciones",
+   "level": 3,
+   "type": "numeric",
+   "stem": "De un equipo de 6 personas se elige una comisión de 2, sin cargos diferenciados. ¿Cuántas comisiones distintas son posibles?",
+   "answer": 15,
+   "tol": 0,
+   "why": "6 × 5 / 2 = 15, porque el orden no importa.",
+   "concept": "Combinaciones: se descuentan los órdenes repetidos.",
+   "pitfall": "Responder 30 contando permutaciones.",
+   "sec": 110,
+   "refs": [],
+   "tags": [
+    "razonamiento numérico"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-082",
+   "sub": "Razonamiento numérico",
+   "comp": "Calcular probabilidad sin reposición",
+   "level": 3,
+   "type": "numeric",
+   "stem": "En una caja hay 3 piezas defectuosas y 7 buenas. Se sacan 2 sin reposición. ¿Cuál es la probabilidad, en porcentaje con un decimal, de que ambas sean defectuosas?",
+   "answer": 6.7,
+   "tol": 0.1,
+   "why": "(3/10) × (2/9) = 6/90 = 6,7 %.",
+   "concept": "Sin reposición, la segunda probabilidad cambia.",
+   "pitfall": "Usar 3/10 dos veces (9 %).",
+   "sec": 110,
+   "refs": [],
+   "tags": [
+    "razonamiento numérico"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-083",
+   "sub": "Razonamiento lógico",
+   "comp": "Resolver un silogismo",
+   "level": 2,
+   "type": "single",
+   "stem": "Todos los vehículos de la flota ficticia tienen bitácora. Algunos vehículos de la flota son camiones. ¿Qué se concluye necesariamente?",
+   "options": [
+    {
+     "t": "Ningún camión queda fuera de la flota",
+     "ok": false,
+     "why": "Las premisas no lo dicen."
+    },
+    {
+     "t": "Todo lo que tiene bitácora es un vehículo",
+     "ok": false,
+     "why": "Invierte la primera premisa."
+    },
+    {
+     "t": "Algunos camiones tienen bitácora",
+     "ok": true,
+     "why": "Los camiones de la flota la tienen."
+    },
+    {
+     "t": "Todos los camiones tienen bitácora",
+     "ok": false,
+     "why": "No se informa sobre camiones fuera de la flota."
+    }
+   ],
+   "concept": "Una conclusión válida no agrega información.",
+   "pitfall": "Generalizar de \"algunos\" a \"todos\".",
+   "sec": 55,
+   "refs": [],
+   "tags": [
+    "razonamiento lógico"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-084",
+   "sub": "Razonamiento lógico",
+   "comp": "Negar una afirmación universal",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál es la negación lógica de \"Todos los informes fueron revisados\"?",
+   "options": [
+    {
+     "t": "Ningún informe fue revisado",
+     "ok": false,
+     "why": "Es más fuerte que la negación."
+    },
+    {
+     "t": "Al menos un informe no fue revisado",
+     "ok": true,
+     "why": "Basta un contraejemplo."
+    },
+    {
+     "t": "Todos los informes serán revisados",
+     "ok": false,
+     "why": "No niega nada."
+    },
+    {
+     "t": "Algunos informes fueron revisados",
+     "ok": false,
+     "why": "Es compatible con la afirmación original."
+    }
+   ],
+   "concept": "Negar \"todos\" es \"existe uno que no\".",
+   "pitfall": "Confundir negación con lo opuesto extremo.",
+   "sec": 55,
+   "refs": [],
+   "tags": [
+    "razonamiento lógico"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-085",
+   "sub": "Razonamiento lógico",
+   "comp": "Deducir con turnos",
+   "level": 3,
+   "type": "single",
+   "stem": "Ana, Beto y Carla cubren lunes, martes y miércoles, un día cada uno. Beto no puede lunes. Carla va el día inmediatamente anterior a Ana. ¿Quién cubre el lunes?",
+   "options": [
+    {
+     "t": "No se puede determinar",
+     "ok": false,
+     "why": "Solo hay una asignación válida: Carla, Ana, Beto."
+    },
+    {
+     "t": "Carla",
+     "ok": true,
+     "why": "Si Beto no va lunes, el par Carla-Ana solo puede ser lunes-martes."
+    },
+    {
+     "t": "Beto",
+     "ok": false,
+     "why": "Está prohibido."
+    },
+    {
+     "t": "Ana",
+     "ok": false,
+     "why": "Carla tendría que ir antes del lunes."
+    }
+   ],
+   "concept": "Probar las posiciones posibles del bloque.",
+   "pitfall": "Olvidar que par miércoles dejaría a Beto el lunes.",
+   "sec": 65,
+   "refs": [],
+   "tags": [
+    "razonamiento lógico"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-086",
+   "sub": "Razonamiento lógico",
+   "comp": "Completar una analogía de series",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué número sigue en 2, 6, 12, 20, 30?",
+   "options": [
+    {
+     "t": "40",
+     "ok": false,
+     "why": "Repite la última diferencia de 10."
+    },
+    {
+     "t": "42",
+     "ok": true,
+     "why": "Es n × (n + 1): 6 × 7."
+    },
+    {
+     "t": "36",
+     "ok": false,
+     "why": "Es un cuadrado, no sigue la regla."
+    },
+    {
+     "t": "44",
+     "ok": false,
+     "why": "Suma 14 en vez de 12."
+    }
+   ],
+   "concept": "Las diferencias 4, 6, 8, 10 aumentan de dos en dos.",
+   "pitfall": "Suponer diferencia constante.",
+   "sec": 65,
+   "refs": [],
+   "tags": [
+    "razonamiento lógico"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-087",
+   "sub": "Tablas",
+   "comp": "Calcular ejecución acumulada",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Con la tabla ficticia, ¿qué porcentaje del presupuesto acumulado de enero a marzo se gastó, con un decimal?",
+   "code": {
+    "lang": "text",
+    "text": "Mes     | Presupuesto | Gasto\nEnero   |         100 |    90\nFebrero |         100 |   120\nMarzo   |         100 |    80"
+   },
+   "answer": 96.7,
+   "tol": 0.1,
+   "why": "(90 + 120 + 80) / 300 = 290 / 300 = 96,7 %.",
+   "concept": "El acumulado compara sumas.",
+   "pitfall": "Mirar solo el último mes.",
+   "sec": 100,
+   "refs": [],
+   "tags": [
+    "tablas"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-088",
+   "sub": "Tablas",
+   "comp": "Identificar sobreejecución",
+   "level": 2,
+   "type": "single",
+   "stem": "Con la tabla ficticia, ¿en qué momento el gasto acumulado supera al presupuesto acumulado?",
+   "code": {
+    "lang": "text",
+    "text": "Mes     | Presupuesto | Gasto\nEnero   |         100 |    90\nFebrero |         100 |   120\nMarzo   |         100 |    80"
+   },
+   "options": [
+    {
+     "t": "Al cierre de febrero",
+     "ok": true,
+     "why": "210 de gasto contra 200 de presupuesto."
+    },
+    {
+     "t": "Al cierre de enero",
+     "ok": false,
+     "why": "90 contra 100."
+    },
+    {
+     "t": "Al cierre de marzo",
+     "ok": false,
+     "why": "290 contra 300."
+    },
+    {
+     "t": "En ninguno de los tres",
+     "ok": false,
+     "why": "En febrero se supera."
+    }
+   ],
+   "concept": "Un mes sobre presupuesto no define por sí solo el acumulado.",
+   "pitfall": "Confundir gasto del mes con acumulado.",
+   "sec": 55,
+   "refs": [],
+   "tags": [
+    "tablas"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-089",
+   "sub": "Instrucciones",
+   "comp": "Aplicar un orden de prioridad",
+   "level": 2,
+   "type": "single",
+   "stem": "Regla: \"Atienda primero los incidentes críticos; entre iguales, el más antiguo\". Hay: A (crítico, 10:00), B (normal, 08:00), C (crítico, 09:00). ¿Cuál es el orden?",
+   "options": [
+    {
+     "t": "A, C, B",
+     "ok": false,
+     "why": "Entre críticos, C es más antiguo."
+    },
+    {
+     "t": "C, A, B",
+     "ok": true,
+     "why": "Primero los críticos, y entre ellos el de las 09:00."
+    },
+    {
+     "t": "B, C, A",
+     "ok": false,
+     "why": "La antigüedad no prima sobre la criticidad."
+    },
+    {
+     "t": "C, B, A",
+     "ok": false,
+     "why": "B no es crítico."
+    }
+   ],
+   "concept": "Aplicar los criterios en su jerarquía.",
+   "pitfall": "Ordenar solo por hora.",
+   "sec": 55,
+   "refs": [],
+   "tags": [
+    "instrucciones"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-090",
+   "sub": "Instrucciones",
+   "comp": "Ejecutar instrucciones encadenadas",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Tome 48. Divídalo por 4; si el resultado es par, súmele 10; luego, solo si supera 20, divídalo por 2. ¿Qué número queda?",
+   "answer": 11,
+   "tol": 0,
+   "why": "48 / 4 = 12; es par, 12 + 10 = 22; supera 20, 22 / 2 = 11.",
+   "concept": "Cada condición se evalúa sobre el resultado vigente.",
+   "pitfall": "Evaluar las condiciones sobre el número inicial.",
+   "sec": 110,
+   "refs": [],
+   "tags": [
+    "instrucciones"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "transversal-091",
+   "sub": "Redacción",
+   "comp": "Informar un incidente con claridad",
+   "level": 3,
+   "type": "open",
+   "stem": "Un reporte ficticio que preparaste salió con datos de una semana equivocada. Redacta cómo se lo comunicarías a tu jefatura.",
+   "model": "Asunto claro. Indicar qué salió mal y en qué reporte, qué periodo se usó y cuál correspondía, a quiénes llegó, el posible impacto, la corrección ya hecha o su plazo, y la medida para evitar que se repita. Tono objetivo, sin culpar y sin minimizar.",
+   "rubric": [
+    "Describe el hecho con precisión",
+    "Señala alcance e impacto",
+    "Entrega corrección y plazo",
+    "Propone prevención y mantiene tono objetivo"
+   ],
+   "concept": "Informar temprano y completo permite decidir.",
+   "pitfall": "Escribir justificaciones sin decir qué cambió.",
+   "sec": 360,
+   "refs": [],
+   "tags": [
+    "redacción"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-092",
+   "sub": "Comunicación",
+   "comp": "Adaptar un resultado técnico",
+   "level": 2,
+   "type": "single",
+   "stem": "Debes explicar a una jefatura no técnica que un indicador tiene datos faltantes. ¿Qué mensaje es más útil?",
+   "options": [
+    {
+     "t": "\"Falta el 15 % de los registros; la cifra es provisional\"",
+     "ok": true,
+     "why": "Dice magnitud y consecuencia."
+    },
+    {
+     "t": "\"Todo está bien, salvo detalles menores que corregiremos luego\"",
+     "ok": false,
+     "why": "Minimiza sin informar."
+    },
+    {
+     "t": "\"Hay nulls en el left join de la capa intermedia del pipeline diario\"",
+     "ok": false,
+     "why": "Describe la técnica sin la consecuencia."
+    },
+    {
+     "t": "\"El modelo de datos presenta una anomalía de cardinalidad\"",
+     "ok": false,
+     "why": "Es jerga y no permite decidir."
+    }
+   ],
+   "concept": "Comunicar el efecto sobre la decisión.",
+   "pitfall": "Confundir precisión con jerga.",
+   "sec": 55,
+   "refs": [],
+   "tags": [
+    "comunicación"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-093",
+   "sub": "Inglés técnico",
+   "comp": "Interpretar una nota de compatibilidad",
+   "level": 2,
+   "type": "single",
+   "stem": "\"This release introduces breaking changes. Review the migration guide before upgrading.\" ¿Qué debe hacerse?",
+   "options": [
+    {
+     "t": "Migrar la guía al nuevo sistema antes de publicarla",
+     "ok": false,
+     "why": "Confunde el objeto."
+    },
+    {
+     "t": "Revisar la guía de migración antes de actualizar",
+     "ok": true,
+     "why": "Hay cambios incompatibles."
+    },
+    {
+     "t": "Actualizar primero y leer la guía solo si el sistema deja de funcionar",
+     "ok": false,
+     "why": "Invierte el orden indicado."
+    },
+    {
+     "t": "No actualizar nunca, porque la versión está defectuosa",
+     "ok": false,
+     "why": "\"Breaking\" significa incompatible, no defectuoso."
+    }
+   ],
+   "concept": "\"Breaking change\": rompe compatibilidad.",
+   "pitfall": "Traducirlo como \"cambios que rompen la máquina\".",
+   "sec": 55,
+   "refs": [],
+   "tags": [
+    "inglés técnico"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-094",
+   "sub": "Inglés técnico",
+   "comp": "Comprender valores por defecto",
+   "level": 2,
+   "type": "single",
+   "stem": "\"If omitted, the timeout defaults to 30 seconds.\" ¿Qué significa?",
+   "options": [
+    {
+     "t": "Los primeros 30 segundos se omiten del tiempo de espera",
+     "ok": false,
+     "why": "No omite tiempo."
+    },
+    {
+     "t": "Si no se indica, se usan 30 segundos",
+     "ok": true,
+     "why": "\"Defaults to\" fija el valor implícito."
+    },
+    {
+     "t": "Si se omite, el sistema falla a los 30 segundos con error",
+     "ok": false,
+     "why": "No describe una falla."
+    },
+    {
+     "t": "El tiempo máximo permitido es siempre de 30 segundos",
+     "ok": false,
+     "why": "Puede configurarse otro."
+    }
+   ],
+   "concept": "\"Omitted\" se refiere al parámetro.",
+   "pitfall": "Leer \"default\" como \"falla\".",
+   "sec": 55,
+   "refs": [],
+   "tags": [
+    "inglés técnico"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-095",
+   "sub": "Inglés técnico",
+   "comp": "Entender una restricción con unless",
+   "level": 3,
+   "type": "single",
+   "stem": "\"Do not delete the logs unless the retention period has expired.\" ¿Cuándo pueden borrarse?",
+   "options": [
+    {
+     "t": "Solo cuando venció el periodo de retención",
+     "ok": true,
+     "why": "\"Unless\" introduce la única excepción."
+    },
+    {
+     "t": "Antes de que empiece el periodo de retención",
+     "ok": false,
+     "why": "Contradice la frase."
+    },
+    {
+     "t": "Nunca, ni siquiera después del periodo de retención",
+     "ok": false,
+     "why": "Hay excepción."
+    },
+    {
+     "t": "Siempre, salvo cuando ya venció el periodo de retención",
+     "ok": false,
+     "why": "Invierte la condición."
+    }
+   ],
+   "concept": "\"Unless\" equivale a \"a menos que\".",
+   "pitfall": "Perder la doble condición.",
+   "sec": 65,
+   "refs": [],
+   "tags": [
+    "inglés técnico"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-096",
+   "sub": "Inglés técnico",
+   "comp": "Distinguir falsos amigos",
+   "level": 2,
+   "type": "single",
+   "stem": "En un ticket: \"We will eventually migrate the database.\" ¿Qué significa \"eventually\"?",
+   "options": [
+    {
+     "t": "De forma periódica, cada cierto tiempo",
+     "ok": false,
+     "why": "No indica repetición."
+    },
+    {
+     "t": "De inmediato, durante el día de hoy",
+     "ok": false,
+     "why": "No indica urgencia."
+    },
+    {
+     "t": "Con el tiempo, en algún momento",
+     "ok": true,
+     "why": "No indica posibilidad eventual sino que ocurrirá más adelante."
+    },
+    {
+     "t": "Tal vez, solo si se presenta la ocasión",
+     "ok": false,
+     "why": "Es el falso amigo \"eventualmente\"."
+    }
+   ],
+   "concept": "\"Eventually\" es \"finalmente\" o \"a la larga\".",
+   "pitfall": "Traducirlo como \"eventualmente\".",
+   "sec": 55,
+   "refs": [],
+   "tags": [
+    "inglés técnico"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-097",
+   "sub": "Inglés técnico",
+   "comp": "Relacionar verbos de operación",
+   "level": 2,
+   "type": "match",
+   "stem": "Relaciona cada verbo con su significado en operaciones técnicas.",
+   "pairs": [
+    [
+     "deploy",
+     "Poner en un entorno de ejecución"
+    ],
+    [
+     "roll back",
+     "Volver a la versión anterior"
+    ],
+    [
+     "merge",
+     "Combinar cambios"
+    ],
+    [
+     "purge",
+     "Eliminar definitivamente"
+    ]
+   ],
+   "why": "Son verbos frecuentes en documentación y tickets.",
+   "concept": "El contexto operativo fija el significado.",
+   "pitfall": "Confundir roll back con respaldar.",
+   "sec": 70,
+   "refs": [],
+   "tags": [
+    "inglés técnico"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-098",
+   "sub": "Inglés técnico",
+   "comp": "Comprender el alcance de un incidente",
+   "level": 3,
+   "type": "single",
+   "stem": "\"The outage affected read operations only; no data was lost.\" ¿Qué afirmación es correcta?",
+   "options": [
+    {
+     "t": "Se perdieron datos que solo eran de lectura",
+     "ok": false,
+     "why": "Niega la pérdida."
+    },
+    {
+     "t": "Falló la lectura y no se perdieron datos",
+     "ok": true,
+     "why": "Limita el alcance a lecturas."
+    },
+    {
+     "t": "No hubo interrupción, solo se leyeron los datos",
+     "ok": false,
+     "why": "\"Outage\" es una interrupción."
+    },
+    {
+     "t": "Fallaron las escrituras y la lectura siguió normal",
+     "ok": false,
+     "why": "Invierte lo afectado."
+    }
+   ],
+   "concept": "\"Only\" restringe las operaciones afectadas.",
+   "pitfall": "Asociar toda interrupción con pérdida.",
+   "sec": 65,
+   "refs": [],
+   "tags": [
+    "inglés técnico"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "transversal-099",
+   "sub": "Transparencia",
+   "comp": "Respetar el formato solicitado",
+   "level": 3,
+   "type": "single",
+   "stem": "Una persona pide información en formato electrónico específico que el órgano puede generar sin costo excesivo. Según la Ley 20.285, ¿cómo se entrega?",
+   "options": [
+    {
+     "t": "En la forma y medio que pidió",
+     "ok": true,
+     "why": "La excepción es el costo excesivo o gasto no previsto."
+    },
+    {
+     "t": "Solo mediante exhibición presencial, sin copia",
+     "ok": false,
+     "why": "No respeta la forma pedida."
+    },
+    {
+     "t": "Siempre en papel, retirándolo en la oficina de partes",
+     "ok": false,
+     "why": "No se puede imponer sin razón."
+    },
+    {
+     "t": "En el formato que resulte más difícil de reutilizar",
+     "ok": false,
+     "why": "Contraría el acceso."
+    }
+   ],
+   "concept": "El solicitante elige forma y medio, con límites.",
+   "pitfall": "Entregar imágenes escaneadas de una tabla disponible como datos sin razón.",
+   "sec": 65,
+   "refs": [
+    "transp"
+   ],
+   "tags": [
+    "transparencia"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  },
+  {
+   "id": "transversal-100",
+   "sub": "Procedimiento",
+   "comp": "Ordenar el silencio positivo",
+   "level": 3,
+   "type": "order",
+   "stem": "Ordena lo que ocurre cuando opera el silencio positivo de la Ley 19.880.",
+   "items": [
+    "Vence el plazo legal sin resolución",
+    "El interesado denuncia el incumplimiento ante la autoridad",
+    "La denuncia se remite al superior dentro de 24 horas",
+    "Pasan cinco días sin pronunciamiento",
+    "La solicitud se entiende aceptada"
+   ],
+   "why": "El artículo 64 exige la denuncia antes de que opere la aceptación; hay casos de silencio negativo.",
+   "concept": "El silencio positivo no es automático al vencer el plazo.",
+   "pitfall": "Dar por aprobada la solicitud sin denunciar el incumplimiento.",
+   "sec": 80,
+   "refs": [
+    "proc"
+   ],
+   "tags": [
+    "procedimiento"
+   ],
+   "evidence": "institucional",
+   "verified": "doc"
+  }
+ ],
+ "mixed": [
+  "transversal-001",
+  "transversal-002",
+  "transversal-003",
+  "transversal-004",
+  "transversal-005",
+  "transversal-006",
+  "transversal-007",
+  "transversal-008",
+  "transversal-009",
+  "transversal-010",
+  "transversal-011",
+  "transversal-012",
+  "transversal-013",
+  "transversal-014",
+  "transversal-015",
+  "transversal-016",
+  "transversal-017",
+  "transversal-018",
+  "transversal-019",
+  "transversal-020",
+  "transversal-021",
+  "transversal-022",
+  "transversal-023",
+  "transversal-024",
+  "transversal-025",
+  "transversal-026",
+  "transversal-027",
+  "transversal-028",
+  "transversal-029",
+  "transversal-030",
+  "transversal-031",
+  "transversal-032",
+  "transversal-033",
+  "transversal-034",
+  "transversal-035",
+  "transversal-036",
+  "transversal-037",
+  "transversal-038",
+  "transversal-039",
+  "transversal-040",
+  "transversal-041",
+  "transversal-042",
+  "transversal-043",
+  "transversal-044",
+  "transversal-045",
+  "transversal-046",
+  "transversal-047",
+  "transversal-048",
+  "transversal-049",
+  "transversal-050",
+  "transversal-051",
+  "transversal-052",
+  "transversal-053",
+  "transversal-054",
+  "transversal-055",
+  "transversal-056",
+  "transversal-057",
+  "transversal-058",
+  "transversal-059",
+  "transversal-060",
+  "transversal-061",
+  "transversal-062",
+  "transversal-063",
+  "transversal-064",
+  "transversal-065",
+  "transversal-066",
+  "transversal-067",
+  "transversal-068",
+  "transversal-069",
+  "transversal-070",
+  "transversal-071",
+  "transversal-072",
+  "transversal-073",
+  "transversal-074",
+  "transversal-075",
+  "transversal-076",
+  "transversal-077",
+  "transversal-078",
+  "transversal-079",
+  "transversal-080",
+  "transversal-081",
+  "transversal-082",
+  "transversal-083",
+  "transversal-084",
+  "transversal-085",
+  "transversal-086",
+  "transversal-087",
+  "transversal-088",
+  "transversal-089",
+  "transversal-090",
+  "transversal-091",
+  "transversal-092",
+  "transversal-093",
+  "transversal-094",
+  "transversal-095",
+  "transversal-096",
+  "transversal-097",
+  "transversal-098",
+  "transversal-099",
+  "transversal-100"
+ ]
+}

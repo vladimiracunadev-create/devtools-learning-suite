@@ -1,0 +1,1425 @@
+{
+ "schemaVersion": 1,
+ "area": "diseno",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "dw-plantillas",
+   "title": "Plantillas en Dreamweaver (Adobe)",
+   "url": "https://helpx.adobe.com/dreamweaver/desktop/templates/dreamweaver-templates.html"
+  },
+  {
+   "id": "ps-mascaras",
+   "title": "Máscaras de capa en Photoshop (Adobe)",
+   "url": "https://helpx.adobe.com/photoshop/using/masking-layers.html"
+  },
+  {
+   "id": "mdn-formatos",
+   "title": "Guía de formatos de imagen (MDN)",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+  },
+  {
+   "id": "wcag-captions",
+   "title": "WCAG 2.2: Captions (Prerecorded)",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html"
+  },
+  {
+   "id": "wcag-media",
+   "title": "Making Audio and Video Media Accessible (W3C WAI)",
+   "url": "https://www.w3.org/WAI/media/av/"
+  },
+  {
+   "id": "wcag-contraste",
+   "title": "WCAG 2.2: Contrast (Minimum)",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+  },
+  {
+   "id": "wcag-alt",
+   "title": "Images Tutorial (W3C WAI)",
+   "url": "https://www.w3.org/WAI/tutorials/images/"
+  },
+  {
+   "id": "wcag-destellos",
+   "title": "WCAG 2.2: Three Flashes or Below Threshold",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html"
+  },
+  {
+   "id": "wcag-color",
+   "title": "WCAG 2.2: Use of Color",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Vector",
+   "def": "Imagen descrita con formas matemáticas; escala sin perder nitidez."
+  },
+  {
+   "term": "Mapa de bits",
+   "def": "Imagen formada por una rejilla de píxeles."
+  },
+  {
+   "term": "RGB",
+   "def": "Modo de color por luz, propio de pantallas."
+  },
+  {
+   "term": "CMYK",
+   "def": "Modo de color por tintas, propio de impresión."
+  },
+  {
+   "term": "Máscara",
+   "def": "Control no destructivo de qué partes de una capa se ven."
+  },
+  {
+   "term": "Subtítulos para sordos",
+   "def": "Texto sincronizado con diálogos y sonidos relevantes."
+  }
+ ],
+ "questions": [
+  {
+   "id": "diseno-001",
+   "sub": "Vector y mapa de bits",
+   "comp": "Elegir el tipo de gráfico",
+   "level": 1,
+   "type": "single",
+   "stem": "Se necesita un logotipo que se usará en un favicon y en un pendón de varios metros. ¿Cómo conviene crear el original?",
+   "options": [
+    {
+     "t": "Como captura de pantalla del diseño en la mayor resolución disponible",
+     "ok": false,
+     "why": "Sigue siendo una rejilla fija de píxeles."
+    },
+    {
+     "t": "Como JPEG pequeño en Photoshop, ampliándolo cuando haga falta",
+     "ok": false,
+     "why": "Al ampliar se pierde nitidez y JPEG añade artefactos."
+    },
+    {
+     "t": "Como GIF animado, porque admite cualquier tamaño de salida",
+     "ok": false,
+     "why": "Es un mapa de bits con paleta limitada."
+    },
+    {
+     "t": "Como vector en Illustrator, exportando después las versiones necesarias",
+     "ok": true,
+     "why": "El vector escala sin pixelarse."
+    }
+   ],
+   "concept": "Illustrator trabaja principalmente con vectores; Photoshop, con píxeles.",
+   "pitfall": "Creer que guardar un píxel como SVG o PDF lo vuelve vectorial.",
+   "sec": 35,
+   "refs": [],
+   "tags": [
+    "vector y mapa de bits"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-002",
+   "sub": "Color",
+   "comp": "Elegir el modo de color",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué modos de color corresponden a una pieza para el sitio web y a un afiche para imprenta?",
+   "options": [
+    {
+     "t": "Escala de grises para el sitio y color indexado para el afiche impreso",
+     "ok": false,
+     "why": "No corresponde a piezas en color."
+    },
+    {
+     "t": "RGB para el sitio y CMYK, según el perfil de la imprenta, para el afiche",
+     "ok": true,
+     "why": "Las pantallas emiten luz y la imprenta usa tintas."
+    },
+    {
+     "t": "CMYK para el sitio y RGB para el afiche que se enviará a la imprenta",
+     "ok": false,
+     "why": "Está invertido."
+    },
+    {
+     "t": "CMYK para ambas piezas, porque así los colores se ven idénticos siempre",
+     "ok": false,
+     "why": "En pantalla puede producir colores inesperados."
+    }
+   ],
+   "concept": "RGB es aditivo; CMYK es sustractivo.",
+   "pitfall": "Esperar que un RGB muy saturado se imprima igual.",
+   "sec": 35,
+   "refs": [],
+   "tags": [
+    "color"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-003",
+   "sub": "Resolución",
+   "comp": "Calcular píxeles para impresión",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Una foto se imprimirá con 10 cm de ancho a 300 píxeles por pulgada. ¿Cuántos píxeles de ancho se necesitan, aproximadamente? (1 pulgada = 2,54 cm)",
+   "answer": 1181,
+   "tol": 2,
+   "why": "Pulgadas = 10 / 2,54 = 3,937. Píxeles = 3,937 x 300 = 1181,1, es decir, cerca de 1181 px.",
+   "concept": "Píxeles = tamaño en pulgadas x píxeles por pulgada.",
+   "pitfall": "Cambiar solo el valor ppp creyendo que se agrega detalle.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "resolución"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "diseno-004",
+   "sub": "Resolución",
+   "comp": "Entender la resolución en la web",
+   "level": 2,
+   "type": "tf",
+   "stem": "Cambiar una imagen de 800 x 600 px de 72 ppp a 300 ppp, sin remuestrear, hace que se vea con más detalle en una página web.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "Sin remuestrear no cambian los píxeles."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: sigue teniendo 800 x 600 px; el valor ppp solo afecta el tamaño de impresión."
+    }
+   ],
+   "concept": "En pantalla importan las dimensiones en píxeles.",
+   "pitfall": "Exigir \"300 dpi\" para imágenes web sin indicar píxeles.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "resolución"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-005",
+   "sub": "Formatos",
+   "comp": "Elegir formato según el contenido",
+   "level": 1,
+   "type": "match",
+   "stem": "Relaciona cada formato con su uso más característico.",
+   "pairs": [
+    [
+     "JPEG",
+     "Fotografías con compresión con pérdida y sin transparencia"
+    ],
+    [
+     "PNG",
+     "Capturas o gráficos sin pérdida con transparencia"
+    ],
+    [
+     "SVG",
+     "Íconos y logotipos vectoriales escalables"
+    ],
+    [
+     "PSD",
+     "Archivo de trabajo editable con capas de Photoshop"
+    ]
+   ],
+   "why": "Cada formato responde a una necesidad distinta de calidad, escala o edición.",
+   "concept": "WebP y AVIF son alternativas modernas que suelen reducir el peso.",
+   "pitfall": "Publicar en la web el archivo de trabajo.",
+   "sec": 35,
+   "refs": [
+    "mdn-formatos"
+   ],
+   "tags": [
+    "formatos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-006",
+   "sub": "Photoshop",
+   "comp": "Editar sin destruir",
+   "level": 2,
+   "type": "single",
+   "stem": "Hay que ocultar el fondo de una foto, con la posibilidad de recuperar zonas después. ¿Qué técnica conviene?",
+   "options": [
+    {
+     "t": "Una máscara de capa, pintando en negro lo que se quiere ocultar",
+     "ok": true,
+     "why": "No borra píxeles: pintar en blanco los vuelve a mostrar."
+    },
+    {
+     "t": "La goma de borrar aplicada directamente sobre la capa original",
+     "ok": false,
+     "why": "Elimina píxeles de forma destructiva."
+    },
+    {
+     "t": "Recortar el lienzo eliminando los píxeles recortados",
+     "ok": false,
+     "why": "Solo permite recortes rectangulares y descarta información."
+    },
+    {
+     "t": "Acoplar la imagen y pintar el fondo con color blanco encima",
+     "ok": false,
+     "why": "Se pierden las capas y el fondo original."
+    }
+   ],
+   "concept": "En una máscara, negro oculta, blanco muestra y gris deja transparencia parcial.",
+   "pitfall": "Pintar sobre la capa en vez de sobre la máscara.",
+   "sec": 50,
+   "refs": [
+    "ps-mascaras"
+   ],
+   "tags": [
+    "photoshop"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-007",
+   "sub": "Illustrator",
+   "comp": "Preparar un archivo vectorial para terceros",
+   "level": 3,
+   "type": "single",
+   "stem": "Se enviará a imprenta un archivo de Illustrator con una tipografía poco común. ¿Qué medida evita que cambie la letra en otro computador?",
+   "options": [
+    {
+     "t": "Agrupar los textos y bloquear la capa donde están ubicados",
+     "ok": false,
+     "why": "Siguen dependiendo de la fuente."
+    },
+    {
+     "t": "Aumentar el tamaño del texto y guardar el archivo como JPEG pequeño",
+     "ok": false,
+     "why": "Degrada la pieza y no es apto para imprenta."
+    },
+    {
+     "t": "Cambiar el modo de color del documento a RGB antes de enviarlo",
+     "ok": false,
+     "why": "No tiene relación con las fuentes."
+    },
+    {
+     "t": "Convertir a contornos una copia de los textos, conservando el original editable",
+     "ok": true,
+     "why": "Las letras pasan a ser trazados y no dependen de la fuente instalada."
+    }
+   ],
+   "concept": "Crear contornos transforma texto en formas, que ya no se editan como texto.",
+   "pitfall": "Convertir el único original y no poder corregir después.",
+   "sec": 70,
+   "refs": [],
+   "tags": [
+    "illustrator"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-008",
+   "sub": "Dreamweaver",
+   "comp": "Actualizar muchas páginas estáticas",
+   "level": 2,
+   "type": "single",
+   "stem": "Un sitio estático mantenido en Dreamweaver repite cabecera y pie en decenas de páginas. ¿Qué función permite cambiarlos en un solo lugar y propagar el cambio?",
+   "options": [
+    {
+     "t": "La copia manual de la carpeta completa del sitio",
+     "ok": false,
+     "why": "No propaga cambios."
+    },
+    {
+     "t": "La vista dividida de código y diseño",
+     "ok": false,
+     "why": "Muestra ambas vistas de una sola página."
+    },
+    {
+     "t": "Las plantillas (.dwt) con regiones editables",
+     "ok": true,
+     "why": "Al guardar la plantilla se actualizan las páginas basadas en ella."
+    },
+    {
+     "t": "El inspector de propiedades",
+     "ok": false,
+     "why": "Edita el elemento seleccionado."
+    }
+   ],
+   "concept": "Las regiones no editables de una plantilla se controlan desde ella.",
+   "pitfall": "Editar el bloque común página por página.",
+   "sec": 50,
+   "refs": [
+    "dw-plantillas"
+   ],
+   "tags": [
+    "dreamweaver"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-009",
+   "sub": "Dreamweaver",
+   "comp": "Publicar archivos de forma segura",
+   "level": 2,
+   "type": "single",
+   "stem": "Al definir en Dreamweaver el servidor remoto para publicar un sitio, ¿qué opción de conexión protege las credenciales y los archivos en tránsito?",
+   "options": [
+    {
+     "t": "SFTP, porque transfiere sobre una conexión cifrada por SSH",
+     "ok": true,
+     "why": "Cifra autenticación y datos."
+    },
+    {
+     "t": "FTP simple, porque pide usuario y contraseña antes de conectar",
+     "ok": false,
+     "why": "FTP envía las credenciales sin cifrar."
+    },
+    {
+     "t": "Una carpeta local de red, porque no necesita ningún servidor web",
+     "ok": false,
+     "why": "No es la vía para publicar en un servidor remoto en internet."
+    },
+    {
+     "t": "HTTP, porque es el mismo protocolo con que se visita el sitio",
+     "ok": false,
+     "why": "No sirve como método seguro de transferencia de archivos."
+    }
+   ],
+   "concept": "SFTP no es lo mismo que FTP.",
+   "pitfall": "Usar FTP sin cifrado en redes compartidas.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "dreamweaver"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-010",
+   "sub": "Canva",
+   "comp": "Mantener la identidad visual",
+   "level": 1,
+   "type": "single",
+   "stem": "Varias personas del equipo diseñan piezas en Canva. ¿Qué práctica ayuda más a mantener la identidad institucional?",
+   "options": [
+    {
+     "t": "Copiar el logo desde una captura del sitio cada vez que se necesite",
+     "ok": false,
+     "why": "Pierde calidad y puede usar versiones antiguas."
+    },
+    {
+     "t": "Dejar que cada persona elija la paleta que mejor combine con su pieza",
+     "ok": false,
+     "why": "Rompe la coherencia."
+    },
+    {
+     "t": "Usar plantillas compartidas con los colores, tipografías y logos oficiales",
+     "ok": true,
+     "why": "Reduce variaciones y acelera el trabajo."
+    },
+    {
+     "t": "Usar en cada publicación la plantilla pública más popular del momento",
+     "ok": false,
+     "why": "No refleja la identidad propia."
+    }
+   ],
+   "concept": "Un kit o sistema de marca centraliza los recursos oficiales.",
+   "pitfall": "Deformar el logo para que calce.",
+   "sec": 35,
+   "refs": [],
+   "tags": [
+    "canva"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-011",
+   "sub": "Canva",
+   "comp": "Exportar para imprenta",
+   "level": 2,
+   "type": "single",
+   "stem": "Un díptico diseñado en Canva irá a imprenta. ¿Qué exportación es la más adecuada?",
+   "options": [
+    {
+     "t": "JPG de baja calidad, para que el envío por correo sea más rápido",
+     "ok": false,
+     "why": "Degrada textos y bordes."
+    },
+    {
+     "t": "MP4, porque permite revisar las dos caras en una sola secuencia",
+     "ok": false,
+     "why": "Es un formato de video."
+    },
+    {
+     "t": "GIF, porque reduce el peso y mantiene todos los colores originales",
+     "ok": false,
+     "why": "GIF limita la paleta a 256 colores."
+    },
+    {
+     "t": "PDF para impresión, con sangrado y marcas de corte si la imprenta los pide",
+     "ok": true,
+     "why": "Conserva calidad y permite el corte sin bordes blancos."
+    }
+   ],
+   "concept": "El sangrado extiende el fondo más allá de la línea de corte.",
+   "pitfall": "Olvidar el margen de seguridad para los textos.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "canva"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-012",
+   "sub": "CapCut",
+   "comp": "Adaptar video a formato vertical",
+   "level": 1,
+   "type": "single",
+   "stem": "Una entrevista grabada en 16:9 se publicará como video vertical en redes. ¿Qué ajuste corresponde en el editor, por ejemplo CapCut?",
+   "options": [
+    {
+     "t": "Cambiar la proporción a 9:16 y reencuadrar para mantener visible a quien habla",
+     "ok": true,
+     "why": "Se adapta el formato sin deformar."
+    },
+    {
+     "t": "Rotar el video noventa grados para que ocupe toda la altura del teléfono",
+     "ok": false,
+     "why": "Las personas quedarían de lado."
+    },
+    {
+     "t": "Mantener 16:9 y subir la resolución de exportación hasta que sea vertical",
+     "ok": false,
+     "why": "La resolución no cambia la proporción por sí sola."
+    },
+    {
+     "t": "Cambiar la proporción a 4:3 y estirar el video hasta llenar la pantalla",
+     "ok": false,
+     "why": "4:3 no es vertical y estirar deforma."
+    }
+   ],
+   "concept": "La relación de aspecto es la proporción entre ancho y alto.",
+   "pitfall": "Dejar textos en zonas que la interfaz de la red tapa.",
+   "sec": 35,
+   "refs": [],
+   "tags": [
+    "capcut"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-013",
+   "sub": "Video accesible",
+   "comp": "Producir video accesible",
+   "level": 3,
+   "type": "multi",
+   "stem": "¿Qué medidas mejoran la accesibilidad de un video institucional? Marca todas las correctas.",
+   "options": [
+    {
+     "t": "Describir en el audio la información que solo se ve en pantalla",
+     "ok": true,
+     "why": "Beneficia a personas ciegas o con baja visión."
+    },
+    {
+     "t": "Usar destellos rápidos para destacar los datos importantes",
+     "ok": false,
+     "why": "Los destellos pueden provocar convulsiones."
+    },
+    {
+     "t": "Reproducir automáticamente con sonido al abrir la página",
+     "ok": false,
+     "why": "Interfiere con lectores de pantalla y molesta al usuario."
+    },
+    {
+     "t": "Revisar y corregir los subtítulos generados automáticamente",
+     "ok": true,
+     "why": "Los automáticos suelen fallar en nombres y puntuación."
+    },
+    {
+     "t": "Subtítulos sincronizados que incluyan sonidos relevantes",
+     "ok": true,
+     "why": "Permiten acceder al audio a personas sordas o con hipoacusia."
+    }
+   ],
+   "concept": "Subtítulos, transcripción y audiodescripción cubren necesidades distintas.",
+   "pitfall": "Dar por suficientes los subtítulos automáticos.",
+   "sec": 70,
+   "refs": [
+    "wcag-captions",
+    "wcag-media"
+   ],
+   "tags": [
+    "video accesible"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-014",
+   "sub": "Accesibilidad visual",
+   "comp": "Verificar contraste de texto",
+   "level": 3,
+   "type": "single",
+   "stem": "Según WCAG 2.2 nivel AA, ¿cuál es el contraste mínimo para texto de tamaño normal sobre su fondo?",
+   "options": [
+    {
+     "t": "3:1",
+     "ok": false,
+     "why": "Es el mínimo para texto grande, no para texto normal."
+    },
+    {
+     "t": "4,5:1",
+     "ok": true,
+     "why": "Es el mínimo AA para texto normal."
+    },
+    {
+     "t": "2:1",
+     "ok": false,
+     "why": "No cumple ningún nivel de contraste de texto."
+    },
+    {
+     "t": "7:1",
+     "ok": false,
+     "why": "Corresponde al nivel AAA para texto normal."
+    }
+   ],
+   "concept": "El contraste compara la luminancia relativa de texto y fondo.",
+   "pitfall": "Poner texto claro sobre fotos sin una capa de apoyo.",
+   "sec": 70,
+   "refs": [
+    "wcag-contraste"
+   ],
+   "tags": [
+    "accesibilidad visual"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-015",
+   "sub": "Accesibilidad visual",
+   "comp": "Escribir texto alternativo",
+   "level": 2,
+   "type": "single",
+   "stem": "Una foto ilustra la noticia de una ceremonia de titulación. ¿Cuál es el mejor texto alternativo?",
+   "options": [
+    {
+     "t": "Estudiantes reciben sus títulos en el escenario del aula magna",
+     "ok": true,
+     "why": "Describe brevemente lo relevante de la imagen."
+    },
+    {
+     "t": "Imagen, foto, titulación, universidad, carreras, admisión",
+     "ok": false,
+     "why": "Es relleno de palabras clave."
+    },
+    {
+     "t": "Fotografía",
+     "ok": false,
+     "why": "No describe el contenido."
+    },
+    {
+     "t": "IMG_4821_final_v2.jpg",
+     "ok": false,
+     "why": "El nombre del archivo no informa nada."
+    }
+   ],
+   "concept": "El alt transmite la función o información de la imagen; si es decorativa, queda vacío.",
+   "pitfall": "Repetir el pie de foto o llenar de palabras clave.",
+   "sec": 50,
+   "refs": [
+    "wcag-alt"
+   ],
+   "tags": [
+    "accesibilidad visual"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-016",
+   "sub": "Photoshop",
+   "comp": "Exportar sin perder el original",
+   "level": 2,
+   "type": "single",
+   "stem": "Después de editar en Photoshop una foto para la web, ¿qué conviene guardar?",
+   "options": [
+    {
+     "t": "Solo el PSD, subiéndolo directamente a la noticia del sitio",
+     "ok": false,
+     "why": "Los navegadores no lo muestran como imagen y es pesado."
+    },
+    {
+     "t": "El PSD con capas como original y una exportación optimizada para publicar",
+     "ok": true,
+     "why": "Se puede corregir después sin degradar la imagen."
+    },
+    {
+     "t": "Una captura de pantalla de la ventana de trabajo del programa",
+     "ok": false,
+     "why": "Pierde dimensiones y calidad."
+    },
+    {
+     "t": "Solo el JPEG publicado, volviendo a guardarlo cada vez que haya cambios",
+     "ok": false,
+     "why": "Cada nueva compresión con pérdida degrada."
+    }
+   ],
+   "concept": "Separar archivo maestro y archivo de distribución.",
+   "pitfall": "Sobrescribir la foto original.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "photoshop"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-017",
+   "sub": "Formatos",
+   "comp": "Conocer los límites del GIF",
+   "level": 1,
+   "type": "single",
+   "stem": "Una fotografía guardada como GIF muestra bandas y puntos de color. ¿Por qué?",
+   "options": [
+    {
+     "t": "Cada cuadro GIF se limita a una paleta de 256 colores",
+     "ok": true,
+     "why": "La foto debe reducir sus colores."
+    },
+    {
+     "t": "El formato GIF obliga a usar el modo de color CMYK",
+     "ok": false,
+     "why": "Usa una paleta RGB."
+    },
+    {
+     "t": "El formato GIF aplica la compresión con pérdida de JPEG",
+     "ok": false,
+     "why": "Su compresión LZW es sin pérdida."
+    },
+    {
+     "t": "El formato GIF solamente permite guardar imágenes en escala de grises",
+     "ok": false,
+     "why": "Admite color, con paleta limitada."
+    }
+   ],
+   "concept": "Para fotos conviene JPEG, WebP o AVIF.",
+   "pitfall": "Usar GIF para fotografías.",
+   "sec": 35,
+   "refs": [
+    "mdn-formatos"
+   ],
+   "tags": [
+    "formatos"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "diseno-018",
+   "sub": "Formatos",
+   "comp": "Ofrecer formatos modernos con respaldo",
+   "level": 3,
+   "type": "single",
+   "stem": "Se quiere entregar AVIF a los navegadores compatibles y JPEG al resto. ¿Qué marcado corresponde?",
+   "code": {
+    "lang": "html",
+    "text": "<picture>\n  <source srcset=\"foto.avif\" type=\"image/avif\">\n  <img src=\"foto.jpg\" alt=\"Patio central del campus\">\n</picture>"
+   },
+   "options": [
+    {
+     "t": "Un img con extensión .jpg que contenga el archivo AVIF",
+     "ok": false,
+     "why": "Mezclar extensión y contenido no crea respaldo."
+    },
+    {
+     "t": "picture con un source AVIF y un img JPEG de respaldo",
+     "ok": true,
+     "why": "El navegador usa la primera fuente que admite."
+    },
+    {
+     "t": "Dos img seguidos, uno AVIF y otro JPEG, en el documento",
+     "ok": false,
+     "why": "Se mostrarían ambos."
+    },
+    {
+     "t": "Un video con el AVIF como póster y el JPEG como pista",
+     "ok": false,
+     "why": "No es el uso de esos elementos."
+    }
+   ],
+   "concept": "picture permite negociar formatos desde el HTML.",
+   "pitfall": "Publicar AVIF sin alternativa para equipos antiguos.",
+   "sec": 70,
+   "refs": [
+    "mdn-formatos"
+   ],
+   "tags": [
+    "formatos"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "diseno-019",
+   "sub": "Photoshop",
+   "comp": "Ajustar sin alterar píxeles",
+   "level": 2,
+   "type": "single",
+   "stem": "Se debe corregir el brillo de una foto y poder cambiar el valor semanas después. ¿Qué conviene usar?",
+   "options": [
+    {
+     "t": "La herramienta Sobreexponer sobre la foto",
+     "ok": false,
+     "why": "Pinta de forma destructiva."
+    },
+    {
+     "t": "Acoplar la imagen y duplicar el archivo",
+     "ok": false,
+     "why": "Se pierde la flexibilidad."
+    },
+    {
+     "t": "Una capa de ajuste",
+     "ok": true,
+     "why": "Modifica la apariencia sin reescribir los píxeles."
+    },
+    {
+     "t": "El ajuste aplicado a la capa de fondo",
+     "ok": false,
+     "why": "Cambia los píxeles directamente."
+    }
+   ],
+   "concept": "Las capas de ajuste son edición no destructiva.",
+   "pitfall": "Corregir varias veces sobre el mismo píxel.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "photoshop"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-020",
+   "sub": "Photoshop",
+   "comp": "Escalar sin degradar",
+   "level": 3,
+   "type": "single",
+   "stem": "En una composición, un logo se reducirá y quizá vuelva a ampliarse. ¿Cómo conviene colocarlo para conservar los datos originales?",
+   "options": [
+    {
+     "t": "Como capa rasterizada",
+     "ok": false,
+     "why": "Cada reducción descarta píxeles."
+    },
+    {
+     "t": "Como objeto inteligente",
+     "ok": true,
+     "why": "Conserva el contenido de origen ante transformaciones sucesivas."
+    },
+    {
+     "t": "Como selección flotante",
+     "ok": false,
+     "why": "No preserva el original."
+    },
+    {
+     "t": "Como parte del fondo",
+     "ok": false,
+     "why": "Queda fusionado y no se puede escalar aparte."
+    }
+   ],
+   "concept": "Un objeto inteligente incrustado o vinculado preserva la fuente.",
+   "pitfall": "Creer que agrega detalle a un original pequeño.",
+   "sec": 70,
+   "refs": [],
+   "tags": [
+    "photoshop"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-021",
+   "sub": "Photoshop",
+   "comp": "Eliminar un elemento no deseado",
+   "level": 2,
+   "type": "single",
+   "stem": "Hay que quitar un papel en el suelo de una fotografía, reconstruyendo la textura alrededor. ¿Qué herramienta es apropiada?",
+   "options": [
+    {
+     "t": "Herramienta Texto",
+     "ok": false,
+     "why": "Agrega texto."
+    },
+    {
+     "t": "Herramienta Cuentagotas",
+     "ok": false,
+     "why": "Solo toma una muestra de color."
+    },
+    {
+     "t": "Pincel corrector puntual",
+     "ok": true,
+     "why": "Rellena la zona usando la textura circundante."
+    },
+    {
+     "t": "Varita mágica",
+     "ok": false,
+     "why": "Selecciona por color, no reconstruye."
+    }
+   ],
+   "concept": "Retocar es distinto de seleccionar.",
+   "pitfall": "Alterar fotos informativas de forma que cambien los hechos.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "photoshop"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-022",
+   "sub": "Illustrator",
+   "comp": "Combinar formas",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué panel de Illustrator permite unir, restar o intersectar formas para construir un ícono?",
+   "options": [
+    {
+     "t": "Transparencia (Transparency)",
+     "ok": false,
+     "why": "Controla opacidad y fusión."
+    },
+    {
+     "t": "Buscatrazos (Pathfinder)",
+     "ok": true,
+     "why": "Sus modos combinan formas."
+    },
+    {
+     "t": "Muestras (Swatches)",
+     "ok": false,
+     "why": "Administra colores."
+    },
+    {
+     "t": "Carácter (Character)",
+     "ok": false,
+     "why": "Ajusta tipografía."
+    }
+   ],
+   "concept": "Las operaciones booleanas crean formas complejas a partir de simples.",
+   "pitfall": "Dibujar a mano lo que sale de combinar figuras.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "illustrator"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-023",
+   "sub": "Illustrator",
+   "comp": "Vectorizar una imagen",
+   "level": 3,
+   "type": "single",
+   "stem": "Solo existe el logo antiguo como imagen pequeña de píxeles. ¿Qué procedimiento produce un vector utilizable?",
+   "options": [
+    {
+     "t": "Colocarla en una mesa de trabajo de mayor tamaño",
+     "ok": false,
+     "why": "No la vectoriza."
+    },
+    {
+     "t": "Usar Calco de imagen, expandir y revisar los trazados",
+     "ok": true,
+     "why": "Convierte píxeles en trazados que luego se corrigen."
+    },
+    {
+     "t": "Guardar la imagen directamente con extensión SVG o AI",
+     "ok": false,
+     "why": "El contenido seguiría siendo un mapa de bits."
+    },
+    {
+     "t": "Aumentar los ppp en las propiedades del archivo",
+     "ok": false,
+     "why": "No crea trazados."
+    }
+   ],
+   "concept": "El calco es una aproximación que requiere control de calidad.",
+   "pitfall": "Aceptar el calco automático sin comparar con el original.",
+   "sec": 70,
+   "refs": [],
+   "tags": [
+    "illustrator"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-024",
+   "sub": "Illustrator",
+   "comp": "Preparar varias piezas en un documento",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Para qué sirven las mesas de trabajo de Illustrator?",
+   "options": [
+    {
+     "t": "Para guardar el historial de cambios del archivo",
+     "ok": false,
+     "why": "No son un historial."
+    },
+    {
+     "t": "Para diseñar y exportar varios formatos en un archivo",
+     "ok": true,
+     "why": "Cada mesa tiene sus dimensiones."
+    },
+    {
+     "t": "Para bloquear las fuentes usadas en el documento",
+     "ok": false,
+     "why": "No gestionan fuentes."
+    },
+    {
+     "t": "Para convertir los vectores en mapas de bits",
+     "ok": false,
+     "why": "No rasterizan."
+    }
+   ],
+   "concept": "Una mesa de trabajo delimita un área exportable.",
+   "pitfall": "Crear un archivo distinto para cada tamaño.",
+   "sec": 35,
+   "refs": [],
+   "tags": [
+    "illustrator"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-025",
+   "sub": "Imprenta",
+   "comp": "Aplicar sangrado",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Para qué se deja sangrado en un volante cuyo fondo llega hasta el borde?",
+   "options": [
+    {
+     "t": "Para que el archivo se vea más nítido en pantalla",
+     "ok": false,
+     "why": "No cambia la nitidez."
+    },
+    {
+     "t": "Para que el corte no deje filos blancos",
+     "ok": true,
+     "why": "El fondo se extiende más allá de la línea de corte."
+    },
+    {
+     "t": "Para que las tintas sequen con mayor rapidez",
+     "ok": false,
+     "why": "No afecta el secado."
+    },
+    {
+     "t": "Para que los textos puedan ubicarse fuera del área segura",
+     "ok": false,
+     "why": "El texto debe quedar dentro."
+    }
+   ],
+   "concept": "Sangrado fuera del corte; margen de seguridad dentro.",
+   "pitfall": "Dejar textos pegados al borde.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "imprenta"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-026",
+   "sub": "Resolución",
+   "comp": "Escalar conservando la proporción",
+   "level": 1,
+   "type": "numeric",
+   "stem": "Una imagen de 4000 x 3000 px se reducirá a 1200 px de ancho sin deformarse. ¿Cuántos píxeles de alto tendrá?",
+   "answer": 900,
+   "tol": 0,
+   "why": "Alto = 3000 x (1200 / 4000) = 900 px.",
+   "concept": "Mantener la proporción exige el mismo factor en ambos lados.",
+   "pitfall": "Cambiar solo el ancho.",
+   "sec": 35,
+   "refs": [],
+   "tags": [
+    "resolución"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "diseno-027",
+   "sub": "Video",
+   "comp": "Estimar el peso de un video",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Un video de 2 minutos tiene una tasa de bits total de 8 Mbit/s. ¿Cuál es su tamaño aproximado en MB? (8 bits = 1 byte)",
+   "answer": 120,
+   "tol": 1,
+   "why": "Tamaño = 8 Mbit/s x 120 s = 960 Mbit; 960 / 8 = 120 MB.",
+   "concept": "El peso depende de la tasa de bits y la duración.",
+   "pitfall": "Confundir megabits con megabytes.",
+   "sec": 70,
+   "refs": [],
+   "tags": [
+    "video"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "diseno-028",
+   "sub": "Video",
+   "comp": "Distinguir contenedor y códec",
+   "level": 3,
+   "type": "single",
+   "stem": "Dos archivos terminan en .mp4 y solo uno se reproduce en un equipo antiguo. ¿Cuál es una explicación plausible?",
+   "options": [
+    {
+     "t": "La extensión .mp4 impide que el archivo guarde pistas de audio",
+     "ok": false,
+     "why": "Sí admite audio."
+    },
+    {
+     "t": "El contenedor es igual, pero usan códecs distintos",
+     "ok": true,
+     "why": "La extensión no indica el códec."
+    },
+    {
+     "t": "El nombre del archivo define la resolución real",
+     "ok": false,
+     "why": "El nombre no la define."
+    },
+    {
+     "t": "Un MP4 solo se reproduce en el equipo que lo creó",
+     "ok": false,
+     "why": "No es así."
+    }
+   ],
+   "concept": "El contenedor agrupa pistas; el códec las comprime.",
+   "pitfall": "Renombrar la extensión para \"convertir\".",
+   "sec": 70,
+   "refs": [],
+   "tags": [
+    "video"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-029",
+   "sub": "CapCut",
+   "comp": "Equilibrar voz y música",
+   "level": 2,
+   "type": "single",
+   "stem": "En un video editado en CapCut la música tapa la entrevista. ¿Qué ajuste es el adecuado?",
+   "options": [
+    {
+     "t": "Bajar el volumen de la música mientras se habla",
+     "ok": true,
+     "why": "La voz es la información principal."
+    },
+    {
+     "t": "Poner un filtro de color sobre las dos pistas",
+     "ok": false,
+     "why": "No afecta el audio."
+    },
+    {
+     "t": "Subir ambas pistas al volumen máximo permitido",
+     "ok": false,
+     "why": "Satura y mantiene la competencia."
+    },
+    {
+     "t": "Aumentar la velocidad de la pista de la entrevista",
+     "ok": false,
+     "why": "Dificulta entender."
+    }
+   ],
+   "concept": "La mezcla prioriza la inteligibilidad.",
+   "pitfall": "Revisar solo con audífonos de alta calidad.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "capcut"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-030",
+   "sub": "Derechos",
+   "comp": "Usar recursos con licencia",
+   "level": 3,
+   "type": "single",
+   "stem": "Para un video institucional se quiere usar una canción popular incluida en una aplicación de edición. ¿Qué corresponde hacer?",
+   "options": [
+    {
+     "t": "Citar al artista, lo que reemplaza la autorización",
+     "ok": false,
+     "why": "La atribución no sustituye la licencia."
+    },
+    {
+     "t": "Publicarlo, porque la institución no vende el video",
+     "ok": false,
+     "why": "No lucrar no elimina los derechos de autor."
+    },
+    {
+     "t": "Usar menos de quince segundos para no pedir permiso",
+     "ok": false,
+     "why": "No existe una regla general de segundos libres."
+    },
+    {
+     "t": "Verificar que la licencia cubra el uso institucional",
+     "ok": true,
+     "why": "Estar disponible en la app no autoriza cualquier uso."
+    }
+   ],
+   "concept": "Cada recurso tiene condiciones de uso.",
+   "pitfall": "Tomar imágenes o música de internet sin revisar licencia.",
+   "sec": 70,
+   "refs": [],
+   "tags": [
+    "derechos"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-031",
+   "sub": "Derechos",
+   "comp": "Resguardar el derecho a la imagen",
+   "level": 3,
+   "type": "single",
+   "stem": "Se fotografiará una actividad con niñas y niños para publicarla en el sitio institucional. ¿Qué práctica corresponde?",
+   "options": [
+    {
+     "t": "Obtener antes la autorización de sus responsables",
+     "ok": true,
+     "why": "Protege a menores y respalda la publicación."
+    },
+    {
+     "t": "Publicar y retirar la foto solo si alguien reclama",
+     "ok": false,
+     "why": "El daño ya se habría producido."
+    },
+    {
+     "t": "Pedir permiso verbal a los propios niños presentes",
+     "ok": false,
+     "why": "No basta para menores."
+    },
+    {
+     "t": "Considerar autorizada toda actividad institucional",
+     "ok": false,
+     "why": "Asistir no equivale a consentir."
+    }
+   ],
+   "concept": "La imagen de las personas, en especial de menores, requiere resguardo.",
+   "pitfall": "No guardar registro de las autorizaciones.",
+   "sec": 70,
+   "refs": [],
+   "tags": [
+    "derechos"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-032",
+   "sub": "Accesibilidad visual",
+   "comp": "No depender solo del color",
+   "level": 2,
+   "type": "single",
+   "stem": "Un gráfico distingue \"aprobado\" y \"rechazado\" únicamente con verde y rojo. ¿Cómo se mejora?",
+   "options": [
+    {
+     "t": "Aumentar el tamaño de todo el gráfico en pantalla",
+     "ok": false,
+     "why": "No añade otra señal."
+    },
+    {
+     "t": "Usar un verde y un rojo con mayor saturación",
+     "ok": false,
+     "why": "Sigue dependiendo del color."
+    },
+    {
+     "t": "Agregar etiquetas o patrones además del color",
+     "ok": true,
+     "why": "La información queda disponible sin percibir el color."
+    },
+    {
+     "t": "Exportar el gráfico como imagen de mayor peso",
+     "ok": false,
+     "why": "No cambia la codificación."
+    }
+   ],
+   "concept": "El color no debe ser el único medio para transmitir información.",
+   "pitfall": "Validar el gráfico solo con la propia visión.",
+   "sec": 50,
+   "refs": [
+    "wcag-color"
+   ],
+   "tags": [
+    "accesibilidad visual"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-033",
+   "sub": "Video accesible",
+   "comp": "Limitar destellos",
+   "level": 3,
+   "type": "single",
+   "stem": "Según el criterio 2.3.1 de WCAG 2.2, sin superar los umbrales de excepción, ¿cuántos destellos por segundo se admiten como máximo?",
+   "options": [
+    {
+     "t": "Cinco",
+     "ok": false,
+     "why": "Supera el límite."
+    },
+    {
+     "t": "Tres",
+     "ok": true,
+     "why": "El criterio fija tres o menos en un segundo."
+    },
+    {
+     "t": "Veinticuatro",
+     "ok": false,
+     "why": "Es una cadencia de cuadros, no un límite de destellos."
+    },
+    {
+     "t": "Diez",
+     "ok": false,
+     "why": "Supera ampliamente el límite."
+    }
+   ],
+   "concept": "Los destellos pueden provocar convulsiones.",
+   "pitfall": "Agregar transiciones estroboscópicas para llamar la atención.",
+   "sec": 70,
+   "refs": [
+    "wcag-destellos"
+   ],
+   "tags": [
+    "video accesible"
+   ],
+   "evidence": "complementario",
+   "verified": "doc"
+  },
+  {
+   "id": "diseno-034",
+   "sub": "Herramientas Adobe",
+   "comp": "Asignar la herramienta a la tarea",
+   "level": 1,
+   "type": "match",
+   "stem": "Relaciona cada tarea con la herramienta de Adobe más apropiada.",
+   "pairs": [
+    [
+     "Retocar una fotografía",
+     "Photoshop"
+    ],
+    [
+     "Dibujar un logotipo vectorial",
+     "Illustrator"
+    ],
+    [
+     "Editar el HTML de un sitio",
+     "Dreamweaver"
+    ],
+    [
+     "Maquetar una revista de muchas páginas",
+     "InDesign"
+    ]
+   ],
+   "why": "Cada programa se orienta a un tipo de producto.",
+   "concept": "Elegir bien la herramienta evita reprocesos.",
+   "pitfall": "Maquetar documentos largos en Photoshop.",
+   "sec": 35,
+   "refs": [],
+   "tags": [
+    "herramientas adobe"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "diseno-035",
+   "sub": "Flujo de producción",
+   "comp": "Ordenar la producción de una pieza audiovisual",
+   "level": 2,
+   "type": "order",
+   "stem": "Ordena las etapas para producir una cápsula de video institucional.",
+   "items": [
+    "Definir objetivo, público y mensaje",
+    "Escribir el guion",
+    "Grabar el material",
+    "Editar y subtitular",
+    "Revisar, aprobar y publicar"
+   ],
+   "why": "La planificación precede al registro y la aprobación a la publicación.",
+   "concept": "Preproducción, producción y posproducción.",
+   "pitfall": "Grabar sin guion y resolver todo en edición.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "flujo de producción"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado"
+  }
+ ],
+ "mixed": [
+  "diseno-001",
+  "diseno-002",
+  "diseno-003",
+  "diseno-004",
+  "diseno-005",
+  "diseno-006",
+  "diseno-007",
+  "diseno-008",
+  "diseno-009",
+  "diseno-010",
+  "diseno-011",
+  "diseno-012",
+  "diseno-013",
+  "diseno-014",
+  "diseno-015",
+  "diseno-016",
+  "diseno-017",
+  "diseno-018",
+  "diseno-019",
+  "diseno-020",
+  "diseno-021",
+  "diseno-022",
+  "diseno-023",
+  "diseno-024",
+  "diseno-025",
+  "diseno-026",
+  "diseno-027",
+  "diseno-028",
+  "diseno-029",
+  "diseno-030",
+  "diseno-031",
+  "diseno-032",
+  "diseno-033",
+  "diseno-034",
+  "diseno-035"
+ ]
+}

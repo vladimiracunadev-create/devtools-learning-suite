@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# Microsistemas - MySQL non-root user init script
+# DevTools Learning Suite - MySQL non-root user init script
 # =============================================================================
 # Mounted at: /docker-entrypoint-initdb.d/01-init.sh
 # Runs once on first container start (when data volume is empty).

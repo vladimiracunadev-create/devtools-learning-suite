@@ -1,0 +1,2810 @@
+{
+ "schemaVersion": 1,
+ "area": "prontus",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "acerca",
+   "title": "Acerca de Prontus",
+   "url": "https://www.prontus.cl/cms/acerca-de-prontus"
+  },
+  {
+   "id": "home",
+   "title": "Prontus: CMS seguro y eficiente",
+   "url": "https://www.prontus.cl/"
+  },
+  {
+   "id": "altavoz-cms",
+   "title": "AltaVoz: CMS seguro y fácil de usar",
+   "url": "https://www.altavoz.net/prontuscms"
+  },
+  {
+   "id": "altavoz-video",
+   "title": "Prontus facilita el uso de video con transcodificación automática",
+   "url": "https://www.altavoz.net/altavoz/blog/desarrollo/prontus-facilita-el-uso-de-video-con-transcodificacion-automatica"
+  },
+  {
+   "id": "instalacion",
+   "title": "Manual de instalación Debian GNU/Linux y Prontus (11.2, 2017)",
+   "url": "https://www.prontus.cl/manuals/prontus_manual_instalacion_11.2.pdf"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "CMS",
+   "def": "Sistema para crear, organizar y publicar contenidos web."
+  },
+  {
+   "term": "CPAN",
+   "def": "Panel de control de un sitio Prontus, según el manual de instalación 11.2."
+  },
+  {
+   "term": "Wizard Prontus",
+   "def": "Asistente web de configuración inicial descrito en el manual de instalación 11.2."
+  },
+  {
+   "term": "Plantilla",
+   "def": "Estructura de presentación reutilizable que se combina con contenido."
+  },
+  {
+   "term": "Portada",
+   "def": "Página que selecciona y jerarquiza contenidos."
+  },
+  {
+   "term": "Taxonomía",
+   "def": "Sistema de clasificación del contenido."
+  },
+  {
+   "term": "Transcodificación",
+   "def": "Recodificación de audio o video a otros formatos o calidades."
+  }
+ ],
+ "questions": [
+  {
+   "id": "prontus-001",
+   "sub": "Producto",
+   "comp": "Identificar qué tipo de sistema es Prontus",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué es Prontus según su sitio oficial?",
+   "options": [
+    {
+     "t": "Un servidor web que reemplaza a las soluciones de alojamiento",
+     "ok": false,
+     "why": "Se instala sobre un servidor; no lo reemplaza."
+    },
+    {
+     "t": "Un motor de base de datos documental orientado a medios digitales",
+     "ok": false,
+     "why": "Prontus gestiona contenidos; no es un motor de base de datos."
+    },
+    {
+     "t": "Un sistema de administración de contenidos (CMS) para sitios web",
+     "ok": true,
+     "why": "El sitio oficial lo presenta como un CMS para portales, medios y sitios transaccionales."
+    },
+    {
+     "t": "Un framework de desarrollo para crear aplicaciones móviles nativas",
+     "ok": false,
+     "why": "No se presenta como framework móvil."
+    }
+   ],
+   "concept": "Un CMS permite crear, organizar y publicar contenidos sin programar cada página.",
+   "pitfall": "Confundir el CMS con la infraestructura sobre la que corre.",
+   "sec": 45,
+   "refs": [
+    "acerca"
+   ],
+   "tags": [
+    "producto"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-002",
+   "sub": "Producto",
+   "comp": "Reconocer el origen de Prontus",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Para qué tipo de organizaciones se creó originalmente Prontus, en 1997?",
+   "options": [
+    {
+     "t": "Instituciones educativas con aulas virtuales",
+     "ok": false,
+     "why": "No es el origen declarado."
+    },
+    {
+     "t": "Organismos públicos con trámites en línea",
+     "ok": false,
+     "why": "El uso en gobierno es posterior."
+    },
+    {
+     "t": "Medios de comunicación con grandes audiencias",
+     "ok": true,
+     "why": "La página oficial señala que nació para medios que debían responder rápido a mucho público."
+    },
+    {
+     "t": "Tiendas en línea con catálogos de productos",
+     "ok": false,
+     "why": "Se usa en sitios transaccionales, pero no nació para el comercio."
+    }
+   ],
+   "concept": "Su origen editorial explica el foco en portadas, artículos y alto tráfico.",
+   "pitfall": "Suponer que su ámbito actual (corporativo, gobierno) fue su origen.",
+   "sec": 45,
+   "refs": [
+    "acerca"
+   ],
+   "tags": [
+    "producto",
+    "historia"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-003",
+   "sub": "Producto",
+   "comp": "Distinguir los ámbitos de uso declarados",
+   "level": 1,
+   "type": "multi",
+   "stem": "¿En qué tipos de sitios declara la documentación oficial que se ha aplicado Prontus? Marque todas las correctas.",
+   "options": [
+    {
+     "t": "Portales corporativos",
+     "ok": true,
+     "why": "Mencionado expresamente."
+    },
+    {
+     "t": "Sistemas operativos para servidores",
+     "ok": false,
+     "why": "No es un uso de un CMS."
+    },
+    {
+     "t": "Firmware de equipos de red",
+     "ok": false,
+     "why": "No guarda relación con un CMS."
+    },
+    {
+     "t": "Servicios editoriales",
+     "ok": true,
+     "why": "Mencionado expresamente."
+    },
+    {
+     "t": "Sitios web transaccionales",
+     "ok": true,
+     "why": "Mencionado expresamente."
+    }
+   ],
+   "concept": "Un mismo CMS puede servir a distintos tipos de sitio mediante plantillas.",
+   "pitfall": "Creer que Prontus solo sirve para diarios.",
+   "sec": 60,
+   "refs": [
+    "acerca",
+    "instalacion"
+   ],
+   "tags": [
+    "producto"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-004",
+   "sub": "Producto",
+   "comp": "Conocer cómo se comercializa Prontus",
+   "level": 2,
+   "type": "single",
+   "stem": "Según la página oficial actual, ¿bajo qué modelo se vende Prontus?",
+   "options": [
+    {
+     "t": "Licencia perpetua, a través de tiendas en línea",
+     "ok": false,
+     "why": "No se describe esa modalidad de venta."
+    },
+    {
+     "t": "Gratuito sin condiciones, a través de descarga libre",
+     "ok": false,
+     "why": "Un manual de 2017 hablaba de ausencia de costo, pero la página actual describe un modelo SaaS."
+    },
+    {
+     "t": "SaaS, a través de integradores capacitados",
+     "ok": true,
+     "why": "Así lo indica la página «Acerca de Prontus»; para servidores propios menciona un programa de licenciamiento."
+    },
+    {
+     "t": "Código abierto, a través de una comunidad pública",
+     "ok": false,
+     "why": "La página no lo presenta como proyecto comunitario."
+    }
+   ],
+   "concept": "El modelo de distribución define quién implementa y da soporte.",
+   "pitfall": "Citar información de manuales antiguos como si siguiera vigente.",
+   "sec": 60,
+   "refs": [
+    "acerca"
+   ],
+   "tags": [
+    "producto",
+    "integradores"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-005",
+   "sub": "Producto",
+   "comp": "Conocer las opciones de alojamiento propio",
+   "level": 2,
+   "type": "tf",
+   "stem": "La página oficial indica que una organización que quiera instalar Prontus en sus propios servidores puede consultar por un programa de licenciamiento.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": true,
+     "why": "La página «Acerca de Prontus» menciona esa alternativa además del modelo SaaS."
+    },
+    {
+     "t": "Falso",
+     "ok": false,
+     "why": "Sí se menciona esa alternativa."
+    }
+   ],
+   "concept": "Además del modelo SaaS existe la consulta por licenciamiento para instalación propia.",
+   "pitfall": "Asumir que SaaS es la única posibilidad.",
+   "sec": 30,
+   "refs": [
+    "acerca"
+   ],
+   "tags": [
+    "producto"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-006",
+   "sub": "Edición de contenidos",
+   "comp": "Reconocer la herramienta de redacción",
+   "level": 1,
+   "type": "single",
+   "stem": "Un periodista sin conocimientos de HTML debe dar formato a una nota en Prontus 12. ¿Qué herramienta está pensada para eso?",
+   "options": [
+    {
+     "t": "La consola del servidor, mediante comandos de texto",
+     "ok": false,
+     "why": "La redacción no requiere acceso al servidor."
+    },
+    {
+     "t": "El editor visual, similar a un procesador de textos",
+     "ok": true,
+     "why": "Permite dar formato, agregar enlaces e insertar videos o contenido de redes sociales."
+    },
+    {
+     "t": "El editor de plantillas, que modifica el HTML del sitio",
+     "ok": false,
+     "why": "Cambiar plantillas es tarea de desarrollo y afecta el diseño."
+    },
+    {
+     "t": "La base de datos, editando directamente los registros",
+     "ok": false,
+     "why": "El entorno de administración aísla la base de datos."
+    }
+   ],
+   "concept": "Un editor visual (WYSIWYG) separa la redacción del marcado.",
+   "pitfall": "Mezclar la edición de contenido con la edición del diseño.",
+   "sec": 45,
+   "refs": [
+    "acerca",
+    "altavoz-cms"
+   ],
+   "tags": [
+    "editor"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-007",
+   "sub": "Edición de contenidos",
+   "comp": "Identificar capacidades del editor visual",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Qué acciones describe la página oficial para el editor visual de Prontus 12? Marque todas las correctas.",
+   "options": [
+    {
+     "t": "Modificar el esquema de la base de datos",
+     "ok": false,
+     "why": "No es una función de edición."
+    },
+    {
+     "t": "Instalar módulos del sistema operativo",
+     "ok": false,
+     "why": "Es una tarea de administración del servidor."
+    },
+    {
+     "t": "Agregar enlaces",
+     "ok": true,
+     "why": "Descrito expresamente."
+    },
+    {
+     "t": "Reutilizar imágenes de una biblioteca multimedia",
+     "ok": true,
+     "why": "Descrito expresamente."
+    },
+    {
+     "t": "Insertar videos y contenido de redes sociales",
+     "ok": true,
+     "why": "Descrito expresamente."
+    },
+    {
+     "t": "Dar formato al texto como en un procesador de textos",
+     "ok": true,
+     "why": "Descrito expresamente."
+    }
+   ],
+   "concept": "El editor integra texto, enlaces y multimedia en un mismo flujo.",
+   "pitfall": "Atribuir al editor tareas de infraestructura.",
+   "sec": 60,
+   "refs": [
+    "acerca"
+   ],
+   "tags": [
+    "editor",
+    "multimedia"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-008",
+   "sub": "Multimedia",
+   "comp": "Usar la biblioteca multimedia",
+   "level": 2,
+   "type": "single",
+   "stem": "Una misma imagen institucional se usará en varias notas. ¿Qué función de Prontus 12 evita tratarla como material nuevo cada vez?",
+   "options": [
+    {
+     "t": "El asistente de instalación, que verifica dependencias",
+     "ok": false,
+     "why": "Solo participa en la configuración inicial."
+    },
+    {
+     "t": "El modelo de sitio, que se elige al instalar",
+     "ok": false,
+     "why": "Define el formato inicial del sitio."
+    },
+    {
+     "t": "El filtro por fecha, que agrupa las publicaciones",
+     "ok": false,
+     "why": "Sirve para encontrar publicaciones, no para reutilizar archivos."
+    },
+    {
+     "t": "La biblioteca multimedia, que permite reutilizar elementos",
+     "ok": true,
+     "why": "La página oficial indica que facilita reutilizar imágenes y otros elementos."
+    }
+   ],
+   "concept": "Una biblioteca de medios centraliza los recursos para reutilizarlos.",
+   "pitfall": "Cargar duplicados del mismo archivo en cada nota.",
+   "sec": 45,
+   "refs": [
+    "acerca"
+   ],
+   "tags": [
+    "multimedia"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-009",
+   "sub": "Edición de contenidos",
+   "comp": "Localizar publicaciones existentes",
+   "level": 2,
+   "type": "single",
+   "stem": "Según la descripción de Prontus 12, ¿por qué criterios se pueden filtrar las publicaciones en su interfaz?",
+   "options": [
+    {
+     "t": "Categoría, fecha y tipo de artículo",
+     "ok": true,
+     "why": "Son los tres criterios que menciona la página oficial."
+    },
+    {
+     "t": "Autor, extensión y número de visitas",
+     "ok": false,
+     "why": "La página no menciona estos criterios."
+    },
+    {
+     "t": "Servidor, dominio y base de datos",
+     "ok": false,
+     "why": "Son datos de infraestructura, no filtros editoriales."
+    },
+    {
+     "t": "Navegador, dispositivo y país del lector",
+     "ok": false,
+     "why": "Son datos de audiencia, no filtros de publicaciones."
+    }
+   ],
+   "concept": "Los metadatos editoriales permiten encontrar contenido en sitios grandes.",
+   "pitfall": "Esperar que la fecha sea la única forma de buscar.",
+   "sec": 45,
+   "refs": [
+    "acerca"
+   ],
+   "tags": [
+    "filtros",
+    "taxonomía"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-010",
+   "sub": "Portadas",
+   "comp": "Ordenar manualmente una portada",
+   "level": 1,
+   "type": "single",
+   "stem": "Un editor necesita decidir qué nota va primero en la página principal. ¿Qué mecanismo describe Prontus para ello?",
+   "options": [
+    {
+     "t": "Renombrar los archivos para alterar su orden alfabético",
+     "ok": false,
+     "why": "No es un procedimiento descrito."
+    },
+    {
+     "t": "Organizar manualmente la portada arrastrando y soltando",
+     "ok": true,
+     "why": "El orden de la portada se controla con arrastrar y soltar."
+    },
+    {
+     "t": "Reinstalar el modelo de sitio con otra configuración",
+     "ok": false,
+     "why": "El modelo define el formato, no la jerarquía diaria."
+    },
+    {
+     "t": "Cambiar la fecha del servidor antes de publicar",
+     "ok": false,
+     "why": "Alterar el reloj es una mala práctica y no es un mecanismo editorial."
+    }
+   ],
+   "concept": "La portada es una selección editorial jerarquizada de contenidos.",
+   "pitfall": "Creer que el orden solo puede ser cronológico.",
+   "sec": 45,
+   "refs": [
+    "altavoz-cms",
+    "home"
+   ],
+   "tags": [
+    "portada"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-011",
+   "sub": "Plantillas",
+   "comp": "Entender la flexibilidad de diseño",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Qué afirmaciones sobre el diseño de sitios son coherentes con lo publicado sobre Prontus? Marque todas las correctas.",
+   "options": [
+    {
+     "t": "Admite distintos tipos de portadas",
+     "ok": true,
+     "why": "La descripción de flexibilidad lo menciona."
+    },
+    {
+     "t": "Admite distintos tipos de plantillas de artículo",
+     "ok": true,
+     "why": "También se menciona."
+    },
+    {
+     "t": "Limita la salida exclusivamente a HTML estático",
+     "ok": false,
+     "why": "La página dice que no restringe formatos como HTML, PHP o ASP."
+    },
+    {
+     "t": "Obliga a que todos los sitios usen el mismo diseño",
+     "ok": false,
+     "why": "Contradice la flexibilidad declarada."
+    },
+    {
+     "t": "Puede personalizarse para cada sitio",
+     "ok": true,
+     "why": "La página oficial lo indica."
+    }
+   ],
+   "concept": "Las plantillas separan la presentación del contenido.",
+   "pitfall": "Pensar que el CMS impone un único diseño.",
+   "sec": 60,
+   "refs": [
+    "acerca",
+    "altavoz-cms"
+   ],
+   "tags": [
+    "plantillas",
+    "portada"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-012",
+   "sub": "Plantillas",
+   "comp": "Conocer los formatos de salida",
+   "level": 2,
+   "type": "tf",
+   "stem": "De acuerdo con la página oficial, Prontus obliga a que la salida del sitio sea únicamente HTML.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "La página señala que no restringe formatos de salida como HTML, PHP, ASP u otros."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Es falso: se declaran HTML, PHP, ASP u otros."
+    }
+   ],
+   "concept": "El formato de salida depende de las plantillas del proyecto.",
+   "pitfall": "Equiparar CMS con generador exclusivo de HTML.",
+   "sec": 30,
+   "refs": [
+    "acerca"
+   ],
+   "tags": [
+    "plantillas",
+    "integración"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-013",
+   "sub": "Publicación multivista",
+   "comp": "Explicar la publicación multivista",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué describe el sitio oficial como publicación multivista?",
+   "options": [
+    {
+     "t": "Mostrar simultáneamente varias portadas dentro de una sola ventana",
+     "ok": false,
+     "why": "No se refiere a la interfaz de lectura."
+    },
+    {
+     "t": "Permitir que varios editores vean la misma pantalla de administración",
+     "ok": false,
+     "why": "No trata de colaboración en pantalla."
+    },
+    {
+     "t": "Mantener una copia independiente del artículo para cada dispositivo",
+     "ok": false,
+     "why": "Duplicar contenido es justo lo que se busca evitar."
+    },
+    {
+     "t": "Publicar el contenido una vez y distribuirlo a varios dispositivos y redes",
+     "ok": true,
+     "why": "Así se evita rehacer el contenido para cada destino."
+    }
+   ],
+   "concept": "Crear una vez y publicar en muchos canales (COPE).",
+   "pitfall": "Resolver cada canal copiando y pegando el contenido.",
+   "sec": 45,
+   "refs": [
+    "home"
+   ],
+   "tags": [
+    "multivista"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-014",
+   "sub": "Seguridad",
+   "comp": "Reconocer la medida de aislamiento",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué característica de seguridad declara Prontus respecto de su base de datos?",
+   "options": [
+    {
+     "t": "La base de datos se publica con acceso de solo lectura para los visitantes",
+     "ok": false,
+     "why": "Se declara que no se puede acceder desde fuera."
+    },
+    {
+     "t": "El entorno de administración comparte dirección y permisos con el sitio público",
+     "ok": false,
+     "why": "Contradice el aislamiento declarado."
+    },
+    {
+     "t": "El entorno de administración está aislado y la base no es accesible desde fuera",
+     "ok": true,
+     "why": "Es la característica que describen las páginas oficiales."
+    },
+    {
+     "t": "La base de datos se replica en el navegador de cada usuario del sitio",
+     "ok": false,
+     "why": "No existe tal replicación declarada."
+    }
+   ],
+   "concept": "Aislar la administración y los datos reduce la superficie de ataque.",
+   "pitfall": "Creer que el aislamiento exime de actualizar y gestionar contraseñas.",
+   "sec": 45,
+   "refs": [
+    "home",
+    "acerca",
+    "altavoz-cms"
+   ],
+   "tags": [
+    "seguridad"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-015",
+   "sub": "Rendimiento",
+   "comp": "Identificar opciones de escalamiento",
+   "level": 3,
+   "type": "single",
+   "stem": "Según el sitio oficial, ¿con qué componentes se puede armar un cluster para escalar un sitio Prontus?",
+   "options": [
+    {
+     "t": "Kafka, Redis o gRPC",
+     "ok": false,
+     "why": "No aparecen en la descripción."
+    },
+    {
+     "t": "Varnish, Nginx o FTP",
+     "ok": true,
+     "why": "La página principal menciona esas tres opciones."
+    },
+    {
+     "t": "IIS, MSMQ o SOAP",
+     "ok": false,
+     "why": "No aparecen en la descripción."
+    },
+    {
+     "t": "Tomcat, JBoss o RMI",
+     "ok": false,
+     "why": "Son tecnologías Java no mencionadas."
+    }
+   ],
+   "concept": "Escalar una publicación implica distribuir y cachear contenido entre servidores.",
+   "pitfall": "Intentar resolver el alto tráfico solo agrandando un servidor.",
+   "sec": 45,
+   "refs": [
+    "home"
+   ],
+   "tags": [
+    "escalabilidad"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-016",
+   "sub": "Rendimiento",
+   "comp": "Conocer la gestión de copias en cluster",
+   "level": 3,
+   "type": "tf",
+   "stem": "El sitio oficial indica que, al escalar con cluster, Prontus copia o expira contenidos automáticamente.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": true,
+     "why": "La descripción de escalabilidad menciona la copia o expiración automática."
+    },
+    {
+     "t": "Falso",
+     "ok": false,
+     "why": "La página sí lo declara."
+    }
+   ],
+   "concept": "La coherencia entre nodos y cachés exige propagar cambios y expiraciones.",
+   "pitfall": "Olvidar que un contenido retirado también debe retirarse de las copias.",
+   "sec": 30,
+   "refs": [
+    "home"
+   ],
+   "tags": [
+    "escalabilidad",
+    "caché"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-017",
+   "sub": "Video",
+   "comp": "Comprender la transcodificación automática",
+   "level": 2,
+   "type": "single",
+   "stem": "Un editor sube a Prontus un video en el formato original de la cámara. ¿Qué hace el CMS según AltaVoz?",
+   "options": [
+    {
+     "t": "Lo rechaza hasta que el editor lo convierta con un programa externo",
+     "ok": false,
+     "why": "Precisamente se evita esa tarea manual."
+    },
+    {
+     "t": "Lo transcodifica automáticamente a versiones más eficientes para la web",
+     "ok": true,
+     "why": "El editor sube el original y Prontus genera las versiones."
+    },
+    {
+     "t": "Lo convierte en una galería de imágenes fijas para ahorrar espacio",
+     "ok": false,
+     "why": "No se describe esa conversión."
+    },
+    {
+     "t": "Lo publica sin cambios y deja la compatibilidad al navegador",
+     "ok": false,
+     "why": "Se transcodifica para reproducir en más dispositivos."
+    }
+   ],
+   "concept": "Transcodificar es recodificar un video a formatos y calidades adecuados para la entrega.",
+   "pitfall": "Publicar archivos de cámara pesados en la web.",
+   "sec": 45,
+   "refs": [
+    "altavoz-video"
+   ],
+   "tags": [
+    "video"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-018",
+   "sub": "Video",
+   "comp": "Identificar la herramienta de transcodificación",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué herramienta usa Prontus para transcodificar video, según AltaVoz?",
+   "options": [
+    {
+     "t": "GStreamer",
+     "ok": false,
+     "why": "Es un marco multimedia, pero no el mencionado."
+    },
+    {
+     "t": "FFmpeg",
+     "ok": true,
+     "why": "El artículo de AltaVoz la nombra; el manual de instalación también la verifica."
+    },
+    {
+     "t": "ImageMagick",
+     "ok": false,
+     "why": "Es una herramienta orientada a imágenes."
+    },
+    {
+     "t": "HandBrake",
+     "ok": false,
+     "why": "Es un transcodificador de escritorio no mencionado."
+    }
+   ],
+   "concept": "FFmpeg es una herramienta de línea de comandos para procesar audio y video.",
+   "pitfall": "Olvidar que es una dependencia del servidor.",
+   "sec": 30,
+   "refs": [
+    "altavoz-video",
+    "instalacion"
+   ],
+   "tags": [
+    "video",
+    "ffmpeg"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-019",
+   "sub": "Video",
+   "comp": "Configurar versiones de salida",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Dónde se definen las versiones que Prontus generará a partir de un video original?",
+   "options": [
+    {
+     "t": "En el panel de administración, mediante parámetros de codificación",
+     "ok": true,
+     "why": "AltaVoz indica que las salidas se configuran ahí."
+    },
+    {
+     "t": "En el navegador del lector, al iniciar la reproducción",
+     "ok": false,
+     "why": "El lector no define las versiones generadas."
+    },
+    {
+     "t": "En cada artículo, escribiendo los comandos dentro del texto",
+     "ok": false,
+     "why": "La configuración no va en el cuerpo de la nota."
+    },
+    {
+     "t": "En la base de datos, editando manualmente cada registro",
+     "ok": false,
+     "why": "No es el procedimiento descrito."
+    }
+   ],
+   "concept": "Los perfiles de codificación estandarizan la calidad y el peso de los videos.",
+   "pitfall": "Dejar que cada editor decida parámetros técnicos por video.",
+   "sec": 45,
+   "refs": [
+    "altavoz-video"
+   ],
+   "tags": [
+    "video",
+    "configuración"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-020",
+   "sub": "Video",
+   "comp": "Reconocer opciones avanzadas de video",
+   "level": 3,
+   "type": "multi",
+   "stem": "¿Qué opciones avanzadas de video menciona AltaVoz para Prontus? Marque todas las correctas.",
+   "options": [
+    {
+     "t": "Integrar un transcodificador externo dedicado",
+     "ok": true,
+     "why": "Mencionada, para no sobrecargar el servidor local."
+    },
+    {
+     "t": "Reconocer rostros para etiquetar personas",
+     "ok": false,
+     "why": "No se menciona."
+    },
+    {
+     "t": "Limitar el bitrate del video",
+     "ok": true,
+     "why": "Mencionada."
+    },
+    {
+     "t": "Generar HLS para dispositivos móviles",
+     "ok": true,
+     "why": "Mencionada."
+    },
+    {
+     "t": "Procesar varios videos simultáneamente",
+     "ok": true,
+     "why": "Mencionada."
+    },
+    {
+     "t": "Subtitular automáticamente en varios idiomas",
+     "ok": false,
+     "why": "No se menciona."
+    }
+   ],
+   "concept": "HLS entrega video segmentado por HTTP, adecuado para móviles.",
+   "pitfall": "Atribuir al CMS funciones que no están documentadas.",
+   "sec": 60,
+   "refs": [
+    "altavoz-video"
+   ],
+   "tags": [
+    "video"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-021",
+   "sub": "Instalación",
+   "comp": "Conocer el asistente de configuración",
+   "level": 2,
+   "type": "single",
+   "stem": "Según el manual de instalación publicado para Prontus 11.2, ¿qué asistente web guía la configuración inicial de un sitio?",
+   "options": [
+    {
+     "t": "La portada pública, en la ruta del sitio",
+     "ok": false,
+     "why": "La portada solo muestra el sitio ya generado."
+    },
+    {
+     "t": "Wizard Prontus, en la ruta /wizard_prontus/",
+     "ok": true,
+     "why": "El manual indica abrir esa ruta en el servidor recién instalado."
+    },
+    {
+     "t": "El gestor de arranque, al reiniciar el servidor",
+     "ok": false,
+     "why": "GRUB pertenece al sistema operativo."
+    },
+    {
+     "t": "El panel de control, en la ruta /cpan/",
+     "ok": false,
+     "why": "El panel se usa después de generar el sitio."
+    }
+   ],
+   "concept": "Un asistente de instalación recoge los datos y genera la estructura del sitio.",
+   "pitfall": "Buscar el panel de control antes de haber generado el sitio. Verifique el detalle en la versión que use.",
+   "sec": 45,
+   "refs": [
+    "instalacion"
+   ],
+   "tags": [
+    "instalación",
+    "wizard"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-022",
+   "sub": "Instalación",
+   "comp": "Ordenar los pasos del asistente",
+   "level": 2,
+   "type": "order",
+   "stem": "Según el manual de instalación publicado para Prontus 11.2, ordene los cuatro pasos de Wizard Prontus.",
+   "items": [
+    "Verificación de instalación y dependencias",
+    "Datos básicos",
+    "Seleccionar modelo",
+    "Confirmar configuración"
+   ],
+   "why": "Es la secuencia que enumera la sección de acceso a Wizard Prontus.",
+   "concept": "El asistente avanza desde la comprobación del entorno hasta la generación del sitio.",
+   "pitfall": "Elegir modelo sin haber comprobado dependencias ni datos.",
+   "sec": 60,
+   "refs": [
+    "instalacion"
+   ],
+   "tags": [
+    "instalación",
+    "wizard"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-023",
+   "sub": "Instalación",
+   "comp": "Interpretar el identificador del sitio",
+   "level": 3,
+   "type": "single",
+   "stem": "Según el manual de instalación publicado para Prontus 11.2, ¿qué determina el «Identificador del sitio» que pide el asistente?",
+   "options": [
+    {
+     "t": "La dirección IP del servidor de correo saliente",
+     "ok": false,
+     "why": "Ese es el servidor SMTP."
+    },
+    {
+     "t": "El nombre de la carpeta que almacenará todo el sitio",
+     "ok": true,
+     "why": "Así lo define el manual."
+    },
+    {
+     "t": "El título que aparecerá en las ventanas del sitio",
+     "ok": false,
+     "why": "Ese es el «Nombre del sitio»."
+    },
+    {
+     "t": "El usuario con que se conectará a la base de datos",
+     "ok": false,
+     "why": "Se ingresa en los datos de base de datos."
+    }
+   ],
+   "concept": "El identificador técnico y el nombre visible son datos distintos.",
+   "pitfall": "Confundir identificador con nombre del sitio.",
+   "sec": 45,
+   "refs": [
+    "instalacion"
+   ],
+   "tags": [
+    "instalación"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-024",
+   "sub": "Instalación",
+   "comp": "Reunir los datos de configuración",
+   "level": 2,
+   "type": "multi",
+   "stem": "Según el manual de instalación publicado para Prontus 11.2, ¿qué datos solicita el paso «Datos básicos»? Marque todas las correctas.",
+   "options": [
+    {
+     "t": "Servidor SMTP",
+     "ok": true,
+     "why": "Se solicita la dirección del servidor de correo."
+    },
+    {
+     "t": "Número de tarjeta para la licencia",
+     "ok": false,
+     "why": "No se pide ningún dato de pago."
+    },
+    {
+     "t": "Datos de conexión a la base MySQL",
+     "ok": true,
+     "why": "Servidor, base, usuario y clave."
+    },
+    {
+     "t": "Credenciales de las redes sociales",
+     "ok": false,
+     "why": "No forman parte de este paso."
+    },
+    {
+     "t": "Identificador y nombre del sitio",
+     "ok": true,
+     "why": "Ambos se solicitan."
+    }
+   ],
+   "concept": "La instalación necesita identificar el sitio, su base de datos y el correo.",
+   "pitfall": "Iniciar el asistente sin tener la base de datos y el SMTP definidos.",
+   "sec": 60,
+   "refs": [
+    "instalacion"
+   ],
+   "tags": [
+    "instalación"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-025",
+   "sub": "Instalación",
+   "comp": "Reconocer los modelos de sitio",
+   "level": 3,
+   "type": "single",
+   "stem": "Según el manual de instalación publicado para Prontus 11.2, ¿cuál de estos es uno de los tres modelos de sitio disponibles inicialmente?",
+   "options": [
+    {
+     "t": "modelo_blog",
+     "ok": false,
+     "why": "No figura entre los iniciales."
+    },
+    {
+     "t": "modelo_diario",
+     "ok": false,
+     "why": "No figura entre los iniciales."
+    },
+    {
+     "t": "modelo_simple",
+     "ok": true,
+     "why": "Los tres iniciales son modelo_productos, modelo_simple y modelo_vacío."
+    },
+    {
+     "t": "modelo_tienda",
+     "ok": false,
+     "why": "No figura entre los iniciales."
+    }
+   ],
+   "concept": "Un modelo entrega un formato de partida; se pueden descargar otros.",
+   "pitfall": "Asumir nombres de modelos por analogía con otros CMS.",
+   "sec": 30,
+   "refs": [
+    "instalacion"
+   ],
+   "tags": [
+    "instalación",
+    "modelos"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-026",
+   "sub": "Instalación",
+   "comp": "Ubicar el panel de control",
+   "level": 1,
+   "type": "single",
+   "stem": "Según el manual de instalación publicado para Prontus 11.2, si el sitio se llama «portal», ¿qué ruta corresponde a su panel de control?",
+   "options": [
+    {
+     "t": "http://<ip_servidor>/wizard_prontus/portal/",
+     "ok": false,
+     "why": "El asistente sirve para generar sitios, no es su panel."
+    },
+    {
+     "t": "http://<ip_servidor>/portal/admin/",
+     "ok": false,
+     "why": "El directorio que indica el manual es cpan."
+    },
+    {
+     "t": "http://<ip_servidor>/portal/cpan/",
+     "ok": true,
+     "why": "El panel (CPAN) cuelga de la carpeta del sitio."
+    },
+    {
+     "t": "http://<ip_servidor>/cpan/portal/",
+     "ok": false,
+     "why": "El orden está invertido."
+    }
+   ],
+   "concept": "CPAN es el panel de control de cada sitio Prontus.",
+   "pitfall": "Buscar una ruta «admin» por costumbre de otros sistemas.",
+   "sec": 30,
+   "refs": [
+    "instalacion"
+   ],
+   "tags": [
+    "cpan",
+    "instalación"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-027",
+   "sub": "Usuarios y acceso",
+   "comp": "Asegurar el primer acceso",
+   "level": 2,
+   "type": "single",
+   "stem": "Según el manual de instalación publicado para Prontus 11.2, ¿qué exige el sistema en el primer ingreso del usuario administrador?",
+   "options": [
+    {
+     "t": "Registrar una llave de seguridad física asociada al servidor",
+     "ok": false,
+     "why": "No se describe ese mecanismo."
+    },
+    {
+     "t": "Crear un segundo administrador antes de poder ver el panel",
+     "ok": false,
+     "why": "No se exige."
+    },
+    {
+     "t": "Mantener la contraseña predeterminada hasta publicar la primera nota",
+     "ok": false,
+     "why": "El cambio es obligatorio al entrar."
+    },
+    {
+     "t": "Cambiar la contraseña predeterminada e indicar un correo de recuperación",
+     "ok": true,
+     "why": "El manual señala ambas exigencias."
+    }
+   ],
+   "concept": "Las credenciales por defecto son conocidas y deben reemplazarse de inmediato.",
+   "pitfall": "Dejar credenciales de fábrica en ambientes de prueba expuestos.",
+   "sec": 45,
+   "refs": [
+    "instalacion"
+   ],
+   "tags": [
+    "seguridad",
+    "usuarios"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-028",
+   "sub": "Usuarios y acceso",
+   "comp": "Recordar la regla mínima de contraseña",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Según el manual de instalación publicado para Prontus 11.2, ¿cuántos caracteres como mínimo debe tener la nueva contraseña del administrador?",
+   "answer": 6,
+   "tol": 0,
+   "why": "El manual indica un mínimo de 6 caracteres y recomienda combinar números y letras.",
+   "concept": "Es el mínimo del producto descrito en ese manual; una buena política suele exigir más.",
+   "pitfall": "Tratar el mínimo como recomendación suficiente.",
+   "sec": 30,
+   "refs": [
+    "instalacion"
+   ],
+   "tags": [
+    "seguridad"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-029",
+   "sub": "Actualización",
+   "comp": "Detectar una versión nueva",
+   "level": 2,
+   "type": "single",
+   "stem": "Según el manual de instalación publicado para Prontus 11.2, ¿cómo avisa el panel de control que existe una versión nueva de Prontus?",
+   "options": [
+    {
+     "t": "Con un correo automático dirigido a todos los redactores",
+     "ok": false,
+     "why": "El manual no describe avisos por correo."
+    },
+    {
+     "t": "Con una flecha verde junto al dato de la versión",
+     "ok": true,
+     "why": "El aviso aparece en la esquina superior izquierda del CPAN."
+    },
+    {
+     "t": "Con el bloqueo de la publicación hasta actualizar",
+     "ok": false,
+     "why": "No se describe ningún bloqueo."
+    },
+    {
+     "t": "Con un mensaje visible para los lectores en la portada",
+     "ok": false,
+     "why": "El aviso es interno del panel."
+    }
+   ],
+   "concept": "El panel integra un sistema de actualización.",
+   "pitfall": "Ignorar el aviso y acumular versiones sin parches.",
+   "sec": 30,
+   "refs": [
+    "instalacion"
+   ],
+   "tags": [
+    "actualización"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-030",
+   "sub": "Actualización",
+   "comp": "Completar correctamente una actualización",
+   "level": 2,
+   "type": "single",
+   "stem": "Según el manual de instalación publicado para Prontus 11.2, terminada la actualización desde el CPAN, ¿qué indica hacer antes de volver a entrar?",
+   "options": [
+    {
+     "t": "Reinstalar el sistema operativo",
+     "ok": false,
+     "why": "No es necesario."
+    },
+    {
+     "t": "Volver a ejecutar el asistente de sitio",
+     "ok": false,
+     "why": "El asistente es para la configuración inicial."
+    },
+    {
+     "t": "Limpiar la caché del navegador",
+     "ok": true,
+     "why": "El panel cierra la sesión para que se pueda borrar la caché."
+    },
+    {
+     "t": "Borrar la base de datos del sitio",
+     "ok": false,
+     "why": "Destruiría el contenido."
+    }
+   ],
+   "concept": "Tras actualizar, la caché puede conservar recursos antiguos de la interfaz.",
+   "pitfall": "Reportar fallas que solo se deben a archivos en caché.",
+   "sec": 30,
+   "refs": [
+    "instalacion"
+   ],
+   "tags": [
+    "actualización",
+    "caché"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-031",
+   "sub": "Fundamentos CMS: contenido y presentación",
+   "comp": "Separar contenido de diseño",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Cuál es la principal ventaja de separar el contenido de las plantillas en un CMS?",
+   "options": [
+    {
+     "t": "Eliminar la necesidad de respaldar los contenidos",
+     "ok": false,
+     "why": "El respaldo sigue siendo necesario."
+    },
+    {
+     "t": "Cambiar el diseño sin reescribir los contenidos",
+     "ok": true,
+     "why": "El contenido se vuelve a presentar con la nueva plantilla."
+    },
+    {
+     "t": "Evitar que los editores usen metadatos",
+     "ok": false,
+     "why": "Los metadatos siguen siendo útiles."
+    },
+    {
+     "t": "Garantizar que ninguna página tenga errores",
+     "ok": false,
+     "why": "Una plantilla puede tener errores."
+    }
+   ],
+   "concept": "Plantilla: estructura de presentación que se combina con datos de contenido.",
+   "pitfall": "Incrustar estilos y estructura dentro de cada nota.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "contenido y presentación"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-032",
+   "sub": "Fundamentos CMS: modelado de contenido",
+   "comp": "Modelar tipos de contenido",
+   "level": 2,
+   "type": "single",
+   "stem": "Una institución publica noticias y también fichas de eventos con fecha, lugar y cupos. ¿Cuál es el enfoque más adecuado en un CMS?",
+   "options": [
+    {
+     "t": "Escribir la fecha, el lugar y los cupos como texto libre en una noticia",
+     "ok": false,
+     "why": "El texto libre no permite filtrar ni validar."
+    },
+    {
+     "t": "Guardar los datos del evento solo en el nombre de la imagen",
+     "ok": false,
+     "why": "El nombre de un archivo no es un modelo de datos."
+    },
+    {
+     "t": "Crear una plantilla distinta y manual para cada evento publicado",
+     "ok": false,
+     "why": "No escala."
+    },
+    {
+     "t": "Definir un tipo de contenido para eventos con sus campos propios",
+     "ok": true,
+     "why": "Los campos estructurados permiten validar, filtrar y reutilizar."
+    }
+   ],
+   "concept": "Un tipo de contenido define campos, reglas y presentación.",
+   "pitfall": "Forzar todo en un único formato de artículo.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "modelado de contenido"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-033",
+   "sub": "Fundamentos CMS: taxonomía",
+   "comp": "Distinguir secciones de etiquetas",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál es la diferencia habitual entre una categoría jerárquica y una etiqueta?",
+   "options": [
+    {
+     "t": "La categoría define los permisos; la etiqueta define la plantilla del sitio",
+     "ok": false,
+     "why": "No es su función habitual."
+    },
+    {
+     "t": "La categoría se aplica a imágenes; la etiqueta se aplica solo a textos",
+     "ok": false,
+     "why": "Ambas pueden aplicarse a distintos contenidos."
+    },
+    {
+     "t": "La categoría es visible solo para editores; la etiqueta solo para lectores",
+     "ok": false,
+     "why": "Ambas pueden ser visibles."
+    },
+    {
+     "t": "La categoría organiza en una estructura; la etiqueta relaciona temas de forma libre",
+     "ok": true,
+     "why": "Se complementan para navegar y relacionar contenidos."
+    }
+   ],
+   "concept": "Taxonomía: sistema de clasificación del contenido.",
+   "pitfall": "Crear etiquetas casi iguales que fragmentan la clasificación.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "taxonomía"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-034",
+   "sub": "Fundamentos CMS: taxonomía",
+   "comp": "Gobernar la taxonomía",
+   "level": 3,
+   "type": "single",
+   "stem": "Se quiere eliminar una sección que todavía tiene artículos publicados. ¿Qué conviene hacer primero?",
+   "options": [
+    {
+     "t": "Ocultar el menú y dar por cerrada la reorganización",
+     "ok": false,
+     "why": "Las rutas y la clasificación siguen sin resolver."
+    },
+    {
+     "t": "Eliminar la sección y esperar los reportes de los lectores",
+     "ok": false,
+     "why": "Traslada el problema al público."
+    },
+    {
+     "t": "Reclasificar los artículos y definir redirecciones para sus rutas",
+     "ok": true,
+     "why": "Evita contenido huérfano y enlaces rotos."
+    },
+    {
+     "t": "Duplicar los artículos y conservar ambas copias publicadas",
+     "ok": false,
+     "why": "Genera contenido duplicado."
+    }
+   ],
+   "concept": "Los cambios de arquitectura de información requieren migrar relaciones y direcciones.",
+   "pitfall": "Tratar la taxonomía como un menú puramente visual.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "taxonomía"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-035",
+   "sub": "Fundamentos CMS: flujo editorial",
+   "comp": "Ordenar un flujo editorial",
+   "level": 1,
+   "type": "order",
+   "stem": "Ordene un flujo editorial básico con revisión previa.",
+   "items": [
+    "Redacción del borrador",
+    "Revisión editorial",
+    "Aprobación",
+    "Publicación"
+   ],
+   "why": "La revisión y la aprobación ocurren antes de exponer el contenido al público.",
+   "concept": "Un flujo de trabajo define estados y responsables.",
+   "pitfall": "Publicar primero y revisar después.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "flujo editorial"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-036",
+   "sub": "Fundamentos CMS: permisos",
+   "comp": "Aplicar mínimo privilegio",
+   "level": 1,
+   "type": "single",
+   "stem": "A una persona que solo redacta borradores de una sección, ¿qué permisos corresponde asignarle?",
+   "options": [
+    {
+     "t": "Acceder al servidor y a la base de datos",
+     "ok": false,
+     "why": "No lo necesita para redactar."
+    },
+    {
+     "t": "Publicar y eliminar en todas las secciones",
+     "ok": false,
+     "why": "Amplía el riesgo sin necesidad."
+    },
+    {
+     "t": "Crear y editar borradores en esa sección",
+     "ok": true,
+     "why": "Cubre su tarea sin permisos de más."
+    },
+    {
+     "t": "Administrar usuarios y configuración del sitio",
+     "ok": false,
+     "why": "Excede su función."
+    }
+   ],
+   "concept": "Mínimo privilegio: cada rol recibe solo lo necesario.",
+   "pitfall": "Entregar cuenta de administrador para evitar solicitudes.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "permisos"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-037",
+   "sub": "Fundamentos CMS: permisos",
+   "comp": "Mantener la trazabilidad",
+   "level": 1,
+   "type": "tf",
+   "stem": "Compartir una sola cuenta de editor entre todo el equipo es una buena práctica porque simplifica la trazabilidad.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "Una cuenta compartida impide saber quién hizo cada cambio."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Es falso: cada persona debe tener su cuenta."
+    }
+   ],
+   "concept": "La trazabilidad requiere identidades individuales.",
+   "pitfall": "Priorizar la comodidad sobre la auditoría.",
+   "sec": 30,
+   "refs": [],
+   "tags": [
+    "permisos"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-038",
+   "sub": "Fundamentos CMS: publicación programada",
+   "comp": "Gestionar vigencia",
+   "level": 2,
+   "type": "single",
+   "stem": "Un aviso de inscripción debe aparecer el lunes y desaparecer el viernes sin intervención manual. ¿Qué función se necesita?",
+   "options": [
+    {
+     "t": "Etiqueta de urgencia y orden alfabético",
+     "ok": false,
+     "why": "No controlan la vigencia."
+    },
+    {
+     "t": "Copia de respaldo y registro de acceso",
+     "ok": false,
+     "why": "Sirven para recuperar y auditar."
+    },
+    {
+     "t": "Fecha de publicación y fecha de expiración",
+     "ok": true,
+     "why": "Definen la ventana de vigencia."
+    },
+    {
+     "t": "Redirección permanente y mapa del sitio",
+     "ok": false,
+     "why": "Tienen otro propósito."
+    }
+   ],
+   "concept": "La vigencia controla desde y hasta cuándo un contenido es visible.",
+   "pitfall": "No considerar la zona horaria al programar.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "publicación programada"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-039",
+   "sub": "Fundamentos CMS: versionado",
+   "comp": "Recuperar un error editorial",
+   "level": 2,
+   "type": "single",
+   "stem": "Una edición reciente borró por error varios párrafos de una página publicada. ¿Qué función permite recuperar el texto con menor impacto?",
+   "options": [
+    {
+     "t": "La limpieza de la caché del sitio",
+     "ok": false,
+     "why": "No recupera contenido borrado."
+    },
+    {
+     "t": "El historial de versiones del contenido",
+     "ok": true,
+     "why": "Permite restaurar la versión anterior de esa página."
+    },
+    {
+     "t": "La restauración completa del servidor",
+     "ok": false,
+     "why": "Revierte también otros cambios válidos."
+    },
+    {
+     "t": "La reconstrucción del índice de búsqueda",
+     "ok": false,
+     "why": "El índice no es fuente del contenido."
+    }
+   ],
+   "concept": "El versionado guarda estados anteriores de cada contenido.",
+   "pitfall": "Confundir versionado con respaldo.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "versionado"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-040",
+   "sub": "Fundamentos CMS: URL",
+   "comp": "Preservar enlaces al cambiar rutas",
+   "level": 2,
+   "type": "single",
+   "stem": "Una página cambia definitivamente de dirección. ¿Qué respuesta HTTP conviene configurar en la dirección antigua?",
+   "options": [
+    {
+     "t": "200, con la página vacía",
+     "ok": false,
+     "why": "Aparenta éxito sin entregar contenido."
+    },
+    {
+     "t": "302, redirección temporal",
+     "ok": false,
+     "why": "Comunica que el cambio no es definitivo."
+    },
+    {
+     "t": "404, recurso no encontrado",
+     "ok": false,
+     "why": "Pierde a quienes llegan por el enlace antiguo."
+    },
+    {
+     "t": "301, redirección permanente",
+     "ok": true,
+     "why": "Indica a navegadores y buscadores la nueva ubicación estable."
+    }
+   ],
+   "concept": "Las redirecciones conservan el acceso cuando cambian las rutas.",
+   "pitfall": "Cambiar direcciones sin inventariar enlaces.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "url"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-041",
+   "sub": "Fundamentos CMS: SEO",
+   "comp": "Aplicar SEO editorial básico",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Qué prácticas ayudan a que un artículo sea comprendido por buscadores y lectores? Marque todas las correctas.",
+   "options": [
+    {
+     "t": "Usar el mismo título en todas las notas",
+     "ok": false,
+     "why": "Impide distinguirlas."
+    },
+    {
+     "t": "Repetir palabras clave sin sentido",
+     "ok": false,
+     "why": "Perjudica la lectura y puede penalizarse."
+    },
+    {
+     "t": "Jerarquía ordenada de encabezados",
+     "ok": true,
+     "why": "Expresa la estructura."
+    },
+    {
+     "t": "Título descriptivo y propio de la página",
+     "ok": true,
+     "why": "Identifica el contenido."
+    },
+    {
+     "t": "Dirección legible y estable",
+     "ok": true,
+     "why": "Facilita compartir y enlazar."
+    }
+   ],
+   "concept": "El SEO editorial se apoya en claridad y estructura.",
+   "pitfall": "Escribir para el buscador y no para el lector.",
+   "sec": 60,
+   "refs": [],
+   "tags": [
+    "seo"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-042",
+   "sub": "Fundamentos CMS: SEO",
+   "comp": "Evitar contenido duplicado",
+   "level": 3,
+   "type": "single",
+   "stem": "El mismo artículo es accesible desde dos direcciones. ¿Qué elemento permite declarar cuál es la preferida?",
+   "options": [
+    {
+     "t": "El archivo de estilos del sitio",
+     "ok": false,
+     "why": "Controla la presentación."
+    },
+    {
+     "t": "El atributo alt de las imágenes",
+     "ok": false,
+     "why": "Describe imágenes."
+    },
+    {
+     "t": "El enlace rel=\"canonical\"",
+     "ok": true,
+     "why": "Señala a los buscadores la versión principal."
+    },
+    {
+     "t": "El encabezado de nivel 6",
+     "ok": false,
+     "why": "No declara direcciones preferidas."
+    }
+   ],
+   "concept": "La URL canónica consolida señales de contenido equivalente.",
+   "pitfall": "Creer que dos rutas iguales se resuelven solas.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "seo"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-043",
+   "sub": "Fundamentos CMS: accesibilidad",
+   "comp": "Escribir texto alternativo",
+   "level": 1,
+   "type": "single",
+   "stem": "Una nota incluye un gráfico que muestra el alza de matrículas. ¿Cuál es el mejor texto alternativo?",
+   "options": [
+    {
+     "t": "imagen_final_v2.png",
+     "ok": false,
+     "why": "Un nombre de archivo no describe nada."
+    },
+    {
+     "t": "Haga clic aquí para ver más",
+     "ok": false,
+     "why": "No describe la imagen."
+    },
+    {
+     "t": "Gráfico",
+     "ok": false,
+     "why": "No comunica el mensaje."
+    },
+    {
+     "t": "Gráfico: la matrícula sube sostenidamente en el periodo mostrado",
+     "ok": true,
+     "why": "Transmite la información que aporta la imagen."
+    }
+   ],
+   "concept": "El texto alternativo entrega el equivalente de la información visual.",
+   "pitfall": "Dejarlo con el nombre del archivo.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "accesibilidad"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-044",
+   "sub": "Fundamentos CMS: accesibilidad",
+   "comp": "Redactar enlaces claros",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué texto de enlace es más accesible?",
+   "options": [
+    {
+     "t": "Haga clic aquí",
+     "ok": false,
+     "why": "Fuera de contexto no informa."
+    },
+    {
+     "t": "Ver más",
+     "ok": false,
+     "why": "Es ambiguo."
+    },
+    {
+     "t": "Enlace número uno",
+     "ok": false,
+     "why": "No describe el destino."
+    },
+    {
+     "t": "Descargar las bases del concurso (PDF)",
+     "ok": true,
+     "why": "Anticipa destino y formato."
+    }
+   ],
+   "concept": "El texto del enlace debe tener sentido por sí mismo.",
+   "pitfall": "Repetir «aquí» en toda la página.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "accesibilidad"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-045",
+   "sub": "Fundamentos CMS: accesibilidad",
+   "comp": "Usar encabezados semánticos",
+   "level": 2,
+   "type": "tf",
+   "stem": "Poner un párrafo en negrita y con letra grande equivale, para un lector de pantalla, a marcarlo como encabezado.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "La apariencia no crea semántica; se necesita el elemento de encabezado."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Es falso: los lectores de pantalla usan la estructura, no el tamaño."
+    }
+   ],
+   "concept": "La semántica HTML permite navegar por la estructura.",
+   "pitfall": "Usar el formato visual para simular jerarquía.",
+   "sec": 30,
+   "refs": [],
+   "tags": [
+    "accesibilidad"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-046",
+   "sub": "Fundamentos CMS: imágenes",
+   "comp": "Optimizar imágenes",
+   "level": 2,
+   "type": "single",
+   "stem": "Una portada carga lento porque muestra miniaturas a partir de fotos de varios megabytes. ¿Qué solución ataca la causa?",
+   "options": [
+    {
+     "t": "Cargar las mismas fotos desde otra carpeta del sitio",
+     "ok": false,
+     "why": "El peso no cambia."
+    },
+    {
+     "t": "Reducir el tamaño visual solo con CSS en la portada",
+     "ok": false,
+     "why": "El navegador sigue descargando el original."
+    },
+    {
+     "t": "Generar versiones redimensionadas y comprimidas para cada uso",
+     "ok": true,
+     "why": "Se transfiere solo lo necesario."
+    },
+    {
+     "t": "Agregar un texto alternativo más corto a cada foto",
+     "ok": false,
+     "why": "No afecta el peso de la imagen."
+    }
+   ],
+   "concept": "Las variantes de imagen adaptan peso y dimensiones al contexto.",
+   "pitfall": "Confundir tamaño mostrado con tamaño descargado.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "imágenes"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-047",
+   "sub": "Fundamentos CMS: imágenes",
+   "comp": "Estimar ahorro de transferencia",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Una portada muestra 12 miniaturas. Cada original pesa 800 KB y cada versión optimizada 50 KB. ¿Cuántos KB se ahorran por carga completa sin caché?",
+   "answer": 9000,
+   "tol": 0,
+   "why": "12 x (800 - 50) = 12 x 750 = 9000 KB.",
+   "concept": "Ahorro = cantidad x (peso original - peso optimizado).",
+   "pitfall": "Calcular el ahorro de una sola imagen.",
+   "sec": 60,
+   "refs": [],
+   "tags": [
+    "rendimiento"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-048",
+   "sub": "Fundamentos CMS: caché",
+   "comp": "Diagnosticar contenido desactualizado",
+   "level": 3,
+   "type": "single",
+   "stem": "Se corrige una nota; el editor ve el cambio en el panel, pero los lectores siguen viendo la versión anterior. ¿Qué conviene revisar primero?",
+   "options": [
+    {
+     "t": "La resolución de pantalla del editor",
+     "ok": false,
+     "why": "No afecta a lo que reciben los lectores."
+    },
+    {
+     "t": "El espacio libre en los equipos lectores",
+     "ok": false,
+     "why": "No explica un problema general."
+    },
+    {
+     "t": "La ortografía del título corregido",
+     "ok": false,
+     "why": "No impide actualizar."
+    },
+    {
+     "t": "La caché de páginas y su invalidación",
+     "ok": true,
+     "why": "Una copia almacenada puede seguir sirviéndose."
+    }
+   ],
+   "concept": "Invalidar o expirar la caché publica los cambios.",
+   "pitfall": "Reeditar repetidamente sin mirar la caché.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "caché"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-049",
+   "sub": "Fundamentos CMS: caché",
+   "comp": "Calcular la carga que llega al origen",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Un sitio recibe 2000 solicitudes por minuto y la caché resuelve el 90 %. ¿Cuántas solicitudes por minuto llegan al servidor de origen?",
+   "answer": 200,
+   "tol": 0,
+   "why": "2000 x (1 - 0,90) = 200.",
+   "concept": "Solicitudes al origen = total x (1 - tasa de acierto).",
+   "pitfall": "Responder con las solicitudes que resolvió la caché.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "caché"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-050",
+   "sub": "Fundamentos CMS: publicación estática",
+   "comp": "Comparar entrega estática y dinámica",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál es una ventaja típica de servir páginas pregeneradas al publicar, frente a generarlas en cada visita?",
+   "options": [
+    {
+     "t": "Ausencia total de pasos de regeneración tras un cambio",
+     "ok": false,
+     "why": "Hay que regenerar lo afectado."
+    },
+    {
+     "t": "Menor carga de procesamiento por cada visita",
+     "ok": true,
+     "why": "El servidor entrega archivos ya construidos."
+    },
+    {
+     "t": "Imposibilidad de que exista contenido desactualizado",
+     "ok": false,
+     "why": "Puede quedar desactualizado si no se regenera."
+    },
+    {
+     "t": "Personalización distinta para cada lector sin código adicional",
+     "ok": false,
+     "why": "Es más propia de la generación dinámica."
+    }
+   ],
+   "concept": "La pregeneración traslada el costo desde la lectura a la publicación.",
+   "pitfall": "Olvidar regenerar las páginas que dependen del cambio.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "publicación estática"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-051",
+   "sub": "Fundamentos CMS: seguridad",
+   "comp": "Prevenir XSS",
+   "level": 3,
+   "type": "single",
+   "stem": "Un sitio muestra comentarios de visitantes. ¿Qué medida es central contra la inyección de scripts (XSS)?",
+   "options": [
+    {
+     "t": "Validar solo con JavaScript en el navegador",
+     "ok": false,
+     "why": "Se puede saltar."
+    },
+    {
+     "t": "Limitar los comentarios a quinientos caracteres",
+     "ok": false,
+     "why": "Un ataque puede ser breve."
+    },
+    {
+     "t": "Ocultar el formulario a los buscadores",
+     "ok": false,
+     "why": "No impide el envío malicioso."
+    },
+    {
+     "t": "Escapar o sanear la salida según el contexto donde se muestra",
+     "ok": true,
+     "why": "Impide que el texto se interprete como código."
+    }
+   ],
+   "concept": "XSS ocurre cuando datos no confiables se ejecutan en el navegador.",
+   "pitfall": "Confiar en la validación del lado del cliente.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "seguridad"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-052",
+   "sub": "Fundamentos CMS: seguridad",
+   "comp": "Controlar cargas de archivos",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué control es más adecuado para los archivos que suben los usuarios de un CMS?",
+   "options": [
+    {
+     "t": "Aceptar cualquier archivo si la extensión parece de imagen",
+     "ok": false,
+     "why": "La extensión se puede falsear."
+    },
+    {
+     "t": "Confiar en el nombre original para decidir el contenido",
+     "ok": false,
+     "why": "El nombre lo controla quien sube."
+    },
+    {
+     "t": "Guardarlos junto al código de la aplicación con permiso de ejecución",
+     "ok": false,
+     "why": "Facilita la ejecución remota."
+    },
+    {
+     "t": "Validar tipo y tamaño y guardarlos donde no se puedan ejecutar",
+     "ok": true,
+     "why": "Combina restricciones y contención."
+    }
+   ],
+   "concept": "Las cargas son una entrada no confiable.",
+   "pitfall": "Validar solo la extensión.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "seguridad"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-053",
+   "sub": "Fundamentos CMS: operación",
+   "comp": "Planificar respaldos",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Qué elementos debe contemplar el respaldo de un sitio gestionado con CMS? Marque todas las correctas.",
+   "options": [
+    {
+     "t": "La base de datos",
+     "ok": true,
+     "why": "Guarda datos del sitio."
+    },
+    {
+     "t": "Plantillas y configuración",
+     "ok": true,
+     "why": "Son necesarias para reconstruir el sitio."
+    },
+    {
+     "t": "El historial del navegador de los lectores",
+     "ok": false,
+     "why": "No pertenece al sitio."
+    },
+    {
+     "t": "Los archivos multimedia",
+     "ok": true,
+     "why": "Suelen estar fuera de la base."
+    },
+    {
+     "t": "La caché regenerable de páginas",
+     "ok": false,
+     "why": "Se puede reconstruir."
+    }
+   ],
+   "concept": "Un respaldo útil permite reconstruir el servicio completo.",
+   "pitfall": "Respaldar solo la base y no probar la restauración.",
+   "sec": 60,
+   "refs": [],
+   "tags": [
+    "operación"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-054",
+   "sub": "Fundamentos CMS: operación",
+   "comp": "Actualizar con control de riesgo",
+   "level": 2,
+   "type": "single",
+   "stem": "Se publica una actualización de seguridad del CMS. ¿Cuál es el procedimiento más prudente?",
+   "options": [
+    {
+     "t": "Aplicarla directo en producción sin respaldo para ganar tiempo",
+     "ok": false,
+     "why": "No deja vuelta atrás."
+    },
+    {
+     "t": "Copiar solo algunos archivos nuevos elegidos al azar",
+     "ok": false,
+     "why": "Deja el sistema inconsistente."
+    },
+    {
+     "t": "Postergarla hasta el próximo rediseño completo del sitio",
+     "ok": false,
+     "why": "Mantiene la vulnerabilidad."
+    },
+    {
+     "t": "Respaldar, probar en un ambiente de ensayo y luego aplicar en producción",
+     "ok": true,
+     "why": "Reduce el riesgo sin postergar indefinidamente."
+    }
+   ],
+   "concept": "Los cambios se prueban y deben poder revertirse.",
+   "pitfall": "Creer que actualizar y probar son excluyentes.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "operación"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-055",
+   "sub": "Fundamentos CMS: ambientes",
+   "comp": "Relacionar ambientes de trabajo",
+   "level": 1,
+   "type": "match",
+   "stem": "Relacione cada ambiente con su propósito habitual.",
+   "pairs": [
+    [
+     "Desarrollo",
+     "Construir y modificar funciones"
+    ],
+    [
+     "Pruebas",
+     "Verificar antes de liberar"
+    ],
+    [
+     "Producción",
+     "Atender a los usuarios reales"
+    ]
+   ],
+   "why": "Cada ambiente cumple una etapa del ciclo de entrega.",
+   "concept": "Separar ambientes evita probar sobre el público.",
+   "pitfall": "Desarrollar directamente en producción.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "ambientes"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-056",
+   "sub": "Fundamentos CMS: conceptos",
+   "comp": "Relacionar conceptos básicos de un CMS",
+   "level": 1,
+   "type": "match",
+   "stem": "Relacione cada concepto con su definición.",
+   "pairs": [
+    [
+     "Plantilla",
+     "Estructura de presentación reutilizable"
+    ],
+    [
+     "Metadato",
+     "Dato que describe un contenido"
+    ],
+    [
+     "Taxonomía",
+     "Sistema de clasificación"
+    ],
+    [
+     "Rol",
+     "Conjunto de permisos asignable"
+    ]
+   ],
+   "why": "Las cuatro definiciones separan presentación, descripción, clasificación y acceso.",
+   "concept": "Son piezas comunes a la mayoría de los CMS.",
+   "pitfall": "Usar «plantilla» y «contenido» como sinónimos.",
+   "sec": 60,
+   "refs": [],
+   "tags": [
+    "conceptos"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-057",
+   "sub": "Fundamentos CMS: migración",
+   "comp": "Verificar una migración de contenidos",
+   "level": 3,
+   "type": "single",
+   "stem": "Al migrar miles de artículos a un CMS nuevo, ¿qué verificación da mejor evidencia de que no se perdió contenido?",
+   "options": [
+    {
+     "t": "Comparar conteos y revisar una muestra de campos, adjuntos y enlaces",
+     "ok": true,
+     "why": "Combina cobertura total y calidad."
+    },
+    {
+     "t": "Comprobar que el proceso terminó en menos tiempo del previsto",
+     "ok": false,
+     "why": "La duración no mide integridad."
+    },
+    {
+     "t": "Confirmar que la portada nueva carga sin errores visibles",
+     "ok": false,
+     "why": "No dice nada del archivo histórico."
+    },
+    {
+     "t": "Revisar el artículo más reciente en un solo navegador",
+     "ok": false,
+     "why": "La muestra es insuficiente."
+    }
+   ],
+   "concept": "Una migración se valida con reconciliación y muestreo.",
+   "pitfall": "Dar por buena la migración porque no hubo mensajes de error.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "migración"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-058",
+   "sub": "Fundamentos CMS: integración",
+   "comp": "Exponer contenido a otros sistemas",
+   "level": 3,
+   "type": "single",
+   "stem": "Una aplicación móvil necesita consumir las noticias del sitio sin copiar su HTML. ¿Qué enfoque es más mantenible?",
+   "options": [
+    {
+     "t": "Dar a la aplicación acceso directo a la base de datos",
+     "ok": false,
+     "why": "Expone los datos y acopla al esquema interno."
+    },
+    {
+     "t": "Pegar manualmente cada noticia en la aplicación",
+     "ok": false,
+     "why": "No escala y diverge."
+    },
+    {
+     "t": "Entregar los datos estructurados mediante una API o un feed",
+     "ok": true,
+     "why": "Desacopla la aplicación del diseño web."
+    },
+    {
+     "t": "Extraer el texto leyendo el HTML de la portada",
+     "ok": false,
+     "why": "Se rompe con cualquier rediseño."
+    }
+   ],
+   "concept": "Una interfaz estable permite reutilizar contenido entre canales.",
+   "pitfall": "Acoplar consumidores a la presentación.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "integración"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-059",
+   "sub": "Fundamentos CMS: diagnóstico",
+   "comp": "Diagnosticar una publicación que no aparece",
+   "level": 3,
+   "type": "open",
+   "stem": "Un editor dice que publicó una noticia, pero no aparece en la portada pública. Describa cómo lo diagnosticaría en un CMS genérico.",
+   "model": "Reproducir como visitante; revisar el estado (borrador o publicado), las fechas de publicación y expiración, la zona horaria, si fue asignada a la portada o cumple su filtro, si la página se regeneró, la caché y finalmente los registros de errores. Documentar la causa.",
+   "rubric": [
+    "Revisa estado y vigencia",
+    "Revisa asignación o filtros de la portada",
+    "Considera regeneración y caché",
+    "Sigue un orden de lo simple a lo técnico y comunica el resultado"
+   ],
+   "concept": "El diagnóstico recorre estado, vigencia, ubicación y entrega.",
+   "pitfall": "Reinstalar o republicar a ciegas.",
+   "sec": 180,
+   "refs": [],
+   "tags": [
+    "diagnóstico"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-060",
+   "sub": "Presentación del producto",
+   "comp": "Explicar Prontus a un equipo editorial",
+   "level": 2,
+   "type": "open",
+   "stem": "En una entrevista le piden explicar en menos de dos minutos qué es Prontus y qué ofrece a un equipo editorial. Responda solo con características publicadas.",
+   "model": "Prontus es un CMS nacido en 1997 para medios y usado también en portales corporativos y transaccionales. Ofrece editor visual, biblioteca multimedia, portadas organizables con arrastrar y soltar, distintos tipos de portadas y plantillas, filtros por categoría, fecha y tipo de artículo, transcodificación de video y un entorno de administración aislado.",
+   "rubric": [
+    "Lo define como CMS",
+    "Menciona edición y multimedia",
+    "Menciona portadas y plantillas",
+    "No atribuye funciones no documentadas"
+   ],
+   "concept": "Una buena respuesta conecta funciones documentadas con necesidades editoriales.",
+   "pitfall": "Inventar módulos o comandos para parecer experto.",
+   "sec": 120,
+   "refs": [
+    "acerca",
+    "home",
+    "altavoz-video"
+   ],
+   "tags": [
+    "producto"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "prontus-061",
+   "sub": "Fundamentos CMS: plantillas",
+   "comp": "Reutilizar fragmentos comunes",
+   "level": 2,
+   "type": "single",
+   "stem": "El pie de página se repite en veinte plantillas y cambia con frecuencia. ¿Qué práctica reduce errores?",
+   "options": [
+    {
+     "t": "Reemplazar el pie por una imagen distinta en cada sección",
+     "ok": false,
+     "why": "Complica el cambio y la accesibilidad."
+    },
+    {
+     "t": "Definirlo como fragmento reutilizable que las plantillas incluyan",
+     "ok": true,
+     "why": "Se corrige en un solo lugar."
+    },
+    {
+     "t": "Copiar el pie actualizado en cada una de las plantillas",
+     "ok": false,
+     "why": "Es fácil omitir alguna."
+    },
+    {
+     "t": "Escribir el pie dentro del cuerpo de cada artículo",
+     "ok": false,
+     "why": "Mezcla diseño con contenido."
+    }
+   ],
+   "concept": "Los parciales o inclusiones evitan duplicar marcado.",
+   "pitfall": "Mantener copias que divergen.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "plantillas"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-062",
+   "sub": "Fundamentos CMS: plantillas",
+   "comp": "Tolerar campos vacíos",
+   "level": 2,
+   "type": "single",
+   "stem": "Un campo opcional «bajada» queda vacío y la página muestra un recuadro en blanco. ¿Cómo conviene resolverlo?",
+   "options": [
+    {
+     "t": "Exigir que el editor escriba un punto para rellenarlo",
+     "ok": false,
+     "why": "Introduce contenido falso."
+    },
+    {
+     "t": "Eliminar el campo de todos los artículos anteriores",
+     "ok": false,
+     "why": "Se pierde una función útil."
+    },
+    {
+     "t": "Mostrar el bloque en la plantilla solo si el campo tiene valor",
+     "ok": true,
+     "why": "El marcado depende de la existencia del dato."
+    },
+    {
+     "t": "Ocultar el artículo completo hasta tener bajada",
+     "ok": false,
+     "why": "El campo era opcional."
+    }
+   ],
+   "concept": "Las condiciones de plantilla manejan datos opcionales.",
+   "pitfall": "Diseñar suponiendo que todos los campos vienen llenos.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "plantillas"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-063",
+   "sub": "Fundamentos CMS: portadas",
+   "comp": "Elegir entre curaduría y listado automático",
+   "level": 2,
+   "type": "single",
+   "stem": "¿En qué caso conviene un bloque de portada con selección manual en lugar de un listado automático por fecha?",
+   "options": [
+    {
+     "t": "Cuando el equipo editorial debe fijar la jerarquía de las notas",
+     "ok": true,
+     "why": "La importancia no siempre coincide con la fecha."
+    },
+    {
+     "t": "Cuando se quiere mostrar siempre lo último sin intervención",
+     "ok": false,
+     "why": "Eso lo resuelve el listado automático."
+    },
+    {
+     "t": "Cuando hay que listar todo el archivo histórico de una sección",
+     "ok": false,
+     "why": "Conviene un listado automático paginado."
+    },
+    {
+     "t": "Cuando nadie del equipo revisará la portada durante semanas",
+     "ok": false,
+     "why": "La selección manual quedaría obsoleta."
+    }
+   ],
+   "concept": "La curaduría prioriza criterio; la automatización, actualidad.",
+   "pitfall": "Dejar destacados manuales sin mantenimiento.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "portadas"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-064",
+   "sub": "Fundamentos CMS: búsqueda",
+   "comp": "Explicar la indexación",
+   "level": 2,
+   "type": "single",
+   "stem": "Un artículo recién publicado se abre por su dirección, pero el buscador interno no lo encuentra. ¿Cuál es una causa probable?",
+   "options": [
+    {
+     "t": "El artículo usa una imagen de tamaño demasiado grande",
+     "ok": false,
+     "why": "No afecta la búsqueda de texto."
+    },
+    {
+     "t": "El índice de búsqueda aún no incluye ese contenido",
+     "ok": true,
+     "why": "Muchos buscadores consultan un índice que se actualiza aparte."
+    },
+    {
+     "t": "El pie de página tiene un enlace roto a otra sección",
+     "ok": false,
+     "why": "No impide indexar el artículo."
+    },
+    {
+     "t": "El navegador del lector no admite hojas de estilo",
+     "ok": false,
+     "why": "La búsqueda no depende de eso."
+    }
+   ],
+   "concept": "El índice es una estructura derivada del contenido.",
+   "pitfall": "Suponer que publicar e indexar son siempre simultáneos.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "búsqueda"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-065",
+   "sub": "Fundamentos CMS: formularios",
+   "comp": "Validar formularios",
+   "level": 2,
+   "type": "single",
+   "stem": "Un formulario de contacto valida los campos en el navegador. ¿Qué más se necesita?",
+   "options": [
+    {
+     "t": "Enviar los datos en la dirección de la página",
+     "ok": false,
+     "why": "Expone información en historiales y registros."
+    },
+    {
+     "t": "Repetir la validación en el servidor",
+     "ok": true,
+     "why": "Las solicitudes pueden enviarse sin pasar por la página."
+    },
+    {
+     "t": "Repetir la validación en la hoja de estilos",
+     "ok": false,
+     "why": "CSS no es un control de seguridad."
+    },
+    {
+     "t": "Ocultar los nombres de los campos al lector",
+     "ok": false,
+     "why": "Perjudica el uso y no protege."
+    }
+   ],
+   "concept": "El servidor es la autoridad sobre los datos recibidos.",
+   "pitfall": "Creer que la validación en el navegador protege.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "formularios"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-066",
+   "sub": "Fundamentos CMS: datos personales",
+   "comp": "Minimizar datos",
+   "level": 1,
+   "type": "single",
+   "stem": "Para suscribir a un boletín por correo, ¿qué criterio de recolección de datos es el adecuado?",
+   "options": [
+    {
+     "t": "Pedir todos los datos posibles por si sirven más adelante",
+     "ok": false,
+     "why": "Contradice la finalidad."
+    },
+    {
+     "t": "Pedir solo los datos necesarios para enviar el boletín",
+     "ok": true,
+     "why": "Menos datos implican menos riesgo."
+    },
+    {
+     "t": "Pedir el documento de identidad para evitar duplicados",
+     "ok": false,
+     "why": "Es desproporcionado."
+    },
+    {
+     "t": "Copiar los datos desde las redes sociales sin avisar",
+     "ok": false,
+     "why": "No hay consentimiento ni transparencia."
+    }
+   ],
+   "concept": "Minimización: recoger lo necesario para una finalidad informada.",
+   "pitfall": "Acumular datos sin propósito.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "datos personales"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-067",
+   "sub": "Fundamentos CMS: diseño adaptable",
+   "comp": "Adaptar plantillas a móviles",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué caracteriza a una plantilla con diseño adaptable (responsive)?",
+   "options": [
+    {
+     "t": "Una copia distinta del contenido se redacta para cada teléfono",
+     "ok": false,
+     "why": "Duplica el trabajo."
+    },
+    {
+     "t": "Una imagen de la página de escritorio se reduce en el móvil",
+     "ok": false,
+     "why": "El texto queda ilegible."
+    },
+    {
+     "t": "Un mismo contenido reorganiza su presentación según el ancho disponible",
+     "ok": true,
+     "why": "Se usan diseños fluidos y consultas de medios."
+    },
+    {
+     "t": "Una dirección diferente se publica para cada tamaño de pantalla",
+     "ok": false,
+     "why": "No es lo que define el diseño adaptable."
+    }
+   ],
+   "concept": "El diseño adaptable ajusta la presentación al dispositivo.",
+   "pitfall": "Probar solo en la pantalla del desarrollador.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "diseño adaptable"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-068",
+   "sub": "Fundamentos CMS: codificación",
+   "comp": "Resolver caracteres mal mostrados",
+   "level": 2,
+   "type": "single",
+   "stem": "Tras una importación, «Educación» aparece como «EducaciÃ³n». ¿Cuál es la causa más probable?",
+   "options": [
+    {
+     "t": "Texto UTF-8 interpretado con otra codificación",
+     "ok": true,
+     "why": "Los bytes de la tilde se leen como dos caracteres."
+    },
+    {
+     "t": "Una fuente tipográfica sin variante en negrita",
+     "ok": false,
+     "why": "No produce esas secuencias."
+    },
+    {
+     "t": "Una redirección permanente mal configurada",
+     "ok": false,
+     "why": "Afecta direcciones, no caracteres."
+    },
+    {
+     "t": "Una imagen sin texto alternativo en la nota",
+     "ok": false,
+     "why": "No altera el texto."
+    }
+   ],
+   "concept": "Origen, almacenamiento y entrega deben usar una codificación coherente.",
+   "pitfall": "Corregir las tildes a mano sin arreglar la importación.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "codificación"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-069",
+   "sub": "Fundamentos CMS: versionado",
+   "comp": "Distinguir versionado de respaldo",
+   "level": 2,
+   "type": "tf",
+   "stem": "El historial de versiones de los artículos reemplaza la necesidad de respaldar el sitio.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "El historial suele vivir en el mismo sistema que puede fallar."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Es falso: ante una pérdida del servidor se necesita un respaldo independiente."
+    }
+   ],
+   "concept": "Versionar protege ediciones; respaldar protege el sistema.",
+   "pitfall": "Considerarlos equivalentes.",
+   "sec": 30,
+   "refs": [],
+   "tags": [
+    "versionado"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "prontus-070",
+   "sub": "Fundamentos CMS: soporte",
+   "comp": "Reportar una incidencia",
+   "level": 1,
+   "type": "single",
+   "stem": "Un usuario informa que «el sitio no funciona». ¿Qué información conviene pedir primero para poder reproducir el problema?",
+   "options": [
+    {
+     "t": "La opinión del usuario sobre el diseño de la portada",
+     "ok": false,
+     "why": "No ayuda a reproducir."
+    },
+    {
+     "t": "El listado completo de los programas de su computador",
+     "ok": false,
+     "why": "Es excesivo como primer paso."
+    },
+    {
+     "t": "La dirección, los pasos realizados, el mensaje visto y la hora",
+     "ok": true,
+     "why": "Permite reproducir y correlacionar registros."
+    },
+    {
+     "t": "La contraseña del usuario para ingresar con su cuenta",
+     "ok": false,
+     "why": "Nunca se debe pedir."
+    }
+   ],
+   "concept": "Un buen reporte describe contexto, acción y resultado.",
+   "pitfall": "Intentar corregir sin reproducir.",
+   "sec": 45,
+   "refs": [],
+   "tags": [
+    "soporte"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  }
+ ],
+ "mixed": [
+  "prontus-001",
+  "prontus-002",
+  "prontus-003",
+  "prontus-004",
+  "prontus-005",
+  "prontus-006",
+  "prontus-007",
+  "prontus-008",
+  "prontus-009",
+  "prontus-010",
+  "prontus-011",
+  "prontus-012",
+  "prontus-013",
+  "prontus-014",
+  "prontus-015",
+  "prontus-016",
+  "prontus-017",
+  "prontus-018",
+  "prontus-019",
+  "prontus-020",
+  "prontus-021",
+  "prontus-022",
+  "prontus-023",
+  "prontus-024",
+  "prontus-025",
+  "prontus-026",
+  "prontus-027",
+  "prontus-028",
+  "prontus-029",
+  "prontus-030",
+  "prontus-031",
+  "prontus-032",
+  "prontus-033",
+  "prontus-034",
+  "prontus-035",
+  "prontus-036",
+  "prontus-037",
+  "prontus-038",
+  "prontus-039",
+  "prontus-040",
+  "prontus-041",
+  "prontus-042",
+  "prontus-043",
+  "prontus-044",
+  "prontus-045",
+  "prontus-046",
+  "prontus-047",
+  "prontus-048",
+  "prontus-049",
+  "prontus-050",
+  "prontus-051",
+  "prontus-052",
+  "prontus-053",
+  "prontus-054",
+  "prontus-055",
+  "prontus-056",
+  "prontus-057",
+  "prontus-058",
+  "prontus-059",
+  "prontus-060",
+  "prontus-061",
+  "prontus-062",
+  "prontus-063",
+  "prontus-064",
+  "prontus-065",
+  "prontus-066",
+  "prontus-067",
+  "prontus-068",
+  "prontus-069",
+  "prontus-070"
+ ]
+}

@@ -254,7 +254,7 @@ export function generateAgents(bundle) {
   const agentMd = lines(
     `# Agente especializado — ${config.identity.name || 'sistema'}`,
     '',
-    '> Generado por System Architect Studio, microsistema de la suite Microsistemas.',
+    '> Generado por System Architect Studio, microapp de DevTools Learning Suite.',
     '',
     '## Responsabilidades',
     '',
@@ -303,7 +303,7 @@ export function generateAgents(bundle) {
   const multiAgentMd = lines(
     `# Sistema multiagente — ${config.identity.name || 'sistema'}`,
     '',
-    '> Generado por System Architect Studio, microsistema de la suite Microsistemas.',
+    '> Generado por System Architect Studio, microapp de DevTools Learning Suite.',
     '',
     '## Activación selectiva',
     '',
@@ -389,7 +389,7 @@ export function generateHarness(bundle) {
   const md = lines(
     `# Especificación de harness — ${config.identity.name || 'sistema'}`,
     '',
-    '> Generado por System Architect Studio, microsistema de la suite Microsistemas.',
+    '> Generado por System Architect Studio, microapp de DevTools Learning Suite.',
     '',
     '## Separación de responsabilidades',
     '',
@@ -473,7 +473,7 @@ export function generateMcpSpec(bundle) {
   const md = lines(
     `# Adaptador MCP — System Architect Studio`,
     '',
-    '> Generado por System Architect Studio, microsistema de la suite Microsistemas.',
+    '> Generado por System Architect Studio, microapp de DevTools Learning Suite.',
     '',
     '## Política de permisos',
     '',

@@ -1,0 +1,2783 @@
+{
+ "schemaVersion": 1,
+ "area": "powerbi",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "calculate",
+   "title": "CALCULATE (DAX)",
+   "url": "https://learn.microsoft.com/en-us/dax/calculate-function-dax"
+  },
+  {
+   "id": "removefilters",
+   "title": "REMOVEFILTERS (DAX)",
+   "url": "https://learn.microsoft.com/en-us/dax/removefilters-function-dax"
+  },
+  {
+   "id": "all",
+   "title": "ALL (DAX)",
+   "url": "https://learn.microsoft.com/en-us/dax/all-function-dax"
+  },
+  {
+   "id": "allselected",
+   "title": "ALLSELECTED (DAX)",
+   "url": "https://learn.microsoft.com/en-us/dax/allselected-function-dax"
+  },
+  {
+   "id": "keepfilters",
+   "title": "KEEPFILTERS (DAX)",
+   "url": "https://learn.microsoft.com/en-us/dax/keepfilters-function-dax"
+  },
+  {
+   "id": "sumx",
+   "title": "SUMX (DAX)",
+   "url": "https://learn.microsoft.com/en-us/dax/sumx-function-dax"
+  },
+  {
+   "id": "divide",
+   "title": "DIVIDE (DAX)",
+   "url": "https://learn.microsoft.com/en-us/dax/divide-function-dax"
+  },
+  {
+   "id": "related",
+   "title": "RELATED (DAX)",
+   "url": "https://learn.microsoft.com/en-us/dax/related-function-dax"
+  },
+  {
+   "id": "dateadd",
+   "title": "DATEADD (DAX)",
+   "url": "https://learn.microsoft.com/en-us/dax/dateadd-function-dax"
+  },
+  {
+   "id": "totalytd",
+   "title": "TOTALYTD (DAX)",
+   "url": "https://learn.microsoft.com/en-us/dax/totalytd-function-dax"
+  },
+  {
+   "id": "sply",
+   "title": "SAMEPERIODLASTYEAR (DAX)",
+   "url": "https://learn.microsoft.com/en-us/dax/sameperiodlastyear-function-dax"
+  },
+  {
+   "id": "userel",
+   "title": "USERELATIONSHIP (DAX)",
+   "url": "https://learn.microsoft.com/en-us/dax/userelationship-function-dax"
+  },
+  {
+   "id": "var",
+   "title": "VAR (DAX)",
+   "url": "https://learn.microsoft.com/en-us/dax/var-dax"
+  },
+  {
+   "id": "context",
+   "title": "DAX overview",
+   "url": "https://learn.microsoft.com/en-us/dax/dax-overview"
+  },
+  {
+   "id": "star",
+   "title": "Star schema en Power BI",
+   "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
+  },
+  {
+   "id": "rel",
+   "title": "Relaciones de modelo",
+   "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand"
+  },
+  {
+   "id": "datetables",
+   "title": "Tablas de fechas",
+   "url": "https://learn.microsoft.com/en-us/power-bi/guidance/model-date-tables"
+  },
+  {
+   "id": "rls",
+   "title": "Seguridad de nivel de fila",
+   "url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security"
+  },
+  {
+   "id": "gateway",
+   "title": "Gateways de datos locales",
+   "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-gateway-onprem"
+  },
+  {
+   "id": "dq",
+   "title": "DirectQuery en Power BI",
+   "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-directquery-about"
+  },
+  {
+   "id": "folding",
+   "title": "Query folding",
+   "url": "https://learn.microsoft.com/en-us/power-query/query-folding-basics"
+  },
+  {
+   "id": "merge",
+   "title": "Combinar consultas (merge)",
+   "url": "https://learn.microsoft.com/en-us/power-query/merge-queries-overview"
+  },
+  {
+   "id": "append",
+   "title": "Anexar consultas",
+   "url": "https://learn.microsoft.com/en-us/power-query/append-queries"
+  },
+  {
+   "id": "unpivot",
+   "title": "Anulación de dinamización",
+   "url": "https://learn.microsoft.com/en-us/power-query/unpivot-column"
+  },
+  {
+   "id": "selectrows",
+   "title": "Table.SelectRows (M)",
+   "url": "https://learn.microsoft.com/en-us/powerquery-m/table-selectrows"
+  },
+  {
+   "id": "addcol",
+   "title": "Table.AddColumn (M)",
+   "url": "https://learn.microsoft.com/en-us/powerquery-m/table-addcolumn"
+  },
+  {
+   "id": "incremental",
+   "title": "Actualización incremental",
+   "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview"
+  },
+  {
+   "id": "selectedvalue",
+   "title": "SELECTEDVALUE (DAX)",
+   "url": "https://learn.microsoft.com/en-us/dax/selectedvalue-function-dax"
+  },
+  {
+   "id": "rankx",
+   "title": "RANKX (DAX)",
+   "url": "https://learn.microsoft.com/en-us/dax/rankx-function-dax"
+  },
+  {
+   "id": "allexcept",
+   "title": "ALLEXCEPT (DAX)",
+   "url": "https://learn.microsoft.com/en-us/dax/allexcept-function-dax"
+  },
+  {
+   "id": "countrows",
+   "title": "COUNTROWS (DAX)",
+   "url": "https://learn.microsoft.com/en-us/dax/countrows-function-dax"
+  },
+  {
+   "id": "tablegroup",
+   "title": "Table.Group (M)",
+   "url": "https://learn.microsoft.com/en-us/powerquery-m/table-group"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Contexto de filtro",
+   "def": "Conjunto de filtros activos al evaluar una expresión."
+  },
+  {
+   "term": "Contexto de fila",
+   "def": "Fila actual en una columna calculada o iterador."
+  },
+  {
+   "term": "Transición de contexto",
+   "def": "CALCULATE convierte el contexto de fila en contexto de filtro."
+  },
+  {
+   "term": "Tabla de hechos",
+   "def": "Registra eventos y contiene claves y valores a resumir."
+  },
+  {
+   "term": "Dimensión",
+   "def": "Describe entidades y se usa para filtrar y agrupar."
+  },
+  {
+   "term": "Query folding",
+   "def": "Traducción de pasos de Power Query a una consulta que ejecuta el origen."
+  }
+ ],
+ "questions": [
+  {
+   "id": "powerbi-001",
+   "sub": "DAX: iteradores",
+   "comp": "Evaluar SUMX",
+   "level": 1,
+   "type": "numeric",
+   "stem": "Sin filtros, ¿qué devuelve la medida Ingresos?",
+   "code": {
+    "lang": "dax",
+    "text": "Ventas\nRegion | Canal  | Cantidad | Precio\nNorte  | Web    | 2        | 100\nNorte  | Tienda | 1        | 300\nSur    | Web    | 4        | 50\nSur    | Tienda | 3        | 100\n\nIngresos = SUMX(Ventas, Ventas[Cantidad] * Ventas[Precio])"
+   },
+   "answer": 1000,
+   "tol": 0,
+   "why": "SUMX multiplica fila a fila: 200 + 300 + 200 + 300 = 1000.",
+   "concept": "SUMX recorre una tabla y suma la expresión evaluada por fila.",
+   "pitfall": "Calcular SUM(Cantidad) * SUM(Precio) = 5500.",
+   "sec": 45,
+   "refs": [
+    "sumx"
+   ],
+   "tags": [
+    "sumx"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "powerbi-002",
+   "sub": "DAX: CALCULATE",
+   "comp": "Evaluar un filtro de CALCULATE",
+   "level": 2,
+   "type": "numeric",
+   "stem": "En una tabla visual por Region, ¿qué valor muestra Ventas Web en la fila Norte?",
+   "code": {
+    "lang": "dax",
+    "text": "Ventas\nRegion | Canal  | Cantidad | Precio\nNorte  | Web    | 2        | 100\nNorte  | Tienda | 1        | 300\nSur    | Web    | 4        | 50\nSur    | Tienda | 3        | 100\n\nTotal = SUMX(Ventas, Ventas[Cantidad] * Ventas[Precio])\nVentas Web = CALCULATE([Total], Ventas[Canal] = \"Web\")"
+   },
+   "answer": 200,
+   "tol": 0,
+   "why": "El contexto filtra Region = Norte y CALCULATE agrega Canal = Web: solo la fila 2 × 100 = 200.",
+   "concept": "Un filtro sobre una columna sin filtrar se agrega al contexto.",
+   "pitfall": "Responder 400, ignorando el filtro de región.",
+   "sec": 60,
+   "refs": [
+    "calculate"
+   ],
+   "tags": [
+    "calculate"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-003",
+   "sub": "DAX: CALCULATE",
+   "comp": "Reconocer la sobrescritura de filtros",
+   "level": 2,
+   "type": "single",
+   "stem": "En una tabla visual por Canal, ¿qué muestra Ventas Web en la fila Tienda?",
+   "code": {
+    "lang": "dax",
+    "text": "Ventas\nRegion | Canal  | Cantidad | Precio\nNorte  | Web    | 2        | 100\nNorte  | Tienda | 1        | 300\nSur    | Web    | 4        | 50\nSur    | Tienda | 3        | 100\n\nTotal = SUMX(Ventas, Ventas[Cantidad] * Ventas[Precio])\nVentas Web = CALCULATE([Total], Ventas[Canal] = \"Web\")"
+   },
+   "options": [
+    {
+     "t": "1000, porque CALCULATE elimina todos los filtros",
+     "ok": false,
+     "why": "El nuevo filtro Canal = Web sigue aplicando."
+    },
+    {
+     "t": "400, porque el filtro Web reemplaza al filtro Tienda",
+     "ok": true,
+     "why": "Ambos filtros son sobre Canal; CALCULATE sobrescribe."
+    },
+    {
+     "t": "600, porque se muestran las ventas de la fila Tienda",
+     "ok": false,
+     "why": "600 es el total de Tienda, que se reemplaza."
+    },
+    {
+     "t": "En blanco, porque una fila no puede ser Tienda y Web",
+     "ok": false,
+     "why": "Eso ocurriría al usar KEEPFILTERS."
+    }
+   ],
+   "concept": "Un filtro booleano sobre una columna ya filtrada la sobrescribe.",
+   "pitfall": "Pensar que CALCULATE siempre intersecta.",
+   "sec": 60,
+   "refs": [
+    "calculate"
+   ],
+   "tags": [
+    "calculate",
+    "overwrite"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-004",
+   "sub": "DAX: CALCULATE",
+   "comp": "Usar KEEPFILTERS",
+   "level": 3,
+   "type": "single",
+   "stem": "En una tabla visual por Canal, ¿qué muestra Web KF en la fila Tienda?",
+   "code": {
+    "lang": "dax",
+    "text": "Ventas\nRegion | Canal  | Cantidad | Precio\nNorte  | Web    | 2        | 100\nNorte  | Tienda | 1        | 300\nSur    | Web    | 4        | 50\nSur    | Tienda | 3        | 100\n\nTotal = SUMX(Ventas, Ventas[Cantidad] * Ventas[Precio])\nWeb KF = CALCULATE([Total], KEEPFILTERS(Ventas[Canal] = \"Web\"))"
+   },
+   "options": [
+    {
+     "t": "1000, porque KEEPFILTERS quita todo filtro",
+     "ok": false,
+     "why": "No elimina filtros."
+    },
+    {
+     "t": "400, porque el filtro Web reemplaza a Tienda",
+     "ok": false,
+     "why": "Ese es el comportamiento sin KEEPFILTERS."
+    },
+    {
+     "t": "En blanco, porque se intersecta Tienda con Web",
+     "ok": true,
+     "why": "KEEPFILTERS conserva el filtro existente y la intersección queda vacía."
+    },
+    {
+     "t": "600, porque KEEPFILTERS ignora el filtro Web",
+     "ok": false,
+     "why": "No ignora el filtro nuevo; lo combina."
+    }
+   ],
+   "concept": "KEEPFILTERS agrega un filtro sin remover los existentes en la columna.",
+   "pitfall": "Usarlo como sinónimo de 'mantener el total'.",
+   "sec": 60,
+   "refs": [
+    "keepfilters",
+    "calculate"
+   ],
+   "tags": [
+    "keepfilters"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-005",
+   "sub": "DAX: ALL y REMOVEFILTERS",
+   "comp": "Calcular participación sobre el total",
+   "level": 2,
+   "type": "numeric",
+   "stem": "En una tabla visual por Region, ¿qué valor entrega Participacion en la fila Sur? Responde como fracción.",
+   "code": {
+    "lang": "dax",
+    "text": "Ventas\nRegion | Canal  | Cantidad | Precio\nNorte  | Web    | 2        | 100\nNorte  | Tienda | 1        | 300\nSur    | Web    | 4        | 50\nSur    | Tienda | 3        | 100\n\nTotal = SUMX(Ventas, Ventas[Cantidad] * Ventas[Precio])\nParticipacion = DIVIDE([Total], CALCULATE([Total], REMOVEFILTERS(Ventas[Region])))"
+   },
+   "answer": 0.5,
+   "tol": 0.001,
+   "why": "Sur = 200 + 300 = 500; el denominador quita el filtro de Region: 1000. 500/1000 = 0,5.",
+   "concept": "REMOVEFILTERS limpia filtros de columnas o tablas dentro de CALCULATE.",
+   "pitfall": "Dejar el denominador filtrado y obtener 1.",
+   "sec": 60,
+   "refs": [
+    "removefilters",
+    "divide"
+   ],
+   "tags": [
+    "participacion"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-006",
+   "sub": "DAX: ALL y REMOVEFILTERS",
+   "comp": "Predecir qué filtros permanecen",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Hay un segmentador con Canal = Web y una tabla visual por Region. ¿Qué devuelve Base en la fila Norte?",
+   "code": {
+    "lang": "dax",
+    "text": "Ventas\nRegion | Canal  | Cantidad | Precio\nNorte  | Web    | 2        | 100\nNorte  | Tienda | 1        | 300\nSur    | Web    | 4        | 50\nSur    | Tienda | 3        | 100\n\nTotal = SUMX(Ventas, Ventas[Cantidad] * Ventas[Precio])\nBase = CALCULATE([Total], REMOVEFILTERS(Ventas[Region]))"
+   },
+   "answer": 400,
+   "tol": 0,
+   "why": "Se quita solo el filtro de Region; Canal = Web permanece: 200 + 200 = 400.",
+   "concept": "REMOVEFILTERS sobre una columna no afecta filtros de otras columnas.",
+   "pitfall": "Responder 1000, como si quitara todos los filtros.",
+   "sec": 60,
+   "refs": [
+    "removefilters"
+   ],
+   "tags": [
+    "removefilters"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-007",
+   "sub": "DAX: ALL y REMOVEFILTERS",
+   "comp": "Comparar ALL y REMOVEFILTERS",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál es la diferencia correcta entre ALL y REMOVEFILTERS?",
+   "options": [
+    {
+     "t": "ALL solo funciona con columnas y REMOVEFILTERS solo con tablas",
+     "ok": false,
+     "why": "Ambas aceptan tablas o columnas."
+    },
+    {
+     "t": "REMOVEFILTERS además puede devolver una tabla; ALL únicamente quita filtros",
+     "ok": false,
+     "why": "Es al revés."
+    },
+    {
+     "t": "ALL puede además devolver una tabla; REMOVEFILTERS solo quita filtros",
+     "ok": true,
+     "why": "REMOVEFILTERS no se puede usar como función de tabla."
+    },
+    {
+     "t": "REMOVEFILTERS ignora la seguridad de nivel de fila y ALL no",
+     "ok": false,
+     "why": "Ninguna sirve para saltarse RLS."
+    }
+   ],
+   "concept": "Dentro de CALCULATE ambas pueden limpiar filtros.",
+   "pitfall": "Creer que ALL evita las reglas de seguridad.",
+   "example": "COUNTROWS(ALL(Ventas[Region])) cuenta las regiones: ALL devuelve una tabla.",
+   "sec": 60,
+   "refs": [
+    "removefilters",
+    "all"
+   ],
+   "tags": [
+    "all",
+    "removefilters"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-008",
+   "sub": "DAX: ALL y REMOVEFILTERS",
+   "comp": "Usar ALLSELECTED",
+   "level": 3,
+   "type": "single",
+   "stem": "El usuario selecciona en un segmentador las regiones Norte y Sur de cinco existentes y quiere que la suma de porcentajes de la tabla sea 100 % sobre lo seleccionado. ¿Qué denominador usar?",
+   "code": {
+    "lang": "dax",
+    "text": "Region[Nombre]: Norte, Sur, Centro, Austral, Insular\nVentas: Norte 500, Sur 500, Centro 800, Austral 100, Insular 100"
+   },
+   "options": [
+    {
+     "t": "CALCULATE([Total], ALL(Region[Nombre]))",
+     "ok": false,
+     "why": "Incluiría las cinco regiones."
+    },
+    {
+     "t": "CALCULATE([Total], VALUES(Region[Nombre]))",
+     "ok": false,
+     "why": "En cada fila VALUES solo contiene esa región."
+    },
+    {
+     "t": "CALCULATE([Total], ALLSELECTED(Region[Nombre]))",
+     "ok": true,
+     "why": "Quita el filtro de la fila y conserva la selección externa."
+    },
+    {
+     "t": "CALCULATE([Total], REMOVEFILTERS())",
+     "ok": false,
+     "why": "Quitaría todos los filtros del modelo."
+    }
+   ],
+   "concept": "ALLSELECTED respeta los filtros externos a la visualización.",
+   "pitfall": "Usar ALL cuando se pide 'total de lo visible'.",
+   "sec": 60,
+   "refs": [
+    "allselected"
+   ],
+   "tags": [
+    "allselected"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "powerbi-009",
+   "sub": "DAX: DIVIDE",
+   "comp": "Controlar la división por cero",
+   "level": 1,
+   "type": "numeric",
+   "stem": "Con la tabla dada, ¿qué devuelve la medida Margen?",
+   "code": {
+    "lang": "dax",
+    "text": "Datos\nUtilidad | Ingreso\n10       | 0\n\nMargen = DIVIDE(SUM(Datos[Utilidad]), SUM(Datos[Ingreso]), -1)"
+   },
+   "answer": -1,
+   "tol": 0,
+   "why": "El denominador suma 0, así que DIVIDE devuelve el resultado alternativo, -1.",
+   "concept": "DIVIDE devuelve el alternativo, o BLANK, cuando el divisor es cero.",
+   "pitfall": "Esperar un error o infinito.",
+   "sec": 30,
+   "refs": [
+    "divide"
+   ],
+   "tags": [
+    "divide"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-010",
+   "sub": "DAX: DIVIDE",
+   "comp": "Agregar razones correctamente",
+   "level": 3,
+   "type": "single",
+   "stem": "Se necesita el margen porcentual total. ¿Qué expresión es la correcta con estos datos?",
+   "code": {
+    "lang": "dax",
+    "text": "P\nProducto | Ingreso | Utilidad | MargenPct\nA        | 100     | 10       | 0.10\nB        | 300     | 90       | 0.30"
+   },
+   "options": [
+    {
+     "t": "DIVIDE(SUM(P[Utilidad]), SUM(P[Ingreso]))",
+     "ok": true,
+     "why": "Da (10 + 90) / (100 + 300) = 25 %."
+    },
+    {
+     "t": "AVERAGE(P[MargenPct])",
+     "ok": false,
+     "why": "Promedia 10 % y 30 % = 20 %, sin ponderar por ingreso."
+    },
+    {
+     "t": "DIVIDE(SUM(P[Ingreso]), SUM(P[Utilidad]))",
+     "ok": false,
+     "why": "Está invertida y da 4."
+    },
+    {
+     "t": "SUM(P[MargenPct])",
+     "ok": false,
+     "why": "Da 40 %, sin sentido como margen."
+    }
+   ],
+   "concept": "Las razones se calculan sobre los totales, no promediando porcentajes.",
+   "pitfall": "Guardar un porcentaje por fila y promediarlo.",
+   "sec": 60,
+   "refs": [
+    "divide"
+   ],
+   "tags": [
+    "ratio"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "powerbi-011",
+   "sub": "DAX: contextos",
+   "comp": "Diferenciar columna calculada y medida",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Cuál afirmación describe correctamente una columna calculada frente a una medida en modo Import?",
+   "options": [
+    {
+     "t": "La columna se calcula al actualizar y ocupa memoria; la medida, al consultar",
+     "ok": true,
+     "why": "La medida responde al contexto de filtro de cada visual."
+    },
+    {
+     "t": "Ambas se recalculan en cada clic y ninguna ocupa espacio en el modelo",
+     "ok": false,
+     "why": "La columna calculada se materializa."
+    },
+    {
+     "t": "La medida tiene contexto de fila y la columna solo contexto de filtro",
+     "ok": false,
+     "why": "La columna calculada es la que tiene contexto de fila."
+    },
+    {
+     "t": "La columna se calcula en cada consulta y la medida se almacena al actualizar el modelo",
+     "ok": false,
+     "why": "Es al revés."
+    }
+   ],
+   "concept": "Columna: valor por fila almacenado. Medida: agregación dinámica.",
+   "pitfall": "Crear columnas para totales que deberían ser medidas.",
+   "example": "Datos: Ventas(Cantidad, Precio) = (2,100). Columna: Monto = Ventas[Cantidad]*Ventas[Precio] guarda 200 en la fila.",
+   "sec": 40,
+   "refs": [
+    "context",
+    "star"
+   ],
+   "tags": [
+    "columna",
+    "medida"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "powerbi-012",
+   "sub": "DAX: contextos",
+   "comp": "Aplicar transición de contexto",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Con relación Cliente (1) a Ventas (*), ¿qué valor tiene la columna calculada Cliente[Compras] en la fila de Ana?",
+   "code": {
+    "lang": "dax",
+    "text": "Cliente: Id=1 Ana; Id=2 Luis\nVentas(ClienteId, Monto): (1,100), (1,200), (2,50)\n\n-- columna calculada en Cliente\nCompras = CALCULATE(SUM(Ventas[Monto]))"
+   },
+   "answer": 300,
+   "tol": 0,
+   "why": "CALCULATE transforma la fila de Ana en filtro, que se propaga a Ventas: 100 + 200 = 300.",
+   "concept": "CALCULATE realiza la transición de contexto de fila a filtro.",
+   "pitfall": "Sin CALCULATE, la columna mostraría 350 en todas las filas.",
+   "sec": 60,
+   "refs": [
+    "calculate",
+    "rel"
+   ],
+   "tags": [
+    "context-transition"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-013",
+   "sub": "DAX: contextos",
+   "comp": "Usar RELATED",
+   "level": 2,
+   "type": "single",
+   "stem": "Quieres una columna calculada en Ventas con la categoría del producto. ¿Qué fórmula sirve si Producto (1) se relaciona con Ventas (*)?",
+   "code": {
+    "lang": "dax",
+    "text": "Producto: (1,'Bebidas'), (2,'Aseo')\nVentas(ProductoId, Monto): (1,500), (2,300)"
+   },
+   "options": [
+    {
+     "t": "RELATEDTABLE(Producto[Categoria])",
+     "ok": false,
+     "why": "RELATEDTABLE recibe una tabla y se usa desde el lado uno."
+    },
+    {
+     "t": "RELATED(Producto[Categoria])",
+     "ok": true,
+     "why": "Trae el valor del lado uno desde la fila del lado muchos."
+    },
+    {
+     "t": "ALL(Producto[Categoria])",
+     "ok": false,
+     "why": "Devuelve una tabla de categorías, no el valor de la fila."
+    },
+    {
+     "t": "SUM(Producto[Categoria])",
+     "ok": false,
+     "why": "No se puede sumar texto."
+    }
+   ],
+   "concept": "RELATED sigue una relación existente desde el contexto de fila.",
+   "pitfall": "Usar búsquedas manuales habiendo relación.",
+   "sec": 40,
+   "refs": [
+    "related"
+   ],
+   "tags": [
+    "related"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "powerbi-014",
+   "sub": "DAX: contextos",
+   "comp": "Usar variables",
+   "level": 3,
+   "type": "single",
+   "stem": "Con una sola fila visible (Actual = 120, Anterior = 100), ¿qué devuelve la medida?",
+   "code": {
+    "lang": "dax",
+    "text": "V(Año, Monto): (2025,100), (2026,120)   -- visual filtrado en 2026\n\nDif =\nVAR x = SUM(V[Monto])\nRETURN x - CALCULATE(x, V[Año] = 2025)"
+   },
+   "options": [
+    {
+     "t": "0, porque la variable ya fue evaluada y CALCULATE no la recalcula",
+     "ok": true,
+     "why": "x vale 120 desde su definición; 120 - 120 = 0."
+    },
+    {
+     "t": "-20, porque x toma el valor del año anterior en la resta",
+     "ok": false,
+     "why": "El primer término es x = 120 y el segundo también."
+    },
+    {
+     "t": "120, porque el filtro de CALCULATE deja en blanco la variable",
+     "ok": false,
+     "why": "La variable no se ve afectada por el filtro."
+    },
+    {
+     "t": "20, porque CALCULATE vuelve a evaluar x en el año 2025",
+     "ok": false,
+     "why": "Una variable es constante una vez evaluada."
+    }
+   ],
+   "concept": "VAR guarda el resultado evaluado en el contexto donde se define.",
+   "pitfall": "Tratar la variable como una macro.",
+   "sec": 60,
+   "refs": [
+    "var",
+    "calculate"
+   ],
+   "tags": [
+    "var"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-015",
+   "sub": "DAX: iteradores",
+   "comp": "Promediar totales por entidad",
+   "level": 3,
+   "type": "numeric",
+   "stem": "¿Qué devuelve la medida sin filtros?",
+   "code": {
+    "lang": "dax",
+    "text": "Ventas(Cliente, Monto): (Ana,100), (Ana,200), (Luis,50)\n\nTotal = SUM(Ventas[Monto])\nProm por cliente = AVERAGEX(VALUES(Ventas[Cliente]), [Total])"
+   },
+   "answer": 175,
+   "tol": 0,
+   "why": "Totales por cliente: Ana 300 y Luis 50. Promedio: (300 + 50) / 2 = 175.",
+   "concept": "AVERAGEX itera la tabla indicada; la medida provoca transición de contexto.",
+   "pitfall": "Promediar las tres ventas (116,7).",
+   "sec": 60,
+   "refs": [
+    "sumx",
+    "calculate"
+   ],
+   "tags": [
+    "averagex"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "powerbi-016",
+   "sub": "DAX: tiempo",
+   "comp": "Preparar una tabla de fechas",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué requisito debe cumplir la columna de una tabla marcada como tabla de fechas?",
+   "options": [
+    {
+     "t": "Solo las fechas en que hubo al menos una venta",
+     "ok": false,
+     "why": "Dejaría huecos en el calendario."
+    },
+    {
+     "t": "Texto con el formato de mes y año para ordenar",
+     "ok": false,
+     "why": "Debe ser de tipo fecha."
+    },
+    {
+     "t": "Valores únicos, sin vacíos y con fechas contiguas",
+     "ok": true,
+     "why": "La inteligencia de tiempo clásica depende de una secuencia completa."
+    },
+    {
+     "t": "Valores repetidos, uno por cada transacción",
+     "ok": false,
+     "why": "Eso es una columna de hechos, no de calendario."
+    }
+   ],
+   "concept": "Una dimensión de fechas completa permite comparar períodos.",
+   "pitfall": "Usar la fecha de la tabla de hechos como calendario.",
+   "example": "Ventas: 02-01 y 05-01. La tabla de fechas debe contener también 03-01 y 04-01.",
+   "sec": 40,
+   "refs": [
+    "datetables"
+   ],
+   "tags": [
+    "calendario"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "powerbi-017",
+   "sub": "DAX: tiempo",
+   "comp": "Calcular acumulado anual",
+   "level": 2,
+   "type": "numeric",
+   "stem": "En un visual filtrado en febrero de 2026, ¿qué devuelve Acumulado?",
+   "code": {
+    "lang": "dax",
+    "text": "Calendario[Fecha]: continuo 2025-2026, relacionado con Ventas[Fecha]\nVentas(Fecha, Monto): (2025-01-15,100), (2025-02-10,150), (2026-01-20,130), (2026-02-05,200)\n\nAcumulado = TOTALYTD(SUM(Ventas[Monto]), Calendario[Fecha])"
+   },
+   "answer": 330,
+   "tol": 0,
+   "why": "Acumula desde el 1 de enero de 2026 hasta fin de febrero: 130 + 200 = 330.",
+   "concept": "TOTALYTD evalúa la expresión acumulada desde el inicio del año.",
+   "pitfall": "Responder 200, solo el mes.",
+   "sec": 60,
+   "refs": [
+    "totalytd"
+   ],
+   "tags": [
+    "ytd"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "powerbi-018",
+   "sub": "DAX: tiempo",
+   "comp": "Calcular variación interanual",
+   "level": 3,
+   "type": "numeric",
+   "stem": "En un visual filtrado en febrero de 2026, ¿qué devuelve Var? Responde como fracción.",
+   "code": {
+    "lang": "dax",
+    "text": "Calendario[Fecha]: continuo 2025-2026, relacionado con Ventas[Fecha]\nVentas(Fecha, Monto): (2025-01-15,100), (2025-02-10,150), (2026-01-20,130), (2026-02-05,200)\n\nActual = SUM(Ventas[Monto])\nAnterior = CALCULATE([Actual], SAMEPERIODLASTYEAR(Calendario[Fecha]))\nVar = DIVIDE([Actual] - [Anterior], [Anterior])"
+   },
+   "answer": 0.333,
+   "tol": 0.002,
+   "why": "Actual 200; mismo mes de 2025: 150. (200 - 150) / 150 = 0,333.",
+   "concept": "SAMEPERIODLASTYEAR desplaza el conjunto de fechas un año atrás.",
+   "pitfall": "Dividir por el valor actual (0,25).",
+   "sec": 75,
+   "refs": [
+    "sply",
+    "divide"
+   ],
+   "tags": [
+    "yoy"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "powerbi-019",
+   "sub": "DAX: tiempo",
+   "comp": "Desplazar períodos",
+   "level": 2,
+   "type": "single",
+   "stem": "En un visual filtrado en febrero de 2026, ¿qué devuelve la medida?",
+   "code": {
+    "lang": "dax",
+    "text": "Calendario[Fecha]: continuo 2025-2026, relacionado con Ventas[Fecha]\nVentas(Fecha, Monto): (2025-01-15,100), (2025-02-10,150), (2026-01-20,130), (2026-02-05,200)\n\nMes anterior = CALCULATE(SUM(Ventas[Monto]), DATEADD(Calendario[Fecha], -1, MONTH))"
+   },
+   "options": [
+    {
+     "t": "200, el monto de febrero de 2026",
+     "ok": false,
+     "why": "El desplazamiento cambia las fechas evaluadas."
+    },
+    {
+     "t": "130, el monto de enero de 2026",
+     "ok": true,
+     "why": "DATEADD desplaza las fechas del contexto un mes atrás."
+    },
+    {
+     "t": "150, el monto de febrero de 2025",
+     "ok": false,
+     "why": "Eso sería desplazar un año."
+    },
+    {
+     "t": "330, el acumulado de enero y febrero",
+     "ok": false,
+     "why": "DATEADD desplaza, no acumula."
+    }
+   ],
+   "concept": "DATEADD devuelve fechas desplazadas por un número de intervalos.",
+   "pitfall": "Poner el intervalo entre comillas.",
+   "sec": 60,
+   "refs": [
+    "dateadd"
+   ],
+   "tags": [
+    "dateadd"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-020",
+   "sub": "DAX: tiempo",
+   "comp": "Activar una relación inactiva",
+   "level": 3,
+   "type": "single",
+   "stem": "La relación activa usa FechaPedido. ¿Qué medida suma las ventas por fecha de despacho usando la relación inactiva?",
+   "code": {
+    "lang": "dax",
+    "text": "V(FechaPedido, FechaDespacho, Monto): (30-01, 02-02, 100)\nCal(Fecha): enero y febrero"
+   },
+   "options": [
+    {
+     "t": "CALCULATE(SUM(V[Monto]), FILTER(ALL(V), RELATED(Cal[Fecha]) = V[FechaPedido]))",
+     "ok": false,
+     "why": "RELATED sigue la relación activa, así que vuelve a usar la fecha de pedido."
+    },
+    {
+     "t": "SUMX(V, V[FechaDespacho] * V[Monto])",
+     "ok": false,
+     "why": "Multiplica una fecha por un monto, sin sentido."
+    },
+    {
+     "t": "CALCULATE(SUM(V[Monto]), ALL(V[FechaPedido]))",
+     "ok": false,
+     "why": "Quita filtros de una columna; no usa la otra relación."
+    },
+    {
+     "t": "CALCULATE(SUM(V[Monto]), USERELATIONSHIP(V[FechaDespacho], Cal[Fecha]))",
+     "ok": true,
+     "why": "Activa la relación solo durante ese cálculo."
+    }
+   ],
+   "concept": "Solo puede haber una relación activa entre dos tablas.",
+   "pitfall": "Duplicar medidas sin declarar qué fecha usan.",
+   "sec": 60,
+   "refs": [
+    "userel",
+    "rel",
+    "star"
+   ],
+   "tags": [
+    "userelationship"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-021",
+   "sub": "Modelo estrella",
+   "comp": "Clasificar hechos y dimensiones",
+   "level": 1,
+   "type": "single",
+   "stem": "Un modelo tiene líneas de boleta (fecha, tienda, producto, cantidad, monto) y tablas con atributos de tiendas y productos. ¿Cuál es la tabla de hechos?",
+   "options": [
+    {
+     "t": "La tabla de tiendas",
+     "ok": false,
+     "why": "Describe entidades: es dimensión."
+    },
+    {
+     "t": "La tabla de productos",
+     "ok": false,
+     "why": "Describe entidades: es dimensión."
+    },
+    {
+     "t": "La tabla de calendario",
+     "ok": false,
+     "why": "Es la dimensión de tiempo."
+    },
+    {
+     "t": "La tabla de líneas de boleta",
+     "ok": true,
+     "why": "Registra eventos con claves y valores a resumir."
+    }
+   ],
+   "concept": "Dimensiones filtran y agrupan; hechos se resumen.",
+   "pitfall": "Mezclar atributos y transacciones en una sola tabla.",
+   "sec": 30,
+   "refs": [
+    "star"
+   ],
+   "tags": [
+    "estrella"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-022",
+   "sub": "Modelo estrella",
+   "comp": "Definir la granularidad",
+   "level": 2,
+   "type": "single",
+   "stem": "Una tabla de metas tiene una fila por mes y categoría. Ventas tiene una fila por producto y día. ¿Qué se debe considerar al relacionarlas?",
+   "options": [
+    {
+     "t": "La granularidad no importa si ambas tablas tienen una fecha",
+     "ok": false,
+     "why": "Una fecha no iguala el nivel de detalle."
+    },
+    {
+     "t": "La meta mensual se puede repetir en cada venta y sumarse",
+     "ok": false,
+     "why": "Se sumaría muchas veces."
+    },
+    {
+     "t": "Deben relacionarse directamente entre sí con relación uno a uno",
+     "ok": false,
+     "why": "No hay correspondencia fila a fila."
+    },
+    {
+     "t": "Tienen distinta granularidad; comparar al nivel mes y categoría",
+     "ok": true,
+     "why": "Las metas no existen por día ni por producto."
+    }
+   ],
+   "concept": "La granularidad es lo que representa una fila.",
+   "pitfall": "Mostrar la meta por producto como si existiera.",
+   "example": "Meta(Mes, Categoria, Monto): (ene, Aseo, 1000). Ventas: (03-01, Detergente, 40).",
+   "sec": 60,
+   "refs": [
+    "star",
+    "rel"
+   ],
+   "tags": [
+    "granularidad"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-023",
+   "sub": "Modelo estrella",
+   "comp": "Elegir estrella frente a copo de nieve",
+   "level": 2,
+   "type": "single",
+   "stem": "El origen tiene Producto, Subcategoria y Categoria en tres tablas. ¿Qué recomienda en general la guía de Power BI?",
+   "options": [
+    {
+     "t": "Integrarlas en una sola dimensión Producto",
+     "ok": true,
+     "why": "Simplifica la propagación de filtros y permite jerarquías."
+    },
+    {
+     "t": "Unirlas con relaciones muchos a muchos bidireccionales",
+     "ok": false,
+     "why": "Agrega ambigüedad sin necesidad."
+    },
+    {
+     "t": "Mantener tres tablas encadenadas para ahorrar relaciones",
+     "ok": false,
+     "why": "Encadenar agrega relaciones, no las ahorra."
+    },
+    {
+     "t": "Copiar las tres descripciones en la tabla de hechos",
+     "ok": false,
+     "why": "Mezcla dimensión con hechos."
+    }
+   ],
+   "concept": "Una dimensión desnormalizada suele ser más eficiente y usable.",
+   "pitfall": "Replicar el esquema transaccional en el modelo.",
+   "example": "Producto(Id, Nombre, Subcategoria, Categoria): (1, Cloro, Limpieza, Aseo).",
+   "sec": 60,
+   "refs": [
+    "star"
+   ],
+   "tags": [
+    "snowflake"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-024",
+   "sub": "Relaciones",
+   "comp": "Diagnosticar cardinalidad",
+   "level": 2,
+   "type": "single",
+   "stem": "Al actualizar, falla la carga porque Cliente, lado 'uno' de la relación, contiene dos filas con el mismo RUT. ¿Cuál es la corrección adecuada?",
+   "options": [
+    {
+     "t": "Activar el filtro bidireccional en la relación actual",
+     "ok": false,
+     "why": "No resuelve la falta de unicidad."
+    },
+    {
+     "t": "Depurar o deduplicar la dimensión según la regla de negocio",
+     "ok": true,
+     "why": "El lado uno exige valores únicos."
+    },
+    {
+     "t": "Cambiar la relación a muchos a muchos para que acepte el duplicado",
+     "ok": false,
+     "why": "Esconde un problema de calidad y cambia la evaluación."
+    },
+    {
+     "t": "Duplicar la tabla de hechos para cada fila repetida",
+     "ok": false,
+     "why": "Multiplicaría los montos."
+    }
+   ],
+   "concept": "En una relación uno a muchos, la clave del lado uno es única.",
+   "pitfall": "Resolver errores de datos cambiando la cardinalidad.",
+   "example": "Cliente(Rut, Nombre): ('11.111.111-1','Ana'), ('11.111.111-1','Ana M.').",
+   "sec": 60,
+   "refs": [
+    "rel"
+   ],
+   "tags": [
+    "cardinalidad"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-025",
+   "sub": "Relaciones",
+   "comp": "Entender ventas sin dimensión",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Relación regular Producto (1) a Ventas (*). En una tabla visual por Producto[Nombre], ¿qué monto aparece en la fila en blanco?",
+   "code": {
+    "lang": "dax",
+    "text": "Producto: (1,'Pan'), (2,'Leche')\nVentas(ProductoId, Monto): (1,100), (2,50), (9,70)"
+   },
+   "answer": 70,
+   "tol": 0,
+   "why": "ProductoId 9 no existe en Producto; su venta se agrupa en la fila en blanco: 70.",
+   "concept": "En relaciones regulares, los valores sin correspondencia se agrupan en un miembro en blanco.",
+   "pitfall": "Suponer que esas ventas se pierden del total.",
+   "sec": 60,
+   "refs": [
+    "rel"
+   ],
+   "tags": [
+    "integridad",
+    "blank"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-026",
+   "sub": "Relaciones",
+   "comp": "Usar filtros bidireccionales",
+   "level": 2,
+   "type": "tf",
+   "stem": "Conviene configurar como bidireccionales todas las relaciones del modelo, porque no tiene costo y evita problemas de filtrado.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "Puede afectar el rendimiento y crear rutas de filtro ambiguas."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "La guía recomienda usarlo solo cuando se necesite."
+    }
+   ],
+   "concept": "La dirección del filtro es una decisión de diseño.",
+   "pitfall": "Activar Both para 'arreglar' una medida.",
+   "example": "Con Producto -> Ventas <- Tienda, hacer ambas bidireccionales permite que Tienda filtre Producto.",
+   "sec": 30,
+   "refs": [
+    "rel"
+   ],
+   "tags": [
+    "bidireccional"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-027",
+   "sub": "Power Query / M",
+   "comp": "Predecir un filtro en M",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Cuántas filas tiene el resultado del paso Filtrado?",
+   "code": {
+    "lang": "powerquery",
+    "text": "Origen\nId | Estado    | Monto\n1  | Pagado    | 100\n2  | Anulado   | 80\n3  | Pagado    | 0\n4  | Pendiente | 50\n\nFiltrado = Table.SelectRows(Origen, each [Estado] = \"Pagado\" and [Monto] > 0)"
+   },
+   "answer": 1,
+   "tol": 0,
+   "why": "Deben cumplirse ambas condiciones: Pagado y Monto > 0. Solo la fila 1.",
+   "concept": "Table.SelectRows conserva las filas para las que la condición es verdadera.",
+   "pitfall": "Interpretar and como or.",
+   "sec": 40,
+   "refs": [
+    "selectrows"
+   ],
+   "tags": [
+    "m",
+    "filtro"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "powerbi-028",
+   "sub": "Power Query / M",
+   "comp": "Agregar una columna en M",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué paso agrega a Origen la columna Iva calculada como 19 % del Monto?",
+   "code": {
+    "lang": "powerquery",
+    "text": "Origen\nId | Estado    | Monto\n1  | Pagado    | 100\n2  | Anulado   | 80\n3  | Pagado    | 0\n4  | Pendiente | 50\n\n"
+   },
+   "options": [
+    {
+     "t": "Table.TransformColumns(Origen, \"Iva\", each [Monto] * 0.19)",
+     "ok": false,
+     "why": "TransformColumns modifica columnas existentes."
+    },
+    {
+     "t": "Table.RenameColumns(Origen, \"Iva\", each [Monto] * 0.19)",
+     "ok": false,
+     "why": "RenameColumns solo cambia nombres."
+    },
+    {
+     "t": "Table.SelectColumns(Origen, \"Iva\", each [Monto] * 0.19)",
+     "ok": false,
+     "why": "SelectColumns elige columnas existentes."
+    },
+    {
+     "t": "Table.AddColumn(Origen, \"Iva\", each [Monto] * 0.19, type number)",
+     "ok": true,
+     "why": "Recibe tabla, nombre, función por fila y tipo."
+    }
+   ],
+   "concept": "Table.AddColumn crea una columna evaluando una función por registro.",
+   "pitfall": "Usar sintaxis DAX dentro de M.",
+   "sec": 40,
+   "refs": [
+    "addcol"
+   ],
+   "tags": [
+    "m",
+    "addcolumn"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "powerbi-029",
+   "sub": "Power Query / M",
+   "comp": "Reconocer sensibilidad a mayúsculas",
+   "level": 2,
+   "type": "tf",
+   "stem": "En M, la condición [Estado] = \"pagado\" conserva las filas cuyo Estado es \"Pagado\".",
+   "code": {
+    "lang": "powerquery",
+    "text": "Origen\nId | Estado    | Monto\n1  | Pagado    | 100\n2  | Anulado   | 80\n3  | Pagado    | 0\n4  | Pendiente | 50\n\n"
+   },
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "Las comparaciones de texto en M distinguen mayúsculas y minúsculas."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Para ignorarlas hay que normalizar, por ejemplo con Text.Lower, o indicar un comparador."
+    }
+   ],
+   "concept": "M distingue mayúsculas; el motor del modelo no.",
+   "pitfall": "Suponer el mismo comportamiento en M y en DAX.",
+   "sec": 30,
+   "refs": [
+    "selectrows"
+   ],
+   "tags": [
+    "m",
+    "case"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "powerbi-030",
+   "sub": "Power Query / M",
+   "comp": "Elegir anexar o combinar",
+   "level": 1,
+   "type": "single",
+   "stem": "Tienes un archivo de ventas por mes, todos con las mismas columnas, y quieres una sola tabla. ¿Qué operación corresponde?",
+   "options": [
+    {
+     "t": "Anular dinamización de la columna de monto",
+     "ok": false,
+     "why": "Cambia la forma de una tabla, no une archivos."
+    },
+    {
+     "t": "Combinar consultas, que cruza por una clave",
+     "ok": false,
+     "why": "Merge agrega columnas mediante una unión."
+    },
+    {
+     "t": "Anexar consultas, que apila las filas",
+     "ok": true,
+     "why": "Une tablas de igual estructura una debajo de otra."
+    },
+    {
+     "t": "Crear una relación entre cada par de meses",
+     "ok": false,
+     "why": "No produce una sola tabla."
+    }
+   ],
+   "concept": "Append apila filas; Merge une por columnas clave.",
+   "pitfall": "Hacer merge de meses y multiplicar columnas.",
+   "sec": 30,
+   "refs": [
+    "append",
+    "merge"
+   ],
+   "tags": [
+    "append",
+    "merge"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "powerbi-031",
+   "sub": "Power Query / M",
+   "comp": "Prever filas de un merge",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Se combina Pedidos con Clientes por ClienteId (externa izquierda) y se expande la columna Segmento. ¿Cuántas filas resultan?",
+   "code": {
+    "lang": "powerquery",
+    "text": "Pedidos(Id, ClienteId): (1,A), (2,B), (3,C)\nClientes(ClienteId, Segmento): (A,Retail), (A,Web), (B,Retail)"
+   },
+   "answer": 4,
+   "tol": 0,
+   "why": "El pedido 1 coincide con dos filas de Clientes (2 filas), el 2 con una y el 3 con ninguna (se conserva): 2 + 1 + 1 = 4.",
+   "concept": "Una clave duplicada a la derecha multiplica filas al expandir.",
+   "pitfall": "Asumir que una unión izquierda nunca aumenta filas.",
+   "sec": 60,
+   "refs": [
+    "merge"
+   ],
+   "tags": [
+    "merge",
+    "duplicados"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "powerbi-032",
+   "sub": "Power Query / M",
+   "comp": "Anular dinamización",
+   "level": 2,
+   "type": "single",
+   "stem": "La tabla tiene columnas Tienda, Ene, Feb y Mar. Quieres columnas Tienda, Mes y Venta, y que meses nuevos se incorporen solos. ¿Qué haces?",
+   "code": {
+    "lang": "powerquery",
+    "text": "Tienda | Ene | Feb | Mar\nCentro | 10  | 20  | 30"
+   },
+   "options": [
+    {
+     "t": "Seleccionar Tienda y anular dinamización de las otras columnas",
+     "ok": true,
+     "why": "Las columnas nuevas también se despivotan."
+    },
+    {
+     "t": "Transponer la tabla y promover la primera fila a encabezado",
+     "ok": false,
+     "why": "No genera la estructura Tienda, Mes, Venta."
+    },
+    {
+     "t": "Seleccionar Tienda y dinamizar la columna usando los meses",
+     "ok": false,
+     "why": "Dinamizar hace la operación contraria."
+    },
+    {
+     "t": "Anexar la consulta consigo misma una vez por cada mes",
+     "ok": false,
+     "why": "Duplica filas sin crear las columnas pedidas."
+    }
+   ],
+   "concept": "Unpivot convierte columnas en pares atributo y valor.",
+   "pitfall": "Fijar una lista de meses que luego queda incompleta.",
+   "sec": 60,
+   "refs": [
+    "unpivot"
+   ],
+   "tags": [
+    "unpivot"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "powerbi-033",
+   "sub": "Power Query / M",
+   "comp": "Aprovechar query folding",
+   "level": 2,
+   "type": "single",
+   "stem": "Una consulta sobre SQL Server tarda mucho. Se filtran los últimos años al final, después de pasos que no se traducen a SQL. ¿Qué cambio es más útil?",
+   "options": [
+    {
+     "t": "Cargar todo y ocultar los años antiguos en el informe",
+     "ok": false,
+     "why": "Transfiere y almacena datos innecesarios."
+    },
+    {
+     "t": "Duplicar la consulta y anexar ambos resultados al final",
+     "ok": false,
+     "why": "Duplica el trabajo."
+    },
+    {
+     "t": "Mover el filtro al comienzo para que lo ejecute el origen",
+     "ok": true,
+     "why": "El folding reduce las filas transferidas."
+    },
+    {
+     "t": "Convertir las fechas a texto antes de aplicar el filtro",
+     "ok": false,
+     "why": "Puede impedir el folding y empeorar."
+    }
+   ],
+   "concept": "Query folding traslada transformaciones a la fuente.",
+   "pitfall": "Aplicar filtros al final de la consulta.",
+   "example": "SQL: dbo.Ventas con 50 millones de filas; solo se necesitan las de 2025 y 2026.",
+   "sec": 60,
+   "refs": [
+    "folding",
+    "dq"
+   ],
+   "tags": [
+    "folding"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-034",
+   "sub": "Almacenamiento",
+   "comp": "Elegir Import o DirectQuery",
+   "level": 2,
+   "type": "single",
+   "stem": "Un informe usa 2 millones de filas que cambian una vez por noche y requiere alta interactividad. ¿Qué modo conviene?",
+   "options": [
+    {
+     "t": "Import con actualización programada",
+     "ok": true,
+     "why": "Es el modo recomendado por defecto y responde desde memoria."
+    },
+    {
+     "t": "Conexión en vivo a la tabla de la base transaccional",
+     "ok": false,
+     "why": "La conexión en vivo apunta a un modelo semántico existente."
+    },
+    {
+     "t": "DirectQuery, porque siempre es más rápido que Import",
+     "ok": false,
+     "why": "Su rendimiento depende del origen y suele ser menor."
+    },
+    {
+     "t": "DirectQuery, porque Import no permite actualizar datos",
+     "ok": false,
+     "why": "Import admite actualizaciones programadas."
+    }
+   ],
+   "concept": "Import copia datos al modelo; DirectQuery consulta el origen.",
+   "pitfall": "Elegir DirectQuery solo por 'tener datos al día' sin requerirlo.",
+   "sec": 60,
+   "refs": [
+    "dq"
+   ],
+   "tags": [
+    "import",
+    "directquery"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-035",
+   "sub": "Almacenamiento",
+   "comp": "Conocer límites de DirectQuery",
+   "level": 3,
+   "type": "multi",
+   "stem": "¿Cuáles afirmaciones sobre DirectQuery son correctas?",
+   "options": [
+    {
+     "t": "Nunca requiere gateway con orígenes locales",
+     "ok": false,
+     "why": "Un origen local normalmente lo requiere."
+    },
+    {
+     "t": "El rendimiento depende en buena parte del origen",
+     "ok": true,
+     "why": "Las consultas se ejecutan allí."
+    },
+    {
+     "t": "Cada visual puede enviar consultas al origen",
+     "ok": true,
+     "why": "No se importan los datos."
+    },
+    {
+     "t": "Hay límites al tamaño de los resultados intermedios",
+     "ok": true,
+     "why": "Por defecto, un millón de filas."
+    },
+    {
+     "t": "Los datos quedan copiados completos en el modelo",
+     "ok": false,
+     "why": "Eso describe Import."
+    }
+   ],
+   "concept": "DirectQuery deja los datos en la fuente.",
+   "pitfall": "No evaluar la carga que genera sobre la base de datos.",
+   "sec": 60,
+   "refs": [
+    "dq",
+    "gateway"
+   ],
+   "tags": [
+    "directquery"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-036",
+   "sub": "Almacenamiento",
+   "comp": "Configurar actualización incremental",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué dos parámetros de Power Query exige configurar la actualización incremental de Power BI?",
+   "options": [
+    {
+     "t": "StartKey y EndKey, de tipo lista de fechas",
+     "ok": false,
+     "why": "No existen como parámetros reservados."
+    },
+    {
+     "t": "MinDate y MaxDate, de tipo número entero",
+     "ok": false,
+     "why": "No son los parámetros que reconoce el servicio."
+    },
+    {
+     "t": "FechaInicio y FechaFin, de tipo texto",
+     "ok": false,
+     "why": "Los nombres y el tipo están reservados y son otros."
+    },
+    {
+     "t": "RangeStart y RangeEnd, de tipo fecha y hora",
+     "ok": true,
+     "why": "Se usan para filtrar la tabla y crear particiones."
+    }
+   ],
+   "concept": "Los nombres RangeStart y RangeEnd son reservados.",
+   "pitfall": "Filtrar sin folding y descargar la tabla completa en cada actualización.",
+   "sec": 40,
+   "refs": [
+    "incremental",
+    "folding"
+   ],
+   "tags": [
+    "incremental"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "powerbi-037",
+   "sub": "Gateway",
+   "comp": "Elegir el tipo de gateway",
+   "level": 2,
+   "type": "single",
+   "stem": "Varios analistas necesitan compartir una conexión a una base SQL local, con DirectQuery y alta disponibilidad. ¿Qué gateway corresponde?",
+   "options": [
+    {
+     "t": "Ningún gateway, porque el servicio ve la red local",
+     "ok": false,
+     "why": "El servicio no accede directamente a la red interna."
+    },
+    {
+     "t": "Gateway local en modo personal",
+     "ok": false,
+     "why": "Es de un solo usuario y no se comparte."
+    },
+    {
+     "t": "Gateway local en modo estándar",
+     "ok": true,
+     "why": "Admite conexiones compartidas, DirectQuery y clústeres."
+    },
+    {
+     "t": "Power BI Desktop abierto en el equipo de un analista",
+     "ok": false,
+     "why": "Desktop no actúa como puerta de enlace."
+    }
+   ],
+   "concept": "El gateway conecta el servicio con orígenes que no alcanza directamente.",
+   "pitfall": "Usar el modo personal para procesos del equipo.",
+   "sec": 40,
+   "refs": [
+    "gateway"
+   ],
+   "tags": [
+    "gateway"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-038",
+   "sub": "RLS",
+   "comp": "Implementar RLS dinámica",
+   "level": 3,
+   "type": "single",
+   "stem": "La tabla Vendedor tiene la columna Email. ¿Qué filtro de rol muestra a cada usuario solo sus filas en el servicio?",
+   "code": {
+    "lang": "dax",
+    "text": "Vendedor(Id, Email): (1, ana@empresa.cl), (2, luis@empresa.cl)\nVentas(VendedorId, Monto): (1,100), (2,200)"
+   },
+   "options": [
+    {
+     "t": "ALL(Vendedor[Email])",
+     "ok": false,
+     "why": "No restringe nada ni identifica al usuario."
+    },
+    {
+     "t": "Vendedor[Email] = SELECTEDVALUE(Vendedor[Email])",
+     "ok": false,
+     "why": "No usa la identidad del usuario: sin un filtro que deje un solo correo, SELECTEDVALUE devuelve BLANK y, con estos datos, ninguna fila cumple."
+    },
+    {
+     "t": "Vendedor[Email] = \"ana@empresa.cl\"",
+     "ok": false,
+     "why": "Es una regla fija: todos los miembros verían las filas de Ana."
+    },
+    {
+     "t": "Vendedor[Email] = USERPRINCIPALNAME()",
+     "ok": true,
+     "why": "Compara con el nombre principal del usuario conectado."
+    }
+   ],
+   "concept": "RLS dinámica usa la identidad para filtrar una tabla de asignación.",
+   "pitfall": "Crear un rol por persona.",
+   "sec": 60,
+   "refs": [
+    "rls"
+   ],
+   "tags": [
+    "rls",
+    "dinamica"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "powerbi-039",
+   "sub": "RLS",
+   "comp": "Saber a quién aplica RLS",
+   "level": 3,
+   "type": "single",
+   "stem": "Un usuario con rol Miembro del área de trabajo ve todas las regiones pese a estar en un rol de RLS. ¿Por qué?",
+   "options": [
+    {
+     "t": "RLS solo se aplica al probar en Power BI Desktop y no en el servicio publicado",
+     "ok": false,
+     "why": "Se aplica en el servicio."
+    },
+    {
+     "t": "RLS exige publicar el informe dos veces para activarse",
+     "ok": false,
+     "why": "No existe tal requisito."
+    },
+    {
+     "t": "RLS no restringe a Administradores, Miembros ni Colaboradores",
+     "ok": true,
+     "why": "Solo limita a usuarios con permisos de visor."
+    },
+    {
+     "t": "RLS requiere que el modelo esté en modo DirectQuery",
+     "ok": false,
+     "why": "Funciona en Import y DirectQuery."
+    }
+   ],
+   "concept": "Quien puede editar el modelo no queda limitado por RLS.",
+   "pitfall": "Dar rol Miembro a consumidores de informes.",
+   "example": "Rol Norte: Ventas[Region] = \"Norte\". El usuario es Miembro del área de trabajo.",
+   "sec": 60,
+   "refs": [
+    "rls"
+   ],
+   "tags": [
+    "rls",
+    "roles"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "powerbi-040",
+   "sub": "RLS",
+   "comp": "Combinar roles",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Un visor pertenece a los dos roles. ¿Qué total de ventas ve?",
+   "code": {
+    "lang": "dax",
+    "text": "Ventas(Region, Monto): (Norte,100), (Sur,200), (Centro,400)\n\nRol A: Ventas[Region] = \"Norte\"\nRol B: Ventas[Region] = \"Sur\""
+   },
+   "answer": 300,
+   "tol": 0,
+   "why": "Los roles son aditivos: ve Norte y Sur, 100 + 200 = 300.",
+   "concept": "Pertenecer a varios roles amplía el acceso (unión).",
+   "pitfall": "Esperar la intersección y obtener cero.",
+   "sec": 40,
+   "refs": [
+    "rls"
+   ],
+   "tags": [
+    "rls",
+    "aditivo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "powerbi-041",
+   "sub": "DAX: selección",
+   "comp": "Evaluar SELECTEDVALUE",
+   "level": 2,
+   "type": "single",
+   "stem": "Un segmentador deja seleccionados Rojo y Azul. ¿Qué devuelve la medida Etiqueta en una tarjeta?",
+   "code": {
+    "lang": "dax",
+    "text": "P(Color, Monto): (Rojo,10), (Azul,20), (Verde,30)\n\nEtiqueta = SELECTEDVALUE(P[Color], \"Varios\")"
+   },
+   "options": [
+    {
+     "t": "Rojo",
+     "ok": false,
+     "why": "No toma el primer valor de la selección."
+    },
+    {
+     "t": "Rojo, Azul",
+     "ok": false,
+     "why": "No concatena los valores."
+    },
+    {
+     "t": "En blanco",
+     "ok": false,
+     "why": "Sería así si no se diera resultado alternativo."
+    },
+    {
+     "t": "Varios",
+     "ok": true,
+     "why": "Hay más de un valor distinto, así que se entrega el resultado alternativo."
+    }
+   ],
+   "concept": "SELECTEDVALUE devuelve el valor solo si el contexto deja exactamente uno.",
+   "pitfall": "Usarlo y olvidar el caso de selección múltiple.",
+   "sec": 35,
+   "refs": [
+    "selectedvalue"
+   ],
+   "tags": [
+    "selectedvalue"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-042",
+   "sub": "DAX: ranking",
+   "comp": "Calcular un ranking con empates",
+   "level": 3,
+   "type": "numeric",
+   "stem": "[Total] por vendedor es el de la tabla. ¿Qué Puesto obtiene Diego?",
+   "code": {
+    "lang": "dax",
+    "text": "Vendedor | Total\nAna      | 500\nBruno    | 300\nCarla    | 300\nDiego    | 100\n\nPuesto = RANKX(ALL(V[Vendedor]), [Total])"
+   },
+   "answer": 4,
+   "tol": 0,
+   "why": "Orden descendente y empates con Skip por defecto: Ana 1, Bruno 2, Carla 2, Diego 4.",
+   "concept": "RANKX usa orden descendente y salta posiciones tras un empate.",
+   "pitfall": "Responder 3, que corresponde a Dense.",
+   "sec": 50,
+   "refs": [
+    "rankx"
+   ],
+   "tags": [
+    "rankx"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-043",
+   "sub": "DAX: ranking",
+   "comp": "Entender el papel de la tabla en un ranking",
+   "level": 3,
+   "type": "single",
+   "stem": "En una tabla visual por vendedor, esta medida muestra 1 en todas las filas. ¿Cuál es la causa?",
+   "code": {
+    "lang": "dax",
+    "text": "Puesto = RANKX(VALUES(V[Vendedor]), [Total])\n\nV(Vendedor, Monto): (Ana,500), (Bruno,300), (Carla,200)"
+   },
+   "options": [
+    {
+     "t": "Falta indicar Dense como quinto argumento de la función",
+     "ok": false,
+     "why": "El tratamiento de empates no produce este efecto."
+    },
+    {
+     "t": "La tabla iterada solo contiene al vendedor de la fila",
+     "ok": true,
+     "why": "El contexto de filtro deja un único candidato para ordenar."
+    },
+    {
+     "t": "RANKX ordena en forma ascendente si no se indica otra cosa",
+     "ok": false,
+     "why": "El orden por defecto es descendente."
+    },
+    {
+     "t": "RANKX solo funciona dentro de columnas calculadas del modelo",
+     "ok": false,
+     "why": "También funciona en medidas."
+    }
+   ],
+   "concept": "El primer argumento define contra quiénes se compara.",
+   "pitfall": "Pasar VALUES en un visual que ya filtra la entidad.",
+   "sec": 60,
+   "refs": [
+    "rankx"
+   ],
+   "tags": [
+    "rankx",
+    "contexto"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "powerbi-044",
+   "sub": "DAX: ALL y REMOVEFILTERS",
+   "comp": "Evaluar ALLEXCEPT",
+   "level": 3,
+   "type": "numeric",
+   "stem": "El visual tiene filas por año y mes. ¿Qué devuelve M en la fila de marzo de 2026?",
+   "code": {
+    "lang": "dax",
+    "text": "Cal(Anio, Mes) relacionada con Ventas\nVentas 2026: ene 100, feb 200, mar 300   (2025 completo: 900)\n\nM = CALCULATE(SUM(Ventas[Monto]), ALLEXCEPT(Cal, Cal[Anio]))"
+   },
+   "answer": 600,
+   "tol": 0,
+   "why": "Se quitan los filtros de Cal salvo Anio: se suma todo 2026, 100 + 200 + 300 = 600.",
+   "concept": "ALLEXCEPT elimina los filtros de la tabla excepto los de las columnas indicadas.",
+   "pitfall": "Responder 1500, como si también se quitara el año.",
+   "sec": 60,
+   "refs": [
+    "allexcept"
+   ],
+   "tags": [
+    "allexcept"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-045",
+   "sub": "DAX: CALCULATE",
+   "comp": "Combinar varios filtros",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Sin filtros externos, ¿qué devuelve la medida?",
+   "code": {
+    "lang": "dax",
+    "text": "V(Region, Anio, Monto): (Norte,2025,35), (Norte,2026,40), (Sur,2026,25)\n\nM = CALCULATE(SUM(V[Monto]), V[Region] = \"Norte\", V[Anio] = 2026)"
+   },
+   "answer": 40,
+   "tol": 0,
+   "why": "Los argumentos de filtro se combinan con AND: Norte y 2026 solo cumple la fila de 40.",
+   "concept": "Varios argumentos de filtro deben cumplirse a la vez.",
+   "pitfall": "Sumar las filas que cumplen cualquiera de las dos condiciones (100).",
+   "sec": 40,
+   "refs": [
+    "calculate"
+   ],
+   "tags": [
+    "calculate",
+    "and"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-046",
+   "sub": "DAX: contextos",
+   "comp": "Reconocer la transición implícita",
+   "level": 4,
+   "type": "single",
+   "stem": "Cliente (1) a Ventas (*). Se cuentan clientes cuyo total supera 100. ¿Por qué funciona usar la medida [Total] dentro de FILTER sin escribir CALCULATE?",
+   "code": {
+    "lang": "dax",
+    "text": "Total = SUM(Ventas[Monto])\nGrandes = COUNTROWS(FILTER(Cliente, [Total] > 100))\n\nCliente: Ana, Luis. Ventas: (Ana,150), (Luis,50)"
+   },
+   "options": [
+    {
+     "t": "SUM detecta el iterador y se limita sola a la fila que se está recorriendo",
+     "ok": false,
+     "why": "SUM solo atiende al contexto de filtro."
+    },
+    {
+     "t": "Referenciar una medida en contexto de fila ya aplica CALCULATE",
+     "ok": true,
+     "why": "Cada cliente iterado se convierte en filtro y [Total] se evalúa para él."
+    },
+    {
+     "t": "La relación activa filtra Ventas aunque no exista transición de contexto",
+     "ok": false,
+     "why": "Sin transición, la relación no recibe un filtro."
+    },
+    {
+     "t": "FILTER convierte por sí solo cada fila recorrida en un contexto de filtro",
+     "ok": false,
+     "why": "Los iteradores crean contexto de fila, no de filtro."
+    }
+   ],
+   "concept": "Toda referencia a una medida lleva un CALCULATE implícito.",
+   "pitfall": "Reemplazar la medida por SUM(Ventas[Monto]) y obtener el total general en cada cliente.",
+   "sec": 60,
+   "refs": [
+    "calculate"
+   ],
+   "tags": [
+    "context-transition"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-047",
+   "sub": "DAX: BLANK",
+   "comp": "Distinguir blanco de cero",
+   "level": 2,
+   "type": "single",
+   "stem": "El visual filtra la región Centro. ¿Qué devuelve COUNTROWS(Ventas)?",
+   "code": {
+    "lang": "dax",
+    "text": "Ventas(Region): Norte, Norte, Sur\nFiltro del visual: Region = \"Centro\""
+   },
+   "options": [
+    {
+     "t": "BLANK, no un cero",
+     "ok": true,
+     "why": "La función devuelve blanco cuando la tabla no tiene filas."
+    },
+    {
+     "t": "3, el total sin filtrar la tabla",
+     "ok": false,
+     "why": "El contexto de filtro se respeta."
+    },
+    {
+     "t": "0, porque contar da un número",
+     "ok": false,
+     "why": "Devuelve blanco, no cero."
+    },
+    {
+     "t": "Un error por tabla sin filas",
+     "ok": false,
+     "why": "No produce error."
+    }
+   ],
+   "concept": "COUNTROWS de una tabla vacía es BLANK.",
+   "pitfall": "Escribir condiciones que asumen un cero.",
+   "sec": 35,
+   "refs": [
+    "countrows"
+   ],
+   "tags": [
+    "blank",
+    "countrows"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-048",
+   "sub": "DAX: tiempo",
+   "comp": "Respetar restricciones de USERELATIONSHIP",
+   "level": 4,
+   "type": "single",
+   "stem": "Una medida con USERELATIONSHIP funciona en Desktop sin roles, pero falla con RLS definida sobre la dimensión involucrada. ¿Qué explica el error?",
+   "options": [
+    {
+     "t": "RLS solo permite medidas que no usen CALCULATE",
+     "ok": false,
+     "why": "CALCULATE está permitido en medidas."
+    },
+    {
+     "t": "RLS convierte las relaciones inactivas en activas",
+     "ok": false,
+     "why": "RLS no cambia el estado de las relaciones."
+    },
+    {
+     "t": "La función no se admite con RLS en esa tabla",
+     "ok": true,
+     "why": "La documentación advierte que devuelve error en ese caso."
+    },
+    {
+     "t": "USERELATIONSHIP exige que la relación esté activa",
+     "ok": false,
+     "why": "Sirve justamente para usar relaciones inactivas."
+    }
+   ],
+   "concept": "USERELATIONSHIP tiene limitaciones cuando hay seguridad de fila.",
+   "pitfall": "Diseñar roles y fechas alternativas sin probarlos juntos.",
+   "example": "CALCULATE(SUM(V[Monto]), USERELATIONSHIP(V[ClienteDestino], Cliente[Id])) con un rol sobre Cliente.",
+   "sec": 60,
+   "refs": [
+    "userel",
+    "rls"
+   ],
+   "tags": [
+    "userelationship",
+    "rls"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-049",
+   "sub": "Power Query / M",
+   "comp": "Prever el resultado de Table.Group",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Cuántas filas tiene Agrupado?",
+   "code": {
+    "lang": "powerquery",
+    "text": "Origen(Cliente, Monto): (A,20), (B,10), (B,20), (A,10), (C,5)\n\nAgrupado = Table.Group(Origen, \"Cliente\", {\"Total\", each List.Sum([Monto])})"
+   },
+   "answer": 3,
+   "tol": 0,
+   "why": "Hay una fila por cliente distinto: A, B y C.",
+   "concept": "Table.Group agrupa por la clave y agrega columnas.",
+   "pitfall": "Creer que conserva las cinco filas.",
+   "sec": 30,
+   "refs": [
+    "tablegroup"
+   ],
+   "tags": [
+    "m",
+    "group"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-050",
+   "sub": "Power Query / M",
+   "comp": "No asumir orden tras agrupar",
+   "level": 3,
+   "type": "tf",
+   "stem": "Table.Group garantiza que las filas resultantes conservan el orden en que aparecen las claves.",
+   "code": {
+    "lang": "powerquery",
+    "text": "Origen(Cliente, Monto): (A,20), (B,10), (B,20), (A,10), (C,5)\n\nAgrupado = Table.Group(Origen, \"Cliente\", {\"Total\", each List.Sum([Monto])})"
+   },
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "La documentación indica que no se garantiza el orden de las filas devueltas."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Si el orden importa, hay que ordenar explícitamente después de agrupar."
+    }
+   ],
+   "concept": "El orden debe declararse, no suponerse.",
+   "pitfall": "Tomar 'la primera fila' de un resultado sin ordenar.",
+   "sec": 30,
+   "refs": [
+    "tablegroup"
+   ],
+   "tags": [
+    "m",
+    "orden"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-051",
+   "sub": "Power Query / M",
+   "comp": "Elegir el tipo de combinación",
+   "level": 2,
+   "type": "single",
+   "stem": "Quieres listar las ventas cuyo código de producto no existe en el maestro. Con Ventas a la izquierda, ¿qué combinación usas?",
+   "options": [
+    {
+     "t": "Anti izquierda (left anti)",
+     "ok": true,
+     "why": "Devuelve solo filas de la izquierda sin coincidencia."
+    },
+    {
+     "t": "Externa derecha (right outer)",
+     "ok": false,
+     "why": "Conserva todo el maestro, no aísla las ventas huérfanas."
+    },
+    {
+     "t": "Interna (inner)",
+     "ok": false,
+     "why": "Devuelve justamente las que sí coinciden."
+    },
+    {
+     "t": "Anti derecha (right anti)",
+     "ok": false,
+     "why": "Entrega productos del maestro sin ventas."
+    }
+   ],
+   "concept": "La combinación anti sirve para detectar registros sin correspondencia.",
+   "pitfall": "Usar una externa izquierda y olvidar filtrar los nulos.",
+   "sec": 35,
+   "refs": [
+    "merge"
+   ],
+   "tags": [
+    "merge",
+    "anti"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-052",
+   "sub": "Power Query / M",
+   "comp": "Emparejar columnas de una combinación",
+   "level": 3,
+   "type": "single",
+   "stem": "Se combina por país y región. En la izquierda se marcó País y luego Región; en la derecha, Región y luego País, y el cruce falla. ¿Qué corregir?",
+   "options": [
+    {
+     "t": "Renombrar columnas para igualar encabezados",
+     "ok": false,
+     "why": "Los nombres no necesitan coincidir."
+    },
+    {
+     "t": "Cambiar a una combinación externa completa",
+     "ok": false,
+     "why": "No arregla un emparejamiento cruzado."
+    },
+    {
+     "t": "Marcar las columnas en igual orden en ambas",
+     "ok": true,
+     "why": "La primera de un lado se compara con la primera del otro."
+    },
+    {
+     "t": "Ordenar alfabéticamente las filas de ambas tablas",
+     "ok": false,
+     "why": "El orden de las filas no define el emparejamiento."
+    }
+   ],
+   "concept": "En una unión de varias columnas manda el orden de selección.",
+   "pitfall": "Confiar en que Power Query empareja por nombre.",
+   "sec": 60,
+   "refs": [
+    "merge"
+   ],
+   "tags": [
+    "merge",
+    "multicolumna"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-053",
+   "sub": "Power Query / M",
+   "comp": "Evaluar la coincidencia aproximada",
+   "level": 3,
+   "type": "single",
+   "stem": "Dos sistemas escriben comunas con pequeñas diferencias y no hay código común. ¿Qué ofrece Power Query para cruzarlos?",
+   "options": [
+    {
+     "t": "Anexar ambas tablas y quitar duplicados exactos",
+     "ok": false,
+     "why": "Las grafías distintas no son duplicados exactos."
+    },
+    {
+     "t": "Coincidencia aproximada de números, con tolerancia",
+     "ok": false,
+     "why": "Solo se admite en columnas de texto."
+    },
+    {
+     "t": "Relación muchos a muchos que tolera errores",
+     "ok": false,
+     "why": "Las relaciones exigen valores iguales."
+    },
+    {
+     "t": "Coincidencia aproximada de texto, con revisión",
+     "ok": true,
+     "why": "Opera sobre columnas de texto y puede equivocarse."
+    }
+   ],
+   "concept": "El fuzzy matching compara similitud entre textos.",
+   "pitfall": "Aceptar las coincidencias sin revisión.",
+   "sec": 60,
+   "refs": [
+    "merge"
+   ],
+   "tags": [
+    "fuzzy"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-054",
+   "sub": "Almacenamiento",
+   "comp": "Filtrar para actualización incremental",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué condición particiona correctamente una columna Fecha, sin duplicar ni perder filas en los bordes?",
+   "options": [
+    {
+     "t": "[Fecha] > RangeStart and [Fecha] < RangeEnd",
+     "ok": false,
+     "why": "Una fila exactamente en el borde no entraría en ninguna."
+    },
+    {
+     "t": "[Fecha] = RangeStart or [Fecha] = RangeEnd",
+     "ok": false,
+     "why": "Solo carga los dos instantes extremos."
+    },
+    {
+     "t": "[Fecha] >= RangeStart and [Fecha] < RangeEnd",
+     "ok": true,
+     "why": "Incluye un extremo y excluye el otro."
+    },
+    {
+     "t": "[Fecha] >= RangeStart and [Fecha] <= RangeEnd",
+     "ok": false,
+     "why": "Una fila en el borde quedaría en dos particiones."
+    }
+   ],
+   "concept": "Cada fila debe caer en una sola partición.",
+   "pitfall": "Usar igualdad en ambos extremos.",
+   "sec": 40,
+   "refs": [
+    "incremental"
+   ],
+   "tags": [
+    "incremental",
+    "filtro"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-055",
+   "sub": "Almacenamiento",
+   "comp": "Conocer efectos de publicar con actualización incremental",
+   "level": 4,
+   "type": "multi",
+   "stem": "Un modelo con actualización incremental ya fue publicado y actualizado. ¿Cuáles afirmaciones son correctas?",
+   "options": [
+    {
+     "t": "Cada actualización vuelve a cargar todo el período histórico",
+     "ok": false,
+     "why": "Solo se refresca el período incremental."
+    },
+    {
+     "t": "No se puede descargar de vuelta como archivo pbix",
+     "ok": true,
+     "why": "El servicio no permite descargarlo."
+    },
+    {
+     "t": "La partición en tiempo real está disponible con licencia Pro",
+     "ok": false,
+     "why": "Requiere capacidad Premium, PPU o Embedded."
+    },
+    {
+     "t": "Republicar desde Desktop elimina particiones y datos cargados",
+     "ok": true,
+     "why": "La republicación reemplaza el modelo."
+    }
+   ],
+   "concept": "La política crea particiones administradas por el servicio.",
+   "pitfall": "Tratar el pbix local como copia completa del modelo.",
+   "sec": 60,
+   "refs": [
+    "incremental"
+   ],
+   "tags": [
+    "incremental",
+    "publicacion"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-056",
+   "sub": "Almacenamiento",
+   "comp": "Configurar los períodos",
+   "level": 3,
+   "type": "single",
+   "stem": "Se necesita conservar cinco años de ventas y reprocesar cada noche solo los últimos tres días, que aún reciben ajustes. ¿Cómo se define la política?",
+   "options": [
+    {
+     "t": "Fijar RangeStart en 5 años y RangeEnd en 3 días",
+     "ok": false,
+     "why": "El servicio sobrescribe los parámetros."
+    },
+    {
+     "t": "Archivar 3 días y refrescar 5 años",
+     "ok": false,
+     "why": "Invierte almacenamiento y refresco."
+    },
+    {
+     "t": "Archivar 5 años y refrescar 3 días",
+     "ok": true,
+     "why": "Un período define lo almacenado y el otro lo que se refresca."
+    },
+    {
+     "t": "Anexar 5 consultas anuales y refrescar todo",
+     "ok": false,
+     "why": "Reprocesa todo y no usa la política."
+    }
+   ],
+   "concept": "La ventana es móvil: avanza en cada actualización.",
+   "pitfall": "Fijar a mano los valores de los parámetros.",
+   "sec": 60,
+   "refs": [
+    "incremental"
+   ],
+   "tags": [
+    "incremental",
+    "politica"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-057",
+   "sub": "Almacenamiento",
+   "comp": "Anticipar límites de DirectQuery",
+   "level": 3,
+   "type": "single",
+   "stem": "Un visual sobre DirectQuery falla porque una consulta intermedia devuelve 3 millones de filas. ¿Cuál es la respuesta más adecuada?",
+   "options": [
+    {
+     "t": "Agregar visuales a la página para repartir filas",
+     "ok": false,
+     "why": "Cada visual sigue lanzando sus propias consultas."
+    },
+    {
+     "t": "Programar una actualización diaria del modelo",
+     "ok": false,
+     "why": "DirectQuery no almacena los datos que se consultan."
+    },
+    {
+     "t": "Instalar un gateway personal en otro equipo",
+     "ok": false,
+     "why": "El límite no depende del gateway."
+    },
+    {
+     "t": "Filtrar o agregar para reducir el resultado",
+     "ok": true,
+     "why": "Existe un límite por defecto de un millón de filas intermedias."
+    }
+   ],
+   "concept": "DirectQuery limita el tamaño de resultados intermedios.",
+   "pitfall": "Diseñar visuales de detalle masivo sobre DirectQuery.",
+   "sec": 60,
+   "refs": [
+    "dq"
+   ],
+   "tags": [
+    "directquery",
+    "limite"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-058",
+   "sub": "Almacenamiento",
+   "comp": "Conocer las fechas automáticas en DirectQuery",
+   "level": 2,
+   "type": "tf",
+   "stem": "En DirectQuery no se dispone de la jerarquía automática de fechas, por lo que conviene usar una tabla de fechas explícita.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": true,
+     "why": "La documentación lo señala entre las limitaciones de modelado."
+    },
+    {
+     "t": "Falso",
+     "ok": false,
+     "why": "La jerarquía automática no está disponible en ese modo."
+    }
+   ],
+   "concept": "Una dimensión de calendario propia funciona en cualquier modo.",
+   "pitfall": "Suponer las mismas funciones que en Import.",
+   "sec": 30,
+   "refs": [
+    "dq"
+   ],
+   "tags": [
+    "directquery",
+    "fechas"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-059",
+   "sub": "RLS",
+   "comp": "Ubicar la seguridad en conexiones en vivo",
+   "level": 3,
+   "type": "single",
+   "stem": "Un informe usa conexión en vivo a un modelo de Analysis Services. ¿Dónde se definen las reglas de fila?",
+   "options": [
+    {
+     "t": "En los filtros ocultos de cada página",
+     "ok": false,
+     "why": "Un filtro de página no es una medida de seguridad."
+    },
+    {
+     "t": "En Administrar roles de Power BI Desktop",
+     "ok": false,
+     "why": "Con conexión en vivo no se pueden definir allí."
+    },
+    {
+     "t": "En la configuración de usuarios del gateway",
+     "ok": false,
+     "why": "El gateway no define reglas de fila."
+    },
+    {
+     "t": "En el modelo de Analysis Services",
+     "ok": true,
+     "why": "La seguridad la aplica el modelo de origen."
+    }
+   ],
+   "concept": "Quien es dueño del modelo aplica la seguridad.",
+   "pitfall": "Usar filtros visuales como control de acceso.",
+   "sec": 40,
+   "refs": [
+    "rls",
+    "dq"
+   ],
+   "tags": [
+    "rls",
+    "live"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-060",
+   "sub": "RLS",
+   "comp": "Delimitar lo que protege RLS",
+   "level": 3,
+   "type": "multi",
+   "stem": "¿Qué afirmaciones sobre RLS son correctas?",
+   "options": [
+    {
+     "t": "Admite agregar grupos de Microsoft 365 como miembros de un rol",
+     "ok": false,
+     "why": "Esos grupos no son compatibles."
+    },
+    {
+     "t": "Permite mostrar totales globales y ocultar solo el detalle",
+     "ok": false,
+     "why": "Las filas excluidas tampoco participan en los resúmenes."
+    },
+    {
+     "t": "Sigue aplicando a visores que además tienen permiso Build",
+     "ok": true,
+     "why": "El permiso Build no anula la regla."
+    },
+    {
+     "t": "Un visor ve todas las columnas de las filas que tiene permitidas",
+     "ok": true,
+     "why": "Para ocultar columnas existe la seguridad a nivel de objeto."
+    }
+   ],
+   "concept": "RLS restringe filas, no columnas.",
+   "pitfall": "Prometer ocultar una columna de sueldos con RLS.",
+   "sec": 60,
+   "refs": [
+    "rls"
+   ],
+   "tags": [
+    "rls",
+    "alcance"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-061",
+   "sub": "Modelo estrella",
+   "comp": "Conservar historia con SCD tipo 2",
+   "level": 3,
+   "type": "single",
+   "stem": "Un vendedor cambia de zona y las ventas antiguas deben seguir en la zona anterior. ¿Qué diseño lo permite?",
+   "options": [
+    {
+     "t": "Una versión por período con clave sustituta",
+     "ok": true,
+     "why": "Cada hecho apunta a la versión vigente en su fecha."
+    },
+    {
+     "t": "Sobrescribir la zona en la fila única del vendedor",
+     "ok": false,
+     "why": "Es tipo 1: reasigna también la historia."
+    },
+    {
+     "t": "Repetir filas usando el RUT como única clave",
+     "ok": false,
+     "why": "El lado uno de la relación requiere claves únicas."
+    },
+    {
+     "t": "Calcular la zona actual con una medida del modelo",
+     "ok": false,
+     "why": "Una medida no conserva versiones."
+    }
+   ],
+   "concept": "Tipo 2 agrega versiones con vigencia; tipo 1 sobrescribe.",
+   "pitfall": "Esperar que Power Query detecte cambios históricos por sí solo.",
+   "example": "Vendedor(Clave, RUT, Zona, Desde, Hasta): (1, 9-9, Norte, 2024, 2025), (2, 9-9, Sur, 2026, vacío).",
+   "sec": 60,
+   "refs": [
+    "star"
+   ],
+   "tags": [
+    "scd"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-062",
+   "sub": "Modelo estrella",
+   "comp": "Reconocer patrones dimensionales",
+   "level": 3,
+   "type": "match",
+   "stem": "Asocia cada patrón con su descripción.",
+   "pairs": [
+    [
+     "Dimensión de rol múltiple",
+     "La misma entidad filtra los hechos por fecha de pedido o de despacho"
+    ],
+    [
+     "Dimensión degenerada",
+     "Un número de boleta que se mantiene en la tabla de hechos"
+    ],
+    [
+     "Dimensión basura (junk)",
+     "Reúne varios indicadores de pocos valores en una sola tabla"
+    ],
+    [
+     "Tabla de hechos sin medidas",
+     "Registra combinaciones de claves, como asistencias o asignaciones"
+    ]
+   ],
+   "why": "Son patrones descritos en la guía de esquema estrella.",
+   "concept": "Cada patrón resuelve un problema de modelado distinto.",
+   "pitfall": "Crear una tabla por cada indicador de dos valores.",
+   "sec": 60,
+   "refs": [
+    "star"
+   ],
+   "tags": [
+    "patrones"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-063",
+   "sub": "Relaciones",
+   "comp": "Relacionar dimensiones muchos a muchos",
+   "level": 4,
+   "type": "single",
+   "stem": "Cada ejecutivo atiende varias zonas y cada zona tiene varios ejecutivos. ¿Qué diseño recomienda la guía?",
+   "options": [
+    {
+     "t": "Columnas Zona1, Zona2 y Zona3 en Ejecutivo",
+     "ok": false,
+     "why": "Limita la cantidad y complica el filtrado."
+    },
+    {
+     "t": "Duplicar las ventas por cada ejecutivo",
+     "ok": false,
+     "why": "Infla los totales."
+    },
+    {
+     "t": "Una tabla puente ejecutivo-zona",
+     "ok": true,
+     "why": "Es una tabla de hechos sin medidas que relaciona ambas dimensiones."
+    },
+    {
+     "t": "Un texto con las zonas concatenadas",
+     "ok": false,
+     "why": "No permite relacionar ni filtrar bien."
+    }
+   ],
+   "concept": "El puente expresa asignaciones múltiples.",
+   "pitfall": "Duplicar hechos para forzar la relación.",
+   "example": "Puente(Ejecutivo, Zona): (Ana, Norte), (Ana, Sur), (Luis, Sur).",
+   "sec": 60,
+   "refs": [
+    "star",
+    "rel"
+   ],
+   "tags": [
+    "puente"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-064",
+   "sub": "Relaciones",
+   "comp": "Corregir claves de fecha con hora",
+   "level": 3,
+   "type": "single",
+   "stem": "Ventas[FechaHora] tiene horas y Calendario[Fecha] no, y la relación no encuentra coincidencias. ¿Qué corregir?",
+   "options": [
+    {
+     "t": "Usar muchos a muchos bidireccional",
+     "ok": false,
+     "why": "Los valores seguirían sin coincidir."
+    },
+    {
+     "t": "Ordenar Ventas por FechaHora",
+     "ok": false,
+     "why": "El orden no cambia los valores."
+    },
+    {
+     "t": "Aplicar formato de fecha corta",
+     "ok": false,
+     "why": "El valor interno mantiene la hora."
+    },
+    {
+     "t": "Quitar la hora en Power Query",
+     "ok": true,
+     "why": "Cambiar solo el formato no elimina la parte horaria almacenada."
+    }
+   ],
+   "concept": "Las columnas relacionadas deben tener los mismos valores y tipo.",
+   "pitfall": "Confundir formato visual con tipo de dato.",
+   "example": "Ventas: 2026-03-01 14:35. Calendario: 2026-03-01 00:00.",
+   "sec": 60,
+   "refs": [
+    "rel"
+   ],
+   "tags": [
+    "fecha",
+    "hora"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "powerbi-065",
+   "sub": "Gateway",
+   "comp": "Reconocer el gateway personal",
+   "level": 2,
+   "type": "single",
+   "stem": "Un analista quiere programar la actualización de su propio modelo Import desde un archivo local, sin compartir la conexión. ¿Qué opción es suficiente?",
+   "options": [
+    {
+     "t": "DirectQuery sobre el archivo",
+     "ok": false,
+     "why": "No es la vía para un archivo local plano."
+    },
+    {
+     "t": "Gateway en modo personal",
+     "ok": true,
+     "why": "Sirve a un solo usuario para actualizar sus modelos importados."
+    },
+    {
+     "t": "Gateway de red virtual",
+     "ok": false,
+     "why": "Está pensado para orígenes protegidos en una red virtual."
+    },
+    {
+     "t": "Conexión en vivo al archivo",
+     "ok": false,
+     "why": "Un archivo local no admite conexión en vivo."
+    }
+   ],
+   "concept": "El modo personal es individual y no se comparte.",
+   "pitfall": "Dejar un proceso institucional en el equipo de una persona.",
+   "sec": 35,
+   "refs": [
+    "gateway"
+   ],
+   "tags": [
+    "gateway",
+    "personal"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  }
+ ],
+ "mixed": [
+  "powerbi-001",
+  "powerbi-002",
+  "powerbi-003",
+  "powerbi-004",
+  "powerbi-005",
+  "powerbi-006",
+  "powerbi-007",
+  "powerbi-008",
+  "powerbi-009",
+  "powerbi-010",
+  "powerbi-011",
+  "powerbi-012",
+  "powerbi-013",
+  "powerbi-014",
+  "powerbi-015",
+  "powerbi-016",
+  "powerbi-017",
+  "powerbi-018",
+  "powerbi-019",
+  "powerbi-020",
+  "powerbi-021",
+  "powerbi-022",
+  "powerbi-023",
+  "powerbi-024",
+  "powerbi-025",
+  "powerbi-026",
+  "powerbi-027",
+  "powerbi-028",
+  "powerbi-029",
+  "powerbi-030",
+  "powerbi-031",
+  "powerbi-032",
+  "powerbi-033",
+  "powerbi-034",
+  "powerbi-035",
+  "powerbi-036",
+  "powerbi-037",
+  "powerbi-038",
+  "powerbi-039",
+  "powerbi-040",
+  "powerbi-041",
+  "powerbi-042",
+  "powerbi-043",
+  "powerbi-044",
+  "powerbi-045",
+  "powerbi-046",
+  "powerbi-047",
+  "powerbi-048",
+  "powerbi-049",
+  "powerbi-050",
+  "powerbi-051",
+  "powerbi-052",
+  "powerbi-053",
+  "powerbi-054",
+  "powerbi-055",
+  "powerbi-056",
+  "powerbi-057",
+  "powerbi-058",
+  "powerbi-059",
+  "powerbi-060",
+  "powerbi-061",
+  "powerbi-062",
+  "powerbi-063",
+  "powerbi-064",
+  "powerbi-065"
+ ]
+}

@@ -1,0 +1,2154 @@
+{
+ "schemaVersion": 1,
+ "area": "wordpress",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "child",
+   "title": "Theme Handbook: Child themes",
+   "url": "https://developer.wordpress.org/themes/advanced-topics/child-themes/"
+  },
+  {
+   "id": "hierarchy",
+   "title": "Theme Handbook: Template hierarchy",
+   "url": "https://developer.wordpress.org/themes/basics/template-hierarchy/"
+  },
+  {
+   "id": "enqueue",
+   "title": "Referencia: wp_enqueue_script()",
+   "url": "https://developer.wordpress.org/reference/functions/wp_enqueue_script/"
+  },
+  {
+   "id": "hooks",
+   "title": "Plugin Handbook: Hooks",
+   "url": "https://developer.wordpress.org/plugins/hooks/"
+  },
+  {
+   "id": "addfilter",
+   "title": "Referencia: add_filter()",
+   "url": "https://developer.wordpress.org/reference/functions/add_filter/"
+  },
+  {
+   "id": "rest",
+   "title": "REST API Handbook",
+   "url": "https://developer.wordpress.org/rest-api/"
+  },
+  {
+   "id": "routes",
+   "title": "REST API: Adding custom endpoints",
+   "url": "https://developer.wordpress.org/rest-api/extending-the-rest-api/adding-custom-endpoints/"
+  },
+  {
+   "id": "auth",
+   "title": "REST API: Authentication",
+   "url": "https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/"
+  },
+  {
+   "id": "cpt",
+   "title": "Referencia: register_post_type()",
+   "url": "https://developer.wordpress.org/reference/functions/register_post_type/"
+  },
+  {
+   "id": "tax",
+   "title": "Referencia: register_taxonomy()",
+   "url": "https://developer.wordpress.org/reference/functions/register_taxonomy/"
+  },
+  {
+   "id": "roles",
+   "title": "Plugin Handbook: Roles and capabilities",
+   "url": "https://developer.wordpress.org/plugins/users/roles-and-capabilities/"
+  },
+  {
+   "id": "query",
+   "title": "Referencia: WP_Query",
+   "url": "https://developer.wordpress.org/reference/classes/wp_query/"
+  },
+  {
+   "id": "pregets",
+   "title": "Referencia: hook pre_get_posts",
+   "url": "https://developer.wordpress.org/reference/hooks/pre_get_posts/"
+  },
+  {
+   "id": "prepare",
+   "title": "Referencia: wpdb::prepare()",
+   "url": "https://developer.wordpress.org/reference/classes/wpdb/prepare/"
+  },
+  {
+   "id": "escape",
+   "title": "Common APIs: Escaping data",
+   "url": "https://developer.wordpress.org/apis/security/escaping/"
+  },
+  {
+   "id": "nonce",
+   "title": "Common APIs: Nonces",
+   "url": "https://developer.wordpress.org/apis/security/nonces/"
+  },
+  {
+   "id": "transient",
+   "title": "Common APIs: Transients",
+   "url": "https://developer.wordpress.org/apis/transients/"
+  },
+  {
+   "id": "migrate",
+   "title": "Advanced Administration: Migrating WordPress",
+   "url": "https://developer.wordpress.org/advanced-administration/upgrade/migrating/"
+  },
+  {
+   "id": "replace",
+   "title": "WP-CLI: wp search-replace",
+   "url": "https://developer.wordpress.org/cli/commands/search-replace/"
+  },
+  {
+   "id": "backup",
+   "title": "Advanced Administration: Backups",
+   "url": "https://developer.wordpress.org/advanced-administration/security/backup/"
+  },
+  {
+   "id": "flush",
+   "title": "Referencia: flush_rewrite_rules()",
+   "url": "https://developer.wordpress.org/reference/functions/flush_rewrite_rules/"
+  },
+  {
+   "id": "tpart",
+   "title": "Referencia: get_template_part()",
+   "url": "https://developer.wordpress.org/reference/functions/get_template_part/"
+  },
+  {
+   "id": "childdir",
+   "title": "Referencia: get_stylesheet_directory_uri()",
+   "url": "https://developer.wordpress.org/reference/functions/get_stylesheet_directory_uri/"
+  },
+  {
+   "id": "wphead",
+   "title": "Referencia: wp_head()",
+   "url": "https://developer.wordpress.org/reference/functions/wp_head/"
+  },
+  {
+   "id": "shortcode",
+   "title": "Referencia: add_shortcode()",
+   "url": "https://developer.wordpress.org/reference/functions/add_shortcode/"
+  },
+  {
+   "id": "activation",
+   "title": "Referencia: register_activation_hook()",
+   "url": "https://developer.wordpress.org/reference/functions/register_activation_hook/"
+  },
+  {
+   "id": "removeaction",
+   "title": "Referencia: remove_action()",
+   "url": "https://developer.wordpress.org/reference/functions/remove_action/"
+  },
+  {
+   "id": "meta",
+   "title": "Referencia: update_post_meta()",
+   "url": "https://developer.wordpress.org/reference/functions/update_post_meta/"
+  },
+  {
+   "id": "regmeta",
+   "title": "Referencia: register_post_meta()",
+   "url": "https://developer.wordpress.org/reference/functions/register_post_meta/"
+  },
+  {
+   "id": "options",
+   "title": "Referencia: get_option()",
+   "url": "https://developer.wordpress.org/reference/functions/get_option/"
+  },
+  {
+   "id": "cron",
+   "title": "Referencia: wp_schedule_event()",
+   "url": "https://developer.wordpress.org/reference/functions/wp_schedule_event/"
+  },
+  {
+   "id": "remote",
+   "title": "Referencia: wp_remote_get()",
+   "url": "https://developer.wordpress.org/reference/functions/wp_remote_get/"
+  },
+  {
+   "id": "upload",
+   "title": "Referencia: wp_handle_upload()",
+   "url": "https://developer.wordpress.org/reference/functions/wp_handle_upload/"
+  },
+  {
+   "id": "i18n",
+   "title": "Referencia: esc_html__()",
+   "url": "https://developer.wordpress.org/reference/functions/esc_html__/"
+  },
+  {
+   "id": "paged",
+   "title": "Referencia: get_query_var()",
+   "url": "https://developer.wordpress.org/reference/functions/get_query_var/"
+  },
+  {
+   "id": "sanitize",
+   "title": "Referencia: sanitize_text_field()",
+   "url": "https://developer.wordpress.org/reference/functions/sanitize_text_field/"
+  },
+  {
+   "id": "blocks",
+   "title": "Block Editor Handbook: block.json",
+   "url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/"
+  },
+  {
+   "id": "themejson",
+   "title": "Theme Handbook: Global settings and styles",
+   "url": "https://developer.wordpress.org/themes/global-settings-and-styles/"
+  },
+  {
+   "id": "debug",
+   "title": "Advanced Administration: Debugging",
+   "url": "https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/"
+  },
+  {
+   "id": "harden",
+   "title": "Advanced Administration: Hardening",
+   "url": "https://developer.wordpress.org/advanced-administration/security/hardening/"
+  },
+  {
+   "id": "uninstall",
+   "title": "Plugin Handbook: Uninstall methods",
+   "url": "https://developer.wordpress.org/plugins/plugin-basics/uninstall-methods/"
+  },
+  {
+   "id": "multisite",
+   "title": "Advanced Administration: Multisite",
+   "url": "https://developer.wordpress.org/advanced-administration/multisite/"
+  },
+  {
+   "id": "ajax",
+   "title": "Plugin Handbook: AJAX",
+   "url": "https://developer.wordpress.org/plugins/javascript/ajax/"
+  },
+  {
+   "id": "pagination",
+   "title": "REST API: Pagination",
+   "url": "https://developer.wordpress.org/rest-api/using-the-rest-api/pagination/"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Hook",
+   "def": "Punto de extensión de WordPress; puede ser acción (action) o filtro (filter)."
+  },
+  {
+   "term": "CPT",
+   "def": "Custom Post Type: tipo de contenido propio, además de entradas y páginas."
+  },
+  {
+   "term": "Nonce",
+   "def": "Token que ayuda a verificar que una petición proviene de una acción legítima y protege contra CSRF."
+  },
+  {
+   "term": "Transient",
+   "def": "Dato temporal en caché con tiempo de expiración."
+  }
+ ],
+ "questions": [
+  {
+   "id": "wordpress-001",
+   "sub": "Temas",
+   "comp": "Personalizar sin perder cambios al actualizar",
+   "level": 1,
+   "type": "single",
+   "stem": "Se deben modificar plantillas de un tema comercial que recibe actualizaciones. ¿Cuál es la práctica correcta?",
+   "options": [
+    {
+     "t": "Crear un tema hijo y sobrescribir allí lo necesario",
+     "ok": true,
+     "why": "Los cambios viven fuera de la carpeta que la actualización reemplaza."
+    },
+    {
+     "t": "Desactivar las actualizaciones del tema de forma permanente",
+     "ok": false,
+     "why": "Deja el sitio sin correcciones de seguridad."
+    },
+    {
+     "t": "Editar directamente los archivos del tema padre",
+     "ok": false,
+     "why": "La siguiente actualización sobrescribe los cambios."
+    },
+    {
+     "t": "Modificar plantillas dentro de wp-includes",
+     "ok": false,
+     "why": "Es parte del núcleo y también se reemplaza al actualizar."
+    }
+   ],
+   "concept": "Un tema hijo hereda del padre y sobrescribe archivos o añade funciones.",
+   "pitfall": "Editar el tema padre \"por un cambio pequeño\".",
+   "sec": 40,
+   "refs": [
+    "child"
+   ],
+   "tags": [
+    "temas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-002",
+   "sub": "Temas",
+   "comp": "Declarar un tema hijo clásico",
+   "level": 2,
+   "type": "single",
+   "stem": "En el style.css de un tema hijo, ¿qué cabecera indica cuál es su tema padre?",
+   "options": [
+    {
+     "t": "Parent: con el nombre visible del padre",
+     "ok": false,
+     "why": "No es una cabecera reconocida."
+    },
+    {
+     "t": "Theme Name: con el nombre de la carpeta del padre",
+     "ok": false,
+     "why": "Theme Name es el nombre del propio tema hijo."
+    },
+    {
+     "t": "Template: con el nombre de la carpeta del padre",
+     "ok": true,
+     "why": "Template apunta al directorio del tema padre."
+    },
+    {
+     "t": "Text Domain: con el nombre de la carpeta del padre",
+     "ok": false,
+     "why": "Se usa para traducciones."
+    }
+   ],
+   "concept": "El tema hijo requiere style.css con Theme Name y Template.",
+   "pitfall": "Escribir el nombre comercial en Template en lugar del de la carpeta.",
+   "sec": 50,
+   "refs": [
+    "child"
+   ],
+   "tags": [
+    "temas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-003",
+   "sub": "Temas",
+   "comp": "Aplicar la jerarquía de plantillas",
+   "level": 2,
+   "type": "single",
+   "stem": "Un tema clásico registra el CPT \"convocatoria\". ¿Qué archivo usará primero para mostrar una convocatoria individual, si todos existen y no hay plantilla personalizada asignada?",
+   "options": [
+    {
+     "t": "single-convocatoria.php",
+     "ok": true,
+     "why": "Es la más específica de las listadas para ese tipo de contenido."
+    },
+    {
+     "t": "archive-convocatoria.php",
+     "ok": false,
+     "why": "Corresponde al listado del tipo, no a un elemento."
+    },
+    {
+     "t": "page-convocatoria.php",
+     "ok": false,
+     "why": "Se aplica a páginas con ese slug, no a un CPT."
+    },
+    {
+     "t": "single.php",
+     "ok": false,
+     "why": "Es el respaldo cuando no hay una plantilla específica del tipo."
+    }
+   ],
+   "concept": "WordPress busca desde la plantilla más específica a la más general, terminando en index.php.",
+   "pitfall": "Confundir plantillas single y archive.",
+   "sec": 50,
+   "refs": [
+    "hierarchy"
+   ],
+   "tags": [
+    "temas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-004",
+   "sub": "Temas",
+   "comp": "Cargar scripts y estilos correctamente",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál es la forma recomendada de cargar un JavaScript propio en el sitio público?",
+   "options": [
+    {
+     "t": "wp_enqueue_script() dentro del hook admin_enqueue_scripts",
+     "ok": false,
+     "why": "Ese hook carga recursos en el panel de administración."
+    },
+    {
+     "t": "Una etiqueta script escrita a mano en header.php",
+     "ok": false,
+     "why": "No gestiona dependencias y puede duplicarse."
+    },
+    {
+     "t": "Un include del archivo .js desde functions.php",
+     "ok": false,
+     "why": "include es para el intérprete PHP y no registra un recurso del navegador."
+    },
+    {
+     "t": "wp_enqueue_script() dentro del hook wp_enqueue_scripts",
+     "ok": true,
+     "why": "Gestiona dependencias, versión y evita cargas duplicadas."
+    }
+   ],
+   "concept": "La cola de recursos de WordPress controla orden y dependencias.",
+   "pitfall": "Cargar una segunda copia de jQuery a mano.",
+   "sec": 50,
+   "refs": [
+    "enqueue"
+   ],
+   "tags": [
+    "temas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-005",
+   "sub": "Hooks",
+   "comp": "Diferenciar acciones y filtros",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Cuál es la diferencia principal entre una acción y un filtro?",
+   "options": [
+    {
+     "t": "La acción solo funciona en el panel y el filtro solo en el sitio público",
+     "ok": false,
+     "why": "Ambos operan en cualquier contexto."
+    },
+    {
+     "t": "El filtro se registra en plugins y la acción únicamente en temas",
+     "ok": false,
+     "why": "Ambos se pueden registrar en temas y plugins."
+    },
+    {
+     "t": "El filtro recibe un valor y debe devolverlo; la acción ejecuta algo sin esperar retorno",
+     "ok": true,
+     "why": "Un filtro transforma datos en tránsito; una acción responde a un momento."
+    },
+    {
+     "t": "La acción recibe un valor y debe devolverlo; el filtro ejecuta algo sin esperar retorno",
+     "ok": false,
+     "why": "Describe los dos conceptos al revés."
+    }
+   ],
+   "concept": "add_action y add_filter conectan funciones a hooks.",
+   "pitfall": "Hacer echo dentro de un filtro en vez de retornar.",
+   "sec": 40,
+   "refs": [
+    "hooks"
+   ],
+   "tags": [
+    "hooks"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-006",
+   "sub": "Hooks",
+   "comp": "Detectar un filtro que no devuelve valor",
+   "level": 3,
+   "type": "single",
+   "stem": "Tras agregar este código, el contenido desaparece fuera de las entradas individuales. ¿Cuál es la causa?",
+   "code": {
+    "lang": "php",
+    "text": "add_filter('the_content', function ($content) {\n    if (is_single()) {\n        return $content . '<p>Fuente: Comunicaciones</p>';\n    }\n});"
+   },
+   "options": [
+    {
+     "t": "La función no retorna el contenido cuando is_single() es falso",
+     "ok": true,
+     "why": "En esos casos el filtro devuelve null y el contenido se pierde."
+    },
+    {
+     "t": "Un filtro no puede usar condicionales como is_single()",
+     "ok": false,
+     "why": "Los condicionales son válidos dentro de filtros."
+    },
+    {
+     "t": "El operador punto no sirve para concatenar cadenas en PHP",
+     "ok": false,
+     "why": "El punto es precisamente el operador de concatenación."
+    },
+    {
+     "t": "the_content es una acción y debe registrarse con add_action",
+     "ok": false,
+     "why": "the_content es un filtro."
+    }
+   ],
+   "concept": "Todo filtro debe retornar un valor en todas sus rutas.",
+   "pitfall": "Retornar solo dentro del if.",
+   "sec": 70,
+   "refs": [
+    "addfilter",
+    "hooks"
+   ],
+   "tags": [
+    "hooks"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-007",
+   "sub": "Hooks",
+   "comp": "Usar prioridad y número de argumentos",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué significan 20 y 3 en add_filter(\"mi_filtro\", \"mi_funcion\", 20, 3)?",
+   "options": [
+    {
+     "t": "Se aceptan 20 argumentos y la prioridad es 3",
+     "ok": false,
+     "why": "Invierte el orden de los parámetros."
+    },
+    {
+     "t": "Espera 20 ms y guarda en caché por 3 segundos",
+     "ok": false,
+     "why": "Los hooks no manejan tiempos."
+    },
+    {
+     "t": "La función se ejecuta 20 veces y reintenta 3",
+     "ok": false,
+     "why": "No existen repeticiones ni reintentos en los hooks."
+    },
+    {
+     "t": "Prioridad 20 y la función acepta 3 argumentos",
+     "ok": true,
+     "why": "El tercer parámetro es la prioridad y el cuarto, los argumentos aceptados."
+    }
+   ],
+   "concept": "A menor prioridad numérica, antes se ejecuta; el valor por defecto es 10.",
+   "pitfall": "Olvidar declarar el número de argumentos y recibir solo uno.",
+   "sec": 70,
+   "refs": [
+    "addfilter"
+   ],
+   "tags": [
+    "hooks"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-008",
+   "sub": "REST API",
+   "comp": "Consultar contenido por la API",
+   "level": 1,
+   "type": "single",
+   "stem": "En un WordPress con enlaces permanentes activos, ¿qué ruta lista las entradas publicadas mediante la REST API?",
+   "options": [
+    {
+     "t": "/wp-admin/rest/posts.json",
+     "ok": false,
+     "why": "El panel no expone la REST API en esa ruta."
+    },
+    {
+     "t": "/wp-content/api/posts",
+     "ok": false,
+     "why": "wp-content guarda temas, plugins y archivos subidos."
+    },
+    {
+     "t": "/wp-api/v2/entries",
+     "ok": false,
+     "why": "No corresponde a las rutas del núcleo."
+    },
+    {
+     "t": "/wp-json/wp/v2/posts",
+     "ok": true,
+     "why": "Es el endpoint estándar de entradas del espacio de nombres wp/v2."
+    }
+   ],
+   "concept": "La REST API expone recursos en JSON bajo /wp-json/.",
+   "pitfall": "Confundirla con admin-ajax.php.",
+   "sec": 40,
+   "refs": [
+    "rest"
+   ],
+   "tags": [
+    "rest api"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-009",
+   "sub": "REST API",
+   "comp": "Proteger un endpoint propio",
+   "level": 3,
+   "type": "single",
+   "stem": "Un endpoint propio permite borrar registros. ¿Cómo debe definirse su permission_callback?",
+   "options": [
+    {
+     "t": "Verificando que la petición traiga una cabecera User-Agent",
+     "ok": false,
+     "why": "Cualquier cliente puede enviarla."
+    },
+    {
+     "t": "Comprobando una capacidad, por ejemplo current_user_can('manage_options')",
+     "ok": true,
+     "why": "Autoriza solo a usuarios con el permiso requerido."
+    },
+    {
+     "t": "Omitiéndolo, porque WordPress exige una sesión por defecto",
+     "ok": false,
+     "why": "Una ruta sin comprobación no queda protegida; además se emite un aviso."
+    },
+    {
+     "t": "Usando '__return_true' para no bloquear las llamadas del frontend",
+     "ok": false,
+     "why": "Deja la operación abierta a cualquiera."
+    }
+   ],
+   "concept": "permission_callback decide quién puede usar cada ruta registrada con register_rest_route.",
+   "pitfall": "Copiar __return_true desde un ejemplo de lectura pública.",
+   "sec": 70,
+   "refs": [
+    "routes"
+   ],
+   "tags": [
+    "rest api"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-010",
+   "sub": "REST API",
+   "comp": "Autenticar peticiones desde el navegador",
+   "level": 4,
+   "type": "single",
+   "stem": "Un script del propio sitio, con un usuario conectado, llama a la REST API para crear contenido y usa la autenticación por cookies. ¿Qué debe incluir?",
+   "options": [
+    {
+     "t": "La contraseña de la base de datos en una cabecera propia",
+     "ok": false,
+     "why": "La API no autentica con credenciales de base de datos."
+    },
+    {
+     "t": "El ID del usuario conectado como parámetro de la URL",
+     "ok": false,
+     "why": "Es un dato falsificable, no una prueba de identidad."
+    },
+    {
+     "t": "La cabecera X-WP-Nonce con un nonce de la acción wp_rest",
+     "ok": true,
+     "why": "La API exige el nonce para tratar la petición por cookie como autenticada."
+    },
+    {
+     "t": "El usuario y la contraseña del administrador dentro del script",
+     "ok": false,
+     "why": "Expone las credenciales a cualquier visitante."
+    }
+   ],
+   "concept": "La autenticación por cookie usa un nonce contra CSRF; para clientes externos existen las contraseñas de aplicación.",
+   "pitfall": "Incrustar credenciales en JavaScript.",
+   "sec": 90,
+   "refs": [
+    "auth",
+    "nonce"
+   ],
+   "tags": [
+    "rest api"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-011",
+   "sub": "Contenido",
+   "comp": "Registrar un CPT en el momento correcto",
+   "level": 2,
+   "type": "single",
+   "stem": "¿En qué hook debe llamarse register_post_type()?",
+   "options": [
+    {
+     "t": "the_content",
+     "ok": false,
+     "why": "Es un filtro sobre el contenido de una entrada."
+    },
+    {
+     "t": "wp_head",
+     "ok": false,
+     "why": "Ocurre al imprimir la cabecera, después de resolver la consulta."
+    },
+    {
+     "t": "wp_footer",
+     "ok": false,
+     "why": "Se ejecuta al final de la página, demasiado tarde."
+    },
+    {
+     "t": "init",
+     "ok": true,
+     "why": "Es el momento recomendado para registrar tipos de contenido."
+    }
+   ],
+   "concept": "Los CPT se registran en cada carga; el registro no queda guardado.",
+   "pitfall": "Registrarlo solo al activar el plugin.",
+   "sec": 50,
+   "refs": [
+    "cpt"
+   ],
+   "tags": [
+    "contenido"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-012",
+   "sub": "Contenido",
+   "comp": "Elegir entre CPT y taxonomía",
+   "level": 2,
+   "type": "single",
+   "stem": "Un sitio publicará cursos y quiere clasificarlos por modalidad (presencial, en línea). ¿Cómo conviene modelarlo?",
+   "options": [
+    {
+     "t": "Un CPT \"curso\" con una taxonomía \"modalidad\"",
+     "ok": true,
+     "why": "El curso es un contenido y la modalidad es una forma de agrupar contenidos."
+    },
+    {
+     "t": "Una taxonomía \"curso\" con un CPT \"modalidad\"",
+     "ok": false,
+     "why": "Invierte los roles de contenido y clasificación."
+    },
+    {
+     "t": "Una página por curso con la modalidad en el título",
+     "ok": false,
+     "why": "No permite filtrar ni consultar de forma estructurada."
+    },
+    {
+     "t": "Un CPT distinto para cada una de las modalidades",
+     "ok": false,
+     "why": "Fragmenta el mismo tipo de contenido y complica las consultas."
+    }
+   ],
+   "concept": "Los tipos de contenido describen qué es algo; las taxonomías, cómo se clasifica.",
+   "pitfall": "Usar campos de texto libre para clasificaciones repetidas.",
+   "sec": 50,
+   "refs": [
+    "cpt",
+    "tax"
+   ],
+   "tags": [
+    "contenido"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-013",
+   "sub": "Contenido",
+   "comp": "Resolver un 404 tras registrar un CPT",
+   "level": 3,
+   "type": "single",
+   "stem": "Se registró un CPT público y sus URL individuales devuelven 404. ¿Qué acción suele resolverlo?",
+   "options": [
+    {
+     "t": "Vaciar la carpeta uploads y volver a subir los archivos",
+     "ok": false,
+     "why": "Contiene archivos subidos, no rutas."
+    },
+    {
+     "t": "Cambiar el prefijo de las tablas en la base de datos del sitio",
+     "ok": false,
+     "why": "No tiene relación con las reglas de URL."
+    },
+    {
+     "t": "Regenerar las reglas de reescritura guardando los enlaces permanentes",
+     "ok": true,
+     "why": "Las reglas almacenadas aún no incluyen las URL del nuevo tipo."
+    },
+    {
+     "t": "Llamar a flush_rewrite_rules() en el hook init en cada carga",
+     "ok": false,
+     "why": "Es una operación costosa que no debe repetirse en cada petición."
+    }
+   ],
+   "concept": "WordPress guarda las reglas de reescritura y hay que regenerarlas al cambiar rutas.",
+   "pitfall": "Dejar flush_rewrite_rules() en init.",
+   "sec": 70,
+   "refs": [
+    "flush"
+   ],
+   "tags": [
+    "contenido"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-014",
+   "sub": "Roles",
+   "comp": "Reconocer los roles por defecto",
+   "level": 1,
+   "type": "match",
+   "stem": "Relacione cada rol de un sitio individual con lo que puede hacer.",
+   "pairs": [
+    [
+     "Editor",
+     "Publicar y gestionar contenido propio y ajeno"
+    ],
+    [
+     "Autor",
+     "Publicar y gestionar solo sus propias entradas"
+    ],
+    [
+     "Colaborador",
+     "Redactar sus entradas sin poder publicarlas"
+    ],
+    [
+     "Suscriptor",
+     "Leer y administrar su propio perfil"
+    ]
+   ],
+   "why": "El Administrador, además, gestiona plugins, temas, usuarios y ajustes.",
+   "concept": "Un rol es un conjunto de capacidades; conviene el mínimo privilegio.",
+   "pitfall": "Dar Administrador a quien solo redacta.",
+   "sec": 40,
+   "refs": [
+    "roles"
+   ],
+   "tags": [
+    "roles"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-015",
+   "sub": "Consultas",
+   "comp": "Hacer una consulta secundaria limpia",
+   "level": 2,
+   "type": "single",
+   "stem": "Después de recorrer un WP_Query propio con $q->the_post(), ¿qué se debe llamar?",
+   "options": [
+    {
+     "t": "wp_reset_postdata()",
+     "ok": true,
+     "why": "Restaura la entrada global a la de la consulta principal."
+    },
+    {
+     "t": "flush_rewrite_rules()",
+     "ok": false,
+     "why": "Afecta las URL, no los datos de la entrada actual."
+    },
+    {
+     "t": "wp_cache_flush()",
+     "ok": false,
+     "why": "Vacía la caché de objetos; no restaura la entrada actual."
+    },
+    {
+     "t": "wp_die()",
+     "ok": false,
+     "why": "Detiene la ejecución de la página."
+    }
+   ],
+   "concept": "the_post() modifica variables globales que deben restaurarse.",
+   "pitfall": "Ver títulos o enlaces equivocados más abajo en la plantilla.",
+   "sec": 50,
+   "refs": [
+    "query"
+   ],
+   "tags": [
+    "consultas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-016",
+   "sub": "Consultas",
+   "comp": "Modificar la consulta principal",
+   "level": 3,
+   "type": "single",
+   "stem": "Se quiere que el archivo público de \"convocatoria\" muestre 20 elementos, sin romper la paginación ni afectar el panel. ¿Cuál es el enfoque adecuado?",
+   "options": [
+    {
+     "t": "El ajuste de entradas por página del sitio, cambiándolo a 20",
+     "ok": false,
+     "why": "Afecta otros listados además del solicitado."
+    },
+    {
+     "t": "pre_get_posts sin condiciones, fijando posts_per_page en 20",
+     "ok": false,
+     "why": "Afectaría todas las consultas, incluidas las del panel."
+    },
+    {
+     "t": "pre_get_posts, comprobando !is_admin(), is_main_query() y el archivo del tipo",
+     "ok": true,
+     "why": "Ajusta la consulta antes de ejecutarse y solo donde corresponde."
+    },
+    {
+     "t": "query_posts() dentro de la plantilla del archivo, antes de iniciar el loop",
+     "ok": false,
+     "why": "Reemplaza la consulta ya ejecutada y suele romper la paginación."
+    }
+   ],
+   "concept": "pre_get_posts permite alterar consultas antes de ir a la base de datos.",
+   "pitfall": "Usar query_posts().",
+   "sec": 70,
+   "refs": [
+    "pregets",
+    "query"
+   ],
+   "tags": [
+    "consultas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-017",
+   "sub": "Seguridad",
+   "comp": "Preparar consultas SQL",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Cuál es la forma segura de consultar usando un valor recibido del usuario en $estado?",
+   "options": [
+    {
+     "t": "\"SELECT ID FROM {$wpdb->posts} WHERE post_status = \" . esc_html($estado)",
+     "ok": false,
+     "why": "esc_html es para salida HTML, no para SQL."
+    },
+    {
+     "t": "\"SELECT ID FROM {$wpdb->posts} WHERE post_status = '$estado'\"",
+     "ok": false,
+     "why": "Interpolar la entrada permite inyección SQL."
+    },
+    {
+     "t": "$wpdb->prepare(\"SELECT ID FROM {$wpdb->posts} WHERE post_status = '$estado'\")",
+     "ok": false,
+     "why": "La variable ya está interpolada antes de que prepare() actúe."
+    },
+    {
+     "t": "$wpdb->prepare(\"SELECT ID FROM {$wpdb->posts} WHERE post_status = %s\", $estado)",
+     "ok": true,
+     "why": "prepare() escapa el valor y lo inserta en el marcador %s."
+    }
+   ],
+   "concept": "Las consultas con datos externos se preparan con marcadores.",
+   "pitfall": "Llamar a prepare() con la variable ya concatenada.",
+   "sec": 70,
+   "refs": [
+    "prepare"
+   ],
+   "tags": [
+    "seguridad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-018",
+   "sub": "Seguridad",
+   "comp": "Elegir la función de escape según el contexto",
+   "level": 2,
+   "type": "match",
+   "stem": "Relacione cada función con el contexto de salida donde corresponde.",
+   "pairs": [
+    [
+     "esc_html()",
+     "Texto dentro de un elemento HTML"
+    ],
+    [
+     "esc_attr()",
+     "Valor de un atributo HTML"
+    ],
+    [
+     "esc_url()",
+     "Dirección en href o src"
+    ],
+    [
+     "wp_kses_post()",
+     "HTML permitido en el contenido de una entrada"
+    ]
+   ],
+   "why": "El escape se aplica al imprimir y depende del contexto; la sanitización se aplica al recibir.",
+   "concept": "Escapar la salida previene XSS.",
+   "pitfall": "Usar una sola función para todos los contextos.",
+   "sec": 50,
+   "refs": [
+    "escape"
+   ],
+   "tags": [
+    "seguridad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-019",
+   "sub": "Seguridad",
+   "comp": "Proteger el procesamiento de un formulario",
+   "level": 3,
+   "type": "multi",
+   "stem": "Un formulario del panel guarda un ajuste. Seleccione las medidas que el código que lo procesa debe aplicar.",
+   "options": [
+    {
+     "t": "Sanitizar el valor recibido antes de guardarlo",
+     "ok": true,
+     "why": "Evita almacenar contenido no esperado."
+    },
+    {
+     "t": "Validar el valor únicamente con JavaScript en el navegador",
+     "ok": false,
+     "why": "Se puede eludir enviando la petición directamente."
+    },
+    {
+     "t": "Usar is_admin() como prueba de que es un administrador",
+     "ok": false,
+     "why": "is_admin() solo indica que se está en una pantalla de administración."
+    },
+    {
+     "t": "Verificar un nonce, por ejemplo con check_admin_referer()",
+     "ok": true,
+     "why": "Protege contra solicitudes forjadas (CSRF)."
+    },
+    {
+     "t": "Comprobar la capacidad del usuario con current_user_can()",
+     "ok": true,
+     "why": "El nonce no autoriza; hay que validar permisos."
+    }
+   ],
+   "concept": "Nonce, capacidad y sanitización cubren riesgos distintos.",
+   "pitfall": "Creer que el nonce reemplaza la verificación de permisos.",
+   "sec": 70,
+   "refs": [
+    "nonce",
+    "roles",
+    "escape"
+   ],
+   "tags": [
+    "seguridad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-020",
+   "sub": "Caché",
+   "comp": "Cachear una operación costosa",
+   "level": 3,
+   "type": "single",
+   "stem": "Un widget consulta una API externa en cada visita y vuelve lenta la página. ¿Qué mejora es apropiada?",
+   "options": [
+    {
+     "t": "Guardar la respuesta en una variable global de PHP y leerla en la siguiente visita",
+     "ok": false,
+     "why": "La variable solo vive durante la petición actual."
+    },
+    {
+     "t": "Escribir la respuesta dentro de functions.php cada vez que cambie en el origen",
+     "ok": false,
+     "why": "Modificar código en ejecución es frágil y peligroso."
+    },
+    {
+     "t": "Guardar la respuesta con set_transient() y expiración, y leerla con get_transient()",
+     "ok": true,
+     "why": "Reutiliza el resultado durante un periodo y reduce llamadas."
+    },
+    {
+     "t": "Aumentar el tiempo máximo de ejecución de PHP para tolerar la demora de la API",
+     "ok": false,
+     "why": "No evita la llamada ni acelera la respuesta."
+    }
+   ],
+   "concept": "Los transients son caché con expiración; pueden desaparecer antes y hay que poder regenerarlos.",
+   "pitfall": "No contemplar que get_transient() devuelva false.",
+   "sec": 70,
+   "refs": [
+    "transient"
+   ],
+   "tags": [
+    "caché"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-021",
+   "sub": "Operación",
+   "comp": "Migrar un sitio a otro dominio",
+   "level": 4,
+   "type": "single",
+   "stem": "Al pasar un sitio de pruebas a producción hay que reemplazar el dominio en la base de datos, que incluye datos serializados. ¿Qué método es adecuado?",
+   "options": [
+    {
+     "t": "wp search-replace de WP-CLI, probando primero con --dry-run",
+     "ok": true,
+     "why": "Actualiza los datos serializados conservando su estructura."
+    },
+    {
+     "t": "Buscar y reemplazar en el volcado .sql con un editor de texto",
+     "ok": false,
+     "why": "Rompe las longitudes declaradas en los datos serializados."
+    },
+    {
+     "t": "Un UPDATE con REPLACE() sobre todas las columnas de texto",
+     "ok": false,
+     "why": "También puede corromper valores serializados."
+    },
+    {
+     "t": "Cambiar el valor de DB_NAME en wp-config.php por el dominio nuevo",
+     "ok": false,
+     "why": "DB_NAME es el nombre de la base de datos y no actualiza las URL."
+    }
+   ],
+   "concept": "Los datos serializados de PHP guardan la longitud de cada cadena.",
+   "pitfall": "Reemplazar texto sin respaldo previo.",
+   "example": "wp search-replace \"https://pruebas.ejemplo.cl\" \"https://www.ejemplo.cl\" --dry-run",
+   "sec": 90,
+   "refs": [
+    "replace",
+    "migrate"
+   ],
+   "tags": [
+    "operación"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-022",
+   "sub": "Operación",
+   "comp": "Definir un respaldo completo",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué debe incluir como mínimo un respaldo que permita restaurar un sitio WordPress?",
+   "options": [
+    {
+     "t": "Solo la base de datos, porque allí quedan guardadas las imágenes",
+     "ok": false,
+     "why": "Los archivos subidos se guardan en disco."
+    },
+    {
+     "t": "Solo la carpeta wp-content con los temas, plugins y archivos subidos",
+     "ok": false,
+     "why": "Faltarían entradas, páginas y ajustes."
+    },
+    {
+     "t": "La base de datos y los archivos, incluidos wp-content y la configuración",
+     "ok": true,
+     "why": "El contenido está en la base de datos; medios, temas y plugins, en archivos."
+    },
+    {
+     "t": "La exportación XML de entradas y páginas generada desde el panel",
+     "ok": false,
+     "why": "No incluye toda la configuración, los plugins ni los temas."
+    }
+   ],
+   "concept": "Un respaldo útil cubre datos y archivos, y se prueba restaurándolo.",
+   "pitfall": "Guardar la única copia en el mismo servidor.",
+   "sec": 40,
+   "refs": [
+    "backup"
+   ],
+   "tags": [
+    "operación"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-023",
+   "sub": "Temas",
+   "comp": "Reutilizar fragmentos de plantilla",
+   "level": 2,
+   "type": "single",
+   "stem": "Varias plantillas comparten el marcado de una tarjeta guardado en template-parts/card.php, y un tema hijo debe poder sobrescribirlo. ¿Cómo se incluye?",
+   "options": [
+    {
+     "t": "get_template_part('template-parts/card')",
+     "ok": true,
+     "why": "Busca primero en el tema hijo y luego en el padre."
+    },
+    {
+     "t": "include get_template_directory() . '/template-parts/card.php'",
+     "ok": false,
+     "why": "Apunta siempre al tema padre e ignora la versión del hijo."
+    },
+    {
+     "t": "require ABSPATH . 'template-parts/card.php'",
+     "ok": false,
+     "why": "ABSPATH es la raíz de WordPress, no la del tema."
+    },
+    {
+     "t": "wp_enqueue_script('template-parts/card')",
+     "ok": false,
+     "why": "Sirve para encolar JavaScript."
+    }
+   ],
+   "concept": "get_template_part respeta la herencia de temas.",
+   "pitfall": "Fijar rutas al tema padre.",
+   "sec": 50,
+   "refs": [
+    "tpart"
+   ],
+   "tags": [
+    "temas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-024",
+   "sub": "Temas",
+   "comp": "Resolver URL en un tema hijo",
+   "level": 2,
+   "type": "single",
+   "stem": "En el functions.php de un tema hijo hay que obtener la URL de una imagen ubicada en la carpeta del hijo. ¿Qué función sirve de base?",
+   "options": [
+    {
+     "t": "get_stylesheet_directory()",
+     "ok": false,
+     "why": "Devuelve una ruta del sistema de archivos, no una URL."
+    },
+    {
+     "t": "get_home_url()",
+     "ok": false,
+     "why": "Devuelve la URL del sitio, no la del tema."
+    },
+    {
+     "t": "get_template_directory_uri()",
+     "ok": false,
+     "why": "Devuelve la URL del tema padre."
+    },
+    {
+     "t": "get_stylesheet_directory_uri()",
+     "ok": true,
+     "why": "Devuelve la URL del tema activo, que es el hijo."
+    }
+   ],
+   "concept": "\"stylesheet\" se refiere al tema activo y \"template\" al padre.",
+   "pitfall": "Confundir ruta de disco con URL.",
+   "sec": 50,
+   "refs": [
+    "childdir"
+   ],
+   "tags": [
+    "temas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-025",
+   "sub": "Temas",
+   "comp": "Detectar la falta de wp_head",
+   "level": 2,
+   "type": "single",
+   "stem": "En un tema propio, varios plugins no cargan sus estilos ni etiquetas en la cabecera. ¿Qué es lo más probable?",
+   "options": [
+    {
+     "t": "Falta llamar a wp_head() antes de cerrar head",
+     "ok": true,
+     "why": "Es el punto donde WordPress y los plugins imprimen en la cabecera."
+    },
+    {
+     "t": "Falta declarar Version en la cabecera de style.css",
+     "ok": false,
+     "why": "La versión no impide ejecutar hooks."
+    },
+    {
+     "t": "Falta llamar a get_sidebar() dentro de la plantilla",
+     "ok": false,
+     "why": "Solo incluye la barra lateral."
+    },
+    {
+     "t": "Falta activar un tema hijo para que corran los plugins",
+     "ok": false,
+     "why": "Los plugins no dependen de temas hijos."
+    }
+   ],
+   "concept": "wp_head() y wp_footer() disparan hooks esenciales.",
+   "pitfall": "Omitirlos al convertir HTML estático en tema.",
+   "sec": 50,
+   "refs": [
+    "wphead"
+   ],
+   "tags": [
+    "temas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-026",
+   "sub": "Temas",
+   "comp": "Configurar estilos globales",
+   "level": 3,
+   "type": "single",
+   "stem": "En un tema de bloques se quiere definir la paleta de colores disponible en el editor. ¿Dónde se declara?",
+   "options": [
+    {
+     "t": "En theme.json, dentro de settings",
+     "ok": true,
+     "why": "Centraliza ajustes y estilos para editor y sitio."
+    },
+    {
+     "t": "En style.css, dentro de la cabecera",
+     "ok": false,
+     "why": "La cabecera solo describe el tema."
+    },
+    {
+     "t": "En wp-config.php, con una constante",
+     "ok": false,
+     "why": "Configura la instalación, no el diseño."
+    },
+    {
+     "t": "En .htaccess, mediante una directiva",
+     "ok": false,
+     "why": "Configura el servidor web."
+    }
+   ],
+   "concept": "theme.json define ajustes globales del editor de bloques.",
+   "pitfall": "Duplicar la paleta en varios archivos.",
+   "sec": 70,
+   "refs": [
+    "themejson"
+   ],
+   "tags": [
+    "temas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-027",
+   "sub": "Bloques",
+   "comp": "Reconocer los metadatos de un bloque",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Cuál es el propósito de block.json en un bloque propio?",
+   "options": [
+    {
+     "t": "Declarar nombre, atributos y recursos del bloque",
+     "ok": true,
+     "why": "Es la definición canónica de metadatos para registrarlo."
+    },
+    {
+     "t": "Reemplazar la configuración de wp-config.php",
+     "ok": false,
+     "why": "No configura la instalación."
+    },
+    {
+     "t": "Guardar el contenido que escriben las editoras y editores",
+     "ok": false,
+     "why": "El contenido queda en la base de datos."
+    },
+    {
+     "t": "Listar los usuarios autorizados a insertar el bloque",
+     "ok": false,
+     "why": "Los permisos no se gestionan ahí."
+    }
+   ],
+   "concept": "block.json permite registrar el bloque en PHP y JavaScript desde una sola fuente.",
+   "pitfall": "Repetir metadatos en varios lugares.",
+   "sec": 70,
+   "refs": [
+    "blocks"
+   ],
+   "tags": [
+    "bloques"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-028",
+   "sub": "Plugins",
+   "comp": "Escribir un shortcode",
+   "level": 2,
+   "type": "single",
+   "stem": "El texto de este shortcode aparece al principio del contenido y no donde se insertó. ¿Por qué?",
+   "code": {
+    "lang": "php",
+    "text": "add_shortcode('aviso_legal', function () {\n    echo '<p>Información referencial.</p>';\n});"
+   },
+   "options": [
+    {
+     "t": "El nombre del shortcode no admite guiones bajos",
+     "ok": false,
+     "why": "Los guiones bajos son válidos."
+    },
+    {
+     "t": "Usa echo y un shortcode debe retornar el texto",
+     "ok": true,
+     "why": "La salida directa se imprime mientras aún se arma el contenido."
+    },
+    {
+     "t": "Falta registrarlo dentro del hook wp_footer",
+     "ok": false,
+     "why": "Eso no corregiría la posición."
+    },
+    {
+     "t": "add_shortcode no admite funciones anónimas",
+     "ok": false,
+     "why": "Acepta cualquier callable."
+    }
+   ],
+   "concept": "Los shortcodes devuelven su salida.",
+   "pitfall": "Imprimir en lugar de retornar.",
+   "sec": 50,
+   "refs": [
+    "shortcode"
+   ],
+   "tags": [
+    "plugins"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-029",
+   "sub": "Plugins",
+   "comp": "Quitar un callback registrado",
+   "level": 4,
+   "type": "single",
+   "stem": "Un plugin ejecuta add_action(\"wp_footer\", \"promo\", 20). ¿Qué llamada lo quita, si corre después de ese registro y antes de wp_footer?",
+   "options": [
+    {
+     "t": "add_action(\"wp_footer\", \"__return_false\", 20)",
+     "ok": false,
+     "why": "Agrega otro callback y no elimina el anterior."
+    },
+    {
+     "t": "remove_action(\"wp_footer\", \"promo\", 20)",
+     "ok": true,
+     "why": "La prioridad debe coincidir con la usada al registrar."
+    },
+    {
+     "t": "remove_action(\"wp_footer\", \"promo\")",
+     "ok": false,
+     "why": "Asume prioridad 10 y no encuentra el registrado con 20."
+    },
+    {
+     "t": "remove_action(\"wp_footer\", \"promo\", 99)",
+     "ok": false,
+     "why": "Una prioridad distinta no coincide."
+    }
+   ],
+   "concept": "remove_action identifica hook, callback y prioridad.",
+   "pitfall": "Omitir la prioridad o ejecutar la baja antes del alta.",
+   "sec": 90,
+   "refs": [
+    "removeaction"
+   ],
+   "tags": [
+    "plugins"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-030",
+   "sub": "Plugins",
+   "comp": "Preparar datos al activar",
+   "level": 3,
+   "type": "single",
+   "stem": "Un plugin debe crear sus opciones iniciales cuando se activa, no en cada petición. ¿Qué mecanismo corresponde?",
+   "options": [
+    {
+     "t": "add_action('init', ...)",
+     "ok": false,
+     "why": "Se ejecuta en cada petición."
+    },
+    {
+     "t": "add_action('wp_head', ...)",
+     "ok": false,
+     "why": "Se ejecuta al renderizar páginas públicas."
+    },
+    {
+     "t": "add_action('shutdown', ...)",
+     "ok": false,
+     "why": "Se ejecuta al final de cada petición."
+    },
+    {
+     "t": "register_activation_hook()",
+     "ok": true,
+     "why": "Ejecuta la función en el momento de activar el plugin."
+    }
+   ],
+   "concept": "El hook de activación sirve para la puesta en marcha.",
+   "pitfall": "Reinicializar en cada carga y pisar ajustes.",
+   "sec": 70,
+   "refs": [
+    "activation"
+   ],
+   "tags": [
+    "plugins"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-031",
+   "sub": "Plugins",
+   "comp": "Limpiar al desinstalar",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Cuándo conviene que un plugin elimine definitivamente sus opciones de la base de datos?",
+   "options": [
+    {
+     "t": "Al actualizarlo, antes de copiar los archivos",
+     "ok": false,
+     "why": "Una actualización debe conservar la configuración."
+    },
+    {
+     "t": "Al desactivarlo, mediante su hook de baja",
+     "ok": false,
+     "why": "Se perdería la configuración ante una desactivación temporal."
+    },
+    {
+     "t": "En cada carga, antes de volver a crearlas",
+     "ok": false,
+     "why": "Impide conservar cualquier ajuste."
+    },
+    {
+     "t": "Al desinstalarlo, mediante uninstall.php",
+     "ok": true,
+     "why": "Desactivar suele ser temporal; desinstalar expresa que no se usará más."
+    }
+   ],
+   "concept": "Desactivación y desinstalación tienen propósitos distintos.",
+   "pitfall": "Borrar datos al desactivar.",
+   "sec": 70,
+   "refs": [
+    "uninstall"
+   ],
+   "tags": [
+    "plugins"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-032",
+   "sub": "Datos",
+   "comp": "Elegir dónde guardar información",
+   "level": 2,
+   "type": "match",
+   "stem": "Relacione cada necesidad con la API adecuada.",
+   "pairs": [
+    [
+     "Un ajuste global del sitio",
+     "Opciones (get_option, update_option)"
+    ],
+    [
+     "Un dato propio de una entrada",
+     "Metadatos de entrada (post meta)"
+    ],
+    [
+     "Una preferencia de una persona",
+     "Metadatos de usuario (user meta)"
+    ],
+    [
+     "Un resultado que puede expirar",
+     "Transients"
+    ]
+   ],
+   "why": "Se elige según a quién pertenece el dato y cuánto debe durar.",
+   "concept": "WordPress ofrece almacenes según el alcance del dato.",
+   "pitfall": "Guardar datos de cada entrada dentro de una única opción.",
+   "sec": 50,
+   "refs": [
+    "options",
+    "meta"
+   ],
+   "tags": [
+    "datos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-033",
+   "sub": "Datos",
+   "comp": "Exponer un metadato en la REST API",
+   "level": 4,
+   "type": "single",
+   "stem": "Un campo personalizado \"cierre\" no aparece en las respuestas REST de las entradas, que sí soportan custom-fields. ¿Qué se debe hacer?",
+   "options": [
+    {
+     "t": "Registrarlo con register_post_meta y show_in_rest",
+     "ok": true,
+     "why": "El registro declara el campo y lo incluye en la propiedad meta."
+    },
+    {
+     "t": "Convertirlo en un término de la taxonomía categoría",
+     "ok": false,
+     "why": "Cambia el modelo de datos en vez de exponer el campo."
+    },
+    {
+     "t": "Renombrarlo anteponiendo un guion bajo a la clave",
+     "ok": false,
+     "why": "El prefijo marca metadatos protegidos y no lo expone."
+    },
+    {
+     "t": "Volver a guardarlo con update_post_meta en cada visita",
+     "ok": false,
+     "why": "Guardar el valor no lo declara en la API."
+    }
+   ],
+   "concept": "Los metadatos se exponen cuando se registran para REST.",
+   "pitfall": "Exponer datos privados sin control.",
+   "sec": 90,
+   "refs": [
+    "regmeta"
+   ],
+   "tags": [
+    "datos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-034",
+   "sub": "REST API",
+   "comp": "Recorrer resultados paginados",
+   "level": 2,
+   "type": "single",
+   "stem": "GET /wp-json/wp/v2/posts devuelve 10 entradas y hay 250. ¿Cómo se obtienen las siguientes?",
+   "options": [
+    {
+     "t": "Con per_page=250 en una sola petición",
+     "ok": false,
+     "why": "per_page admite como máximo 100."
+    },
+    {
+     "t": "Con el parámetro paged, como en WP_Query",
+     "ok": false,
+     "why": "El parámetro de la REST API es page."
+    },
+    {
+     "t": "Repitiendo la misma URL tantas veces como haga falta",
+     "ok": false,
+     "why": "Devuelve siempre la primera página."
+    },
+    {
+     "t": "Con los parámetros page y per_page",
+     "ok": true,
+     "why": "La API pagina e informa los totales en cabeceras X-WP-Total y X-WP-TotalPages."
+    }
+   ],
+   "concept": "Los listados REST son paginados.",
+   "pitfall": "Creer que la primera respuesta contiene todo.",
+   "sec": 50,
+   "refs": [
+    "pagination"
+   ],
+   "tags": [
+    "rest api"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-035",
+   "sub": "Consultas",
+   "comp": "Mantener la paginación de una consulta propia",
+   "level": 3,
+   "type": "single",
+   "stem": "Una plantilla de página (no la portada) lista noticias con WP_Query y muestra siempre los primeros resultados, aunque la URL indique la página 2. ¿Qué falta?",
+   "options": [
+    {
+     "t": "Agregar 'offset' => 0 a los argumentos",
+     "ok": false,
+     "why": "Fija el inicio en el primer resultado."
+    },
+    {
+     "t": "Llamar a wp_reset_postdata() antes del loop",
+     "ok": false,
+     "why": "Restaura datos globales; no indica la página."
+    },
+    {
+     "t": "Pasar 'paged' con get_query_var('paged')",
+     "ok": true,
+     "why": "La consulta secundaria no toma el número de página automáticamente."
+    },
+    {
+     "t": "Agregar 'posts_per_page' => -1 a la consulta",
+     "ok": false,
+     "why": "Muestra todo y elimina la paginación."
+    }
+   ],
+   "concept": "WP_Query necesita recibir el número de página.",
+   "pitfall": "En una portada estática la variable es page.",
+   "sec": 70,
+   "refs": [
+    "paged",
+    "query"
+   ],
+   "tags": [
+    "consultas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-036",
+   "sub": "Consultas",
+   "comp": "Filtrar por taxonomía",
+   "level": 3,
+   "type": "single",
+   "stem": "Se necesitan los cursos cuyo término de la taxonomía \"modalidad\" tenga el slug \"online\". ¿Qué argumento de WP_Query se usa?",
+   "options": [
+    {
+     "t": "tax_query",
+     "ok": true,
+     "why": "Filtra por términos de taxonomías."
+    },
+    {
+     "t": "date_query",
+     "ok": false,
+     "why": "Filtra por fechas."
+    },
+    {
+     "t": "category_name",
+     "ok": false,
+     "why": "Solo aplica a la taxonomía de categorías."
+    },
+    {
+     "t": "meta_query",
+     "ok": false,
+     "why": "Filtra por metadatos, no por términos."
+    }
+   ],
+   "concept": "tax_query y meta_query consultan datos distintos.",
+   "pitfall": "Buscar términos como si fueran metadatos.",
+   "sec": 70,
+   "refs": [
+    "query"
+   ],
+   "tags": [
+    "consultas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-037",
+   "sub": "Seguridad",
+   "comp": "Sanitizar al recibir",
+   "level": 2,
+   "type": "single",
+   "stem": "Un campo de texto de una línea llega en $_POST[\"cargo\"]. ¿Qué tratamiento previo a guardarlo es apropiado?",
+   "options": [
+    {
+     "t": "wp_unslash($_POST[\"cargo\"])",
+     "ok": false,
+     "why": "Solo quita barras; no sanitiza."
+    },
+    {
+     "t": "sanitize_text_field(wp_unslash($_POST[\"cargo\"]))",
+     "ok": true,
+     "why": "Quita las barras agregadas y limpia etiquetas y saltos de línea."
+    },
+    {
+     "t": "esc_url(wp_unslash($_POST[\"cargo\"]))",
+     "ok": false,
+     "why": "Es para direcciones, no para texto libre."
+    },
+    {
+     "t": "html_entity_decode(wp_unslash($_POST[\"cargo\"]))",
+     "ok": false,
+     "why": "Puede reintroducir marcado."
+    }
+   ],
+   "concept": "Sanitizar al entrar y escapar al salir.",
+   "pitfall": "Guardar la entrada sin tratamiento.",
+   "sec": 50,
+   "refs": [
+    "sanitize",
+    "escape"
+   ],
+   "tags": [
+    "seguridad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-038",
+   "sub": "Seguridad",
+   "comp": "Validar archivos subidos",
+   "level": 3,
+   "type": "single",
+   "stem": "Un formulario público permite adjuntar un currículum. ¿Qué enfoque es el más seguro?",
+   "options": [
+    {
+     "t": "Usar wp_handle_upload() limitando los tipos",
+     "ok": true,
+     "why": "Usa el flujo del núcleo y valida el tipo; conviene además limitar el tamaño."
+    },
+    {
+     "t": "Aceptar cualquier archivo y publicarlo con otro nombre",
+     "ok": false,
+     "why": "No controla el contenido recibido."
+    },
+    {
+     "t": "Mover el archivo confiando en el tipo que informa el navegador",
+     "ok": false,
+     "why": "Ese dato lo controla quien envía."
+    },
+    {
+     "t": "Comprobar la extensión solamente con JavaScript",
+     "ok": false,
+     "why": "Se puede omitir fácilmente."
+    }
+   ],
+   "concept": "Las subidas de archivos son una superficie de ataque.",
+   "pitfall": "Confiar en la extensión o el tipo declarado.",
+   "sec": 70,
+   "refs": [
+    "upload"
+   ],
+   "tags": [
+    "seguridad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-039",
+   "sub": "Seguridad",
+   "comp": "Endurecer la instalación",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué medida impide editar el código de temas y plugins desde el panel si se compromete una cuenta administradora?",
+   "options": [
+    {
+     "t": "Definir DISALLOW_FILE_EDIT como true",
+     "ok": true,
+     "why": "Desactiva los editores de archivos del panel."
+    },
+    {
+     "t": "Ocultar el menú del editor con CSS",
+     "ok": false,
+     "why": "El editor sigue accesible por URL."
+    },
+    {
+     "t": "Cambiar el prefijo de las tablas",
+     "ok": false,
+     "why": "No afecta al editor de archivos."
+    },
+    {
+     "t": "Definir WP_DEBUG como true",
+     "ok": false,
+     "why": "Activa depuración y puede exponer información."
+    }
+   ],
+   "concept": "El endurecimiento reduce el impacto de un incidente.",
+   "pitfall": "Ocultar en vez de deshabilitar.",
+   "sec": 50,
+   "refs": [
+    "harden"
+   ],
+   "tags": [
+    "seguridad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-040",
+   "sub": "Depuración",
+   "comp": "Registrar errores sin exponerlos",
+   "level": 2,
+   "type": "single",
+   "stem": "Hay que diagnosticar un fallo registrando los errores en un archivo sin mostrarlos a los visitantes. ¿Qué combinación va en wp-config.php?",
+   "options": [
+    {
+     "t": "WP_DEBUG false, WP_DEBUG_LOG true, WP_DEBUG_DISPLAY true",
+     "ok": false,
+     "why": "Sin WP_DEBUG no se activa el registro esperado."
+    },
+    {
+     "t": "WP_DEBUG true, WP_DEBUG_LOG true, WP_DEBUG_DISPLAY false",
+     "ok": true,
+     "why": "Registra en el log y no imprime en pantalla."
+    },
+    {
+     "t": "WP_DEBUG false, WP_DEBUG_LOG false, WP_DEBUG_DISPLAY false",
+     "ok": false,
+     "why": "No recopila información de depuración."
+    },
+    {
+     "t": "WP_DEBUG true, WP_DEBUG_LOG false, WP_DEBUG_DISPLAY true",
+     "ok": false,
+     "why": "Muestra los errores y no los registra."
+    }
+   ],
+   "concept": "Las constantes separan el registro de la visualización.",
+   "pitfall": "Dejar el archivo de log accesible públicamente.",
+   "sec": 50,
+   "refs": [
+    "debug"
+   ],
+   "tags": [
+    "depuración"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-041",
+   "sub": "Integraciones",
+   "comp": "Consumir una API externa desde PHP",
+   "level": 3,
+   "type": "single",
+   "stem": "Tras $r = wp_remote_get($url);, ¿qué debe comprobarse antes de usar el cuerpo?",
+   "options": [
+    {
+     "t": "Que la URL solicitada comience con https",
+     "ok": false,
+     "why": "No indica si la petición funcionó."
+    },
+    {
+     "t": "is_wp_error($r) y el código de estado HTTP",
+     "ok": true,
+     "why": "Cubre fallos de la petición y respuestas de error del servicio."
+    },
+    {
+     "t": "Que exista un cuerpo, sin revisar el estado",
+     "ok": false,
+     "why": "Una respuesta 500 también puede traer cuerpo."
+    },
+    {
+     "t": "Que $r no sea una cadena de texto vacía",
+     "ok": false,
+     "why": "El resultado es un arreglo o un WP_Error."
+    }
+   ],
+   "concept": "La API HTTP devuelve WP_Error cuando la petición falla.",
+   "pitfall": "Tratar un 404 como éxito.",
+   "sec": 70,
+   "refs": [
+    "remote"
+   ],
+   "tags": [
+    "integraciones"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-042",
+   "sub": "Integraciones",
+   "comp": "Registrar AJAX para visitantes",
+   "level": 3,
+   "type": "single",
+   "stem": "Un manejador de admin-ajax.php con action=buscar, registrado en wp_ajax_buscar, funciona con sesión iniciada, pero los visitantes reciben 0. ¿Qué falta?",
+   "options": [
+    {
+     "t": "Registrarlo en wp_ajax_nopriv_buscar",
+     "ok": true,
+     "why": "Es el hook que atiende a usuarios no autenticados."
+    },
+    {
+     "t": "Registrarlo en wp_ajax_public_buscar",
+     "ok": false,
+     "why": "No existe ese prefijo."
+    },
+    {
+     "t": "Crear una cuenta para cada visitante",
+     "ok": false,
+     "why": "No se necesita sesión para atender AJAX público."
+    },
+    {
+     "t": "Registrarlo en admin_init_buscar",
+     "ok": false,
+     "why": "No es un hook de AJAX."
+    }
+   ],
+   "concept": "wp_ajax_ atiende usuarios conectados y wp_ajax_nopriv_ visitantes.",
+   "pitfall": "Probar solo con la sesión de administrador.",
+   "sec": 70,
+   "refs": [
+    "ajax"
+   ],
+   "tags": [
+    "integraciones"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-043",
+   "sub": "Operación",
+   "comp": "Programar tareas con WP-Cron",
+   "level": 4,
+   "type": "single",
+   "stem": "En un sitio con muy poco tráfico, una tarea programada cada hora se ejecuta con mucho atraso. ¿Cuál es la explicación?",
+   "options": [
+    {
+     "t": "Los transients bloquean las tareas pendientes",
+     "ok": false,
+     "why": "Los transients no impiden ejecutarlas."
+    },
+    {
+     "t": "WP-Cron se dispara cuando llegan visitas",
+     "ok": true,
+     "why": "No es un servicio autónomo; puede complementarse con el cron del sistema."
+    },
+    {
+     "t": "Las tareas exigen un administrador conectado",
+     "ok": false,
+     "why": "No dependen de una sesión."
+    },
+    {
+     "t": "WP-Cron solo admite frecuencias diarias",
+     "ok": false,
+     "why": "También existe el intervalo horario."
+    }
+   ],
+   "concept": "WP-Cron depende de las peticiones al sitio.",
+   "pitfall": "Esperar horarios exactos sin un cron real.",
+   "sec": 90,
+   "refs": [
+    "cron"
+   ],
+   "tags": [
+    "operación"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-044",
+   "sub": "Operación",
+   "comp": "Reconocer una red multisitio",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué caracteriza a una instalación WordPress Multisite?",
+   "options": [
+    {
+     "t": "Un solo sitio se publica en varios idiomas",
+     "ok": false,
+     "why": "Eso es internacionalización, no la definición de multisitio."
+    },
+    {
+     "t": "Varios servidores replican un único sitio",
+     "ok": false,
+     "why": "Eso es balanceo o replicación."
+    },
+    {
+     "t": "Varios sitios comparten una instalación",
+     "ok": true,
+     "why": "Comparten núcleo, temas y plugins, y cada sitio tiene su contenido."
+    },
+    {
+     "t": "Cada sitio instala su propia copia del núcleo",
+     "ok": false,
+     "why": "Multisite usa un solo núcleo."
+    }
+   ],
+   "concept": "Multisite crea una red de sitios sobre una instalación.",
+   "pitfall": "Adoptarlo sin considerar el acoplamiento entre sitios.",
+   "sec": 50,
+   "refs": [
+    "multisite"
+   ],
+   "tags": [
+    "operación"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "wordpress-045",
+   "sub": "Temas",
+   "comp": "Preparar textos para traducción",
+   "level": 2,
+   "type": "single",
+   "stem": "Un tema debe mostrar el rótulo \"Postular\" de forma traducible y segura dentro de HTML. ¿Qué expresión corresponde?",
+   "options": [
+    {
+     "t": "esc_html__('Postular', 'mi-tema');",
+     "ok": false,
+     "why": "Devuelve el texto, pero no lo imprime."
+    },
+    {
+     "t": "echo esc_html__('Postular', 'mi-tema');",
+     "ok": true,
+     "why": "Traduce con el dominio del tema y escapa el resultado."
+    },
+    {
+     "t": "echo translate_text('Postular');",
+     "ok": false,
+     "why": "No es una función de WordPress."
+    },
+    {
+     "t": "echo __('mi-tema', 'Postular');",
+     "ok": false,
+     "why": "Invierte texto y dominio, y no escapa."
+    }
+   ],
+   "concept": "Las funciones de internacionalización reciben el texto y el dominio.",
+   "pitfall": "Concatenar variables dentro de la cadena traducible.",
+   "sec": 50,
+   "refs": [
+    "i18n"
+   ],
+   "tags": [
+    "temas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  }
+ ],
+ "mixed": [
+  "wordpress-001",
+  "wordpress-002",
+  "wordpress-003",
+  "wordpress-004",
+  "wordpress-005",
+  "wordpress-006",
+  "wordpress-007",
+  "wordpress-008",
+  "wordpress-009",
+  "wordpress-010",
+  "wordpress-011",
+  "wordpress-012",
+  "wordpress-013",
+  "wordpress-014",
+  "wordpress-015",
+  "wordpress-016",
+  "wordpress-017",
+  "wordpress-018",
+  "wordpress-019",
+  "wordpress-020",
+  "wordpress-021",
+  "wordpress-022",
+  "wordpress-023",
+  "wordpress-024",
+  "wordpress-025",
+  "wordpress-026",
+  "wordpress-027",
+  "wordpress-028",
+  "wordpress-029",
+  "wordpress-030",
+  "wordpress-031",
+  "wordpress-032",
+  "wordpress-033",
+  "wordpress-034",
+  "wordpress-035",
+  "wordpress-036",
+  "wordpress-037",
+  "wordpress-038",
+  "wordpress-039",
+  "wordpress-040",
+  "wordpress-041",
+  "wordpress-042",
+  "wordpress-043",
+  "wordpress-044",
+  "wordpress-045"
+ ]
+}

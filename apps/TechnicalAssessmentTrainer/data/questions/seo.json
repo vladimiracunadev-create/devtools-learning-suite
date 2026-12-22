@@ -1,0 +1,1558 @@
+{
+ "schemaVersion": 1,
+ "area": "seo",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "robots",
+   "title": "Introducción a robots.txt",
+   "url": "https://developers.google.com/search/docs/crawling-indexing/robots/intro"
+  },
+  {
+   "id": "noindex",
+   "title": "Bloquear la indexación con noindex",
+   "url": "https://developers.google.com/search/docs/crawling-indexing/block-indexing"
+  },
+  {
+   "id": "sitemap",
+   "title": "Crear y enviar un sitemap",
+   "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap"
+  },
+  {
+   "id": "canonical",
+   "title": "Consolidar URL duplicadas",
+   "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+  },
+  {
+   "id": "redirects",
+   "title": "Redirecciones y Búsqueda de Google",
+   "url": "https://developers.google.com/search/docs/crawling-indexing/301-redirects"
+  },
+  {
+   "id": "datos",
+   "title": "Introducción a los datos estructurados",
+   "url": "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data"
+  },
+  {
+   "id": "titulos",
+   "title": "Influir en los títulos de los resultados",
+   "url": "https://developers.google.com/search/docs/appearance/title-link"
+  },
+  {
+   "id": "spam",
+   "title": "Políticas de spam de la Búsqueda de Google",
+   "url": "https://developers.google.com/search/docs/essentials/spam-policies"
+  },
+  {
+   "id": "starter",
+   "title": "Guía de iniciación al SEO",
+   "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+  },
+  {
+   "id": "vitals",
+   "title": "Web Vitals",
+   "url": "https://web.dev/articles/vitals"
+  },
+  {
+   "id": "lcp",
+   "title": "Optimize Largest Contentful Paint",
+   "url": "https://web.dev/articles/optimize-lcp"
+  },
+  {
+   "id": "cls",
+   "title": "Optimize Cumulative Layout Shift",
+   "url": "https://web.dev/articles/optimize-cls"
+  },
+  {
+   "id": "cache",
+   "title": "HTTP caching (MDN)",
+   "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Caching"
+  },
+  {
+   "id": "imagenes",
+   "title": "Imágenes adaptables (MDN)",
+   "url": "https://developer.mozilla.org/es/docs/Web/HTML/Guides/Responsive_images"
+  },
+  {
+   "id": "lighthouse",
+   "title": "Lighthouse",
+   "url": "https://developer.chrome.com/docs/lighthouse/overview"
+  },
+  {
+   "id": "ads",
+   "title": "Acerca del nivel de calidad (Google Ads)",
+   "url": "https://support.google.com/google-ads/answer/6167118"
+  },
+  {
+   "id": "enlaces",
+   "title": "Prácticas recomendadas para enlaces",
+   "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+  },
+  {
+   "id": "snippet",
+   "title": "Fragmentos y metadescripciones",
+   "url": "https://developers.google.com/search/docs/appearance/snippet"
+  },
+  {
+   "id": "hreflang",
+   "title": "Versiones localizadas de páginas",
+   "url": "https://developers.google.com/search/docs/specialty/international/localized-versions"
+  },
+  {
+   "id": "concordancia",
+   "title": "About keyword matching options (Google Ads)",
+   "url": "https://support.google.com/google-ads/answer/7478529"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "SEO",
+   "def": "Optimización para obtener visibilidad en resultados orgánicos de buscadores."
+  },
+  {
+   "term": "SEM",
+   "def": "Marketing en buscadores; en el uso habitual, la publicidad pagada en ellos."
+  },
+  {
+   "term": "Canonical",
+   "def": "URL que se declara como representativa de un grupo de páginas duplicadas."
+  },
+  {
+   "term": "Core Web Vitals",
+   "def": "LCP, INP y CLS: métricas de carga, respuesta y estabilidad visual."
+  },
+  {
+   "term": "robots.txt",
+   "def": "Archivo que indica a los rastreadores qué rutas pueden solicitar."
+  }
+ ],
+ "questions": [
+  {
+   "id": "seo-001",
+   "sub": "SEO y SEM",
+   "comp": "Distinguir tráfico orgánico y pagado",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué describe correctamente la diferencia entre SEO y SEM en su uso habitual?",
+   "options": [
+    {
+     "t": "SEO se aplica solo a redes sociales; SEM se aplica solo a los buscadores web",
+     "ok": false,
+     "why": "El SEO es propio de los buscadores."
+    },
+    {
+     "t": "SEO busca visibilidad orgánica; SEM suele referirse a anuncios pagados en buscadores",
+     "ok": true,
+     "why": "El SEO no paga por clic; las campañas de búsqueda sí."
+    },
+    {
+     "t": "SEO garantiza el primer lugar con pago mensual; SEM depende solo de enlaces externos",
+     "ok": false,
+     "why": "Ningún pago garantiza posiciones orgánicas."
+    },
+    {
+     "t": "SEO es publicidad pagada en buscadores; SEM es la optimización del contenido del sitio",
+     "ok": false,
+     "why": "Invierte los conceptos."
+    }
+   ],
+   "concept": "SEO: orgánico. SEM: en la práctica, búsqueda pagada.",
+   "pitfall": "Creer que invertir en anuncios mejora el ranking orgánico.",
+   "sec": 35,
+   "refs": [
+    "starter"
+   ],
+   "tags": [
+    "seo y sem"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-002",
+   "sub": "SEO on-page",
+   "comp": "Escribir títulos eficaces",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Cuál es la mejor práctica para el elemento title de las noticias de un portal?",
+   "options": [
+    {
+     "t": "Un título único, descriptivo y breve para cada página",
+     "ok": true,
+     "why": "Ayuda a personas y buscadores a entender de qué trata cada una."
+    },
+    {
+     "t": "Dejar el título vacío para que el buscador lo escriba solo",
+     "ok": false,
+     "why": "Se pierde el control principal sobre cómo se presenta la página."
+    },
+    {
+     "t": "El mismo nombre de la institución repetido en todas las páginas",
+     "ok": false,
+     "why": "No permite distinguir los resultados."
+    },
+    {
+     "t": "Una lista larga de palabras clave separadas por barras",
+     "ok": false,
+     "why": "El relleno de palabras clave perjudica y puede provocar que se reescriba el título."
+    }
+   ],
+   "concept": "El title es una señal principal para el enlace de título del resultado.",
+   "pitfall": "Confundir title con el encabezado h1 o repetirlo en todo el sitio.",
+   "example": "Admisión 2027: fechas y requisitos | Institución",
+   "sec": 35,
+   "refs": [
+    "titulos"
+   ],
+   "tags": [
+    "seo on-page"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-003",
+   "sub": "Robots",
+   "comp": "Sacar una página de los resultados",
+   "level": 3,
+   "type": "single",
+   "stem": "Una página interna ya aparece en Google y debe dejar de mostrarse, aunque seguirá accesible por enlace. ¿Qué se debe hacer?",
+   "options": [
+    {
+     "t": "Permitir su rastreo y añadir la directiva noindex",
+     "ok": true,
+     "why": "El rastreador debe poder leer la página para ver noindex."
+    },
+    {
+     "t": "Quitarla del sitemap y dejar el resto sin cambios",
+     "ok": false,
+     "why": "El sitemap no elimina páginas del índice."
+    },
+    {
+     "t": "Bloquearla en robots.txt y dejar el resto sin cambios",
+     "ok": false,
+     "why": "robots.txt no impide la indexación; puede aparecer si la enlazan."
+    },
+    {
+     "t": "Bloquearla en robots.txt y añadir además la directiva noindex",
+     "ok": false,
+     "why": "Si está bloqueada, Google no puede leer el noindex."
+    }
+   ],
+   "concept": "robots.txt controla el rastreo; noindex controla la indexación.",
+   "pitfall": "Usar robots.txt como si ocultara o protegiera contenido.",
+   "sec": 70,
+   "refs": [
+    "robots",
+    "noindex"
+   ],
+   "tags": [
+    "robots"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "seo-004",
+   "sub": "Robots",
+   "comp": "Leer reglas de robots.txt",
+   "level": 2,
+   "type": "single",
+   "stem": "Dado este robots.txt de un sitio en producción, ¿qué efecto tiene?",
+   "code": {
+    "lang": "text",
+    "text": "User-agent: *\nDisallow: /"
+   },
+   "options": [
+    {
+     "t": "Permite rastrear todo el sitio porque no hay ninguna ruta listada",
+     "ok": false,
+     "why": "La barra sí es una ruta: la raíz y todo lo que cuelga de ella."
+    },
+    {
+     "t": "Protege el sitio con contraseña frente a visitantes no autorizados",
+     "ok": false,
+     "why": "robots.txt no es un control de acceso."
+    },
+    {
+     "t": "Pide a los rastreadores que no rastreen ninguna ruta del sitio",
+     "ok": true,
+     "why": "Disallow: / abarca todas las rutas para todos los agentes."
+    },
+    {
+     "t": "Bloquea solo la portada y permite rastrear las páginas interiores",
+     "ok": false,
+     "why": "El prefijo / coincide con todas las URL."
+    }
+   ],
+   "concept": "Las reglas Disallow funcionan por prefijo de ruta.",
+   "pitfall": "Publicar en producción el robots.txt del ambiente de pruebas.",
+   "sec": 50,
+   "refs": [
+    "robots"
+   ],
+   "tags": [
+    "robots"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-005",
+   "sub": "Sitemap",
+   "comp": "Construir un sitemap válido",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Cuáles afirmaciones sobre los sitemaps XML para Google son correctas? Marca todas las que correspondan.",
+   "options": [
+    {
+     "t": "Google ignora los valores priority y changefreq",
+     "ok": true,
+     "why": "La documentación lo indica expresamente."
+    },
+    {
+     "t": "lastmod sirve si refleja con exactitud el último cambio relevante",
+     "ok": true,
+     "why": "Google lo usa cuando es consistente y verificable."
+    },
+    {
+     "t": "Un archivo admite hasta 50.000 URL o 50 MB sin comprimir",
+     "ok": true,
+     "why": "Si se supera, hay que dividirlo, opcionalmente con un índice de sitemaps."
+    },
+    {
+     "t": "Incluir una URL en el sitemap garantiza que será indexada",
+     "ok": false,
+     "why": "Es una ayuda para descubrirla, no una garantía."
+    },
+    {
+     "t": "Conviene listar también las URL que redirigen o tienen noindex",
+     "ok": false,
+     "why": "El sitemap debe listar las URL canónicas que se quieren mostrar."
+    }
+   ],
+   "concept": "El sitemap informa al buscador las URL que interesa rastrear.",
+   "pitfall": "Actualizar lastmod en todas las páginas cada día sin cambios reales.",
+   "sec": 50,
+   "refs": [
+    "sitemap"
+   ],
+   "tags": [
+    "sitemap"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "seo-006",
+   "sub": "Canonical",
+   "comp": "Consolidar URL duplicadas",
+   "level": 2,
+   "type": "single",
+   "stem": "Una noticia se puede abrir con y sin parámetros de seguimiento en la URL, mostrando el mismo contenido. ¿Qué indica rel=\"canonical\"?",
+   "code": {
+    "lang": "html",
+    "text": "<link rel=\"canonical\" href=\"https://www.ejemplo.cl/noticias/admision\">"
+   },
+   "options": [
+    {
+     "t": "Que las variantes quedan prohibidas para cualquier rastreador",
+     "ok": false,
+     "why": "Eso sería materia de robots.txt, y no es lo que expresa canonical."
+    },
+    {
+     "t": "Que las variantes deben redirigir al navegador a la URL principal",
+     "ok": false,
+     "why": "canonical no redirige a los usuarios."
+    },
+    {
+     "t": "Cuál es la URL preferida para representar ese contenido",
+     "ok": true,
+     "why": "Ayuda a consolidar señales de las variantes."
+    },
+    {
+     "t": "Que la página debe quedar fuera de los resultados de búsqueda",
+     "ok": false,
+     "why": "Eso es noindex."
+    }
+   ],
+   "concept": "canonical es una señal fuerte, pero Google puede elegir otra URL.",
+   "pitfall": "Apuntar el canonical de todas las páginas a la portada.",
+   "sec": 50,
+   "refs": [
+    "canonical"
+   ],
+   "tags": [
+    "canonical"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-007",
+   "sub": "Redirecciones",
+   "comp": "Elegir el código de redirección",
+   "level": 2,
+   "type": "single",
+   "stem": "Al migrar el portal, la URL de una sección cambia de forma definitiva. ¿Qué respuesta debe entregar la URL antigua?",
+   "options": [
+    {
+     "t": "Una redirección 302 a la portada del sitio nuevo",
+     "ok": false,
+     "why": "302 es temporal y la portada no es el contenido equivalente."
+    },
+    {
+     "t": "Una redirección 301 a la página equivalente nueva",
+     "ok": true,
+     "why": "Indica un traslado permanente y lleva a personas y rastreadores al contenido correcto."
+    },
+    {
+     "t": "Un código 404 para que el buscador descubra la URL nueva",
+     "ok": false,
+     "why": "Rompe enlaces y no informa el destino."
+    },
+    {
+     "t": "Un código 200 con un aviso de que la página se movió",
+     "ok": false,
+     "why": "Mantiene la URL antigua como página válida."
+    }
+   ],
+   "concept": "301 y 308 son permanentes; 302 y 307, temporales.",
+   "pitfall": "Redirigir todo a la portada tras una migración.",
+   "sec": 50,
+   "refs": [
+    "redirects"
+   ],
+   "tags": [
+    "redirecciones"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-008",
+   "sub": "Datos estructurados",
+   "comp": "Marcar una noticia",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué se logra al agregar datos estructurados NewsArticle en formato JSON-LD a una noticia?",
+   "code": {
+    "lang": "json",
+    "text": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"NewsArticle\",\n  \"headline\": \"Abierta la admisión 2027\",\n  \"datePublished\": \"2026-12-01\"\n}"
+   },
+   "options": [
+    {
+     "t": "Describir el contenido para que el buscador lo entienda y pueda ofrecer resultados enriquecidos",
+     "ok": true,
+     "why": "No garantiza que se muestren ni mejora por sí solo la posición."
+    },
+    {
+     "t": "Obligar a las redes sociales a usar una imagen determinada al compartir el enlace",
+     "ok": false,
+     "why": "Las vistas previas sociales usan principalmente metaetiquetas como Open Graph."
+    },
+    {
+     "t": "Reemplazar el texto visible de la página para los usuarios que llegan desde el buscador",
+     "ok": false,
+     "why": "El marcado debe corresponder al contenido visible, no sustituirlo."
+    },
+    {
+     "t": "Asegurar que la noticia aparezca en la primera posición de las búsquedas relacionadas",
+     "ok": false,
+     "why": "No existe tal garantía."
+    }
+   ],
+   "concept": "Los datos estructurados usan el vocabulario schema.org.",
+   "pitfall": "Marcar información que no está visible en la página.",
+   "sec": 50,
+   "refs": [
+    "datos"
+   ],
+   "tags": [
+    "datos estructurados"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-009",
+   "sub": "SEO off-page",
+   "comp": "Distinguir tácticas legítimas",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál de estas acciones es una estrategia off-page acorde con las políticas de Google?",
+   "options": [
+    {
+     "t": "Comprar enlaces que traspasen autoridad desde sitios sin relación",
+     "ok": false,
+     "why": "La compra de enlaces para posicionar es spam de enlaces."
+    },
+    {
+     "t": "Intercambiar enlaces masivamente entre sitios creados para ello",
+     "ok": false,
+     "why": "Es un esquema de enlaces."
+    },
+    {
+     "t": "Publicar comentarios automáticos con el enlace en foros ajenos",
+     "ok": false,
+     "why": "Es spam generado automáticamente."
+    },
+    {
+     "t": "Difundir investigaciones propias para que medios las citen y enlacen",
+     "ok": true,
+     "why": "El enlace se gana por el valor del contenido."
+    }
+   ],
+   "concept": "Off-page: señales externas, como enlaces y menciones.",
+   "pitfall": "Medir la calidad solo por la cantidad de enlaces.",
+   "example": "Un enlace pagado legítimo se marca con rel=\"sponsored\".",
+   "sec": 50,
+   "refs": [
+    "spam"
+   ],
+   "tags": [
+    "seo off-page"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-010",
+   "sub": "SEM",
+   "comp": "Calcular el costo por clic",
+   "level": 1,
+   "type": "numeric",
+   "stem": "Una campaña de búsqueda gastó $180.000, tuvo 24.000 impresiones y 720 clics. ¿Cuál fue el costo por clic promedio, en pesos?",
+   "answer": 250,
+   "tol": 0.5,
+   "why": "CPC = costo / clics = 180000 / 720 = 250 pesos. El CTR sería 720 / 24000 = 3 %.",
+   "concept": "CPC es costo por clic; CTR es clics sobre impresiones.",
+   "pitfall": "Dividir el costo por impresiones.",
+   "sec": 35,
+   "refs": [],
+   "tags": [
+    "sem"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "seo-011",
+   "sub": "SEM",
+   "comp": "Interpretar el nivel de calidad",
+   "level": 3,
+   "type": "single",
+   "stem": "En Google Ads, ¿qué componentes considera el diagnóstico de nivel de calidad de una palabra clave?",
+   "options": [
+    {
+     "t": "Presupuesto diario, puja máxima y antigüedad de la cuenta publicitaria",
+     "ok": false,
+     "why": "No son componentes del nivel de calidad."
+    },
+    {
+     "t": "Cantidad de enlaces externos, autoridad del dominio y edad del sitio",
+     "ok": false,
+     "why": "Son nociones de SEO, no del nivel de calidad."
+    },
+    {
+     "t": "CTR esperado, relevancia del anuncio y experiencia en la página de destino",
+     "ok": true,
+     "why": "Son los tres componentes que informa Google Ads."
+    },
+    {
+     "t": "Número de seguidores, publicaciones por semana y alcance en redes",
+     "ok": false,
+     "why": "No intervienen."
+    }
+   ],
+   "concept": "El nivel de calidad es una herramienta de diagnóstico de 1 a 10.",
+   "pitfall": "Pensar que solo la puja decide la posición del anuncio.",
+   "sec": 70,
+   "refs": [
+    "ads"
+   ],
+   "tags": [
+    "sem"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-012",
+   "sub": "Core Web Vitals",
+   "comp": "Asociar cada métrica con lo que mide",
+   "level": 1,
+   "type": "match",
+   "stem": "Relaciona cada métrica Core Web Vital con su aspecto y umbral considerado bueno.",
+   "pairs": [
+    [
+     "LCP",
+     "Carga del contenido principal; 2,5 s o menos"
+    ],
+    [
+     "INP",
+     "Respuesta a las interacciones; 200 ms o menos"
+    ],
+    [
+     "CLS",
+     "Estabilidad visual; 0,1 o menos"
+    ]
+   ],
+   "why": "Los umbrales se evalúan en el percentil 75 de las cargas, separando móvil y escritorio.",
+   "concept": "INP reemplazó a FID como Core Web Vital en 2024.",
+   "pitfall": "Seguir citando FID como métrica vigente.",
+   "sec": 35,
+   "refs": [
+    "vitals"
+   ],
+   "tags": [
+    "core web vitals"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "seo-013",
+   "sub": "Core Web Vitals",
+   "comp": "Mejorar el LCP",
+   "level": 3,
+   "type": "single",
+   "stem": "El LCP de la portada es de 5 s y el elemento principal es una imagen destacada. ¿Qué cambio es el más adecuado?",
+   "options": [
+    {
+     "t": "Agregarle loading=\"lazy\" y cargarla después mediante un script del carrusel",
+     "ok": false,
+     "why": "Retrasa precisamente el recurso principal."
+    },
+    {
+     "t": "Mostrar una animación de espera durante varios segundos antes de la imagen",
+     "ok": false,
+     "why": "No acelera la carga y puede empeorar la métrica."
+    },
+    {
+     "t": "Servirla liviana y bien dimensionada, descubrible en el HTML y sin carga diferida",
+     "ok": true,
+     "why": "La imagen del LCP debe empezar a descargarse pronto y pesar lo justo."
+    },
+    {
+     "t": "Convertirla en PNG sin compresión para evitar pérdidas de calidad visibles",
+     "ok": false,
+     "why": "Aumenta el peso."
+    }
+   ],
+   "concept": "LCP depende del servidor, del descubrimiento, la descarga y el renderizado del recurso.",
+   "pitfall": "Aplicar lazy loading a todas las imágenes, incluida la principal.",
+   "sec": 70,
+   "refs": [
+    "lcp"
+   ],
+   "tags": [
+    "core web vitals"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-014",
+   "sub": "Core Web Vitals",
+   "comp": "Reducir el CLS",
+   "level": 2,
+   "type": "single",
+   "stem": "Al cargar una noticia, el texto salta hacia abajo cuando aparecen las imágenes. ¿Cuál es la corrección básica?",
+   "options": [
+    {
+     "t": "Aumentar el tiempo de caché de las imágenes en el servidor",
+     "ok": false,
+     "why": "Ayuda en visitas repetidas, pero no reserva espacio."
+    },
+    {
+     "t": "Declarar width y height, o aspect-ratio, para reservar el espacio",
+     "ok": true,
+     "why": "El navegador reserva la caja antes de descargar la imagen."
+    },
+    {
+     "t": "Cambiar el formato de las imágenes de JPEG a un GIF liviano",
+     "ok": false,
+     "why": "El formato no evita el desplazamiento."
+    },
+    {
+     "t": "Cargar todas las imágenes con un script al final de la página",
+     "ok": false,
+     "why": "Agravaría los saltos si no se reserva espacio."
+    }
+   ],
+   "concept": "CLS mide desplazamientos inesperados del contenido.",
+   "pitfall": "Fijar solo el ancho por CSS sin relación de aspecto.",
+   "sec": 50,
+   "refs": [
+    "cls"
+   ],
+   "tags": [
+    "core web vitals"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-015",
+   "sub": "Caché",
+   "comp": "Configurar caché de recursos",
+   "level": 3,
+   "type": "single",
+   "stem": "Los archivos CSS y JS se publican con un hash en el nombre, por ejemplo app.3f9a1c.js. ¿Qué cabecera es la más apropiada para ellos?",
+   "options": [
+    {
+     "t": "Cache-Control: private, max-age=0, must-revalidate",
+     "ok": false,
+     "why": "Caduca de inmediato y limita cachés compartidas."
+    },
+    {
+     "t": "Cache-Control: no-store",
+     "ok": false,
+     "why": "Obliga a descargar siempre y desaprovecha el hash."
+    },
+    {
+     "t": "Cache-Control: no-cache, max-age=0",
+     "ok": false,
+     "why": "Obliga a revalidar en cada uso, innecesario con nombres versionados."
+    },
+    {
+     "t": "Cache-Control: public, max-age=31536000, immutable",
+     "ok": true,
+     "why": "Si cambia el contenido cambia el nombre, así que se pueden conservar por largo tiempo."
+    }
+   ],
+   "concept": "Recursos versionados: caché larga. HTML: revalidación.",
+   "pitfall": "Poner caché de un año a un HTML cuya URL no cambia.",
+   "sec": 70,
+   "refs": [
+    "cache"
+   ],
+   "tags": [
+    "caché"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-016",
+   "sub": "Imágenes",
+   "comp": "Servir imágenes adaptables",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Para qué sirven los atributos srcset y sizes en una imagen?",
+   "code": {
+    "lang": "html",
+    "text": "<img src=\"foto-800.jpg\"\n     srcset=\"foto-400.jpg 400w, foto-800.jpg 800w, foto-1600.jpg 1600w\"\n     sizes=\"(max-width: 600px) 100vw, 800px\"\n     alt=\"Estudiantes en la biblioteca\" width=\"800\" height=\"533\">"
+   },
+   "options": [
+    {
+     "t": "Comprimir automáticamente en el servidor una única imagen antes de cada descarga",
+     "ok": false,
+     "why": "No comprimen; solo ofrecen alternativas ya generadas."
+    },
+    {
+     "t": "Permitir que el navegador elija la versión adecuada al ancho y densidad de la pantalla",
+     "ok": true,
+     "why": "Evita enviar a un teléfono la imagen de escritorio."
+    },
+    {
+     "t": "Obligar a descargar todas las versiones para cambiar entre ellas sin esperas",
+     "ok": false,
+     "why": "El navegador elige una."
+    },
+    {
+     "t": "Entregar el texto alternativo en distintos idiomas según el navegador del visitante",
+     "ok": false,
+     "why": "El texto alternativo va en alt."
+    }
+   ],
+   "concept": "srcset lista candidatos; sizes informa el ancho que ocupará la imagen.",
+   "pitfall": "Escalar con CSS una foto de varios miles de píxeles.",
+   "sec": 50,
+   "refs": [
+    "imagenes"
+   ],
+   "tags": [
+    "imágenes"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-017",
+   "sub": "Lighthouse",
+   "comp": "Interpretar datos de laboratorio y de campo",
+   "level": 3,
+   "type": "single",
+   "stem": "Lighthouse entrega 95 en rendimiento, pero el informe de Core Web Vitals de Search Console marca URL deficientes. ¿Cómo se explica?",
+   "options": [
+    {
+     "t": "Lighthouse evalúa solo el SEO y no entrega información alguna sobre el rendimiento",
+     "ok": false,
+     "why": "Lighthouse tiene una categoría de rendimiento."
+    },
+    {
+     "t": "Lighthouse mide una carga simulada; Search Console usa datos de usuarios reales",
+     "ok": true,
+     "why": "Las condiciones, dispositivos e interacciones reales pueden diferir."
+    },
+    {
+     "t": "El puntaje 95 asegura buenas métricas y el informe de campo se puede descartar",
+     "ok": false,
+     "why": "Un puntaje de laboratorio no garantiza la experiencia real."
+    },
+    {
+     "t": "Search Console se calcula con Lighthouse, por lo que uno de los dos tiene un error",
+     "ok": false,
+     "why": "Se basa en datos de campo del informe de experiencia de usuarios de Chrome."
+    }
+   ],
+   "concept": "Datos de laboratorio diagnostican; datos de campo describen la experiencia real.",
+   "pitfall": "Optimizar solo el puntaje.",
+   "sec": 70,
+   "refs": [
+    "lighthouse",
+    "vitals"
+   ],
+   "tags": [
+    "lighthouse"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-018",
+   "sub": "Auditoría técnica",
+   "comp": "Priorizar el diagnóstico de indexación",
+   "level": 4,
+   "type": "order",
+   "stem": "Una noticia nueva no aparece en Google. Ordena las comprobaciones desde la condición más básica hasta la mejora posterior.",
+   "items": [
+    "Confirmar que la URL responde 200 y es accesible públicamente",
+    "Revisar que robots.txt permita rastrearla y que no tenga noindex",
+    "Revisar el canonical y la inspección de URL en Search Console",
+    "Mejorar enlaces internos y sitemap, y solicitar la indexación"
+   ],
+   "why": "Primero acceso, luego permisos, después la selección de la URL y finalmente el descubrimiento.",
+   "concept": "Rastreo, indexación y posicionamiento son etapas distintas.",
+   "pitfall": "Cambiar palabras clave cuando la página ni siquiera puede indexarse.",
+   "sec": 90,
+   "refs": [
+    "starter",
+    "noindex"
+   ],
+   "tags": [
+    "auditoría técnica"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-019",
+   "sub": "Enlaces",
+   "comp": "Crear enlaces rastreables",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué marcado permite a Google seguir con seguridad un enlace del menú?",
+   "options": [
+    {
+     "t": "<button data-url=\"/admision\">Admisión</button>",
+     "ok": false,
+     "why": "Un botón con atributo de datos no es un enlace."
+    },
+    {
+     "t": "<a href=\"javascript:ir('admision')\">Admisión</a>",
+     "ok": false,
+     "why": "La URL javascript: no es recomendable."
+    },
+    {
+     "t": "<span onclick=\"ir('/admision')\">Admisión</span>",
+     "ok": false,
+     "why": "Un manejador de clic no es un enlace rastreable recomendado."
+    },
+    {
+     "t": "<a href=\"/admision\">Admisión</a>",
+     "ok": true,
+     "why": "Es un elemento a con href hacia una URL real."
+    }
+   ],
+   "concept": "Google sigue de forma fiable los elementos a con atributo href.",
+   "pitfall": "Construir la navegación solo con eventos de JavaScript.",
+   "sec": 50,
+   "refs": [
+    "enlaces"
+   ],
+   "tags": [
+    "enlaces"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "seo-020",
+   "sub": "Enlaces",
+   "comp": "Redactar el texto ancla",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Cuál es el mejor texto para el enlace a las bases de una beca?",
+   "options": [
+    {
+     "t": "https://ejemplo.cl/doc?id=88213&v=2",
+     "ok": false,
+     "why": "La URL no describe el destino."
+    },
+    {
+     "t": "Bases de la beca de excelencia 2027",
+     "ok": true,
+     "why": "Se entiende incluso fuera de contexto."
+    },
+    {
+     "t": "Haga clic aquí para ver más información",
+     "ok": false,
+     "why": "Es genérico."
+    },
+    {
+     "t": "Beca becas beneficios ayuda arancel gratis",
+     "ok": false,
+     "why": "Es relleno de palabras clave."
+    }
+   ],
+   "concept": "El texto ancla describe la página de destino.",
+   "pitfall": "Repetir \"leer más\" en todas las tarjetas.",
+   "sec": 35,
+   "refs": [
+    "enlaces"
+   ],
+   "tags": [
+    "enlaces"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "seo-021",
+   "sub": "Fragmentos",
+   "comp": "Entender la metadescripción",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué se puede esperar de la meta description de una página?",
+   "options": [
+    {
+     "t": "Google la mostrará siempre, exactamente como se escribió",
+     "ok": false,
+     "why": "No está garantizado."
+    },
+    {
+     "t": "Google puede usarla como fragmento si describe mejor la página",
+     "ok": true,
+     "why": "El fragmento suele generarse desde el contenido."
+    },
+    {
+     "t": "Es el principal factor que determina la posición orgánica",
+     "ok": false,
+     "why": "Su función es describir en el resultado."
+    },
+    {
+     "t": "Debe ser idéntica en todas las páginas para reforzar la marca",
+     "ok": false,
+     "why": "Se recomienda que sea única."
+    }
+   ],
+   "concept": "Una buena descripción resume la página y puede influir en el clic.",
+   "pitfall": "Llenarla de palabras clave.",
+   "sec": 50,
+   "refs": [
+    "snippet"
+   ],
+   "tags": [
+    "fragmentos"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "seo-022",
+   "sub": "Internacional",
+   "comp": "Configurar hreflang",
+   "level": 4,
+   "type": "single",
+   "stem": "Una página en español declara con hreflang su versión en inglés, pero la inglesa no declara la española. ¿Qué ocurre?",
+   "options": [
+    {
+     "t": "Google puede ignorar la anotación por falta de enlace recíproco",
+     "ok": true,
+     "why": "Cada versión debe listarse a sí misma y a las demás."
+    },
+    {
+     "t": "La anotación basta porque se define desde la página principal",
+     "ok": false,
+     "why": "Debe ser recíproca."
+    },
+    {
+     "t": "La versión inglesa queda marcada con noindex",
+     "ok": false,
+     "why": "hreflang no controla indexación."
+    },
+    {
+     "t": "Google redirige automáticamente a quienes visitan la versión en inglés",
+     "ok": false,
+     "why": "hreflang no redirige."
+    }
+   ],
+   "concept": "hreflang señala variantes por idioma y región.",
+   "pitfall": "Usar solo un código de país, como \"cl\", en vez de idioma.",
+   "sec": 90,
+   "refs": [
+    "hreflang"
+   ],
+   "tags": [
+    "internacional"
+   ],
+   "evidence": "complementario",
+   "verified": "doc"
+  },
+  {
+   "id": "seo-023",
+   "sub": "SEM",
+   "comp": "Elegir la concordancia de palabras clave",
+   "level": 2,
+   "type": "single",
+   "stem": "En Google Ads, ¿cómo se escribe una palabra clave en concordancia exacta?",
+   "options": [
+    {
+     "t": "[diplomado marketing]",
+     "ok": true,
+     "why": "Los corchetes indican concordancia exacta."
+    },
+    {
+     "t": "\"diplomado marketing\"",
+     "ok": false,
+     "why": "Las comillas indican concordancia de frase."
+    },
+    {
+     "t": "-diplomado marketing",
+     "ok": false,
+     "why": "El signo menos se usa para excluir."
+    },
+    {
+     "t": "diplomado marketing",
+     "ok": false,
+     "why": "Sin signos es concordancia amplia."
+    }
+   ],
+   "concept": "La concordancia exacta alcanza búsquedas con el mismo significado o intención.",
+   "pitfall": "Creer que exacta exige las mismas letras.",
+   "sec": 50,
+   "refs": [
+    "concordancia"
+   ],
+   "tags": [
+    "sem"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "seo-024",
+   "sub": "SEM",
+   "comp": "Usar palabras clave negativas",
+   "level": 2,
+   "type": "single",
+   "stem": "Un anuncio de un diplomado pagado recibe muchos clics de búsquedas con la palabra \"gratis\". ¿Qué ajuste es directo?",
+   "options": [
+    {
+     "t": "Agregar \"gratis\" como palabra clave negativa",
+     "ok": true,
+     "why": "Evita mostrar el anuncio en esas búsquedas."
+    },
+    {
+     "t": "Subir la puja de todas las palabras clave",
+     "ok": false,
+     "why": "Encarece sin filtrar."
+    },
+    {
+     "t": "Agregar \"gratis\" como palabra clave en concordancia amplia",
+     "ok": false,
+     "why": "Aumentaría esas búsquedas."
+    },
+    {
+     "t": "Poner \"gratis\" en el título del anuncio",
+     "ok": false,
+     "why": "Atrae justamente a ese público."
+    }
+   ],
+   "concept": "Las negativas excluyen búsquedas no deseadas.",
+   "pitfall": "No revisar el informe de términos de búsqueda.",
+   "sec": 50,
+   "refs": [
+    "concordancia"
+   ],
+   "tags": [
+    "sem"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-025",
+   "sub": "SEM",
+   "comp": "Calcular el costo por adquisición",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Una campaña gastó $450.000 y obtuvo 36 inscripciones. ¿Cuál fue el costo por inscripción, en pesos?",
+   "answer": 12500,
+   "tol": 1,
+   "why": "CPA = costo / conversiones = 450000 / 36 = 12500 pesos.",
+   "concept": "El CPA relaciona la inversión con las acciones logradas.",
+   "pitfall": "Dividir por clics y obtener el CPC.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "sem"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "seo-026",
+   "sub": "Search Console",
+   "comp": "Interpretar el informe de rendimiento",
+   "level": 3,
+   "type": "single",
+   "stem": "Una página tiene muchas impresiones en Search Console, posición media 4 y un CTR muy bajo. ¿Qué conviene revisar primero?",
+   "options": [
+    {
+     "t": "Si la propiedad tiene un sitemap registrado",
+     "ok": false,
+     "why": "No explica un CTR bajo."
+    },
+    {
+     "t": "Si el servidor permite que los rastreadores accedan a esa página",
+     "ok": false,
+     "why": "Si aparece con impresiones, ya fue descubierta."
+    },
+    {
+     "t": "Si los archivos CSS tienen caché de un año",
+     "ok": false,
+     "why": "No es la causa directa."
+    },
+    {
+     "t": "Si el título y el fragmento responden a lo que se busca",
+     "ok": true,
+     "why": "Se muestra, pero convence poco para el clic."
+    }
+   ],
+   "concept": "CTR = clics / impresiones.",
+   "pitfall": "Comparar CTR sin considerar la posición ni la consulta.",
+   "sec": 70,
+   "refs": [],
+   "tags": [
+    "search console"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-027",
+   "sub": "Errores",
+   "comp": "Detectar un falso 404",
+   "level": 3,
+   "type": "single",
+   "stem": "Las noticias eliminadas muestran \"Contenido no encontrado\", pero responden con código 200. ¿Cómo se conoce este problema y cómo se corrige?",
+   "options": [
+    {
+     "t": "Redirección en cadena; añadir una redirección 302",
+     "ok": false,
+     "why": "No hay cadena."
+    },
+    {
+     "t": "Soft 404; responder 404 o 410 si no hay reemplazo",
+     "ok": true,
+     "why": "El código debe reflejar que el recurso no existe."
+    },
+    {
+     "t": "Contenido duplicado; agregar un canonical hacia la portada",
+     "ok": false,
+     "why": "No corrige el estado."
+    },
+    {
+     "t": "Bloqueo de rastreo; permitir la ruta en robots.txt",
+     "ok": false,
+     "why": "La página sí se rastrea."
+    }
+   ],
+   "concept": "El código HTTP comunica el estado real del recurso.",
+   "pitfall": "Redirigir todo lo eliminado a la portada.",
+   "sec": 70,
+   "refs": [
+    "redirects"
+   ],
+   "tags": [
+    "errores"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-028",
+   "sub": "Redirecciones",
+   "comp": "Evitar cadenas de redirección",
+   "level": 3,
+   "type": "single",
+   "stem": "Tras dos migraciones, A redirige a B y B redirige a C. ¿Cuál es la mejora recomendable?",
+   "options": [
+    {
+     "t": "Eliminar la redirección de A y dejar un 404",
+     "ok": false,
+     "why": "Rompe enlaces existentes."
+    },
+    {
+     "t": "Hacer que A y B redirijan directamente a C",
+     "ok": true,
+     "why": "Reduce saltos y tiempos."
+    },
+    {
+     "t": "Hacer que C redirija nuevamente hacia A",
+     "ok": false,
+     "why": "Crearía un bucle."
+    },
+    {
+     "t": "Reemplazar los saltos por avisos con enlaces",
+     "ok": false,
+     "why": "Obliga a la persona a avanzar a mano."
+    }
+   ],
+   "concept": "Cada salto agrega latencia y riesgo.",
+   "pitfall": "Acumular reglas sin revisar las anteriores.",
+   "sec": 70,
+   "refs": [
+    "redirects"
+   ],
+   "tags": [
+    "redirecciones"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-029",
+   "sub": "Rendimiento",
+   "comp": "Evitar recursos que bloquean el renderizado",
+   "level": 3,
+   "type": "single",
+   "stem": "Un script de terceros en el head, que no es necesario para mostrar el contenido, retrasa la primera visualización. ¿Qué atributo ayuda?",
+   "options": [
+    {
+     "t": "preload",
+     "ok": false,
+     "why": "No es un atributo booleano de script; preload es un valor de rel en link."
+    },
+    {
+     "t": "defer",
+     "ok": true,
+     "why": "Descarga en paralelo y ejecuta tras analizar el documento."
+    },
+    {
+     "t": "integrity",
+     "ok": false,
+     "why": "Verifica que el archivo no haya sido alterado."
+    },
+    {
+     "t": "nomodule",
+     "ok": false,
+     "why": "Solo evita ejecutar en navegadores con módulos."
+    }
+   ],
+   "concept": "Un script clásico sin async ni defer detiene el análisis del HTML.",
+   "pitfall": "Usar async en scripts que dependen del orden.",
+   "example": "<script src=\"widget.js\" defer></script>",
+   "sec": 70,
+   "refs": [
+    "lcp"
+   ],
+   "tags": [
+    "rendimiento"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-030",
+   "sub": "Rendimiento",
+   "comp": "Diagnosticar una mala respuesta a interacciones",
+   "level": 4,
+   "type": "single",
+   "stem": "El INP es alto: al abrir el menú, la página tarda en reaccionar. ¿Cuál es la causa que conviene investigar primero?",
+   "options": [
+    {
+     "t": "Una meta description más larga que lo habitual",
+     "ok": false,
+     "why": "No se ejecuta al interactuar."
+    },
+    {
+     "t": "Un sitemap con demasiadas direcciones antiguas",
+     "ok": false,
+     "why": "No interviene en la interacción."
+    },
+    {
+     "t": "Imágenes sin texto alternativo dentro de las opciones del menú principal",
+     "ok": false,
+     "why": "Afecta accesibilidad, no la respuesta."
+    },
+    {
+     "t": "Tareas largas de JavaScript que ocupan el hilo principal",
+     "ok": true,
+     "why": "Impiden procesar y pintar la respuesta."
+    }
+   ],
+   "concept": "INP refleja la latencia de las interacciones hasta el siguiente pintado.",
+   "pitfall": "Medir solo la carga inicial.",
+   "sec": 90,
+   "refs": [
+    "vitals"
+   ],
+   "tags": [
+    "rendimiento"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-031",
+   "sub": "Caché",
+   "comp": "Explicar la revalidación condicional",
+   "level": 3,
+   "type": "single",
+   "stem": "El navegador envía If-None-Match con el ETag guardado y el recurso no cambió. ¿Qué responde un servidor bien configurado?",
+   "options": [
+    {
+     "t": "204 No Content, borrando la copia almacenada",
+     "ok": false,
+     "why": "204 no significa que la copia siga vigente."
+    },
+    {
+     "t": "304 Not Modified, sin volver a enviar el contenido",
+     "ok": true,
+     "why": "El navegador reutiliza su copia."
+    },
+    {
+     "t": "200 OK, enviando otra vez el archivo completo junto a un ETag distinto",
+     "ok": false,
+     "why": "Desaprovecha la validación."
+    },
+    {
+     "t": "301 Moved Permanently hacia la copia en caché",
+     "ok": false,
+     "why": "No es una redirección."
+    }
+   ],
+   "concept": "ETag identifica una versión del recurso.",
+   "pitfall": "Creer que no-cache prohíbe almacenar.",
+   "sec": 70,
+   "refs": [
+    "cache"
+   ],
+   "tags": [
+    "caché"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-032",
+   "sub": "Móvil",
+   "comp": "Entender la indexación centrada en móviles",
+   "level": 2,
+   "type": "single",
+   "stem": "La versión móvil de un portal oculta del HTML parte importante del texto que sí existe en escritorio. ¿Qué riesgo hay?",
+   "options": [
+    {
+     "t": "Que el sitio de escritorio quede bloqueado",
+     "ok": false,
+     "why": "No se bloquea."
+    },
+    {
+     "t": "Que Google no considere ese texto al indexar",
+     "ok": true,
+     "why": "Google indexa principalmente con el rastreador móvil."
+    },
+    {
+     "t": "Que el sitemap deje de ser un XML válido",
+     "ok": false,
+     "why": "No tiene relación."
+    },
+    {
+     "t": "Que Google indexe dos veces todo el sitio",
+     "ok": false,
+     "why": "No es la consecuencia."
+    }
+   ],
+   "concept": "Indexación mobile-first: se usa la versión móvil del contenido.",
+   "pitfall": "Revisar el SEO solo en computador.",
+   "sec": 50,
+   "refs": [
+    "starter"
+   ],
+   "tags": [
+    "móvil"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-033",
+   "sub": "SEO on-page",
+   "comp": "Descartar la etiqueta meta keywords",
+   "level": 1,
+   "type": "tf",
+   "stem": "Completar la etiqueta meta keywords con muchos términos mejora el posicionamiento en Google.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "Google no la utiliza para su búsqueda web."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: Google ignora meta keywords."
+    }
+   ],
+   "concept": "Importan el contenido útil, los títulos y la estructura.",
+   "pitfall": "Dedicar tiempo a campos que el buscador ignora.",
+   "sec": 35,
+   "refs": [
+    "starter"
+   ],
+   "tags": [
+    "seo on-page"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-034",
+   "sub": "Datos estructurados",
+   "comp": "Validar el marcado",
+   "level": 3,
+   "type": "multi",
+   "stem": "¿Cuáles acciones son adecuadas antes y después de publicar datos estructurados? Marca todas las correctas.",
+   "options": [
+    {
+     "t": "Revisar en Search Console los informes de errores",
+     "ok": true,
+     "why": "Permite detectar problemas en producción."
+    },
+    {
+     "t": "Marcar toda página como producto aunque no venda nada",
+     "ok": false,
+     "why": "El tipo debe describir el contenido real."
+    },
+    {
+     "t": "Hacer que el marcado coincida con lo visible en la página",
+     "ok": true,
+     "why": "Es una condición de las directrices."
+    },
+    {
+     "t": "Agregar valoraciones inventadas para destacar el resultado",
+     "ok": false,
+     "why": "Es engañoso e infringe las directrices."
+    },
+    {
+     "t": "Probar la página con la prueba de resultados enriquecidos",
+     "ok": true,
+     "why": "Detecta errores y tipos admitidos."
+    }
+   ],
+   "concept": "Un marcado válido no garantiza un resultado enriquecido.",
+   "pitfall": "Validar la sintaxis y olvidar las directrices.",
+   "sec": 70,
+   "refs": [
+    "datos"
+   ],
+   "tags": [
+    "datos estructurados"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "seo-035",
+   "sub": "Archivos y metadatos",
+   "comp": "Asociar cada mecanismo con su función",
+   "level": 2,
+   "type": "match",
+   "stem": "Relaciona cada mecanismo técnico con lo que hace.",
+   "pairs": [
+    [
+     "robots.txt",
+     "Indica qué rutas pueden rastrearse"
+    ],
+    [
+     "noindex",
+     "Pide excluir una página del índice"
+    ],
+    [
+     "sitemap.xml",
+     "Informa URL que interesa descubrir"
+    ],
+    [
+     "Open Graph",
+     "Define la vista previa al compartir en redes"
+    ]
+   ],
+   "why": "Rastreo, indexación, descubrimiento y presentación social son cosas distintas.",
+   "concept": "Cada mecanismo actúa en una etapa diferente.",
+   "pitfall": "Intentar resolver todo con robots.txt.",
+   "sec": 50,
+   "refs": [
+    "robots",
+    "noindex",
+    "sitemap"
+   ],
+   "tags": [
+    "archivos y metadatos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  }
+ ],
+ "mixed": [
+  "seo-001",
+  "seo-002",
+  "seo-003",
+  "seo-004",
+  "seo-005",
+  "seo-006",
+  "seo-007",
+  "seo-008",
+  "seo-009",
+  "seo-010",
+  "seo-011",
+  "seo-012",
+  "seo-013",
+  "seo-014",
+  "seo-015",
+  "seo-016",
+  "seo-017",
+  "seo-018",
+  "seo-019",
+  "seo-020",
+  "seo-021",
+  "seo-022",
+  "seo-023",
+  "seo-024",
+  "seo-025",
+  "seo-026",
+  "seo-027",
+  "seo-028",
+  "seo-029",
+  "seo-030",
+  "seo-031",
+  "seo-032",
+  "seo-033",
+  "seo-034",
+  "seo-035"
+ ]
+}

@@ -1,0 +1,3148 @@
+{
+ "schemaVersion": 1,
+ "area": "python",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "stdtypes",
+   "title": "Tipos integrados",
+   "url": "https://docs.python.org/3/library/stdtypes.html"
+  },
+  {
+   "id": "functions",
+   "title": "Funciones integradas",
+   "url": "https://docs.python.org/3/library/functions.html"
+  },
+  {
+   "id": "floating",
+   "title": "Aritmética de punto flotante",
+   "url": "https://docs.python.org/3/tutorial/floatingpoint.html"
+  },
+  {
+   "id": "math",
+   "title": "Módulo math",
+   "url": "https://docs.python.org/3/library/math.html"
+  },
+  {
+   "id": "copy",
+   "title": "Módulo copy",
+   "url": "https://docs.python.org/3/library/copy.html"
+  },
+  {
+   "id": "faq-prog",
+   "title": "Preguntas frecuentes de programación",
+   "url": "https://docs.python.org/3/faq/programming.html"
+  },
+  {
+   "id": "collections",
+   "title": "Módulo collections",
+   "url": "https://docs.python.org/3/library/collections.html"
+  },
+  {
+   "id": "sorting",
+   "title": "Técnicas de ordenamiento",
+   "url": "https://docs.python.org/3/howto/sorting.html"
+  },
+  {
+   "id": "datastructures",
+   "title": "Tutorial: estructuras de datos",
+   "url": "https://docs.python.org/3/tutorial/datastructures.html"
+  },
+  {
+   "id": "classes",
+   "title": "Tutorial: clases",
+   "url": "https://docs.python.org/3/tutorial/classes.html"
+  },
+  {
+   "id": "errors",
+   "title": "Tutorial: errores y excepciones",
+   "url": "https://docs.python.org/3/tutorial/errors.html"
+  },
+  {
+   "id": "exceptions",
+   "title": "Excepciones integradas",
+   "url": "https://docs.python.org/3/library/exceptions.html"
+  },
+  {
+   "id": "dataclasses",
+   "title": "Módulo dataclasses",
+   "url": "https://docs.python.org/3/library/dataclasses.html"
+  },
+  {
+   "id": "csv",
+   "title": "Módulo csv",
+   "url": "https://docs.python.org/3/library/csv.html"
+  },
+  {
+   "id": "json",
+   "title": "Módulo json",
+   "url": "https://docs.python.org/3/library/json.html"
+  },
+  {
+   "id": "codecs",
+   "title": "Módulo codecs",
+   "url": "https://docs.python.org/3/library/codecs.html"
+  },
+  {
+   "id": "datetime",
+   "title": "Módulo datetime",
+   "url": "https://docs.python.org/3/library/datetime.html"
+  },
+  {
+   "id": "itertools",
+   "title": "Módulo itertools",
+   "url": "https://docs.python.org/3/library/itertools.html"
+  },
+  {
+   "id": "controlflow",
+   "title": "Tutorial: control de flujo",
+   "url": "https://docs.python.org/3/tutorial/controlflow.html"
+  },
+  {
+   "id": "venv",
+   "title": "Módulo venv",
+   "url": "https://docs.python.org/3/library/venv.html"
+  },
+  {
+   "id": "pip",
+   "title": "Documentación de pip",
+   "url": "https://pip.pypa.io/en/stable/"
+  },
+  {
+   "id": "string",
+   "title": "Módulo string: formato",
+   "url": "https://docs.python.org/3/library/string.html"
+  },
+  {
+   "id": "re",
+   "title": "Módulo re",
+   "url": "https://docs.python.org/3/library/re.html"
+  },
+  {
+   "id": "glossary",
+   "title": "Glosario",
+   "url": "https://docs.python.org/3/glossary.html"
+  },
+  {
+   "id": "datamodel",
+   "title": "Modelo de datos",
+   "url": "https://docs.python.org/3/reference/datamodel.html"
+  },
+  {
+   "id": "statistics",
+   "title": "Módulo statistics",
+   "url": "https://docs.python.org/3/library/statistics.html"
+  },
+  {
+   "id": "decimal",
+   "title": "Módulo decimal",
+   "url": "https://docs.python.org/3/library/decimal.html"
+  },
+  {
+   "id": "pathlib",
+   "title": "Módulo pathlib",
+   "url": "https://docs.python.org/3/library/pathlib.html"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Iterable",
+   "def": "Objeto que puede recorrerse elemento a elemento."
+  },
+  {
+   "term": "Generador",
+   "def": "Iterador que produce valores bajo demanda con yield o una expresión generadora."
+  },
+  {
+   "term": "Mutable",
+   "def": "Objeto cuyo contenido puede cambiar sin cambiar su identidad."
+  },
+  {
+   "term": "Hashable",
+   "def": "Objeto con hash estable, utilizable como clave de dict o elemento de set."
+  },
+  {
+   "term": "Excepción",
+   "def": "Objeto que señala un error y puede capturarse con try/except."
+  },
+  {
+   "term": "Entorno virtual",
+   "def": "Instalación aislada de paquetes para un proyecto."
+  }
+ ],
+ "questions": [
+  {
+   "id": "python-001",
+   "sub": "Tipos",
+   "comp": "Distinguir división real y entera",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "total = 17\ngrupos = 5\nprint(total / grupos, total // grupos, -total // grupos)"
+   },
+   "options": [
+    {
+     "t": "3.4 3 -3",
+     "ok": false,
+     "why": "`//` no trunca hacia cero: redondea hacia abajo."
+    },
+    {
+     "t": "3.4 3.0 -4.0",
+     "ok": false,
+     "why": "Con dos enteros, `//` devuelve int."
+    },
+    {
+     "t": "3 3 -3",
+     "ok": false,
+     "why": "`/` siempre devuelve float en Python 3."
+    },
+    {
+     "t": "3.4 3 -4",
+     "ok": true,
+     "why": "`/` devuelve float; `//` redondea hacia menos infinito, así que -3.4 pasa a -4."
+    }
+   ],
+   "concept": "`/` es división real y `//` es división piso.",
+   "pitfall": "Asumir que `//` trunca hacia cero con negativos.",
+   "sec": 45,
+   "refs": [
+    "stdtypes"
+   ],
+   "tags": [
+    "tipos",
+    "operadores"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-002",
+   "sub": "Tipos",
+   "comp": "Entender la precisión de punto flotante",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import math\na = 0.1 + 0.2\nprint(a == 0.3, math.isclose(a, 0.3), round(a, 2) == 0.3)"
+   },
+   "options": [
+    {
+     "t": "False True False",
+     "ok": false,
+     "why": "`round(a, 2)` da 0.3, igual al literal."
+    },
+    {
+     "t": "False False True",
+     "ok": false,
+     "why": "`isclose` usa una tolerancia relativa que aquí se cumple."
+    },
+    {
+     "t": "False True True",
+     "ok": true,
+     "why": "0.1+0.2 no es exactamente 0.3; `isclose` y el redondeo toleran la diferencia."
+    },
+    {
+     "t": "True True True",
+     "ok": false,
+     "why": "La igualdad exacta falla por la representación binaria."
+    }
+   ],
+   "concept": "Los float se representan en binario; se comparan con tolerancia.",
+   "pitfall": "Comparar montos calculados con `==`.",
+   "sec": 60,
+   "refs": [
+    "floating",
+    "math"
+   ],
+   "tags": [
+    "float"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-003",
+   "sub": "Tipos",
+   "comp": "Anticipar conversiones desde texto",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "valores = [\"12\", \" 7 \", \"3.5\", \"\"]\nres = []\nfor v in valores:\n    try:\n        res.append(int(v))\n    except ValueError:\n        res.append(None)\nprint(res)"
+   },
+   "options": [
+    {
+     "t": "[12, None, None, None]",
+     "ok": false,
+     "why": "Los espacios alrededor no impiden la conversión."
+    },
+    {
+     "t": "[12, 7, None, None]",
+     "ok": true,
+     "why": "`int` ignora espacios en los extremos, pero rechaza texto decimal y vacío."
+    },
+    {
+     "t": "[12, 7, 3, None]",
+     "ok": false,
+     "why": "`int(\"3.5\")` lanza ValueError; no trunca texto."
+    },
+    {
+     "t": "[12, 7, 3.5, 0]",
+     "ok": false,
+     "why": "`int` nunca devuelve float y la cadena vacía no vale 0."
+    }
+   ],
+   "concept": "`int(str)` solo acepta representaciones de enteros.",
+   "pitfall": "Creer que `int` trunca cadenas decimales como lo hace con un float.",
+   "sec": 60,
+   "refs": [
+    "functions"
+   ],
+   "tags": [
+    "conversion",
+    "limpieza"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-004",
+   "sub": "Tipos",
+   "comp": "Aplicar la veracidad de valores",
+   "level": 2,
+   "type": "single",
+   "stem": "Una columna usa 0 como dato válido y None como faltante. ¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "ventas = [10, 0, None, 5]\na = [v for v in ventas if v]\nb = [v for v in ventas if v is not None]\nprint(len(a), len(b))"
+   },
+   "options": [
+    {
+     "t": "3 4",
+     "ok": false,
+     "why": "Ningún filtro conserva esa cantidad de elementos."
+    },
+    {
+     "t": "3 3",
+     "ok": false,
+     "why": "0 se evalúa como falso, así que el primer filtro lo elimina."
+    },
+    {
+     "t": "2 3",
+     "ok": true,
+     "why": "El filtro por veracidad descarta 0 y None; el segundo solo descarta None."
+    },
+    {
+     "t": "2 4",
+     "ok": false,
+     "why": "`is not None` sí elimina el None."
+    }
+   ],
+   "concept": "0, None, las cadenas vacías y las colecciones vacías son falsos.",
+   "pitfall": "Usar `if v` para detectar faltantes y perder ceros.",
+   "sec": 45,
+   "refs": [
+    "stdtypes"
+   ],
+   "tags": [
+    "none",
+    "limpieza"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-005",
+   "sub": "Colecciones",
+   "comp": "Reconocer alias y copias superficiales",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "base = [[1, 2], [3]]\nalias = base\ncopia = base.copy()\nbase[0].append(9)\nbase.append([4])\nprint(len(alias), len(copia), copia[0])"
+   },
+   "options": [
+    {
+     "t": "2 2 [1, 2, 9]",
+     "ok": false,
+     "why": "El alias refleja todo cambio sobre `base`."
+    },
+    {
+     "t": "3 2 [1, 2]",
+     "ok": false,
+     "why": "La sublista no se duplica con `copy()`."
+    },
+    {
+     "t": "3 3 [1, 2, 9]",
+     "ok": false,
+     "why": "El `append` externo no afecta a la copia."
+    },
+    {
+     "t": "3 2 [1, 2, 9]",
+     "ok": true,
+     "why": "El alias es la misma lista; la copia superficial tiene otra lista externa pero comparte las internas."
+    }
+   ],
+   "concept": "`copy()` es superficial; `copy.deepcopy` copia en profundidad.",
+   "pitfall": "Creer que `copy()` independiza estructuras anidadas.",
+   "sec": 60,
+   "refs": [
+    "copy"
+   ],
+   "tags": [
+    "listas",
+    "mutabilidad"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-006",
+   "sub": "Colecciones",
+   "comp": "Evitar listas compartidas al multiplicar",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "matriz = [[0] * 2] * 3\nmatriz[0][1] = 5\nprint(matriz)"
+   },
+   "options": [
+    {
+     "t": "[[0, 5], [0, 5], [0, 5]]",
+     "ok": true,
+     "why": "`* 3` repite tres referencias a la misma lista interna."
+    },
+    {
+     "t": "[[0, 5], [0, 0], [0, 0]]",
+     "ok": false,
+     "why": "Eso requiere crear cada fila, por ejemplo con una comprensión."
+    },
+    {
+     "t": "[[0, 5, 0, 5, 0, 5]]",
+     "ok": false,
+     "why": "La repetición externa no concatena el contenido interno."
+    },
+    {
+     "t": "[[5, 5], [0, 0], [0, 0]]",
+     "ok": false,
+     "why": "Solo se asigna la posición 1 de una fila."
+    }
+   ],
+   "concept": "La repetición de listas copia referencias, no objetos.",
+   "pitfall": "Inicializar matrices con `[[0]*n]*m`.",
+   "sec": 60,
+   "refs": [
+    "faq-prog"
+   ],
+   "tags": [
+    "listas",
+    "mutabilidad"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-007",
+   "sub": "Colecciones",
+   "comp": "Acumular valores con diccionarios",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "filas = [(\"RM\", 3), (\"V\", 5), (\"RM\", 4)]\ntot = {}\nfor region, n in filas:\n    tot[region] = tot.get(region, 0) + n\nprint(tot)"
+   },
+   "options": [
+    {
+     "t": "{'RM': 4, 'V': 5}",
+     "ok": false,
+     "why": "Los valores se suman, no se sobrescriben."
+    },
+    {
+     "t": "{'V': 5, 'RM': 7}",
+     "ok": false,
+     "why": "El orden es el de la primera inserción de cada clave."
+    },
+    {
+     "t": "{'RM': 2, 'V': 1}",
+     "ok": false,
+     "why": "Se suma `n`, no la cantidad de filas."
+    },
+    {
+     "t": "{'RM': 7, 'V': 5}",
+     "ok": true,
+     "why": "`get` entrega 0 la primera vez y acumula; se conserva el orden de inserción."
+    }
+   ],
+   "concept": "`dict.get(k, d)` evita KeyError al acumular.",
+   "pitfall": "Confundir contar filas con sumar valores.",
+   "sec": 45,
+   "refs": [
+    "stdtypes"
+   ],
+   "tags": [
+    "dict",
+    "agrupacion"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-008",
+   "sub": "Colecciones",
+   "comp": "Usar operaciones de conjuntos para conciliar",
+   "level": 2,
+   "type": "single",
+   "stem": "Se concilian códigos ficticios entre dos sistemas. ¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "erp = [\"A1\", \"B2\", \"B2\", \"C3\"]\ncrm = [\"B2\", \"C3\", \"D4\"]\nprint(sorted(set(erp) - set(crm)), sorted(set(erp) ^ set(crm)))"
+   },
+   "options": [
+    {
+     "t": "['A1'] ['B2', 'C3']",
+     "ok": false,
+     "why": "Esos son los comunes, que se obtienen con `&`."
+    },
+    {
+     "t": "['A1'] ['A1', 'D4']",
+     "ok": true,
+     "why": "`-` deja lo que está solo en el primero; `^` lo que está en exactamente uno."
+    },
+    {
+     "t": "['A1', 'B2'] ['A1', 'D4']",
+     "ok": false,
+     "why": "B2 está en ambos sistemas, así que no queda en la diferencia."
+    },
+    {
+     "t": "['A1', 'D4'] ['A1']",
+     "ok": false,
+     "why": "Están invertidos los significados de diferencia y diferencia simétrica."
+    }
+   ],
+   "concept": "Los conjuntos permiten comparar claves sin duplicados.",
+   "pitfall": "Usar sets cuando importa la multiplicidad de registros.",
+   "sec": 60,
+   "refs": [
+    "stdtypes"
+   ],
+   "tags": [
+    "set",
+    "conciliacion"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-009",
+   "sub": "Colecciones",
+   "comp": "Interpretar frecuencias con Counter",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from collections import Counter\nc = Counter([\"ok\", \"error\", \"ok\", \"ok\", \"error\"])\nprint(c.most_common(1), c[\"pendiente\"])"
+   },
+   "options": [
+    {
+     "t": "['ok'] 0",
+     "ok": false,
+     "why": "Devuelve tuplas elemento-conteo, no solo elementos."
+    },
+    {
+     "t": "('ok', 3) 0",
+     "ok": false,
+     "why": "El resultado es una lista aunque se pida un elemento."
+    },
+    {
+     "t": "[('ok', 3)] 0",
+     "ok": true,
+     "why": "`most_common` devuelve pares; una clave ausente cuenta 0."
+    },
+    {
+     "t": "[('ok', 3)] None",
+     "ok": false,
+     "why": "Counter devuelve 0 para claves ausentes."
+    }
+   ],
+   "concept": "`Counter` es un dict especializado en frecuencias.",
+   "pitfall": "Esperar KeyError al consultar una categoría ausente.",
+   "sec": 45,
+   "refs": [
+    "collections"
+   ],
+   "tags": [
+    "counter",
+    "frecuencias"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-010",
+   "sub": "Colecciones",
+   "comp": "Ordenar con claves múltiples",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "p = [(\"ana\", \"TI\", 900), (\"beto\", \"RH\", 900), (\"caro\", \"TI\", 1200)]\nr = sorted(p, key=lambda x: (-x[2], x[1]))\nprint([x[0] for x in r])"
+   },
+   "options": [
+    {
+     "t": "['ana', 'beto', 'caro']",
+     "ok": false,
+     "why": "El signo negativo ordena el sueldo de mayor a menor."
+    },
+    {
+     "t": "['caro', 'beto', 'ana']",
+     "ok": true,
+     "why": "Primero sueldo descendente; en empate, área ascendente (RH antes que TI)."
+    },
+    {
+     "t": "['caro', 'ana', 'beto']",
+     "ok": false,
+     "why": "En el empate decide el área, no el orden original."
+    },
+    {
+     "t": "['beto', 'ana', 'caro']",
+     "ok": false,
+     "why": "El criterio principal es el sueldo, no el área."
+    }
+   ],
+   "concept": "Una tupla como clave ordena por varios criterios.",
+   "pitfall": "Aplicar `reverse=True` e invertir también el criterio secundario.",
+   "sec": 60,
+   "refs": [
+    "sorting"
+   ],
+   "tags": [
+    "orden"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-011",
+   "sub": "Comprensiones",
+   "comp": "Distinguir filtro y expresión condicional",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "x = [4, -1, 7, -3]\nprint([n if n > 0 else 0 for n in x], [n for n in x if n > 0])"
+   },
+   "options": [
+    {
+     "t": "[4, 7] [4, 0, 7, 0]",
+     "ok": false,
+     "why": "Los roles de ambas formas están invertidos."
+    },
+    {
+     "t": "[4, 0, 7, 0] [4, 0, 7, 0]",
+     "ok": false,
+     "why": "El filtro final elimina, no reemplaza."
+    },
+    {
+     "t": "[4, -1, 7, -3] [4, 7]",
+     "ok": false,
+     "why": "La expresión condicional reemplaza los negativos."
+    },
+    {
+     "t": "[4, 0, 7, 0] [4, 7]",
+     "ok": true,
+     "why": "`a if c else b` transforma cada elemento; el `if` final filtra."
+    }
+   ],
+   "concept": "En una comprensión, la posición del `if` cambia su función.",
+   "pitfall": "Poner `else` en el filtro final.",
+   "sec": 45,
+   "refs": [
+    "datastructures"
+   ],
+   "tags": [
+    "comprensiones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-012",
+   "sub": "Comprensiones",
+   "comp": "Anticipar claves repetidas",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "filas = [(\"a\", 1), (\"b\", 2), (\"a\", 3)]\nd = {k: v for k, v in filas}\nprint(d, len(d))"
+   },
+   "options": [
+    {
+     "t": "{'a': 4, 'b': 2} 2",
+     "ok": false,
+     "why": "No se suman valores automáticamente."
+    },
+    {
+     "t": "{'a': 1, 'b': 2} 2",
+     "ok": false,
+     "why": "El valor posterior sobrescribe al primero."
+    },
+    {
+     "t": "{'b': 2, 'a': 3} 2",
+     "ok": false,
+     "why": "Actualizar un valor no mueve la clave."
+    },
+    {
+     "t": "{'a': 3, 'b': 2} 2",
+     "ok": true,
+     "why": "La última asignación gana, pero la clave conserva su posición original."
+    }
+   ],
+   "concept": "Un dict tiene claves únicas.",
+   "pitfall": "Perder registros duplicados sin advertirlo al construir un índice.",
+   "sec": 60,
+   "refs": [
+    "stdtypes"
+   ],
+   "tags": [
+    "comprensiones",
+    "dict"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-013",
+   "sub": "Comprensiones",
+   "comp": "Leer comprensiones anidadas",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "datos = [[1, 2], [3], []]\nplano = [x * 10 for fila in datos for x in fila]\nprint(plano)"
+   },
+   "options": [
+    {
+     "t": "[10, 20, 30, 0]",
+     "ok": false,
+     "why": "Una lista vacía no genera elementos."
+    },
+    {
+     "t": "[[1, 2, 1, 2], [3, 3]]",
+     "ok": false,
+     "why": "Se multiplica cada número, no cada lista."
+    },
+    {
+     "t": "[10, 20, 30]",
+     "ok": true,
+     "why": "Los `for` se leen de izquierda a derecha como bucles anidados; la fila vacía no aporta."
+    },
+    {
+     "t": "[[10, 20], [30], []]",
+     "ok": false,
+     "why": "La comprensión aplana: no conserva sublistas."
+    }
+   ],
+   "concept": "El orden de los `for` es el de los bucles equivalentes.",
+   "pitfall": "Invertir el orden de los `for`.",
+   "sec": 45,
+   "refs": [
+    "datastructures"
+   ],
+   "tags": [
+    "comprensiones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-014",
+   "sub": "Generadores",
+   "comp": "Reconocer que un generador se agota",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "g = (n * n for n in range(4))\nprint(sum(g), sum(g), list(g))"
+   },
+   "options": [
+    {
+     "t": "14 0 [0, 1, 4, 9]",
+     "ok": false,
+     "why": "`list` tampoco puede recuperar los elementos consumidos."
+    },
+    {
+     "t": "14 14 []",
+     "ok": false,
+     "why": "No se reinicia al volver a recorrerlo."
+    },
+    {
+     "t": "14 0 []",
+     "ok": true,
+     "why": "La primera suma consume el generador; después no quedan elementos."
+    },
+    {
+     "t": "30 0 []",
+     "ok": false,
+     "why": "`range(4)` llega hasta 3: 0+1+4+9."
+    }
+   ],
+   "concept": "Un generador produce valores bajo demanda y una sola vez.",
+   "pitfall": "Reutilizar un generador para varias métricas.",
+   "sec": 45,
+   "refs": [
+    "classes"
+   ],
+   "tags": [
+    "generadores"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-015",
+   "sub": "Generadores",
+   "comp": "Seguir la ejecución diferida con yield",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "def leer():\n    print(\"A\", end=\"\")\n    yield 1\n    print(\"B\", end=\"\")\n    yield 2\n\ng = leer()\nprint(\"C\", end=\"\")\nprint(next(g), end=\"\")\nprint(\"D\")"
+   },
+   "options": [
+    {
+     "t": "CAB1D",
+     "ok": false,
+     "why": "La ejecución se pausa en el primer `yield`, antes de B."
+    },
+    {
+     "t": "C1D",
+     "ok": false,
+     "why": "`next` sí ejecuta el print previo al `yield`."
+    },
+    {
+     "t": "CA1D",
+     "ok": true,
+     "why": "Crear el generador no ejecuta el cuerpo; `next` avanza hasta el primer `yield`."
+    },
+    {
+     "t": "AC1D",
+     "ok": false,
+     "why": "Llamar a la función generadora no ejecuta nada todavía."
+    }
+   ],
+   "concept": "`yield` suspende la función conservando su estado.",
+   "pitfall": "Creer que la función corre al llamarla.",
+   "sec": 60,
+   "refs": [
+    "classes"
+   ],
+   "tags": [
+    "generadores",
+    "yield"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-016",
+   "sub": "Generadores",
+   "comp": "Elegir un procesamiento con memoria acotada",
+   "level": 2,
+   "type": "single",
+   "stem": "Debes sumar la columna `monto` de un CSV de varios GB que no cabe en memoria, abierto como `f`. ¿Qué expresión usarías?",
+   "options": [
+    {
+     "t": "sum([float(r[\"monto\"]) for r in list(csv.DictReader(f))])",
+     "ok": false,
+     "why": "`list` carga todas las filas en memoria."
+    },
+    {
+     "t": "sum(float(r[\"monto\"]) for r in csv.DictReader(f))",
+     "ok": true,
+     "why": "Lee y convierte fila a fila sin acumular una lista."
+    },
+    {
+     "t": "sum(float(r[\"monto\"]) for r in f.read().splitlines())",
+     "ok": false,
+     "why": "`read` carga todo y las líneas son cadenas sin acceso por nombre."
+    },
+    {
+     "t": "sum(float(r[\"monto\"]) for r in f.readlines())",
+     "ok": false,
+     "why": "`readlines` carga todo y entrega cadenas, no diccionarios."
+    }
+   ],
+   "concept": "Iterar en flujo mantiene el consumo de memoria acotado.",
+   "pitfall": "Materializar todo el archivo antes de agregar.",
+   "sec": 45,
+   "refs": [
+    "csv"
+   ],
+   "tags": [
+    "generadores",
+    "memoria"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "python-017",
+   "sub": "Excepciones",
+   "comp": "Seguir el flujo try, except, else y finally",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "def f(x):\n    try:\n        r = 10 / x\n    except ZeroDivisionError:\n        print(\"E\", end=\"\")\n    else:\n        print(\"S\", end=\"\")\n    finally:\n        print(\"F\", end=\"\")\n\nf(2); f(0)\nprint()"
+   },
+   "options": [
+    {
+     "t": "SFEF",
+     "ok": true,
+     "why": "`else` corre solo sin excepción; `finally` siempre."
+    },
+    {
+     "t": "SFE",
+     "ok": false,
+     "why": "`finally` también se ejecuta en la segunda llamada."
+    },
+    {
+     "t": "SFESF",
+     "ok": false,
+     "why": "`else` no corre cuando hubo excepción."
+    },
+    {
+     "t": "FEF",
+     "ok": false,
+     "why": "Sin excepción, `else` imprime S antes de F."
+    }
+   ],
+   "concept": "`else` es la rama de éxito y `finally` la de limpieza.",
+   "pitfall": "Pensar que `else` se ejecuta tras capturar el error.",
+   "sec": 60,
+   "refs": [
+    "errors"
+   ],
+   "tags": [
+    "excepciones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-018",
+   "sub": "Excepciones",
+   "comp": "Distinguir KeyError, TypeError y ValueError",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "fila = {\"monto\": \"1.200.000\", \"cantidad\": None}\nops = (lambda: fila[\"total\"], lambda: int(fila[\"cantidad\"]), lambda: int(fila[\"monto\"]))\nfor op in ops:\n    try:\n        op()\n    except Exception as e:\n        print(type(e).__name__, end=\" \")"
+   },
+   "options": [
+    {
+     "t": "KeyError ValueError ValueError",
+     "ok": false,
+     "why": "`int(None)` es un problema de tipo."
+    },
+    {
+     "t": "IndexError TypeError ValueError",
+     "ok": false,
+     "why": "En diccionarios la clave ausente lanza KeyError."
+    },
+    {
+     "t": "KeyError TypeError TypeError",
+     "ok": false,
+     "why": "El tipo str es válido para `int`; falla su contenido."
+    },
+    {
+     "t": "KeyError TypeError ValueError",
+     "ok": true,
+     "why": "Clave inexistente, tipo no convertible y texto con formato inválido."
+    }
+   ],
+   "concept": "Cada excepción describe una clase distinta de problema de datos.",
+   "pitfall": "Capturar `Exception` y ocultar la causa real.",
+   "sec": 60,
+   "refs": [
+    "exceptions"
+   ],
+   "tags": [
+    "excepciones",
+    "calidad"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-019",
+   "sub": "Excepciones",
+   "comp": "Ordenar manejadores según la jerarquía",
+   "level": 3,
+   "type": "single",
+   "stem": "El archivo no existe. ¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "try:\n    open(\"no_existe_123.csv\")\nexcept OSError:\n    print(\"general\")\nexcept FileNotFoundError:\n    print(\"especifico\")"
+   },
+   "options": [
+    {
+     "t": "general",
+     "ok": true,
+     "why": "FileNotFoundError es subclase de OSError y gana el primer manejador compatible."
+    },
+    {
+     "t": "general y luego especifico",
+     "ok": false,
+     "why": "Solo se ejecuta un bloque `except`."
+    },
+    {
+     "t": "Un SyntaxError antes de ejecutar",
+     "ok": false,
+     "why": "El orden es válido sintácticamente, aunque el segundo bloque sea inalcanzable."
+    },
+    {
+     "t": "especifico",
+     "ok": false,
+     "why": "Python no busca el manejador más específico: usa el primero que coincide."
+    }
+   ],
+   "concept": "Los `except` se evalúan en orden; conviene poner primero los específicos.",
+   "pitfall": "Poner la clase base antes que sus subclases.",
+   "sec": 60,
+   "refs": [
+    "exceptions",
+    "errors"
+   ],
+   "tags": [
+    "excepciones",
+    "archivos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-020",
+   "sub": "Excepciones",
+   "comp": "Entender un return dentro de finally",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "def cargar():\n    try:\n        raise ValueError(\"dato\")\n    finally:\n        return \"ok\"\n\nprint(cargar())"
+   },
+   "options": [
+    {
+     "t": "dato",
+     "ok": false,
+     "why": "El mensaje de la excepción nunca se retorna."
+    },
+    {
+     "t": "Un ValueError sin capturar",
+     "ok": false,
+     "why": "El `return` del `finally` la suprime."
+    },
+    {
+     "t": "ok",
+     "ok": true,
+     "why": "El `return` en `finally` descarta la excepción pendiente."
+    },
+    {
+     "t": "None",
+     "ok": false,
+     "why": "La función retorna la cadena indicada."
+    }
+   ],
+   "concept": "Un `return` en `finally` anula excepciones y retornos anteriores.",
+   "pitfall": "Silenciar errores de carga sin querer.",
+   "sec": 60,
+   "refs": [
+    "errors"
+   ],
+   "tags": [
+    "excepciones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-021",
+   "sub": "POO",
+   "comp": "Distinguir atributo de clase y de instancia",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "class Reporte:\n    filas = []\n    def agregar(self, x):\n        self.filas.append(x)\n\na, b = Reporte(), Reporte()\na.agregar(1)\nb.agregar(2)\nprint(a.filas, a.filas is b.filas)"
+   },
+   "options": [
+    {
+     "t": "[2] True",
+     "ok": false,
+     "why": "`append` acumula; no reemplaza."
+    },
+    {
+     "t": "[1, 2] True",
+     "ok": true,
+     "why": "`filas` pertenece a la clase y ambas instancias mutan la misma lista."
+    },
+    {
+     "t": "[1] False",
+     "ok": false,
+     "why": "Sería así si `filas` se creara en `__init__`."
+    },
+    {
+     "t": "[1, 2] False",
+     "ok": false,
+     "why": "Si ve ambos datos es porque es el mismo objeto."
+    }
+   ],
+   "concept": "Los atributos mutables de clase se comparten entre instancias.",
+   "pitfall": "Declarar listas en el cuerpo de la clase para estado por objeto.",
+   "sec": 60,
+   "refs": [
+    "classes"
+   ],
+   "tags": [
+    "poo"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-022",
+   "sub": "POO",
+   "comp": "Predecir el despacho de métodos heredados",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "class Fuente:\n    def leer(self):\n        return \"base\"\n    def resumen(self):\n        return \"leido:\" + self.leer()\n\nclass Csv(Fuente):\n    def leer(self):\n        return \"csv\"\n\nprint(Csv().resumen())"
+   },
+   "options": [
+    {
+     "t": "leido:csv",
+     "ok": true,
+     "why": "`self.leer()` se resuelve según la clase real del objeto."
+    },
+    {
+     "t": "csv",
+     "ok": false,
+     "why": "`resumen` heredado antepone el prefijo."
+    },
+    {
+     "t": "leido:base",
+     "ok": false,
+     "why": "El método sobrescrito tiene prioridad aunque lo llame un método de la base."
+    },
+    {
+     "t": "AttributeError",
+     "ok": false,
+     "why": "`resumen` se hereda de la clase base."
+    }
+   ],
+   "concept": "Polimorfismo: el método se busca desde la clase de la instancia.",
+   "pitfall": "Creer que un método de la base llama siempre a su propia versión.",
+   "sec": 45,
+   "refs": [
+    "classes"
+   ],
+   "tags": [
+    "poo",
+    "herencia"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-023",
+   "sub": "POO",
+   "comp": "Interpretar la igualdad en una dataclass",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from dataclasses import dataclass, field\n\n@dataclass\nclass Lote:\n    id: int\n    filas: list = field(default_factory=list)\n\na, b = Lote(1), Lote(1)\na.filas.append(\"x\")\nc = Lote(1, [\"x\"])\nprint(a == b, a == c, a is c)"
+   },
+   "options": [
+    {
+     "t": "False False False",
+     "ok": false,
+     "why": "`c` tiene los mismos valores de campos que `a`."
+    },
+    {
+     "t": "True True False",
+     "ok": false,
+     "why": "`b.filas` sigue vacía, por lo que difiere de `a`."
+    },
+    {
+     "t": "False True False",
+     "ok": true,
+     "why": "La dataclass compara campos; `default_factory` crea una lista por objeto."
+    },
+    {
+     "t": "False True True",
+     "ok": false,
+     "why": "Son dos objetos distintos aunque sean iguales."
+    }
+   ],
+   "concept": "`@dataclass` genera `__init__`, `__repr__` y `__eq__`.",
+   "pitfall": "Confundir igualdad de valores con identidad.",
+   "sec": 60,
+   "refs": [
+    "dataclasses"
+   ],
+   "tags": [
+    "poo",
+    "dataclass"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-024",
+   "sub": "CSV y JSON",
+   "comp": "Reconocer los tipos al leer un CSV",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import csv, io\nf = io.StringIO(\"id,monto\\n007,10\\n008,20\\n\")\nr = list(csv.DictReader(f))\nprint(r[0][\"id\"], r[0][\"monto\"] + r[1][\"monto\"])"
+   },
+   "options": [
+    {
+     "t": "007 30",
+     "ok": false,
+     "why": "No hay conversión numérica automática."
+    },
+    {
+     "t": "007 1020",
+     "ok": true,
+     "why": "El módulo csv entrega cadenas: se conservan los ceros y `+` concatena."
+    },
+    {
+     "t": "7 1020",
+     "ok": false,
+     "why": "El identificador sigue siendo texto con sus ceros."
+    },
+    {
+     "t": "7 30",
+     "ok": false,
+     "why": "El módulo csv no infiere tipos."
+    }
+   ],
+   "concept": "`csv` lee los campos como str, salvo que se configure otro quoting.",
+   "pitfall": "Sumar columnas sin convertirlas.",
+   "sec": 60,
+   "refs": [
+    "csv"
+   ],
+   "tags": [
+    "csv",
+    "tipos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-025",
+   "sub": "CSV y JSON",
+   "comp": "Normalizar separador y coma decimal",
+   "level": 3,
+   "type": "single",
+   "stem": "Un CSV exportado con configuración regional chilena usa `;` y coma decimal. ¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import csv, io\ntexto = \"producto;precio\\nCafe;1.250,5\\n\"\nfila = next(csv.DictReader(io.StringIO(texto), delimiter=\";\"))\np = float(fila[\"precio\"].replace(\".\", \"\").replace(\",\", \".\"))\nprint(p)"
+   },
+   "options": [
+    {
+     "t": "Un ValueError",
+     "ok": false,
+     "why": "Tras los reemplazos la cadena es un float válido."
+    },
+    {
+     "t": "1250.5",
+     "ok": true,
+     "why": "Se quita el punto de miles y se cambia la coma por punto antes de convertir."
+    },
+    {
+     "t": "1.2505",
+     "ok": false,
+     "why": "El punto de miles se elimina; no queda como separador decimal."
+    },
+    {
+     "t": "12505.0",
+     "ok": false,
+     "why": "La coma se convierte en punto decimal, no se elimina."
+    }
+   ],
+   "concept": "El formato regional debe normalizarse antes de convertir.",
+   "pitfall": "Invertir el orden de los reemplazos.",
+   "sec": 60,
+   "refs": [
+    "csv"
+   ],
+   "tags": [
+    "csv",
+    "locale"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-026",
+   "sub": "CSV y JSON",
+   "comp": "Predecir el viaje de ida y vuelta por JSON",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué valor queda en `r` después de ejecutar este código?",
+   "code": {
+    "lang": "python",
+    "text": "import json\nd = {1: (2, 3)}\nr = json.loads(json.dumps(d))\nprint(r)"
+   },
+   "options": [
+    {
+     "t": "{'1': (2, 3)}",
+     "ok": false,
+     "why": "Las tuplas se serializan como arreglos y vuelven como listas."
+    },
+    {
+     "t": "{'1': [2, 3]}",
+     "ok": true,
+     "why": "JSON solo admite claves de texto y no tiene tuplas."
+    },
+    {
+     "t": "{1: [2, 3]}",
+     "ok": false,
+     "why": "La clave numérica no se restaura al leer."
+    },
+    {
+     "t": "{1: (2, 3)}",
+     "ok": false,
+     "why": "El viaje por JSON no preserva ninguno de esos tipos."
+    }
+   ],
+   "concept": "La serialización JSON no preserva todos los tipos de Python.",
+   "pitfall": "Buscar la clave entera después de recargar.",
+   "sec": 60,
+   "refs": [
+    "json"
+   ],
+   "tags": [
+    "json"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-027",
+   "sub": "CSV y JSON",
+   "comp": "Tratar nulos y claves ausentes en JSON",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import json\ns = '{\"items\": [{\"v\": 5}, {\"v\": null}, {}]}'\nd = json.loads(s)\nprint([i.get(\"v\", 0) for i in d[\"items\"]])"
+   },
+   "options": [
+    {
+     "t": "[5, 0, 0]",
+     "ok": false,
+     "why": "`get` no reemplaza un valor presente aunque sea None."
+    },
+    {
+     "t": "[5, None, 0]",
+     "ok": true,
+     "why": "El valor por defecto solo se usa si falta la clave; un null existente llega como None."
+    },
+    {
+     "t": "[5, 'null', 0]",
+     "ok": false,
+     "why": "`json.loads` convierte null en None, no en texto."
+    },
+    {
+     "t": "[5, None, None]",
+     "ok": false,
+     "why": "El objeto vacío recibe el valor por defecto 0."
+    }
+   ],
+   "concept": "`get(k, d)` distingue clave ausente de valor nulo.",
+   "pitfall": "Creer que `get(\"v\", 0)` también reemplaza null.",
+   "sec": 60,
+   "refs": [
+    "json"
+   ],
+   "tags": [
+    "json",
+    "faltantes"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-028",
+   "sub": "CSV y JSON",
+   "comp": "Seleccionar buenas prácticas de lectura de archivos",
+   "level": 2,
+   "type": "multi",
+   "stem": "Vas a leer con el módulo `csv` un archivo guardado como «CSV UTF-8» con BOM, con tildes y campos entrecomillados. ¿Qué prácticas son correctas?",
+   "options": [
+    {
+     "t": "Abrir el archivo dentro de un bloque with",
+     "ok": true,
+     "why": "Cierra el archivo incluso si hay errores."
+    },
+    {
+     "t": "Abrir con encoding=\"utf-8-sig\"",
+     "ok": true,
+     "why": "Descarta el BOM para que no quede en el primer encabezado."
+    },
+    {
+     "t": "Abrir con errors=\"ignore\"",
+     "ok": false,
+     "why": "Puede borrar caracteres en silencio y corromper datos."
+    },
+    {
+     "t": "Separar cada línea con split(\",\")",
+     "ok": false,
+     "why": "Falla con comas dentro de campos entrecomillados."
+    },
+    {
+     "t": "Abrir con newline=\"\"",
+     "ok": true,
+     "why": "Es lo que recomienda la documentación de `csv`."
+    }
+   ],
+   "concept": "La codificación y el manejo de saltos de línea se declaran al abrir.",
+   "pitfall": "Depender de la codificación por defecto del sistema.",
+   "sec": 60,
+   "refs": [
+    "csv",
+    "codecs"
+   ],
+   "tags": [
+    "csv",
+    "encoding"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-029",
+   "sub": "Fechas",
+   "comp": "Parsear fechas en formato día/mes/año",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from datetime import datetime\nd = datetime.strptime(\"03/04/2026\", \"%d/%m/%Y\")\nprint(d.month, d.strftime(\"%Y-%m-%d\"))"
+   },
+   "options": [
+    {
+     "t": "4 2026-03-04",
+     "ok": false,
+     "why": "En la salida ISO el mes (04) va en la posición central."
+    },
+    {
+     "t": "4 2026-04-03",
+     "ok": true,
+     "why": "`%d/%m/%Y` interpreta día 3, mes 4."
+    },
+    {
+     "t": "4 03-04-2026",
+     "ok": false,
+     "why": "El formato de salida comienza por el año."
+    },
+    {
+     "t": "3 2026-03-04",
+     "ok": false,
+     "why": "Eso correspondería al formato mes/día."
+    }
+   ],
+   "concept": "`strptime` exige declarar el orden de los componentes.",
+   "pitfall": "Dejar que una fecha ambigua se interprete como mes/día.",
+   "sec": 45,
+   "refs": [
+    "datetime"
+   ],
+   "tags": [
+    "fechas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-030",
+   "sub": "Fechas",
+   "comp": "Calcular diferencias entre fechas",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué número imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from datetime import date\ninicio = date(2028, 2, 25)\nfin = date(2028, 3, 5)\nprint((fin - inicio).days)"
+   },
+   "answer": 9,
+   "tol": 0,
+   "why": "2028 es bisiesto: del 25 al 29 de febrero hay 4 días y del 29 de febrero al 5 de marzo otros 5, en total 9.",
+   "concept": "Restar dos `date` produce un `timedelta`; `.days` es la cantidad de días.",
+   "pitfall": "Olvidar el 29 de febrero de los años bisiestos.",
+   "sec": 60,
+   "refs": [
+    "datetime"
+   ],
+   "tags": [
+    "fechas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-031",
+   "sub": "Fechas",
+   "comp": "Comparar fechas con y sin zona horaria",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from datetime import datetime, timezone\na = datetime(2026, 1, 1, 12, tzinfo=timezone.utc)\nb = datetime(2026, 1, 1, 12)\ntry:\n    print(a > b)\nexcept TypeError:\n    print(\"TypeError\")"
+   },
+   "options": [
+    {
+     "t": "TypeError",
+     "ok": true,
+     "why": "No se pueden ordenar un datetime con zona y otro sin zona."
+    },
+    {
+     "t": "True",
+     "ok": false,
+     "why": "No hay un orden definido entre ambos tipos de valor."
+    },
+    {
+     "t": "False",
+     "ok": false,
+     "why": "Python no asume que el valor sin zona sea UTC."
+    },
+    {
+     "t": "None",
+     "ok": false,
+     "why": "La comparación lanza una excepción, no devuelve None."
+    }
+   ],
+   "concept": "No deben mezclarse datetime «aware» y «naive».",
+   "pitfall": "Cruzar fuentes con y sin zona horaria sin normalizar.",
+   "sec": 60,
+   "refs": [
+    "datetime"
+   ],
+   "tags": [
+    "fechas",
+    "zonas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-032",
+   "sub": "Funciones",
+   "comp": "Evitar argumentos mutables por defecto",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "def registrar(x, log=[]):\n    log.append(x)\n    return log\n\na = registrar(1)\nb = registrar(2)\nprint(a, b is a)"
+   },
+   "options": [
+    {
+     "t": "[1] True",
+     "ok": false,
+     "why": "Al ser el mismo objeto, `a` refleja el segundo append."
+    },
+    {
+     "t": "[1, 2] True",
+     "ok": true,
+     "why": "El valor por defecto se crea una vez, al definir la función."
+    },
+    {
+     "t": "[1, 2] False",
+     "ok": false,
+     "why": "`a` y `b` son la misma lista."
+    },
+    {
+     "t": "[1] False",
+     "ok": false,
+     "why": "No se genera una lista nueva en cada llamada."
+    }
+   ],
+   "concept": "Conviene usar `None` por defecto y crear la lista dentro.",
+   "pitfall": "Acumular estado entre llamadas sin querer.",
+   "sec": 60,
+   "refs": [
+    "faq-prog",
+    "controlflow"
+   ],
+   "tags": [
+    "funciones",
+    "mutabilidad"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-033",
+   "sub": "Funciones",
+   "comp": "Entender el enlace tardío en cierres",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "reglas = [lambda x: x > u for u in (10, 20, 30)]\nprint([f(25) for f in reglas])"
+   },
+   "options": [
+    {
+     "t": "[True, True, True]",
+     "ok": false,
+     "why": "25 no supera el valor final 30."
+    },
+    {
+     "t": "[True, True, False]",
+     "ok": false,
+     "why": "Eso requeriría fijar el valor con `lambda x, u=u`."
+    },
+    {
+     "t": "[False, False, True]",
+     "ok": false,
+     "why": "Todas comparten el mismo umbral."
+    },
+    {
+     "t": "[False, False, False]",
+     "ok": true,
+     "why": "Las tres lambdas buscan `u` al ejecutarse, cuando vale 30."
+    }
+   ],
+   "concept": "Los cierres capturan variables, no valores.",
+   "pitfall": "Generar reglas de validación en un bucle sin fijar el parámetro.",
+   "sec": 60,
+   "refs": [
+    "faq-prog"
+   ],
+   "tags": [
+    "funciones",
+    "closures"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-034",
+   "sub": "Funciones",
+   "comp": "Detectar truncamiento al combinar con zip",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "ids = [1, 2, 3]\nnombres = [\"a\", \"b\"]\nprint(dict(zip(ids, nombres)))\ntry:\n    list(zip(ids, nombres, strict=True))\nexcept ValueError:\n    print(\"error\")"
+   },
+   "options": [
+    {
+     "t": "Solo error, sin imprimir el diccionario",
+     "ok": false,
+     "why": "Por defecto `zip` trunca sin avisar."
+    },
+    {
+     "t": "{1: 'a', 2: 'b', 3: None} y nada más",
+     "ok": false,
+     "why": "El relleno corresponde a `itertools.zip_longest`."
+    },
+    {
+     "t": "{1: 'a', 2: 'b'} y nada más",
+     "ok": false,
+     "why": "La versión estricta sí lanza ValueError."
+    },
+    {
+     "t": "{1: 'a', 2: 'b'} y luego error",
+     "ok": true,
+     "why": "`zip` se detiene en el más corto; con `strict=True` exige igual longitud (3.10+)."
+    }
+   ],
+   "concept": "`zip(strict=True)` detecta secuencias desalineadas.",
+   "pitfall": "Perder filas silenciosamente al combinar listas.",
+   "sec": 60,
+   "refs": [
+    "functions"
+   ],
+   "tags": [
+    "zip",
+    "calidad"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-035",
+   "sub": "Funciones",
+   "comp": "Interpretar itertools.groupby",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from itertools import groupby\ndatos = [\"RM\", \"RM\", \"V\", \"RM\"]\nprint([(k, len(list(g))) for k, g in groupby(datos)])"
+   },
+   "options": [
+    {
+     "t": "[('RM', 3), ('V', 1)]",
+     "ok": false,
+     "why": "Ese resultado exige ordenar antes de agrupar."
+    },
+    {
+     "t": "[('RM', 2), ('V', 1)]",
+     "ok": false,
+     "why": "El último bloque también se informa."
+    },
+    {
+     "t": "[('RM', 2), ('V', 1), ('RM', 1)]",
+     "ok": true,
+     "why": "`groupby` agrupa solo elementos consecutivos."
+    },
+    {
+     "t": "[('V', 1), ('RM', 3)]",
+     "ok": false,
+     "why": "La función no ordena los datos."
+    }
+   ],
+   "concept": "`itertools.groupby` no equivale al GROUP BY de SQL.",
+   "pitfall": "No ordenar por la clave antes de agrupar.",
+   "sec": 60,
+   "refs": [
+    "itertools"
+   ],
+   "tags": [
+    "itertools",
+    "agrupacion"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-036",
+   "sub": "Entornos",
+   "comp": "Preparar un entorno reproducible",
+   "level": 1,
+   "type": "order",
+   "stem": "Ordena los pasos para preparar en un equipo nuevo un proyecto que trae `requirements.txt` y ejecutar su script dentro de un entorno virtual.",
+   "items": [
+    "Crear el entorno con python -m venv .venv",
+    "Activar el entorno virtual",
+    "Instalar con python -m pip install -r requirements.txt",
+    "Ejecutar el script del proyecto"
+   ],
+   "why": "El entorno debe existir y estar activo antes de instalar, y las dependencias antes de ejecutar.",
+   "concept": "Un entorno virtual aísla las dependencias de cada proyecto.",
+   "pitfall": "Instalar paquetes en el Python global.",
+   "sec": 60,
+   "refs": [
+    "venv",
+    "pip"
+   ],
+   "tags": [
+    "venv",
+    "pip"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "python-037",
+   "sub": "Entornos",
+   "comp": "Diagnosticar un módulo no encontrado",
+   "level": 2,
+   "type": "single",
+   "stem": "Instalaste un paquete con `pip install` y el script falla con ModuleNotFoundError. ¿Qué acción es la más útil?",
+   "options": [
+    {
+     "t": "Agregar el nombre del paquete a la variable PATH del sistema",
+     "ok": false,
+     "why": "PATH localiza ejecutables, no módulos importables."
+    },
+    {
+     "t": "Revisar sys.executable e instalar con ese Python usando -m pip",
+     "ok": true,
+     "why": "Lo habitual es que `pip` y el script usen intérpretes distintos."
+    },
+    {
+     "t": "Borrar las carpetas __pycache__ y volver a ejecutar el script",
+     "ok": false,
+     "why": "La caché de bytecode no explica un paquete ausente."
+    },
+    {
+     "t": "Copiar la carpeta del paquete junto al script desde otro equipo",
+     "ok": false,
+     "why": "Es frágil y no resuelve el desajuste de entornos."
+    }
+   ],
+   "concept": "`python -m pip` instala en el mismo intérprete que se invoca.",
+   "pitfall": "Reinstalar repetidamente sin revisar qué intérprete se usa.",
+   "sec": 45,
+   "refs": [
+    "venv",
+    "pip"
+   ],
+   "tags": [
+    "venv",
+    "pip"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "python-038",
+   "sub": "Entornos",
+   "comp": "Relacionar comandos del entorno",
+   "level": 1,
+   "type": "match",
+   "stem": "Relaciona cada comando con su función.",
+   "pairs": [
+    [
+     "python -m venv .venv",
+     "Crea un entorno aislado"
+    ],
+    [
+     "pip freeze",
+     "Lista las versiones instaladas"
+    ],
+    [
+     "pip install -r archivo",
+     "Instala las dependencias declaradas"
+    ],
+    [
+     "deactivate",
+     "Sale del entorno activo"
+    ]
+   ],
+   "why": "Cada comando cubre una etapa distinta del ciclo del entorno.",
+   "concept": "venv y pip permiten reproducir un entorno.",
+   "pitfall": "Creer que activar un entorno instala dependencias.",
+   "sec": 60,
+   "refs": [
+    "venv",
+    "pip"
+   ],
+   "tags": [
+    "venv",
+    "pip"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "python-039",
+   "sub": "Colecciones",
+   "comp": "Reconocer mutabilidad y hash en tuplas",
+   "level": 3,
+   "type": "multi",
+   "stem": "Considera este código. ¿Qué afirmaciones son verdaderas?",
+   "code": {
+    "lang": "python",
+    "text": "t = ([1], \"a\")\nt[0].append(2)\nd = {(\"RM\", 2026): 10}\nprint(t, d[(\"RM\", 2026)])"
+   },
+   "options": [
+    {
+     "t": "La tupla t también serviría como clave",
+     "ok": false,
+     "why": "Contiene una lista, que no es hashable."
+    },
+    {
+     "t": "La tupla (\"RM\", 2026) sirve como clave",
+     "ok": true,
+     "why": "Es hashable porque todos sus elementos lo son."
+    },
+    {
+     "t": "La lista dentro de la tupla puede modificarse",
+     "ok": true,
+     "why": "La tupla fija las referencias, no el contenido de la lista."
+    },
+    {
+     "t": "La asignación t[0] = [9] sería válida",
+     "ok": false,
+     "why": "Reasignar un elemento de una tupla lanza TypeError."
+    }
+   ],
+   "concept": "La inmutabilidad de una tupla es superficial.",
+   "pitfall": "Asumir que toda tupla es hashable.",
+   "sec": 60,
+   "refs": [
+    "stdtypes"
+   ],
+   "tags": [
+    "tuplas",
+    "hash"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-040",
+   "sub": "Tipos",
+   "comp": "Comparar con NaN",
+   "level": 2,
+   "type": "tf",
+   "stem": "Tras `x = float(\"nan\")`, la expresión `x == x` es True.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "NaN no compara igual consigo mismo."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "La comparación devuelve False; usa `math.isnan(x)`."
+    }
+   ],
+   "concept": "NaN no es igual a ningún valor, ni a sí mismo; se detecta con `math.isnan`.",
+   "pitfall": "Filtrar faltantes comparando con `== float(\"nan\")`.",
+   "sec": 30,
+   "refs": [
+    "math",
+    "floating"
+   ],
+   "tags": [
+    "nan",
+    "faltantes"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-041",
+   "sub": "Texto",
+   "comp": "Separar texto con espacios irregulares",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "linea = \"  ana   perez \"\nprint(len(linea.split()), len(linea.split(\" \")))"
+   },
+   "options": [
+    {
+     "t": "2 7",
+     "ok": true,
+     "why": "`split()` agrupa espacios y descarta extremos; `split(\" \")` corta en cada espacio y deja cadenas vacías."
+    },
+    {
+     "t": "2 2",
+     "ok": false,
+     "why": "Con separador explícito no se agrupan los espacios consecutivos."
+    },
+    {
+     "t": "7 2",
+     "ok": false,
+     "why": "Los comportamientos están invertidos."
+    },
+    {
+     "t": "2 6",
+     "ok": false,
+     "why": "Hay seis espacios, que generan siete fragmentos, no seis."
+    }
+   ],
+   "concept": "`str.split` sin argumentos trata las secuencias de espacios como un separador.",
+   "pitfall": "Usar `split(\" \")` para limpiar nombres.",
+   "sec": 60,
+   "refs": [
+    "stdtypes"
+   ],
+   "tags": [
+    "texto",
+    "limpieza"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-042",
+   "sub": "Texto",
+   "comp": "Distinguir strip de removesuffix",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "a = \"datos.csv\"\nprint(a.rstrip(\".csv\"), a.removesuffix(\".csv\"))"
+   },
+   "options": [
+    {
+     "t": "datos dato",
+     "ok": false,
+     "why": "Es `rstrip` el que recorta de más."
+    },
+    {
+     "t": "dato datos",
+     "ok": true,
+     "why": "`rstrip` quita cualquier carácter del conjunto dado; `removesuffix` quita el sufijo exacto."
+    },
+    {
+     "t": "dat datos",
+     "ok": false,
+     "why": "La o no pertenece al conjunto de caracteres, así que ahí se detiene."
+    },
+    {
+     "t": "datos datos",
+     "ok": false,
+     "why": "`rstrip` también elimina la s final de «datos»."
+    }
+   ],
+   "concept": "El argumento de `strip` es un conjunto de caracteres, no un sufijo.",
+   "pitfall": "Quitar extensiones con `rstrip`.",
+   "sec": 60,
+   "refs": [
+    "stdtypes"
+   ],
+   "tags": [
+    "texto",
+    "archivos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-043",
+   "sub": "Texto",
+   "comp": "Leer especificadores de formato en f-strings",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "x = 1234567.891\nprint(f\"{x:,.1f}|{0.0456:.1%}\")"
+   },
+   "options": [
+    {
+     "t": "1.234.567,9|4,6%",
+     "ok": false,
+     "why": "La opción `,` no usa la configuración regional."
+    },
+    {
+     "t": "1,234,567.9|0.0%",
+     "ok": false,
+     "why": "El formato porcentual multiplica por 100 antes de redondear."
+    },
+    {
+     "t": "1,234,567.9|4.6%",
+     "ok": true,
+     "why": "`,` agrupa miles, `.1f` deja un decimal y `%` multiplica por 100."
+    },
+    {
+     "t": "1,234,567.8|4.5%",
+     "ok": false,
+     "why": "El formato redondea, no trunca."
+    }
+   ],
+   "concept": "El minilenguaje de formato controla separadores y decimales.",
+   "pitfall": "Esperar el formato chileno sin conversión explícita.",
+   "sec": 60,
+   "refs": [
+    "string"
+   ],
+   "tags": [
+    "texto",
+    "formato"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-044",
+   "sub": "Texto",
+   "comp": "Predecir findall con grupos",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import re\ntexto = \"OC-12 y OC-345\"\nprint(re.findall(r\"OC-(\\d+)\", texto))"
+   },
+   "options": [
+    {
+     "t": "['OC-12', 'OC-345']",
+     "ok": false,
+     "why": "Eso ocurriría sin paréntesis o con un grupo no capturante."
+    },
+    {
+     "t": "['12']",
+     "ok": false,
+     "why": "`findall` busca todas las coincidencias."
+    },
+    {
+     "t": "['12', '345']",
+     "ok": true,
+     "why": "Con un grupo de captura, `findall` devuelve solo lo capturado."
+    },
+    {
+     "t": "[12, 345]",
+     "ok": false,
+     "why": "Las coincidencias son cadenas, no enteros."
+    }
+   ],
+   "concept": "Los grupos cambian lo que devuelve `re.findall`.",
+   "pitfall": "Esperar la coincidencia completa al agregar paréntesis.",
+   "sec": 60,
+   "refs": [
+    "re"
+   ],
+   "tags": [
+    "regex"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-045",
+   "sub": "Funciones integradas",
+   "comp": "Entender el redondeo en empates",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "print(round(0.5), round(1.5), round(2.5))"
+   },
+   "options": [
+    {
+     "t": "0 2 2",
+     "ok": true,
+     "why": "En empates exactos `round` elige el entero par."
+    },
+    {
+     "t": "0 1 2",
+     "ok": false,
+     "why": "No trunca: 1.5 sube a 2."
+    },
+    {
+     "t": "1 2 3",
+     "ok": false,
+     "why": "Ese es el redondeo escolar, que `round` no aplica."
+    },
+    {
+     "t": "1 2 2",
+     "ok": false,
+     "why": "0.5 se redondea al par más cercano, que es 0."
+    }
+   ],
+   "concept": "`round` aplica redondeo al par en los puntos medios.",
+   "pitfall": "Cuadrar totales suponiendo que .5 siempre sube.",
+   "sec": 45,
+   "refs": [
+    "functions"
+   ],
+   "tags": [
+    "redondeo"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-046",
+   "sub": "Funciones integradas",
+   "comp": "Evaluar any y all sobre vacíos",
+   "level": 3,
+   "type": "single",
+   "stem": "Un lote llega sin filas. ¿Qué imprime la validación?",
+   "code": {
+    "lang": "python",
+    "text": "montos = []\nprint(all(m > 0 for m in montos), any(m > 0 for m in montos))"
+   },
+   "options": [
+    {
+     "t": "False False",
+     "ok": false,
+     "why": "`all` sobre un iterable vacío devuelve True."
+    },
+    {
+     "t": "True True",
+     "ok": false,
+     "why": "`any` sobre un iterable vacío devuelve False."
+    },
+    {
+     "t": "False True",
+     "ok": false,
+     "why": "Los valores están invertidos."
+    },
+    {
+     "t": "True False",
+     "ok": true,
+     "why": "`all` es verdadero si no hay contraejemplos; `any` necesita al menos un caso verdadero."
+    }
+   ],
+   "concept": "Verdad vacua: `all([])` es True.",
+   "pitfall": "Aprobar un lote vacío porque pasa todas las reglas.",
+   "sec": 45,
+   "refs": [
+    "functions"
+   ],
+   "tags": [
+    "validacion"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-047",
+   "sub": "Funciones integradas",
+   "comp": "Distinguir sort de sorted",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "datos = [3, 1, 2]\nr = datos.sort()\nprint(r, datos)"
+   },
+   "options": [
+    {
+     "t": "[1, 2, 3] [3, 1, 2]",
+     "ok": false,
+     "why": "Así se comportaría `sorted(datos)`."
+    },
+    {
+     "t": "None [1, 2, 3]",
+     "ok": true,
+     "why": "`sort` ordena en el mismo objeto y devuelve None."
+    },
+    {
+     "t": "None [3, 1, 2]",
+     "ok": false,
+     "why": "La lista sí queda modificada."
+    },
+    {
+     "t": "[1, 2, 3] [1, 2, 3]",
+     "ok": false,
+     "why": "El método no retorna la lista."
+    }
+   ],
+   "concept": "Los métodos que mutan suelen devolver None.",
+   "pitfall": "Escribir `datos = datos.sort()` y perder la lista.",
+   "sec": 40,
+   "refs": [
+    "sorting"
+   ],
+   "tags": [
+    "orden"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-048",
+   "sub": "Funciones integradas",
+   "comp": "Usar max con key y default",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "ventas = {\"ene\": 5, \"feb\": 9, \"mar\": 7}\nprint(max(ventas), max(ventas, key=ventas.get), max([], default=0))"
+   },
+   "options": [
+    {
+     "t": "feb feb 0",
+     "ok": false,
+     "why": "Sin `key` no se consideran los valores."
+    },
+    {
+     "t": "mar feb 0",
+     "ok": true,
+     "why": "Sin `key` compara las claves como texto; con `key` compara los valores."
+    },
+    {
+     "t": "9 feb 0",
+     "ok": false,
+     "why": "Iterar un dict entrega claves, no valores."
+    },
+    {
+     "t": "mar 9 0",
+     "ok": false,
+     "why": "`key` cambia el criterio, pero se devuelve el elemento (la clave)."
+    }
+   ],
+   "concept": "`max` devuelve el elemento, comparado según `key`.",
+   "pitfall": "Usar `max(dic)` para hallar el mayor valor.",
+   "sec": 60,
+   "refs": [
+    "functions"
+   ],
+   "tags": [
+    "dict",
+    "maximos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-049",
+   "sub": "Colecciones",
+   "comp": "Detectar saltos al borrar mientras se itera",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "x = [1, 2, 2, 3]\nfor v in x:\n    if v == 2:\n        x.remove(v)\nprint(x)"
+   },
+   "options": [
+    {
+     "t": "[1, 2, 3]",
+     "ok": true,
+     "why": "Al borrar, los elementos se desplazan y el iterador se salta el segundo 2."
+    },
+    {
+     "t": "Un RuntimeError",
+     "ok": false,
+     "why": "Las listas no detectan la modificación durante el recorrido."
+    },
+    {
+     "t": "[1, 2, 2, 3]",
+     "ok": false,
+     "why": "El primer 2 sí se elimina."
+    },
+    {
+     "t": "[1, 3]",
+     "ok": false,
+     "why": "Para eso conviene construir una lista nueva con un filtro."
+    }
+   ],
+   "concept": "No se debe modificar una lista mientras se recorre.",
+   "pitfall": "Limpiar registros con `remove` dentro del bucle.",
+   "sec": 60,
+   "refs": [
+    "controlflow",
+    "datastructures"
+   ],
+   "tags": [
+    "listas",
+    "limpieza"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-050",
+   "sub": "Colecciones",
+   "comp": "Anticipar efectos de leer un defaultdict",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from collections import defaultdict\nd = defaultdict(list)\nd[\"a\"].append(1)\nif d[\"b\"]:\n    pass\nprint(len(d), \"c\" in d, d.get(\"c\"))"
+   },
+   "options": [
+    {
+     "t": "2 False []",
+     "ok": false,
+     "why": "`get` devuelve None y no usa la fábrica."
+    },
+    {
+     "t": "1 False None",
+     "ok": false,
+     "why": "La consulta `d[\"b\"]` insertó una lista vacía."
+    },
+    {
+     "t": "3 True []",
+     "ok": false,
+     "why": "`in` y `get` no activan la fábrica."
+    },
+    {
+     "t": "2 False None",
+     "ok": true,
+     "why": "Acceder con corchetes crea la clave \"b\"; `in` y `get` no crean nada."
+    }
+   ],
+   "concept": "`defaultdict` inserta la clave al accederla por índice.",
+   "pitfall": "Inflar el conteo de categorías solo por consultarlas.",
+   "sec": 60,
+   "refs": [
+    "collections"
+   ],
+   "tags": [
+    "dict",
+    "defaultdict"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-051",
+   "sub": "Colecciones",
+   "comp": "Combinar diccionarios con el operador |",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "base = {\"sep\": \",\", \"enc\": \"utf-8\"}\nuser = {\"sep\": \";\"}\nfinal = base | user\nprint(final[\"sep\"], base[\"sep\"], len(final))"
+   },
+   "options": [
+    {
+     "t": ", , 2",
+     "ok": false,
+     "why": "En conflictos gana el diccionario de la derecha."
+    },
+    {
+     "t": "; , 2",
+     "ok": true,
+     "why": "El operando derecho tiene prioridad y se crea un diccionario nuevo."
+    },
+    {
+     "t": "; ; 2",
+     "ok": false,
+     "why": "`|` no modifica `base`; eso haría `|=`."
+    },
+    {
+     "t": "; , 3",
+     "ok": false,
+     "why": "La clave repetida no se duplica."
+    }
+   ],
+   "concept": "`a | b` une diccionarios sin mutarlos (3.9+).",
+   "pitfall": "Confundir `|` con `|=`.",
+   "sec": 45,
+   "refs": [
+    "stdtypes"
+   ],
+   "tags": [
+    "dict",
+    "configuracion"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-052",
+   "sub": "Funciones",
+   "comp": "Desempaquetar argumentos",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "def f(a, *resto, sep=\"-\", **extra):\n    return f\"{a}{sep}{len(resto)}{sep}{sorted(extra)}\"\n\nprint(f(*[1, 2, 3], **{\"sep\": \"|\", \"z\": 0}))"
+   },
+   "options": [
+    {
+     "t": "1-2-['sep', 'z']",
+     "ok": false,
+     "why": "`sep` es un parámetro propio y no cae en `extra`."
+    },
+    {
+     "t": "1|2|['z']",
+     "ok": true,
+     "why": "`a` toma el 1, `resto` los otros dos, `sep` se asigna por nombre y `z` queda en `extra`."
+    },
+    {
+     "t": "1|2|['sep', 'z']",
+     "ok": false,
+     "why": "Un parámetro declarado no se repite en `**extra`."
+    },
+    {
+     "t": "1|3|['z']",
+     "ok": false,
+     "why": "El primer valor lo consume `a`."
+    }
+   ],
+   "concept": "`*` y `**` empaquetan y desempaquetan argumentos.",
+   "pitfall": "Suponer que todo argumento nombrado llega a `**kwargs`.",
+   "sec": 60,
+   "refs": [
+    "controlflow"
+   ],
+   "tags": [
+    "funciones",
+    "args"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-053",
+   "sub": "Funciones",
+   "comp": "Reconocer el alcance local de una variable",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "total = 10\ndef sumar():\n    try:\n        total = total + 1\n    except UnboundLocalError:\n        return \"error\"\n    return total\n\nprint(sumar(), total)"
+   },
+   "options": [
+    {
+     "t": "error 11",
+     "ok": false,
+     "why": "La global nunca se modifica."
+    },
+    {
+     "t": "11 11",
+     "ok": false,
+     "why": "Modificar la global exigiría declararla con `global`."
+    },
+    {
+     "t": "11 10",
+     "ok": false,
+     "why": "La lectura no recurre a la variable global."
+    },
+    {
+     "t": "error 10",
+     "ok": true,
+     "why": "Al asignarse dentro de la función, `total` es local en todo su cuerpo y aún no tiene valor."
+    }
+   ],
+   "concept": "Una asignación vuelve local el nombre en toda la función.",
+   "pitfall": "Actualizar acumuladores globales desde funciones.",
+   "sec": 60,
+   "refs": [
+    "faq-prog"
+   ],
+   "tags": [
+    "funciones",
+    "alcance"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-054",
+   "sub": "Funciones",
+   "comp": "Seguir el orden de decoradores",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "def marca(letra):\n    def deco(f):\n        def interno():\n            return letra + f() + letra\n        return interno\n    return deco\n\n@marca(\"a\")\n@marca(\"b\")\ndef x():\n    return \"-\"\n\nprint(x())"
+   },
+   "options": [
+    {
+     "t": "abab-",
+     "ok": false,
+     "why": "Cada envoltura agrega su letra a ambos lados."
+    },
+    {
+     "t": "ab-ba",
+     "ok": true,
+     "why": "Se aplica primero el decorador más cercano a la función; el externo envuelve al resto."
+    },
+    {
+     "t": "a-ab-b",
+     "ok": false,
+     "why": "Cada decorador envuelve el resultado completo del anterior."
+    },
+    {
+     "t": "ba-ab",
+     "ok": false,
+     "why": "El decorador superior queda por fuera, no por dentro."
+    }
+   ],
+   "concept": "Los decoradores apilados se aplican de abajo hacia arriba.",
+   "pitfall": "Invertir el orden de validación y registro.",
+   "sec": 60,
+   "refs": [
+    "glossary"
+   ],
+   "tags": [
+    "decoradores"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-055",
+   "sub": "Excepciones",
+   "comp": "Conservar la causa con raise from",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "try:\n    try:\n        int(\"x\")\n    except ValueError as e:\n        raise RuntimeError(\"fila 7\") from e\nexcept RuntimeError as r:\n    print(r, type(r.__cause__).__name__)"
+   },
+   "options": [
+    {
+     "t": "fila 7 RuntimeError",
+     "ok": false,
+     "why": "La causa es la excepción original, no la nueva."
+    },
+    {
+     "t": "fila 7 ValueError",
+     "ok": true,
+     "why": "`from e` guarda la excepción original en `__cause__`."
+    },
+    {
+     "t": "fila 7 NoneType",
+     "ok": false,
+     "why": "Con `from` la causa queda registrada."
+    },
+    {
+     "t": "x ValueError",
+     "ok": false,
+     "why": "El mensaje impreso es el de la nueva excepción."
+    }
+   ],
+   "concept": "El encadenamiento agrega contexto sin perder la causa.",
+   "pitfall": "Reemplazar el error y perder la traza útil.",
+   "sec": 60,
+   "refs": [
+    "errors"
+   ],
+   "tags": [
+    "excepciones",
+    "diagnostico"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-056",
+   "sub": "Contextos",
+   "comp": "Entender lo que hace __exit__",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "class C:\n    def __enter__(self):\n        print(\"in\", end=\" \")\n    def __exit__(self, tipo, val, tb):\n        print(\"out\", end=\" \")\n        return True\n\nwith C():\n    raise KeyError(\"k\")\nprint(\"sigue\")"
+   },
+   "options": [
+    {
+     "t": "in y luego un KeyError",
+     "ok": false,
+     "why": "El protocolo garantiza la llamada a `__exit__`."
+    },
+    {
+     "t": "in sigue",
+     "ok": false,
+     "why": "`__exit__` se ejecuta aunque haya excepción."
+    },
+    {
+     "t": "in out sigue",
+     "ok": true,
+     "why": "Si `__exit__` devuelve verdadero, la excepción se suprime."
+    },
+    {
+     "t": "in out y luego un KeyError",
+     "ok": false,
+     "why": "Eso pasaría si `__exit__` devolviera falso o None."
+    }
+   ],
+   "concept": "El valor de retorno de `__exit__` decide si la excepción se propaga.",
+   "pitfall": "Ocultar errores devolviendo True sin intención.",
+   "sec": 60,
+   "refs": [
+    "datamodel"
+   ],
+   "tags": [
+    "contextos",
+    "excepciones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-057",
+   "sub": "POO",
+   "comp": "Validar con property",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "class Venta:\n    def __init__(self, monto):\n        self.monto = monto\n    @property\n    def monto(self):\n        return self._monto\n    @monto.setter\n    def monto(self, v):\n        if v < 0:\n            raise ValueError\n        self._monto = v\n\ntry:\n    Venta(-5)\n    print(\"creada\")\nexcept ValueError:\n    print(\"rechazada\")"
+   },
+   "options": [
+    {
+     "t": "Un AttributeError",
+     "ok": false,
+     "why": "La propiedad define setter, así que admite asignación."
+    },
+    {
+     "t": "Un RecursionError",
+     "ok": false,
+     "why": "El setter guarda en `_monto`, un atributo distinto."
+    },
+    {
+     "t": "rechazada",
+     "ok": true,
+     "why": "La asignación en `__init__` también pasa por el setter."
+    },
+    {
+     "t": "creada",
+     "ok": false,
+     "why": "El setter se usa en toda asignación a `monto`, incluida la inicial."
+    }
+   ],
+   "concept": "Una `property` intercepta lectura y escritura de un atributo.",
+   "pitfall": "Validar solo fuera del constructor.",
+   "sec": 60,
+   "refs": [
+    "functions"
+   ],
+   "tags": [
+    "poo",
+    "validacion"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-058",
+   "sub": "POO",
+   "comp": "Predecir el orden de resolución con super",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "class A:\n    def f(self): return \"A\"\nclass B(A):\n    def f(self): return \"B\" + super().f()\nclass C(A):\n    def f(self): return \"C\" + super().f()\nclass D(B, C):\n    pass\n\nprint(D().f())"
+   },
+   "options": [
+    {
+     "t": "BA",
+     "ok": false,
+     "why": "`super()` no salta directo a la clase base declarada por B."
+    },
+    {
+     "t": "BCAA",
+     "ok": false,
+     "why": "A se visita una sola vez."
+    },
+    {
+     "t": "BCA",
+     "ok": true,
+     "why": "El MRO de D es D, B, C, A; `super()` en B continúa en C."
+    },
+    {
+     "t": "CBA",
+     "ok": false,
+     "why": "B aparece antes que C en la declaración."
+    }
+   ],
+   "concept": "`super()` sigue el orden de resolución de métodos de la instancia.",
+   "pitfall": "Creer que `super()` significa siempre la clase padre.",
+   "sec": 60,
+   "refs": [
+    "classes"
+   ],
+   "tags": [
+    "poo",
+    "herencia"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-059",
+   "sub": "POO",
+   "comp": "Anticipar el efecto de definir __eq__",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "class Id:\n    def __init__(self, v): self.v = v\n    def __eq__(self, o): return self.v == o.v\n\ntry:\n    print(len({Id(1), Id(1)}))\nexcept TypeError:\n    print(\"TypeError\")"
+   },
+   "options": [
+    {
+     "t": "1",
+     "ok": false,
+     "why": "Faltaría definir un `__hash__` coherente."
+    },
+    {
+     "t": "0",
+     "ok": false,
+     "why": "El conjunto no llega a crearse."
+    },
+    {
+     "t": "TypeError",
+     "ok": true,
+     "why": "Definir `__eq__` sin `__hash__` deja la clase sin hash."
+    },
+    {
+     "t": "2",
+     "ok": false,
+     "why": "No se usa el hash por identidad una vez redefinida la igualdad."
+    }
+   ],
+   "concept": "Objetos iguales deben tener el mismo hash.",
+   "pitfall": "Usar en sets clases que solo redefinen la igualdad.",
+   "sec": 60,
+   "refs": [
+    "datamodel"
+   ],
+   "tags": [
+    "poo",
+    "hash"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-060",
+   "sub": "Iteradores",
+   "comp": "Calcular acumulados",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from itertools import accumulate\nmov = [100, -30, 50]\nprint(list(accumulate(mov)))"
+   },
+   "options": [
+    {
+     "t": "[100, 70, 120]",
+     "ok": true,
+     "why": "Cada elemento es la suma parcial hasta esa posición."
+    },
+    {
+     "t": "[120]",
+     "ok": false,
+     "why": "Se entregan todos los parciales, no solo el total."
+    },
+    {
+     "t": "[100, 130, 180]",
+     "ok": false,
+     "why": "El valor negativo resta."
+    },
+    {
+     "t": "[0, 100, 70]",
+     "ok": false,
+     "why": "No se antepone cero si no se pide `initial`."
+    }
+   ],
+   "concept": "`accumulate` produce totales corridos.",
+   "pitfall": "Confundirlo con `sum`.",
+   "sec": 40,
+   "refs": [
+    "itertools"
+   ],
+   "tags": [
+    "itertools",
+    "acumulado"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-061",
+   "sub": "Estadística",
+   "comp": "Distinguir media y mediana con un valor atípico",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué número imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from statistics import mean, median\ns = [500, 520, 530, 550, 2900]\nprint(mean(s) - median(s))"
+   },
+   "answer": 470,
+   "tol": 0,
+   "why": "La media es 5000 / 5 = 1000 y la mediana es 530; la diferencia es 470.",
+   "concept": "La mediana es resistente a valores extremos.",
+   "pitfall": "Resumir ingresos asimétricos solo con la media.",
+   "sec": 60,
+   "refs": [
+    "statistics"
+   ],
+   "tags": [
+    "estadistica"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-062",
+   "sub": "Números",
+   "comp": "Construir Decimal sin arrastrar error binario",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from decimal import Decimal\nprint(Decimal(\"0.1\") * 3 == Decimal(\"0.3\"), Decimal(0.1) * 3 == Decimal(\"0.3\"))"
+   },
+   "options": [
+    {
+     "t": "True True",
+     "ok": false,
+     "why": "`Decimal(0.1)` conserva el error del float."
+    },
+    {
+     "t": "False True",
+     "ok": false,
+     "why": "Los casos están invertidos."
+    },
+    {
+     "t": "False False",
+     "ok": false,
+     "why": "Con cadenas la aritmética decimal es exacta aquí."
+    },
+    {
+     "t": "True False",
+     "ok": true,
+     "why": "Desde texto el valor es exacto; desde float hereda la aproximación binaria."
+    }
+   ],
+   "concept": "Para montos, `Decimal` debe construirse desde texto.",
+   "pitfall": "Pasar floats a `Decimal` esperando exactitud.",
+   "sec": 45,
+   "refs": [
+    "decimal"
+   ],
+   "tags": [
+    "decimal",
+    "montos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-063",
+   "sub": "Fechas",
+   "comp": "Obtener la semana ISO en el cambio de año",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from datetime import date\niso = date(2027, 1, 1).isocalendar()\nprint(iso.year, iso.week)"
+   },
+   "options": [
+    {
+     "t": "2027 1",
+     "ok": false,
+     "why": "La semana ISO 1 es la que contiene el primer jueves del año."
+    },
+    {
+     "t": "2026 52",
+     "ok": false,
+     "why": "2026 es un año ISO de 53 semanas."
+    },
+    {
+     "t": "2027 0",
+     "ok": false,
+     "why": "No existe la semana ISO cero."
+    },
+    {
+     "t": "2026 53",
+     "ok": true,
+     "why": "El 1 de enero de 2027 es viernes y pertenece a la última semana ISO de 2026."
+    }
+   ],
+   "concept": "El año ISO puede diferir del año calendario.",
+   "pitfall": "Agrupar por año calendario junto con semana ISO.",
+   "sec": 60,
+   "refs": [
+    "datetime"
+   ],
+   "tags": [
+    "fechas",
+    "semanas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-064",
+   "sub": "Archivos",
+   "comp": "Descomponer rutas con pathlib",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "from pathlib import PurePosixPath\np = PurePosixPath(\"datos/ventas.2026.csv.gz\")\nprint(p.suffix, p.stem)"
+   },
+   "options": [
+    {
+     "t": ".csv.gz ventas.2026",
+     "ok": false,
+     "why": "Para ver todas las extensiones existe `suffixes`."
+    },
+    {
+     "t": "gz datos/ventas.2026.csv",
+     "ok": false,
+     "why": "El sufijo incluye el punto y `stem` no incluye carpetas."
+    },
+    {
+     "t": ".gz ventas",
+     "ok": false,
+     "why": "`stem` quita únicamente el último sufijo."
+    },
+    {
+     "t": ".gz ventas.2026.csv",
+     "ok": true,
+     "why": "`suffix` es solo la última extensión y `stem` el nombre sin ella."
+    }
+   ],
+   "concept": "`pathlib` separa nombre y extensión según el último punto.",
+   "pitfall": "Suponer que `.csv.gz` es un único sufijo.",
+   "sec": 45,
+   "refs": [
+    "pathlib"
+   ],
+   "tags": [
+    "archivos",
+    "rutas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "python-065",
+   "sub": "CSV y JSON",
+   "comp": "Escribir diccionarios con campos sobrantes",
+   "level": 3,
+   "type": "multi",
+   "stem": "¿Qué opciones describen correctamente este código?",
+   "code": {
+    "lang": "python",
+    "text": "import csv, io\nbuf = io.StringIO()\nw = csv.DictWriter(buf, fieldnames=[\"id\", \"monto\"], extrasaction=\"ignore\")\nw.writeheader()\nw.writerow({\"id\": 1, \"nota\": \"x\"})\nprint(buf.getvalue().split())"
+   },
+   "options": [
+    {
+     "t": "La clave \"nota\" se descarta",
+     "ok": true,
+     "why": "Es el efecto de `extrasaction=\"ignore\"`."
+    },
+    {
+     "t": "Se lanza ValueError por la clave extra",
+     "ok": false,
+     "why": "Eso ocurre con el valor por defecto, `raise`."
+    },
+    {
+     "t": "Se agrega una columna \"nota\" al final",
+     "ok": false,
+     "why": "Las columnas las fija `fieldnames`."
+    },
+    {
+     "t": "La fila se omite por estar incompleta",
+     "ok": false,
+     "why": "La fila se escribe igualmente."
+    },
+    {
+     "t": "La columna \"monto\" queda vacía",
+     "ok": true,
+     "why": "Las claves faltantes usan `restval`, que por defecto es una cadena vacía."
+    }
+   ],
+   "concept": "`DictWriter` controla claves sobrantes y faltantes de forma separada.",
+   "pitfall": "Perder columnas sin notarlo al usar `ignore`.",
+   "sec": 60,
+   "refs": [
+    "csv"
+   ],
+   "tags": [
+    "csv",
+    "escritura"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  }
+ ],
+ "mixed": [
+  "python-001",
+  "python-002",
+  "python-003",
+  "python-004",
+  "python-005",
+  "python-006",
+  "python-007",
+  "python-008",
+  "python-009",
+  "python-010",
+  "python-011",
+  "python-012",
+  "python-013",
+  "python-014",
+  "python-015",
+  "python-016",
+  "python-017",
+  "python-018",
+  "python-019",
+  "python-020",
+  "python-021",
+  "python-022",
+  "python-023",
+  "python-024",
+  "python-025",
+  "python-026",
+  "python-027",
+  "python-028",
+  "python-029",
+  "python-030",
+  "python-031",
+  "python-032",
+  "python-033",
+  "python-034",
+  "python-035",
+  "python-036",
+  "python-037",
+  "python-038",
+  "python-039",
+  "python-040",
+  "python-041",
+  "python-042",
+  "python-043",
+  "python-044",
+  "python-045",
+  "python-046",
+  "python-047",
+  "python-048",
+  "python-049",
+  "python-050",
+  "python-051",
+  "python-052",
+  "python-053",
+  "python-054",
+  "python-055",
+  "python-056",
+  "python-057",
+  "python-058",
+  "python-059",
+  "python-060",
+  "python-061",
+  "python-062",
+  "python-063",
+  "python-064",
+  "python-065"
+ ]
+}

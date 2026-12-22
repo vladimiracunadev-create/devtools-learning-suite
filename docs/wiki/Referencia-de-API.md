@@ -1,10 +1,10 @@
 # Referencia de la API Core (API.md)
 
-Este documento detalla los metodos y clases disponibles en el paquete `Microsistemas\Core` para desarrolladores que deseen extender la suite.
+Este documento detalla los metodos y clases disponibles en el paquete `DevToolsSuite\Core` para desarrolladores que deseen extender la suite.
 
 ---
 
-## `Microsistemas\Core\Config`
+## `DevToolsSuite\Core\Config`
 
 La clase de configuracion utiliza el patron **Singleton** para asegurar una unica instancia durante la ejecucion.
 
@@ -23,7 +23,7 @@ Recupera un valor de configuracion de las variables de entorno o del archivo `.e
 
 ---
 
-## `Microsistemas\Core\Database`
+## `DevToolsSuite\Core\Database`
 
 Gestiona la conexion centralizada a la base de datos MySQL.
 
@@ -47,10 +47,10 @@ Cierra la conexion activa si existe.
 Si deseas anadir una nueva utilidad global (ej: un sistema de manejo de archivos), sigue estos pasos:
 
 1. Crea la clase en `src/Utils/MiClase.php`.
-2. Asigna el namespace `Microsistemas\Utils`.
+2. Asigna el namespace `DevToolsSuite\Utils`.
 3. Invocala en cualquier modulo mediante:
 
    ```php
-   use Microsistemas\Utils\MiClase;
+   use DevToolsSuite\Utils\MiClase;
    $util = new MiClase();
    ```

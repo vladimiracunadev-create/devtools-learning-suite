@@ -1,0 +1,2650 @@
+{
+ "schemaVersion": 1,
+ "area": "machine-learning",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "sk-cv",
+   "title": "scikit-learn: Cross-validation",
+   "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+  },
+  {
+   "id": "sk-linear",
+   "title": "scikit-learn: Linear models",
+   "url": "https://scikit-learn.org/stable/modules/linear_model.html"
+  },
+  {
+   "id": "sk-tree",
+   "title": "scikit-learn: Decision trees",
+   "url": "https://scikit-learn.org/stable/modules/tree.html"
+  },
+  {
+   "id": "sk-ensemble",
+   "title": "scikit-learn: Ensembles",
+   "url": "https://scikit-learn.org/stable/modules/ensemble.html"
+  },
+  {
+   "id": "sk-knn",
+   "title": "scikit-learn: Nearest neighbors",
+   "url": "https://scikit-learn.org/stable/modules/neighbors.html"
+  },
+  {
+   "id": "sk-eval",
+   "title": "scikit-learn: Model evaluation",
+   "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+  },
+  {
+   "id": "sk-pitfalls",
+   "title": "scikit-learn: Common pitfalls",
+   "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+  },
+  {
+   "id": "sk-pca",
+   "title": "scikit-learn: Decomposition (PCA)",
+   "url": "https://scikit-learn.org/stable/modules/decomposition.html"
+  },
+  {
+   "id": "sk-cluster",
+   "title": "scikit-learn: Clustering",
+   "url": "https://scikit-learn.org/stable/modules/clustering.html"
+  },
+  {
+   "id": "sk-outlier",
+   "title": "scikit-learn: Novelty and outlier detection",
+   "url": "https://scikit-learn.org/stable/modules/outlier_detection.html"
+  },
+  {
+   "id": "sk-curves",
+   "title": "scikit-learn: Validation and learning curves",
+   "url": "https://scikit-learn.org/stable/modules/learning_curve.html"
+  },
+  {
+   "id": "fpp3",
+   "title": "Forecasting: Principles and Practice (3rd ed.)",
+   "url": "https://otexts.com/fpp3/"
+  },
+  {
+   "id": "sk-calib",
+   "title": "scikit-learn: Probability calibration",
+   "url": "https://scikit-learn.org/stable/modules/calibration.html"
+  },
+  {
+   "id": "sk-perm",
+   "title": "scikit-learn: Permutation importance",
+   "url": "https://scikit-learn.org/stable/modules/permutation_importance.html"
+  },
+  {
+   "id": "sk-impute",
+   "title": "scikit-learn: Imputation",
+   "url": "https://scikit-learn.org/stable/modules/impute.html"
+  },
+  {
+   "id": "sk-feat",
+   "title": "scikit-learn: Feature selection",
+   "url": "https://scikit-learn.org/stable/modules/feature_selection.html"
+  },
+  {
+   "id": "sk-nb",
+   "title": "scikit-learn: Naive Bayes",
+   "url": "https://scikit-learn.org/stable/modules/naive_bayes.html"
+  },
+  {
+   "id": "sk-svm",
+   "title": "scikit-learn: Support vector machines",
+   "url": "https://scikit-learn.org/stable/modules/svm.html"
+  },
+  {
+   "id": "sk-prep",
+   "title": "scikit-learn: Preprocessing data",
+   "url": "https://scikit-learn.org/stable/modules/preprocessing.html"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Sobreajuste",
+   "def": "El modelo aprende ruido del entrenamiento y generaliza mal."
+  },
+  {
+   "term": "Fuga de datos",
+   "def": "Uso de información que no estará disponible al predecir."
+  },
+  {
+   "term": "Regularización",
+   "def": "Penalización de la complejidad para reducir varianza."
+  },
+  {
+   "term": "Validación cruzada",
+   "def": "Estimación del desempeño rotando particiones de entrenamiento y validación."
+  },
+  {
+   "term": "Estacionalidad",
+   "def": "Patrón que se repite con período fijo y conocido."
+  }
+ ],
+ "questions": [
+  {
+   "id": "machine-learning-001",
+   "sub": "Algoritmos",
+   "comp": "Distinguir tipos de problema",
+   "level": 1,
+   "type": "single",
+   "stem": "Una empresa de retail en Chile quiere estimar el monto en pesos que gastará cada cliente el próximo mes, usando su historial de compras. ¿Qué tipo de problema es?",
+   "options": [
+    {
+     "t": "Regresión supervisada",
+     "ok": true,
+     "why": "La variable objetivo es numérica continua y existe historial etiquetado."
+    },
+    {
+     "t": "Clustering no supervisado",
+     "ok": false,
+     "why": "El clustering agrupa sin variable objetivo; aquí sí hay una."
+    },
+    {
+     "t": "Reducción de dimensionalidad",
+     "ok": false,
+     "why": "Resume variables, no predice un monto."
+    },
+    {
+     "t": "Clasificación supervisada",
+     "ok": false,
+     "why": "Clasificación predice categorías, no montos."
+    }
+   ],
+   "concept": "El tipo de problema lo define la variable objetivo.",
+   "pitfall": "Elegir el algoritmo antes de definir qué se predice.",
+   "sec": 35,
+   "refs": [
+    "sk-linear"
+   ],
+   "tags": [
+    "regresion",
+    "supervisado"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-002",
+   "sub": "Algoritmos",
+   "comp": "Asociar algoritmos con su idea central",
+   "level": 1,
+   "type": "match",
+   "stem": "Asocia cada algoritmo con su idea central.",
+   "pairs": [
+    [
+     "Regresión logística",
+     "Modela la probabilidad de una clase con una función sigmoide sobre una combinación lineal"
+    ],
+    [
+     "Árbol de decisión",
+     "Divide los datos con reglas sucesivas sobre las variables"
+    ],
+    [
+     "k vecinos más cercanos",
+     "Predice según los ejemplos de entrenamiento más parecidos"
+    ],
+    [
+     "K-means",
+     "Asigna cada punto al centroide más cercano y recalcula los centroides"
+    ]
+   ],
+   "why": "Los tres primeros son supervisados; K-means no usa etiquetas.",
+   "concept": "Cada algoritmo hace supuestos distintos sobre la forma de los datos.",
+   "pitfall": "Confundir k de k-NN con k de K-means.",
+   "sec": 60,
+   "refs": [
+    "sk-linear",
+    "sk-tree",
+    "sk-knn",
+    "sk-cluster"
+   ],
+   "tags": [
+    "algoritmos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-003",
+   "sub": "Sesgo y varianza",
+   "comp": "Diagnosticar sobreajuste",
+   "level": 1,
+   "type": "single",
+   "stem": "Un árbol sin límite de profundidad obtiene 99,8 % de exactitud en entrenamiento y 71 % en validación. ¿Qué indica?",
+   "options": [
+    {
+     "t": "Sobreajuste: el modelo tiene alta varianza",
+     "ok": true,
+     "why": "La brecha grande entre entrenamiento y validación es la señal típica."
+    },
+    {
+     "t": "Fuga de datos desde validación al entrenamiento",
+     "ok": false,
+     "why": "Una fuga suele inflar validación, no dejarla muy por debajo."
+    },
+    {
+     "t": "Subajuste: el modelo tiene alto sesgo",
+     "ok": false,
+     "why": "Con subajuste el desempeño es bajo incluso en entrenamiento."
+    },
+    {
+     "t": "Buen ajuste: manda la métrica de entrenamiento",
+     "ok": false,
+     "why": "El desempeño relevante es sobre datos no vistos."
+    }
+   ],
+   "concept": "Sobreajuste: aprender particularidades que no se repiten.",
+   "pitfall": "Reportar la métrica de entrenamiento como desempeño del modelo.",
+   "sec": 40,
+   "refs": [
+    "sk-curves",
+    "sk-tree"
+   ],
+   "tags": [
+    "overfitting",
+    "varianza"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-004",
+   "sub": "Sesgo y varianza",
+   "comp": "Elegir una corrección para subajuste",
+   "level": 2,
+   "type": "single",
+   "stem": "Una regresión lineal obtiene R² de 0,31 en entrenamiento y 0,29 en validación. El residuo muestra una curva clara. ¿Qué probarías primero?",
+   "options": [
+    {
+     "t": "Eliminar la mitad de las variables predictoras",
+     "ok": false,
+     "why": "Reduce aún más la capacidad del modelo."
+    },
+    {
+     "t": "Aumentar la penalización de regularización",
+     "ok": false,
+     "why": "Más penalización incrementa el sesgo."
+    },
+    {
+     "t": "Agregar términos no lineales o usar un modelo más flexible",
+     "ok": true,
+     "why": "Ambas métricas bajas y similares con patrón en residuos indican alto sesgo."
+    },
+    {
+     "t": "Duplicar las filas de entrenamiento para dar más señal al modelo",
+     "ok": false,
+     "why": "Copiar filas no agrega información ni flexibilidad."
+    }
+   ],
+   "concept": "Alto sesgo: el modelo es demasiado simple para la relación real.",
+   "pitfall": "Creer que más datos siempre corrigen el subajuste.",
+   "sec": 60,
+   "refs": [
+    "sk-curves",
+    "sk-linear"
+   ],
+   "tags": [
+    "sesgo",
+    "subajuste"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-005",
+   "sub": "Sesgo y varianza",
+   "comp": "Reducir varianza",
+   "level": 2,
+   "type": "multi",
+   "stem": "Un modelo presenta alta varianza. ¿Qué acciones suelen ayudar?",
+   "options": [
+    {
+     "t": "Agregar muchas interacciones de alto orden",
+     "ok": false,
+     "why": "Aumenta la complejidad y la varianza."
+    },
+    {
+     "t": "Conseguir más datos de entrenamiento representativos",
+     "ok": true,
+     "why": "Con más datos es más difícil ajustar ruido."
+    },
+    {
+     "t": "Limitar la profundidad o el mínimo de muestras por hoja",
+     "ok": true,
+     "why": "Restringe la complejidad del árbol."
+    },
+    {
+     "t": "Reducir la regularización a casi cero",
+     "ok": false,
+     "why": "Deja al modelo ajustar más ruido."
+    },
+    {
+     "t": "Promediar muchos árboles entrenados con remuestreo",
+     "ok": true,
+     "why": "Bagging reduce varianza al promediar."
+    }
+   ],
+   "concept": "La varianza es la sensibilidad del modelo a la muestra de entrenamiento.",
+   "pitfall": "Confundir los remedios del sesgo con los de la varianza.",
+   "sec": 60,
+   "refs": [
+    "sk-ensemble",
+    "sk-curves"
+   ],
+   "tags": [
+    "varianza",
+    "bagging"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-006",
+   "sub": "Sesgo y varianza",
+   "comp": "Leer curvas de aprendizaje",
+   "level": 3,
+   "type": "single",
+   "stem": "En una curva de aprendizaje, entrenamiento y validación convergen en un error alto y se mantienen planas al sumar datos. ¿Qué conclusión es razonable?",
+   "options": [
+    {
+     "t": "Más filas cerrarán la brecha entre curvas y el error bajará de forma importante",
+     "ok": false,
+     "why": "No hay brecha que cerrar y las curvas ya se estabilizaron."
+    },
+    {
+     "t": "Hay sobreajuste; conviene regularizar con más fuerza el modelo",
+     "ok": false,
+     "why": "El sobreajuste muestra una brecha entre las curvas."
+    },
+    {
+     "t": "La partición de validación está contaminada con entrenamiento",
+     "ok": false,
+     "why": "Nada en este patrón apunta a contaminación."
+    },
+    {
+     "t": "Más filas aportarán poco; falta capacidad o variables informativas",
+     "ok": true,
+     "why": "Curvas juntas y planas con error alto indican alto sesgo."
+    }
+   ],
+   "concept": "Curva de aprendizaje: error en función del tamaño de entrenamiento.",
+   "pitfall": "Pedir más datos sin mirar si las curvas ya convergieron.",
+   "sec": 60,
+   "refs": [
+    "sk-curves"
+   ],
+   "tags": [
+    "curvas",
+    "diagnostico"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-007",
+   "sub": "Regularización",
+   "comp": "Diferenciar L1 y L2",
+   "level": 2,
+   "type": "single",
+   "stem": "Tienes 300 variables y sospechas que solo unas pocas son útiles. Quieres que el modelo lineal descarte variables. ¿Qué penalización favorece eso?",
+   "options": [
+    {
+     "t": "L2 (Ridge), porque elimina las variables correlacionadas",
+     "ok": false,
+     "why": "Ridge reparte peso entre variables correlacionadas, no las elimina."
+    },
+    {
+     "t": "L1 (Lasso), que puede dejar coeficientes exactamente en cero",
+     "ok": true,
+     "why": "La penalización por valor absoluto produce soluciones dispersas."
+    },
+    {
+     "t": "L2 (Ridge), que deja los coeficientes exactamente en cero",
+     "ok": false,
+     "why": "Ridge encoge los coeficientes, pero no suele anularlos."
+    },
+    {
+     "t": "Ninguna, porque regularizar nunca modifica los coeficientes",
+     "ok": false,
+     "why": "Regularizar actúa precisamente sobre los coeficientes."
+    }
+   ],
+   "concept": "L1 penaliza la suma de valores absolutos; L2, la suma de cuadrados.",
+   "pitfall": "Interpretar un cero de Lasso como prueba de que la variable no importa: entre correlacionadas elige una.",
+   "sec": 60,
+   "refs": [
+    "sk-linear"
+   ],
+   "tags": [
+    "lasso",
+    "ridge"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "machine-learning-008",
+   "sub": "Regularización",
+   "comp": "Calcular la penalización",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Un modelo lineal tiene coeficientes w = (3, -4) y usa penalización L2 igual a alfa multiplicado por la suma de cuadrados, con alfa = 0,5. ¿Cuánto vale el término de penalización?",
+   "answer": 12.5,
+   "tol": 0.01,
+   "why": "Suma de cuadrados: 3² + (-4)² = 25. Penalización: 0,5 × 25 = 12,5.",
+   "concept": "La penalización se suma al error que se minimiza.",
+   "pitfall": "Usar valores absolutos (eso es L1: 0,5 × 7 = 3,5).",
+   "sec": 45,
+   "refs": [
+    "sk-linear"
+   ],
+   "tags": [
+    "ridge",
+    "calculo"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "machine-learning-009",
+   "sub": "Regularización",
+   "comp": "Preparar variables para regularizar",
+   "level": 2,
+   "type": "tf",
+   "stem": "Antes de aplicar Ridge o Lasso conviene escalar las variables, porque la penalización depende de la magnitud de los coeficientes.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": true,
+     "why": "Una variable en pesos y otra en porcentaje tienen coeficientes de magnitudes distintas y se penalizarían de forma desigual."
+    },
+    {
+     "t": "Falso",
+     "ok": false,
+     "why": "La penalización actúa sobre los coeficientes, y estos dependen de las unidades de cada variable."
+    }
+   ],
+   "concept": "La regularización no es invariante a la escala.",
+   "pitfall": "Escalar con estadísticas de todo el dataset antes de dividir.",
+   "sec": 30,
+   "refs": [
+    "sk-linear",
+    "sk-pitfalls"
+   ],
+   "tags": [
+    "escalado"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "machine-learning-010",
+   "sub": "Validación",
+   "comp": "Elegir validación para datos desbalanceados",
+   "level": 2,
+   "type": "single",
+   "stem": "Vas a validar un clasificador de fraude con 1 % de positivos usando 5 particiones. ¿Qué esquema es el más adecuado si las filas son independientes?",
+   "options": [
+    {
+     "t": "K-fold estratificado, que conserva la proporción de clases",
+     "ok": true,
+     "why": "Evita particiones con casi ningún positivo."
+    },
+    {
+     "t": "K-fold sin mezclar sobre datos ordenados por clase",
+     "ok": false,
+     "why": "Dejaría particiones sin positivos."
+    },
+    {
+     "t": "Evaluar sobre el mismo conjunto de entrenamiento",
+     "ok": false,
+     "why": "No estima generalización."
+    },
+    {
+     "t": "Una sola partición aleatoria con 99 % de las filas para entrenar el modelo",
+     "ok": false,
+     "why": "Quedan muy pocos positivos para evaluar."
+    }
+   ],
+   "concept": "La estratificación mantiene la distribución del objetivo en cada partición.",
+   "pitfall": "Usar estratificación y olvidar dependencias temporales o por cliente.",
+   "sec": 60,
+   "refs": [
+    "sk-cv"
+   ],
+   "tags": [
+    "cross-validation",
+    "estratificado"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-011",
+   "sub": "Validación",
+   "comp": "Evitar fuga por grupos",
+   "level": 3,
+   "type": "single",
+   "stem": "Un modelo clínico usa varias atenciones por paciente. La validación aleatoria por fila da excelentes resultados, pero falla con pacientes nuevos. ¿Qué corrige la evaluación?",
+   "options": [
+    {
+     "t": "Estratificar por la variable objetivo en cada partición",
+     "ok": false,
+     "why": "La estratificación no impide que un paciente esté en ambos lados."
+    },
+    {
+     "t": "Subir de 5 a 20 particiones aleatorias por cada fila",
+     "ok": false,
+     "why": "Sigue repartiendo atenciones del mismo paciente."
+    },
+    {
+     "t": "Particionar por grupo, dejando cada paciente en un solo lado",
+     "ok": true,
+     "why": "Así se mide el desempeño sobre pacientes no vistos."
+    },
+    {
+     "t": "Cambiar la semilla aleatoria hasta estabilizar la métrica",
+     "ok": false,
+     "why": "La dependencia entre filas permanece."
+    }
+   ],
+   "concept": "GroupKFold mantiene juntas las observaciones de una misma entidad.",
+   "pitfall": "Suponer independencia cuando hay entidades repetidas.",
+   "sec": 60,
+   "refs": [
+    "sk-cv"
+   ],
+   "tags": [
+    "groupkfold",
+    "leakage"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-012",
+   "sub": "Validación",
+   "comp": "Ordenar un flujo de modelado",
+   "level": 2,
+   "type": "order",
+   "stem": "Ordena los pasos para obtener una estimación honesta del desempeño.",
+   "items": [
+    "Separar un conjunto de prueba y no tocarlo",
+    "Definir preprocesamiento y modelo dentro de un pipeline",
+    "Comparar hiperparámetros con validación cruzada sobre entrenamiento",
+    "Reentrenar la mejor configuración con todo el entrenamiento",
+    "Evaluar una sola vez en el conjunto de prueba"
+   ],
+   "why": "La prueba se reserva al principio y se usa al final; las decisiones se toman con validación cruzada.",
+   "concept": "El conjunto de prueba simula datos futuros.",
+   "pitfall": "Ajustar hiperparámetros mirando la prueba.",
+   "sec": 60,
+   "refs": [
+    "sk-cv",
+    "sk-pitfalls"
+   ],
+   "tags": [
+    "flujo",
+    "validacion"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-013",
+   "sub": "Validación",
+   "comp": "Reconocer sesgo de selección de modelo",
+   "level": 4,
+   "type": "single",
+   "stem": "Probaste 200 configuraciones con validación cruzada y reportas el mejor puntaje como desempeño esperado. ¿Qué problema tiene?",
+   "options": [
+    {
+     "t": "La validación cruzada siempre subestima, así que el valor es conservador",
+     "ok": false,
+     "why": "Al seleccionar el máximo el sesgo va hacia arriba."
+    },
+    {
+     "t": "El número de configuraciones solo afecta el tiempo, nunca la estimación",
+     "ok": false,
+     "why": "Más intentos aumentan la probabilidad de aciertos por azar."
+    },
+    {
+     "t": "El máximo de muchos intentos es optimista; falta prueba aparte o CV anidada",
+     "ok": true,
+     "why": "Elegir por ese puntaje lo contamina con el azar de las particiones."
+    },
+    {
+     "t": "Ninguno, porque cada configuración se evaluó en datos no usados al ajustar",
+     "ok": false,
+     "why": "La selección usa esos datos, y por eso dejan de ser independientes."
+    }
+   ],
+   "concept": "CV anidada separa la selección de hiperparámetros de la estimación.",
+   "pitfall": "Presentar best_score_ como desempeño en producción.",
+   "sec": 60,
+   "refs": [
+    "sk-cv"
+   ],
+   "tags": [
+    "nested-cv"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-014",
+   "sub": "Fuga de datos",
+   "comp": "Detectar variables posteriores al evento",
+   "level": 2,
+   "type": "single",
+   "stem": "Para predecir si un cliente se dará de baja este mes, una variable es 'motivo registrado en la encuesta de salida'. El AUC llega a 0,99. ¿Qué ocurre?",
+   "options": [
+    {
+     "t": "Hay fuga: el dato solo existe después de que ocurre la baja",
+     "ok": true,
+     "why": "No estará disponible al momento de predecir."
+    },
+    {
+     "t": "El modelo es excelente y puede pasar a producción sin cambios adicionales",
+     "ok": false,
+     "why": "El desempeño depende de información del futuro."
+    },
+    {
+     "t": "Falta balancear las clases antes de calcular el AUC",
+     "ok": false,
+     "why": "El balance no explica una variable posterior al evento."
+    },
+    {
+     "t": "Hay subajuste, porque el AUC está muy cerca del máximo",
+     "ok": false,
+     "why": "Subajuste produce desempeño bajo."
+    }
+   ],
+   "concept": "Toda variable debe existir en el instante de la predicción.",
+   "pitfall": "Celebrar métricas demasiado altas sin auditar variables.",
+   "sec": 45,
+   "refs": [
+    "sk-pitfalls"
+   ],
+   "tags": [
+    "leakage",
+    "churn"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-015",
+   "sub": "Fuga de datos",
+   "comp": "Ubicar el preprocesamiento",
+   "level": 3,
+   "type": "single",
+   "stem": "Un analista selecciona las 20 variables más correlacionadas con el objetivo usando todas las filas y después hace validación cruzada. ¿Qué efecto cabe esperar?",
+   "options": [
+    {
+     "t": "Métricas pesimistas, porque quedan muchas menos variables disponibles para ajustar",
+     "ok": false,
+     "why": "El problema es la información filtrada, no la cantidad."
+    },
+    {
+     "t": "Solo cambia el tiempo de cómputo de cada partición evaluada",
+     "ok": false,
+     "why": "También cambia, y sesga, la estimación."
+    },
+    {
+     "t": "Ningún efecto, porque la correlación no entrena un modelo",
+     "ok": false,
+     "why": "Seleccionar variables con el objetivo es parte del ajuste."
+    },
+    {
+     "t": "Métricas optimistas, porque la selección vio los datos de validación",
+     "ok": true,
+     "why": "La selección usó etiquetas que luego se evalúan."
+    }
+   ],
+   "concept": "Todo paso que aprende de los datos debe ajustarse solo con el entrenamiento de cada partición.",
+   "pitfall": "Considerar 'preprocesamiento' como algo externo al modelo.",
+   "sec": 60,
+   "refs": [
+    "sk-pitfalls",
+    "sk-cv"
+   ],
+   "tags": [
+    "leakage",
+    "seleccion"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "machine-learning-016",
+   "sub": "Desbalance",
+   "comp": "Cuestionar la exactitud",
+   "level": 1,
+   "type": "single",
+   "stem": "En 10.000 transacciones hay 50 fraudes. Un modelo que siempre responde 'no fraude' obtiene 99,5 % de exactitud. ¿Qué métrica revela su inutilidad?",
+   "options": [
+    {
+     "t": "La especificidad, que es cero en este caso",
+     "ok": false,
+     "why": "La especificidad es 100 %: acierta todos los negativos."
+    },
+    {
+     "t": "El número de filas usadas en el entrenamiento",
+     "ok": false,
+     "why": "No es una métrica de desempeño."
+    },
+    {
+     "t": "El recall de la clase fraude, que es cero",
+     "ok": true,
+     "why": "No detecta ninguno de los 50 fraudes."
+    },
+    {
+     "t": "La exactitud, que debería bajar de 99,5 %",
+     "ok": false,
+     "why": "La exactitud es exactamente 99,5 % y engaña."
+    }
+   ],
+   "concept": "Recall = VP / (VP + FN).",
+   "pitfall": "Usar exactitud como única métrica con clases raras.",
+   "sec": 40,
+   "refs": [
+    "sk-eval"
+   ],
+   "tags": [
+    "desbalance",
+    "recall"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "machine-learning-017",
+   "sub": "Desbalance",
+   "comp": "Aplicar remuestreo sin fuga",
+   "level": 3,
+   "type": "single",
+   "stem": "Quieres sobremuestrear la clase minoritaria y evaluar con validación cruzada. ¿Dónde debe aplicarse el sobremuestreo?",
+   "options": [
+    {
+     "t": "Solo en la validación de cada partición evaluada",
+     "ok": false,
+     "why": "Distorsiona la medición y no ayuda a entrenar."
+    },
+    {
+     "t": "Solo en el entrenamiento de cada partición",
+     "ok": true,
+     "why": "La validación debe conservar la distribución real y no tener copias del entrenamiento."
+    },
+    {
+     "t": "En entrenamiento y validación por igual, en cada partición",
+     "ok": false,
+     "why": "La validación dejaría de representar la operación."
+    },
+    {
+     "t": "En todo el dataset, antes de dividir en particiones",
+     "ok": false,
+     "why": "Copias o sintéticos de un mismo caso caerían en ambos lados."
+    }
+   ],
+   "concept": "El remuestreo es parte del ajuste, no de la evaluación.",
+   "pitfall": "Sobremuestrear primero y obtener métricas infladas.",
+   "sec": 60,
+   "refs": [
+    "sk-pitfalls",
+    "sk-cv"
+   ],
+   "tags": [
+    "desbalance",
+    "smote",
+    "leakage"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "machine-learning-018",
+   "sub": "Desbalance",
+   "comp": "Elegir umbral por costo",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Contactar a un cliente cuesta 1.000 pesos. Si el cliente se iba a ir, contactarlo permite retener un margen de 20.000 pesos (supón que la retención siempre funciona). ¿Desde qué probabilidad de fuga conviene contactar? Responde entre 0 y 1.",
+   "answer": 0.05,
+   "tol": 0.001,
+   "why": "Conviene si p × 20.000 > 1.000, es decir p > 1.000 / 20.000 = 0,05.",
+   "concept": "El umbral óptimo depende de costos y beneficios, no tiene por qué ser 0,5.",
+   "pitfall": "Dejar el umbral 0,5 por defecto.",
+   "sec": 75,
+   "refs": [
+    "sk-eval"
+   ],
+   "tags": [
+    "umbral",
+    "costos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "machine-learning-019",
+   "sub": "Algoritmos",
+   "comp": "Explicar Random Forest",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué hace un Random Forest para que sus árboles no sean todos casi iguales?",
+   "options": [
+    {
+     "t": "Usa en todos los árboles los mismos datos y las mismas variables",
+     "ok": false,
+     "why": "Produciría árboles muy parecidos."
+    },
+    {
+     "t": "Poda cada árbol hasta dejarlo con una sola división por variable",
+     "ok": false,
+     "why": "No es parte del algoritmo."
+    },
+    {
+     "t": "Usa muestras bootstrap y un subconjunto aleatorio de variables en cada división",
+     "ok": true,
+     "why": "Ambas fuentes de azar decorrelacionan los árboles."
+    },
+    {
+     "t": "Entrena cada árbol de forma secuencial sobre los residuos que dejó el conjunto de árboles anterior",
+     "ok": false,
+     "why": "Eso describe boosting."
+    }
+   ],
+   "concept": "Promediar árboles poco correlacionados reduce la varianza.",
+   "pitfall": "Confundir bagging con boosting.",
+   "sec": 60,
+   "refs": [
+    "sk-ensemble"
+   ],
+   "tags": [
+    "random-forest"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-020",
+   "sub": "Algoritmos",
+   "comp": "Contrastar boosting",
+   "level": 3,
+   "type": "single",
+   "stem": "En gradient boosting, al aumentar mucho el número de iteraciones sin cambiar nada más, ¿qué riesgo aparece y cómo se controla?",
+   "options": [
+    {
+     "t": "Sobreajuste; se controla con menor tasa de aprendizaje y parada temprana",
+     "ok": true,
+     "why": "Cada iteración sigue ajustando el error residual, incluido el ruido."
+    },
+    {
+     "t": "Desbalance de clases; se controla barajando las filas en cada iteración",
+     "ok": false,
+     "why": "El número de iteraciones no altera el balance."
+    },
+    {
+     "t": "Ninguno; igual que en bagging, más árboles nunca empeoran el modelo",
+     "ok": false,
+     "why": "Boosting es secuencial y sí puede sobreajustar."
+    },
+    {
+     "t": "Subajuste; se controla eliminando árboles del conjunto de entrenamiento",
+     "ok": false,
+     "why": "Más iteraciones aumentan la capacidad."
+    }
+   ],
+   "concept": "Boosting construye modelos débiles de forma secuencial.",
+   "pitfall": "Trasladar a boosting la intuición de Random Forest.",
+   "sec": 60,
+   "refs": [
+    "sk-ensemble"
+   ],
+   "tags": [
+    "boosting",
+    "early-stopping"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-021",
+   "sub": "Algoritmos",
+   "comp": "Reconocer sensibilidad a la escala",
+   "level": 2,
+   "type": "single",
+   "stem": "Un k-NN usa 'edad' (18 a 80) e 'ingreso mensual' en pesos (500.000 a 8.000.000) sin transformar. ¿Qué ocurre con la distancia euclidiana?",
+   "options": [
+    {
+     "t": "El ingreso domina casi por completo la distancia",
+     "ok": true,
+     "why": "Sus diferencias numéricas son órdenes de magnitud mayores."
+    },
+    {
+     "t": "La edad domina, porque tiene menos valores distintos",
+     "ok": false,
+     "why": "La distancia depende de la magnitud de las diferencias."
+    },
+    {
+     "t": "El algoritmo falla porque las unidades son distintas",
+     "ok": false,
+     "why": "Calcula sin error, pero con vecinos poco útiles."
+    },
+    {
+     "t": "Ambas pesan igual, porque la distancia las normaliza",
+     "ok": false,
+     "why": "La distancia euclidiana no normaliza."
+    }
+   ],
+   "concept": "Métodos basados en distancia requieren escalas comparables.",
+   "pitfall": "Escalar para árboles y olvidarlo para k-NN, SVM o K-means.",
+   "sec": 45,
+   "refs": [
+    "sk-knn",
+    "sk-pitfalls"
+   ],
+   "tags": [
+    "knn",
+    "escalado"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "machine-learning-022",
+   "sub": "Algoritmos",
+   "comp": "Calcular impureza de Gini",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Un nodo de un árbol tiene 8 clientes que pagan y 2 morosos. Calcula su impureza de Gini.",
+   "answer": 0.32,
+   "tol": 0.001,
+   "why": "Gini = 1 - (0,8² + 0,2²) = 1 - (0,64 + 0,04) = 0,32.",
+   "concept": "Gini mide la mezcla de clases en un nodo; 0 es un nodo puro.",
+   "pitfall": "Responder la proporción de la clase minoritaria (0,2).",
+   "sec": 60,
+   "refs": [
+    "sk-tree"
+   ],
+   "tags": [
+    "arboles",
+    "gini"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "machine-learning-023",
+   "sub": "Algoritmos",
+   "comp": "Interpretar regresión logística",
+   "level": 3,
+   "type": "single",
+   "stem": "En una regresión logística de morosidad, el coeficiente de 'atrasos previos' es 0,69. ¿Cómo se interpreta manteniendo lo demás constante?",
+   "options": [
+    {
+     "t": "El 69 % de los clientes morosos registra al menos un atraso previo",
+     "ok": false,
+     "why": "Un coeficiente no es una proporción de clientes."
+    },
+    {
+     "t": "Cada atraso adicional multiplica la probabilidad exactamente por 0,69",
+     "ok": false,
+     "why": "Ni es multiplicativo sobre la probabilidad ni se usa sin exponenciar."
+    },
+    {
+     "t": "Cada atraso adicional multiplica las odds de morosidad por cerca de 2",
+     "ok": true,
+     "why": "exp(0,69) es aproximadamente 1,99."
+    },
+    {
+     "t": "Cada atraso adicional suma 69 puntos a la probabilidad de morosidad",
+     "ok": false,
+     "why": "El coeficiente actúa sobre el logaritmo de las odds."
+    }
+   ],
+   "concept": "En la logística, exp(coeficiente) es la razón de odds.",
+   "pitfall": "Confundir odds con probabilidad.",
+   "sec": 75,
+   "refs": [
+    "sk-linear"
+   ],
+   "tags": [
+    "logistica",
+    "odds"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "machine-learning-024",
+   "sub": "PCA",
+   "comp": "Explicar qué hace PCA",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué representa la primera componente principal de PCA?",
+   "options": [
+    {
+     "t": "La variable original que mejor predice el objetivo",
+     "ok": false,
+     "why": "PCA no usa el objetivo ni elige una variable original."
+    },
+    {
+     "t": "El grupo más numeroso encontrado en las observaciones",
+     "ok": false,
+     "why": "PCA no agrupa observaciones."
+    },
+    {
+     "t": "La dirección de máxima varianza de los datos centrados",
+     "ok": true,
+     "why": "PCA ordena direcciones ortogonales por varianza explicada."
+    },
+    {
+     "t": "El promedio simple de todas las variables originales",
+     "ok": false,
+     "why": "Es una combinación lineal con pesos aprendidos."
+    }
+   ],
+   "concept": "PCA es una transformación lineal no supervisada.",
+   "pitfall": "Suponer que más varianza implica más poder predictivo.",
+   "sec": 60,
+   "refs": [
+    "sk-pca"
+   ],
+   "tags": [
+    "pca"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "machine-learning-025",
+   "sub": "PCA",
+   "comp": "Calcular varianza explicada acumulada",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Los autovalores de un PCA son 5, 3, 1,5 y 0,5. ¿Qué porcentaje de la varianza explican juntas las dos primeras componentes?",
+   "answer": 80,
+   "tol": 0.1,
+   "why": "Total = 10. Las dos primeras suman 8. 8 / 10 = 80 %.",
+   "concept": "La varianza explicada de una componente es su autovalor sobre la suma de todos.",
+   "pitfall": "Dividir por el número de componentes.",
+   "sec": 45,
+   "refs": [
+    "sk-pca"
+   ],
+   "tags": [
+    "pca",
+    "varianza"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "machine-learning-026",
+   "sub": "PCA",
+   "comp": "Escalar antes de PCA",
+   "level": 2,
+   "type": "tf",
+   "stem": "scikit-learn estandariza automáticamente cada variable antes de ajustar PCA, por lo que no es necesario escalar.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "PCA de scikit-learn centra los datos, pero no los escala."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Solo centra; si las unidades difieren mucho, hay que escalar antes."
+    }
+   ],
+   "concept": "Una variable con unidades grandes puede dominar las componentes.",
+   "pitfall": "Confundir centrar con estandarizar.",
+   "sec": 30,
+   "refs": [
+    "sk-pca"
+   ],
+   "tags": [
+    "pca",
+    "escalado"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "machine-learning-027",
+   "sub": "Clustering",
+   "comp": "Elegir número de grupos",
+   "level": 2,
+   "type": "single",
+   "stem": "Segmentas clientes con K-means y la inercia baja cada vez que aumentas k. ¿Cómo eliges k razonablemente?",
+   "options": [
+    {
+     "t": "Tomando el k que entregue la mayor exactitud en las etiquetas",
+     "ok": false,
+     "why": "En clustering normalmente no hay etiquetas."
+    },
+    {
+     "t": "Combinando codo, silueta y la utilidad de los segmentos para el negocio",
+     "ok": true,
+     "why": "La inercia sola siempre favorece más grupos."
+    },
+    {
+     "t": "Tomando siempre el k con la menor inercia entre todos los valores que se hayan probado",
+     "ok": false,
+     "why": "Tendería al mayor k posible."
+    },
+    {
+     "t": "Tomando k igual al número de variables usadas para segmentar",
+     "ok": false,
+     "why": "No hay relación entre ambos."
+    }
+   ],
+   "concept": "La inercia es la suma de distancias cuadradas a los centroides.",
+   "pitfall": "Aceptar segmentos que nadie puede usar.",
+   "sec": 60,
+   "refs": [
+    "sk-cluster"
+   ],
+   "tags": [
+    "kmeans",
+    "silueta"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-028",
+   "sub": "Clustering",
+   "comp": "Elegir algoritmo según la forma",
+   "level": 3,
+   "type": "single",
+   "stem": "Los datos de ubicaciones forman zonas densas de formas irregulares y puntos aislados que deben quedar como ruido. ¿Qué algoritmo se ajusta mejor?",
+   "options": [
+    {
+     "t": "PCA, que proyecta en direcciones de máxima varianza",
+     "ok": false,
+     "why": "No es un algoritmo de clustering."
+    },
+    {
+     "t": "DBSCAN, que agrupa por densidad y marca ruido",
+     "ok": true,
+     "why": "Encuentra formas arbitrarias y no obliga a asignar cada punto."
+    },
+    {
+     "t": "Regresión logística, que separa clases con una frontera",
+     "ok": false,
+     "why": "Requiere etiquetas."
+    },
+    {
+     "t": "K-means, que supone grupos compactos y asigna todo punto",
+     "ok": false,
+     "why": "No identifica ruido y favorece formas convexas."
+    }
+   ],
+   "concept": "DBSCAN depende de eps y min_samples.",
+   "pitfall": "Aplicar K-means a cualquier geometría.",
+   "sec": 60,
+   "refs": [
+    "sk-cluster"
+   ],
+   "tags": [
+    "dbscan"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-029",
+   "sub": "Series temporales",
+   "comp": "Calcular MAPE",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Valores reales: 100, 200 y 400. Pronósticos: 110, 180 y 400. Calcula el MAPE en porcentaje.",
+   "answer": 6.67,
+   "tol": 0.05,
+   "why": "Errores relativos: 10/100 = 10 %, 20/200 = 10 %, 0/400 = 0 %. Promedio: 20/3 = 6,67 %.",
+   "concept": "MAPE es el promedio del error absoluto relativo al valor real.",
+   "pitfall": "Usar MAPE con valores reales cercanos a cero.",
+   "sec": 75,
+   "refs": [
+    "fpp3"
+   ],
+   "tags": [
+    "forecast",
+    "mape"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "machine-learning-030",
+   "sub": "Series temporales",
+   "comp": "Validar sin mirar el futuro",
+   "level": 2,
+   "type": "single",
+   "stem": "Vas a pronosticar ventas diarias. ¿Qué evaluación respeta el uso real del modelo?",
+   "options": [
+    {
+     "t": "Medir el ajuste sobre las mismas fechas usadas para entrenar",
+     "ok": false,
+     "why": "No evalúa capacidad de pronóstico."
+    },
+    {
+     "t": "Mezclar todas las fechas al azar y aplicar validación K-fold con 10 particiones estratificadas",
+     "ok": false,
+     "why": "Entrena con datos posteriores a los que evalúa."
+    },
+    {
+     "t": "Entrenar con el pasado y validar en períodos posteriores, avanzando la ventana",
+     "ok": true,
+     "why": "Imita pronosticar lo que aún no ocurre."
+    },
+    {
+     "t": "Entrenar con el último mes y validar con los años anteriores",
+     "ok": false,
+     "why": "Invierte la dirección temporal."
+    }
+   ],
+   "concept": "La validación de origen móvil conserva el orden temporal.",
+   "pitfall": "Usar K-fold aleatorio en series.",
+   "sec": 60,
+   "refs": [
+    "sk-cv",
+    "fpp3"
+   ],
+   "tags": [
+    "series",
+    "validacion"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-031",
+   "sub": "Series temporales",
+   "comp": "Usar una línea base",
+   "level": 3,
+   "type": "single",
+   "stem": "Un modelo complejo pronostica la demanda semanal con MAE de 120. Repetir el valor de la misma semana del año anterior da MAE de 105. ¿Qué decides?",
+   "options": [
+    {
+     "t": "Desplegarlo, porque el MAE más alto indica mayor precisión",
+     "ok": false,
+     "why": "Un MAE mayor es peor."
+    },
+    {
+     "t": "Desplegarlo, porque un modelo complejo generaliza mejor a futuro",
+     "ok": false,
+     "why": "La evidencia disponible muestra lo contrario."
+    },
+    {
+     "t": "No desplegarlo aún: no supera la línea base estacional ingenua",
+     "ok": true,
+     "why": "Un modelo debe mejorar una referencia simple para justificar su costo."
+    },
+    {
+     "t": "Descartar el MAE, porque no sirve para comparar dos pronósticos",
+     "ok": false,
+     "why": "Sirve para comparar sobre la misma serie y período."
+    }
+   ],
+   "concept": "El método estacional ingenuo repite el último valor de la misma estación.",
+   "pitfall": "No comparar contra ninguna referencia.",
+   "sec": 60,
+   "refs": [
+    "fpp3"
+   ],
+   "tags": [
+    "baseline",
+    "forecast"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-032",
+   "sub": "Series temporales",
+   "comp": "Crear rezagos sin fuga",
+   "level": 3,
+   "type": "single",
+   "stem": "Para predecir hoy las ventas de mañana, ¿cuál de estas variables introduce fuga?",
+   "options": [
+    {
+     "t": "Indicador de si mañana es feriado según el calendario oficial",
+     "ok": false,
+     "why": "El calendario se conoce con anticipación."
+    },
+    {
+     "t": "Ventas observadas siete días antes de la fecha de mañana, que es la que se quiere predecir",
+     "ok": false,
+     "why": "Ya se conoce al momento de predecir."
+    },
+    {
+     "t": "Promedio de ventas de los 28 días terminados el día de hoy",
+     "ok": false,
+     "why": "Solo usa pasado disponible."
+    },
+    {
+     "t": "Media móvil centrada que incluye las ventas de los tres días siguientes",
+     "ok": true,
+     "why": "Usa valores que aún no existen al predecir."
+    }
+   ],
+   "concept": "Las variables rezagadas deben usar solo información conocida al emitir el pronóstico.",
+   "pitfall": "Usar rolling centrado en variables predictoras.",
+   "sec": 60,
+   "refs": [
+    "fpp3",
+    "sk-pitfalls"
+   ],
+   "tags": [
+    "series",
+    "leakage"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-033",
+   "sub": "Anomalías",
+   "comp": "Elegir enfoque sin etiquetas",
+   "level": 2,
+   "type": "single",
+   "stem": "Quieres detectar mediciones raras en sensores y casi no tienes fallas etiquetadas. ¿Qué enfoque es un punto de partida razonable?",
+   "options": [
+    {
+     "t": "Un K-fold sin modelo, para ordenar las mediciones por partición",
+     "ok": false,
+     "why": "La validación cruzada no detecta anomalías."
+    },
+    {
+     "t": "Un detector no supervisado, como Isolation Forest, revisado con expertos",
+     "ok": true,
+     "why": "No requiere etiquetas y la revisión humana valida las alertas."
+    },
+    {
+     "t": "Un PCA que borre las mediciones extremas antes de mirarlas",
+     "ok": false,
+     "why": "Eliminar sin revisar pierde justamente lo buscado."
+    },
+    {
+     "t": "Una regresión logística entrenada usando como positivos las dos únicas fallas registradas",
+     "ok": false,
+     "why": "Dos ejemplos son insuficientes."
+    }
+   ],
+   "concept": "Isolation Forest aísla con menos divisiones los puntos atípicos.",
+   "pitfall": "Tratar toda anomalía como error de datos.",
+   "sec": 60,
+   "refs": [
+    "sk-outlier"
+   ],
+   "tags": [
+    "anomalias",
+    "isolation-forest"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-034",
+   "sub": "Anomalías",
+   "comp": "Aplicar la regla del rango intercuartil",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Una variable tiene Q1 = 20 y Q3 = 36. Con la regla de 1,5 veces el rango intercuartil, ¿cuál es el límite superior para marcar un valor atípico?",
+   "answer": 60,
+   "tol": 0.01,
+   "why": "RIC = 36 - 20 = 16. Límite superior = 36 + 1,5 × 16 = 60.",
+   "concept": "La regla de Tukey marca valores fuera de [Q1 - 1,5 RIC, Q3 + 1,5 RIC].",
+   "pitfall": "Sumar 1,5 × Q3 en lugar de 1,5 × RIC.",
+   "sec": 45,
+   "refs": [
+    "sk-outlier"
+   ],
+   "tags": [
+    "iqr",
+    "outliers"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "machine-learning-035",
+   "sub": "Casos",
+   "comp": "Diseñar un proyecto de predicción",
+   "level": 4,
+   "type": "open",
+   "stem": "Caso: una caja de compensación quiere anticipar qué afiliados caerán en mora en los próximos 90 días. Describe cómo definirías el objetivo, las variables, la validación, la métrica y el monitoreo.",
+   "model": "Definir la fecha de corte y la mora (por ejemplo, más de 30 días de atraso dentro de los 90 siguientes). Usar solo variables conocidas al corte. Validar con cortes temporales posteriores y comparar contra una regla simple. Evaluar precisión y recall en la fracción que cobranza puede gestionar, además de calibración. Revisar sesgos por grupos y tratamiento de datos personales, y monitorear deriva y desempeño cuando maduren las etiquetas.",
+   "rubric": [
+    "Define objetivo y fecha de corte sin ambigüedad",
+    "Evita variables posteriores al corte",
+    "Propone validación temporal y línea base",
+    "Liga la métrica a la capacidad y costos de gestión",
+    "Incluye monitoreo, sesgo y datos personales"
+   ],
+   "concept": "Un modelo útil se diseña desde la decisión que apoyará.",
+   "pitfall": "Empezar por el algoritmo y dejar el objetivo vago.",
+   "sec": 240,
+   "refs": [
+    "sk-pitfalls",
+    "sk-eval",
+    "fpp3"
+   ],
+   "tags": [
+    "caso",
+    "mora"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-036",
+   "sub": "Casos",
+   "comp": "Diagnosticar caída en producción",
+   "level": 4,
+   "type": "single",
+   "stem": "Caso: un modelo de demanda validado con buen error empeora seis meses después. La distribución de precios y canales cambió. ¿Cuál es la primera respuesta adecuada?",
+   "options": [
+    {
+     "t": "Subir la complejidad del modelo y desplegarlo sin volver a evaluar",
+     "ok": false,
+     "why": "Sin evaluar no se sabe si mejora."
+    },
+    {
+     "t": "Medir la deriva y el error reciente, y reentrenar validando en períodos nuevos",
+     "ok": true,
+     "why": "Confirma el cambio antes de corregirlo y verifica la mejora."
+    },
+    {
+     "t": "Borrar los datos recientes del entrenamiento para recuperar la distribución original del modelo",
+     "ok": false,
+     "why": "El negocio opera en la distribución nueva."
+    },
+    {
+     "t": "Mantener el modelo, porque la validación original ya fue aprobada",
+     "ok": false,
+     "why": "La validación pasada no cubre un entorno distinto."
+    }
+   ],
+   "concept": "Deriva: cambio de los datos o de la relación con el objetivo en el tiempo.",
+   "pitfall": "Tratar el despliegue como el fin del proyecto.",
+   "sec": 60,
+   "refs": [
+    "fpp3",
+    "sk-pitfalls"
+   ],
+   "tags": [
+    "deriva",
+    "monitoreo",
+    "caso"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-037",
+   "sub": "Calibración",
+   "comp": "Distinguir ordenamiento de calibración",
+   "level": 3,
+   "type": "single",
+   "stem": "Un modelo de riesgo ordena bien a los clientes (AUC alto), pero entre los casos con probabilidad 0,8 solo el 40 % incumple. ¿Qué problema tiene?",
+   "options": [
+    {
+     "t": "No sabe ordenar",
+     "ok": false,
+     "why": "El AUC alto indica lo contrario."
+    },
+    {
+     "t": "Está mal calibrado",
+     "ok": true,
+     "why": "Las probabilidades no corresponden a las frecuencias observadas, aunque el orden sea bueno."
+    },
+    {
+     "t": "Está subajustado",
+     "ok": false,
+     "why": "Un AUC alto no sugiere falta de capacidad."
+    },
+    {
+     "t": "Tiene las clases invertidas",
+     "ok": false,
+     "why": "Con clases invertidas el AUC sería bajo."
+    }
+   ],
+   "concept": "Calibración: coincidencia entre probabilidad predicha y frecuencia real.",
+   "pitfall": "Usar puntajes como probabilidades sin verificarlos.",
+   "sec": 60,
+   "refs": [
+    "sk-calib"
+   ],
+   "tags": [
+    "calibracion"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-038",
+   "sub": "Calibración",
+   "comp": "Calcular el puntaje de Brier",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Un modelo predice probabilidades 0,9, 0,2 y 0,6 para casos cuyo resultado fue 1, 0 y 0. Calcula el puntaje de Brier.",
+   "answer": 0.137,
+   "tol": 0.001,
+   "why": "(0,1² + 0,2² + 0,6²) / 3 = 0,41 / 3 = 0,137.",
+   "concept": "Brier es el error cuadrático medio de las probabilidades; menor es mejor.",
+   "pitfall": "Promediar errores absolutos (0,3).",
+   "sec": 75,
+   "refs": [
+    "sk-calib"
+   ],
+   "tags": [
+    "brier"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "machine-learning-039",
+   "sub": "Métricas",
+   "comp": "Elegir curva con clase rara",
+   "level": 3,
+   "type": "single",
+   "stem": "Con 0,1 % de positivos y un equipo que revisa cada alerta, ¿qué curva muestra mejor la carga de falsas alarmas?",
+   "options": [
+    {
+     "t": "ROC",
+     "ok": false,
+     "why": "La tasa de falsos positivos parece pequeña al haber muchísimos negativos."
+    },
+    {
+     "t": "Precisión-recall",
+     "ok": true,
+     "why": "La precisión cae directamente con cada falso positivo."
+    },
+    {
+     "t": "Del codo",
+     "ok": false,
+     "why": "Se usa para elegir grupos en clustering."
+    },
+    {
+     "t": "De aprendizaje",
+     "ok": false,
+     "why": "Relaciona error con tamaño de muestra."
+    }
+   ],
+   "concept": "La curva PR se centra en la clase positiva.",
+   "pitfall": "Dar por bueno un AUC ROC sin mirar la precisión.",
+   "sec": 60,
+   "refs": [
+    "sk-eval"
+   ],
+   "tags": [
+    "pr-curve"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-040",
+   "sub": "Métricas",
+   "comp": "Calcular lift",
+   "level": 2,
+   "type": "numeric",
+   "stem": "La tasa de respuesta general es 4 %. En el 10 % de clientes mejor puntuados responde el 14 %. ¿Cuál es el lift de ese grupo?",
+   "answer": 3.5,
+   "tol": 0.001,
+   "why": "14 % / 4 % = 3,5.",
+   "concept": "Lift compara la tasa del segmento con la tasa base.",
+   "pitfall": "Restar las tasas y responder 10.",
+   "sec": 40,
+   "refs": [
+    "sk-eval"
+   ],
+   "tags": [
+    "lift"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "machine-learning-041",
+   "sub": "Métricas",
+   "comp": "Elegir métrica ante errores asimétricos",
+   "level": 3,
+   "type": "single",
+   "stem": "En una bodega, quedarse corto de stock cuesta cinco veces más que sobrar. ¿Qué pérdida ayuda a entrenar pronósticos acordes?",
+   "options": [
+    {
+     "t": "Pérdida de cuantil (pinball)",
+     "ok": true,
+     "why": "Permite penalizar distinto la subestimación y la sobreestimación."
+    },
+    {
+     "t": "Error cuadrático medio",
+     "ok": false,
+     "why": "Penaliza por igual ambos signos."
+    },
+    {
+     "t": "Coeficiente R²",
+     "ok": false,
+     "why": "No expresa costos asimétricos."
+    },
+    {
+     "t": "Error absoluto medio",
+     "ok": false,
+     "why": "También es simétrico."
+    }
+   ],
+   "concept": "Un cuantil alto empuja las predicciones hacia arriba.",
+   "pitfall": "Optimizar una métrica simétrica y corregir a ojo.",
+   "sec": 60,
+   "refs": [
+    "sk-eval"
+   ],
+   "tags": [
+    "quantile"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "machine-learning-042",
+   "sub": "Métricas",
+   "comp": "Hallar el cuantil según costos",
+   "level": 4,
+   "type": "numeric",
+   "stem": "Faltar una unidad cuesta 5 y sobrar una cuesta 1. ¿Qué cuantil de la demanda conviene pronosticar (entre 0 y 1)?",
+   "answer": 0.833,
+   "tol": 0.001,
+   "why": "Cuantil óptimo = costo de faltar / (faltar + sobrar) = 5/6 = 0,833.",
+   "concept": "Es la razón crítica del problema del vendedor de periódicos.",
+   "pitfall": "Pronosticar la media o la mediana.",
+   "sec": 75,
+   "refs": [
+    "sk-eval",
+    "fpp3"
+   ],
+   "tags": [
+    "cuantil"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "machine-learning-043",
+   "sub": "Datos faltantes",
+   "comp": "Reconocer ausencia informativa",
+   "level": 3,
+   "type": "single",
+   "stem": "El campo 'ingreso' falta sobre todo en solicitantes informales, que además incumplen más. ¿Qué tratamiento es más prudente?",
+   "options": [
+    {
+     "t": "Imputar y agregar un indicador de ausencia",
+     "ok": true,
+     "why": "Conserva la señal de que el dato no estaba."
+    },
+    {
+     "t": "Rellenar el campo con cero sin dejar marca alguna del vacío",
+     "ok": false,
+     "why": "Confunde ausencia con ingreso nulo."
+    },
+    {
+     "t": "Eliminar toda fila que tenga el campo vacío",
+     "ok": false,
+     "why": "Sesga la muestra y no permite puntuar a esos solicitantes."
+    },
+    {
+     "t": "Rellenar usando la variable objetivo",
+     "ok": false,
+     "why": "Introduce fuga: no se conoce al predecir."
+    }
+   ],
+   "concept": "La falta de un dato puede no ser aleatoria.",
+   "pitfall": "Asumir que los vacíos son al azar.",
+   "sec": 60,
+   "refs": [
+    "sk-impute"
+   ],
+   "tags": [
+    "faltantes"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-044",
+   "sub": "Variables",
+   "comp": "Codificar categorías de alta cardinalidad",
+   "level": 4,
+   "type": "single",
+   "stem": "Quieres codificar 'comuna' con el promedio del objetivo de cada categoría. ¿Qué precaución es indispensable?",
+   "options": [
+    {
+     "t": "Calcularlo con ajuste cruzado dentro del entrenamiento",
+     "ok": true,
+     "why": "Evita que cada fila vea su propio objetivo."
+    },
+    {
+     "t": "Calcularlo solo con las filas de prueba",
+     "ok": false,
+     "why": "Usa justamente lo que se quiere evaluar."
+    },
+    {
+     "t": "Recalcularlo con las etiquetas al predecir",
+     "ok": false,
+     "why": "Al predecir aún no existen etiquetas."
+    },
+    {
+     "t": "Calcularlo con todos los datos antes de separar",
+     "ok": false,
+     "why": "Filtra el objetivo de validación y prueba."
+    }
+   ],
+   "concept": "Target encoding usa el objetivo y por eso es propenso a fuga.",
+   "pitfall": "Obtener validación excelente y producción mala.",
+   "sec": 60,
+   "refs": [
+    "sk-prep",
+    "sk-pitfalls"
+   ],
+   "tags": [
+    "target-encoding"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "machine-learning-045",
+   "sub": "Variables",
+   "comp": "Representar variables cíclicas",
+   "level": 3,
+   "type": "single",
+   "stem": "Un modelo lineal usa la hora del día como número de 0 a 23. ¿Qué codificación refleja que las 23 y las 0 son cercanas?",
+   "options": [
+    {
+     "t": "La hora al cuadrado",
+     "ok": false,
+     "why": "Aleja aún más ambos extremos."
+    },
+    {
+     "t": "Escalado min-max",
+     "ok": false,
+     "why": "Mantiene 0 y 23 en extremos opuestos."
+    },
+    {
+     "t": "Seno y coseno de la hora",
+     "ok": true,
+     "why": "Ubican las horas sobre un círculo."
+    },
+    {
+     "t": "Logaritmo de la hora",
+     "ok": false,
+     "why": "No cierra el ciclo y falla en cero."
+    }
+   ],
+   "concept": "Las variables periódicas requieren una representación continua en el ciclo.",
+   "pitfall": "Tratar el calendario como una recta.",
+   "sec": 60,
+   "refs": [
+    "sk-prep"
+   ],
+   "tags": [
+    "ciclicas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "machine-learning-046",
+   "sub": "Variables",
+   "comp": "Tratar multicolinealidad",
+   "level": 3,
+   "type": "single",
+   "stem": "En una regresión, dos variables casi idénticas tienen coeficientes grandes, de signos opuestos e inestables. ¿Qué ocurre?",
+   "options": [
+    {
+     "t": "Sesgo de selección",
+     "ok": false,
+     "why": "Se refiere a cómo se obtuvo la muestra."
+    },
+    {
+     "t": "Multicolinealidad",
+     "ok": true,
+     "why": "El modelo no puede separar el aporte de cada una."
+    },
+    {
+     "t": "Desbalance de clases",
+     "ok": false,
+     "why": "No aplica a esta regresión."
+    },
+    {
+     "t": "Heterocedasticidad",
+     "ok": false,
+     "why": "Describe varianza no constante de los residuos."
+    }
+   ],
+   "concept": "Variables muy correlacionadas inflan la varianza de los coeficientes.",
+   "pitfall": "Interpretar causalmente esos coeficientes.",
+   "sec": 60,
+   "refs": [
+    "sk-linear"
+   ],
+   "tags": [
+    "colinealidad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "machine-learning-047",
+   "sub": "Variables",
+   "comp": "Calcular el VIF",
+   "level": 4,
+   "type": "numeric",
+   "stem": "Al regresar una variable contra las demás predictoras se obtiene R² = 0,9. ¿Cuál es su factor de inflación de varianza?",
+   "answer": 10,
+   "tol": 0.001,
+   "why": "VIF = 1 / (1 - R²) = 1 / 0,1 = 10.",
+   "concept": "El VIF mide cuánto infla la colinealidad la varianza de un coeficiente.",
+   "pitfall": "Responder 0,1 (la tolerancia).",
+   "sec": 45,
+   "refs": [
+    "sk-linear"
+   ],
+   "tags": [
+    "vif"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "machine-learning-048",
+   "sub": "Interpretación",
+   "comp": "Usar importancia por permutación",
+   "level": 3,
+   "type": "single",
+   "stem": "Dos variables muy correlacionadas muestran ambas una importancia por permutación baja, aunque quitar las dos a la vez empeora mucho un buen modelo. ¿Cómo se explica?",
+   "options": [
+    {
+     "t": "Al permutar una, el modelo usa la otra",
+     "ok": true,
+     "why": "La información sigue disponible en la otra variable y el desempeño cae menos de lo esperado."
+    },
+    {
+     "t": "El modelo no fue entrenado con ellas",
+     "ok": false,
+     "why": "No se deduce de este resultado."
+    },
+    {
+     "t": "La permutación solo funciona con variables binarias",
+     "ok": false,
+     "why": "Funciona con cualquier tipo."
+    },
+    {
+     "t": "Ninguna aporta información al objetivo",
+     "ok": false,
+     "why": "En conjunto pueden ser muy relevantes."
+    }
+   ],
+   "concept": "La correlación reparte y oculta importancia.",
+   "pitfall": "Eliminar ambas variables a la vez.",
+   "sec": 60,
+   "refs": [
+    "sk-perm"
+   ],
+   "tags": [
+    "permutacion"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "machine-learning-049",
+   "sub": "Interpretación",
+   "comp": "No confundir predicción con causa",
+   "level": 3,
+   "type": "single",
+   "stem": "Un modelo muestra que quienes llaman al servicio de atención se dan más de baja. Gerencia propone cerrar el teléfono. ¿Qué respondes?",
+   "options": [
+    {
+     "t": "Es correcto, porque la variable resultó la más importante del modelo",
+     "ok": false,
+     "why": "La importancia predictiva no es efecto causal."
+    },
+    {
+     "t": "Es asociación: la causa puede ser el problema que motiva la llamada",
+     "ok": true,
+     "why": "Intervenir exige evidencia causal, idealmente un experimento."
+    },
+    {
+     "t": "Es correcto si el modelo supera 0,9 de AUC en el conjunto de prueba",
+     "ok": false,
+     "why": "Un buen AUC tampoco prueba causalidad."
+    },
+    {
+     "t": "No se puede opinar mientras no se haya probado antes un modelo bastante más complejo",
+     "ok": false,
+     "why": "La complejidad no resuelve la causalidad."
+    }
+   ],
+   "concept": "Los modelos predictivos aprenden asociaciones.",
+   "pitfall": "Convertir importancias en decisiones de intervención.",
+   "sec": 60,
+   "refs": [
+    "sk-perm"
+   ],
+   "tags": [
+    "causalidad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-050",
+   "sub": "Selección de variables",
+   "comp": "Distinguir enfoques de selección",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué método entrena repetidamente un modelo y descarta las variables menos importantes hasta llegar al número deseado?",
+   "options": [
+    {
+     "t": "Eliminación recursiva (RFE)",
+     "ok": true,
+     "why": "Es un método envolvente iterativo."
+    },
+    {
+     "t": "Umbral de varianza",
+     "ok": false,
+     "why": "Filtra sin entrenar el modelo."
+    },
+    {
+     "t": "Componentes principales",
+     "ok": false,
+     "why": "Crea variables nuevas, no elimina originales."
+    },
+    {
+     "t": "Imputación iterativa",
+     "ok": false,
+     "why": "Rellena faltantes."
+    }
+   ],
+   "concept": "Métodos de filtro, envolventes e incrustados difieren en cuánto usan el modelo.",
+   "pitfall": "Seleccionar variables fuera de la validación cruzada.",
+   "sec": 60,
+   "refs": [
+    "sk-feat"
+   ],
+   "tags": [
+    "rfe"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-051",
+   "sub": "Algoritmos",
+   "comp": "Aplicar Bayes ingenuo",
+   "level": 4,
+   "type": "numeric",
+   "stem": "P(spam) = 0,2. La palabra 'premio' aparece en 30 % de los spam y en 1 % de los demás correos. Si un correo la contiene, ¿cuál es la probabilidad de spam?",
+   "answer": 0.882,
+   "tol": 0.001,
+   "why": "0,2×0,3 / (0,2×0,3 + 0,8×0,01) = 0,06 / 0,068 = 0,882.",
+   "concept": "Bayes combina la tasa base con la verosimilitud.",
+   "pitfall": "Responder 0,30, que es P(palabra | spam).",
+   "sec": 90,
+   "refs": [
+    "sk-nb"
+   ],
+   "tags": [
+    "bayes"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "machine-learning-052",
+   "sub": "Algoritmos",
+   "comp": "Entender el parámetro C de SVM",
+   "level": 3,
+   "type": "single",
+   "stem": "En una SVM de margen suave, ¿qué efecto tiene aumentar mucho C?",
+   "options": [
+    {
+     "t": "Aumenta la regularización del modelo",
+     "ok": false,
+     "why": "Es al revés: C es inverso a la regularización."
+    },
+    {
+     "t": "Convierte el kernel en uno lineal",
+     "ok": false,
+     "why": "C no cambia el kernel."
+    },
+    {
+     "t": "Elimina la necesidad de escalar variables",
+     "ok": false,
+     "why": "SVM sigue siendo sensible a la escala."
+    },
+    {
+     "t": "Penaliza más los errores de entrenamiento",
+     "ok": true,
+     "why": "El margen se estrecha y puede sobreajustar."
+    }
+   ],
+   "concept": "C equilibra margen amplio y errores.",
+   "pitfall": "Asumir que C grande significa más regularización.",
+   "sec": 60,
+   "refs": [
+    "sk-svm"
+   ],
+   "tags": [
+    "svm"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "machine-learning-053",
+   "sub": "Algoritmos",
+   "comp": "Anticipar extrapolación de árboles",
+   "level": 4,
+   "type": "single",
+   "stem": "Las ventas crecen sostenidamente cada año y un Random Forest usa el año como variable. ¿Qué pasará al predecir un año futuro?",
+   "options": [
+    {
+     "t": "Entregará un error por año desconocido",
+     "ok": false,
+     "why": "Predice usando la hoja extrema."
+    },
+    {
+     "t": "Predecirá cero para cualquier año nuevo",
+     "ok": false,
+     "why": "No hay motivo para que sea cero."
+    },
+    {
+     "t": "No superará los niveles vistos al entrenar",
+     "ok": true,
+     "why": "Un bosque promedia valores observados en las hojas."
+    },
+    {
+     "t": "Prolongará la tendencia creciente como una línea recta",
+     "ok": false,
+     "why": "Los árboles no extrapolan linealmente."
+    }
+   ],
+   "concept": "Los árboles son constantes por tramos fuera del rango de entrenamiento.",
+   "pitfall": "Usarlos para tendencias sin transformar el objetivo.",
+   "sec": 60,
+   "refs": [
+    "sk-ensemble",
+    "sk-tree"
+   ],
+   "tags": [
+    "extrapolacion"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "machine-learning-054",
+   "sub": "Series temporales",
+   "comp": "Identificar componentes",
+   "level": 2,
+   "type": "single",
+   "stem": "Las ventas de helados suben cada verano y además crecen año tras año. ¿Cómo se llaman esos dos patrones?",
+   "options": [
+    {
+     "t": "Estacionalidad y tendencia",
+     "ok": true,
+     "why": "Uno se repite con período fijo; el otro es un cambio de largo plazo."
+    },
+    {
+     "t": "Autocorrelación y sesgo",
+     "ok": false,
+     "why": "No nombran estos patrones."
+    },
+    {
+     "t": "Ciclo y ruido",
+     "ok": false,
+     "why": "El ruido es la parte irregular."
+    },
+    {
+     "t": "Tendencia y heterocedasticidad",
+     "ok": false,
+     "why": "La segunda describe cambios de varianza."
+    }
+   ],
+   "concept": "Una serie se descompone en tendencia, estacionalidad y resto.",
+   "pitfall": "Llamar ciclo a un patrón de período fijo.",
+   "sec": 35,
+   "refs": [
+    "fpp3"
+   ],
+   "tags": [
+    "componentes"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-055",
+   "sub": "Series temporales",
+   "comp": "Aplicar suavizamiento exponencial",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Con suavizamiento exponencial simple, alfa = 0,3, pronóstico anterior 200 y valor observado 260, ¿cuál es el nuevo pronóstico?",
+   "answer": 218,
+   "tol": 0.001,
+   "why": "0,3 × 260 + 0,7 × 200 = 78 + 140 = 218.",
+   "concept": "Alfa controla cuánto pesa la observación reciente.",
+   "pitfall": "Invertir los pesos y obtener 242.",
+   "sec": 60,
+   "refs": [
+    "fpp3"
+   ],
+   "tags": [
+    "ses"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "machine-learning-056",
+   "sub": "Series temporales",
+   "comp": "Diferenciar una serie",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Una serie toma los valores 10, 13, 18, 25. ¿Cuál es el último valor de su primera diferencia?",
+   "answer": 7,
+   "tol": 0.001,
+   "why": "Las diferencias son 3, 5 y 7.",
+   "concept": "Diferenciar ayuda a estabilizar la media.",
+   "pitfall": "Confundir la diferencia con la razón entre valores.",
+   "sec": 30,
+   "refs": [
+    "fpp3"
+   ],
+   "tags": [
+    "diferenciacion"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "machine-learning-057",
+   "sub": "Series temporales",
+   "comp": "Diagnosticar residuos",
+   "level": 4,
+   "type": "single",
+   "stem": "Los residuos de un pronóstico diario muestran una autocorrelación marcada en el rezago 7. ¿Qué indica?",
+   "options": [
+    {
+     "t": "El modelo ya capturó toda la señal",
+     "ok": false,
+     "why": "En ese caso parecerían ruido blanco."
+    },
+    {
+     "t": "Queda un patrón semanal sin modelar",
+     "ok": true,
+     "why": "Los residuos aún contienen información predecible."
+    },
+    {
+     "t": "Los residuos no tienen media cero",
+     "ok": false,
+     "why": "La autocorrelación no informa sobre la media."
+    },
+    {
+     "t": "La serie tiene exactamente siete datos",
+     "ok": false,
+     "why": "El rezago no es el tamaño muestral."
+    }
+   ],
+   "concept": "Buenos residuos no deberían estar autocorrelacionados.",
+   "pitfall": "Mirar solo el error promedio.",
+   "sec": 60,
+   "refs": [
+    "fpp3"
+   ],
+   "tags": [
+    "residuos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-058",
+   "sub": "Clustering",
+   "comp": "Interpretar la silueta",
+   "level": 3,
+   "type": "single",
+   "stem": "Una observación tiene coeficiente de silueta -0,4. ¿Qué sugiere?",
+   "options": [
+    {
+     "t": "Es el centroide del grupo",
+     "ok": false,
+     "why": "La silueta no identifica centroides."
+    },
+    {
+     "t": "Tiene valores faltantes",
+     "ok": false,
+     "why": "No tiene relación."
+    },
+    {
+     "t": "Está en el centro de su grupo",
+     "ok": false,
+     "why": "Sería un valor cercano a 1."
+    },
+    {
+     "t": "Estaría más cerca de otro grupo",
+     "ok": true,
+     "why": "Su distancia media al grupo propio supera la del grupo vecino."
+    }
+   ],
+   "concept": "La silueta va de -1 a 1.",
+   "pitfall": "Leer solo el promedio global.",
+   "sec": 40,
+   "refs": [
+    "sk-cluster"
+   ],
+   "tags": [
+    "silueta"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "machine-learning-059",
+   "sub": "Clustering",
+   "comp": "Preparar variables mixtas",
+   "level": 3,
+   "type": "single",
+   "stem": "Aplicas K-means sobre el código numérico de región (1 a 16) como si fuera una magnitud. ¿Cuál es el problema?",
+   "options": [
+    {
+     "t": "Obliga a crear 16 grupos",
+     "ok": false,
+     "why": "El número de grupos lo fija k."
+    },
+    {
+     "t": "Inventa distancias entre regiones",
+     "ok": true,
+     "why": "El número es una etiqueta, no una cantidad."
+    },
+    {
+     "t": "El algoritmo ignora esa columna",
+     "ok": false,
+     "why": "La usa en la distancia."
+    },
+    {
+     "t": "K-means solo admite 10 valores",
+     "ok": false,
+     "why": "No existe ese límite."
+    }
+   ],
+   "concept": "K-means usa distancia euclidiana y promedios.",
+   "pitfall": "Codificar categorías como enteros arbitrarios.",
+   "sec": 60,
+   "refs": [
+    "sk-cluster",
+    "sk-prep"
+   ],
+   "tags": [
+    "kmeans",
+    "categoricas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-060",
+   "sub": "Experimentos",
+   "comp": "Medir efecto de un modelo",
+   "level": 4,
+   "type": "single",
+   "stem": "Un modelo de retención se usa para contactar a clientes en riesgo. ¿Cómo estimas cuántas bajas evita la campaña?",
+   "options": [
+    {
+     "t": "Comparando a los contactados con los clientes de bajo riesgo",
+     "ok": false,
+     "why": "Los grupos no son comparables."
+    },
+    {
+     "t": "Mirando el AUC del modelo antes de la campaña",
+     "ok": false,
+     "why": "Mide ordenamiento, no efecto de la acción."
+    },
+    {
+     "t": "Dejando un grupo de control aleatorio sin contacto",
+     "ok": true,
+     "why": "Permite comparar con lo que habría ocurrido."
+    },
+    {
+     "t": "Contando los contactados que no se fueron",
+     "ok": false,
+     "why": "Muchos no se habrían ido de todos modos."
+    }
+   ],
+   "concept": "El efecto incremental requiere un contrafactual.",
+   "pitfall": "Atribuir al modelo toda la retención observada.",
+   "sec": 60,
+   "refs": [
+    "sk-eval"
+   ],
+   "tags": [
+    "uplift",
+    "control"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-061",
+   "sub": "Equidad",
+   "comp": "Revisar desempeño por subgrupos",
+   "level": 4,
+   "type": "single",
+   "stem": "Un modelo de otorgamiento tiene buena exactitud global, pero rechaza erróneamente al doble de solicitantes de zonas rurales. ¿Qué corresponde?",
+   "options": [
+    {
+     "t": "Desplegar, porque la exactitud global es alta",
+     "ok": false,
+     "why": "No responde al error desigual."
+    },
+    {
+     "t": "Medir errores por grupo y corregir antes de desplegar",
+     "ok": true,
+     "why": "El promedio oculta daños concentrados."
+    },
+    {
+     "t": "Ocultar el resultado por subgrupo en el informe",
+     "ok": false,
+     "why": "Impide decidir con información."
+    },
+    {
+     "t": "Borrar la columna de zona y dar el problema por completamente resuelto",
+     "ok": false,
+     "why": "Otras variables pueden actuar como sustitutas."
+    }
+   ],
+   "concept": "La equidad se evalúa con métricas desagregadas.",
+   "pitfall": "Creer que quitar una variable elimina el sesgo.",
+   "sec": 60,
+   "refs": [
+    "sk-eval"
+   ],
+   "tags": [
+    "equidad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-062",
+   "sub": "Producción",
+   "comp": "Monitorear cuando las etiquetas tardan",
+   "level": 4,
+   "type": "multi",
+   "stem": "La morosidad real se conoce recién a los 90 días. ¿Qué se puede monitorear antes de tener etiquetas?",
+   "options": [
+    {
+     "t": "El recall real de las predicciones de hoy",
+     "ok": false,
+     "why": "Requiere etiquetas que aún no existen."
+    },
+    {
+     "t": "La tasa de valores faltantes o fuera de rango",
+     "ok": true,
+     "why": "Detecta problemas de datos."
+    },
+    {
+     "t": "La distribución de los puntajes entregados",
+     "ok": true,
+     "why": "Un salto avisa de un cambio o de una falla."
+    },
+    {
+     "t": "La distribución de las variables de entrada",
+     "ok": true,
+     "why": "Detecta cambios en la población."
+    },
+    {
+     "t": "La precisión real de las predicciones de hoy",
+     "ok": false,
+     "why": "También requiere saber quién incumplió."
+    }
+   ],
+   "concept": "El monitoreo combina señales tempranas y desempeño diferido.",
+   "pitfall": "Esperar tres meses para notar una falla de datos.",
+   "sec": 60,
+   "refs": [
+    "sk-pitfalls"
+   ],
+   "tags": [
+    "monitoreo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-063",
+   "sub": "Producción",
+   "comp": "Evitar diferencias entre entrenamiento y servicio",
+   "level": 3,
+   "type": "single",
+   "stem": "El ingreso se calculó en pesos al entrenar y en miles de pesos en producción. Las predicciones fallan. ¿Qué práctica lo previene mejor?",
+   "options": [
+    {
+     "t": "Usar un modelo con más parámetros",
+     "ok": false,
+     "why": "No resuelve datos inconsistentes."
+    },
+    {
+     "t": "Compartir una sola implementación de las transformaciones",
+     "ok": true,
+     "why": "Entrenamiento y servicio calculan igual y se puede probar."
+    },
+    {
+     "t": "Reentrenar cada noche el mismo modelo con los datos más recientes",
+     "ok": false,
+     "why": "No corrige la unidad distinta."
+    },
+    {
+     "t": "Subir el umbral de decisión",
+     "ok": false,
+     "why": "Enmascara el síntoma."
+    }
+   ],
+   "concept": "Se llama desajuste entrenamiento-servicio.",
+   "pitfall": "Reescribir las transformaciones a mano en cada sistema.",
+   "sec": 60,
+   "refs": [
+    "sk-pitfalls"
+   ],
+   "tags": [
+    "training-serving"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-064",
+   "sub": "Casos",
+   "comp": "Priorizar el diagnóstico de un modelo sospechoso",
+   "level": 3,
+   "type": "order",
+   "stem": "Un modelo muestra un AUC de 0,99 inesperado. Ordena una revisión razonable.",
+   "items": [
+    "Revisar qué variables concentran la importancia",
+    "Verificar si existían en el momento de predecir",
+    "Quitar o corregir las que filtran información",
+    "Repetir la validación con una partición apropiada",
+    "Probar en un período posterior no utilizado"
+   ],
+   "why": "Primero se localiza la sospecha, luego se confirma, se corrige y se vuelve a medir.",
+   "concept": "Un resultado demasiado bueno se audita antes de celebrarlo.",
+   "pitfall": "Desplegar y esperar a ver.",
+   "sec": 60,
+   "refs": [
+    "sk-pitfalls",
+    "sk-perm"
+   ],
+   "tags": [
+    "leakage",
+    "auditoria"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "machine-learning-065",
+   "sub": "Casos",
+   "comp": "Decidir si hace falta un modelo",
+   "level": 4,
+   "type": "open",
+   "stem": "Caso: un municipio pide 'inteligencia artificial' para priorizar 3.000 solicitudes mensuales de reparación. ¿Qué preguntarías y cómo decidirías si usar un modelo o reglas?",
+   "model": "Preguntar qué decisión se toma, con qué criterio y capacidad, qué datos e histórico etiquetado existen y si ese histórico refleja prioridades justas. Partir con reglas transparentes como línea base. Usar un modelo solo si mejora de forma medible, con validación temporal, revisión humana, explicación de criterios, resguardo de datos personales y seguimiento por barrio.",
+   "rubric": [
+    "Aclara la decisión y la métrica de éxito",
+    "Revisa disponibilidad y sesgo del histórico",
+    "Propone reglas como línea base",
+    "Incluye control humano, equidad y datos personales"
+   ],
+   "concept": "El modelo es un medio; la decisión es el fin.",
+   "pitfall": "Aceptar el pedido de IA sin definir el problema.",
+   "sec": 240,
+   "refs": [
+    "sk-pitfalls",
+    "sk-eval"
+   ],
+   "tags": [
+    "caso",
+    "priorizacion"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  }
+ ],
+ "mixed": [
+  "machine-learning-001",
+  "machine-learning-002",
+  "machine-learning-003",
+  "machine-learning-004",
+  "machine-learning-005",
+  "machine-learning-006",
+  "machine-learning-007",
+  "machine-learning-008",
+  "machine-learning-009",
+  "machine-learning-010",
+  "machine-learning-011",
+  "machine-learning-012",
+  "machine-learning-013",
+  "machine-learning-014",
+  "machine-learning-015",
+  "machine-learning-016",
+  "machine-learning-017",
+  "machine-learning-018",
+  "machine-learning-019",
+  "machine-learning-020",
+  "machine-learning-021",
+  "machine-learning-022",
+  "machine-learning-023",
+  "machine-learning-024",
+  "machine-learning-025",
+  "machine-learning-026",
+  "machine-learning-027",
+  "machine-learning-028",
+  "machine-learning-029",
+  "machine-learning-030",
+  "machine-learning-031",
+  "machine-learning-032",
+  "machine-learning-033",
+  "machine-learning-034",
+  "machine-learning-035",
+  "machine-learning-036",
+  "machine-learning-037",
+  "machine-learning-038",
+  "machine-learning-039",
+  "machine-learning-040",
+  "machine-learning-041",
+  "machine-learning-042",
+  "machine-learning-043",
+  "machine-learning-044",
+  "machine-learning-045",
+  "machine-learning-046",
+  "machine-learning-047",
+  "machine-learning-048",
+  "machine-learning-049",
+  "machine-learning-050",
+  "machine-learning-051",
+  "machine-learning-052",
+  "machine-learning-053",
+  "machine-learning-054",
+  "machine-learning-055",
+  "machine-learning-056",
+  "machine-learning-057",
+  "machine-learning-058",
+  "machine-learning-059",
+  "machine-learning-060",
+  "machine-learning-061",
+  "machine-learning-062",
+  "machine-learning-063",
+  "machine-learning-064",
+  "machine-learning-065"
+ ]
+}

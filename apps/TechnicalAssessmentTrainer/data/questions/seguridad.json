@@ -1,0 +1,3033 @@
+{
+ "schemaVersion": 1,
+ "area": "seguridad",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "top10",
+   "title": "OWASP Top 10:2025",
+   "url": "https://top10.owasp.org/2025/"
+  },
+  {
+   "id": "a01",
+   "title": "A01:2025 Broken Access Control",
+   "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/"
+  },
+  {
+   "id": "a02",
+   "title": "A02:2025 Security Misconfiguration",
+   "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+  },
+  {
+   "id": "a03",
+   "title": "A03:2025 Software Supply Chain Failures",
+   "url": "https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/"
+  },
+  {
+   "id": "a10",
+   "title": "A10:2025 Mishandling of Exceptional Conditions",
+   "url": "https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/"
+  },
+  {
+   "id": "sqli",
+   "title": "OWASP SQL Injection Prevention",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+  },
+  {
+   "id": "xss",
+   "title": "OWASP Cross Site Scripting Prevention",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+  },
+  {
+   "id": "csrf",
+   "title": "OWASP Cross-Site Request Forgery Prevention",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+  },
+  {
+   "id": "ssrf",
+   "title": "OWASP Server Side Request Forgery Prevention",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+  },
+  {
+   "id": "authz",
+   "title": "OWASP Authorization",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+  },
+  {
+   "id": "session",
+   "title": "OWASP Session Management",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+  },
+  {
+   "id": "authn",
+   "title": "OWASP Authentication",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+  },
+  {
+   "id": "mfa",
+   "title": "OWASP Multifactor Authentication",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html"
+  },
+  {
+   "id": "csp",
+   "title": "OWASP Content Security Policy",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html"
+  },
+  {
+   "id": "pwd",
+   "title": "OWASP Password Storage",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+  },
+  {
+   "id": "crypto",
+   "title": "OWASP Cryptographic Storage",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+  },
+  {
+   "id": "secrets",
+   "title": "OWASP Secrets Management",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+  },
+  {
+   "id": "supply",
+   "title": "OWASP Software Supply Chain Security",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html"
+  },
+  {
+   "id": "logging",
+   "title": "OWASP Logging",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+  },
+  {
+   "id": "upload",
+   "title": "OWASP File Upload",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+  },
+  {
+   "id": "cors",
+   "title": "MDN: Cross-Origin Resource Sharing (CORS)",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+  },
+  {
+   "id": "hsts",
+   "title": "RFC 6797 - HTTP Strict Transport Security",
+   "url": "https://www.rfc-editor.org/rfc/rfc6797"
+  },
+  {
+   "id": "cve",
+   "title": "CVE Program Overview",
+   "url": "https://www.cve.org/About/Overview"
+  },
+  {
+   "id": "cwe",
+   "title": "About CWE",
+   "url": "https://cwe.mitre.org/about/index.html"
+  },
+  {
+   "id": "cvss",
+   "title": "FIRST: Common Vulnerability Scoring System",
+   "url": "https://www.first.org/cvss/"
+  },
+  {
+   "id": "kev",
+   "title": "CISA Known Exploited Vulnerabilities Catalog",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  },
+  {
+   "id": "ir",
+   "title": "NIST SP 800-61 Rev. 3 - Incident Response",
+   "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+  },
+  {
+   "id": "cmdi",
+   "title": "OWASP OS Command Injection Defense",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"
+  },
+  {
+   "id": "traversal",
+   "title": "OWASP: Path Traversal",
+   "url": "https://owasp.org/www-community/attacks/Path_Traversal"
+  },
+  {
+   "id": "input",
+   "title": "OWASP Input Validation",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+  },
+  {
+   "id": "redirect",
+   "title": "OWASP Unvalidated Redirects and Forwards",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html"
+  },
+  {
+   "id": "deserial",
+   "title": "OWASP Deserialization",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html"
+  },
+  {
+   "id": "a08",
+   "title": "A08:2025 Software or Data Integrity Failures",
+   "url": "https://top10.owasp.org/2025/A08_2025-Software_or_Data_Integrity_Failures/"
+  },
+  {
+   "id": "xxe",
+   "title": "OWASP XML External Entity Prevention",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html"
+  },
+  {
+   "id": "mass",
+   "title": "OWASP Mass Assignment",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html"
+  },
+  {
+   "id": "forgot",
+   "title": "OWASP Forgot Password",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html"
+  },
+  {
+   "id": "jwt",
+   "title": "OWASP JSON Web Token for Java",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html"
+  },
+  {
+   "id": "api",
+   "title": "OWASP REST Security",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+  },
+  {
+   "id": "headers",
+   "title": "OWASP HTTP Headers",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html"
+  },
+  {
+   "id": "clickjack",
+   "title": "OWASP Clickjacking Defense",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html"
+  },
+  {
+   "id": "sri",
+   "title": "MDN: Subresource Integrity",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+  },
+  {
+   "id": "tlscs",
+   "title": "OWASP Transport Layer Security",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+  },
+  {
+   "id": "keys",
+   "title": "OWASP Key Management",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html"
+  },
+  {
+   "id": "dos",
+   "title": "OWASP Denial of Service",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html"
+  },
+  {
+   "id": "threat",
+   "title": "OWASP Threat Modeling",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
+  },
+  {
+   "id": "a06",
+   "title": "A06:2025 Insecure Design",
+   "url": "https://top10.owasp.org/2025/A06_2025-Insecure_Design/"
+  },
+  {
+   "id": "docker",
+   "title": "OWASP Docker Security",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
+  },
+  {
+   "id": "sbom",
+   "title": "CISA: Software Bill of Materials",
+   "url": "https://www.cisa.gov/sbom"
+  },
+  {
+   "id": "loginj",
+   "title": "OWASP Logging",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+  },
+  {
+   "id": "a09",
+   "title": "A09:2025 Security Logging and Alerting Failures",
+   "url": "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/"
+  },
+  {
+   "id": "html5",
+   "title": "OWASP HTML5 Security",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html"
+  },
+  {
+   "id": "ldapi",
+   "title": "OWASP LDAP Injection Prevention",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/LDAP_Injection_Prevention_Cheat_Sheet.html"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "CVE",
+   "def": "Identificador de una vulnerabilidad concreta publicada en un producto."
+  },
+  {
+   "term": "CWE",
+   "def": "Catálogo de tipos de debilidades de software y hardware."
+  },
+  {
+   "term": "IDOR",
+   "def": "Acceso a objetos ajenos al manipular un identificador sin que se verifique la autorización."
+  },
+  {
+   "term": "Sal",
+   "def": "Valor aleatorio único por contraseña que se combina antes de calcular el hash."
+  },
+  {
+   "term": "CSP",
+   "def": "Política que restringe qué recursos y scripts puede cargar o ejecutar una página."
+  },
+  {
+   "term": "HSTS",
+   "def": "Cabecera que obliga al navegador a usar HTTPS con un sitio durante un período."
+  },
+  {
+   "term": "MFA",
+   "def": "Autenticación que exige factores de categorías distintas."
+  },
+  {
+   "term": "SSRF",
+   "def": "Falla que permite inducir al servidor a hacer peticiones a destinos elegidos por el atacante."
+  }
+ ],
+ "questions": [
+  {
+   "id": "seguridad-001",
+   "sub": "OWASP Top 10",
+   "comp": "Reconocer la categoría principal de la edición vigente",
+   "level": 1,
+   "type": "single",
+   "stem": "En el OWASP Top 10:2025, la edición vigente, ¿qué categoría ocupa el primer lugar (A01)?",
+   "options": [
+    {
+     "t": "Cryptographic Failures (fallas criptográficas)",
+     "ok": false,
+     "why": "En 2025 es A04."
+    },
+    {
+     "t": "Broken Access Control (control de acceso roto)",
+     "ok": true,
+     "why": "A01:2025 es Broken Access Control."
+    },
+    {
+     "t": "Injection (inyección de código o consultas)",
+     "ok": false,
+     "why": "En 2025 Injection es A05."
+    },
+    {
+     "t": "Security Misconfiguration (mala configuración)",
+     "ok": false,
+     "why": "En 2025 es A02."
+    }
+   ],
+   "concept": "El OWASP Top 10 es un documento de concientización sobre los riesgos más relevantes en aplicaciones web.",
+   "pitfall": "Usar el orden de ediciones anteriores o tratar la lista como un estándar completo.",
+   "sec": 45,
+   "refs": [
+    "top10",
+    "a01"
+   ],
+   "tags": [
+    "owasp top 10"
+   ],
+   "evidence": "complementario",
+   "verified": "doc"
+  },
+  {
+   "id": "seguridad-002",
+   "sub": "OWASP Top 10",
+   "comp": "Identificar categorías de la edición 2025",
+   "level": 3,
+   "type": "multi",
+   "stem": "¿Cuáles de estas son categorías con nombre propio en el OWASP Top 10:2025?",
+   "options": [
+    {
+     "t": "Cross-Site Request Forgery",
+     "ok": false,
+     "why": "No es una categoría propia en 2025."
+    },
+    {
+     "t": "Mishandling of Exceptional Conditions",
+     "ok": true,
+     "why": "Es A10:2025."
+    },
+    {
+     "t": "Security Logging and Alerting Failures",
+     "ok": true,
+     "why": "Es A09:2025."
+    },
+    {
+     "t": "Insufficient Rate Limiting",
+     "ok": false,
+     "why": "No figura como categoría de la lista."
+    },
+    {
+     "t": "Software Supply Chain Failures",
+     "ok": true,
+     "why": "Es A03:2025."
+    }
+   ],
+   "concept": "La edición 2025 incluye categorías sobre cadena de suministro y manejo de condiciones excepcionales.",
+   "pitfall": "Suponer que cada tipo de ataque tiene una categoría propia.",
+   "sec": 75,
+   "refs": [
+    "top10",
+    "a03",
+    "a10"
+   ],
+   "tags": [
+    "owasp top 10"
+   ],
+   "evidence": "complementario",
+   "verified": "doc"
+  },
+  {
+   "id": "seguridad-003",
+   "sub": "SQL Injection",
+   "comp": "Prevenir inyección SQL",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Cuál es la defensa principal contra inyección SQL al consultar un usuario por correo?",
+   "options": [
+    {
+     "t": "Validar el formato del correo en JavaScript antes de enviarlo",
+     "ok": false,
+     "why": "La validación del cliente se salta fácilmente."
+    },
+    {
+     "t": "Ocultar los mensajes de error de la base de datos al usuario",
+     "ok": false,
+     "why": "Reduce la información expuesta, pero la inyección sigue existiendo."
+    },
+    {
+     "t": "Concatenar el correo después de quitarle las comillas simples",
+     "ok": false,
+     "why": "El filtrado manual es frágil y se puede eludir."
+    },
+    {
+     "t": "Usar una consulta preparada con el correo como parámetro enlazado",
+     "ok": true,
+     "why": "El motor trata el parámetro como dato y no como parte de la sintaxis SQL."
+    }
+   ],
+   "concept": "Las consultas parametrizadas separan código y datos.",
+   "pitfall": "Creer que un ORM protege incluso al concatenar SQL crudo.",
+   "sec": 45,
+   "refs": [
+    "sqli"
+   ],
+   "tags": [
+    "sql injection"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-004",
+   "sub": "SQL Injection",
+   "comp": "Proteger partes de la consulta que no admiten parámetros",
+   "level": 3,
+   "type": "single",
+   "stem": "Un listado permite elegir la columna de orden desde la URL. Los nombres de columna no se pueden enlazar como parámetros. ¿Qué haces?",
+   "options": [
+    {
+     "t": "Mapear el valor recibido a una lista permitida de columnas",
+     "ok": true,
+     "why": "Solo identificadores definidos por la aplicación llegan al SQL."
+    },
+    {
+     "t": "Limitar la longitud del valor y concatenarlo tras ORDER BY",
+     "ok": false,
+     "why": "Una carga maliciosa puede ser corta."
+    },
+    {
+     "t": "Enlazar el nombre de la columna como parámetro de la consulta",
+     "ok": false,
+     "why": "Se trataría como valor literal y no ordenaría por la columna."
+    },
+    {
+     "t": "Escapar las comillas del valor y concatenarlo tras ORDER BY",
+     "ok": false,
+     "why": "El identificador no va entre comillas; ese escape no impide inyectar."
+    }
+   ],
+   "concept": "La lista de permitidos es la defensa cuando no hay parametrización posible.",
+   "pitfall": "Dar por segura la consulta porque los demás valores usan parámetros.",
+   "sec": 75,
+   "refs": [
+    "sqli"
+   ],
+   "tags": [
+    "sql injection"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-005",
+   "sub": "XSS",
+   "comp": "Codificar la salida según el contexto",
+   "level": 2,
+   "type": "single",
+   "stem": "Un comentario de usuario se mostrará como texto dentro de una página. ¿Qué medida evita XSS de forma directa?",
+   "options": [
+    {
+     "t": "Eliminar solo la palabra \"script\" antes de guardar el comentario",
+     "ok": false,
+     "why": "Hay muchos vectores sin esa etiqueta, como atributos de evento."
+    },
+    {
+     "t": "Codificar la salida según el contexto HTML o usar textContent",
+     "ok": true,
+     "why": "El contenido se presenta como texto y no se interpreta como marcado."
+    },
+    {
+     "t": "Insertar el comentario con innerHTML tras limitar su longitud",
+     "ok": false,
+     "why": "innerHTML interpreta marcado y la longitud no lo impide."
+    },
+    {
+     "t": "Enviar el formulario por POST sobre una conexión con HTTPS",
+     "ok": false,
+     "why": "El método y el cifrado no cambian cómo se muestra el dato."
+    }
+   ],
+   "concept": "La codificación contextual neutraliza los caracteres con significado especial.",
+   "pitfall": "Confiar en listas de palabras prohibidas.",
+   "sec": 60,
+   "refs": [
+    "xss"
+   ],
+   "tags": [
+    "xss"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-006",
+   "sub": "XSS",
+   "comp": "Distinguir tipos de XSS",
+   "level": 2,
+   "type": "single",
+   "stem": "Un script malicioso queda guardado en la base de datos y se ejecuta a cada visitante de la ficha. ¿Qué tipo de ataque es?",
+   "options": [
+    {
+     "t": "XSS reflejado",
+     "ok": false,
+     "why": "La carga viaja en la petición y se devuelve en esa misma respuesta."
+    },
+    {
+     "t": "XSS basado en DOM",
+     "ok": false,
+     "why": "Se origina en el manejo de datos por JavaScript del cliente, sin requerir persistencia en el servidor."
+    },
+    {
+     "t": "CSRF persistente",
+     "ok": false,
+     "why": "CSRF abusa de la sesión para enviar acciones; no consiste en inyectar script."
+    },
+    {
+     "t": "XSS almacenado",
+     "ok": true,
+     "why": "La carga persiste en el servidor y se sirve a otros usuarios."
+    }
+   ],
+   "concept": "XSS se clasifica por cómo llega la carga al navegador.",
+   "pitfall": "Confundir XSS con CSRF.",
+   "sec": 60,
+   "refs": [
+    "xss"
+   ],
+   "tags": [
+    "xss"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-007",
+   "sub": "CSRF",
+   "comp": "Defender operaciones que cambian estado",
+   "level": 2,
+   "type": "single",
+   "stem": "Una aplicación autentica con cookie de sesión. ¿Qué protege el formulario de cambio de correo contra CSRF?",
+   "options": [
+    {
+     "t": "Un campo oculto con el identificador numérico del usuario",
+     "ok": false,
+     "why": "Es predecible y no demuestra un origen legítimo."
+    },
+    {
+     "t": "Una cookie de sesión marcada como HttpOnly y de larga duración",
+     "ok": false,
+     "why": "HttpOnly impide leerla desde JavaScript, pero el navegador la sigue enviando."
+    },
+    {
+     "t": "Una validación del formulario hecha con JavaScript en el navegador",
+     "ok": false,
+     "why": "El atacante envía la petición sin pasar por esa validación."
+    },
+    {
+     "t": "Un token impredecible ligado a la sesión y verificado en el servidor",
+     "ok": true,
+     "why": "Un sitio externo no puede conocer ni adjuntar el token correcto."
+    }
+   ],
+   "concept": "CSRF aprovecha que el navegador adjunta credenciales automáticamente.",
+   "pitfall": "Creer que usar POST basta.",
+   "sec": 60,
+   "refs": [
+    "csrf"
+   ],
+   "tags": [
+    "csrf"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-008",
+   "sub": "SSRF",
+   "comp": "Restringir peticiones salientes del servidor",
+   "level": 3,
+   "type": "single",
+   "stem": "Una función descarga una imagen desde una URL que entrega el usuario. ¿Qué control reduce mejor el riesgo de SSRF?",
+   "options": [
+    {
+     "t": "Permitir solo destinos autorizados y bloquear redes internas en la salida",
+     "ok": true,
+     "why": "Combina lista de permitidos con restricción de red; además deben controlarse redirecciones y resolución de nombres."
+    },
+    {
+     "t": "Rechazar únicamente las URL que contengan el texto \"localhost\"",
+     "ok": false,
+     "why": "Hay muchas formas de referirse a direcciones internas."
+    },
+    {
+     "t": "Validar en el navegador que la URL termine en extensión de imagen",
+     "ok": false,
+     "why": "Se puede eludir y no controla el destino."
+    },
+    {
+     "t": "Exigir que la URL use HTTPS antes de realizar la descarga",
+     "ok": false,
+     "why": "HTTPS no impide que el destino sea interno."
+    }
+   ],
+   "concept": "En SSRF el servidor actúa como intermediario hacia recursos que el atacante no alcanza.",
+   "pitfall": "Validar el nombre una vez sin considerar redirecciones o cambios de DNS.",
+   "sec": 75,
+   "refs": [
+    "ssrf"
+   ],
+   "tags": [
+    "ssrf"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-009",
+   "sub": "Control de acceso",
+   "comp": "Detectar y corregir IDOR",
+   "level": 2,
+   "type": "single",
+   "stem": "Un usuario cambia /facturas/1001 por /facturas/1002 y ve la factura de otra persona. ¿Cuál es la corrección de fondo?",
+   "options": [
+    {
+     "t": "Ocultar en el menú los enlaces a las facturas de otros usuarios",
+     "ok": false,
+     "why": "La interfaz no impide pedir la URL directamente."
+    },
+    {
+     "t": "Reemplazar los números por identificadores UUID en todas las rutas",
+     "ok": false,
+     "why": "Dificulta adivinar, pero no controla quién accede."
+    },
+    {
+     "t": "Verificar en el servidor que el usuario esté autorizado sobre esa factura",
+     "ok": true,
+     "why": "Cada acceso a un objeto debe comprobar la autorización."
+    },
+    {
+     "t": "Cifrar el tráfico con HTTPS para que la ruta no quede visible",
+     "ok": false,
+     "why": "El propio usuario ve y modifica su ruta."
+    }
+   ],
+   "concept": "La autorización se aplica en el servidor, por objeto y por acción.",
+   "pitfall": "Confundir autenticación con autorización.",
+   "sec": 60,
+   "refs": [
+    "authz",
+    "a01"
+   ],
+   "tags": [
+    "control de acceso"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-010",
+   "sub": "Control de acceso",
+   "comp": "Aplicar denegación por defecto",
+   "level": 2,
+   "type": "single",
+   "stem": "Al diseñar permisos, ¿qué comportamiento debe tener una ruta nueva sin regla definida?",
+   "options": [
+    {
+     "t": "Denegar el acceso hasta que se otorgue de forma explícita",
+     "ok": true,
+     "why": "Un olvido produce un bloqueo visible y no una exposición."
+    },
+    {
+     "t": "Heredar los permisos de la última ruta visitada por el usuario",
+     "ok": false,
+     "why": "La autorización no debe depender del historial de navegación."
+    },
+    {
+     "t": "Permitir el acceso mientras la ruta no aparezca en los menús",
+     "ok": false,
+     "why": "La oscuridad no es un control."
+    },
+    {
+     "t": "Permitir el acceso a todo usuario que haya iniciado sesión",
+     "ok": false,
+     "why": "Expone la función a quien no corresponde."
+    }
+   ],
+   "concept": "Denegar por defecto es un principio básico de autorización.",
+   "pitfall": "Mantener listas de bloqueo en lugar de permisos explícitos.",
+   "sec": 60,
+   "refs": [
+    "authz"
+   ],
+   "tags": [
+    "control de acceso"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-011",
+   "sub": "Sesiones",
+   "comp": "Evitar fijación de sesión",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué debe hacer el servidor con el identificador de sesión inmediatamente después de un inicio de sesión exitoso?",
+   "options": [
+    {
+     "t": "Generar uno nuevo e invalidar el anterior",
+     "ok": true,
+     "why": "Un identificador impuesto antes del login deja de servir."
+    },
+    {
+     "t": "Copiarlo a localStorage para recuperarlo",
+     "ok": false,
+     "why": "Queda accesible a los scripts de la página."
+    },
+    {
+     "t": "Conservarlo y extender su tiempo de expiración",
+     "ok": false,
+     "why": "Mantiene válido un identificador que un atacante pudo imponer."
+    },
+    {
+     "t": "Agregarlo a la URL para seguir al usuario",
+     "ok": false,
+     "why": "Lo expone en historiales, logs y referencias."
+    }
+   ],
+   "concept": "La sesión se regenera ante cambios de privilegio.",
+   "pitfall": "Regenerar solo al cerrar sesión.",
+   "sec": 75,
+   "refs": [
+    "session"
+   ],
+   "tags": [
+    "sesiones"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-012",
+   "sub": "Sesiones",
+   "comp": "Configurar atributos de cookies",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Qué configuraciones ayudan a proteger una cookie de sesión?",
+   "options": [
+    {
+     "t": "Atributo Secure",
+     "ok": true,
+     "why": "Solo se envía por conexiones seguras."
+    },
+    {
+     "t": "Atributo HttpOnly",
+     "ok": true,
+     "why": "No es accesible desde JavaScript."
+    },
+    {
+     "t": "Atributo Expires fijado a diez años",
+     "ok": false,
+     "why": "Aumenta la ventana de abuso si se roba."
+    },
+    {
+     "t": "Atributo SameSite=Lax o Strict",
+     "ok": true,
+     "why": "Limita su envío en peticiones entre sitios."
+    },
+    {
+     "t": "Atributo Domain con el dominio raíz compartido",
+     "ok": false,
+     "why": "Amplía los subdominios que la reciben."
+    }
+   ],
+   "concept": "Los atributos limitan dónde y cómo viaja la cookie.",
+   "pitfall": "Creer que HttpOnly elimina el riesgo de XSS.",
+   "sec": 60,
+   "refs": [
+    "session"
+   ],
+   "tags": [
+    "sesiones"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-013",
+   "sub": "MFA",
+   "comp": "Reconocer factores de autenticación distintos",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Cuál de estas combinaciones constituye autenticación multifactor?",
+   "options": [
+    {
+     "t": "Una contraseña y una llave de seguridad física",
+     "ok": true,
+     "why": "Combina algo que se sabe con algo que se tiene."
+    },
+    {
+     "t": "Una contraseña y una pregunta secreta personal",
+     "ok": false,
+     "why": "Ambas son cosas que se saben."
+    },
+    {
+     "t": "Un nombre de usuario y una contraseña larga",
+     "ok": false,
+     "why": "El nombre de usuario no es un factor de autenticación."
+    },
+    {
+     "t": "Una contraseña y un segundo PIN memorizado",
+     "ok": false,
+     "why": "Es el mismo factor repetido."
+    }
+   ],
+   "concept": "MFA requiere categorías distintas: conocimiento, posesión o inherencia.",
+   "pitfall": "Contar dos secretos memorizados como dos factores.",
+   "sec": 45,
+   "refs": [
+    "mfa"
+   ],
+   "tags": [
+    "mfa"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-014",
+   "sub": "MFA",
+   "comp": "Elegir un método resistente al phishing",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué segundo factor ofrece mayor resistencia a un sitio falso que captura y reenvía credenciales en tiempo real?",
+   "options": [
+    {
+     "t": "Llave de seguridad o passkey basada en FIDO2/WebAuthn",
+     "ok": true,
+     "why": "La firma queda ligada al origen legítimo."
+    },
+    {
+     "t": "Código de un solo uso enviado por correo electrónico",
+     "ok": false,
+     "why": "También puede ser retransmitido."
+    },
+    {
+     "t": "Código de un solo uso enviado por mensaje SMS",
+     "ok": false,
+     "why": "Puede ser capturado y reenviado."
+    },
+    {
+     "t": "Código temporal generado por una aplicación TOTP",
+     "ok": false,
+     "why": "El usuario puede escribirlo en el sitio falso."
+    }
+   ],
+   "concept": "La vinculación al origen distingue a los métodos resistentes al phishing.",
+   "pitfall": "Considerar equivalentes todos los segundos factores.",
+   "sec": 75,
+   "refs": [
+    "mfa"
+   ],
+   "tags": [
+    "mfa"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-015",
+   "sub": "CORS",
+   "comp": "Entender el alcance de CORS",
+   "level": 3,
+   "type": "tf",
+   "stem": "Configurar CORS de forma restrictiva impide que cualquier cliente, como curl, llame a una API.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "No: CORS lo aplican los navegadores y curl no está sujeto a esa política."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "CORS controla qué orígenes pueden leer respuestas desde un navegador; no autentica clientes."
+    }
+   ],
+   "concept": "CORS relaja de forma controlada la política del mismo origen.",
+   "pitfall": "Usar CORS como sustituto de autenticación y autorización.",
+   "sec": 75,
+   "refs": [
+    "cors"
+   ],
+   "tags": [
+    "cors"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-016",
+   "sub": "CORS",
+   "comp": "Configurar orígenes con credenciales",
+   "level": 3,
+   "type": "single",
+   "stem": "Un frontend en otro origen debe llamar a la API enviando cookies. ¿Qué respuesta de la API es correcta y segura?",
+   "options": [
+    {
+     "t": "Devolver el origen exacto permitido y omitir Allow-Credentials",
+     "ok": false,
+     "why": "El navegador no entrega al script la respuesta de una petición con credenciales."
+    },
+    {
+     "t": "Reflejar cualquier origen recibido junto con Allow-Credentials: true",
+     "ok": false,
+     "why": "Permite que cualquier sitio lea datos autenticados."
+    },
+    {
+     "t": "Devolver Access-Control-Allow-Origin: * y Allow-Credentials: true",
+     "ok": false,
+     "why": "El navegador rechaza el comodín en peticiones con credenciales."
+    },
+    {
+     "t": "Devolver el origen exacto permitido y Access-Control-Allow-Credentials: true",
+     "ok": true,
+     "why": "Con credenciales no se admite el comodín y el origen debe validarse contra una lista."
+    }
+   ],
+   "concept": "Las credenciales entre orígenes exigen una autorización explícita.",
+   "pitfall": "Reflejar el Origin sin validarlo para eliminar el error.",
+   "sec": 75,
+   "refs": [
+    "cors"
+   ],
+   "tags": [
+    "cors"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-017",
+   "sub": "CSP",
+   "comp": "Interpretar una política de contenido",
+   "level": 3,
+   "type": "single",
+   "stem": "Con la cabecera mostrada, ¿qué ocurre con un script inyectado directamente en el HTML (inline)?",
+   "code": {
+    "lang": "http",
+    "text": "Content-Security-Policy: default-src 'self'; script-src 'self'"
+   },
+   "options": [
+    {
+     "t": "El navegador lo ejecuta, pero informa la infracción al servidor",
+     "ok": false,
+     "why": "La política mostrada se aplica y no define un destino de reportes."
+    },
+    {
+     "t": "El servidor elimina la etiqueta antes de enviar la respuesta",
+     "ok": false,
+     "why": "La cabecera la aplica el navegador; no modifica el HTML."
+    },
+    {
+     "t": "El navegador lo bloquea, porque la política no permite scripts inline",
+     "ok": true,
+     "why": "script-src 'self' solo admite archivos del mismo origen y no incluye unsafe-inline, nonce ni hash."
+    },
+    {
+     "t": "El navegador lo ejecuta, porque proviene del mismo documento",
+     "ok": false,
+     "why": "Ser parte del documento no equivale a permitir scripts inline."
+    }
+   ],
+   "concept": "CSP es defensa en profundidad frente a XSS.",
+   "pitfall": "Agregar unsafe-inline y perder gran parte de la protección.",
+   "sec": 75,
+   "refs": [
+    "csp"
+   ],
+   "tags": [
+    "csp"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-018",
+   "sub": "HSTS",
+   "comp": "Comprender el efecto de HSTS",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué logra la cabecera Strict-Transport-Security recibida por HTTPS?",
+   "options": [
+    {
+     "t": "Que el certificado se renueve automáticamente antes de que expire",
+     "ok": false,
+     "why": "La cabecera no gestiona certificados."
+    },
+    {
+     "t": "Que las cookies de la sesión expiren al cumplirse el período indicado",
+     "ok": false,
+     "why": "El max-age de HSTS no afecta a las cookies."
+    },
+    {
+     "t": "Que el servidor cifre los datos almacenados durante el período indicado",
+     "ok": false,
+     "why": "No tiene relación con el cifrado en reposo."
+    },
+    {
+     "t": "Que el navegador use solo HTTPS con ese sitio durante el período indicado",
+     "ok": true,
+     "why": "El navegador convierte los accesos HTTP en HTTPS antes de enviarlos."
+    }
+   ],
+   "concept": "HSTS reduce los ataques de degradación a HTTP.",
+   "pitfall": "Activar includeSubDomains sin verificar que todos los subdominios soporten HTTPS.",
+   "sec": 60,
+   "refs": [
+    "hsts"
+   ],
+   "tags": [
+    "hsts"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-019",
+   "sub": "Hashing",
+   "comp": "Almacenar contraseñas correctamente",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cómo deben almacenarse las contraseñas de los usuarios?",
+   "options": [
+    {
+     "t": "Codificadas en Base64 dentro de una columna de acceso restringido",
+     "ok": false,
+     "why": "Base64 es una codificación reversible."
+    },
+    {
+     "t": "Cifradas con AES usando una clave guardada en la aplicación",
+     "ok": false,
+     "why": "Son reversibles: quien obtiene la clave recupera todas."
+    },
+    {
+     "t": "Con un algoritmo lento y con sal, como Argon2id, bcrypt o scrypt",
+     "ok": true,
+     "why": "El costo configurable dificulta la fuerza bruta y la sal evita tablas precalculadas."
+    },
+    {
+     "t": "Con SHA-256 aplicado una sola vez sobre la contraseña y sin sal",
+     "ok": false,
+     "why": "Es demasiado rápido y contraseñas iguales dan hashes iguales."
+    }
+   ],
+   "concept": "Las contraseñas se verifican, no se recuperan.",
+   "pitfall": "Confundir hash, cifrado y codificación.",
+   "sec": 60,
+   "refs": [
+    "pwd"
+   ],
+   "tags": [
+    "hashing"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-020",
+   "sub": "Cifrado",
+   "comp": "Distinguir mecanismos criptográficos",
+   "level": 2,
+   "type": "match",
+   "stem": "Relaciona cada mecanismo con su propósito principal.",
+   "pairs": [
+    [
+     "Cifrado simétrico",
+     "Proteger la confidencialidad con una misma clave compartida"
+    ],
+    [
+     "Firma digital",
+     "Verificar autoría e integridad con una clave pública"
+    ],
+    [
+     "Hash criptográfico",
+     "Obtener un resumen de largo fijo para detectar cambios"
+    ],
+    [
+     "Codificación Base64",
+     "Representar bytes como texto, sin protegerlos"
+    ]
+   ],
+   "why": "El cifrado oculta, la firma autentica, el hash resume y la codificación solo cambia la representación.",
+   "concept": "Cada primitiva resuelve un problema distinto.",
+   "pitfall": "Llamar cifrado a Base64.",
+   "sec": 60,
+   "refs": [
+    "crypto"
+   ],
+   "tags": [
+    "cifrado"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-021",
+   "sub": "Secretos",
+   "comp": "Responder ante un secreto filtrado",
+   "level": 2,
+   "type": "single",
+   "stem": "Descubres que una clave de API quedó en un commit ya publicado. ¿Cuál es la primera acción efectiva?",
+   "options": [
+    {
+     "t": "Reescribir el historial y mantener la clave porque ya no se ve",
+     "ok": false,
+     "why": "Reescribir no invalida las copias existentes."
+    },
+    {
+     "t": "Revocar o rotar la clave y luego revisar su uso y el historial",
+     "ok": true,
+     "why": "La clave se considera comprometida; revocarla corta el acceso."
+    },
+    {
+     "t": "Borrar la clave en un commit nuevo y publicar el cambio pronto",
+     "ok": false,
+     "why": "Sigue disponible en el historial y en los clones."
+    },
+    {
+     "t": "Cambiar el repositorio a privado y conservar la misma clave",
+     "ok": false,
+     "why": "Pudo haber sido copiada antes."
+    }
+   ],
+   "concept": "Un secreto expuesto se rota.",
+   "pitfall": "Limitarse a eliminarlo del código.",
+   "sec": 60,
+   "refs": [
+    "secrets"
+   ],
+   "tags": [
+    "secretos"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-022",
+   "sub": "Secretos",
+   "comp": "Gestionar secretos de aplicación",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Cuáles son prácticas adecuadas de manejo de secretos?",
+   "options": [
+    {
+     "t": "Usar credenciales distintas por entorno y servicio",
+     "ok": true,
+     "why": "Limita el impacto de una filtración."
+    },
+    {
+     "t": "Escanear el repositorio para detectar secretos antes de publicar",
+     "ok": true,
+     "why": "Previene la exposición."
+    },
+    {
+     "t": "Obtenerlos desde un gestor de secretos con acceso controlado",
+     "ok": true,
+     "why": "Los separa del código y permite auditar."
+    },
+    {
+     "t": "Escribirlos en el código dentro de funciones privadas",
+     "ok": false,
+     "why": "Quedan en el repositorio y en los artefactos."
+    },
+    {
+     "t": "Registrarlos en los logs para facilitar el soporte",
+     "ok": false,
+     "why": "Amplía quién puede leerlos."
+    }
+   ],
+   "concept": "Un secreto requiere control de acceso, rotación y auditoría.",
+   "pitfall": "Subir archivos .env al repositorio.",
+   "sec": 60,
+   "refs": [
+    "secrets"
+   ],
+   "tags": [
+    "secretos"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-023",
+   "sub": "CVE/CWE",
+   "comp": "Distinguir CVE de CWE",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Cuál es la diferencia entre un CVE y un CWE?",
+   "options": [
+    {
+     "t": "CVE identifica un tipo de debilidad; CWE, una vulnerabilidad concreta",
+     "ok": false,
+     "why": "Está invertido."
+    },
+    {
+     "t": "CVE mide la severidad de una falla; CWE, su probabilidad de explotación",
+     "ok": false,
+     "why": "La severidad se expresa con CVSS."
+    },
+    {
+     "t": "CVE identifica una vulnerabilidad concreta; CWE, un tipo de debilidad",
+     "ok": true,
+     "why": "Un CVE puede clasificarse con uno o más CWE, por ejemplo CWE-89 para inyección SQL."
+    },
+    {
+     "t": "CVE cubre fallas de aplicaciones web; CWE, fallas de sistemas operativos",
+     "ok": false,
+     "why": "La diferencia no es la plataforma."
+    }
+   ],
+   "concept": "CVE es una instancia; CWE es una categoría.",
+   "pitfall": "Usar ambos términos como sinónimos.",
+   "sec": 45,
+   "refs": [
+    "cve",
+    "cwe"
+   ],
+   "tags": [
+    "cve/cwe"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-024",
+   "sub": "CVE/CWE",
+   "comp": "Priorizar vulnerabilidades con contexto",
+   "level": 4,
+   "type": "single",
+   "stem": "Tienes capacidad para corregir una sola vulnerabilidad hoy. ¿Cuál priorizas?",
+   "options": [
+    {
+     "t": "CVSS 9,8 en una librería instalada cuyo código afectado no se utiliza",
+     "ok": false,
+     "why": "Hay que tratarla, pero su exposición efectiva es menor."
+    },
+    {
+     "t": "CVSS 7,5 con explotación activa conocida en un servidor expuesto a Internet",
+     "ok": true,
+     "why": "La explotación real y la exposición elevan el riesgo por sobre la puntuación aislada."
+    },
+    {
+     "t": "CVSS 8,8 en un equipo de pruebas apagado y sin acceso desde la red",
+     "ok": false,
+     "why": "No es alcanzable en este momento."
+    },
+    {
+     "t": "CVSS 5,3 que revela la versión en una consola interna restringida",
+     "ok": false,
+     "why": "Bajo impacto y acceso limitado."
+    }
+   ],
+   "concept": "El riesgo combina severidad, explotación y contexto del activo.",
+   "pitfall": "Ordenar el trabajo solo por el puntaje CVSS.",
+   "sec": 90,
+   "refs": [
+    "cvss",
+    "kev"
+   ],
+   "tags": [
+    "cve/cwe"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-025",
+   "sub": "Cadena de suministro",
+   "comp": "Hacer reproducibles las dependencias",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué práctica ayuda a que un despliegue use exactamente las dependencias que fueron revisadas?",
+   "options": [
+    {
+     "t": "Declarar rangos amplios para recibir siempre la última publicación",
+     "ok": false,
+     "why": "Introduce cambios no revisados."
+    },
+    {
+     "t": "Copiar los paquetes desde el equipo de un desarrollador al servidor",
+     "ok": false,
+     "why": "No hay trazabilidad del origen."
+    },
+    {
+     "t": "Instalar sin archivo lock y ejecutar las pruebas tras publicar",
+     "ok": false,
+     "why": "Se descubre tarde y no es reproducible."
+    },
+    {
+     "t": "Versionar el archivo lock e instalar respetando versiones e integridad",
+     "ok": true,
+     "why": "El lockfile fija las versiones resueltas y, según el gestor, sus hashes."
+    }
+   ],
+   "concept": "La cadena de suministro incluye dependencias, herramientas de construcción y artefactos.",
+   "pitfall": "Pensar que solo el código propio puede introducir vulnerabilidades.",
+   "sec": 60,
+   "refs": [
+    "supply",
+    "a03"
+   ],
+   "tags": [
+    "cadena de suministro"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-026",
+   "sub": "Mínimo privilegio",
+   "comp": "Asignar permisos a una cuenta de base de datos",
+   "level": 1,
+   "type": "single",
+   "stem": "Un módulo web solo consulta un catálogo. ¿Qué permisos debe tener su cuenta de base de datos?",
+   "options": [
+    {
+     "t": "Propietario de la base para evitar errores de permisos",
+     "ok": false,
+     "why": "Permite alterar y borrar la estructura."
+    },
+    {
+     "t": "Administrador del motor, con una contraseña muy larga",
+     "ok": false,
+     "why": "La fortaleza de la clave no reduce el privilegio."
+    },
+    {
+     "t": "Lectura y escritura sobre todas las tablas de la base",
+     "ok": false,
+     "why": "Concede más de lo que la función necesita."
+    },
+    {
+     "t": "Solo lectura sobre las tablas que el módulo consulta",
+     "ok": true,
+     "why": "Limita el daño ante una falla o una credencial robada."
+    }
+   ],
+   "concept": "Mínimo privilegio: solo los permisos necesarios y por el tiempo necesario.",
+   "pitfall": "Reutilizar una cuenta administradora en las aplicaciones.",
+   "sec": 45,
+   "refs": [
+    "authz"
+   ],
+   "tags": [
+    "mínimo privilegio"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-027",
+   "sub": "Carga de archivos",
+   "comp": "Validar archivos subidos",
+   "level": 3,
+   "type": "single",
+   "stem": "Un formulario permite subir documentos. ¿Qué combinación de controles es la más segura?",
+   "options": [
+    {
+     "t": "Aceptar cualquier archivo y darle permisos 777 al guardarlo",
+     "ok": false,
+     "why": "Aumenta el riesgo."
+    },
+    {
+     "t": "Revisar la extensión en JavaScript y guardar en carpeta pública",
+     "ok": false,
+     "why": "La revisión se salta y el archivo podría ejecutarse."
+    },
+    {
+     "t": "Confiar en el Content-Type y guardar con el nombre original",
+     "ok": false,
+     "why": "Ambos datos los controla el cliente."
+    },
+    {
+     "t": "Validar tipo y tamaño, renombrar y guardar fuera de la raíz web",
+     "ok": true,
+     "why": "Son controles en capas que impiden ejecutar el archivo y abusar de su nombre."
+    }
+   ],
+   "concept": "La defensa de las cargas combina validación, aislamiento y control de acceso.",
+   "pitfall": "Validar solo la extensión.",
+   "sec": 75,
+   "refs": [
+    "upload"
+   ],
+   "tags": [
+    "carga de archivos"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-028",
+   "sub": "Configuración",
+   "comp": "Manejar errores en producción",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué debe mostrar una aplicación en producción ante un error interno?",
+   "options": [
+    {
+     "t": "Una página en blanco sin registrar nada en ningún lugar",
+     "ok": false,
+     "why": "No expone, pero impide diagnosticar y detectar."
+    },
+    {
+     "t": "Un mensaje genérico con un identificador y el detalle solo en el log",
+     "ok": true,
+     "why": "Permite dar soporte sin revelar información interna."
+    },
+    {
+     "t": "La traza completa con rutas y versiones para agilizar el soporte",
+     "ok": false,
+     "why": "Entrega información útil a un atacante."
+    },
+    {
+     "t": "La consulta SQL fallida para que el usuario pueda reportarla",
+     "ok": false,
+     "why": "Expone la estructura y los datos."
+    }
+   ],
+   "concept": "Los errores deben fallar de forma segura y quedar registrados.",
+   "pitfall": "Dejar el modo de depuración activo en producción.",
+   "sec": 45,
+   "refs": [
+    "a02",
+    "a10"
+   ],
+   "tags": [
+    "configuración"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-029",
+   "sub": "Logging",
+   "comp": "Decidir qué registrar",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué dato NO debería quedar en el log de un inicio de sesión?",
+   "options": [
+    {
+     "t": "El resultado del intento, exitoso o fallido",
+     "ok": false,
+     "why": "Permite detectar abusos."
+    },
+    {
+     "t": "La fecha y hora del intento de acceso",
+     "ok": false,
+     "why": "Es esencial para correlacionar eventos."
+    },
+    {
+     "t": "La contraseña ingresada por el usuario",
+     "ok": true,
+     "why": "Los logs no deben contener credenciales."
+    },
+    {
+     "t": "La dirección IP de origen de la solicitud",
+     "ok": false,
+     "why": "Es útil para investigar, respetando la política de datos personales."
+    }
+   ],
+   "concept": "Un log útil registra quién, qué, cuándo y el resultado, sin secretos.",
+   "pitfall": "Volcar el cuerpo completo de las peticiones.",
+   "sec": 60,
+   "refs": [
+    "logging"
+   ],
+   "tags": [
+    "logging"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-030",
+   "sub": "Respuesta a incidentes",
+   "comp": "Secuenciar la atención de un incidente",
+   "level": 3,
+   "type": "order",
+   "stem": "Un servidor web muestra señales de compromiso. Ordena las acciones.",
+   "items": [
+    "Confirmar y registrar el incidente, avisando al responsable",
+    "Contener aislando el servidor y preservando la evidencia",
+    "Erradicar la causa y los accesos del atacante",
+    "Recuperar desde una fuente confiable y monitorear",
+    "Documentar las lecciones y mejorar los controles"
+   ],
+   "why": "Primero se confirma y escala, se contiene sin destruir evidencia, luego se elimina la causa, se restaura y se aprende.",
+   "concept": "La respuesta a incidentes sigue actividades de detección, contención, erradicación, recuperación y mejora, que en la práctica pueden iterarse.",
+   "pitfall": "Reinstalar de inmediato y perder la evidencia y la causa.",
+   "sec": 75,
+   "refs": [
+    "ir"
+   ],
+   "tags": [
+    "respuesta a incidentes"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-031",
+   "sub": "Respuesta a incidentes",
+   "comp": "Actuar ante un reporte de phishing",
+   "level": 1,
+   "type": "single",
+   "stem": "Una funcionaria informa que ingresó su contraseña en un enlace sospechoso. ¿Qué corresponde hacer primero desde soporte?",
+   "options": [
+    {
+     "t": "Restablecer la credencial, cerrar sus sesiones y escalar el incidente",
+     "ok": true,
+     "why": "Corta el acceso del atacante y activa la revisión."
+    },
+    {
+     "t": "Reinstalar su equipo sin informar a quien gestiona incidentes",
+     "ok": false,
+     "why": "No revoca la credencial ni deja registro."
+    },
+    {
+     "t": "Pedirle su contraseña para comprobar si todavía funciona",
+     "ok": false,
+     "why": "Soporte nunca debe pedir contraseñas."
+    },
+    {
+     "t": "Pedirle que borre el correo y esperar a ver si hay actividad extraña",
+     "ok": false,
+     "why": "Da tiempo al atacante y destruye evidencia."
+    }
+   ],
+   "concept": "La contención temprana y el escalamiento reducen el impacto.",
+   "pitfall": "Reprender al usuario y desincentivar futuros reportes.",
+   "sec": 45,
+   "refs": [
+    "ir"
+   ],
+   "tags": [
+    "respuesta a incidentes"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-032",
+   "sub": "Autenticación",
+   "comp": "Mitigar la fuerza bruta y la enumeración",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué mensaje y control son adecuados ante intentos fallidos de inicio de sesión?",
+   "options": [
+    {
+     "t": "Un mensaje genérico y limitación progresiva de los intentos",
+     "ok": true,
+     "why": "No revela qué cuentas existen y frena la automatización."
+    },
+    {
+     "t": "Indicar que la clave es incorrecta y cuántos caracteres faltan",
+     "ok": false,
+     "why": "Entrega pistas sobre la contraseña."
+    },
+    {
+     "t": "Indicar que el usuario no existe y permitir reintentos sin límite",
+     "ok": false,
+     "why": "Facilita enumerar cuentas y probar claves."
+    },
+    {
+     "t": "Un mensaje genérico, sin límite alguno ni registro del intento",
+     "ok": false,
+     "why": "No frena ni permite detectar el ataque."
+    }
+   ],
+   "concept": "Los mensajes uniformes y la limitación de intentos dificultan la enumeración y la fuerza bruta.",
+   "pitfall": "Bloquear permanentemente la cuenta y permitir así que terceros la dejen sin servicio.",
+   "sec": 60,
+   "refs": [
+    "authn"
+   ],
+   "tags": [
+    "autenticación"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-033",
+   "sub": "Inyección",
+   "comp": "Evitar inyección de comandos del sistema",
+   "level": 3,
+   "type": "single",
+   "stem": "Una herramienta web hace ping al host que escribe el usuario. ¿Cuál es la implementación más segura?",
+   "options": [
+    {
+     "t": "Concatenar el host al comando y ejecutarlo en una shell restringida",
+     "ok": false,
+     "why": "La shell sigue interpretando metacaracteres."
+    },
+    {
+     "t": "Quitar el punto y coma del texto antes de pasarlo a la shell",
+     "ok": false,
+     "why": "Existen otros separadores y sustituciones."
+    },
+    {
+     "t": "Usar una biblioteca o pasar argumentos sin shell, con el host validado",
+     "ok": true,
+     "why": "Sin intérprete de comandos, los metacaracteres no encadenan órdenes; la validación evita además opciones inesperadas."
+    },
+    {
+     "t": "Ejecutar el comando concatenado con una cuenta sin contraseña",
+     "ok": false,
+     "why": "La contraseña de la cuenta no evita la inyección."
+    }
+   ],
+   "concept": "La inyección aparece cuando datos se interpretan como órdenes.",
+   "pitfall": "Filtrar un solo carácter peligroso.",
+   "sec": 75,
+   "refs": [
+    "cmdi"
+   ],
+   "tags": [
+    "inyección"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-034",
+   "sub": "Inyección",
+   "comp": "Impedir recorrido de directorios",
+   "level": 3,
+   "type": "single",
+   "stem": "La ruta /descargar?archivo=informe.pdf lee desde una carpeta fija. ¿Qué evita que se pidan archivos externos a ella?",
+   "options": [
+    {
+     "t": "Resolver la ruta final y comprobar que siga dentro de la carpeta",
+     "ok": true,
+     "why": "Se valida el resultado canónico; es aún mejor usar identificadores mapeados en el servidor."
+    },
+    {
+     "t": "Enviar el parámetro en el cuerpo de una petición POST en vez de en la URL",
+     "ok": false,
+     "why": "El cliente controla igualmente el valor."
+    },
+    {
+     "t": "Exigir que el nombre recibido termine con la extensión .pdf",
+     "ok": false,
+     "why": "Aún permite salir de la carpeta hacia otros PDF."
+    },
+    {
+     "t": "Eliminar una vez la secuencia ../ del nombre recibido",
+     "ok": false,
+     "why": "Puede eludirse con secuencias anidadas, codificadas o rutas absolutas."
+    }
+   ],
+   "concept": "Path traversal usa rutas relativas o absolutas para salir del directorio previsto.",
+   "pitfall": "Validar el texto antes de decodificar y normalizar.",
+   "sec": 75,
+   "refs": [
+    "traversal",
+    "input"
+   ],
+   "tags": [
+    "inyección"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-035",
+   "sub": "Validación",
+   "comp": "Elegir la estrategia de validación de entradas",
+   "level": 2,
+   "type": "single",
+   "stem": "Un campo recibe el código de región de un conjunto conocido. ¿Cómo conviene validarlo?",
+   "options": [
+    {
+     "t": "Limitando el largo con el atributo maxlength del formulario",
+     "ok": false,
+     "why": "No restringe el contenido y se elude."
+    },
+    {
+     "t": "Contra una lista de caracteres peligrosos, en el navegador",
+     "ok": false,
+     "why": "Las listas de bloqueo son incompletas y el cliente se salta."
+    },
+    {
+     "t": "Contra la lista de valores permitidos, en el servidor",
+     "ok": true,
+     "why": "Se acepta solo lo esperado."
+    },
+    {
+     "t": "Confiando en que el control es un menú desplegable",
+     "ok": false,
+     "why": "La petición puede alterarse fuera del formulario."
+    }
+   ],
+   "concept": "La validación por lista de permitidos es más robusta que bloquear patrones.",
+   "pitfall": "Tratar la interfaz como control de seguridad.",
+   "sec": 60,
+   "refs": [
+    "input"
+   ],
+   "tags": [
+    "validación"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-036",
+   "sub": "Redirecciones",
+   "comp": "Evitar redirecciones abiertas",
+   "level": 2,
+   "type": "single",
+   "stem": "El login redirige a la URL del parámetro \"volver\". ¿Qué control corresponde?",
+   "options": [
+    {
+     "t": "Aceptar solo rutas internas o destinos de una lista permitida",
+     "ok": true,
+     "why": "Impide usar el sitio legítimo como trampolín de phishing."
+    },
+    {
+     "t": "Codificar el parámetro en Base64 antes de usarlo",
+     "ok": false,
+     "why": "Es reversible y cualquiera puede generarlo."
+    },
+    {
+     "t": "Aceptar cualquier URL que comience con https://",
+     "ok": false,
+     "why": "Un sitio malicioso también puede usar HTTPS."
+    },
+    {
+     "t": "Aceptar cualquier URL que contenga en alguna parte el nombre del dominio propio",
+     "ok": false,
+     "why": "El nombre puede aparecer en un dominio ajeno o en la ruta."
+    }
+   ],
+   "concept": "Una redirección abierta permite enviar a la víctima a un destino arbitrario.",
+   "pitfall": "Comparar por subcadena.",
+   "sec": 60,
+   "refs": [
+    "redirect"
+   ],
+   "tags": [
+    "redirecciones"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-037",
+   "sub": "Integridad",
+   "comp": "Evitar deserialización insegura",
+   "level": 4,
+   "type": "single",
+   "stem": "Una aplicación reconstruye objetos nativos desde datos que envía el cliente. ¿Cuál es la mejor corrección?",
+   "options": [
+    {
+     "t": "Guardar el objeto serializado en una cookie HttpOnly",
+     "ok": false,
+     "why": "El cliente aún puede alterar lo que envía."
+    },
+    {
+     "t": "Comprimir el objeto serializado antes de enviarlo al cliente",
+     "ok": false,
+     "why": "No impide modificarlo."
+    },
+    {
+     "t": "Intercambiar datos simples y validarlos con un esquema",
+     "ok": true,
+     "why": "Un formato de solo datos evita instanciar tipos arbitrarios."
+    },
+    {
+     "t": "Deserializar y después revisar el tipo del objeto obtenido",
+     "ok": false,
+     "why": "El daño puede ocurrir durante la deserialización."
+    }
+   ],
+   "concept": "Deserializar datos no confiables puede llevar a ejecución de código.",
+   "pitfall": "Validar recién después de reconstruir el objeto.",
+   "sec": 90,
+   "refs": [
+    "deserial",
+    "a08"
+   ],
+   "tags": [
+    "integridad"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-038",
+   "sub": "XML",
+   "comp": "Configurar un parser contra XXE",
+   "level": 3,
+   "type": "single",
+   "stem": "Un servicio recibe XML de terceros. ¿Qué configuración previene XXE?",
+   "options": [
+    {
+     "t": "Exigir que el documento declare codificación UTF-8",
+     "ok": false,
+     "why": "La codificación no afecta las entidades."
+    },
+    {
+     "t": "Deshabilitar DTD y entidades externas en el parser",
+     "ok": true,
+     "why": "Sin DTD no se pueden declarar entidades que lean archivos o hagan peticiones."
+    },
+    {
+     "t": "Limitar la ruta del servicio a peticiones POST",
+     "ok": false,
+     "why": "El XML malicioso llega igual por POST."
+    },
+    {
+     "t": "Transformar el resultado a JSON después de leerlo",
+     "ok": false,
+     "why": "La entidad ya se resolvió al leer."
+    }
+   ],
+   "concept": "XXE abusa de entidades externas resueltas por el parser.",
+   "pitfall": "Asumir que los valores por defecto del parser son seguros.",
+   "sec": 75,
+   "refs": [
+    "xxe"
+   ],
+   "tags": [
+    "xml"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-039",
+   "sub": "Control de acceso",
+   "comp": "Prevenir asignación masiva",
+   "level": 3,
+   "type": "single",
+   "stem": "La API actualiza el perfil copiando todo el JSON al modelo, y un usuario agrega \"rol\":\"admin\". ¿Cómo se corrige?",
+   "options": [
+    {
+     "t": "Quitar el campo rol del formulario que muestra el navegador",
+     "ok": false,
+     "why": "El atacante construye su propia petición."
+    },
+    {
+     "t": "Asignar solo los campos permitidos mediante un DTO o lista",
+     "ok": true,
+     "why": "El servidor decide qué propiedades son modificables."
+    },
+    {
+     "t": "Renombrar la columna rol por un nombre difícil de adivinar",
+     "ok": false,
+     "why": "La oscuridad no controla la escritura."
+    },
+    {
+     "t": "Exigir que el JSON llegue con Content-Type correcto",
+     "ok": false,
+     "why": "No limita las propiedades."
+    }
+   ],
+   "concept": "La asignación automática puede exponer propiedades internas.",
+   "pitfall": "Enlazar la petición directamente a la entidad de base de datos.",
+   "sec": 75,
+   "refs": [
+    "mass"
+   ],
+   "tags": [
+    "control de acceso"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-040",
+   "sub": "Autenticación",
+   "comp": "Diseñar la recuperación de contraseña",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué diseño es adecuado para restablecer una contraseña olvidada?",
+   "options": [
+    {
+     "t": "Enviar por correo la contraseña actual del usuario",
+     "ok": false,
+     "why": "Implica almacenarla de forma recuperable."
+    },
+    {
+     "t": "Pedir una pregunta secreta y cambiarla en el acto",
+     "ok": false,
+     "why": "Las respuestas suelen ser adivinables."
+    },
+    {
+     "t": "Un enlace con token aleatorio, de un solo uso y con vencimiento",
+     "ok": true,
+     "why": "Limita la ventana de abuso y no revela la contraseña."
+    },
+    {
+     "t": "Un enlace permanente con el identificador del usuario codificado en Base64",
+     "ok": false,
+     "why": "Es predecible o alterable."
+    }
+   ],
+   "concept": "El proceso de recuperación es tan sensible como el login.",
+   "pitfall": "Responder distinto según exista o no la cuenta.",
+   "sec": 60,
+   "refs": [
+    "forgot"
+   ],
+   "tags": [
+    "autenticación"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-041",
+   "sub": "Tokens",
+   "comp": "Entender la protección de un JWT firmado",
+   "level": 2,
+   "type": "tf",
+   "stem": "El contenido de un JWT firmado (JWS) queda oculto para quien posee el token.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "No: la carga va codificada en Base64url y puede leerse."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "La firma protege integridad y autenticidad, no confidencialidad."
+    }
+   ],
+   "concept": "Firmar no es cifrar.",
+   "pitfall": "Poner datos sensibles en la carga del token.",
+   "sec": 60,
+   "refs": [
+    "jwt"
+   ],
+   "tags": [
+    "tokens"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-042",
+   "sub": "Tokens",
+   "comp": "Validar un token en la API",
+   "level": 3,
+   "type": "multi",
+   "stem": "¿Qué debe comprobar una API al recibir un JWT?",
+   "options": [
+    {
+     "t": "Que el token venga en la URL",
+     "ok": false,
+     "why": "La URL lo expone en logs e historiales."
+    },
+    {
+     "t": "La expiración",
+     "ok": true,
+     "why": "Un token vencido se rechaza."
+    },
+    {
+     "t": "El emisor y la audiencia",
+     "ok": true,
+     "why": "Evita aceptar tokens emitidos para otro fin."
+    },
+    {
+     "t": "Que la carga se pueda decodificar, sin más",
+     "ok": false,
+     "why": "Decodificar no demuestra autenticidad."
+    },
+    {
+     "t": "La firma con el algoritmo esperado por el servidor",
+     "ok": true,
+     "why": "El algoritmo no debe decidirlo el token."
+    }
+   ],
+   "concept": "Un token se verifica completo antes de confiar en sus afirmaciones.",
+   "pitfall": "Decodificar sin verificar.",
+   "sec": 75,
+   "refs": [
+    "jwt",
+    "api"
+   ],
+   "tags": [
+    "tokens"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-043",
+   "sub": "Cabeceras",
+   "comp": "Impedir la interpretación errónea del tipo de contenido",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué cabecera indica al navegador que no deduzca un tipo distinto al declarado?",
+   "options": [
+    {
+     "t": "Referrer-Policy: no-referrer",
+     "ok": false,
+     "why": "Controla la información de origen enviada."
+    },
+    {
+     "t": "X-Content-Type-Options: nosniff",
+     "ok": true,
+     "why": "Desactiva el MIME sniffing."
+    },
+    {
+     "t": "X-Frame-Options: DENY",
+     "ok": false,
+     "why": "Controla si la página puede enmarcarse."
+    },
+    {
+     "t": "Cache-Control: no-store",
+     "ok": false,
+     "why": "Controla el almacenamiento en caché."
+    }
+   ],
+   "concept": "Cada cabecera mitiga un riesgo específico.",
+   "pitfall": "Agregar cabeceras sin saber qué protege cada una.",
+   "sec": 60,
+   "refs": [
+    "headers"
+   ],
+   "tags": [
+    "cabeceras"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-044",
+   "sub": "Cabeceras",
+   "comp": "Mitigar clickjacking",
+   "level": 2,
+   "type": "single",
+   "stem": "Un sitio externo carga la intranet en un iframe invisible para capturar clics. ¿Qué lo impide?",
+   "options": [
+    {
+     "t": "CSP con frame-ancestors 'none' o 'self'",
+     "ok": true,
+     "why": "Restringe qué páginas pueden enmarcar el contenido."
+    },
+    {
+     "t": "Cabecera Access-Control-Allow-Origin",
+     "ok": false,
+     "why": "CORS no controla el enmarcado."
+    },
+    {
+     "t": "CSP con frame-src 'none'",
+     "ok": false,
+     "why": "frame-src limita lo que la página enmarca, no quién la enmarca."
+    },
+    {
+     "t": "Cookie de sesión con los atributos Secure y HttpOnly",
+     "ok": false,
+     "why": "Solo exige canal cifrado."
+    }
+   ],
+   "concept": "frame-ancestors es el control moderno contra el enmarcado no autorizado.",
+   "pitfall": "Confundir frame-src con frame-ancestors.",
+   "sec": 60,
+   "refs": [
+    "clickjack",
+    "csp"
+   ],
+   "tags": [
+    "cabeceras"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-045",
+   "sub": "Cabeceras",
+   "comp": "Usar integridad de subrecursos",
+   "level": 3,
+   "type": "single",
+   "stem": "Se carga una librería desde un CDN. ¿Qué atributo permite que el navegador la rechace si fue alterada?",
+   "options": [
+    {
+     "t": "async",
+     "ok": false,
+     "why": "Permite carga asíncrona sin verificar contenido."
+    },
+    {
+     "t": "referrerpolicy",
+     "ok": false,
+     "why": "Controla el encabezado Referer."
+    },
+    {
+     "t": "integrity",
+     "ok": true,
+     "why": "Contiene el hash esperado del archivo."
+    },
+    {
+     "t": "defer",
+     "ok": false,
+     "why": "Solo cambia el momento de ejecución."
+    }
+   ],
+   "concept": "Subresource Integrity compara el hash antes de ejecutar.",
+   "pitfall": "Fijar el hash a una URL cuyo contenido cambia, como \"latest\".",
+   "sec": 75,
+   "refs": [
+    "sri"
+   ],
+   "tags": [
+    "cabeceras"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-046",
+   "sub": "Cifrado",
+   "comp": "Configurar versiones de TLS",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué configuración de protocolos es adecuada para un sitio público nuevo?",
+   "options": [
+    {
+     "t": "Todas las versiones, para aceptar lo que pida el cliente",
+     "ok": false,
+     "why": "Permite degradar la seguridad."
+    },
+    {
+     "t": "TLS 1.0 y TLS 1.1",
+     "ok": false,
+     "why": "Fueron retirados."
+    },
+    {
+     "t": "TLS 1.3 y, por compatibilidad, TLS 1.2",
+     "ok": true,
+     "why": "Las versiones anteriores están obsoletas."
+    },
+    {
+     "t": "SSL 3.0 y TLS 1.0",
+     "ok": false,
+     "why": "Ambos están obsoletos e inseguros."
+    }
+   ],
+   "concept": "El servidor define el mínimo aceptable.",
+   "pitfall": "Habilitar protocolos antiguos sin necesidad demostrada.",
+   "sec": 60,
+   "refs": [
+    "tlscs"
+   ],
+   "tags": [
+    "cifrado"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-047",
+   "sub": "Cifrado",
+   "comp": "Separar claves de los datos cifrados",
+   "level": 3,
+   "type": "single",
+   "stem": "Se cifra una columna sensible. ¿Dónde conviene guardar la clave?",
+   "options": [
+    {
+     "t": "En el nombre de la tabla, codificada en Base64",
+     "ok": false,
+     "why": "Es visible y reversible."
+    },
+    {
+     "t": "En una constante del código fuente del repositorio",
+     "ok": false,
+     "why": "Queda en el historial y en los artefactos."
+    },
+    {
+     "t": "En otra columna de la misma tabla, con acceso restringido",
+     "ok": false,
+     "why": "Un volcado de la tabla entrega ambas."
+    },
+    {
+     "t": "En un gestor de claves, separada de la base de datos",
+     "ok": true,
+     "why": "Quien obtiene la base no obtiene automáticamente la clave."
+    }
+   ],
+   "concept": "El cifrado vale lo que vale la protección de la clave.",
+   "pitfall": "No prever rotación de claves.",
+   "sec": 75,
+   "refs": [
+    "keys",
+    "crypto"
+   ],
+   "tags": [
+    "cifrado"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-048",
+   "sub": "Disponibilidad",
+   "comp": "Reducir el impacto de peticiones abusivas",
+   "level": 2,
+   "type": "single",
+   "stem": "Un buscador costoso es llamado miles de veces por minuto desde pocos orígenes. ¿Qué medida inicial es proporcionada?",
+   "options": [
+    {
+     "t": "Aumentar sin tope el tiempo máximo de cada consulta",
+     "ok": false,
+     "why": "Retiene más recursos."
+    },
+    {
+     "t": "Mover el buscador a una URL difícil de adivinar y no enlazarla en el menú",
+     "ok": false,
+     "why": "La URL se descubre."
+    },
+    {
+     "t": "Limitar la tasa por cliente y acotar el costo de cada consulta",
+     "ok": true,
+     "why": "Reduce el consumo sin cortar a los usuarios legítimos."
+    },
+    {
+     "t": "Desactivar los logs para ahorrar disco y procesador",
+     "ok": false,
+     "why": "Se pierde visibilidad del abuso."
+    }
+   ],
+   "concept": "La defensa de disponibilidad combina límites en varias capas.",
+   "pitfall": "Bloquear rangos amplios sin analizar el tráfico.",
+   "sec": 60,
+   "refs": [
+    "dos"
+   ],
+   "tags": [
+    "disponibilidad"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-049",
+   "sub": "Diseño seguro",
+   "comp": "Aplicar modelado de amenazas a tiempo",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuándo aporta más el modelado de amenazas?",
+   "options": [
+    {
+     "t": "Solo cuando el escáner de código no halla nada",
+     "ok": false,
+     "why": "Un escáner no detecta fallas de diseño."
+    },
+    {
+     "t": "Solo después de ocurrido un incidente grave",
+     "ok": false,
+     "why": "Llega tarde para prevenir."
+    },
+    {
+     "t": "Una única vez, al publicar la primera versión",
+     "ok": false,
+     "why": "El sistema y las amenazas cambian."
+    },
+    {
+     "t": "Desde el diseño y al cambiar la arquitectura",
+     "ok": true,
+     "why": "Permite corregir antes de construir y mantenerse al día."
+    }
+   ],
+   "concept": "Se pregunta qué se construye, qué puede fallar, qué se hará y si bastó.",
+   "pitfall": "Delegarlo todo a herramientas automáticas.",
+   "sec": 60,
+   "refs": [
+    "threat",
+    "a06"
+   ],
+   "tags": [
+    "diseño seguro"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-050",
+   "sub": "Diseño seguro",
+   "comp": "Distinguir una falla de diseño de una de implementación",
+   "level": 4,
+   "type": "single",
+   "stem": "Un sistema permite canjear un cupón ilimitadamente porque nadie definió un límite; el código cumple la especificación. ¿Cómo se clasifica?",
+   "options": [
+    {
+     "t": "Falla criptográfica",
+     "ok": false,
+     "why": "No interviene el cifrado."
+    },
+    {
+     "t": "Mala configuración",
+     "ok": false,
+     "why": "No depende de un parámetro del entorno."
+    },
+    {
+     "t": "Diseño inseguro",
+     "ok": true,
+     "why": "Falta el control en el diseño mismo."
+    },
+    {
+     "t": "Inyección",
+     "ok": false,
+     "why": "No hay datos interpretados como órdenes."
+    }
+   ],
+   "concept": "Una implementación correcta no arregla un diseño sin controles.",
+   "pitfall": "Buscar solo errores de código.",
+   "sec": 90,
+   "refs": [
+    "a06",
+    "threat"
+   ],
+   "tags": [
+    "diseño seguro"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-051",
+   "sub": "Contenedores",
+   "comp": "Endurecer un contenedor",
+   "level": 3,
+   "type": "multi",
+   "stem": "¿Qué prácticas reducen el riesgo de un contenedor de aplicación?",
+   "options": [
+    {
+     "t": "Usar una imagen base mínima y mantenida",
+     "ok": true,
+     "why": "Reduce componentes vulnerables."
+    },
+    {
+     "t": "Quitar capacidades que no se usan",
+     "ok": true,
+     "why": "Aplica mínimo privilegio."
+    },
+    {
+     "t": "Montar el socket de Docker en la aplicación",
+     "ok": false,
+     "why": "Equivale a dar control del host."
+    },
+    {
+     "t": "Ejecutar el proceso con un usuario sin privilegios",
+     "ok": true,
+     "why": "Limita el daño ante un compromiso."
+    },
+    {
+     "t": "Ejecutar con la opción --privileged",
+     "ok": false,
+     "why": "Elimina gran parte del aislamiento."
+    }
+   ],
+   "concept": "El aislamiento depende de la configuración.",
+   "pitfall": "Dejar el contenedor como root por comodidad.",
+   "sec": 75,
+   "refs": [
+    "docker"
+   ],
+   "tags": [
+    "contenedores"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-052",
+   "sub": "Cadena de suministro",
+   "comp": "Usar un inventario de componentes",
+   "level": 2,
+   "type": "single",
+   "stem": "Se anuncia una vulnerabilidad grave en una librería. ¿Qué permite saber rápido qué aplicaciones la incluyen?",
+   "options": [
+    {
+     "t": "El log de accesos de los últimos días",
+     "ok": false,
+     "why": "Registra peticiones, no dependencias."
+    },
+    {
+     "t": "El diagrama de red del centro de datos",
+     "ok": false,
+     "why": "Describe conectividad."
+    },
+    {
+     "t": "Un SBOM actualizado de cada aplicación",
+     "ok": true,
+     "why": "Lista componentes y versiones, incluidas dependencias transitivas si se genera completo."
+    },
+    {
+     "t": "El certificado TLS de cada aplicación",
+     "ok": false,
+     "why": "Identifica el servidor, no sus componentes."
+    }
+   ],
+   "concept": "SBOM es la lista de materiales del software.",
+   "pitfall": "Inventariar solo dependencias directas.",
+   "sec": 60,
+   "refs": [
+    "sbom",
+    "a03"
+   ],
+   "tags": [
+    "cadena de suministro"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-053",
+   "sub": "Cadena de suministro",
+   "comp": "Reconocer paquetes maliciosos por nombre",
+   "level": 2,
+   "type": "single",
+   "stem": "Al instalar una dependencia aparece un paquete con nombre casi igual al popular, creado hace poco. ¿Qué riesgo sugiere?",
+   "options": [
+    {
+     "t": "DNS caching",
+     "ok": false,
+     "why": "Es un mecanismo normal de resolución."
+    },
+    {
+     "t": "Typosquatting",
+     "ok": true,
+     "why": "Imita un nombre conocido para que se instale por error."
+    },
+    {
+     "t": "Clickjacking",
+     "ok": false,
+     "why": "Engaña con elementos superpuestos en una página."
+    },
+    {
+     "t": "Session fixation",
+     "ok": false,
+     "why": "Impone un identificador de sesión."
+    }
+   ],
+   "concept": "Se verifica nombre, autor e historial antes de instalar.",
+   "pitfall": "Copiar comandos de instalación sin revisarlos.",
+   "sec": 60,
+   "refs": [
+    "supply"
+   ],
+   "tags": [
+    "cadena de suministro"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-054",
+   "sub": "Mínimo privilegio",
+   "comp": "Separar cuentas administrativas",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cómo debe trabajar una persona de soporte que a veces administra servidores?",
+   "options": [
+    {
+     "t": "Con su cuenta normal agregada al grupo de administradores",
+     "ok": false,
+     "why": "Equivale a usar privilegios todo el tiempo."
+    },
+    {
+     "t": "Con una cuenta administrativa compartida por todo el equipo",
+     "ok": false,
+     "why": "Se pierde la trazabilidad."
+    },
+    {
+     "t": "Con la cuenta administrativa siempre abierta para ir más rápido",
+     "ok": false,
+     "why": "Un correo malicioso heredaría esos privilegios."
+    },
+    {
+     "t": "Con una cuenta normal y otra administrativa solo para esas tareas",
+     "ok": true,
+     "why": "Reduce la exposición del privilegio durante el uso diario."
+    }
+   ],
+   "concept": "La separación de cuentas aplica mínimo privilegio.",
+   "pitfall": "Navegar y leer correo como administrador.",
+   "sec": 60,
+   "refs": [
+    "authz"
+   ],
+   "tags": [
+    "mínimo privilegio"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-055",
+   "sub": "Control de acceso",
+   "comp": "Gestionar la baja de personal",
+   "level": 2,
+   "type": "single",
+   "stem": "Una persona deja la organización. ¿Qué es prioritario?",
+   "options": [
+    {
+     "t": "Deshabilitar sus cuentas y revocar sesiones y claves",
+     "ok": true,
+     "why": "Corta los accesos de inmediato conservando registros."
+    },
+    {
+     "t": "Borrar sus cuentas y los registros asociados",
+     "ok": false,
+     "why": "Destruye trazabilidad e información."
+    },
+    {
+     "t": "Cambiar la contraseña de su correo y mantener lo demás como estaba",
+     "ok": false,
+     "why": "Quedan otros sistemas, tokens y claves."
+    },
+    {
+     "t": "Esperar la revisión anual de permisos",
+     "ok": false,
+     "why": "Deja una ventana larga de acceso indebido."
+    }
+   ],
+   "concept": "El ciclo de vida de identidades incluye la baja oportuna.",
+   "pitfall": "Olvidar claves SSH, tokens y cuentas en servicios externos.",
+   "sec": 60,
+   "refs": [
+    "authz"
+   ],
+   "tags": [
+    "control de acceso"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-056",
+   "sub": "Logging",
+   "comp": "Evitar la falsificación de entradas de log",
+   "level": 3,
+   "type": "single",
+   "stem": "Se registra el nombre de usuario tal como llega, y alguien envía saltos de línea. ¿Qué control aplica?",
+   "options": [
+    {
+     "t": "Registrar únicamente los accesos exitosos",
+     "ok": false,
+     "why": "Se pierde la señal de ataque y el problema persiste."
+    },
+    {
+     "t": "Mostrar el log en una página HTML interna sin codificar los valores registrados",
+     "ok": false,
+     "why": "Agrega riesgo de XSS."
+    },
+    {
+     "t": "Neutralizar caracteres de control o usar registros estructurados",
+     "ok": true,
+     "why": "Impide que un dato cree entradas falsas."
+    },
+    {
+     "t": "Guardar el log en un archivo con otra extensión",
+     "ok": false,
+     "why": "El contenido sigue siendo manipulable."
+    }
+   ],
+   "concept": "Los datos de usuario en logs también son entrada no confiable.",
+   "pitfall": "Concatenar texto libre en el registro.",
+   "sec": 75,
+   "refs": [
+    "loginj",
+    "a09"
+   ],
+   "tags": [
+    "logging"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-057",
+   "sub": "Detección",
+   "comp": "Convertir registros en alertas",
+   "level": 2,
+   "type": "single",
+   "stem": "Se guardan los intentos fallidos de acceso, pero un ataque duró semanas sin ser notado. ¿Qué faltó?",
+   "options": [
+    {
+     "t": "Guardar los registros durante menos tiempo",
+     "ok": false,
+     "why": "Reduce la evidencia disponible."
+    },
+    {
+     "t": "Escribir además los mismos registros en la consola del navegador del usuario",
+     "ok": false,
+     "why": "Es visible solo en el cliente."
+    },
+    {
+     "t": "Alertas y revisión con umbrales y responsables definidos",
+     "ok": true,
+     "why": "Registrar sin monitorear no detecta."
+    },
+    {
+     "t": "Eliminar los intentos fallidos para reducir ruido",
+     "ok": false,
+     "why": "Borra justamente la señal."
+    }
+   ],
+   "concept": "La categoría A09 de 2025 incluye el componente de alertamiento.",
+   "pitfall": "Dar por cubierta la detección con tener archivos.",
+   "sec": 60,
+   "refs": [
+    "a09"
+   ],
+   "tags": [
+    "detección"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-058",
+   "sub": "Respuesta a incidentes",
+   "comp": "Preservar evidencia volátil",
+   "level": 4,
+   "type": "single",
+   "stem": "Un servidor activo parece comprometido y habrá análisis forense. ¿Qué acción conviene evitar antes de capturar evidencia?",
+   "options": [
+    {
+     "t": "Apagarlo o reiniciarlo",
+     "ok": true,
+     "why": "Se pierde la memoria, las conexiones y los procesos activos."
+    },
+    {
+     "t": "Aislarlo de la red según el procedimiento",
+     "ok": false,
+     "why": "Es una contención habitual."
+    },
+    {
+     "t": "Anotar hora, síntomas y acciones realizadas",
+     "ok": false,
+     "why": "Ayuda a la cadena de custodia."
+    },
+    {
+     "t": "Avisar al responsable de incidentes",
+     "ok": false,
+     "why": "Es parte del escalamiento."
+    }
+   ],
+   "concept": "La evidencia volátil se recoge primero.",
+   "pitfall": "\"Reiniciar para ver si se arregla\".",
+   "sec": 90,
+   "refs": [
+    "ir"
+   ],
+   "tags": [
+    "respuesta a incidentes"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-059",
+   "sub": "Respuesta a incidentes",
+   "comp": "Actuar ante indicios de ransomware",
+   "level": 2,
+   "type": "single",
+   "stem": "Un equipo muestra archivos cifrados y una nota de rescate. ¿Cuál es la primera medida de soporte?",
+   "options": [
+    {
+     "t": "Desconectarlo de la red y escalar el incidente",
+     "ok": true,
+     "why": "Limita la propagación y activa la respuesta."
+    },
+    {
+     "t": "Restaurar encima el respaldo sin investigar",
+     "ok": false,
+     "why": "Se puede reinfectar y perder evidencia."
+    },
+    {
+     "t": "Copiar sus archivos a una carpeta compartida",
+     "ok": false,
+     "why": "Puede propagar el problema."
+    },
+    {
+     "t": "Seguir trabajando mientras no afecte a otros",
+     "ok": false,
+     "why": "Da tiempo a que se extienda."
+    }
+   ],
+   "concept": "La contención temprana reduce el alcance.",
+   "pitfall": "Conectar el disco de respaldo al equipo afectado.",
+   "sec": 60,
+   "refs": [
+    "ir"
+   ],
+   "tags": [
+    "respuesta a incidentes"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-060",
+   "sub": "Continuidad",
+   "comp": "Proteger respaldos contra ransomware",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué característica protege mejor un respaldo ante un atacante con credenciales de administrador del servidor?",
+   "options": [
+    {
+     "t": "Una copia en otra carpeta del mismo servidor",
+     "ok": false,
+     "why": "Se cifra o borra junto con el original."
+    },
+    {
+     "t": "Un RAID espejo en los discos del servidor",
+     "ok": false,
+     "why": "Replica los cambios dañinos y no es respaldo."
+    },
+    {
+     "t": "Una unidad de red siempre montada en el servidor, con permiso de escritura",
+     "ok": false,
+     "why": "Es alcanzable desde el equipo comprometido."
+    },
+    {
+     "t": "Una copia inmutable o desconectada, con credenciales separadas",
+     "ok": true,
+     "why": "El compromiso del servidor no permite alterarla."
+    }
+   ],
+   "concept": "La separación y la inmutabilidad protegen la recuperación.",
+   "pitfall": "Confundir redundancia de discos con respaldo.",
+   "sec": 75,
+   "refs": [
+    "ir"
+   ],
+   "tags": [
+    "continuidad"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-061",
+   "sub": "Gestión de vulnerabilidades",
+   "comp": "Aplicar un parche urgente con control",
+   "level": 2,
+   "type": "single",
+   "stem": "Hay un parche crítico para un servicio en producción. ¿Qué proceso es adecuado?",
+   "options": [
+    {
+     "t": "Probar, respaldar, aplicar con plan de reversa y verificar",
+     "ok": true,
+     "why": "Es urgente, pero controlado."
+    },
+    {
+     "t": "Aplicar directo en producción sin respaldo ni registro",
+     "ok": false,
+     "why": "Arriesga una caída sin vuelta atrás."
+    },
+    {
+     "t": "Postergar hasta la renovación anual de los servidores",
+     "ok": false,
+     "why": "Mantiene la exposición."
+    },
+    {
+     "t": "Ocultar la versión del servicio y no actualizarlo",
+     "ok": false,
+     "why": "La falla sigue presente."
+    }
+   ],
+   "concept": "La gestión de cambios acompaña a la corrección.",
+   "pitfall": "Cerrar el caso sin comprobar la versión efectiva.",
+   "sec": 60,
+   "refs": [
+    "kev",
+    "ir"
+   ],
+   "tags": [
+    "gestión de vulnerabilidades"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-062",
+   "sub": "XSS",
+   "comp": "Proteger tokens guardados en el navegador",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Por qué es riesgoso guardar un token de sesión en localStorage?",
+   "options": [
+    {
+     "t": "El servidor puede leerlo sin que se le envíe",
+     "ok": false,
+     "why": "El servidor no accede al almacenamiento del cliente."
+    },
+    {
+     "t": "Cualquier script de la página puede leerlo",
+     "ok": true,
+     "why": "Ante un XSS el token puede ser extraído."
+    },
+    {
+     "t": "El navegador lo envía solo a todos los dominios",
+     "ok": false,
+     "why": "localStorage no se envía automáticamente."
+    },
+    {
+     "t": "Se borra cada vez que se recarga la página",
+     "ok": false,
+     "why": "Persiste entre recargas."
+    }
+   ],
+   "concept": "Una cookie HttpOnly no es legible por scripts, aunque requiere defensa CSRF.",
+   "pitfall": "Creer que localStorage es privado frente a scripts del mismo origen.",
+   "sec": 75,
+   "refs": [
+    "html5",
+    "session"
+   ],
+   "tags": [
+    "xss"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-063",
+   "sub": "Inyección",
+   "comp": "Prevenir inyección LDAP",
+   "level": 4,
+   "type": "single",
+   "stem": "Un buscador arma el filtro (uid=VALOR) con texto del usuario. ¿Qué defensa corresponde?",
+   "options": [
+    {
+     "t": "Escapar el valor según las reglas de filtros LDAP",
+     "ok": true,
+     "why": "Los caracteres como * o paréntesis dejan de alterar el filtro."
+    },
+    {
+     "t": "Codificar el valor como entidades HTML antes de armar el filtro de búsqueda",
+     "ok": false,
+     "why": "Protege la salida HTML, no el filtro."
+    },
+    {
+     "t": "Buscar con una cuenta de administrador",
+     "ok": false,
+     "why": "Aumenta el impacto."
+    },
+    {
+     "t": "Aplicar el escape propio de consultas SQL",
+     "ok": false,
+     "why": "La sintaxis de LDAP es distinta."
+    }
+   ],
+   "concept": "Cada intérprete requiere su propio escape o API segura.",
+   "pitfall": "Reutilizar un saneamiento pensado para otro contexto.",
+   "sec": 90,
+   "refs": [
+    "ldapi"
+   ],
+   "tags": [
+    "inyección"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-064",
+   "sub": "CVE/CWE",
+   "comp": "Distinguir recursos de gestión de vulnerabilidades",
+   "level": 3,
+   "type": "match",
+   "stem": "Relaciona cada recurso con lo que aporta.",
+   "pairs": [
+    [
+     "CVSS",
+     "Puntuación de severidad técnica"
+    ],
+    [
+     "Catálogo KEV",
+     "Lista de vulnerabilidades con explotación conocida"
+    ],
+    [
+     "SBOM",
+     "Inventario de componentes de un software"
+    ],
+    [
+     "CWE",
+     "Clasificación de tipos de debilidad"
+    ]
+   ],
+   "why": "Severidad, explotación, inventario y clasificación se combinan para priorizar.",
+   "concept": "Ningún dato aislado define la prioridad.",
+   "pitfall": "Usar CVSS como sinónimo de riesgo.",
+   "sec": 75,
+   "refs": [
+    "cvss",
+    "kev",
+    "sbom",
+    "cwe"
+   ],
+   "tags": [
+    "cve/cwe"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "seguridad-065",
+   "sub": "Gestión de vulnerabilidades",
+   "comp": "Secuenciar el tratamiento de un aviso",
+   "level": 3,
+   "type": "order",
+   "stem": "Se publica un aviso sobre un componente. Ordena el tratamiento.",
+   "items": [
+    "Identificar si el componente y la versión afectada están presentes",
+    "Evaluar exposición, explotación e impacto",
+    "Mitigar o actualizar según la prioridad",
+    "Verificar que la corrección quedó aplicada",
+    "Registrar el resultado y el riesgo residual"
+   ],
+   "why": "No se prioriza lo que no se sabe presente, y no se cierra sin verificar.",
+   "concept": "La gestión de vulnerabilidades es un ciclo.",
+   "pitfall": "Actualizar a ciegas o cerrar sin evidencia.",
+   "sec": 75,
+   "refs": [
+    "kev",
+    "sbom"
+   ],
+   "tags": [
+    "gestión de vulnerabilidades"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  }
+ ],
+ "mixed": [
+  "seguridad-001",
+  "seguridad-002",
+  "seguridad-003",
+  "seguridad-004",
+  "seguridad-005",
+  "seguridad-006",
+  "seguridad-007",
+  "seguridad-008",
+  "seguridad-009",
+  "seguridad-010",
+  "seguridad-011",
+  "seguridad-012",
+  "seguridad-013",
+  "seguridad-014",
+  "seguridad-015",
+  "seguridad-016",
+  "seguridad-017",
+  "seguridad-018",
+  "seguridad-019",
+  "seguridad-020",
+  "seguridad-021",
+  "seguridad-022",
+  "seguridad-023",
+  "seguridad-024",
+  "seguridad-025",
+  "seguridad-026",
+  "seguridad-027",
+  "seguridad-028",
+  "seguridad-029",
+  "seguridad-030",
+  "seguridad-031",
+  "seguridad-032",
+  "seguridad-033",
+  "seguridad-034",
+  "seguridad-035",
+  "seguridad-036",
+  "seguridad-037",
+  "seguridad-038",
+  "seguridad-039",
+  "seguridad-040",
+  "seguridad-041",
+  "seguridad-042",
+  "seguridad-043",
+  "seguridad-044",
+  "seguridad-045",
+  "seguridad-046",
+  "seguridad-047",
+  "seguridad-048",
+  "seguridad-049",
+  "seguridad-050",
+  "seguridad-051",
+  "seguridad-052",
+  "seguridad-053",
+  "seguridad-054",
+  "seguridad-055",
+  "seguridad-056",
+  "seguridad-057",
+  "seguridad-058",
+  "seguridad-059",
+  "seguridad-060",
+  "seguridad-061",
+  "seguridad-062",
+  "seguridad-063",
+  "seguridad-064",
+  "seguridad-065"
+ ]
+}

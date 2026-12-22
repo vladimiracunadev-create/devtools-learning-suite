@@ -126,7 +126,7 @@ function showLoadError(message) {
 /* ------------------------------------------------------------------ */
 
 async function init() {
-  // El microsistema no declara versión propia: es una aplicación más del
+  // La microapp no declara versión propia: es una aplicación más del
   // entorno. Lo único que se muestra es el contrato de configuración, que sí es
   // un versionado técnico propio de esta herramienta.
   document.getElementById('version-badge').textContent = CONFIG_SCHEMA_VERSION;

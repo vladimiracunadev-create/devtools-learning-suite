@@ -1,0 +1,1020 @@
+{
+ "schemaVersion": 1,
+ "area": "gestion",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "scrum",
+   "title": "The Scrum Guide (2020)",
+   "url": "https://scrumguides.org/scrum-guide.html"
+  },
+  {
+   "id": "kanban",
+   "title": "Kanban Guides",
+   "url": "https://kanbanguides.org/"
+  },
+  {
+   "id": "invest",
+   "title": "INVEST (Agile Alliance)",
+   "url": "https://agilealliance.org/glossary/invest/"
+  },
+  {
+   "id": "pruebas",
+   "title": "ISTQB Glossary",
+   "url": "https://glossary.istqb.org/"
+  },
+  {
+   "id": "sre",
+   "title": "Managing Incidents (Google SRE Book)",
+   "url": "https://sre.google/sre-book/managing-incidents/"
+  },
+  {
+   "id": "postmortem",
+   "title": "Postmortem Culture (Google SRE Book)",
+   "url": "https://sre.google/sre-book/postmortem-culture/"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Sprint",
+   "def": "Evento de duración fija, de un mes o menos, que contiene los demás eventos de Scrum."
+  },
+  {
+   "term": "Definition of Done",
+   "def": "Estado de calidad que debe cumplir el trabajo para ser parte del Incremento."
+  },
+  {
+   "term": "WIP",
+   "def": "Trabajo en curso; en Kanban se limita de forma explícita."
+  },
+  {
+   "term": "Criterios de aceptación",
+   "def": "Condiciones verificables que debe cumplir un elemento para aceptarse."
+  },
+  {
+   "term": "Incidente",
+   "def": "Interrupción o degradación no planificada de un servicio."
+  }
+ ],
+ "questions": [
+  {
+   "id": "gestion-001",
+   "sub": "Scrum",
+   "comp": "Asociar artefactos y compromisos",
+   "level": 2,
+   "type": "match",
+   "stem": "Según la Guía de Scrum 2020, relaciona cada artefacto con su compromiso.",
+   "pairs": [
+    [
+     "Product Backlog",
+     "Objetivo del Producto"
+    ],
+    [
+     "Sprint Backlog",
+     "Objetivo del Sprint"
+    ],
+    [
+     "Incremento",
+     "Definición de Terminado"
+    ]
+   ],
+   "why": "Cada artefacto contiene un compromiso que aporta transparencia y foco.",
+   "concept": "Scrum tiene tres artefactos.",
+   "pitfall": "Contar la Definition of Ready como parte de la Guía.",
+   "sec": 50,
+   "refs": [
+    "scrum"
+   ],
+   "tags": [
+    "scrum"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "gestion-002",
+   "sub": "Scrum",
+   "comp": "Reconocer responsabilidades",
+   "level": 1,
+   "type": "single",
+   "stem": "En Scrum, ¿quién es responsable de ordenar el Product Backlog?",
+   "options": [
+    {
+     "t": "Los Developers",
+     "ok": false,
+     "why": "Crean el Sprint Backlog y estiman el trabajo."
+    },
+    {
+     "t": "La jefatura del área",
+     "ok": false,
+     "why": "Puede influir a través del Product Owner, no es una responsabilidad de Scrum."
+    },
+    {
+     "t": "El Product Owner",
+     "ok": true,
+     "why": "Es parte de su gestión eficaz del Product Backlog."
+    },
+    {
+     "t": "El Scrum Master",
+     "ok": false,
+     "why": "Apoya al equipo y la organización en Scrum, pero no decide el orden."
+    }
+   ],
+   "concept": "Scrum define tres responsabilidades: Product Owner, Scrum Master y Developers.",
+   "pitfall": "Tratar al Scrum Master como jefe de proyecto.",
+   "sec": 35,
+   "refs": [
+    "scrum"
+   ],
+   "tags": [
+    "scrum"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "gestion-003",
+   "sub": "Scrum",
+   "comp": "Aplicar las cajas de tiempo",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál es la duración definida para el Daily Scrum en la Guía de Scrum 2020?",
+   "options": [
+    {
+     "t": "30 minutos",
+     "ok": false,
+     "why": "Excede la caja de tiempo."
+    },
+    {
+     "t": "5 minutos por persona",
+     "ok": false,
+     "why": "La Guía no reparte el tiempo por persona."
+    },
+    {
+     "t": "1 hora",
+     "ok": false,
+     "why": "Excede la caja de tiempo."
+    },
+    {
+     "t": "15 minutos",
+     "ok": true,
+     "why": "Es un evento para que los Developers inspeccionen el avance hacia el Objetivo del Sprint."
+    }
+   ],
+   "concept": "La Guía 2020 ya no prescribe las tres preguntas.",
+   "pitfall": "Convertirlo en un reporte a la jefatura.",
+   "sec": 50,
+   "refs": [
+    "scrum"
+   ],
+   "tags": [
+    "scrum"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "gestion-004",
+   "sub": "Scrum",
+   "comp": "Manejar una urgencia en el Sprint",
+   "level": 3,
+   "type": "single",
+   "stem": "A mitad de Sprint, el Objetivo del Sprint queda obsoleto porque se canceló la campaña que lo motivaba. Según la Guía, ¿quién puede cancelar el Sprint?",
+   "options": [
+    {
+     "t": "Solo el Product Owner",
+     "ok": true,
+     "why": "La Guía le reserva esa autoridad."
+    },
+    {
+     "t": "Los Developers por mayoría",
+     "ok": false,
+     "why": "La Guía no prevé una votación para cancelar."
+    },
+    {
+     "t": "Solo el Scrum Master",
+     "ok": false,
+     "why": "No tiene esa autoridad."
+    },
+    {
+     "t": "Cualquier interesado con presupuesto",
+     "ok": false,
+     "why": "Debe canalizarse con el Product Owner."
+    }
+   ],
+   "concept": "Un Sprint se cancela cuando su objetivo pierde sentido.",
+   "pitfall": "Cancelar el Sprint ante cualquier cambio de alcance.",
+   "sec": 70,
+   "refs": [
+    "scrum"
+   ],
+   "tags": [
+    "scrum"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "gestion-005",
+   "sub": "Scrum",
+   "comp": "Respetar la Definición de Terminado",
+   "level": 2,
+   "type": "tf",
+   "stem": "Un elemento que no cumple la Definición de Terminado puede presentarse en la Sprint Review como parte del Incremento si está casi listo.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "La Guía lo excluye: no puede formar parte del Incremento."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: no se libera ni se presenta como terminado; vuelve al Product Backlog."
+    }
+   ],
+   "concept": "La Definición de Terminado asegura transparencia sobre la calidad.",
+   "pitfall": "Confundir \"casi listo\" con terminado.",
+   "sec": 50,
+   "refs": [
+    "scrum"
+   ],
+   "tags": [
+    "scrum"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "gestion-006",
+   "sub": "Kanban",
+   "comp": "Usar límites de trabajo en curso",
+   "level": 2,
+   "type": "single",
+   "stem": "En un tablero Kanban, la columna \"En revisión\" alcanzó su límite WIP y alguien terminó de redactar otra pieza. ¿Qué es lo más coherente?",
+   "options": [
+    {
+     "t": "Ayudar a terminar las revisiones antes de empujar más trabajo a esa columna",
+     "ok": true,
+     "why": "El límite hace visible el cuello de botella y favorece finalizar."
+    },
+    {
+     "t": "Mover la pieza a \"Publicado\" y revisarla cuando haya tiempo",
+     "ok": false,
+     "why": "Salta el control de calidad."
+    },
+    {
+     "t": "Subir el límite en el momento para que la nueva pieza pueda entrar",
+     "ok": false,
+     "why": "Anula la función del límite."
+    },
+    {
+     "t": "Iniciar varias piezas nuevas mientras la revisión sigue detenida",
+     "ok": false,
+     "why": "Acumula trabajo en curso."
+    }
+   ],
+   "concept": "Kanban gestiona el flujo con un sistema de arrastre y WIP limitado.",
+   "pitfall": "Usar el tablero solo como lista de tareas.",
+   "sec": 50,
+   "refs": [
+    "kanban"
+   ],
+   "tags": [
+    "kanban"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "gestion-007",
+   "sub": "Kanban",
+   "comp": "Estimar el tiempo de ciclo promedio",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Un equipo mantiene en promedio 12 solicitudes en curso y termina 4 por semana, con flujo estable. Según la ley de Little, ¿cuál es el tiempo de ciclo promedio en semanas?",
+   "answer": 3,
+   "tol": 0.01,
+   "why": "Tiempo de ciclo = trabajo en curso / rendimiento = 12 / 4 = 3 semanas.",
+   "concept": "Con rendimiento constante, menos trabajo en curso reduce el tiempo de ciclo.",
+   "pitfall": "Aplicarlo a un sistema muy inestable como si fuera exacto.",
+   "sec": 70,
+   "refs": [
+    "kanban"
+   ],
+   "tags": [
+    "kanban"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "gestion-008",
+   "sub": "Historias",
+   "comp": "Redactar una historia de usuario",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Cuál es la historia de usuario mejor formulada?",
+   "options": [
+    {
+     "t": "Como desarrollador, quiero programar el filtro para completar mi tarea asignada",
+     "ok": false,
+     "why": "El beneficio no es para quien usa el producto."
+    },
+    {
+     "t": "El sitio debe ser rápido, moderno, intuitivo y agradable para todas las personas",
+     "ok": false,
+     "why": "Es vago y no verificable."
+    },
+    {
+     "t": "Como postulante, quiero filtrar carreras por sede para encontrar las que puedo cursar",
+     "ok": true,
+     "why": "Indica quién, qué necesita y para qué."
+    },
+    {
+     "t": "Agregar un componente select conectado a la tabla de sedes de la base de datos",
+     "ok": false,
+     "why": "Es una tarea técnica sin usuario ni valor."
+    }
+   ],
+   "concept": "Las historias expresan valor desde la perspectiva de un usuario; no son un artefacto exigido por Scrum.",
+   "pitfall": "Escribir la solución técnica en vez de la necesidad.",
+   "sec": 35,
+   "refs": [
+    "invest"
+   ],
+   "tags": [
+    "historias"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "gestion-009",
+   "sub": "Criterios de aceptación",
+   "comp": "Escribir criterios verificables",
+   "level": 2,
+   "type": "single",
+   "stem": "Para la historia \"recibir confirmación al enviar el formulario de contacto\", ¿cuál es un criterio de aceptación verificable?",
+   "options": [
+    {
+     "t": "Dado un formulario válido, al enviarlo se muestra una confirmación y llega un correo al remitente",
+     "ok": true,
+     "why": "Define contexto, acción y resultado observable."
+    },
+    {
+     "t": "La confirmación debe verse bonita y dejar satisfechas a las personas usuarias",
+     "ok": false,
+     "why": "Es subjetivo."
+    },
+    {
+     "t": "El equipo se esforzará en que el envío resulte lo más claro y rápido que se pueda",
+     "ok": false,
+     "why": "No establece una condición comprobable."
+    },
+    {
+     "t": "El formulario de contacto debe funcionar correctamente en todos los casos posibles",
+     "ok": false,
+     "why": "No dice qué comprobar."
+    }
+   ],
+   "concept": "El formato Dado/Cuando/Entonces ayuda a expresar casos comprobables.",
+   "pitfall": "Confundir criterios de aceptación (de un elemento) con la Definición de Terminado (común).",
+   "sec": 50,
+   "refs": [
+    "invest"
+   ],
+   "tags": [
+    "criterios de aceptación"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "gestion-010",
+   "sub": "Pruebas",
+   "comp": "Distinguir tipos de prueba",
+   "level": 2,
+   "type": "single",
+   "stem": "Tras actualizar el plugin de formularios, se vuelve a probar el buscador, el menú y el envío de contacto que ya funcionaban. ¿Qué tipo de prueba es?",
+   "options": [
+    {
+     "t": "Prueba de penetración",
+     "ok": false,
+     "why": "Busca vulnerabilidades explotables."
+    },
+    {
+     "t": "Prueba de regresión",
+     "ok": true,
+     "why": "Verifica que un cambio no haya roto lo que funcionaba."
+    },
+    {
+     "t": "Prueba de carga",
+     "ok": false,
+     "why": "Evalúa el comportamiento bajo volumen."
+    },
+    {
+     "t": "Prueba de usabilidad",
+     "ok": false,
+     "why": "Evalúa facilidad de uso con personas."
+    }
+   ],
+   "concept": "Regresión: detectar defectos introducidos o expuestos por cambios.",
+   "pitfall": "Probar solo lo nuevo.",
+   "sec": 50,
+   "refs": [
+    "pruebas"
+   ],
+   "tags": [
+    "pruebas"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "gestion-011",
+   "sub": "Pruebas",
+   "comp": "Reportar un defecto útil",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué reporte de error permite actuar más rápido?",
+   "options": [
+    {
+     "t": "La opinión sobre qué persona del equipo pudo haber causado el problema",
+     "ok": false,
+     "why": "No ayuda a diagnosticar."
+    },
+    {
+     "t": "\"La página no funciona, favor revisar con urgencia lo antes posible\"",
+     "ok": false,
+     "why": "No permite reproducir."
+    },
+    {
+     "t": "Pasos para reproducir, resultado esperado y obtenido, navegador, URL y hora",
+     "ok": true,
+     "why": "Entrega contexto verificable."
+    },
+    {
+     "t": "Una captura recortada del mensaje, sin indicar dónde ni cómo apareció",
+     "ok": false,
+     "why": "Falta contexto."
+    }
+   ],
+   "concept": "Un defecto reproducible se corrige y verifica con menos esfuerzo.",
+   "pitfall": "Mezclar varios errores en un mismo reporte.",
+   "sec": 35,
+   "refs": [
+    "pruebas"
+   ],
+   "tags": [
+    "pruebas"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "gestion-012",
+   "sub": "Incidentes",
+   "comp": "Responder a una caída del sitio",
+   "level": 3,
+   "type": "order",
+   "stem": "El portal quedó caído después de un despliegue. Ordena las acciones.",
+   "items": [
+    "Confirmar la falla y su alcance",
+    "Avisar a los responsables y definir quién coordina",
+    "Mitigar, por ejemplo revirtiendo el último despliegue",
+    "Verificar la recuperación y comunicarla",
+    "Analizar la causa y registrar acciones preventivas"
+   ],
+   "why": "Primero se restablece el servicio; el análisis profundo viene después.",
+   "concept": "Mitigar antes de buscar la causa raíz reduce el daño.",
+   "pitfall": "Depurar en producción durante horas pudiendo revertir.",
+   "sec": 70,
+   "refs": [
+    "sre"
+   ],
+   "tags": [
+    "incidentes"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "gestion-013",
+   "sub": "Incidentes",
+   "comp": "Aprender de un incidente",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué caracteriza a un análisis posterior (postmortem) sin culpables?",
+   "options": [
+    {
+     "t": "Evita registrar lo ocurrido para que nadie se sienta aludido por los hechos",
+     "ok": false,
+     "why": "Sin registro no hay aprendizaje."
+    },
+    {
+     "t": "Identifica a la persona que cometió el error y deja constancia en su evaluación",
+     "ok": false,
+     "why": "Desalienta reportar."
+    },
+    {
+     "t": "Concluye que fue un error humano y recomienda tener más cuidado en adelante",
+     "ok": false,
+     "why": "No cambia las condiciones que lo permitieron."
+    },
+    {
+     "t": "Examina las condiciones que permitieron la falla y asigna acciones de mejora con responsables",
+     "ok": true,
+     "why": "Favorece información honesta y cambios del sistema."
+    }
+   ],
+   "concept": "Sin culpables no significa sin responsables de las acciones.",
+   "pitfall": "Quedarse en \"error humano\".",
+   "sec": 90,
+   "refs": [
+    "postmortem"
+   ],
+   "tags": [
+    "incidentes"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "gestion-014",
+   "sub": "Priorización",
+   "comp": "Gestionar solicitudes urgentes",
+   "level": 4,
+   "type": "single",
+   "stem": "Dos jefaturas piden como urgente: una, cambiar el banner de portada; otra, reparar el formulario de admisión que no envía, con el plazo de postulación abierto. ¿Qué corresponde?",
+   "options": [
+    {
+     "t": "Atender primero el formulario, explicar el criterio de impacto y comprometer fecha para el banner",
+     "ok": true,
+     "why": "Prioriza por impacto y comunica de forma transparente."
+    },
+    {
+     "t": "Atender primero el banner porque se solicitó antes y es más rápido de resolver",
+     "ok": false,
+     "why": "El orden de llegada no refleja el impacto."
+    },
+    {
+     "t": "Esperar a que las dos jefaturas se pongan de acuerdo antes de tocar algo",
+     "ok": false,
+     "why": "Prolonga una falla con perjuicio directo."
+    },
+    {
+     "t": "Trabajar en ambos a la vez, alternando cada pocos minutos hasta terminarlos",
+     "ok": false,
+     "why": "El cambio de contexto retrasa lo crítico."
+    }
+   ],
+   "concept": "Priorizar considera impacto, urgencia y plazos.",
+   "pitfall": "Aceptar todo como urgente sin criterio.",
+   "sec": 90,
+   "refs": [],
+   "tags": [
+    "priorización"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado"
+  },
+  {
+   "id": "gestion-015",
+   "sub": "Scrum",
+   "comp": "Reconocer los temas de la Sprint Planning",
+   "level": 3,
+   "type": "single",
+   "stem": "En la Sprint Planning, ¿quiénes deciden cómo convertir los elementos seleccionados en un Incremento?",
+   "options": [
+    {
+     "t": "El Product Owner",
+     "ok": false,
+     "why": "Aporta valor y prioridad, no el cómo técnico."
+    },
+    {
+     "t": "Los Developers",
+     "ok": true,
+     "why": "Planifican el trabajo necesario."
+    },
+    {
+     "t": "Los interesados",
+     "ok": false,
+     "why": "No definen el plan del equipo."
+    },
+    {
+     "t": "El Scrum Master",
+     "ok": false,
+     "why": "Facilita, no asigna el trabajo."
+    }
+   ],
+   "concept": "La planificación aborda por qué, qué y cómo.",
+   "pitfall": "Que una jefatura reparta las tareas.",
+   "sec": 70,
+   "refs": [
+    "scrum"
+   ],
+   "tags": [
+    "scrum"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "gestion-016",
+   "sub": "Scrum",
+   "comp": "Distinguir Review y Retrospective",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál es el propósito de la Sprint Retrospective?",
+   "options": [
+    {
+     "t": "Planificar mejoras de calidad y efectividad",
+     "ok": true,
+     "why": "Inspecciona cómo fue el Sprint."
+    },
+    {
+     "t": "Mostrar el Incremento terminado a los interesados",
+     "ok": false,
+     "why": "Corresponde a la Sprint Review."
+    },
+    {
+     "t": "Seleccionar el trabajo del próximo Sprint",
+     "ok": false,
+     "why": "Corresponde a la Sprint Planning."
+    },
+    {
+     "t": "Informar el avance diario a la jefatura",
+     "ok": false,
+     "why": "No es un evento de Scrum."
+    }
+   ],
+   "concept": "La Review mira el resultado; la Retrospective, la forma de trabajar.",
+   "pitfall": "Fusionar ambas y perder la reflexión del equipo.",
+   "sec": 50,
+   "refs": [
+    "scrum"
+   ],
+   "tags": [
+    "scrum"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "gestion-017",
+   "sub": "Scrum",
+   "comp": "Manejar cambios de alcance",
+   "level": 3,
+   "type": "single",
+   "stem": "Durante el Sprint se descubre que el trabajo es mayor al previsto. Según la Guía, ¿qué pueden hacer los Developers?",
+   "options": [
+    {
+     "t": "Extender la duración del Sprint tantos días como sean necesarios para completarlo",
+     "ok": false,
+     "why": "La duración es fija."
+    },
+    {
+     "t": "Reducir las pruebas para terminar todo lo comprometido",
+     "ok": false,
+     "why": "La calidad no debe disminuir."
+    },
+    {
+     "t": "Cambiar el Objetivo del Sprint sin informar a nadie",
+     "ok": false,
+     "why": "Rompe la transparencia."
+    },
+    {
+     "t": "Negociar el alcance con el Product Owner sin afectar el Objetivo",
+     "ok": true,
+     "why": "El alcance se puede renegociar."
+    }
+   ],
+   "concept": "El Objetivo del Sprint da foco y permite flexibilidad en el plan.",
+   "pitfall": "Sacrificar calidad para cumplir una lista.",
+   "sec": 70,
+   "refs": [
+    "scrum"
+   ],
+   "tags": [
+    "scrum"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "gestion-018",
+   "sub": "Kanban",
+   "comp": "Medir el rendimiento del flujo",
+   "level": 2,
+   "type": "single",
+   "stem": "Un equipo cuenta cuántas solicitudes termina cada semana. ¿Qué métrica de flujo está midiendo?",
+   "options": [
+    {
+     "t": "Trabajo en curso",
+     "ok": false,
+     "why": "Son los elementos iniciados sin terminar."
+    },
+    {
+     "t": "Antigüedad del elemento",
+     "ok": false,
+     "why": "Es el tiempo que lleva abierto uno no terminado."
+    },
+    {
+     "t": "Rendimiento (throughput)",
+     "ok": true,
+     "why": "Son elementos terminados por unidad de tiempo."
+    },
+    {
+     "t": "Tiempo de ciclo",
+     "ok": false,
+     "why": "Es cuánto demora cada elemento."
+    }
+   ],
+   "concept": "Las métricas de flujo muestran capacidad y demoras.",
+   "pitfall": "Contar tareas iniciadas como productividad.",
+   "sec": 50,
+   "refs": [
+    "kanban"
+   ],
+   "tags": [
+    "kanban"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "gestion-019",
+   "sub": "Estimación",
+   "comp": "Interpretar puntos de historia",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué expresan habitualmente los puntos de historia?",
+   "options": [
+    {
+     "t": "Calidad del código entregado",
+     "ok": false,
+     "why": "No miden calidad."
+    },
+    {
+     "t": "Tamaño relativo del trabajo",
+     "ok": true,
+     "why": "Comparan esfuerzo, complejidad e incertidumbre."
+    },
+    {
+     "t": "Horas exactas ya comprometidas",
+     "ok": false,
+     "why": "No son una conversión fija a horas."
+    },
+    {
+     "t": "Prioridad asignada al cliente",
+     "ok": false,
+     "why": "Prioridad y tamaño son distintos."
+    }
+   ],
+   "concept": "Son una práctica complementaria, no exigida por Scrum.",
+   "pitfall": "Comparar la velocidad entre equipos.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "estimación"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "gestion-020",
+   "sub": "Pruebas",
+   "comp": "Aplicar valores límite",
+   "level": 3,
+   "type": "single",
+   "stem": "Un campo acepta edades de 18 a 65, ambas incluidas. ¿Qué conjunto prueba mejor los bordes?",
+   "options": [
+    {
+     "t": "20, 30, 40 y 50",
+     "ok": false,
+     "why": "Todos son valores centrales válidos."
+    },
+    {
+     "t": "0, 1, 99 y 100",
+     "ok": false,
+     "why": "No tocan los límites definidos."
+    },
+    {
+     "t": "18, 19, 20 y 21",
+     "ok": false,
+     "why": "Omite el límite superior."
+    },
+    {
+     "t": "17, 18, 65 y 66",
+     "ok": true,
+     "why": "Prueba cada límite y su vecino inválido."
+    }
+   ],
+   "concept": "Los defectos se concentran en los bordes.",
+   "pitfall": "Probar solo el caso feliz.",
+   "sec": 70,
+   "refs": [
+    "pruebas"
+   ],
+   "tags": [
+    "pruebas"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "gestion-021",
+   "sub": "Pruebas",
+   "comp": "Ubicar la prueba de aceptación",
+   "level": 2,
+   "type": "single",
+   "stem": "Antes de publicar el nuevo formulario, la unidad solicitante verifica en un ambiente de pruebas que cumple su necesidad. ¿Qué prueba es?",
+   "options": [
+    {
+     "t": "Análisis estático",
+     "ok": false,
+     "why": "Revisa el código sin ejecutarlo."
+    },
+    {
+     "t": "Prueba unitaria",
+     "ok": false,
+     "why": "Verifica componentes aislados."
+    },
+    {
+     "t": "Prueba de aceptación de usuario",
+     "ok": true,
+     "why": "Confirma que sirve para el propósito del solicitante."
+    },
+    {
+     "t": "Prueba de estrés y de capacidad máxima",
+     "ok": false,
+     "why": "Fuerza los límites de capacidad."
+    }
+   ],
+   "concept": "La aceptación valida contra las necesidades.",
+   "pitfall": "Probar directamente en producción.",
+   "sec": 50,
+   "refs": [
+    "pruebas"
+   ],
+   "tags": [
+    "pruebas"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "gestion-022",
+   "sub": "Incidentes",
+   "comp": "Comunicar durante una interrupción",
+   "level": 3,
+   "type": "single",
+   "stem": "El sitio sigue caído y aún no se conoce la causa. ¿Qué mensaje a las jefaturas es más adecuado?",
+   "options": [
+    {
+     "t": "Nada hasta tener la causa raíz confirmada y documentada",
+     "ok": false,
+     "why": "El silencio genera incertidumbre."
+    },
+    {
+     "t": "El nombre de quien probablemente provocó la interrupción",
+     "ok": false,
+     "why": "Especula y culpa."
+    },
+    {
+     "t": "Una hora exacta de solución, aunque todavía no exista base alguna para ella",
+     "ok": false,
+     "why": "Crea una promesa frágil."
+    },
+    {
+     "t": "Qué falla, a quién afecta, qué se hace y cuándo se informará",
+     "ok": true,
+     "why": "Entrega hechos y expectativa sin especular."
+    }
+   ],
+   "concept": "Comunicar temprano y con actualizaciones periódicas.",
+   "pitfall": "Prometer plazos sin diagnóstico.",
+   "sec": 70,
+   "refs": [
+    "sre"
+   ],
+   "tags": [
+    "incidentes"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado"
+  },
+  {
+   "id": "gestion-023",
+   "sub": "Incidentes",
+   "comp": "Calcular disponibilidad",
+   "level": 3,
+   "type": "numeric",
+   "stem": "En un mes de 30 días el sitio estuvo caído 3,6 horas. ¿Cuál fue su disponibilidad en porcentaje?",
+   "answer": 99.5,
+   "tol": 0.01,
+   "why": "Total = 30 x 24 = 720 h. Disponibilidad = (720 - 3,6) / 720 x 100 = 99,5 %.",
+   "concept": "Disponibilidad es el tiempo operativo sobre el total.",
+   "pitfall": "Usar solo horas hábiles sin acordarlo.",
+   "sec": 70,
+   "refs": [],
+   "tags": [
+    "incidentes"
+   ],
+   "evidence": "complementario",
+   "verified": "exec"
+  },
+  {
+   "id": "gestion-024",
+   "sub": "Requerimientos",
+   "comp": "Aclarar una solicitud ambigua",
+   "level": 2,
+   "type": "single",
+   "stem": "Llega la solicitud \"mejorar la página de admisión\". ¿Cuál es el primer paso más útil?",
+   "options": [
+    {
+     "t": "Rechazarla hasta que llegue un documento técnico",
+     "ok": false,
+     "why": "Levantar el requerimiento es parte del trabajo."
+    },
+    {
+     "t": "Rediseñar la página completa y mostrar el resultado",
+     "ok": false,
+     "why": "Se puede resolver algo que nadie pidió."
+    },
+    {
+     "t": "Preguntar qué problema hay y cómo se medirá la mejora",
+     "ok": true,
+     "why": "Define necesidad y criterio de éxito."
+    },
+    {
+     "t": "Copiar la página de admisión de otra institución",
+     "ok": false,
+     "why": "No parte de la necesidad propia."
+    }
+   ],
+   "concept": "Un requerimiento claro tiene problema, usuario y criterio de éxito.",
+   "pitfall": "Partir por la solución.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "requerimientos"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado"
+  },
+  {
+   "id": "gestion-025",
+   "sub": "Cambios",
+   "comp": "Publicar un cambio con control",
+   "level": 2,
+   "type": "order",
+   "stem": "Ordena los pasos para actualizar un plugin del sitio institucional con bajo riesgo.",
+   "items": [
+    "Revisar las notas de la versión y respaldar",
+    "Actualizar en un ambiente de pruebas",
+    "Verificar las funciones afectadas",
+    "Aplicar en producción",
+    "Comprobar el sitio y registrar el cambio"
+   ],
+   "why": "Primero se asegura la vuelta atrás, se prueba fuera de producción y se verifica al final.",
+   "concept": "Todo cambio debe poder revertirse.",
+   "pitfall": "Actualizar directo en producción sin respaldo.",
+   "sec": 50,
+   "refs": [],
+   "tags": [
+    "cambios"
+   ],
+   "evidence": "funcion",
+   "verified": "razonado"
+  }
+ ],
+ "mixed": [
+  "gestion-001",
+  "gestion-002",
+  "gestion-003",
+  "gestion-004",
+  "gestion-005",
+  "gestion-006",
+  "gestion-007",
+  "gestion-008",
+  "gestion-009",
+  "gestion-010",
+  "gestion-011",
+  "gestion-012",
+  "gestion-013",
+  "gestion-014",
+  "gestion-015",
+  "gestion-016",
+  "gestion-017",
+  "gestion-018",
+  "gestion-019",
+  "gestion-020",
+  "gestion-021",
+  "gestion-022",
+  "gestion-023",
+  "gestion-024",
+  "gestion-025"
+ ]
+}

@@ -1,6 +1,6 @@
 # Guia de instalacion y uso
 
-Microsistemas se ejecuta con Docker o con el binario oficial de PHP. XAMPP se
+DevTools Learning Suite se ejecuta con Docker o con el binario oficial de PHP. XAMPP se
 retiro como dependencia soportada para impedir que un paquete desactualizado
 mantenga activo un PHP afectado por CVE criticos.
 
@@ -24,8 +24,8 @@ una version anterior. Consulte el detalle en [SECURITY_CVE_2026-12.md](SECURITY_
 Requiere Docker Desktop o Docker Engine con Compose.
 
 ```powershell
-git clone https://github.com/vladimiracunadev-create/microsistemas.git
-cd microsistemas
+git clone https://github.com/vladimiracunadev-create/devtools-learning-suite.git
+cd devtools-learning-suite
 Copy-Item .env.example .env
 docker compose up -d --build
 ```
@@ -109,7 +109,7 @@ retire el paquete anterior solo despues de validar:
 3. Anote las extensiones habilitadas en el `php.ini` anterior. Active sus
    equivalentes en el PHP nuevo, en especial `pdo_mysql` para SQL Viewer.
 4. Clone o mueva el repositorio a una ruta normal, por ejemplo
-   `C:\dev\microsistemas`; ya no necesita una carpeta publica especial.
+   `C:\dev\devtools-learning-suite`; ya no necesita una carpeta publica especial.
 5. Ejecute `composer install`, `hub.ps1 doctor` y `hub.ps1 serve`. La URL cambia
    de una subruta del servidor anterior a `http://127.0.0.1:8000/`, pero las
    rutas internas `apps/...` se conservan.

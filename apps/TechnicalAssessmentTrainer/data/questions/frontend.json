@@ -1,0 +1,2016 @@
+{
+ "schemaVersion": 1,
+ "area": "frontend",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "semantica",
+   "title": "MDN: Semantics",
+   "url": "https://developer.mozilla.org/en-US/docs/Glossary/Semantics"
+  },
+  {
+   "id": "label",
+   "title": "MDN: elemento label",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label"
+  },
+  {
+   "id": "validacion",
+   "title": "MDN: Client-side form validation",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation"
+  },
+  {
+   "id": "input",
+   "title": "MDN: elemento input",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input"
+  },
+  {
+   "id": "form",
+   "title": "MDN: elemento form",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form"
+  },
+  {
+   "id": "img",
+   "title": "MDN: elemento img",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img"
+  },
+  {
+   "id": "aria",
+   "title": "MDN: ARIA",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA"
+  },
+  {
+   "id": "apg",
+   "title": "W3C: ARIA Authoring Practices, Read Me First",
+   "url": "https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/"
+  },
+  {
+   "id": "wcag-contraste",
+   "title": "W3C: Understanding Contrast (Minimum)",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+  },
+  {
+   "id": "flex",
+   "title": "MDN: Basic concepts of flexbox",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox"
+  },
+  {
+   "id": "grid",
+   "title": "MDN: CSS grid layout",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout"
+  },
+  {
+   "id": "repeat",
+   "title": "MDN: repeat()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/repeat"
+  },
+  {
+   "id": "boxsizing",
+   "title": "MDN: box-sizing",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing"
+  },
+  {
+   "id": "especificidad",
+   "title": "MDN: Specificity",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Specificity"
+  },
+  {
+   "id": "viewport",
+   "title": "MDN: Viewport meta tag",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag"
+  },
+  {
+   "id": "media",
+   "title": "MDN: Using media queries",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries"
+  },
+  {
+   "id": "sass-use",
+   "title": "Sass: @use",
+   "url": "https://sass-lang.com/documentation/at-rules/use/"
+  },
+  {
+   "id": "sass-mixin",
+   "title": "Sass: @mixin e @include",
+   "url": "https://sass-lang.com/documentation/at-rules/mixin/"
+  },
+  {
+   "id": "sass-parent",
+   "title": "Sass: selector padre &",
+   "url": "https://sass-lang.com/documentation/style-rules/parent-selector/"
+  },
+  {
+   "id": "sass-extend",
+   "title": "Sass: @extend",
+   "url": "https://sass-lang.com/documentation/at-rules/extend/"
+  },
+  {
+   "id": "bs-grid",
+   "title": "Bootstrap 5: Grid system",
+   "url": "https://getbootstrap.com/docs/5.3/layout/grid/"
+  },
+  {
+   "id": "bs-break",
+   "title": "Bootstrap 5: Breakpoints",
+   "url": "https://getbootstrap.com/docs/5.3/layout/breakpoints/"
+  },
+  {
+   "id": "bs-sass",
+   "title": "Bootstrap 5: Sass",
+   "url": "https://getbootstrap.com/docs/5.3/customize/sass/"
+  },
+  {
+   "id": "bs-modal",
+   "title": "Bootstrap 5: Modal",
+   "url": "https://getbootstrap.com/docs/5.3/components/modal/"
+  },
+  {
+   "id": "bs-display",
+   "title": "Bootstrap 5: Display",
+   "url": "https://getbootstrap.com/docs/5.3/utilities/display/"
+  },
+  {
+   "id": "heading",
+   "title": "MDN: elementos de encabezado",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements"
+  },
+  {
+   "id": "button",
+   "title": "MDN: elemento button",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button"
+  },
+  {
+   "id": "fieldset",
+   "title": "MDN: elemento fieldset",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/fieldset"
+  },
+  {
+   "id": "autocomplete",
+   "title": "MDN: atributo autocomplete",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete"
+  },
+  {
+   "id": "picture",
+   "title": "MDN: elemento picture",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/picture"
+  },
+  {
+   "id": "table",
+   "title": "MDN: elemento table",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table"
+  },
+  {
+   "id": "live",
+   "title": "MDN: ARIA live regions",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions"
+  },
+  {
+   "id": "focus",
+   "title": "MDN: :focus-visible",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible"
+  },
+  {
+   "id": "position",
+   "title": "MDN: position",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/position"
+  },
+  {
+   "id": "margin",
+   "title": "MDN: Mastering margin collapsing",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_model/Mastering_margin_collapsing"
+  },
+  {
+   "id": "vars",
+   "title": "MDN: Using CSS custom properties",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties"
+  },
+  {
+   "id": "units",
+   "title": "MDN: CSS values and units",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units"
+  },
+  {
+   "id": "clamp",
+   "title": "MDN: clamp()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/clamp"
+  },
+  {
+   "id": "zindex",
+   "title": "MDN: Stacking context",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Stacking_context"
+  },
+  {
+   "id": "display",
+   "title": "MDN: display",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/display"
+  },
+  {
+   "id": "container",
+   "title": "MDN: Container queries",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries"
+  },
+  {
+   "id": "sass-each",
+   "title": "Sass: @each",
+   "url": "https://sass-lang.com/documentation/at-rules/control/each/"
+  },
+  {
+   "id": "sass-math",
+   "title": "Sass: módulo sass:math",
+   "url": "https://sass-lang.com/documentation/modules/math/"
+  },
+  {
+   "id": "bs-gutters",
+   "title": "Bootstrap 5: Gutters",
+   "url": "https://getbootstrap.com/docs/5.3/layout/gutters/"
+  },
+  {
+   "id": "bs-containers",
+   "title": "Bootstrap 5: Containers",
+   "url": "https://getbootstrap.com/docs/5.3/layout/containers/"
+  },
+  {
+   "id": "bs-spacing",
+   "title": "Bootstrap 5: Spacing",
+   "url": "https://getbootstrap.com/docs/5.3/utilities/spacing/"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "HTML semántico",
+   "def": "Uso de elementos según su significado (nav, main, article) y no según su apariencia."
+  },
+  {
+   "term": "Nombre accesible",
+   "def": "Texto que una tecnología de asistencia anuncia para identificar un control."
+  },
+  {
+   "term": "Mixin",
+   "def": "Bloque de declaraciones Sass reutilizable, que admite argumentos y se aplica con @include."
+  },
+  {
+   "term": "Breakpoint",
+   "def": "Ancho de viewport a partir del cual cambia el diseño."
+  }
+ ],
+ "questions": [
+  {
+   "id": "frontend-001",
+   "sub": "HTML5",
+   "comp": "Elegir el elemento semántico adecuado",
+   "level": 1,
+   "type": "single",
+   "stem": "En un portal de noticias, cada nota del listado tiene título, bajada y enlace, y podría publicarse por separado (por ejemplo, en un feed). ¿Qué elemento es el más apropiado para envolverla?",
+   "options": [
+    {
+     "t": "<article>",
+     "ok": true,
+     "why": "Representa un contenido autocontenido que se puede distribuir o reutilizar de forma independiente."
+    },
+    {
+     "t": "<aside>",
+     "ok": false,
+     "why": "Es para contenido tangencial al principal, como una barra lateral."
+    },
+    {
+     "t": "<div>",
+     "ok": false,
+     "why": "No aporta significado; solo sirve como contenedor genérico."
+    },
+    {
+     "t": "<section>",
+     "ok": false,
+     "why": "Agrupa contenido de un mismo tema, pero no expresa que sea independiente."
+    }
+   ],
+   "concept": "La semántica HTML comunica la función del contenido a navegadores, buscadores y lectores de pantalla.",
+   "pitfall": "Elegir elementos por su aspecto visual en vez de por su significado.",
+   "sec": 40,
+   "refs": [
+    "semantica"
+   ],
+   "tags": [
+    "html5"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-002",
+   "sub": "Formularios",
+   "comp": "Asociar etiquetas con controles",
+   "level": 1,
+   "type": "single",
+   "stem": "Un formulario tiene <input type=\"email\" id=\"correo\" name=\"email\">. ¿Qué marcado asocia correctamente la etiqueta visible con el campo?",
+   "options": [
+    {
+     "t": "<span for=\"correo\">Correo</span>",
+     "ok": false,
+     "why": "span no admite for ni etiqueta controles."
+    },
+    {
+     "t": "<label for=\"correo\">Correo</label>",
+     "ok": true,
+     "why": "El atributo for apunta al id del control; al pulsar la etiqueta se enfoca el campo."
+    },
+    {
+     "t": "<label for=\"email\">Correo</label>",
+     "ok": false,
+     "why": "for no usa el atributo name, sino el id."
+    },
+    {
+     "t": "<label id=\"correo\">Correo</label>",
+     "ok": false,
+     "why": "Duplica el id y no crea ninguna asociación."
+    }
+   ],
+   "concept": "label otorga el nombre accesible al control, por for/id o envolviéndolo.",
+   "pitfall": "Usar placeholder como sustituto de la etiqueta.",
+   "sec": 40,
+   "refs": [
+    "label"
+   ],
+   "tags": [
+    "formularios"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-003",
+   "sub": "Formularios",
+   "comp": "Aplicar validación nativa",
+   "level": 2,
+   "type": "single",
+   "stem": "Se necesita que un campo obligatorio acepte exactamente 8 dígitos usando solo validación nativa de HTML. ¿Cuál lo logra?",
+   "options": [
+    {
+     "t": "<input type=\"number\" maxlength=\"8\" required>",
+     "ok": false,
+     "why": "maxlength no se aplica a type=\"number\"."
+    },
+    {
+     "t": "<input type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]{8}\" required>",
+     "ok": true,
+     "why": "pattern debe coincidir con el valor completo y required impide enviarlo vacío; inputmode sugiere teclado numérico."
+    },
+    {
+     "t": "<input type=\"text\" inputmode=\"numeric\" maxlength=\"8\" required>",
+     "ok": false,
+     "why": "Limita el máximo, pero admite menos de 8 caracteres y letras."
+    },
+    {
+     "t": "<input type=\"text\" pattern=\"[0-9]{8}\">",
+     "ok": false,
+     "why": "Sin required, un valor vacío se considera válido."
+    }
+   ],
+   "concept": "La validación nativa combina atributos como required, pattern, minlength, min y max.",
+   "pitfall": "Creer que inputmode o maxlength validan el formato.",
+   "sec": 50,
+   "refs": [
+    "validacion",
+    "input"
+   ],
+   "tags": [
+    "formularios"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-004",
+   "sub": "Formularios",
+   "comp": "Distinguir validación de cliente y de servidor",
+   "level": 1,
+   "type": "tf",
+   "stem": "Si un formulario valida todos sus campos con HTML5 y JavaScript, ya no es necesario validar esos datos en el servidor.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "Incorrecto: la validación del navegador se puede desactivar o saltar enviando la petición directamente."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: la validación en el cliente mejora la experiencia, pero la de seguridad debe hacerse en el servidor."
+    }
+   ],
+   "concept": "Todo dato que llega al servidor se considera no confiable.",
+   "pitfall": "Confundir usabilidad con seguridad.",
+   "sec": 40,
+   "refs": [
+    "validacion"
+   ],
+   "tags": [
+    "formularios"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-005",
+   "sub": "Formularios",
+   "comp": "Elegir método y codificación de envío",
+   "level": 2,
+   "type": "single",
+   "stem": "Un formulario debe permitir adjuntar un currículum en PDF. ¿Qué configuración de <form> es necesaria?",
+   "options": [
+    {
+     "t": "method=\"post\" accept-charset=\"multipart\"",
+     "ok": false,
+     "why": "accept-charset define la codificación de caracteres, no el formato de envío."
+    },
+    {
+     "t": "method=\"post\" enctype=\"application/x-www-form-urlencoded\"",
+     "ok": false,
+     "why": "Es la codificación por defecto y no envía el contenido del archivo."
+    },
+    {
+     "t": "method=\"get\" enctype=\"multipart/form-data\"",
+     "ok": false,
+     "why": "GET envía los datos en la URL y no transmite el contenido del archivo."
+    },
+    {
+     "t": "method=\"post\" enctype=\"multipart/form-data\"",
+     "ok": true,
+     "why": "Los archivos viajan en el cuerpo en partes; con otra codificación solo se envía el nombre."
+    }
+   ],
+   "concept": "enctype determina cómo se codifica el cuerpo de una petición POST.",
+   "pitfall": "Olvidar enctype y recibir solo el nombre del archivo.",
+   "sec": 50,
+   "refs": [
+    "form"
+   ],
+   "tags": [
+    "formularios"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-006",
+   "sub": "Accesibilidad",
+   "comp": "Redactar texto alternativo correcto",
+   "level": 1,
+   "type": "single",
+   "stem": "Una imagen es puramente decorativa (un separador gráfico). ¿Cómo debe marcarse?",
+   "options": [
+    {
+     "t": "<img src=\"linea.png\" alt=\"imagen decorativa\">",
+     "ok": false,
+     "why": "Obliga a escuchar un texto que no aporta información."
+    },
+    {
+     "t": "<img src=\"linea.png\" alt=\"\">",
+     "ok": true,
+     "why": "Un alt vacío indica a los lectores de pantalla que omitan la imagen."
+    },
+    {
+     "t": "<img src=\"linea.png\">",
+     "ok": false,
+     "why": "Sin alt, algunos lectores anuncian el nombre del archivo."
+    },
+    {
+     "t": "<img src=\"linea.png\" title=\"\">",
+     "ok": false,
+     "why": "title no reemplaza al atributo alt."
+    }
+   ],
+   "concept": "alt describe la función de la imagen; vacío cuando no aporta contenido.",
+   "pitfall": "Omitir alt pensando que equivale a dejarlo vacío.",
+   "sec": 40,
+   "refs": [
+    "img"
+   ],
+   "tags": [
+    "accesibilidad"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-007",
+   "sub": "Accesibilidad",
+   "comp": "Priorizar HTML nativo sobre ARIA",
+   "level": 2,
+   "type": "single",
+   "stem": "Un componente usa <div class=\"btn\" onclick=\"guardar()\">Guardar</div> y no se puede activar con teclado. ¿Cuál es la mejor corrección?",
+   "options": [
+    {
+     "t": "Reemplazarlo por <button type=\"button\">",
+     "ok": true,
+     "why": "button ya aporta rol, foco y activación con Enter y Espacio."
+    },
+    {
+     "t": "Agregar role=\"button\" al div",
+     "ok": false,
+     "why": "Cambia el rol anunciado, pero no agrega foco ni manejo de teclado."
+    },
+    {
+     "t": "Agregar aria-label=\"Guardar\" al div",
+     "ok": false,
+     "why": "Un nombre accesible no vuelve operable el elemento."
+    },
+    {
+     "t": "Agregar solo tabindex=\"0\" al div",
+     "ok": false,
+     "why": "Permite enfocarlo, pero Enter y Espacio siguen sin activarlo ni se anuncia como botón."
+    }
+   ],
+   "concept": "Primera regla de ARIA: si existe un elemento nativo con la semántica y el comportamiento, úsalo.",
+   "pitfall": "Suponer que role añade comportamiento.",
+   "sec": 50,
+   "refs": [
+    "apg",
+    "aria"
+   ],
+   "tags": [
+    "accesibilidad"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-008",
+   "sub": "Accesibilidad",
+   "comp": "Usar atributos ARIA según su propósito",
+   "level": 3,
+   "type": "multi",
+   "stem": "Un botón de solo icono abre y cierra un menú desplegable. Seleccione los atributos que corresponde mantener en ese botón.",
+   "options": [
+    {
+     "t": "role=\"presentation\" en el botón",
+     "ok": false,
+     "why": "Intenta quitar la semántica a un control interactivo, que la necesita."
+    },
+    {
+     "t": "aria-label con el propósito, por ejemplo \"Menú principal\"",
+     "ok": true,
+     "why": "Da nombre accesible a un botón sin texto visible."
+    },
+    {
+     "t": "aria-hidden=\"true\" en el botón",
+     "ok": false,
+     "why": "Lo oculta a las tecnologías de asistencia aunque siga siendo enfocable."
+    },
+    {
+     "t": "tabindex=\"-1\" en el botón",
+     "ok": false,
+     "why": "Lo saca del recorrido por teclado."
+    },
+    {
+     "t": "aria-expanded actualizado según el menú esté abierto o cerrado",
+     "ok": true,
+     "why": "Comunica el estado del contenido que el botón controla."
+    }
+   ],
+   "concept": "ARIA expone nombre, rol y estado; el estado debe sincronizarse con JavaScript.",
+   "pitfall": "Dejar aria-expanded fijo.",
+   "sec": 70,
+   "refs": [
+    "aria"
+   ],
+   "tags": [
+    "accesibilidad"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-009",
+   "sub": "Accesibilidad",
+   "comp": "Conocer el contraste mínimo de texto",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Según WCAG, nivel AA, ¿cuál es la razón de contraste mínima para texto de tamaño normal? Escriba solo el primer número de la razón X:1.",
+   "answer": 4.5,
+   "tol": 0,
+   "why": "El criterio 1.4.3 exige al menos 4,5:1 para texto normal y 3:1 para texto grande.",
+   "concept": "La razón de contraste compara la luminancia relativa del texto y del fondo.",
+   "pitfall": "Aplicar 3:1 a texto normal.",
+   "sec": 50,
+   "refs": [
+    "wcag-contraste"
+   ],
+   "tags": [
+    "accesibilidad"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-010",
+   "sub": "Flexbox",
+   "comp": "Alinear en ejes principal y transversal",
+   "level": 1,
+   "type": "single",
+   "stem": "Un contenedor tiene display:flex y flex-direction:column. ¿Qué propiedad centra los hijos horizontalmente?",
+   "options": [
+    {
+     "t": "justify-items: center",
+     "ok": false,
+     "why": "No tiene efecto en un contenedor flex."
+    },
+    {
+     "t": "align-items: center",
+     "ok": true,
+     "why": "Con dirección en columna, el eje transversal es el horizontal."
+    },
+    {
+     "t": "justify-content: center",
+     "ok": false,
+     "why": "Actúa en el eje principal, que aquí es el vertical."
+    },
+    {
+     "t": "align-content: center",
+     "ok": false,
+     "why": "Distribuye líneas cuando hay varias; no centra cada hijo en este caso."
+    }
+   ],
+   "concept": "justify-content sigue el eje principal y align-items el transversal.",
+   "pitfall": "Asociar justify-content siempre con lo horizontal.",
+   "sec": 40,
+   "refs": [
+    "flex"
+   ],
+   "tags": [
+    "flexbox"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-011",
+   "sub": "Flexbox",
+   "comp": "Calcular el reparto del espacio libre",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Un contenedor flex en fila mide 600px y no tiene gap, padding ni bordes. Tiene dos hijos con flex-basis:100px, sin márgenes ni contenido que los limite: A con flex-grow:1 y B con flex-grow:3. ¿Cuántos px de ancho tiene B?",
+   "answer": 400,
+   "tol": 0,
+   "why": "Espacio libre = 600 - (100 + 100) = 400px. Se reparte en 1 + 3 = 4 partes de 100px. B = 100 + 3 x 100 = 400px.",
+   "concept": "flex-grow reparte el espacio libre, no el ancho total.",
+   "pitfall": "Calcular 600 x 3/4 = 450px, ignorando flex-basis.",
+   "sec": 70,
+   "refs": [
+    "flex"
+   ],
+   "tags": [
+    "flexbox"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-012",
+   "sub": "CSS Grid",
+   "comp": "Crear columnas adaptables sin media queries",
+   "level": 3,
+   "type": "single",
+   "stem": "Se quiere una galería con tantas columnas de al menos 250px como quepan, repartiendo el sobrante entre ellas y conservando las pistas vacías si hay pocas tarjetas. ¿Qué declaración es correcta?",
+   "options": [
+    {
+     "t": "grid-template-columns: repeat(250px, 1fr);",
+     "ok": false,
+     "why": "El primer argumento de repeat() es una cantidad o auto-fill/auto-fit."
+    },
+    {
+     "t": "grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));",
+     "ok": true,
+     "why": "auto-fill crea todas las pistas que caben y las conserva aunque queden vacías."
+    },
+    {
+     "t": "grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));",
+     "ok": false,
+     "why": "auto-fit colapsa las pistas vacías y las tarjetas existentes se estiran."
+    },
+    {
+     "t": "grid-template-columns: repeat(auto-fill, minmax(1fr, 250px));",
+     "ok": false,
+     "why": "Un valor flexible no es válido como mínimo en minmax()."
+    }
+   ],
+   "concept": "repeat() con minmax() permite rejillas fluidas.",
+   "pitfall": "Tratar auto-fill y auto-fit como sinónimos.",
+   "sec": 70,
+   "refs": [
+    "repeat",
+    "grid"
+   ],
+   "tags": [
+    "css grid"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-013",
+   "sub": "Modelo de caja",
+   "comp": "Calcular el ancho de una caja",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Una caja tiene box-sizing:content-box, width:300px, padding:20px, border:5px solid y margin:10px. ¿Cuántos px mide de ancho incluyendo padding y borde (sin margen)?",
+   "answer": 350,
+   "tol": 0,
+   "why": "300 + 20 x 2 + 5 x 2 = 350px. El margen queda fuera de la caja visible.",
+   "concept": "Con content-box, width solo mide el contenido; con border-box incluye padding y borde.",
+   "pitfall": "Responder 300px como si fuera border-box.",
+   "sec": 50,
+   "refs": [
+    "boxsizing"
+   ],
+   "tags": [
+    "modelo de caja"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-014",
+   "sub": "CSS3",
+   "comp": "Resolver conflictos por especificidad",
+   "level": 2,
+   "type": "single",
+   "stem": "El HTML es <p id=\"aviso\" class=\"alerta\">Hola</p> y la hoja tiene, en este orden: #aviso { color: blue; } .alerta { color: red; } p { color: green; }. ¿De qué color se ve el texto?",
+   "options": [
+    {
+     "t": "Azul",
+     "ok": true,
+     "why": "El selector de id tiene mayor especificidad que clase y elemento."
+    },
+    {
+     "t": "Verde",
+     "ok": false,
+     "why": "El orden solo desempata entre reglas de igual especificidad."
+    },
+    {
+     "t": "Negro, porque las reglas se anulan",
+     "ok": false,
+     "why": "La cascada siempre elige una declaración ganadora."
+    },
+    {
+     "t": "Rojo",
+     "ok": false,
+     "why": "La clase vence al elemento, pero pierde frente al id."
+    }
+   ],
+   "concept": "Especificidad: id sobre clase, y clase sobre elemento; el orden desempata.",
+   "pitfall": "Creer que siempre gana la última regla.",
+   "sec": 50,
+   "refs": [
+    "especificidad"
+   ],
+   "tags": [
+    "css3"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-015",
+   "sub": "Responsive",
+   "comp": "Configurar el viewport móvil",
+   "level": 1,
+   "type": "single",
+   "stem": "Una página con media queries se ve en el teléfono como la versión de escritorio reducida. ¿Qué suele faltar?",
+   "options": [
+    {
+     "t": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+     "ok": true,
+     "why": "Sin esto el navegador móvil asume un viewport ancho y escala la página."
+    },
+    {
+     "t": "<meta charset=\"utf-8\">",
+     "ok": false,
+     "why": "Define la codificación de caracteres, no el ancho de diseño."
+    },
+    {
+     "t": "<link rel=\"stylesheet\" media=\"print\" href=\"movil.css\">",
+     "ok": false,
+     "why": "Esa hoja solo se aplica al imprimir."
+    },
+    {
+     "t": "<meta name=\"mobile\" content=\"responsive\">",
+     "ok": false,
+     "why": "No es una etiqueta reconocida por los navegadores."
+    }
+   ],
+   "concept": "El meta viewport iguala el ancho de diseño al del dispositivo.",
+   "pitfall": "Culpar a las media queries cuando falta el viewport.",
+   "sec": 40,
+   "refs": [
+    "viewport"
+   ],
+   "tags": [
+    "responsive"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-016",
+   "sub": "Responsive",
+   "comp": "Escribir media queries mobile-first",
+   "level": 2,
+   "type": "single",
+   "stem": "En una estrategia mobile-first, ¿qué enfoque es el correcto?",
+   "options": [
+    {
+     "t": "Estilos base para pantallas pequeñas y ajustes con @media (min-width: ...)",
+     "ok": true,
+     "why": "Se parte del caso angosto y se agrega complejidad al crecer."
+    },
+    {
+     "t": "Estilos base de escritorio y ajustes con @media (max-width: ...)",
+     "ok": false,
+     "why": "Describe una estrategia desktop-first."
+    },
+    {
+     "t": "Una hoja distinta por cada modelo de teléfono",
+     "ok": false,
+     "why": "No es mantenible; los puntos de quiebre deben responder al contenido."
+    },
+    {
+     "t": "Anchos fijos en px y zoom del usuario",
+     "ok": false,
+     "why": "Provoca desplazamiento horizontal y mala legibilidad."
+    }
+   ],
+   "concept": "Mobile-first usa mejora progresiva mediante min-width.",
+   "pitfall": "Mezclar min-width y max-width sin criterio y crear solapamientos.",
+   "sec": 50,
+   "refs": [
+    "media"
+   ],
+   "tags": [
+    "responsive"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-017",
+   "sub": "SASS/SCSS",
+   "comp": "Usar el selector padre",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué CSS genera este SCSS?",
+   "code": {
+    "lang": "scss",
+    "text": ".btn {\n  &:hover { color: red; }\n}"
+   },
+   "options": [
+    {
+     "t": "&:hover { color: red; }",
+     "ok": false,
+     "why": "Sass reemplaza & al compilar."
+    },
+    {
+     "t": ".btn :hover { color: red; }",
+     "ok": false,
+     "why": "El espacio indicaría un descendiente; con & se concatena."
+    },
+    {
+     "t": ":hover .btn { color: red; }",
+     "ok": false,
+     "why": "Invierte la relación entre los selectores."
+    },
+    {
+     "t": ".btn:hover { color: red; }",
+     "ok": true,
+     "why": "& se sustituye por el selector del bloque que lo contiene."
+    }
+   ],
+   "concept": "El selector padre & permite escribir pseudoclases y modificadores anidados.",
+   "pitfall": "Anidar en exceso y generar selectores muy específicos.",
+   "sec": 40,
+   "refs": [
+    "sass-parent"
+   ],
+   "tags": [
+    "sass/scss"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-018",
+   "sub": "SASS/SCSS",
+   "comp": "Reutilizar estilos con argumentos",
+   "level": 2,
+   "type": "single",
+   "stem": "Varios componentes necesitan el mismo bloque de declaraciones, pero con distinto color en cada uso. ¿Qué recurso de Sass es el adecuado?",
+   "options": [
+    {
+     "t": "Un archivo parcial cargado una vez por componente",
+     "ok": false,
+     "why": "Cargar un parcial organiza código, no parametriza estilos."
+    },
+    {
+     "t": "Un placeholder %base aplicado con @extend",
+     "ok": false,
+     "why": "@extend comparte selectores, pero no admite argumentos."
+    },
+    {
+     "t": "Un @mixin con parámetro, aplicado con @include",
+     "ok": true,
+     "why": "El mixin genera las declaraciones con el argumento recibido."
+    },
+    {
+     "t": "Una variable que contenga el bloque completo",
+     "ok": false,
+     "why": "Las variables guardan valores, no bloques de reglas."
+    }
+   ],
+   "concept": "@mixin y @include reutilizan estilos parametrizados.",
+   "pitfall": "Usar @extend esperando personalizar valores.",
+   "sec": 50,
+   "refs": [
+    "sass-mixin",
+    "sass-extend"
+   ],
+   "tags": [
+    "sass/scss"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-019",
+   "sub": "SASS/SCSS",
+   "comp": "Cargar módulos con @use",
+   "level": 3,
+   "type": "single",
+   "stem": "Existe _variables.scss con $primario: #036;. En main.scss se escribe @use \"variables\";. ¿Cómo se usa la variable?",
+   "options": [
+    {
+     "t": "color: var(--primario);",
+     "ok": false,
+     "why": "var() lee propiedades personalizadas CSS, no variables Sass."
+    },
+    {
+     "t": "color: variables.$primario;",
+     "ok": true,
+     "why": "@use expone los miembros bajo el espacio de nombres del módulo."
+    },
+    {
+     "t": "color: $primario;",
+     "ok": false,
+     "why": "Sin \"as *\", el miembro no queda disponible sin espacio de nombres."
+    },
+    {
+     "t": "color: $variables.primario;",
+     "ok": false,
+     "why": "El signo $ va junto al nombre de la variable, después del espacio de nombres."
+    }
+   ],
+   "concept": "@use reemplaza a @import (obsoleto) y evita colisiones de nombres.",
+   "pitfall": "Migrar de @import a @use sin anteponer el espacio de nombres.",
+   "sec": 70,
+   "refs": [
+    "sass-use"
+   ],
+   "tags": [
+    "sass/scss"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-020",
+   "sub": "Bootstrap 5",
+   "comp": "Aplicar la rejilla responsiva",
+   "level": 2,
+   "type": "single",
+   "stem": "Con Bootstrap 5, ¿qué clases hacen que cuatro tarjetas se muestren una por fila en móvil, dos desde md y cuatro desde lg?",
+   "options": [
+    {
+     "t": "col-12 col-md-2 col-lg-4",
+     "ok": false,
+     "why": "El número es la cantidad de columnas que ocupa, no de tarjetas: daría seis y tres por fila."
+    },
+    {
+     "t": "col-12 col-sm-6 col-md-3",
+     "ok": false,
+     "why": "Cambia en sm y md, no en md y lg."
+    },
+    {
+     "t": "col-xs-12 col-md-6 col-lg-3",
+     "ok": false,
+     "why": "col-xs- no existe en Bootstrap 5; el nivel base no lleva infijo."
+    },
+    {
+     "t": "col-12 col-md-6 col-lg-3",
+     "ok": true,
+     "why": "Sobre 12 columnas: 12 = una, 6 = dos y 3 = cuatro tarjetas por fila."
+    }
+   ],
+   "concept": "La rejilla tiene 12 columnas y clases por breakpoint que rigen hacia arriba.",
+   "pitfall": "Interpretar el número como tarjetas por fila.",
+   "sec": 50,
+   "refs": [
+    "bs-grid"
+   ],
+   "tags": [
+    "bootstrap 5"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-021",
+   "sub": "Bootstrap 5",
+   "comp": "Recordar los breakpoints",
+   "level": 2,
+   "type": "match",
+   "stem": "Relacione cada infijo de Bootstrap 5 con su ancho mínimo por defecto.",
+   "pairs": [
+    [
+     "sm",
+     "576px"
+    ],
+    [
+     "md",
+     "768px"
+    ],
+    [
+     "lg",
+     "992px"
+    ],
+    [
+     "xl",
+     "1200px"
+    ],
+    [
+     "xxl",
+     "1400px"
+    ]
+   ],
+   "why": "Son los valores por defecto del mapa $grid-breakpoints; el nivel xs (menos de 576px) no lleva infijo.",
+   "concept": "Los breakpoints de Bootstrap se basan en min-width.",
+   "pitfall": "Usar los valores de Bootstrap 4 u olvidar xxl.",
+   "sec": 50,
+   "refs": [
+    "bs-break"
+   ],
+   "tags": [
+    "bootstrap 5"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-022",
+   "sub": "Bootstrap 5",
+   "comp": "Usar utilidades de visibilidad",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué clases ocultan un elemento en pantallas menores que md y lo muestran como bloque desde md?",
+   "options": [
+    {
+     "t": "d-none d-md-block",
+     "ok": true,
+     "why": "Se oculta por defecto y se vuelve bloque desde 768px."
+    },
+    {
+     "t": "hidden-xs visible-md",
+     "ok": false,
+     "why": "Son clases de Bootstrap 3."
+    },
+    {
+     "t": "d-sm-none d-lg-block",
+     "ok": false,
+     "why": "Deja visible el rango menor que sm."
+    },
+    {
+     "t": "d-block d-md-none",
+     "ok": false,
+     "why": "Hace lo contrario: visible en pequeño y oculto desde md."
+    }
+   ],
+   "concept": "Las utilidades display siguen el patrón d-{breakpoint}-{valor}.",
+   "pitfall": "Buscar clases hidden-* de versiones antiguas.",
+   "sec": 50,
+   "refs": [
+    "bs-display"
+   ],
+   "tags": [
+    "bootstrap 5"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-023",
+   "sub": "Bootstrap 5",
+   "comp": "Reconocer la API de datos de la versión 5",
+   "level": 1,
+   "type": "single",
+   "stem": "Un botón copiado de un proyecto con Bootstrap 4 usa data-toggle=\"modal\" y data-target=\"#aviso\", y en Bootstrap 5 no abre el modal. ¿Qué se debe cambiar?",
+   "options": [
+    {
+     "t": "Reemplazar el id del modal por una clase",
+     "ok": false,
+     "why": "El destino por id es válido; el problema son los nombres de los atributos."
+    },
+    {
+     "t": "Cargar jQuery antes de Bootstrap",
+     "ok": false,
+     "why": "Bootstrap 5 no depende de jQuery y esto no corrige los atributos."
+    },
+    {
+     "t": "Usar data-bs-toggle y data-bs-target",
+     "ok": true,
+     "why": "Bootstrap 5 añade el prefijo bs a sus atributos de datos."
+    },
+    {
+     "t": "Usar aria-toggle y aria-target",
+     "ok": false,
+     "why": "Esos atributos no existen en ARIA."
+    }
+   ],
+   "concept": "La API declarativa de Bootstrap 5 usa data-bs-*.",
+   "pitfall": "Mezclar ejemplos de versiones distintas.",
+   "sec": 40,
+   "refs": [
+    "bs-modal"
+   ],
+   "tags": [
+    "bootstrap 5"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-024",
+   "sub": "Bootstrap 5",
+   "comp": "Personalizar con Sass",
+   "level": 3,
+   "type": "single",
+   "stem": "Se quiere cambiar el color primario de Bootstrap 5 compilando desde sus fuentes SCSS, de modo que botones y utilidades lo hereden. ¿Qué enfoque es correcto?",
+   "options": [
+    {
+     "t": "Definir $primary antes de importar las variables de Bootstrap",
+     "ok": true,
+     "why": "Sus variables usan !default, así que respetan un valor definido previamente."
+    },
+    {
+     "t": "Sobrescribir solo .btn-primary con !important",
+     "ok": false,
+     "why": "Afecta un componente y no se propaga al resto."
+    },
+    {
+     "t": "Definir $primary después de importar todo Bootstrap",
+     "ok": false,
+     "why": "El CSS ya se habrá generado con el valor anterior."
+    },
+    {
+     "t": "Editar _variables.scss dentro de node_modules",
+     "ok": false,
+     "why": "Los cambios se pierden al reinstalar o actualizar."
+    }
+   ],
+   "concept": "!default permite configurar un valor antes de que la librería lo asigne.",
+   "pitfall": "Modificar el código de la dependencia.",
+   "sec": 70,
+   "refs": [
+    "bs-sass"
+   ],
+   "tags": [
+    "bootstrap 5"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-025",
+   "sub": "Formularios",
+   "comp": "Ordenar el flujo de un envío accesible con validación propia",
+   "level": 3,
+   "type": "order",
+   "stem": "Ordene los pasos al enviar un formulario con validación propia en JavaScript que muestra errores accesibles.",
+   "items": [
+    "Interceptar el evento submit del formulario",
+    "Evaluar la validez de cada campo",
+    "Marcar los inválidos con aria-invalid y enlazar su mensaje de error",
+    "Mover el foco al primer campo inválido"
+   ],
+   "why": "Primero se captura el envío, luego se valida, después se expone el error y finalmente se guía al usuario hacia el primer problema, ya enlazado con su mensaje.",
+   "concept": "Los errores deben ser perceptibles y estar asociados programáticamente al campo.",
+   "pitfall": "Indicar el error solo con color.",
+   "sec": 70,
+   "refs": [
+    "validacion",
+    "aria"
+   ],
+   "tags": [
+    "formularios"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-026",
+   "sub": "HTML5",
+   "comp": "Estructurar encabezados",
+   "level": 1,
+   "type": "single",
+   "stem": "Una página de noticia tiene título principal, dos apartados y un subapartado dentro del primero. ¿Qué jerarquía es correcta?",
+   "options": [
+    {
+     "t": "h1, h2, h2, h2",
+     "ok": false,
+     "why": "Presenta el subapartado como si fuera un apartado más."
+    },
+    {
+     "t": "h1, h1, h2, h1",
+     "ok": false,
+     "why": "Convierte los apartados en títulos principales."
+    },
+    {
+     "t": "h1, h2, h3, h2",
+     "ok": true,
+     "why": "Los niveles reflejan la estructura: el subapartado cuelga del primer apartado."
+    },
+    {
+     "t": "h1, h3, h4, h3",
+     "ok": false,
+     "why": "Salta del nivel 1 al 3 y deja un hueco en el esquema."
+    }
+   ],
+   "concept": "Los encabezados forman el esquema de navegación del documento.",
+   "pitfall": "Elegir el nivel por el tamaño de letra.",
+   "sec": 40,
+   "refs": [
+    "heading"
+   ],
+   "tags": [
+    "html5"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-027",
+   "sub": "Formularios",
+   "comp": "Controlar el tipo de un botón",
+   "level": 2,
+   "type": "single",
+   "stem": "Dentro de un <form> hay un <button>Mostrar clave</button> sin atributo type. ¿Qué ocurre al pulsarlo?",
+   "options": [
+    {
+     "t": "Envía el formulario",
+     "ok": true,
+     "why": "El tipo por defecto de un button dentro de un formulario es submit."
+    },
+    {
+     "t": "Restablece los campos",
+     "ok": false,
+     "why": "Eso requiere type=\"reset\"."
+    },
+    {
+     "t": "No hace nada sin JavaScript",
+     "ok": false,
+     "why": "Eso ocurriría con type=\"button\"."
+    },
+    {
+     "t": "Genera un error de validación del HTML",
+     "ok": false,
+     "why": "El atributo type es opcional."
+    }
+   ],
+   "concept": "Los botones auxiliares dentro de formularios deben declarar type=\"button\".",
+   "pitfall": "Envíos inesperados al usar botones de interfaz.",
+   "sec": 50,
+   "refs": [
+    "button"
+   ],
+   "tags": [
+    "formularios"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-028",
+   "sub": "Formularios",
+   "comp": "Agrupar controles relacionados",
+   "level": 2,
+   "type": "single",
+   "stem": "Tres botones de opción responden a la pregunta \"Jornada preferida\". ¿Cómo se asocia la pregunta con el grupo?",
+   "options": [
+    {
+     "t": "Con fieldset y legend",
+     "ok": true,
+     "why": "legend entrega el nombre del grupo a las tecnologías de asistencia."
+    },
+    {
+     "t": "Con un label que envuelva las tres opciones",
+     "ok": false,
+     "why": "Un label etiqueta un solo control."
+    },
+    {
+     "t": "Con un párrafo visible antes de las opciones",
+     "ok": false,
+     "why": "Es visible, pero no queda asociado a los controles."
+    },
+    {
+     "t": "Con el mismo id en las tres opciones",
+     "ok": false,
+     "why": "Los id deben ser únicos."
+    }
+   ],
+   "concept": "fieldset agrupa controles y legend los nombra; el atributo name compartido hace excluyentes los radios.",
+   "pitfall": "Confiar solo en la cercanía visual.",
+   "sec": 50,
+   "refs": [
+    "fieldset"
+   ],
+   "tags": [
+    "formularios"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-029",
+   "sub": "Formularios",
+   "comp": "Facilitar el autocompletado",
+   "level": 2,
+   "type": "match",
+   "stem": "Relacione cada campo con el valor de autocomplete adecuado.",
+   "pairs": [
+    [
+     "Correo del usuario",
+     "email"
+    ],
+    [
+     "Contraseña al iniciar sesión",
+     "current-password"
+    ],
+    [
+     "Contraseña al registrarse",
+     "new-password"
+    ],
+    [
+     "Código recibido por SMS",
+     "one-time-code"
+    ]
+   ],
+   "why": "Los valores estándar permiten que navegadores y gestores de contraseñas rellenen o generen datos correctamente.",
+   "concept": "autocomplete describe el propósito del campo.",
+   "pitfall": "Desactivar el autocompletado sin motivo.",
+   "sec": 50,
+   "refs": [
+    "autocomplete"
+   ],
+   "tags": [
+    "formularios"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-030",
+   "sub": "HTML5",
+   "comp": "Servir imágenes según el contexto",
+   "level": 3,
+   "type": "single",
+   "stem": "En móvil se necesita un recorte vertical distinto de la foto panorámica de escritorio. ¿Qué solución corresponde?",
+   "options": [
+    {
+     "t": "picture con source y media, más un img",
+     "ok": true,
+     "why": "Permite indicar un archivo distinto según la condición (dirección de arte)."
+    },
+    {
+     "t": "img con width=\"100%\" y height fijo",
+     "ok": false,
+     "why": "Deforma o reduce la misma imagen."
+    },
+    {
+     "t": "img con loading=\"lazy\" en la foto panorámica",
+     "ok": false,
+     "why": "Difiere la carga, pero no cambia la imagen."
+    },
+    {
+     "t": "Dos img superpuestos y uno oculto con opacity: 0",
+     "ok": false,
+     "why": "Ambas se descargan y ocupan espacio."
+    }
+   ],
+   "concept": "picture resuelve dirección de arte; srcset con sizes resuelve densidad o tamaño de la misma imagen.",
+   "pitfall": "Omitir el img interior, que es obligatorio.",
+   "sec": 70,
+   "refs": [
+    "picture"
+   ],
+   "tags": [
+    "html5"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-031",
+   "sub": "Accesibilidad",
+   "comp": "Marcar tablas de datos",
+   "level": 2,
+   "type": "single",
+   "stem": "En una tabla de sueldos por cargo y año, ¿cómo se indica que la primera celda de cada fila es su encabezado?",
+   "options": [
+    {
+     "t": "<td class=\"header\">",
+     "ok": false,
+     "why": "Una clase solo sirve para estilos."
+    },
+    {
+     "t": "<td><strong>",
+     "ok": false,
+     "why": "El texto en negrita no crea una relación de encabezado."
+    },
+    {
+     "t": "<th scope=\"col\">",
+     "ok": false,
+     "why": "Declara que el encabezado aplica a la columna."
+    },
+    {
+     "t": "<th scope=\"row\">",
+     "ok": true,
+     "why": "th identifica un encabezado y scope declara que aplica a la fila."
+    }
+   ],
+   "concept": "Los encabezados asociados permiten recorrer tablas con lector de pantalla.",
+   "pitfall": "Usar tablas para maquetar.",
+   "sec": 50,
+   "refs": [
+    "table"
+   ],
+   "tags": [
+    "accesibilidad"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-032",
+   "sub": "Accesibilidad",
+   "comp": "Anunciar cambios dinámicos",
+   "level": 3,
+   "type": "single",
+   "stem": "Tras filtrar con JavaScript aparece \"12 resultados\", pero el lector de pantalla no lo anuncia y el foco no debe moverse. ¿Qué se usa?",
+   "options": [
+    {
+     "t": "El atributo title en el contenedor de resultados",
+     "ok": false,
+     "why": "Cambiar title no genera un anuncio."
+    },
+    {
+     "t": "Un alert() del navegador con el total, después de cada filtrado",
+     "ok": false,
+     "why": "Interrumpe y obliga a cerrar un diálogo."
+    },
+    {
+     "t": "Un contenedor con role=\"status\" ya presente en la página",
+     "ok": true,
+     "why": "Es una región viva cortés: sus cambios se anuncian sin mover el foco."
+    },
+    {
+     "t": "aria-hidden=\"false\" en el texto de resultados",
+     "ok": false,
+     "why": "No convierte el contenido en una región viva."
+    }
+   ],
+   "concept": "Las regiones vivas anuncian actualizaciones; conviene que existan antes de cambiar su texto.",
+   "pitfall": "Insertar el contenedor junto con el mensaje.",
+   "sec": 70,
+   "refs": [
+    "live"
+   ],
+   "tags": [
+    "accesibilidad"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-033",
+   "sub": "Accesibilidad",
+   "comp": "Conservar el foco visible",
+   "level": 2,
+   "type": "single",
+   "stem": "El diseño pide quitar el borde azul de foco al hacer clic. ¿Qué enfoque mantiene la accesibilidad por teclado?",
+   "options": [
+    {
+     "t": "Poner tabindex=\"-1\" en los botones",
+     "ok": false,
+     "why": "Los saca del recorrido por teclado."
+    },
+    {
+     "t": "Definir un estilo propio con :focus-visible",
+     "ok": true,
+     "why": "El navegador lo aplica cuando conviene mostrar el foco, como al navegar con teclado."
+    },
+    {
+     "t": "Usar solo un cambio de cursor",
+     "ok": false,
+     "why": "El cursor no informa dónde está el foco del teclado."
+    },
+    {
+     "t": "Aplicar *:focus { outline: none; }",
+     "ok": false,
+     "why": "Elimina el indicador para quien usa teclado."
+    }
+   ],
+   "concept": "El foco visible es necesario para operar sin mouse.",
+   "pitfall": "Quitar outline sin reemplazo.",
+   "sec": 50,
+   "refs": [
+    "focus"
+   ],
+   "tags": [
+    "accesibilidad"
+   ],
+   "evidence": "complementario",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-034",
+   "sub": "CSS3",
+   "comp": "Posicionar respecto de un contenedor",
+   "level": 1,
+   "type": "single",
+   "stem": "Una etiqueta \"Nuevo\" con position:absolute debe ubicarse en la esquina de su tarjeta, no de la página. ¿Qué necesita la tarjeta?",
+   "options": [
+    {
+     "t": "display: inline",
+     "ok": false,
+     "why": "Cambia el flujo, no establece la referencia buscada."
+    },
+    {
+     "t": "float: left",
+     "ok": false,
+     "why": "Flotar no posiciona al ancestro."
+    },
+    {
+     "t": "position: relative",
+     "ok": true,
+     "why": "Un ancestro posicionado actúa como referencia del elemento absoluto."
+    },
+    {
+     "t": "position: static",
+     "ok": false,
+     "why": "Es el valor inicial y no crea referencia."
+    }
+   ],
+   "concept": "absolute se ubica respecto del bloque contenedor, normalmente el ancestro posicionado más cercano.",
+   "pitfall": "Compensar con márgenes grandes.",
+   "sec": 40,
+   "refs": [
+    "position"
+   ],
+   "tags": [
+    "css3"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-035",
+   "sub": "CSS3",
+   "comp": "Diagnosticar un sticky que no funciona",
+   "level": 3,
+   "type": "single",
+   "stem": "Un encabezado tiene position: sticky pero se desplaza como cualquier elemento, dentro de un contenedor sin overflow especial y más alto que él. ¿Qué falta?",
+   "options": [
+    {
+     "t": "Un z-index mayor que 100",
+     "ok": false,
+     "why": "Afecta el apilamiento, no la fijación."
+    },
+    {
+     "t": "display: absolute en el contenedor",
+     "ok": false,
+     "why": "absolute no es un valor de display."
+    },
+    {
+     "t": "Un umbral como top: 0",
+     "ok": true,
+     "why": "Sin un desplazamiento (top, bottom, etc.) no hay punto donde fijarse."
+    },
+    {
+     "t": "Un ancho de 100vw en el encabezado",
+     "ok": false,
+     "why": "El ancho no influye en el comportamiento sticky."
+    }
+   ],
+   "concept": "sticky alterna entre relativo y fijo según un umbral dentro de su contenedor.",
+   "pitfall": "Olvidar que un overflow en un ancestro también puede alterar el resultado.",
+   "sec": 70,
+   "refs": [
+    "position"
+   ],
+   "tags": [
+    "css3"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-036",
+   "sub": "CSS3",
+   "comp": "Calcular el colapso de márgenes",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Dos párrafos consecutivos, bloques en flujo normal (no flex ni grid), tienen margin-bottom:30px el primero y margin-top:20px el segundo. ¿Cuántos px los separan?",
+   "answer": 30,
+   "tol": 0,
+   "why": "Los márgenes verticales adyacentes colapsan y se usa el mayor: max(30, 20) = 30px, no la suma.",
+   "concept": "El colapso de márgenes ocurre entre bloques en flujo normal.",
+   "pitfall": "Sumar y responder 50px.",
+   "sec": 70,
+   "refs": [
+    "margin"
+   ],
+   "tags": [
+    "css3"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "frontend-037",
+   "sub": "CSS3",
+   "comp": "Convertir unidades relativas",
+   "level": 2,
+   "type": "numeric",
+   "stem": "El elemento raíz tiene font-size:16px y un contenedor font-size:20px. Dentro, un párrafo tiene font-size:1.5rem. ¿Cuántos px mide su letra?",
+   "answer": 24,
+   "tol": 0,
+   "why": "rem se calcula sobre la raíz: 1,5 x 16 = 24px. Los 20px del contenedor no intervienen.",
+   "concept": "rem es relativo a la raíz y em al tamaño de fuente del contexto.",
+   "pitfall": "Calcular 1,5 x 20 = 30px.",
+   "sec": 50,
+   "refs": [
+    "units"
+   ],
+   "tags": [
+    "css3"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "frontend-038",
+   "sub": "Responsive",
+   "comp": "Evaluar clamp()",
+   "level": 3,
+   "type": "numeric",
+   "stem": "La raíz mide 16px. Un título usa font-size: clamp(1.5rem, 5vw, 3rem). En un viewport de 1200px de ancho, ¿cuántos px mide?",
+   "answer": 48,
+   "tol": 0,
+   "why": "Mínimo 24px, preferido 5% de 1200 = 60px, máximo 48px. Como 60 supera el máximo, resulta 48px.",
+   "concept": "clamp(min, preferido, max) acota un valor fluido.",
+   "pitfall": "Tomar el valor preferido sin aplicar el límite.",
+   "sec": 70,
+   "refs": [
+    "clamp"
+   ],
+   "tags": [
+    "responsive"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "frontend-039",
+   "sub": "CSS3",
+   "comp": "Usar propiedades personalizadas",
+   "level": 2,
+   "type": "single",
+   "stem": "Se quiere cambiar los colores del sitio en tiempo de ejecución al activar la clase .oscuro en body, sin recompilar. ¿Qué conviene?",
+   "options": [
+    {
+     "t": "Variables Sass como $fondo, redefinidas en .oscuro",
+     "ok": false,
+     "why": "Sass las resuelve al compilar; el navegador no las ve."
+    },
+    {
+     "t": "Un mixin Sass por color, incluido desde JavaScript",
+     "ok": false,
+     "why": "Los mixins solo existen en compilación."
+    },
+    {
+     "t": "Propiedades CSS como --fondo, redefinidas en .oscuro",
+     "ok": true,
+     "why": "Se resuelven en el navegador y se heredan, así que cambian al vuelo."
+    },
+    {
+     "t": "Un atributo style repetido en cada elemento",
+     "ok": false,
+     "why": "Es difícil de mantener y no centraliza el tema."
+    }
+   ],
+   "concept": "Las variables CSS viven en el navegador; las de Sass, en la compilación.",
+   "pitfall": "Tratarlas como equivalentes.",
+   "sec": 50,
+   "refs": [
+    "vars"
+   ],
+   "tags": [
+    "css3"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-040",
+   "sub": "CSS3",
+   "comp": "Entender el contexto de apilamiento",
+   "level": 4,
+   "type": "single",
+   "stem": "Un menú con z-index:9999 queda bajo un banner con z-index:10. El menú está dentro de un header posicionado con z-index:1, hermano del banner. ¿Por qué?",
+   "options": [
+    {
+     "t": "El banner aparece antes en el documento",
+     "ok": false,
+     "why": "El orden solo desempata entre niveles iguales."
+    },
+    {
+     "t": "z-index admite como máximo el valor 999",
+     "ok": false,
+     "why": "No existe ese límite."
+    },
+    {
+     "t": "El header crea un contexto y se compara con nivel 1",
+     "ok": true,
+     "why": "El z-index del menú solo compite dentro del contexto de su header."
+    },
+    {
+     "t": "El menú necesita además un !important",
+     "ok": false,
+     "why": "!important afecta la cascada, no el apilamiento entre contextos."
+    }
+   ],
+   "concept": "Un contexto de apilamiento aísla el z-index de sus descendientes.",
+   "pitfall": "Seguir subiendo el número.",
+   "sec": 90,
+   "refs": [
+    "zindex"
+   ],
+   "tags": [
+    "css3"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-041",
+   "sub": "CSS3",
+   "comp": "Comparar formas de ocultar",
+   "level": 2,
+   "type": "tf",
+   "stem": "Un elemento con visibility:hidden deja de ocupar espacio en el diseño, igual que con display:none.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "Incorrecto: visibility:hidden oculta el elemento pero reserva su espacio."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: display:none quita la caja; visibility:hidden la mantiene sin mostrarla."
+    }
+   ],
+   "concept": "display controla la generación de cajas; visibility, su visibilidad.",
+   "pitfall": "Usarlos como sinónimos.",
+   "sec": 50,
+   "refs": [
+    "display"
+   ],
+   "tags": [
+    "css3"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-042",
+   "sub": "Responsive",
+   "comp": "Adaptar un componente a su contenedor",
+   "level": 4,
+   "type": "single",
+   "stem": "Una tarjeta se usa en la columna principal y en una barra lateral, y su disposición debe depender del espacio disponible en cada lugar. ¿Qué técnica es la adecuada?",
+   "options": [
+    {
+     "t": "La unidad vw en todos los tamaños internos de la tarjeta, sin consultas",
+     "ok": false,
+     "why": "vw sigue midiendo la ventana."
+    },
+    {
+     "t": "Container queries con container-type en el envoltorio",
+     "ok": true,
+     "why": "La condición se evalúa contra el contenedor, no contra la ventana."
+    },
+    {
+     "t": "Media queries según el ancho del viewport",
+     "ok": false,
+     "why": "Ambas ubicaciones comparten el mismo viewport."
+    },
+    {
+     "t": "Anchos fijos en px para cada ubicación",
+     "ok": false,
+     "why": "No se adapta a otros tamaños."
+    }
+   ],
+   "concept": "@container permite componentes responsivos según su entorno.",
+   "pitfall": "Olvidar declarar container-type.",
+   "sec": 90,
+   "refs": [
+    "container"
+   ],
+   "tags": [
+    "responsive"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-043",
+   "sub": "SASS/SCSS",
+   "comp": "Generar clases desde un mapa",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué CSS genera este SCSS?",
+   "code": {
+    "lang": "scss",
+    "text": "$estados: (ok: green, error: red);\n@each $k, $v in $estados {\n  .t-#{$k} { color: $v; }\n}"
+   },
+   "options": [
+    {
+     "t": ".t-green { color: ok; } .t-red { color: error; }",
+     "ok": false,
+     "why": "Confunde claves con valores."
+    },
+    {
+     "t": ".t-ok, .t-error { color: red; }",
+     "ok": false,
+     "why": "Cada vuelta genera una regla con su propio valor."
+    },
+    {
+     "t": ".t-#{$k} { color: green; } .t-#{$k} { color: red; }",
+     "ok": false,
+     "why": "La interpolación se resuelve al compilar."
+    },
+    {
+     "t": ".t-ok { color: green; } .t-error { color: red; }",
+     "ok": true,
+     "why": "@each recorre el mapa y la interpolación inserta cada clave en el selector."
+    }
+   ],
+   "concept": "@each itera listas y mapas.",
+   "pitfall": "Omitir #{} al usar variables en selectores.",
+   "sec": 70,
+   "refs": [
+    "sass-each"
+   ],
+   "tags": [
+    "sass/scss"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-044",
+   "sub": "Bootstrap 5",
+   "comp": "Controlar la separación de la rejilla",
+   "level": 2,
+   "type": "single",
+   "stem": "En una fila de Bootstrap 5 se quiere eliminar el espacio entre columnas. ¿Qué clase va en .row?",
+   "options": [
+    {
+     "t": "p-0",
+     "ok": false,
+     "why": "Quita el padding de la fila, no el de sus columnas."
+    },
+    {
+     "t": "no-gutters",
+     "ok": false,
+     "why": "Era la clase de Bootstrap 4."
+    },
+    {
+     "t": "g-0",
+     "ok": true,
+     "why": "Fija en cero los gutters horizontal y vertical."
+    },
+    {
+     "t": "gap-none",
+     "ok": false,
+     "why": "No es una clase de Bootstrap."
+    }
+   ],
+   "concept": "Los gutters se controlan con g-*, gx-* y gy-*.",
+   "pitfall": "Usar clases de la versión 4.",
+   "sec": 50,
+   "refs": [
+    "bs-gutters"
+   ],
+   "tags": [
+    "bootstrap 5"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  },
+  {
+   "id": "frontend-045",
+   "sub": "Bootstrap 5",
+   "comp": "Elegir el contenedor",
+   "level": 2,
+   "type": "single",
+   "stem": "Se necesita un contenedor que ocupe todo el ancho bajo 992px y desde allí tenga un ancho máximo. ¿Cuál es?",
+   "options": [
+    {
+     "t": "container-md-fluid",
+     "ok": false,
+     "why": "No es una clase existente."
+    },
+    {
+     "t": "container",
+     "ok": false,
+     "why": "Empieza a limitar el ancho desde sm."
+    },
+    {
+     "t": "container-fluid",
+     "ok": false,
+     "why": "Ocupa el 100% en todos los anchos."
+    },
+    {
+     "t": "container-lg",
+     "ok": true,
+     "why": "Es fluido por debajo del breakpoint lg y acotado desde él."
+    }
+   ],
+   "concept": "container-{breakpoint} es fluido hasta el punto indicado.",
+   "pitfall": "Creer que el infijo indica hasta dónde se limita.",
+   "sec": 50,
+   "refs": [
+    "bs-containers"
+   ],
+   "tags": [
+    "bootstrap 5"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado"
+  }
+ ],
+ "mixed": [
+  "frontend-001",
+  "frontend-002",
+  "frontend-003",
+  "frontend-004",
+  "frontend-005",
+  "frontend-006",
+  "frontend-007",
+  "frontend-008",
+  "frontend-009",
+  "frontend-010",
+  "frontend-011",
+  "frontend-012",
+  "frontend-013",
+  "frontend-014",
+  "frontend-015",
+  "frontend-016",
+  "frontend-017",
+  "frontend-018",
+  "frontend-019",
+  "frontend-020",
+  "frontend-021",
+  "frontend-022",
+  "frontend-023",
+  "frontend-024",
+  "frontend-025",
+  "frontend-026",
+  "frontend-027",
+  "frontend-028",
+  "frontend-029",
+  "frontend-030",
+  "frontend-031",
+  "frontend-032",
+  "frontend-033",
+  "frontend-034",
+  "frontend-035",
+  "frontend-036",
+  "frontend-037",
+  "frontend-038",
+  "frontend-039",
+  "frontend-040",
+  "frontend-041",
+  "frontend-042",
+  "frontend-043",
+  "frontend-044",
+  "frontend-045"
+ ]
+}

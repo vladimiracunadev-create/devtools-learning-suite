@@ -1,0 +1,2467 @@
+{
+ "schemaVersion": 1,
+ "area": "estadistica",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "openstax",
+   "title": "OpenStax: Introductory Statistics 2e",
+   "url": "https://openstax.org/details/books/introductory-statistics-2e"
+  },
+  {
+   "id": "nist",
+   "title": "NIST/SEMATECH e-Handbook of Statistical Methods",
+   "url": "https://www.itl.nist.gov/div898/handbook/"
+  },
+  {
+   "id": "py-stats",
+   "title": "Python: módulo statistics",
+   "url": "https://docs.python.org/3/library/statistics.html"
+  },
+  {
+   "id": "asa-p",
+   "title": "ASA Statement on p-Values",
+   "url": "https://doi.org/10.1080/00031305.2016.1154108"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Mediana",
+   "def": "Valor central de los datos ordenados."
+  },
+  {
+   "term": "Error estándar",
+   "def": "Variabilidad de un estimador entre muestras."
+  },
+  {
+   "term": "p-valor",
+   "def": "Probabilidad, bajo H0, de un resultado tan o más extremo que el observado."
+  },
+  {
+   "term": "Potencia",
+   "def": "Probabilidad de rechazar H0 cuando es falsa."
+  },
+  {
+   "term": "Confusión",
+   "def": "Distorsión causada por una variable asociada a la exposición y al resultado."
+  },
+  {
+   "term": "IQR",
+   "def": "Diferencia entre el tercer y el primer cuartil."
+  }
+ ],
+ "questions": [
+  {
+   "id": "estadistica-001",
+   "sub": "Descriptiva",
+   "comp": "Calcular la mediana",
+   "level": 1,
+   "type": "single",
+   "stem": "Datos: 4, 8, 6, 5, 3, 7, 9. ¿Cuál es la mediana?",
+   "options": [
+    {
+     "t": "5,5",
+     "ok": false,
+     "why": "Promedia dos valores, como si n fuera par."
+    },
+    {
+     "t": "7",
+     "ok": false,
+     "why": "Toma una posición posterior a la central."
+    },
+    {
+     "t": "6",
+     "ok": true,
+     "why": "Ordenados: 3, 4, 5, 6, 7, 8, 9. El valor central (cuarto) es 6."
+    },
+    {
+     "t": "5",
+     "ok": false,
+     "why": "Es el cuarto valor en el orden original, sin ordenar."
+    }
+   ],
+   "concept": "La mediana deja la mitad de los datos a cada lado.",
+   "pitfall": "Tomar el valor central sin ordenar los datos.",
+   "sec": 40,
+   "refs": [
+    "openstax",
+    "py-stats"
+   ],
+   "tags": [
+    "descriptiva"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-002",
+   "sub": "Descriptiva",
+   "comp": "Calcular la desviación estándar poblacional",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Una población completa tiene los valores 2, 4, 4, 4, 5, 5, 7, 9. ¿Cuál es su desviación estándar?",
+   "answer": 2,
+   "tol": 0.01,
+   "why": "Media = 5. Suma de cuadrados de las desviaciones: 9+1+1+1+0+0+4+16 = 32. Varianza = 32/8 = 4; desviación = 2.",
+   "concept": "La varianza poblacional divide por N; la muestral, por n-1.",
+   "pitfall": "Usar n-1 cuando los datos son toda la población.",
+   "sec": 60,
+   "refs": [
+    "openstax",
+    "py-stats"
+   ],
+   "tags": [
+    "descriptiva"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-003",
+   "sub": "Descriptiva",
+   "comp": "Calcular la varianza muestral",
+   "level": 1,
+   "type": "single",
+   "stem": "Muestra: 10, 12, 14. ¿Cuál es la varianza muestral?",
+   "options": [
+    {
+     "t": "2",
+     "ok": false,
+     "why": "Es la desviación estándar, no la varianza."
+    },
+    {
+     "t": "2,67",
+     "ok": false,
+     "why": "Divide por n en lugar de n-1."
+    },
+    {
+     "t": "4",
+     "ok": true,
+     "why": "Media 12; cuadrados 4+0+4 = 8; se divide por n-1 = 2 y resulta 4."
+    },
+    {
+     "t": "8",
+     "ok": false,
+     "why": "Es la suma de cuadrados sin dividir."
+    }
+   ],
+   "concept": "El divisor n-1 corrige el sesgo al estimar la varianza poblacional.",
+   "pitfall": "Dividir por n y obtener 2,67.",
+   "sec": 40,
+   "refs": [
+    "openstax",
+    "py-stats"
+   ],
+   "tags": [
+    "descriptiva"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-004",
+   "sub": "Descriptiva",
+   "comp": "Elegir una medida de centro robusta",
+   "level": 1,
+   "type": "single",
+   "stem": "Los sueldos de un área son muy asimétricos por unos pocos cargos con ingresos muy altos. ¿Qué medida resume mejor el sueldo típico?",
+   "options": [
+    {
+     "t": "La mediana",
+     "ok": true,
+     "why": "No se desplaza por la magnitud de los valores extremos."
+    },
+    {
+     "t": "La desviación estándar",
+     "ok": false,
+     "why": "Mide dispersión y además es sensible a los extremos."
+    },
+    {
+     "t": "La media aritmética",
+     "ok": false,
+     "why": "Los sueldos muy altos la arrastran hacia arriba."
+    },
+    {
+     "t": "El rango",
+     "ok": false,
+     "why": "Mide dispersión, no centro."
+    }
+   ],
+   "concept": "Una medida robusta cambia poco ante valores extremos.",
+   "pitfall": "Reportar solo el promedio en distribuciones asimétricas.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "descriptiva"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-005",
+   "sub": "Descriptiva",
+   "comp": "Inferir asimetría desde media y mediana",
+   "level": 2,
+   "type": "single",
+   "stem": "En los tiempos de atención de un servicio, la media es 18 minutos y la mediana 9 minutos, con un solo grupo de valores concentrados. ¿Qué sugiere esto?",
+   "options": [
+    {
+     "t": "Una cola larga hacia valores altos",
+     "ok": true,
+     "why": "Unos pocos tiempos muy grandes elevan la media por sobre la mediana."
+    },
+    {
+     "t": "Una cola larga hacia valores bajos",
+     "ok": false,
+     "why": "En ese caso la media suele quedar bajo la mediana."
+    },
+    {
+     "t": "Que la mitad de las atenciones supera 18 minutos",
+     "ok": false,
+     "why": "La mitad supera la mediana, 9 minutos, no la media."
+    },
+    {
+     "t": "Una distribución aproximadamente simétrica",
+     "ok": false,
+     "why": "Con simetría, media y mediana serían similares."
+    }
+   ],
+   "concept": "La asimetría positiva suele ubicar la media a la derecha de la mediana.",
+   "pitfall": "Leer la media como el punto que divide los casos en mitades.",
+   "sec": 60,
+   "refs": [
+    "openstax",
+    "nist"
+   ],
+   "tags": [
+    "descriptiva"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-006",
+   "sub": "Descriptiva",
+   "comp": "Comparar dispersión relativa",
+   "level": 2,
+   "type": "single",
+   "stem": "Una variable tiene media 50 y desviación estándar 10. ¿Cuál es su coeficiente de variación, en porcentaje?",
+   "options": [
+    {
+     "t": "5%",
+     "ok": false,
+     "why": "Divide la media por la desviación."
+    },
+    {
+     "t": "20%",
+     "ok": true,
+     "why": "CV = desviación / media x 100 = 10 / 50 x 100 = 20%."
+    },
+    {
+     "t": "500%",
+     "ok": false,
+     "why": "Invierte el cociente y lo expresa en porcentaje."
+    },
+    {
+     "t": "2%",
+     "ok": false,
+     "why": "Usa una escala porcentual incorrecta."
+    }
+   ],
+   "concept": "El coeficiente de variación expresa la dispersión relativa a la media.",
+   "pitfall": "Comparar desviaciones de variables con escalas muy distintas.",
+   "sec": 60,
+   "refs": [
+    "nist"
+   ],
+   "tags": [
+    "descriptiva"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-007",
+   "sub": "Descriptiva",
+   "comp": "Calcular un promedio ponderado",
+   "level": 1,
+   "type": "numeric",
+   "stem": "Un curso de 30 alumnos promedia 6,0 y otro de 70 alumnos promedia 5,0. ¿Cuál es el promedio de los 100 alumnos?",
+   "answer": 5.3,
+   "tol": 0.001,
+   "why": "(30 x 6,0 + 70 x 5,0) / 100 = (180 + 350) / 100 = 5,3.",
+   "concept": "El promedio global pondera cada grupo por su tamaño.",
+   "pitfall": "Promediar los promedios y responder 5,5.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "descriptiva"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-008",
+   "sub": "Outliers",
+   "comp": "Aplicar la regla del rango intercuartílico",
+   "level": 2,
+   "type": "numeric",
+   "stem": "Con Q1 = 20 y Q3 = 36, ¿cuál es el límite superior sobre el cual la regla de 1,5 x IQR marca un valor como atípico?",
+   "answer": 60,
+   "tol": 0,
+   "why": "IQR = 36 - 20 = 16. Límite = Q3 + 1,5 x 16 = 60.",
+   "concept": "La regla de Tukey usa cercos a 1,5 veces el IQR desde los cuartiles.",
+   "pitfall": "Sumar 1,5 x IQR a la mediana.",
+   "sec": 60,
+   "refs": [
+    "nist"
+   ],
+   "tags": [
+    "outliers"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-009",
+   "sub": "Outliers",
+   "comp": "Tratar un valor atípico con criterio",
+   "level": 2,
+   "type": "single",
+   "stem": "En una base de ventas aparece un monto cien veces mayor que el resto. ¿Cuál es el primer paso adecuado?",
+   "options": [
+    {
+     "t": "Verificar en la fuente si es un error o una venta real",
+     "ok": true,
+     "why": "El tratamiento depende de su origen; un atípico puede ser información válida."
+    },
+    {
+     "t": "Eliminarlo de inmediato para no distorsionar el promedio",
+     "ok": false,
+     "why": "Borrar sin investigar puede ocultar un hecho real y sesgar el resultado."
+    },
+    {
+     "t": "Dejarlo y no mencionarlo en el informe entregado al área",
+     "ok": false,
+     "why": "Su efecto sobre las conclusiones debe quedar documentado."
+    },
+    {
+     "t": "Reemplazarlo por la media de las demás ventas registradas",
+     "ok": false,
+     "why": "Imputar sin saber si es un error inventa un dato."
+    }
+   ],
+   "concept": "Un atípico es una observación alejada del patrón; no implica por sí mismo un error.",
+   "pitfall": "Borrar datos solo porque incomodan.",
+   "sec": 60,
+   "refs": [
+    "nist"
+   ],
+   "tags": [
+    "outliers"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-010",
+   "sub": "Outliers",
+   "comp": "Calcular una puntuación z",
+   "level": 1,
+   "type": "numeric",
+   "stem": "Un puntaje es 85 en una distribución con media 70 y desviación estándar 6. ¿Cuál es su puntuación z?",
+   "answer": 2.5,
+   "tol": 0.001,
+   "why": "z = (x - media) / desviación = (85 - 70) / 6 = 2,5.",
+   "concept": "La puntuación z mide la distancia a la media en desviaciones estándar.",
+   "pitfall": "Dividir por la varianza.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "outliers"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-011",
+   "sub": "Outliers",
+   "comp": "Reconocer medidas sensibles a extremos",
+   "level": 2,
+   "type": "multi",
+   "stem": "El valor máximo de la serie 10, 11, 12, 13, 14 se cambia por 140. ¿Qué medidas cambian?",
+   "options": [
+    {
+     "t": "La desviación estándar",
+     "ok": true,
+     "why": "La nueva distancia al centro es mucho mayor."
+    },
+    {
+     "t": "La media",
+     "ok": true,
+     "why": "Sube de 12 a 37,2."
+    },
+    {
+     "t": "La mediana",
+     "ok": false,
+     "why": "El valor central sigue siendo 12."
+    },
+    {
+     "t": "El rango",
+     "ok": true,
+     "why": "Pasa de 4 a 130."
+    }
+   ],
+   "concept": "La mediana es robusta; media, desviación y rango son sensibles.",
+   "pitfall": "Creer que todas las medidas resumen reaccionan igual.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "outliers"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-012",
+   "sub": "Correlación",
+   "comp": "Separar correlación de causalidad",
+   "level": 1,
+   "type": "single",
+   "stem": "Los incendios a los que acuden más bomberos registran más daños. ¿Cuál es la interpretación más razonable?",
+   "options": [
+    {
+     "t": "Reducir la dotación disminuiría los daños observados",
+     "ok": false,
+     "why": "Actuar así supone una causalidad no demostrada."
+    },
+    {
+     "t": "La magnitud del incendio puede explicar ambas cosas",
+     "ok": true,
+     "why": "Es una variable de confusión: incendios grandes requieren más bomberos y causan más daño."
+    },
+    {
+     "t": "Los bomberos adicionales provocan los daños extra",
+     "ok": false,
+     "why": "La asociación no establece ese efecto causal."
+    },
+    {
+     "t": "La asociación debe ser producto exclusivo del azar",
+     "ok": false,
+     "why": "Existe una explicación sistemática plausible."
+    }
+   ],
+   "concept": "Una variable de confusión influye en las dos variables observadas.",
+   "pitfall": "Convertir una asociación en recomendación causal.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "correlación"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-013",
+   "sub": "Correlación",
+   "comp": "Interpretar un coeficiente de Pearson nulo",
+   "level": 3,
+   "type": "tf",
+   "stem": "Si el coeficiente de correlación de Pearson entre X e Y es 0, entonces no existe ninguna relación entre ellas.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "No es así: con X = -2..2 e Y = X al cuadrado, r es 0 y la relación es exacta."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: r solo mide asociación lineal."
+    }
+   ],
+   "concept": "Pearson mide la intensidad y el sentido de una relación lineal.",
+   "pitfall": "No graficar los datos antes de resumirlos.",
+   "sec": 90,
+   "refs": [
+    "nist",
+    "py-stats"
+   ],
+   "tags": [
+    "correlación"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-014",
+   "sub": "Regresión",
+   "comp": "Interpretar R cuadrado en regresión simple",
+   "level": 2,
+   "type": "single",
+   "stem": "En una regresión lineal simple la correlación entre X e Y es -0,8. ¿Qué proporción de la variabilidad de Y explica el modelo? Responde como decimal.",
+   "options": [
+    {
+     "t": "0,8",
+     "ok": false,
+     "why": "Es el valor absoluto de r sin elevar al cuadrado."
+    },
+    {
+     "t": "0,36",
+     "ok": false,
+     "why": "Es la proporción no explicada, 1 - R2."
+    },
+    {
+     "t": "-0,64",
+     "ok": false,
+     "why": "R2 no puede ser negativo en este modelo."
+    },
+    {
+     "t": "0,64",
+     "ok": true,
+     "why": "Con un solo predictor e intercepto, R2 = r2 = (-0,8)^2 = 0,64."
+    }
+   ],
+   "concept": "R2 es la fracción de la varianza de Y explicada por el modelo.",
+   "pitfall": "Responder -0,64 o 0,8.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "regresión"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-015",
+   "sub": "Regresión",
+   "comp": "Predecir con una recta estimada",
+   "level": 1,
+   "type": "numeric",
+   "stem": "El modelo estimado es ventas = 120 + 8 x publicidad (en millones). ¿Qué ventas predice para publicidad = 15?",
+   "answer": 240,
+   "tol": 0,
+   "why": "120 + 8 x 15 = 240.",
+   "concept": "La predicción reemplaza el valor del predictor en la ecuación.",
+   "pitfall": "Omitir el intercepto.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "regresión"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-016",
+   "sub": "Regresión",
+   "comp": "Interpretar un coeficiente de regresión múltiple",
+   "level": 3,
+   "type": "single",
+   "stem": "En el modelo sueldo = a + 50.000 x años_experiencia + b x nivel_estudios, ¿cómo se interpreta 50.000?",
+   "options": [
+    {
+     "t": "Porcentaje del sueldo que explica la experiencia laboral",
+     "ok": false,
+     "why": "El coeficiente está en pesos, no es una proporción explicada."
+    },
+    {
+     "t": "Diferencia media estimada por año extra, a igual nivel de estudios",
+     "ok": true,
+     "why": "El coeficiente es condicional a las demás variables del modelo."
+    },
+    {
+     "t": "Aumento garantizado para cada persona al cumplir un año más",
+     "ok": false,
+     "why": "Es un promedio estimado, no un efecto individual asegurado."
+    },
+    {
+     "t": "Sueldo estimado de una persona con un año de experiencia",
+     "ok": false,
+     "why": "Eso requiere el intercepto y las demás variables."
+    }
+   ],
+   "concept": "Cada pendiente estima el cambio medio manteniendo constantes los otros predictores.",
+   "pitfall": "Leer el coeficiente como causal sin diseño que lo respalde.",
+   "sec": 90,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "regresión"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-017",
+   "sub": "Regresión",
+   "comp": "Reconocer extrapolación",
+   "level": 2,
+   "type": "single",
+   "stem": "Un modelo de peso según estatura se ajustó con personas entre 150 y 190 cm. Se usa para un niño de 90 cm. ¿Cuál es el problema principal?",
+   "options": [
+    {
+     "t": "Se extrapola fuera del rango observado",
+     "ok": true,
+     "why": "No hay evidencia de que la relación se mantenga en esa zona."
+    },
+    {
+     "t": "Hay multicolinealidad entre predictores",
+     "ok": false,
+     "why": "El modelo tiene un solo predictor."
+    },
+    {
+     "t": "La estatura debe tratarse como categórica",
+     "ok": false,
+     "why": "Es una variable cuantitativa continua."
+    },
+    {
+     "t": "El intercepto impide cualquier predicción",
+     "ok": false,
+     "why": "El intercepto no impide predecir; el problema es el rango."
+    }
+   ],
+   "concept": "Un modelo empírico es confiable en el dominio de los datos que lo ajustaron.",
+   "pitfall": "Confiar en un R2 alto para predecir lejos de los datos.",
+   "sec": 60,
+   "refs": [
+    "nist"
+   ],
+   "tags": [
+    "regresión"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-018",
+   "sub": "Regresión",
+   "comp": "Diagnosticar un gráfico de residuos",
+   "level": 3,
+   "type": "single",
+   "stem": "Los residuos de una regresión lineal muestran una forma de U al graficarlos contra los valores ajustados. ¿Qué indica?",
+   "options": [
+    {
+     "t": "La muestra es demasiado grande para usar regresión",
+     "ok": false,
+     "why": "El tamaño grande no produce curvatura."
+    },
+    {
+     "t": "El ajuste lineal es adecuado y no requiere cambios",
+     "ok": false,
+     "why": "Un buen ajuste deja residuos sin patrón aparente."
+    },
+    {
+     "t": "La relación no está bien descrita por una recta",
+     "ok": true,
+     "why": "Un patrón curvo señala estructura no capturada por el modelo."
+    },
+    {
+     "t": "La varianza de los errores es perfectamente constante",
+     "ok": false,
+     "why": "El patrón en U trata sobre la forma media, no prueba varianza constante."
+    }
+   ],
+   "concept": "Los residuos son la diferencia entre lo observado y lo ajustado.",
+   "pitfall": "Evaluar el modelo solo con R2.",
+   "sec": 90,
+   "refs": [
+    "nist"
+   ],
+   "tags": [
+    "regresión"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "estadistica-019",
+   "sub": "Muestreo",
+   "comp": "Calcular el error estándar de la media",
+   "level": 1,
+   "type": "numeric",
+   "stem": "Una muestra de n = 64 tiene desviación estándar 12. ¿Cuál es el error estándar de la media?",
+   "answer": 1.5,
+   "tol": 0.001,
+   "why": "EE = s / raíz(n) = 12 / 8 = 1,5.",
+   "concept": "El error estándar mide la variabilidad del estimador entre muestras.",
+   "pitfall": "Confundirlo con la desviación estándar de los datos.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "muestreo"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-020",
+   "sub": "Intervalos",
+   "comp": "Construir un intervalo de confianza para la media",
+   "level": 2,
+   "type": "single",
+   "stem": "Media muestral 100, desviación poblacional conocida 15, n = 100. ¿Cuál es el límite superior del intervalo de confianza de 95% (z = 1,96)?",
+   "options": [
+    {
+     "t": "101,50",
+     "ok": false,
+     "why": "Usa un solo error estándar, sin el factor 1,96."
+    },
+    {
+     "t": "100,29",
+     "ok": false,
+     "why": "Divide la desviación por n en lugar de su raíz."
+    },
+    {
+     "t": "129,40",
+     "ok": false,
+     "why": "Usa la desviación sin dividir por la raíz de n."
+    },
+    {
+     "t": "102,94",
+     "ok": true,
+     "why": "100 + 1,96 x 15 / raíz(100) = 100 + 2,94 = 102,94."
+    }
+   ],
+   "concept": "Intervalo para la media: estimación más o menos z por el error estándar.",
+   "pitfall": "Usar 15 sin dividir por raíz de n.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "intervalos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-021",
+   "sub": "Intervalos",
+   "comp": "Calcular el margen de error de una proporción",
+   "level": 2,
+   "type": "single",
+   "stem": "Una encuesta aleatoria simple de 400 personas obtiene 50% de apoyo. ¿Cuál es el margen de error al 95%, en puntos porcentuales (z = 1,96)?",
+   "options": [
+    {
+     "t": "2,5 puntos",
+     "ok": false,
+     "why": "Es el error estándar, sin multiplicar por 1,96."
+    },
+    {
+     "t": "1,2 puntos",
+     "ok": false,
+     "why": "Divide por n sin calcular correctamente la raíz."
+    },
+    {
+     "t": "9,8 puntos",
+     "ok": false,
+     "why": "Usa el ancho total del intervalo."
+    },
+    {
+     "t": "4,9 puntos",
+     "ok": true,
+     "why": "1,96 x raíz(0,5 x 0,5 / 400) = 1,96 x 0,025 = 0,049, es decir 4,9 puntos."
+    }
+   ],
+   "concept": "El margen de una proporción es z por la raíz de p(1-p)/n.",
+   "pitfall": "Olvidar la raíz cuadrada.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "intervalos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-022",
+   "sub": "Intervalos",
+   "comp": "Interpretar un intervalo de confianza de 95%",
+   "level": 3,
+   "type": "single",
+   "stem": "Un estudio informa un intervalo de confianza de 95% para la media de [40, 48]. ¿Qué interpretación frecuentista es correcta?",
+   "options": [
+    {
+     "t": "El procedimiento cubre el valor real en cerca del 95% de las muestras repetidas",
+     "ok": true,
+     "why": "La confianza describe el método, no la probabilidad de este intervalo ya calculado."
+    },
+    {
+     "t": "La media real cambia y se ubica entre 40 y 48 durante el 95% del tiempo",
+     "ok": false,
+     "why": "El parámetro es fijo en este enfoque."
+    },
+    {
+     "t": "El 95% de las observaciones individuales de la población cae entre 40 y 48",
+     "ok": false,
+     "why": "El intervalo es sobre la media, no sobre los datos individuales."
+    },
+    {
+     "t": "El 95% de las medias muestrales futuras caerá necesariamente entre 40 y 48",
+     "ok": false,
+     "why": "El intervalo está centrado en esta muestra, no en el valor real."
+    }
+   ],
+   "concept": "La cobertura es una propiedad a largo plazo del procedimiento.",
+   "pitfall": "Leerlo como un rango que contiene el 95% de los datos.",
+   "sec": 90,
+   "refs": [
+    "openstax",
+    "nist"
+   ],
+   "tags": [
+    "intervalos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "estadistica-023",
+   "sub": "Intervalos",
+   "comp": "Relacionar tamaño muestral y precisión",
+   "level": 2,
+   "type": "single",
+   "stem": "Se quiere reducir a la mitad el ancho de un intervalo de confianza para la media, con igual confianza y dispersión. ¿Cuánto debe crecer la muestra aproximadamente?",
+   "options": [
+    {
+     "t": "Ocho veces",
+     "ok": false,
+     "why": "Reduciría el ancho en un factor cercano a 2,83."
+    },
+    {
+     "t": "Cuatro veces",
+     "ok": true,
+     "why": "El ancho es proporcional a 1 / raíz(n); raíz de 4 es 2."
+    },
+    {
+     "t": "Dos veces",
+     "ok": false,
+     "why": "Duplicar n reduce el ancho solo en un factor cercano a 1,41."
+    },
+    {
+     "t": "Dieciséis veces",
+     "ok": false,
+     "why": "Reduciría el ancho a la cuarta parte."
+    }
+   ],
+   "concept": "La precisión mejora con la raíz del tamaño muestral.",
+   "pitfall": "Suponer una relación lineal entre n y precisión.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "intervalos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-024",
+   "sub": "Hipótesis",
+   "comp": "Definir el p-valor",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál es la definición correcta de p-valor?",
+   "options": [
+    {
+     "t": "Probabilidad de que H0 sea verdadera una vez que se han observado los datos",
+     "ok": false,
+     "why": "Eso requeriría un enfoque bayesiano con probabilidades previas."
+    },
+    {
+     "t": "Probabilidad, bajo H0 y el modelo, de un resultado tan o más extremo que el observado",
+     "ok": true,
+     "why": "Se calcula suponiendo que H0 es verdadera."
+    },
+    {
+     "t": "Probabilidad de equivocarse en la decisión tomada con los datos de este estudio",
+     "ok": false,
+     "why": "No es la tasa de error de una conclusión particular."
+    },
+    {
+     "t": "Probabilidad de que el resultado observado se deba solamente a la hipótesis alternativa",
+     "ok": false,
+     "why": "El p-valor no asigna probabilidad a la alternativa."
+    }
+   ],
+   "concept": "El p-valor mide la incompatibilidad de los datos con el modelo nulo.",
+   "pitfall": "Leer p = 0,03 como 3% de probabilidad de que H0 sea cierta.",
+   "sec": 60,
+   "refs": [
+    "asa-p"
+   ],
+   "tags": [
+    "hipótesis"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-025",
+   "sub": "Hipótesis",
+   "comp": "Interpretar un resultado no significativo",
+   "level": 2,
+   "type": "tf",
+   "stem": "Obtener p = 0,40 demuestra que no existe diferencia entre los dos grupos.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "No lo demuestra: la prueba puede no tener potencia suficiente para detectar una diferencia real."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Correcto: no rechazar H0 no equivale a probarla."
+    }
+   ],
+   "concept": "La ausencia de evidencia no es evidencia de ausencia.",
+   "pitfall": "Concluir igualdad a partir de un p-valor alto.",
+   "sec": 60,
+   "refs": [
+    "asa-p"
+   ],
+   "tags": [
+    "hipótesis"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-026",
+   "sub": "Hipótesis",
+   "comp": "Distinguir significancia estadística de relevancia práctica",
+   "level": 3,
+   "type": "single",
+   "stem": "Con 2 millones de usuarios, un cambio sube el ticket promedio de $10.000 a $10.003 con p < 0,001. ¿Qué conclusión es adecuada?",
+   "options": [
+    {
+     "t": "Debe implementarse siempre porque superó el umbral habitual",
+     "ok": false,
+     "why": "La decisión requiere comparar beneficio y costo."
+    },
+    {
+     "t": "Es detectable estadísticamente, pero su efecto es muy pequeño",
+     "ok": true,
+     "why": "Muestras enormes detectan diferencias mínimas; la relevancia depende del tamaño del efecto."
+    },
+    {
+     "t": "No es significativo porque la diferencia es de solo tres pesos",
+     "ok": false,
+     "why": "La significancia estadística se evalúa con la variabilidad y n, y aquí p < 0,001."
+    },
+    {
+     "t": "Es un efecto grande porque el p-valor resultó muy pequeño",
+     "ok": false,
+     "why": "El p-valor no mide la magnitud del efecto."
+    }
+   ],
+   "concept": "Significancia estadística e importancia práctica son cosas distintas.",
+   "pitfall": "Decidir solo con p < 0,05.",
+   "sec": 90,
+   "refs": [
+    "asa-p"
+   ],
+   "tags": [
+    "hipótesis"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-027",
+   "sub": "Hipótesis",
+   "comp": "Relacionar los tipos de error y la potencia",
+   "level": 2,
+   "type": "match",
+   "stem": "Relaciona cada concepto con su descripción.",
+   "pairs": [
+    [
+     "Error tipo I",
+     "Rechazar H0 cuando es verdadera"
+    ],
+    [
+     "Error tipo II",
+     "No rechazar H0 cuando es falsa"
+    ],
+    [
+     "Potencia",
+     "Probabilidad de rechazar H0 cuando es falsa"
+    ],
+    [
+     "Nivel de significancia",
+     "Probabilidad máxima tolerada de error tipo I"
+    ]
+   ],
+   "why": "Alfa controla el error tipo I; beta es el tipo II y la potencia es 1 - beta.",
+   "concept": "Toda decisión de contraste puede errar en dos sentidos.",
+   "pitfall": "Intercambiar los dos tipos de error.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "hipótesis"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "estadistica-028",
+   "sub": "Hipótesis",
+   "comp": "Calcular un estadístico z",
+   "level": 2,
+   "type": "numeric",
+   "stem": "H0: media = 50. Se observa media muestral 52 con n = 100 y desviación poblacional conocida 10. ¿Cuál es el estadístico z?",
+   "answer": 2,
+   "tol": 0.001,
+   "why": "z = (52 - 50) / (10 / raíz(100)) = 2 / 1 = 2.",
+   "concept": "El estadístico expresa la diferencia en errores estándar.",
+   "pitfall": "Dividir por la desviación en vez del error estándar.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "hipótesis"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-029",
+   "sub": "Hipótesis",
+   "comp": "Decidir en una prueba bilateral",
+   "level": 2,
+   "type": "single",
+   "stem": "Una prueba z bilateral entrega z = 2,0. Usando alfa = 0,05, ¿cuál es la conclusión?",
+   "options": [
+    {
+     "t": "p cercano a 0,954: no se rechaza H0",
+     "ok": false,
+     "why": "0,954 es la probabilidad central, no el p-valor."
+    },
+    {
+     "t": "p cercano a 0,046: se rechaza H0",
+     "ok": true,
+     "why": "2 x P(Z > 2) es aproximadamente 0,0455, menor que 0,05."
+    },
+    {
+     "t": "p cercano a 0,046: no se rechaza H0",
+     "ok": false,
+     "why": "0,046 es menor que 0,05, así que sí se rechaza."
+    },
+    {
+     "t": "p cercano a 0,023: se rechaza H0",
+     "ok": false,
+     "why": "0,023 es la probabilidad de una sola cola."
+    }
+   ],
+   "concept": "En pruebas bilaterales se consideran ambas colas.",
+   "pitfall": "Usar el área de una sola cola.",
+   "sec": 60,
+   "refs": [
+    "openstax",
+    "py-stats"
+   ],
+   "tags": [
+    "hipótesis"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-030",
+   "sub": "Hipótesis",
+   "comp": "Cuantificar el problema de comparaciones múltiples",
+   "level": 3,
+   "type": "single",
+   "stem": "Se hacen 20 pruebas independientes con alfa = 0,05 y todas las H0 son verdaderas. ¿Cuál es la probabilidad de al menos un falso positivo? Responde como decimal.",
+   "options": [
+    {
+     "t": "0,64",
+     "ok": true,
+     "why": "1 - 0,95^20 = 1 - 0,3585 = 0,6415."
+    },
+    {
+     "t": "1,00",
+     "ok": false,
+     "why": "Suma 20 veces 0,05, lo que no es válido."
+    },
+    {
+     "t": "0,36",
+     "ok": false,
+     "why": "Es la probabilidad de no tener ningún falso positivo."
+    },
+    {
+     "t": "0,05",
+     "ok": false,
+     "why": "Es la probabilidad de error de una sola prueba."
+    }
+   ],
+   "concept": "Al repetir contrastes aumenta la probabilidad de algún rechazo por azar.",
+   "pitfall": "Reportar solo el hallazgo significativo entre muchos intentos.",
+   "sec": 90,
+   "refs": [
+    "nist"
+   ],
+   "tags": [
+    "hipótesis"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-031",
+   "sub": "Hipótesis",
+   "comp": "Elegir una prueba para datos pareados",
+   "level": 3,
+   "type": "single",
+   "stem": "Se mide el tiempo de 25 funcionarios antes y después de una capacitación y las diferencias son aproximadamente normales. ¿Qué prueba corresponde?",
+   "options": [
+    {
+     "t": "t para muestras independientes",
+     "ok": false,
+     "why": "Ignora que las dos mediciones pertenecen a las mismas personas."
+    },
+    {
+     "t": "Chi-cuadrado de independencia",
+     "ok": false,
+     "why": "Se usa con variables categóricas."
+    },
+    {
+     "t": "t para muestras pareadas",
+     "ok": true,
+     "why": "Cada persona es su propio control; se analiza la diferencia individual."
+    },
+    {
+     "t": "ANOVA de un factor independiente",
+     "ok": false,
+     "why": "Supone grupos independientes."
+    }
+   ],
+   "concept": "El diseño pareado reduce la variabilidad entre individuos.",
+   "pitfall": "Tratar mediciones repetidas como grupos distintos.",
+   "sec": 90,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "hipótesis"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-032",
+   "sub": "Hipótesis",
+   "comp": "Ordenar los pasos de un contraste",
+   "level": 1,
+   "type": "order",
+   "stem": "Ordena los pasos de un contraste de hipótesis planificado correctamente.",
+   "items": [
+    "Formular H0 y H1",
+    "Fijar el nivel de significancia y la prueba",
+    "Recolectar los datos",
+    "Calcular el estadístico y el p-valor",
+    "Decidir e interpretar el tamaño del efecto"
+   ],
+   "why": "Las hipótesis y el criterio se fijan antes de ver los datos para no ajustar la decisión al resultado.",
+   "concept": "Un contraste válido define su regla antes de observar.",
+   "pitfall": "Elegir alfa o la dirección después de mirar los datos.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "hipótesis"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-033",
+   "sub": "Muestreo",
+   "comp": "Diferenciar diseños muestrales",
+   "level": 2,
+   "type": "match",
+   "stem": "Relaciona cada diseño con su procedimiento.",
+   "pairs": [
+    [
+     "Aleatorio simple",
+     "Cada muestra posible de tamaño n tiene igual probabilidad"
+    ],
+    [
+     "Estratificado",
+     "Se sortea dentro de cada subgrupo definido"
+    ],
+    [
+     "Conglomerados",
+     "Se sortean grupos completos de unidades"
+    ],
+    [
+     "Sistemático",
+     "Se toma una de cada k unidades desde un inicio aleatorio"
+    ]
+   ],
+   "why": "En el estratificado participan todos los estratos; en conglomerados, solo los grupos sorteados.",
+   "concept": "El diseño muestral define cómo se eligen las unidades.",
+   "pitfall": "Confundir estratos con conglomerados.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "muestreo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "estadistica-034",
+   "sub": "Sesgos",
+   "comp": "Identificar sesgo de supervivencia",
+   "level": 2,
+   "type": "single",
+   "stem": "Se estudia qué caracteriza a las pymes exitosas encuestando solo a las que siguen activas tras 10 años. ¿Qué sesgo es el principal?",
+   "options": [
+    {
+     "t": "Efecto placebo",
+     "ok": false,
+     "why": "No hay una intervención percibida por los participantes."
+    },
+    {
+     "t": "Sesgo del entrevistador",
+     "ok": false,
+     "why": "No se describe influencia de quien pregunta."
+    },
+    {
+     "t": "Sesgo de recuerdo",
+     "ok": false,
+     "why": "El problema central es quién quedó en la muestra, no la memoria."
+    },
+    {
+     "t": "Sesgo de supervivencia",
+     "ok": true,
+     "why": "Se omiten las empresas que cerraron, que podrían compartir los mismos rasgos."
+    }
+   ],
+   "concept": "El sesgo de selección aparece cuando la muestra depende del resultado estudiado.",
+   "pitfall": "Sacar recetas de éxito observando solo a los ganadores.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "sesgos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-035",
+   "sub": "Sesgos",
+   "comp": "Reconocer sesgo de autoselección",
+   "level": 1,
+   "type": "single",
+   "stem": "Una web municipal publica una encuesta voluntaria y recibe 50.000 respuestas. ¿Por qué podría no representar a los habitantes?",
+   "options": [
+    {
+     "t": "Responde quien decide hacerlo y tiene acceso",
+     "ok": true,
+     "why": "La autoselección no se corrige solo con más respuestas."
+    },
+    {
+     "t": "Se necesitaba encuestar exactamente a 1.000 personas",
+     "ok": false,
+     "why": "No existe un tamaño obligatorio universal."
+    },
+    {
+     "t": "Las encuestas en línea impiden calcular porcentajes",
+     "ok": false,
+     "why": "Se pueden calcular, pero pueden estar sesgados."
+    },
+    {
+     "t": "La muestra es demasiado grande para analizarla",
+     "ok": false,
+     "why": "El tamaño no es el problema."
+    }
+   ],
+   "concept": "Un sesgo sistemático no desaparece al aumentar n.",
+   "pitfall": "Equiparar muchas respuestas con representatividad.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "sesgos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "estadistica-036",
+   "sub": "Sesgos",
+   "comp": "Reconocer la paradoja de Simpson",
+   "level": 4,
+   "type": "single",
+   "stem": "Método A frente a B (éxitos/casos). Casos leves: A 81/87, B 234/270. Casos graves: A 192/263, B 55/80. En el total B tiene mayor tasa. ¿Qué lectura es correcta?",
+   "options": [
+    {
+     "t": "A supera a B en cada gravedad; el total se invierte por la mezcla de casos",
+     "ok": true,
+     "why": "A recibió muchos más casos graves, lo que baja su tasa agregada."
+    },
+    {
+     "t": "Ambos métodos son equivalentes, porque las conclusiones se anulan entre sí",
+     "ok": false,
+     "why": "Hay una diferencia clara al comparar casos similares."
+    },
+    {
+     "t": "B es mejor, porque la tasa total siempre resume correctamente los subgrupos",
+     "ok": false,
+     "why": "El agregado está confundido por la gravedad."
+    },
+    {
+     "t": "Los datos son inconsistentes, porque el total no puede contradecir los grupos",
+     "ok": false,
+     "why": "Sí puede cuando los pesos de los grupos difieren."
+    }
+   ],
+   "concept": "La paradoja de Simpson es la inversión de una asociación al agregar grupos.",
+   "pitfall": "Comparar tasas globales con composiciones distintas.",
+   "sec": 120,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "sesgos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-037",
+   "sub": "Descriptiva",
+   "comp": "Calcular una tasa de crecimiento promedio",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Un indicador sube 50% un año y baja 50% el siguiente. ¿Cuál es la variación anual promedio equivalente, en porcentaje?",
+   "answer": -13.4,
+   "tol": 0.1,
+   "why": "El factor total es 1,5 x 0,5 = 0,75; la raíz cuadrada es 0,866, es decir -13,4% anual.",
+   "concept": "Las tasas sucesivas se promedian con la media geométrica.",
+   "pitfall": "Promediar +50 y -50 y concluir 0%.",
+   "sec": 90,
+   "refs": [
+    "py-stats"
+   ],
+   "tags": [
+    "descriptiva"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-038",
+   "sub": "Descriptiva",
+   "comp": "Prever el efecto de una transformación lineal",
+   "level": 2,
+   "type": "single",
+   "stem": "A cada sueldo se le aplica un reajuste del 10% y luego un bono fijo de $50.000. ¿Qué ocurre con la desviación estándar?",
+   "options": [
+    {
+     "t": "No cambia en absoluto",
+     "ok": false,
+     "why": "El factor multiplicativo sí amplía las distancias."
+    },
+    {
+     "t": "Aumenta 21%",
+     "ok": false,
+     "why": "Ese factor correspondería a la varianza (1,1 al cuadrado)."
+    },
+    {
+     "t": "Aumenta 10% más $50.000",
+     "ok": false,
+     "why": "El bono desplaza todos los datos sin separarlos."
+    },
+    {
+     "t": "Aumenta 10%",
+     "ok": true,
+     "why": "Multiplicar escala la dispersión; sumar una constante no la cambia."
+    }
+   ],
+   "concept": "Si Y = aX + b, la desviación de Y es |a| por la de X.",
+   "pitfall": "Aplicar a la dispersión la misma fórmula que a la media.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "descriptiva"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-039",
+   "sub": "Descriptiva",
+   "comp": "Interpretar un percentil",
+   "level": 1,
+   "type": "single",
+   "stem": "Un tiempo de respuesta de 12 días corresponde al percentil 90 de las solicitudes. ¿Qué significa?",
+   "options": [
+    {
+     "t": "El 90% tarda exactamente 12 días",
+     "ok": false,
+     "why": "El percentil es un punto de corte, no un valor repetido."
+    },
+    {
+     "t": "Cerca del 90% tarda 12 días o menos",
+     "ok": true,
+     "why": "El percentil 90 deja aproximadamente esa proporción por debajo."
+    },
+    {
+     "t": "El promedio equivale al 90% de 12 días",
+     "ok": false,
+     "why": "Un percentil no se deriva del promedio."
+    },
+    {
+     "t": "El 90% tarda 12 días o más",
+     "ok": false,
+     "why": "Por encima queda alrededor del 10%."
+    }
+   ],
+   "concept": "El percentil p es el valor bajo el cual queda aproximadamente p% de los datos.",
+   "pitfall": "Leerlo como un porcentaje del máximo.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "descriptiva"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-040",
+   "sub": "Descriptiva",
+   "comp": "Comparar distribuciones con diagramas de caja",
+   "level": 2,
+   "type": "single",
+   "stem": "En dos diagramas de caja, A y B tienen igual mediana, pero la caja de A es mucho más alta. ¿Qué se puede afirmar?",
+   "options": [
+    {
+     "t": "El 50% central de A está más disperso",
+     "ok": true,
+     "why": "La altura de la caja es el rango intercuartílico."
+    },
+    {
+     "t": "A tiene más datos sobre la mediana",
+     "ok": false,
+     "why": "En ambos casos cerca de la mitad queda sobre la mediana."
+    },
+    {
+     "t": "A tiene más observaciones que B",
+     "ok": false,
+     "why": "La altura de la caja no representa el tamaño muestral."
+    },
+    {
+     "t": "A tiene un promedio mayor que B",
+     "ok": false,
+     "why": "El diagrama muestra la mediana, no necesariamente la media."
+    }
+   ],
+   "concept": "La caja va de Q1 a Q3 y marca la mediana.",
+   "pitfall": "Confundir tamaño de la caja con cantidad de datos.",
+   "sec": 60,
+   "refs": [
+    "nist"
+   ],
+   "tags": [
+    "descriptiva"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "estadistica-041",
+   "sub": "Descriptiva",
+   "comp": "Reconocer escalas de medición",
+   "level": 1,
+   "type": "match",
+   "stem": "Relaciona cada variable con su escala de medición.",
+   "pairs": [
+    [
+     "Comuna de residencia",
+     "Nominal"
+    ],
+    [
+     "Nivel de satisfacción (bajo, medio, alto)",
+     "Ordinal"
+    ],
+    [
+     "Temperatura en grados Celsius",
+     "De intervalo"
+    ],
+    [
+     "Ingreso mensual en pesos",
+     "De razón"
+    ]
+   ],
+   "why": "Nominal solo clasifica; ordinal ordena; intervalo tiene distancias sin cero absoluto; razón tiene cero absoluto.",
+   "concept": "La escala determina qué operaciones y resúmenes tienen sentido.",
+   "pitfall": "Promediar códigos de categorías nominales.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "descriptiva"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "estadistica-042",
+   "sub": "Series de tiempo",
+   "comp": "Deflactar un monto a precios constantes",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Un gasto de 200 millones se hizo cuando el índice de precios era 125. ¿Cuánto es, en millones, a precios del momento en que el índice es 150?",
+   "answer": 240,
+   "tol": 0.01,
+   "why": "200 x 150 / 125 = 240.",
+   "concept": "Para comparar montos de distintos períodos se ajusta por el índice de precios.",
+   "pitfall": "Comparar pesos nominales como si tuvieran igual poder de compra.",
+   "sec": 90,
+   "refs": [
+    "nist"
+   ],
+   "tags": [
+    "series de tiempo"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-043",
+   "sub": "Series de tiempo",
+   "comp": "Comparar con estacionalidad",
+   "level": 2,
+   "type": "single",
+   "stem": "Las ventas de diciembre superan en 40% a las de noviembre todos los años. ¿Qué comparación describe mejor el desempeño de este diciembre?",
+   "options": [
+    {
+     "t": "Contra noviembre del mismo año",
+     "ok": false,
+     "why": "Mezcla el desempeño con el alza estacional habitual."
+    },
+    {
+     "t": "Contra el máximo diario de noviembre",
+     "ok": false,
+     "why": "Usa una unidad de tiempo distinta y un extremo."
+    },
+    {
+     "t": "Contra diciembre del año anterior",
+     "ok": true,
+     "why": "Compara períodos con el mismo efecto estacional."
+    },
+    {
+     "t": "Contra el mes de menor venta del año",
+     "ok": false,
+     "why": "Exagera la variación."
+    }
+   ],
+   "concept": "La estacionalidad es un patrón que se repite en períodos fijos.",
+   "pitfall": "Celebrar como mejora un efecto de calendario.",
+   "sec": 60,
+   "refs": [
+    "nist"
+   ],
+   "tags": [
+    "series de tiempo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-044",
+   "sub": "Correlación",
+   "comp": "Elegir entre Pearson y Spearman",
+   "level": 3,
+   "type": "single",
+   "stem": "Dos variables crecen siempre juntas, pero de forma curva y con un valor muy extremo. ¿Qué coeficiente describe mejor esa asociación monótona?",
+   "options": [
+    {
+     "t": "Pearson",
+     "ok": false,
+     "why": "Mide asociación lineal y se ve afectado por la curva y el extremo."
+    },
+    {
+     "t": "Spearman",
+     "ok": true,
+     "why": "Usa rangos y mide asociación monótona, con menor sensibilidad a extremos."
+    },
+    {
+     "t": "R cuadrado lineal",
+     "ok": false,
+     "why": "Resume el ajuste de una recta, no la monotonía."
+    },
+    {
+     "t": "Covarianza",
+     "ok": false,
+     "why": "Depende de las unidades y no está acotada."
+    }
+   ],
+   "concept": "Spearman es la correlación de Pearson calculada sobre rangos.",
+   "pitfall": "Reportar solo Pearson sin graficar.",
+   "sec": 90,
+   "refs": [
+    "py-stats",
+    "nist"
+   ],
+   "tags": [
+    "correlación"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-045",
+   "sub": "Regresión",
+   "comp": "Obtener la pendiente desde la correlación",
+   "level": 3,
+   "type": "numeric",
+   "stem": "En una regresión simple, r = 0,6, la desviación estándar de Y es 20 y la de X es 5. ¿Cuál es la pendiente estimada?",
+   "answer": 2.4,
+   "tol": 0.001,
+   "why": "b = r x sY / sX = 0,6 x 20 / 5 = 2,4.",
+   "concept": "La pendiente de mínimos cuadrados reescala la correlación a las unidades de Y por unidad de X.",
+   "pitfall": "Usar r como si fuera la pendiente.",
+   "sec": 90,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "regresión"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-046",
+   "sub": "Regresión",
+   "comp": "Calcular un residuo",
+   "level": 1,
+   "type": "numeric",
+   "stem": "Un modelo predice y = 10 + 3x. Para x = 4 se observa y = 19. ¿Cuál es el residuo?",
+   "answer": -3,
+   "tol": 0,
+   "why": "Predicho: 10 + 3 x 4 = 22. Residuo = observado - predicho = 19 - 22 = -3.",
+   "concept": "El residuo es observado menos ajustado.",
+   "pitfall": "Invertir el orden de la resta.",
+   "sec": 40,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "regresión"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-047",
+   "sub": "Regresión",
+   "comp": "Interpretar variables indicadoras",
+   "level": 3,
+   "type": "single",
+   "stem": "En ingreso = a + b x Valparaíso + c x Biobío, con la Región Metropolitana como categoría de referencia, ¿qué representa b?",
+   "options": [
+    {
+     "t": "Diferencia entre Valparaíso y el promedio país",
+     "ok": false,
+     "why": "La referencia es la RM, no el promedio nacional."
+    },
+    {
+     "t": "Diferencia media entre Valparaíso y la RM",
+     "ok": true,
+     "why": "Cada indicadora se compara con la categoría omitida."
+    },
+    {
+     "t": "Ingreso medio de la región de Valparaíso",
+     "ok": false,
+     "why": "El ingreso medio de Valparaíso es a + b."
+    },
+    {
+     "t": "Diferencia entre Valparaíso y Biobío",
+     "ok": false,
+     "why": "Esa diferencia es b - c."
+    }
+   ],
+   "concept": "Una variable categórica de k niveles entra con k-1 indicadoras e intercepto.",
+   "pitfall": "Incluir todas las categorías junto con el intercepto.",
+   "sec": 90,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "regresión"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-048",
+   "sub": "Regresión",
+   "comp": "Reconocer multicolinealidad",
+   "level": 3,
+   "type": "single",
+   "stem": "Se agregan como predictores la edad y el año de nacimiento, medidos en el mismo año. ¿Qué problema aparece?",
+   "options": [
+    {
+     "t": "Heterocedasticidad",
+     "ok": false,
+     "why": "Se refiere a varianza no constante de los errores."
+    },
+    {
+     "t": "Sesgo de no respuesta",
+     "ok": false,
+     "why": "Es un problema de recolección de datos."
+    },
+    {
+     "t": "Autocorrelación serial",
+     "ok": false,
+     "why": "Se refiere a errores correlacionados en el tiempo."
+    },
+    {
+     "t": "Colinealidad casi perfecta",
+     "ok": true,
+     "why": "Una variable determina a la otra, por lo que sus efectos no se pueden separar."
+    }
+   ],
+   "concept": "La multicolinealidad infla la incertidumbre de los coeficientes.",
+   "pitfall": "Sumar variables redundantes esperando mejor explicación.",
+   "sec": 90,
+   "refs": [
+    "nist"
+   ],
+   "tags": [
+    "regresión"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-049",
+   "sub": "Regresión",
+   "comp": "Calcular R cuadrado ajustado",
+   "level": 4,
+   "type": "numeric",
+   "stem": "Un modelo con n = 21 observaciones y 4 predictores tiene R2 = 0,60. ¿Cuál es el R2 ajustado, 1 - (1 - R2)(n - 1)/(n - p - 1)?",
+   "answer": 0.5,
+   "tol": 0.001,
+   "why": "1 - 0,40 x 20 / 16 = 1 - 0,50 = 0,50.",
+   "concept": "El R2 ajustado penaliza predictores que no aportan.",
+   "pitfall": "Elegir modelos solo por el R2, que no baja al agregar variables.",
+   "sec": 120,
+   "refs": [
+    "nist"
+   ],
+   "tags": [
+    "regresión"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-050",
+   "sub": "Regresión",
+   "comp": "Interpretar un coeficiente logístico",
+   "level": 4,
+   "type": "single",
+   "stem": "En una regresión logística, el coeficiente de una variable binaria es 0,693. Manteniendo lo demás constante, ¿qué indica?",
+   "options": [
+    {
+     "t": "La probabilidad sube 69,3 puntos",
+     "ok": false,
+     "why": "El coeficiente está en escala log-odds."
+    },
+    {
+     "t": "Los odds suben 0,693 unidades",
+     "ok": false,
+     "why": "El efecto es multiplicativo en los odds."
+    },
+    {
+     "t": "La probabilidad se multiplica siempre por 2",
+     "ok": false,
+     "why": "El cambio en probabilidad depende del punto de partida."
+    },
+    {
+     "t": "Los odds se multiplican por cerca de 2",
+     "ok": true,
+     "why": "La exponencial de 0,693 es aproximadamente 2."
+    }
+   ],
+   "concept": "En el modelo logístico exp(coeficiente) es una razón de odds.",
+   "pitfall": "Leer el coeficiente como cambio de probabilidad.",
+   "sec": 120,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "regresión"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-051",
+   "sub": "Tablas de contingencia",
+   "comp": "Calcular una frecuencia esperada",
+   "level": 2,
+   "type": "numeric",
+   "stem": "En una tabla de 200 casos, una fila suma 60 y una columna suma 50. Bajo independencia, ¿cuál es la frecuencia esperada de la celda común?",
+   "answer": 15,
+   "tol": 0.001,
+   "why": "Total fila x total columna / total general = 60 x 50 / 200 = 15.",
+   "concept": "La frecuencia esperada refleja lo que habría si las variables fueran independientes.",
+   "pitfall": "Dividir el total por el número de celdas.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "tablas de contingencia"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-052",
+   "sub": "Tablas de contingencia",
+   "comp": "Obtener los grados de libertad",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Cuántos grados de libertad tiene una prueba chi-cuadrado de independencia con una tabla de 3 filas y 4 columnas?",
+   "answer": 6,
+   "tol": 0,
+   "why": "(3 - 1) x (4 - 1) = 6.",
+   "concept": "Los grados de libertad son las celdas libres una vez fijados los márgenes.",
+   "pitfall": "Usar 12, el número de celdas.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "tablas de contingencia"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-053",
+   "sub": "Hipótesis",
+   "comp": "Elegir una prueba para tres o más medias",
+   "level": 2,
+   "type": "single",
+   "stem": "Se comparan los tiempos medios de cuatro oficinas independientes, con supuestos razonables de normalidad y varianzas similares. ¿Qué análisis corresponde?",
+   "options": [
+    {
+     "t": "ANOVA de un factor",
+     "ok": true,
+     "why": "Contrasta globalmente la igualdad de varias medias."
+    },
+    {
+     "t": "Seis pruebas t sin corrección",
+     "ok": false,
+     "why": "Acumulan probabilidad de falsos positivos."
+    },
+    {
+     "t": "Prueba chi-cuadrado",
+     "ok": false,
+     "why": "Se usa con frecuencias de categorías."
+    },
+    {
+     "t": "Prueba t pareada",
+     "ok": false,
+     "why": "Es para dos mediciones relacionadas."
+    }
+   ],
+   "concept": "ANOVA compara la variación entre grupos con la variación dentro de ellos.",
+   "pitfall": "Interpretar un ANOVA significativo como que todas las medias difieren.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "hipótesis"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-054",
+   "sub": "Hipótesis",
+   "comp": "Elegir una alternativa no paramétrica",
+   "level": 3,
+   "type": "single",
+   "stem": "Dos grupos independientes pequeños tienen una variable ordinal. ¿Qué prueba es apropiada para compararlos?",
+   "options": [
+    {
+     "t": "t de Student pareada",
+     "ok": false,
+     "why": "Requiere pares y variable cuantitativa."
+    },
+    {
+     "t": "Mann-Whitney U",
+     "ok": true,
+     "why": "Compara dos grupos independientes usando rangos."
+    },
+    {
+     "t": "Wilcoxon de rangos con signo",
+     "ok": false,
+     "why": "Es para datos pareados."
+    },
+    {
+     "t": "Correlación de Pearson",
+     "ok": false,
+     "why": "Mide asociación entre dos variables, no compara grupos."
+    }
+   ],
+   "concept": "Las pruebas de rangos no exigen normalidad.",
+   "pitfall": "Confundir las dos pruebas asociadas a Wilcoxon.",
+   "sec": 90,
+   "refs": [
+    "nist"
+   ],
+   "tags": [
+    "hipótesis"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-055",
+   "sub": "Hipótesis",
+   "comp": "Reconocer qué aumenta la potencia",
+   "level": 3,
+   "type": "multi",
+   "stem": "Manteniendo lo demás constante, ¿qué cambios aumentan la potencia de una prueba?",
+   "options": [
+    {
+     "t": "Bajar alfa de 0,05 a 0,01",
+     "ok": false,
+     "why": "Hace más exigente el rechazo y reduce la potencia."
+    },
+    {
+     "t": "Aumentar el tamaño de la muestra",
+     "ok": true,
+     "why": "Reduce el error estándar."
+    },
+    {
+     "t": "Reducir la variabilidad de la medición",
+     "ok": true,
+     "why": "Mejora la relación señal-ruido."
+    },
+    {
+     "t": "Que el efecto real sea mayor",
+     "ok": true,
+     "why": "Es más fácil de distinguir del ruido."
+    }
+   ],
+   "concept": "La potencia depende de n, efecto, variabilidad y alfa.",
+   "pitfall": "Planificar un estudio sin calcular su potencia.",
+   "sec": 90,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "hipótesis"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "estadistica-056",
+   "sub": "Muestreo",
+   "comp": "Calcular el tamaño muestral para una media",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Se quiere estimar una media con margen de error 4, confianza 95% (z = 1,96) y desviación estimada 20. ¿Cuál es el mínimo n entero?",
+   "answer": 97,
+   "tol": 0,
+   "why": "n = (1,96 x 20 / 4)^2 = 96,04; se redondea hacia arriba a 97.",
+   "concept": "El tamaño muestral crece con el cuadrado de la precisión exigida.",
+   "pitfall": "Redondear hacia abajo.",
+   "sec": 90,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "muestreo"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-057",
+   "sub": "Muestreo",
+   "comp": "Entender el efecto del tamaño poblacional",
+   "level": 3,
+   "type": "single",
+   "stem": "Dos encuestas aleatorias de 1.000 personas se hacen en una población de 100.000 y en otra de 10 millones. ¿Cómo se comparan sus márgenes de error?",
+   "options": [
+    {
+     "t": "Son casi iguales",
+     "ok": true,
+     "why": "Con una fracción muestral pequeña, el margen depende sobre todo de n."
+    },
+    {
+     "t": "El de la población grande es 10 veces mayor",
+     "ok": false,
+     "why": "El margen no crece con la raíz del tamaño de la población."
+    },
+    {
+     "t": "El de la población grande es mucho menor",
+     "ok": false,
+     "why": "Más habitantes no aportan precisión a la muestra."
+    },
+    {
+     "t": "El de la población grande es 100 veces mayor",
+     "ok": false,
+     "why": "El margen no es proporcional al tamaño de la población."
+    }
+   ],
+   "concept": "La corrección por población finita es casi 1 cuando se muestrea una fracción pequeña.",
+   "pitfall": "Exigir muestrear un porcentaje fijo de la población.",
+   "sec": 90,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "muestreo"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "estadistica-058",
+   "sub": "Muestreo",
+   "comp": "Ponderar una muestra desbalanceada",
+   "level": 3,
+   "type": "numeric",
+   "stem": "La población es 50% hombres y 50% mujeres, pero la muestra salió 20% y 80%. Aprueban 40% de los hombres y 70% de las mujeres. ¿Cuál es la aprobación ponderada a la población, en porcentaje?",
+   "answer": 55,
+   "tol": 0.01,
+   "why": "0,5 x 40 + 0,5 x 70 = 55%. Sin ponderar se obtendría 64%.",
+   "concept": "La postestratificación devuelve a cada grupo su peso poblacional.",
+   "pitfall": "Promediar la muestra tal como llegó.",
+   "sec": 90,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "muestreo"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-059",
+   "sub": "Sesgos",
+   "comp": "Reconocer la regresión a la media",
+   "level": 3,
+   "type": "single",
+   "stem": "Se capacita solo a las sucursales con el peor resultado del mes y al mes siguiente mejoran. ¿Qué explicación alternativa debe descartarse?",
+   "options": [
+    {
+     "t": "Efecto de redondeo",
+     "ok": false,
+     "why": "El redondeo no explica una mejora sistemática del grupo extremo."
+    },
+    {
+     "t": "Paradoja de Simpson",
+     "ok": false,
+     "why": "No se describe una inversión al agregar subgrupos."
+    },
+    {
+     "t": "Regresión a la media",
+     "ok": true,
+     "why": "Un resultado extremo tiende a acercarse al promedio aun sin intervención."
+    },
+    {
+     "t": "Sesgo de supervivencia",
+     "ok": false,
+     "why": "No se están excluyendo sucursales que desaparecieron."
+    }
+   ],
+   "concept": "Los extremos observados incluyen una parte de azar que no se repite.",
+   "pitfall": "Atribuir toda la mejora a la intervención sin grupo de control.",
+   "sec": 90,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "sesgos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-060",
+   "sub": "Experimentos",
+   "comp": "Justificar la asignación aleatoria",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál es el principal aporte de asignar al azar a los usuarios a las versiones A y B?",
+   "options": [
+    {
+     "t": "Equilibrar en promedio los factores de confusión",
+     "ok": true,
+     "why": "Permite atribuir las diferencias al tratamiento, salvo el azar."
+    },
+    {
+     "t": "Eliminar la variabilidad entre usuarios",
+     "ok": false,
+     "why": "La variabilidad persiste; solo se reparte entre grupos."
+    },
+    {
+     "t": "Asegurar que la muestra represente al país",
+     "ok": false,
+     "why": "Eso depende de cómo se seleccionan los participantes."
+    },
+    {
+     "t": "Garantizar un resultado significativo",
+     "ok": false,
+     "why": "La significancia depende del efecto y del tamaño."
+    }
+   ],
+   "concept": "La aleatorización sustenta la inferencia causal.",
+   "pitfall": "Confundir asignación aleatoria con muestreo aleatorio.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "experimentos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-061",
+   "sub": "Experimentos",
+   "comp": "Evitar la detención oportunista de un test A/B",
+   "level": 4,
+   "type": "single",
+   "stem": "En un test A/B de muestra fija se revisa el p-valor cada día y se detiene apenas baja de 0,05. ¿Qué consecuencia tiene?",
+   "options": [
+    {
+     "t": "Reduce la tasa de falsos positivos",
+     "ok": false,
+     "why": "Mirar repetidamente aumenta las oportunidades de rechazar."
+    },
+    {
+     "t": "Solo disminuye el tamaño del efecto",
+     "ok": false,
+     "why": "El problema principal es el control del error."
+    },
+    {
+     "t": "Infla la tasa de falsos positivos",
+     "ok": true,
+     "why": "Cada revisión es una nueva oportunidad de cruzar el umbral por azar."
+    },
+    {
+     "t": "No altera el error tipo I declarado",
+     "ok": false,
+     "why": "El 5% vale para una sola evaluación planificada."
+    }
+   ],
+   "concept": "Las revisiones intermedias exigen un diseño secuencial.",
+   "pitfall": "Detener el experimento cuando conviene el resultado.",
+   "sec": 120,
+   "refs": [
+    "asa-p"
+   ],
+   "tags": [
+    "experimentos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "exec"
+  },
+  {
+   "id": "estadistica-062",
+   "sub": "Intervalos",
+   "comp": "Leer un intervalo para una diferencia",
+   "level": 2,
+   "type": "single",
+   "stem": "El intervalo de confianza de 95% para la diferencia de medias A - B es [-1,5; 6,0]. ¿Qué conclusión es adecuada?",
+   "options": [
+    {
+     "t": "A supera a B de forma significativa al 5%",
+     "ok": false,
+     "why": "El intervalo contiene el cero."
+    },
+    {
+     "t": "B supera a A en 1,5 unidades",
+     "ok": false,
+     "why": "Es solo un extremo del rango compatible."
+    },
+    {
+     "t": "Los datos son compatibles con cero y con ventajas de A",
+     "ok": true,
+     "why": "No se descarta ausencia de diferencia ni un efecto apreciable."
+    },
+    {
+     "t": "Queda demostrado que A y B son iguales",
+     "ok": false,
+     "why": "El intervalo incluye también diferencias distintas de cero."
+    }
+   ],
+   "concept": "Un intervalo muestra los valores del efecto compatibles con los datos.",
+   "pitfall": "Mirar solo si cruza cero e ignorar su amplitud.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "intervalos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-063",
+   "sub": "Interpretación",
+   "comp": "Diferenciar reducción relativa y absoluta",
+   "level": 2,
+   "type": "single",
+   "stem": "Una medida baja la tasa de error de 2% a 1%. ¿Cómo se describe correctamente?",
+   "options": [
+    {
+     "t": "Baja 50 puntos porcentuales, 1% relativo",
+     "ok": false,
+     "why": "Invierte las dos medidas."
+    },
+    {
+     "t": "Baja 1% en términos relativos y absolutos",
+     "ok": false,
+     "why": "Respecto de 2%, la caída relativa es 50%."
+    },
+    {
+     "t": "Baja 1 punto porcentual, 50% en términos relativos",
+     "ok": true,
+     "why": "La diferencia es 1 punto y equivale a la mitad de la tasa inicial."
+    },
+    {
+     "t": "Baja 2 puntos porcentuales, 100% relativo",
+     "ok": false,
+     "why": "La tasa no llegó a cero."
+    }
+   ],
+   "concept": "La reducción absoluta resta tasas; la relativa divide esa resta por la inicial.",
+   "pitfall": "Comunicar solo la cifra relativa y exagerar el impacto.",
+   "sec": 60,
+   "refs": [
+    "openstax"
+   ],
+   "tags": [
+    "interpretación"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "estadistica-064",
+   "sub": "Datos faltantes",
+   "comp": "Reconocer faltantes no aleatorios",
+   "level": 3,
+   "type": "single",
+   "stem": "En una encuesta, quienes tienen ingresos más altos tienden a no declarar su ingreso, incluso comparando perfiles similares. ¿Qué mecanismo describe esto?",
+   "options": [
+    {
+     "t": "Faltante aleatorio condicional (MAR)",
+     "ok": false,
+     "why": "En MAR las variables observadas bastarían para explicar la omisión, y aquí no bastan."
+    },
+    {
+     "t": "Faltante completamente aleatorio (MCAR)",
+     "ok": false,
+     "why": "Implicaría que la omisión no depende de nada."
+    },
+    {
+     "t": "Error de redondeo en la captura",
+     "ok": false,
+     "why": "No es un mecanismo de datos faltantes."
+    },
+    {
+     "t": "Faltante no aleatorio (MNAR)",
+     "ok": true,
+     "why": "La probabilidad de faltar depende del propio valor no observado."
+    }
+   ],
+   "concept": "El mecanismo de ausencia condiciona qué tratamiento es válido.",
+   "pitfall": "Imputar la media y asumir que no hay sesgo.",
+   "sec": 90,
+   "refs": [
+    "nist"
+   ],
+   "tags": [
+    "datos faltantes"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "estadistica-065",
+   "sub": "Interpretación",
+   "comp": "Ordenar un análisis exploratorio",
+   "level": 1,
+   "type": "order",
+   "stem": "Ordena un flujo razonable para analizar una base nueva antes de modelar.",
+   "items": [
+    "Entender la pregunta y el significado de las variables",
+    "Revisar tipos, faltantes y duplicados",
+    "Explorar cada variable por separado",
+    "Explorar relaciones entre variables",
+    "Ajustar el modelo y revisar sus supuestos"
+   ],
+   "why": "Se avanza desde el contexto y la calidad de los datos hacia relaciones y modelos.",
+   "concept": "El análisis exploratorio previene conclusiones sobre datos defectuosos.",
+   "pitfall": "Modelar antes de mirar los datos.",
+   "sec": 40,
+   "refs": [
+    "nist"
+   ],
+   "tags": [
+    "interpretación"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  }
+ ],
+ "mixed": [
+  "estadistica-001",
+  "estadistica-002",
+  "estadistica-003",
+  "estadistica-004",
+  "estadistica-005",
+  "estadistica-006",
+  "estadistica-007",
+  "estadistica-008",
+  "estadistica-009",
+  "estadistica-010",
+  "estadistica-011",
+  "estadistica-012",
+  "estadistica-013",
+  "estadistica-014",
+  "estadistica-015",
+  "estadistica-016",
+  "estadistica-017",
+  "estadistica-018",
+  "estadistica-019",
+  "estadistica-020",
+  "estadistica-021",
+  "estadistica-022",
+  "estadistica-023",
+  "estadistica-024",
+  "estadistica-025",
+  "estadistica-026",
+  "estadistica-027",
+  "estadistica-028",
+  "estadistica-029",
+  "estadistica-030",
+  "estadistica-031",
+  "estadistica-032",
+  "estadistica-033",
+  "estadistica-034",
+  "estadistica-035",
+  "estadistica-036",
+  "estadistica-037",
+  "estadistica-038",
+  "estadistica-039",
+  "estadistica-040",
+  "estadistica-041",
+  "estadistica-042",
+  "estadistica-043",
+  "estadistica-044",
+  "estadistica-045",
+  "estadistica-046",
+  "estadistica-047",
+  "estadistica-048",
+  "estadistica-049",
+  "estadistica-050",
+  "estadistica-051",
+  "estadistica-052",
+  "estadistica-053",
+  "estadistica-054",
+  "estadistica-055",
+  "estadistica-056",
+  "estadistica-057",
+  "estadistica-058",
+  "estadistica-059",
+  "estadistica-060",
+  "estadistica-061",
+  "estadistica-062",
+  "estadistica-063",
+  "estadistica-064",
+  "estadistica-065"
+ ]
+}

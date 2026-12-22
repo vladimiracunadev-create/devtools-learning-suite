@@ -1,6 +1,6 @@
-# Microsistemas Hub (HUB CLI)
+# DevTools Learning Suite Hub (HUB CLI)
 
-El **Hub** es la capa de gestion centralizada de Microsistemas que permite interactuar con todas las micro-aplicaciones de forma unificada desde la linea de comandos.
+El **Hub** es la capa de gestion centralizada de DevTools Learning Suite que permite interactuar con todas las micro-aplicaciones de forma unificada desde la linea de comandos.
 
 ## 🚀 Concepto
 

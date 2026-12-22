@@ -1,4 +1,4 @@
-# Especificaciones Tecnicas - Microsistemas Suite
+# Especificaciones Tecnicas - DevTools Learning Suite
 
 Este documento detalla la arquitectura, tecnologias y estandares utilizados en el proyecto para asegurar su escalabilidad y mantenibilidad.
 
@@ -89,11 +89,11 @@ Para garantizar la **Resiliencia Operativa**, todas las micro-apps deben impleme
 
 ## 🛠️ Mantenimiento y Extensiones
 
-Para anadir un nuevo microsistema de forma profesional, utiliza el **Skill de Integracion**:
+Para anadir una nueva microapp de forma profesional, utiliza el **Skill de Integracion**:
 
 ```bash
 # Leer el playbook completo de 6 pasos:
-cat skills/integrar-microsistema/skill.md
+cat skills/integrar-microapp/skill.md
 ```
 
 Flujo resumido (ver skill para detalle):
@@ -105,7 +105,7 @@ Flujo resumido (ver skill para detalle):
 5. **Chequeos**: `make hub-list`, `make catalog`, `make validate`, `make test`.
 6. **Evidencia**: Reportar archivos modificados y outputs de checks.
 
-Plantillas disponibles en `skills/integrar-microsistema/templates/`.
+Plantillas disponibles en `skills/integrar-microapp/templates/`.
 
 ---
 

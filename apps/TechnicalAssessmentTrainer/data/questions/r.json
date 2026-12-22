@@ -1,0 +1,2218 @@
+{
+ "schemaVersion": 1,
+ "area": "r",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "rintro",
+   "title": "An Introduction to R",
+   "url": "https://cran.r-project.org/doc/manuals/r-release/R-intro.html"
+  },
+  {
+   "id": "rlang",
+   "title": "R Language Definition",
+   "url": "https://cran.r-project.org/doc/manuals/r-release/R-lang.html"
+  },
+  {
+   "id": "tibble",
+   "title": "Tibbles",
+   "url": "https://tibble.tidyverse.org/reference/subsetting.html"
+  },
+  {
+   "id": "dplyr-filter",
+   "title": "dplyr: filter",
+   "url": "https://dplyr.tidyverse.org/reference/filter.html"
+  },
+  {
+   "id": "dplyr-summarise",
+   "title": "dplyr: summarise",
+   "url": "https://dplyr.tidyverse.org/reference/summarise.html"
+  },
+  {
+   "id": "dplyr-mutate",
+   "title": "dplyr: mutate",
+   "url": "https://dplyr.tidyverse.org/reference/mutate.html"
+  },
+  {
+   "id": "dplyr-join",
+   "title": "dplyr: mutating joins",
+   "url": "https://dplyr.tidyverse.org/reference/mutate-joins.html"
+  },
+  {
+   "id": "dplyr-casewhen",
+   "title": "dplyr: case_when",
+   "url": "https://dplyr.tidyverse.org/reference/case_when.html"
+  },
+  {
+   "id": "tidyr-longer",
+   "title": "tidyr: pivot_longer",
+   "url": "https://tidyr.tidyverse.org/reference/pivot_longer.html"
+  },
+  {
+   "id": "tidyr-wider",
+   "title": "tidyr: pivot_wider",
+   "url": "https://tidyr.tidyverse.org/reference/pivot_wider.html"
+  },
+  {
+   "id": "readr-delim",
+   "title": "readr: read_delim",
+   "url": "https://readr.tidyverse.org/reference/read_delim.html"
+  },
+  {
+   "id": "gg-aes",
+   "title": "ggplot2: especificaciones estéticas",
+   "url": "https://ggplot2.tidyverse.org/reference/aes.html"
+  },
+  {
+   "id": "gg-bar",
+   "title": "ggplot2: geom_bar",
+   "url": "https://ggplot2.tidyverse.org/reference/geom_bar.html"
+  },
+  {
+   "id": "gg-ref",
+   "title": "ggplot2: referencia",
+   "url": "https://ggplot2.tidyverse.org/reference/index.html"
+  },
+  {
+   "id": "r-lm",
+   "title": "stats: lm",
+   "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html"
+  },
+  {
+   "id": "r-glm",
+   "title": "stats: glm",
+   "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/glm.html"
+  },
+  {
+   "id": "r-predictglm",
+   "title": "stats: predict.glm",
+   "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/predict.glm.html"
+  },
+  {
+   "id": "py-range",
+   "title": "Python: range",
+   "url": "https://docs.python.org/3/library/stdtypes.html#range"
+  },
+  {
+   "id": "pandas-compare",
+   "title": "pandas: comparación con R",
+   "url": "https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_r.html"
+  },
+  {
+   "id": "r-order",
+   "title": "base: order",
+   "url": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/order.html"
+  },
+  {
+   "id": "r-lapply",
+   "title": "base: lapply",
+   "url": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/lapply.html"
+  },
+  {
+   "id": "r-apply",
+   "title": "base: apply",
+   "url": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/apply.html"
+  },
+  {
+   "id": "r-table",
+   "title": "base: table",
+   "url": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/table.html"
+  },
+  {
+   "id": "r-cut",
+   "title": "base: cut",
+   "url": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/cut.html"
+  },
+  {
+   "id": "r-merge",
+   "title": "base: merge",
+   "url": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/merge.html"
+  },
+  {
+   "id": "r-asdate",
+   "title": "base: as.Date",
+   "url": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/as.Date.html"
+  },
+  {
+   "id": "r-allequal",
+   "title": "base: all.equal",
+   "url": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/all.equal.html"
+  },
+  {
+   "id": "r-sd",
+   "title": "stats: sd",
+   "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/sd.html"
+  },
+  {
+   "id": "dplyr-across",
+   "title": "dplyr: across",
+   "url": "https://dplyr.tidyverse.org/reference/across.html"
+  },
+  {
+   "id": "dplyr-filterjoins",
+   "title": "dplyr: filtering joins",
+   "url": "https://dplyr.tidyverse.org/reference/filter-joins.html"
+  },
+  {
+   "id": "dplyr-slice",
+   "title": "dplyr: slice",
+   "url": "https://dplyr.tidyverse.org/reference/slice.html"
+  },
+  {
+   "id": "dplyr-lag",
+   "title": "dplyr: lead y lag",
+   "url": "https://dplyr.tidyverse.org/reference/lead-lag.html"
+  },
+  {
+   "id": "tidyr-dropna",
+   "title": "tidyr: drop_na",
+   "url": "https://tidyr.tidyverse.org/reference/drop_na.html"
+  },
+  {
+   "id": "gg-facet",
+   "title": "ggplot2: facet_wrap",
+   "url": "https://ggplot2.tidyverse.org/reference/facet_wrap.html"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Vector atómico",
+   "def": "Secuencia de elementos de un mismo tipo básico."
+  },
+  {
+   "term": "Factor",
+   "def": "Variable categórica almacenada como códigos con niveles."
+  },
+  {
+   "term": "NA",
+   "def": "Marca de valor faltante o desconocido."
+  },
+  {
+   "term": "Reciclaje",
+   "def": "Repetición de un vector corto para operar con uno más largo."
+  },
+  {
+   "term": "Tibble",
+   "def": "Variante de data frame del tidyverse con reglas más estrictas."
+  },
+  {
+   "term": "Tidy data",
+   "def": "Cada variable en una columna y cada observación en una fila."
+  },
+  {
+   "term": "Pipe",
+   "def": "Operador que pasa el resultado como primer argumento de la función siguiente."
+  }
+ ],
+ "questions": [
+  {
+   "id": "r-001",
+   "sub": "Vectores",
+   "comp": "Predecir la coerción de tipos",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Cuál es la clase de `x`?",
+   "code": {
+    "lang": "r",
+    "text": "x <- c(1, \"2\", TRUE)\nclass(x)"
+   },
+   "options": [
+    {
+     "t": "\"numeric\"",
+     "ok": false,
+     "why": "El texto \"2\" no se convierte a número automáticamente."
+    },
+    {
+     "t": "\"list\"",
+     "ok": false,
+     "why": "`c()` con valores atómicos produce un vector atómico."
+    },
+    {
+     "t": "\"logical\"",
+     "ok": false,
+     "why": "TRUE se promueve al tipo más general, no al revés."
+    },
+    {
+     "t": "\"character\"",
+     "ok": true,
+     "why": "Un vector atómico tiene un solo tipo; al haber texto, todo se convierte a carácter."
+    }
+   ],
+   "concept": "La coerción va de lógico a entero, a doble y a carácter.",
+   "pitfall": "Esperar tipos mezclados en un vector.",
+   "sec": 45,
+   "refs": [
+    "rintro"
+   ],
+   "tags": [
+    "vectores",
+    "coercion"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-002",
+   "sub": "Vectores",
+   "comp": "Aplicar la regla de reciclaje",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué muestra este código R?",
+   "code": {
+    "lang": "r",
+    "text": "a <- c(1, 2, 3, 4)\nb <- c(10, 20)\na + b"
+   },
+   "options": [
+    {
+     "t": "11 22",
+     "ok": false,
+     "why": "El resultado tiene la longitud del vector más largo."
+    },
+    {
+     "t": "11 22 3 4",
+     "ok": false,
+     "why": "R no deja los elementos sobrantes sin operar."
+    },
+    {
+     "t": "Un error por longitudes distintas",
+     "ok": false,
+     "why": "Con longitudes múltiplos el reciclaje es silencioso."
+    },
+    {
+     "t": "11 22 13 24",
+     "ok": true,
+     "why": "El vector corto se repite hasta igualar la longitud del largo."
+    }
+   ],
+   "concept": "Las operaciones aritméticas son vectorizadas y reciclan.",
+   "pitfall": "No notar un reciclaje involuntario.",
+   "sec": 45,
+   "refs": [
+    "rintro",
+    "rlang"
+   ],
+   "tags": [
+    "vectores",
+    "reciclaje"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-003",
+   "sub": "Indexación",
+   "comp": "Interpretar índices negativos",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué muestra este código R?",
+   "code": {
+    "lang": "r",
+    "text": "v <- c(5, 8, 13, 21)\nv[-1]"
+   },
+   "options": [
+    {
+     "t": "5 8 13",
+     "ok": false,
+     "why": "Se excluye la primera posición, no la última."
+    },
+    {
+     "t": "8 13 21",
+     "ok": true,
+     "why": "Un índice negativo excluye esa posición; R indexa desde 1."
+    },
+    {
+     "t": "Un error por índice fuera de rango",
+     "ok": false,
+     "why": "Los índices negativos son válidos y significan exclusión."
+    },
+    {
+     "t": "21",
+     "ok": false,
+     "why": "Ese es el comportamiento de `v[-1]` en Python, no en R."
+    }
+   ],
+   "concept": "En R los índices parten en 1 y el signo menos excluye.",
+   "pitfall": "Trasladar la indexación negativa de Python.",
+   "sec": 45,
+   "refs": [
+    "rlang",
+    "rintro"
+   ],
+   "tags": [
+    "indexacion",
+    "python"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-004",
+   "sub": "Valores faltantes",
+   "comp": "Calcular con NA",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué muestra este código R?",
+   "code": {
+    "lang": "r",
+    "text": "x <- c(4, NA, 8)\nc(mean(x), mean(x, na.rm = TRUE))"
+   },
+   "options": [
+    {
+     "t": "6 6",
+     "ok": false,
+     "why": "`mean` no ignora NA por defecto."
+    },
+    {
+     "t": "NA 6",
+     "ok": true,
+     "why": "NA se propaga salvo que se pida quitarlo con `na.rm = TRUE`."
+    },
+    {
+     "t": "NA 4",
+     "ok": false,
+     "why": "Al quitar el NA se divide por 2, no por 3."
+    },
+    {
+     "t": "4 6",
+     "ok": false,
+     "why": "El NA no se trata como cero."
+    }
+   ],
+   "concept": "NA representa un valor desconocido y se propaga.",
+   "pitfall": "Olvidar `na.rm` en las agregaciones.",
+   "sec": 45,
+   "refs": [
+    "rintro"
+   ],
+   "tags": [
+    "na"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-005",
+   "sub": "Valores faltantes",
+   "comp": "Detectar NA correctamente",
+   "level": 2,
+   "type": "single",
+   "stem": "Se quiere contar los faltantes de `x`. ¿Qué expresión devuelve 2?",
+   "code": {
+    "lang": "r",
+    "text": "x <- c(NA, 3, NA, 7)"
+   },
+   "options": [
+    {
+     "t": "sum(x == NA)",
+     "ok": false,
+     "why": "Comparar con NA da NA en cada posición, así que la suma es NA."
+    },
+    {
+     "t": "length(x[x == NA])",
+     "ok": false,
+     "why": "Indexar con NA lógicos devuelve cuatro NA, así que da 4."
+    },
+    {
+     "t": "sum(is.na(x))",
+     "ok": true,
+     "why": "`is.na` devuelve un lógico por elemento y `sum` cuenta los TRUE."
+    },
+    {
+     "t": "length(is.na(x))",
+     "ok": false,
+     "why": "Devuelve 4, el largo del vector lógico."
+    }
+   ],
+   "concept": "Los faltantes se detectan con `is.na`, no con `==`.",
+   "pitfall": "Usar `== NA`.",
+   "sec": 45,
+   "refs": [
+    "rlang",
+    "rintro"
+   ],
+   "tags": [
+    "na"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-006",
+   "sub": "Factores",
+   "comp": "Convertir un factor a número",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué devuelve la última línea?",
+   "code": {
+    "lang": "r",
+    "text": "f <- factor(c(\"10\", \"5\", \"10\"))\nas.numeric(f)"
+   },
+   "options": [
+    {
+     "t": "NA NA NA",
+     "ok": false,
+     "why": "La conversión es válida: entrega códigos enteros."
+    },
+    {
+     "t": "2 1 2",
+     "ok": false,
+     "why": "El orden de niveles es alfabético, no numérico."
+    },
+    {
+     "t": "10 5 10",
+     "ok": false,
+     "why": "Para eso se usa `as.numeric(as.character(f))`."
+    },
+    {
+     "t": "1 2 1",
+     "ok": true,
+     "why": "Devuelve los códigos internos; los niveles se ordenan como texto: \"10\" antes que \"5\"."
+    }
+   ],
+   "concept": "Un factor guarda códigos enteros y una tabla de niveles.",
+   "pitfall": "Convertir directamente un factor numérico.",
+   "sec": 60,
+   "refs": [
+    "rintro",
+    "rlang"
+   ],
+   "tags": [
+    "factores"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-007",
+   "sub": "Factores",
+   "comp": "Asignar un nivel inexistente",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué muestra este código R?",
+   "code": {
+    "lang": "r",
+    "text": "f <- factor(c(\"bajo\", \"alto\"))\nf[1] <- \"medio\"\nis.na(f[1])"
+   },
+   "options": [
+    {
+     "t": "FALSE, porque el nivel se agrega solo",
+     "ok": false,
+     "why": "Los niveles no se amplían al asignar."
+    },
+    {
+     "t": "FALSE, porque f pasa a ser de tipo texto",
+     "ok": false,
+     "why": "La asignación no cambia la clase del factor."
+    },
+    {
+     "t": "TRUE, con una advertencia de nivel inválido",
+     "ok": true,
+     "why": "\"medio\" no está entre los niveles, así que se guarda NA."
+    },
+    {
+     "t": "Un error que detiene la ejecución",
+     "ok": false,
+     "why": "R emite una advertencia y continúa."
+    }
+   ],
+   "concept": "Los valores de un factor se limitan a sus `levels`.",
+   "pitfall": "No agregar el nivel antes de recodificar.",
+   "sec": 60,
+   "refs": [
+    "rintro"
+   ],
+   "tags": [
+    "factores",
+    "na"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-008",
+   "sub": "Data frames",
+   "comp": "Seleccionar filas y columnas",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué devuelve la última línea?",
+   "code": {
+    "lang": "r",
+    "text": "df <- data.frame(id = 1:3, monto = c(50, 120, 90))\ndf[df$monto > 80, \"id\"]"
+   },
+   "options": [
+    {
+     "t": "El vector 120 90",
+     "ok": false,
+     "why": "Esos son los montos, no los identificadores."
+    },
+    {
+     "t": "El vector 2 3",
+     "ok": true,
+     "why": "Filtra las filas por la condición y, al pedir una sola columna, simplifica a vector."
+    },
+    {
+     "t": "Un data frame con id y monto",
+     "ok": false,
+     "why": "Solo se pidió la columna id."
+    },
+    {
+     "t": "El vector FALSE TRUE TRUE",
+     "ok": false,
+     "why": "Ese es el resultado de la condición, usado para filtrar."
+    }
+   ],
+   "concept": "`df[filas, columnas]` es la indexación básica.",
+   "pitfall": "Olvidar la coma y seleccionar columnas por error.",
+   "sec": 45,
+   "refs": [
+    "rintro",
+    "rlang"
+   ],
+   "tags": [
+    "dataframe",
+    "indexacion"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-009",
+   "sub": "Indexación",
+   "comp": "Distinguir corchetes simples y dobles",
+   "level": 2,
+   "type": "single",
+   "stem": "Dada la lista `l`, ¿qué afirmación es correcta?",
+   "code": {
+    "lang": "r",
+    "text": "l <- list(a = 1:3, b = \"x\")"
+   },
+   "options": [
+    {
+     "t": "l[\"a\"] es una lista y l[[\"a\"]] es el vector",
+     "ok": true,
+     "why": "`[` conserva el contenedor; `[[` extrae el elemento."
+    },
+    {
+     "t": "Ambas formas devuelven el mismo vector",
+     "ok": false,
+     "why": "Solo `[[` y `$` extraen el contenido."
+    },
+    {
+     "t": "Ambas formas devuelven una lista de largo 1",
+     "ok": false,
+     "why": "`[[` devuelve el objeto almacenado."
+    },
+    {
+     "t": "l[\"a\"] es el vector y l[[\"a\"]] es una lista",
+     "ok": false,
+     "why": "Los roles están invertidos."
+    }
+   ],
+   "concept": "`[` obtiene un subconjunto y `[[` un elemento.",
+   "pitfall": "Aplicar `sum()` al resultado de `l[\"a\"]`.",
+   "sec": 60,
+   "refs": [
+    "rlang"
+   ],
+   "tags": [
+    "listas",
+    "indexacion"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-010",
+   "sub": "Data frames",
+   "comp": "Anticipar la simplificación en data.frame y tibble",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué diferencia hay entre `df[, 1]` y `tb[, 1]`?",
+   "code": {
+    "lang": "r",
+    "text": "library(tibble)\ndf <- data.frame(a = 1:2, b = 3:4)\ntb <- as_tibble(df)"
+   },
+   "options": [
+    {
+     "t": "df entrega un data frame y tb un vector",
+     "ok": false,
+     "why": "Es al revés."
+    },
+    {
+     "t": "Ambos entregan una tabla de una columna",
+     "ok": false,
+     "why": "El data.frame usa `drop = TRUE` al pedir una sola columna."
+    },
+    {
+     "t": "Ambos entregan un vector de enteros",
+     "ok": false,
+     "why": "El tibble no simplifica con `[`."
+    },
+    {
+     "t": "df entrega un vector y tb un tibble de una columna",
+     "ok": true,
+     "why": "El data.frame simplifica por defecto; el tibble mantiene su estructura con `[`."
+    }
+   ],
+   "concept": "Un tibble tiene un subconjunto más estricto y predecible.",
+   "pitfall": "Escribir funciones que asumen un vector y recibir un tibble.",
+   "sec": 60,
+   "refs": [
+    "tibble"
+   ],
+   "tags": [
+    "tibble",
+    "dataframe"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-011",
+   "sub": "dplyr",
+   "comp": "Seguir una cadena filter y summarise",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué contiene el resultado?",
+   "code": {
+    "lang": "r",
+    "text": "library(dplyr)\nv <- tibble(region = c(\"N\", \"N\", \"S\", \"S\"), monto = c(10, 30, 5, 100))\nv |>\n  filter(monto >= 10) |>\n  group_by(region) |>\n  summarise(total = sum(monto), n = n())"
+   },
+   "options": [
+    {
+     "t": "N: total 40, n 2; S: total 105, n 2",
+     "ok": false,
+     "why": "La fila con monto 5 no pasa el filtro."
+    },
+    {
+     "t": "N: total 30, n 1; S: total 100, n 1",
+     "ok": false,
+     "why": "`>=` incluye el valor 10."
+    },
+    {
+     "t": "Una sola fila: total 140, n 3",
+     "ok": false,
+     "why": "`group_by` produce una fila por región."
+    },
+    {
+     "t": "N: total 40, n 2; S: total 100, n 1",
+     "ok": true,
+     "why": "El filtro elimina la venta de 5 antes de agrupar."
+    }
+   ],
+   "concept": "Los verbos se aplican en el orden de la cadena.",
+   "pitfall": "Confundir filtrar antes y después de agregar.",
+   "sec": 60,
+   "refs": [
+    "dplyr-summarise",
+    "dplyr-filter"
+   ],
+   "tags": [
+    "dplyr",
+    "agrupacion"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-012",
+   "sub": "dplyr",
+   "comp": "Distinguir mutate y summarise agrupados",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuántas filas y qué valores de `prom` resultan?",
+   "code": {
+    "lang": "r",
+    "text": "library(dplyr)\nd <- tibble(g = c(\"a\", \"a\", \"b\"), x = c(2, 4, 9))\nd |> group_by(g) |> mutate(prom = mean(x))"
+   },
+   "options": [
+    {
+     "t": "3 filas, con prom 5, 5 y 5",
+     "ok": false,
+     "why": "El promedio se calcula por grupo, no global."
+    },
+    {
+     "t": "3 filas, con prom 3, 3 y 9",
+     "ok": true,
+     "why": "`mutate` conserva las filas y repite el agregado dentro de cada grupo."
+    },
+    {
+     "t": "3 filas, con prom 2, 4 y 9",
+     "ok": false,
+     "why": "`mean` opera sobre el grupo completo, no fila a fila."
+    },
+    {
+     "t": "2 filas, con prom 3 y 9",
+     "ok": false,
+     "why": "Ese sería el resultado de `summarise`."
+    }
+   ],
+   "concept": "`mutate` agrega columnas; `summarise` reduce cada grupo.",
+   "pitfall": "Usar `summarise` cuando se necesita conservar el detalle.",
+   "sec": 45,
+   "refs": [
+    "dplyr-mutate",
+    "dplyr-summarise"
+   ],
+   "tags": [
+    "dplyr",
+    "ventana"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-013",
+   "sub": "dplyr",
+   "comp": "Predecir el resultado de un left_join",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Cuántas filas tiene el resultado?",
+   "code": {
+    "lang": "r",
+    "text": "library(dplyr)\nclientes <- tibble(id = c(1, 2, 3))\npagos <- tibble(id = c(1, 1, 4), monto = c(5, 7, 9))\nleft_join(clientes, pagos, by = \"id\")"
+   },
+   "options": [
+    {
+     "t": "4",
+     "ok": true,
+     "why": "El cliente 1 coincide dos veces; 2 y 3 quedan con NA; el id 4 no entra."
+    },
+    {
+     "t": "5",
+     "ok": false,
+     "why": "El id 4 solo está a la derecha y `left_join` no lo conserva."
+    },
+    {
+     "t": "2",
+     "ok": false,
+     "why": "Esas son las filas de un `inner_join`."
+    },
+    {
+     "t": "3",
+     "ok": false,
+     "why": "Las coincidencias múltiples duplican la fila de la izquierda."
+    }
+   ],
+   "concept": "`left_join` conserva todas las filas izquierdas y puede multiplicarlas.",
+   "pitfall": "Sumar después de un join sin revisar duplicados.",
+   "sec": 60,
+   "refs": [
+    "dplyr-join"
+   ],
+   "tags": [
+    "dplyr",
+    "join"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-014",
+   "sub": "dplyr",
+   "comp": "Tratar NA al filtrar",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué filas conserva el filtro?",
+   "code": {
+    "lang": "r",
+    "text": "library(dplyr)\nd <- tibble(id = 1:3, estado = c(\"ok\", NA, \"error\"))\nd |> filter(estado != \"ok\")"
+   },
+   "options": [
+    {
+     "t": "Solo la fila con id 3",
+     "ok": true,
+     "why": "`filter` descarta las filas cuya condición es FALSE o NA."
+    },
+    {
+     "t": "Solo la fila con id 2",
+     "ok": false,
+     "why": "La fila 3 cumple claramente la condición."
+    },
+    {
+     "t": "Ninguna fila, porque hay un NA",
+     "ok": false,
+     "why": "El NA afecta solo a su fila."
+    },
+    {
+     "t": "Las filas con id 2 y 3",
+     "ok": false,
+     "why": "NA != \"ok\" da NA, no TRUE."
+    }
+   ],
+   "concept": "Para conservar faltantes hay que agregar `is.na(estado)`.",
+   "pitfall": "Perder registros sin estado en un reporte de errores.",
+   "sec": 60,
+   "refs": [
+    "dplyr-filter"
+   ],
+   "tags": [
+    "dplyr",
+    "na"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-015",
+   "sub": "dplyr",
+   "comp": "Clasificar con case_when",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué valores toma `tramo`?",
+   "code": {
+    "lang": "r",
+    "text": "library(dplyr)\nx <- c(150, 60, NA)\ntramo <- case_when(\n  x > 50 ~ \"medio\",\n  x > 100 ~ \"alto\",\n  .default = \"otro\"\n)"
+   },
+   "options": [
+    {
+     "t": "\"alto\" \"medio\" \"otro\"",
+     "ok": false,
+     "why": "La condición `> 100` nunca se alcanza para 150 por estar después."
+    },
+    {
+     "t": "\"medio\" \"medio\" NA",
+     "ok": false,
+     "why": "Con `.default` las filas sin coincidencia reciben ese valor."
+    },
+    {
+     "t": "\"medio\" \"medio\" \"otro\"",
+     "ok": true,
+     "why": "Gana la primera condición verdadera; el NA no cumple ninguna y cae en el valor por defecto."
+    },
+    {
+     "t": "\"alto\" \"medio\" NA",
+     "ok": false,
+     "why": "No se elige la condición más específica sino la primera."
+    }
+   ],
+   "concept": "`case_when` evalúa las reglas en orden.",
+   "pitfall": "Poner la regla general antes de la específica.",
+   "sec": 60,
+   "refs": [
+    "dplyr-casewhen"
+   ],
+   "tags": [
+    "dplyr",
+    "recodificacion"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-016",
+   "sub": "dplyr",
+   "comp": "Construir un resumen con filtro sobre el agregado",
+   "level": 2,
+   "type": "order",
+   "stem": "Ordena los pasos para obtener las regiones cuyo total de ventas válidas supera un umbral, de mayor a menor. Sigue este criterio: depura las filas antes de agrupar y ordena al final, solo las regiones seleccionadas.",
+   "items": [
+    "filter(estado == \"valida\")",
+    "group_by(region)",
+    "summarise(total = sum(monto))",
+    "filter(total > umbral)",
+    "arrange(desc(total))"
+   ],
+   "why": "Con el criterio pedido: se depuran las filas, se agrupa por región, se agrega, se filtra el total ya calculado y se ordena lo que queda. Otros órdenes pueden dar el mismo resultado, pero no cumplen el criterio.",
+   "concept": "Filtrar filas y filtrar grupos ocurre en momentos distintos.",
+   "pitfall": "Filtrar por el total antes de calcularlo.",
+   "sec": 60,
+   "refs": [
+    "dplyr-summarise",
+    "dplyr-filter"
+   ],
+   "tags": [
+    "dplyr",
+    "pipeline"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-017",
+   "sub": "tidyr",
+   "comp": "Calcular las dimensiones tras pivot_longer",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Cuántas filas tiene `largo`?",
+   "code": {
+    "lang": "r",
+    "text": "library(tidyr)\nancho <- data.frame(id = 1:4, ene = 1:4, feb = 5:8, mar = 9:12)\nlargo <- pivot_longer(ancho, cols = ene:mar,\n                      names_to = \"mes\", values_to = \"ventas\")"
+   },
+   "answer": 12,
+   "tol": 0,
+   "why": "Hay 4 filas originales y 3 columnas pivotadas: 4 x 3 = 12.",
+   "concept": "`pivot_longer` apila las columnas elegidas: filas originales por columnas pivotadas.",
+   "pitfall": "Contar la columna identificadora como pivotada.",
+   "sec": 60,
+   "refs": [
+    "tidyr-longer"
+   ],
+   "tags": [
+    "tidyr",
+    "pivot"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-018",
+   "sub": "tidyr",
+   "comp": "Anticipar combinaciones ausentes en pivot_wider",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué ocurre con la combinación tienda B, mes feb?",
+   "code": {
+    "lang": "r",
+    "text": "library(tidyr)\nd <- data.frame(tienda = c(\"A\", \"A\", \"B\"),\n                mes = c(\"ene\", \"feb\", \"ene\"),\n                v = c(1, 2, 3))\npivot_wider(d, names_from = mes, values_from = v)"
+   },
+   "options": [
+    {
+     "t": "Queda como NA en la columna feb",
+     "ok": true,
+     "why": "Las combinaciones inexistentes se rellenan con NA salvo que se use `values_fill`."
+    },
+    {
+     "t": "La fila de la tienda B se elimina",
+     "ok": false,
+     "why": "Cada identificador conserva su fila."
+    },
+    {
+     "t": "Queda como 0 en la columna feb",
+     "ok": false,
+     "why": "El cero solo aparece si se indica con `values_fill`."
+    },
+    {
+     "t": "La función termina con un error",
+     "ok": false,
+     "why": "No se exige que todas las combinaciones existan."
+    }
+   ],
+   "concept": "`pivot_wider` convierte valores de una columna en columnas.",
+   "pitfall": "Asumir que un faltante equivale a cero.",
+   "sec": 60,
+   "refs": [
+    "tidyr-wider"
+   ],
+   "tags": [
+    "tidyr",
+    "pivot",
+    "na"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-019",
+   "sub": "readr",
+   "comp": "Leer CSV con formato regional",
+   "level": 2,
+   "type": "single",
+   "stem": "Un archivo usa `;` como separador, coma decimal y punto de miles. ¿Qué función de readr está pensada para ese formato?",
+   "options": [
+    {
+     "t": "read_tsv()",
+     "ok": false,
+     "why": "Espera tabuladores como separador."
+    },
+    {
+     "t": "read_csv()",
+     "ok": false,
+     "why": "Espera la coma como separador de campos."
+    },
+    {
+     "t": "read_csv2()",
+     "ok": true,
+     "why": "Usa punto y coma como separador y coma como marca decimal."
+    },
+    {
+     "t": "read_fwf()",
+     "ok": false,
+     "why": "Lee archivos de ancho fijo, sin separador."
+    }
+   ],
+   "concept": "readr ofrece variantes según el delimitador y la configuración regional.",
+   "pitfall": "Leer con `read_csv` y obtener una sola columna.",
+   "sec": 45,
+   "refs": [
+    "readr-delim"
+   ],
+   "tags": [
+    "readr",
+    "csv"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-020",
+   "sub": "readr",
+   "comp": "Preservar ceros iniciales al importar",
+   "level": 3,
+   "type": "single",
+   "stem": "Una columna `codigo` contiene valores como 00123 y debe conservarse como texto. ¿Qué opción de lectura es la más segura?",
+   "options": [
+    {
+     "t": "read_csv(\"a.csv\", col_types = cols(codigo = col_integer()))",
+     "ok": false,
+     "why": "Un entero no conserva ceros a la izquierda."
+    },
+    {
+     "t": "read_csv(\"a.csv\") |> mutate(codigo = as.character(codigo))",
+     "ok": false,
+     "why": "El tipo queda en manos de la inferencia; si la columna se leyó como número, convertirla después no recupera los ceros."
+    },
+    {
+     "t": "read_csv(\"a.csv\", col_types = cols(codigo = col_character()))",
+     "ok": true,
+     "why": "Declara el tipo en la lectura y no depende de la inferencia."
+    },
+    {
+     "t": "read_csv(\"a.csv\", col_names = FALSE)",
+     "ok": false,
+     "why": "Solo cambia el manejo del encabezado, no declara tipos."
+    }
+   ],
+   "concept": "Los identificadores deben tiparse como carácter.",
+   "pitfall": "Confiar en la inferencia para códigos.",
+   "sec": 60,
+   "refs": [
+    "readr-delim"
+   ],
+   "tags": [
+    "readr",
+    "tipos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-021",
+   "sub": "ggplot2",
+   "comp": "Distinguir mapear y fijar un color",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué efecto tiene este código?",
+   "code": {
+    "lang": "r",
+    "text": "library(ggplot2)\nggplot(mtcars, aes(wt, mpg)) +\n  geom_point(aes(color = \"blue\"))"
+   },
+   "options": [
+    {
+     "t": "Un error porque blue no es una columna",
+     "ok": false,
+     "why": "`aes` acepta constantes sin error."
+    },
+    {
+     "t": "Puntos azules y sin ninguna leyenda",
+     "ok": false,
+     "why": "Para eso `color = \"blue\"` debe ir fuera de `aes`."
+    },
+    {
+     "t": "Puntos con color de la escala por defecto y leyenda \"blue\"",
+     "ok": true,
+     "why": "Dentro de `aes`, \"blue\" es un dato constante que se mapea a la escala."
+    },
+    {
+     "t": "Puntos azules con una leyenda llamada blue",
+     "ok": false,
+     "why": "La escala no interpreta el texto como nombre de color."
+    }
+   ],
+   "concept": "`aes` mapea datos; los argumentos fuera de él fijan valores.",
+   "pitfall": "Fijar colores dentro de `aes`.",
+   "sec": 60,
+   "refs": [
+    "gg-aes"
+   ],
+   "tags": [
+    "ggplot2",
+    "visualizacion"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "r-022",
+   "sub": "ggplot2",
+   "comp": "Elegir entre geom_bar y geom_col",
+   "level": 2,
+   "type": "single",
+   "stem": "Tienes una tabla ya resumida con columnas `region` y `total`. ¿Qué capa dibuja barras cuya altura es `total`, con `aes(region, total)`?",
+   "options": [
+    {
+     "t": "geom_histogram()",
+     "ok": false,
+     "why": "Agrupa una variable continua en intervalos."
+    },
+    {
+     "t": "geom_line()",
+     "ok": false,
+     "why": "Dibuja líneas, no barras."
+    },
+    {
+     "t": "geom_bar()",
+     "ok": false,
+     "why": "Por defecto cuenta filas y no admite además un mapeo de y."
+    },
+    {
+     "t": "geom_col()",
+     "ok": true,
+     "why": "Usa directamente el valor de y como altura."
+    }
+   ],
+   "concept": "`geom_bar` cuenta; `geom_col` representa valores.",
+   "pitfall": "Usar `geom_bar` con datos agregados sin cambiar `stat`.",
+   "sec": 45,
+   "refs": [
+    "gg-bar"
+   ],
+   "tags": [
+    "ggplot2"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-023",
+   "sub": "ggplot2",
+   "comp": "Relacionar preguntas analíticas con geometrías",
+   "level": 1,
+   "type": "match",
+   "stem": "Relaciona cada necesidad con la capa de ggplot2 más adecuada.",
+   "pairs": [
+    [
+     "Relación entre dos variables numéricas",
+     "geom_point()"
+    ],
+    [
+     "Distribución de una variable continua",
+     "geom_histogram()"
+    ],
+    [
+     "Evolución de una métrica en el tiempo",
+     "geom_line()"
+    ],
+    [
+     "Mediana y dispersión por categoría",
+     "geom_boxplot()"
+    ]
+   ],
+   "why": "Cada geometría resalta un aspecto distinto de los datos.",
+   "concept": "La geometría depende del tipo de variables y de la pregunta.",
+   "pitfall": "Usar barras para mostrar distribuciones continuas.",
+   "sec": 60,
+   "refs": [
+    "gg-ref"
+   ],
+   "tags": [
+    "ggplot2",
+    "visualizacion"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "r-024",
+   "sub": "Modelos",
+   "comp": "Interpretar un coeficiente de regresión lineal",
+   "level": 2,
+   "type": "single",
+   "stem": "`y` son ventas en miles de pesos y `x` visitas. El modelo `lm(y ~ x)` entrega intercepto 20 y coeficiente de `x` 3. ¿Cómo se interpreta el 3?",
+   "options": [
+    {
+     "t": "La correlación entre visitas y ventas es igual a 3",
+     "ok": false,
+     "why": "Una correlación está entre -1 y 1."
+    },
+    {
+     "t": "Por cada visita adicional, la venta esperada sube 3 mil pesos",
+     "ok": true,
+     "why": "La pendiente es el cambio esperado en y por una unidad de x."
+    },
+    {
+     "t": "Con cero visitas se esperan ventas de 3 mil pesos",
+     "ok": false,
+     "why": "El valor con x igual a cero es el intercepto, 20."
+    },
+    {
+     "t": "Las visitas explican un 3 por ciento de la variación en ventas",
+     "ok": false,
+     "why": "La proporción explicada la mide R cuadrado."
+    }
+   ],
+   "concept": "En una regresión lineal la pendiente cuantifica el cambio esperado.",
+   "pitfall": "Leer la pendiente como causalidad o como correlación.",
+   "sec": 60,
+   "refs": [
+    "r-lm"
+   ],
+   "tags": [
+    "modelos",
+    "regresion"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "r-025",
+   "sub": "Modelos",
+   "comp": "Obtener probabilidades de una regresión logística",
+   "level": 3,
+   "type": "single",
+   "stem": "Se ajustó `m <- glm(fuga ~ antiguedad, family = binomial, data = d)`. ¿Qué entrega `predict(m, nuevos)` sin más argumentos?",
+   "options": [
+    {
+     "t": "Valores en escala log-odds",
+     "ok": true,
+     "why": "El tipo por defecto es el enlace; `type = \"response\"` entrega probabilidades."
+    },
+    {
+     "t": "Clases 0 o 1 ya asignadas",
+     "ok": false,
+     "why": "`predict` no aplica un umbral de clasificación."
+    },
+    {
+     "t": "Probabilidades entre 0 y 1",
+     "ok": false,
+     "why": "Eso requiere `type = \"response\"`."
+    },
+    {
+     "t": "Razones de odds por variable",
+     "ok": false,
+     "why": "Eso se obtiene exponenciando los coeficientes, no con `predict`."
+    }
+   ],
+   "concept": "Un GLM predice por defecto en la escala del enlace.",
+   "pitfall": "Interpretar log-odds como probabilidades.",
+   "sec": 60,
+   "refs": [
+    "r-predictglm",
+    "r-glm"
+   ],
+   "tags": [
+    "modelos",
+    "logistica"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-026",
+   "sub": "Modelos",
+   "comp": "Entender un predictor categórico",
+   "level": 4,
+   "type": "single",
+   "stem": "En `lm(sueldo ~ area)`, `area` es un factor con niveles A, B y C (en ese orden) y contrastes por defecto. ¿Qué representa el coeficiente `areaB`?",
+   "options": [
+    {
+     "t": "La diferencia entre el promedio de B y el de A",
+     "ok": true,
+     "why": "A es la categoría de referencia y queda en el intercepto."
+    },
+    {
+     "t": "La diferencia entre B y el promedio global",
+     "ok": false,
+     "why": "Los contrastes por defecto comparan contra la referencia."
+    },
+    {
+     "t": "El promedio de sueldo del área B",
+     "ok": false,
+     "why": "El promedio de B es el intercepto más ese coeficiente."
+    },
+    {
+     "t": "La diferencia entre el promedio de B y el de C",
+     "ok": false,
+     "why": "C no es la referencia."
+    }
+   ],
+   "concept": "Con contrastes de tratamiento cada coeficiente se compara con el nivel base.",
+   "pitfall": "Leer el coeficiente como promedio absoluto.",
+   "sec": 60,
+   "refs": [
+    "r-lm",
+    "rintro"
+   ],
+   "tags": [
+    "modelos",
+    "factores"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-027",
+   "sub": "R y Python",
+   "comp": "Comparar rangos entre lenguajes",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué diferencia hay entre `1:4` en R y `range(1, 4)` en Python?",
+   "options": [
+    {
+     "t": "Ambos lenguajes excluyen el 4",
+     "ok": false,
+     "why": "El operador `:` incluye ambos extremos."
+    },
+    {
+     "t": "En R incluye el 4 y en Python no",
+     "ok": true,
+     "why": "`1:4` produce 1 2 3 4; `range(1, 4)` produce 1, 2, 3."
+    },
+    {
+     "t": "Ambos lenguajes incluyen el 4",
+     "ok": false,
+     "why": "`range` excluye el límite superior."
+    },
+    {
+     "t": "En R excluye el 4 y en Python sí lo incluye",
+     "ok": false,
+     "why": "Es al revés."
+    }
+   ],
+   "concept": "Los límites de secuencias se definen distinto en cada lenguaje.",
+   "pitfall": "Errores de uno al traducir bucles.",
+   "sec": 30,
+   "refs": [
+    "rlang",
+    "py-range"
+   ],
+   "tags": [
+    "python",
+    "secuencias"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-028",
+   "sub": "R y Python",
+   "comp": "Traducir operaciones de dplyr a pandas",
+   "level": 2,
+   "type": "match",
+   "stem": "Relaciona cada verbo de dplyr con su operación más cercana en pandas.",
+   "pairs": [
+    [
+     "filter()",
+     "df.query()"
+    ],
+    [
+     "arrange()",
+     "df.sort_values()"
+    ],
+    [
+     "mutate()",
+     "df.assign()"
+    ],
+    [
+     "left_join()",
+     "df.merge(how=\"left\")"
+    ]
+   ],
+   "why": "Cada par realiza respectivamente filtrado, orden, creación de columnas y unión por la izquierda.",
+   "concept": "Las operaciones tabulares tienen equivalentes entre ecosistemas.",
+   "pitfall": "Confundir `filter` de dplyr con `DataFrame.filter`, que selecciona etiquetas.",
+   "sec": 60,
+   "refs": [
+    "dplyr-filter",
+    "pandas-compare"
+   ],
+   "tags": [
+    "python",
+    "dplyr",
+    "pandas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-029",
+   "sub": "Valores faltantes",
+   "comp": "Razonar con lógica de tres valores",
+   "level": 4,
+   "type": "multi",
+   "stem": "¿Qué expresiones devuelven un valor distinto de NA?",
+   "options": [
+    {
+     "t": "NA & FALSE",
+     "ok": true,
+     "why": "Es FALSE sin importar el valor desconocido."
+    },
+    {
+     "t": "NA & TRUE",
+     "ok": false,
+     "why": "El resultado depende del valor desconocido: NA."
+    },
+    {
+     "t": "NA == NA",
+     "ok": false,
+     "why": "Comparar dos desconocidos da NA."
+    },
+    {
+     "t": "NA | FALSE",
+     "ok": false,
+     "why": "El resultado depende del valor desconocido: NA."
+    },
+    {
+     "t": "NA | TRUE",
+     "ok": true,
+     "why": "Es TRUE sin importar el valor desconocido."
+    }
+   ],
+   "concept": "R aplica lógica trivalente.",
+   "pitfall": "Suponer que cualquier operación con NA da NA.",
+   "sec": 60,
+   "refs": [
+    "rlang"
+   ],
+   "tags": [
+    "na",
+    "logica"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-030",
+   "sub": "Vectores",
+   "comp": "Distinguir seq_along de 1:length",
+   "level": 4,
+   "type": "tf",
+   "stem": "Si `x` es un vector vacío, `for (i in 1:length(x))` no ejecuta ninguna iteración.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "`1:length(x)` es `1:0`, con dos valores."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Itera con i = 1 e i = 0; debe usarse `seq_along(x)`."
+    }
+   ],
+   "concept": "`1:0` genera la secuencia 1, 0; `seq_along(x)` da una secuencia vacía.",
+   "pitfall": "Usar `1:length(x)` con datos que pueden venir vacíos.",
+   "sec": 45,
+   "refs": [
+    "rlang",
+    "rintro"
+   ],
+   "tags": [
+    "vectores",
+    "bucles"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "r-031",
+   "sub": "Indexación",
+   "comp": "Ordenar un data frame con order",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué devuelve la última línea?",
+   "code": {
+    "lang": "r",
+    "text": "x <- c(30, 10, 20)\norder(x)"
+   },
+   "options": [
+    {
+     "t": "1 3 2",
+     "ok": false,
+     "why": "Esa es la permutación para orden descendente."
+    },
+    {
+     "t": "2 3 1",
+     "ok": true,
+     "why": "El menor está en la posición 2, luego la 3 y por último la 1."
+    },
+    {
+     "t": "3 1 2",
+     "ok": false,
+     "why": "Esos son los rangos de cada elemento."
+    },
+    {
+     "t": "10 20 30",
+     "ok": false,
+     "why": "Eso lo devuelve `sort(x)`."
+    }
+   ],
+   "concept": "`order` entrega la permutación de posiciones que ordena el vector.",
+   "pitfall": "Confundir `order` con `sort` o con el ranking.",
+   "sec": 60,
+   "refs": [
+    "r-order"
+   ],
+   "tags": [
+    "orden",
+    "indexacion"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "r-032",
+   "sub": "Funcionales",
+   "comp": "Distinguir lapply de sapply",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué tipo de objeto son `a` y `b`?",
+   "code": {
+    "lang": "r",
+    "text": "a <- lapply(1:3, function(i) i * 2)\nb <- sapply(1:3, function(i) i * 2)"
+   },
+   "options": [
+    {
+     "t": "a es un vector y b una lista",
+     "ok": false,
+     "why": "Los comportamientos están invertidos."
+    },
+    {
+     "t": "a es una lista y b un vector",
+     "ok": true,
+     "why": "`lapply` siempre devuelve lista; `sapply` simplifica cuando puede."
+    },
+    {
+     "t": "Ambos son listas",
+     "ok": false,
+     "why": "`sapply` simplifica resultados de largo 1."
+    },
+    {
+     "t": "Ambos son vectores",
+     "ok": false,
+     "why": "`lapply` nunca simplifica."
+    }
+   ],
+   "concept": "`vapply` además exige declarar el tipo esperado.",
+   "pitfall": "Depender de la simplificación de `sapply` en código productivo.",
+   "sec": 60,
+   "refs": [
+    "r-lapply"
+   ],
+   "tags": [
+    "apply"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "r-033",
+   "sub": "Funcionales",
+   "comp": "Elegir el margen en apply",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué devuelve la última línea?",
+   "code": {
+    "lang": "r",
+    "text": "m <- matrix(1:6, nrow = 2)\napply(m, 2, sum)"
+   },
+   "options": [
+    {
+     "t": "9 12",
+     "ok": false,
+     "why": "Esas son las sumas por fila, con MARGIN 1."
+    },
+    {
+     "t": "6 15",
+     "ok": false,
+     "why": "La matriz se llena por columnas y tiene tres, no dos grupos."
+    },
+    {
+     "t": "21",
+     "ok": false,
+     "why": "`apply` devuelve un valor por cada columna."
+    },
+    {
+     "t": "3 7 11",
+     "ok": true,
+     "why": "MARGIN 2 recorre columnas: (1,2), (3,4) y (5,6)."
+    }
+   ],
+   "concept": "En `apply`, 1 indica filas y 2 columnas.",
+   "pitfall": "Intercambiar márgenes.",
+   "sec": 60,
+   "refs": [
+    "r-apply"
+   ],
+   "tags": [
+    "apply",
+    "matrices"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "r-034",
+   "sub": "Frecuencias",
+   "comp": "Contar incluyendo faltantes",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué llamada muestra además el conteo de los NA?",
+   "code": {
+    "lang": "r",
+    "text": "x <- c(\"si\", \"no\", NA, \"si\")"
+   },
+   "options": [
+    {
+     "t": "table(x, useNA = \"no\")",
+     "ok": false,
+     "why": "Esta opción nunca incluye los NA."
+    },
+    {
+     "t": "table(x, na.rm = FALSE)",
+     "ok": false,
+     "why": "`table` no controla los NA con ese argumento."
+    },
+    {
+     "t": "table(x)",
+     "ok": false,
+     "why": "Por defecto los NA se excluyen del conteo."
+    },
+    {
+     "t": "table(x, useNA = \"ifany\")",
+     "ok": true,
+     "why": "Agrega una categoría NA cuando hay faltantes."
+    }
+   ],
+   "concept": "`table` omite NA salvo que se indique `useNA`.",
+   "pitfall": "Calcular porcentajes sobre un total sin los faltantes.",
+   "sec": 60,
+   "refs": [
+    "r-table"
+   ],
+   "tags": [
+    "na",
+    "frecuencias"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "r-035",
+   "sub": "Recodificación",
+   "comp": "Predecir los límites de cut",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué niveles asigna este código a los tres valores?",
+   "code": {
+    "lang": "r",
+    "text": "cut(c(0, 10, 20), breaks = c(0, 10, 20),\n    labels = c(\"bajo\", \"alto\"))"
+   },
+   "options": [
+    {
+     "t": "bajo, alto, NA",
+     "ok": false,
+     "why": "Eso se parecería a usar `right = FALSE`."
+    },
+    {
+     "t": "bajo, bajo, alto",
+     "ok": false,
+     "why": "Para incluir el 0 se necesita `include.lowest = TRUE`."
+    },
+    {
+     "t": "NA, bajo, alto",
+     "ok": true,
+     "why": "Los intervalos son (0,10] y (10,20]: el 0 queda fuera."
+    },
+    {
+     "t": "bajo, alto, alto",
+     "ok": false,
+     "why": "El 10 pertenece al primer intervalo, cerrado a la derecha."
+    }
+   ],
+   "concept": "Por defecto `cut` crea intervalos abiertos a la izquierda y cerrados a la derecha.",
+   "pitfall": "Perder el valor mínimo al tramificar.",
+   "sec": 60,
+   "refs": [
+    "r-cut"
+   ],
+   "tags": [
+    "tramos",
+    "factores"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "r-036",
+   "sub": "Cruces",
+   "comp": "Conocer el cruce por defecto de merge",
+   "level": 2,
+   "type": "single",
+   "stem": "Dos data frames comparten la columna `id`. ¿Qué filas entrega `merge(a, b)` sin más argumentos?",
+   "options": [
+    {
+     "t": "Todos los id de a y también de b",
+     "ok": false,
+     "why": "Eso requiere `all = TRUE`."
+    },
+    {
+     "t": "Todos los id de a, con NA si faltan",
+     "ok": false,
+     "why": "Eso requiere `all.x = TRUE`."
+    },
+    {
+     "t": "Cada fila de a con cada fila de b",
+     "ok": false,
+     "why": "El producto cartesiano ocurre con `by` vacío."
+    },
+    {
+     "t": "Solo los id presentes en ambos",
+     "ok": true,
+     "why": "El valor por defecto es `all = FALSE`, un cruce interno."
+    }
+   ],
+   "concept": "`merge` une por las columnas comunes.",
+   "pitfall": "Perder registros sin coincidencia.",
+   "sec": 45,
+   "refs": [
+    "r-merge"
+   ],
+   "tags": [
+    "cruces"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "r-037",
+   "sub": "Fechas",
+   "comp": "Convertir fechas con formato local",
+   "level": 2,
+   "type": "single",
+   "stem": "Una columna trae textos como \"05/11/2026\" (día/mes/año). ¿Cuál es la conversión correcta?",
+   "options": [
+    {
+     "t": "as.Date(x, format = \"%d/%m/%Y\")",
+     "ok": true,
+     "why": "Declara el orden día, mes y año de cuatro dígitos."
+    },
+    {
+     "t": "as.Date(x, format = \"%d/%m/%y\")",
+     "ok": false,
+     "why": "`%y` es el año de dos dígitos."
+    },
+    {
+     "t": "as.Date(x, format = \"%m/%d/%Y\")",
+     "ok": false,
+     "why": "Interpretaría 11 de mayo."
+    },
+    {
+     "t": "as.Date(x)",
+     "ok": false,
+     "why": "Sin formato solo prueba patrones que comienzan por el año."
+    }
+   ],
+   "concept": "El formato describe cómo viene el texto de entrada.",
+   "pitfall": "Aceptar fechas mal interpretadas sin revisarlas.",
+   "sec": 45,
+   "refs": [
+    "r-asdate"
+   ],
+   "tags": [
+    "fechas"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "r-038",
+   "sub": "Números",
+   "comp": "Comparar decimales con tolerancia",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué expresión es adecuada para comprobar que `a` y `b` son numéricamente iguales?",
+   "code": {
+    "lang": "r",
+    "text": "a <- 0.1 + 0.2\nb <- 0.3"
+   },
+   "options": [
+    {
+     "t": "identical(a, b)",
+     "ok": false,
+     "why": "`identical` exige igualdad exacta."
+    },
+    {
+     "t": "a == b",
+     "ok": false,
+     "why": "La comparación exacta da FALSE por la representación binaria."
+    },
+    {
+     "t": "all.equal(a, b) == FALSE",
+     "ok": false,
+     "why": "Cuando hay diferencias `all.equal` devuelve texto, no FALSE."
+    },
+    {
+     "t": "isTRUE(all.equal(a, b))",
+     "ok": true,
+     "why": "`all.equal` compara con tolerancia e `isTRUE` asegura un lógico simple."
+    }
+   ],
+   "concept": "La comparación de dobles requiere tolerancia.",
+   "pitfall": "Usar `all.equal` directamente en un `if` sin `isTRUE`.",
+   "sec": 45,
+   "refs": [
+    "r-allequal"
+   ],
+   "tags": [
+    "float"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "r-039",
+   "sub": "Estadística",
+   "comp": "Calcular la desviación estándar muestral",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué valor devuelve `sd(c(2, 4, 6))`?",
+   "answer": 2,
+   "tol": 0.001,
+   "why": "La media es 4; la suma de cuadrados de las desviaciones es 4 + 0 + 4 = 8; 8 / (3 - 1) = 4 y su raíz es 2.",
+   "concept": "`sd` usa denominador n - 1.",
+   "pitfall": "Dividir por n y obtener la desviación poblacional.",
+   "sec": 60,
+   "refs": [
+    "r-sd"
+   ],
+   "tags": [
+    "estadistica"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "r-040",
+   "sub": "dplyr",
+   "comp": "Nombrar columnas creadas con across",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Cómo se llaman las columnas de métricas del resultado?",
+   "code": {
+    "lang": "r",
+    "text": "library(dplyr)\nd <- tibble(a = 1:3, b = 4:6)\nd |> summarise(across(c(a, b), list(min = min, max = max)))"
+   },
+   "options": [
+    {
+     "t": "a, b",
+     "ok": false,
+     "why": "Eso ocurre al aplicar una sola función."
+    },
+    {
+     "t": "min, max",
+     "ok": false,
+     "why": "Los nombres incluyen también la columna de origen."
+    },
+    {
+     "t": "min_a, max_a, min_b, max_b",
+     "ok": false,
+     "why": "El nombre de la columna va antes que el de la función."
+    },
+    {
+     "t": "a_min, a_max, b_min, b_max",
+     "ok": true,
+     "why": "Con una lista de funciones el nombre por defecto es columna_función."
+    }
+   ],
+   "concept": "`across` aplica funciones a varias columnas.",
+   "pitfall": "Referirse después a nombres que no existen.",
+   "sec": 60,
+   "refs": [
+    "dplyr-across"
+   ],
+   "tags": [
+    "dplyr",
+    "resumen"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "r-041",
+   "sub": "dplyr",
+   "comp": "Encontrar registros sin correspondencia",
+   "level": 2,
+   "type": "single",
+   "stem": "Necesitas las filas de `pedidos` cuyo `cliente_id` no existe en `clientes`, sin agregar columnas. ¿Qué función usas?",
+   "options": [
+    {
+     "t": "left_join()",
+     "ok": false,
+     "why": "Agrega columnas y conserva todas las filas."
+    },
+    {
+     "t": "anti_join()",
+     "ok": true,
+     "why": "Devuelve las filas de la primera tabla sin coincidencia en la segunda."
+    },
+    {
+     "t": "inner_join()",
+     "ok": false,
+     "why": "Conserva solo las coincidencias y agrega columnas."
+    },
+    {
+     "t": "semi_join()",
+     "ok": false,
+     "why": "Devuelve las que sí tienen coincidencia."
+    }
+   ],
+   "concept": "Los joins de filtrado no incorporan columnas de la segunda tabla.",
+   "pitfall": "Confundir `anti_join` con `semi_join`.",
+   "sec": 40,
+   "refs": [
+    "dplyr-filterjoins"
+   ],
+   "tags": [
+    "dplyr",
+    "join",
+    "calidad"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "r-042",
+   "sub": "dplyr",
+   "comp": "Considerar empates en slice_max",
+   "level": 3,
+   "type": "tf",
+   "stem": "`slice_max(ventas, monto, n = 1)` puede devolver más de una fila.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": true,
+     "why": "Si varias filas empatan en el máximo, se devuelven todas."
+    },
+    {
+     "t": "Falso",
+     "ok": false,
+     "why": "Solo se limitaría a una con `with_ties = FALSE`."
+    }
+   ],
+   "concept": "El valor por defecto `with_ties = TRUE` conserva los empates.",
+   "pitfall": "Suponer que n fija siempre la cantidad de filas.",
+   "sec": 40,
+   "refs": [
+    "dplyr-slice"
+   ],
+   "tags": [
+    "dplyr",
+    "ranking"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "r-043",
+   "sub": "dplyr",
+   "comp": "Calcular variaciones con lag",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué valores tiene la columna `delta`?",
+   "code": {
+    "lang": "r",
+    "text": "library(dplyr)\nd <- tibble(mes = 1:3, v = c(100, 130, 120))\nd |> mutate(delta = v - lag(v))"
+   },
+   "options": [
+    {
+     "t": "NA, 30, -10",
+     "ok": true,
+     "why": "`lag` entrega el valor anterior; la primera fila no tiene antecedente."
+    },
+    {
+     "t": "30, -10, NA",
+     "ok": false,
+     "why": "Eso correspondería a comparar con `lead` en sentido inverso."
+    },
+    {
+     "t": "100, 30, -10",
+     "ok": false,
+     "why": "La primera resta involucra un NA y queda en NA."
+    },
+    {
+     "t": "0, 30, -10",
+     "ok": false,
+     "why": "El relleno por defecto es NA, no cero."
+    }
+   ],
+   "concept": "`lag` desplaza el vector una posición según el orden de las filas.",
+   "pitfall": "Calcular variaciones sin ordenar antes los datos.",
+   "sec": 60,
+   "refs": [
+    "dplyr-lag"
+   ],
+   "tags": [
+    "dplyr",
+    "series"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "r-044",
+   "sub": "tidyr",
+   "comp": "Eliminar filas incompletas con criterio",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuántas filas conserva cada llamada, `drop_na(d)` y `drop_na(d, x)`?",
+   "code": {
+    "lang": "r",
+    "text": "library(tidyr)\nd <- data.frame(x = c(1, 2, NA), y = c(\"a\", NA, \"b\"))"
+   },
+   "options": [
+    {
+     "t": "2 y 1",
+     "ok": false,
+     "why": "La llamada sin columnas es la más estricta."
+    },
+    {
+     "t": "1 y 1",
+     "ok": false,
+     "why": "Al revisar solo `x` se conserva la fila con NA en `y`."
+    },
+    {
+     "t": "1 y 2",
+     "ok": true,
+     "why": "Sin columnas revisa todas; con `x` solo descarta el NA de esa columna."
+    },
+    {
+     "t": "0 y 2",
+     "ok": false,
+     "why": "La primera fila está completa y se conserva."
+    }
+   ],
+   "concept": "`drop_na` permite limitar las columnas inspeccionadas.",
+   "pitfall": "Eliminar filas por faltantes en columnas irrelevantes.",
+   "sec": 60,
+   "refs": [
+    "tidyr-dropna"
+   ],
+   "tags": [
+    "tidyr",
+    "na"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "r-045",
+   "sub": "ggplot2",
+   "comp": "Liberar escalas en facetas",
+   "level": 3,
+   "type": "single",
+   "stem": "Cada región tiene ventas de magnitudes muy distintas y quieres que cada panel ajuste su propio eje Y. ¿Qué capa usas?",
+   "options": [
+    {
+     "t": "facet_wrap(~region, scales = \"free_x\")",
+     "ok": false,
+     "why": "Libera el eje X, no el Y."
+    },
+    {
+     "t": "facet_wrap(~region, ncol = 1)",
+     "ok": false,
+     "why": "Cambia la disposición, no las escalas."
+    },
+    {
+     "t": "facet_wrap(~region, scales = \"free_y\")",
+     "ok": true,
+     "why": "Libera solo el eje Y en cada panel."
+    },
+    {
+     "t": "facet_wrap(~region, scales = \"fixed\")",
+     "ok": false,
+     "why": "Es el valor por defecto y comparte las escalas."
+    }
+   ],
+   "concept": "Las escalas libres facilitan ver patrones, pero dificultan comparar niveles.",
+   "pitfall": "Comparar alturas entre paneles con ejes distintos.",
+   "sec": 60,
+   "refs": [
+    "gg-facet"
+   ],
+   "tags": [
+    "ggplot2",
+    "facetas"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  }
+ ],
+ "mixed": [
+  "r-001",
+  "r-002",
+  "r-003",
+  "r-004",
+  "r-005",
+  "r-006",
+  "r-007",
+  "r-008",
+  "r-009",
+  "r-010",
+  "r-011",
+  "r-012",
+  "r-013",
+  "r-014",
+  "r-015",
+  "r-016",
+  "r-017",
+  "r-018",
+  "r-019",
+  "r-020",
+  "r-021",
+  "r-022",
+  "r-023",
+  "r-024",
+  "r-025",
+  "r-026",
+  "r-027",
+  "r-028",
+  "r-029",
+  "r-030",
+  "r-031",
+  "r-032",
+  "r-033",
+  "r-034",
+  "r-035",
+  "r-036",
+  "r-037",
+  "r-038",
+  "r-039",
+  "r-040",
+  "r-041",
+  "r-042",
+  "r-043",
+  "r-044",
+  "r-045"
+ ]
+}

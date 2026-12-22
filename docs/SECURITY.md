@@ -1,6 +1,6 @@
 # Politica de Seguridad (SECURITY.md)
 
-La seguridad es el pilar fundamental de **Microsistemas Suite**. Este documento define nuestra postura oficial y los protocolos de proteccion de datos.
+La seguridad es el pilar fundamental de **DevTools Learning Suite**. Este documento define nuestra postura oficial y los protocolos de proteccion de datos.
 
 La matriz vigente de versiones PHP y la revision de CVE por tecnologia se
 documentan en [`SECURITY_CVE_2026-12.md`](SECURITY_CVE_2026-12.md). La politica tecnica

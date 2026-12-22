@@ -45,7 +45,7 @@ $lastUpdate = file_exists($matrixFile) ? date("d/m/Y H:i", filemtime($matrixFile
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CI/CD Lab Engine | Microsistemas</title>
+    <title>CI/CD Lab Engine | DevTools Learning Suite</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap"
         rel="stylesheet">
     <style>

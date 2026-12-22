@@ -1,10 +1,10 @@
 <?php
 require_once __DIR__ . '/../../vendor/autoload.php';
 
-use Microsistemas\Core\Config;
+use DevToolsSuite\Core\Config;
 
 /**
- * Microsistema: Log Viewer
+ * Microapp: Log Viewer
  * Propósito: Visualización segura de logs del sistema en modo lectura.
  */
 
@@ -62,7 +62,7 @@ if ($selectedLog) {
 
 <head>
     <meta charset="UTF-8">
-    <title>Log Viewer | Microsistemas</title>
+    <title>Log Viewer | DevTools Learning Suite</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;

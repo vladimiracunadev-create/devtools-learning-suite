@@ -1,0 +1,1826 @@
+{
+ "schemaVersion": 1,
+ "area": "numpy",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "np-basics",
+   "title": "NumPy: the absolute basics for beginners",
+   "url": "https://numpy.org/doc/stable/user/absolute_beginners.html"
+  },
+  {
+   "id": "np-types",
+   "title": "NumPy: Data types",
+   "url": "https://numpy.org/doc/stable/user/basics.types.html"
+  },
+  {
+   "id": "np-index",
+   "title": "NumPy: Indexing on ndarrays",
+   "url": "https://numpy.org/doc/stable/user/basics.indexing.html"
+  },
+  {
+   "id": "np-copies",
+   "title": "NumPy: Copies and views",
+   "url": "https://numpy.org/doc/stable/user/basics.copies.html"
+  },
+  {
+   "id": "np-broadcast",
+   "title": "NumPy: Broadcasting",
+   "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+  },
+  {
+   "id": "np-reshape",
+   "title": "NumPy: numpy.reshape",
+   "url": "https://numpy.org/doc/stable/reference/generated/numpy.reshape.html"
+  },
+  {
+   "id": "np-nanmean",
+   "title": "NumPy: numpy.nanmean",
+   "url": "https://numpy.org/doc/stable/reference/generated/numpy.nanmean.html"
+  },
+  {
+   "id": "np-std",
+   "title": "NumPy: numpy.std",
+   "url": "https://numpy.org/doc/stable/reference/generated/numpy.std.html"
+  },
+  {
+   "id": "np-linalg",
+   "title": "NumPy: Linear algebra",
+   "url": "https://numpy.org/doc/stable/reference/routines.linalg.html"
+  },
+  {
+   "id": "np-random",
+   "title": "NumPy: Random Generator",
+   "url": "https://numpy.org/doc/stable/reference/random/generator.html"
+  },
+  {
+   "id": "np-stack",
+   "title": "NumPy: numpy.stack",
+   "url": "https://numpy.org/doc/stable/reference/generated/numpy.stack.html"
+  },
+  {
+   "id": "np-unique",
+   "title": "NumPy: numpy.unique",
+   "url": "https://numpy.org/doc/stable/reference/generated/numpy.unique.html"
+  },
+  {
+   "id": "np-argsort",
+   "title": "NumPy: numpy.argsort",
+   "url": "https://numpy.org/doc/stable/reference/generated/numpy.argsort.html"
+  },
+  {
+   "id": "np-isclose",
+   "title": "NumPy: numpy.isclose",
+   "url": "https://numpy.org/doc/stable/reference/generated/numpy.isclose.html"
+  },
+  {
+   "id": "np-average",
+   "title": "NumPy: numpy.average",
+   "url": "https://numpy.org/doc/stable/reference/generated/numpy.average.html"
+  },
+  {
+   "id": "np-searchsorted",
+   "title": "NumPy: numpy.searchsorted",
+   "url": "https://numpy.org/doc/stable/reference/generated/numpy.searchsorted.html"
+  },
+  {
+   "id": "np-ufuncat",
+   "title": "NumPy: numpy.ufunc.at",
+   "url": "https://numpy.org/doc/stable/reference/generated/numpy.ufunc.at.html"
+  },
+  {
+   "id": "np-percentile",
+   "title": "NumPy: numpy.percentile",
+   "url": "https://numpy.org/doc/stable/reference/generated/numpy.percentile.html"
+  },
+  {
+   "id": "np-lstsq",
+   "title": "NumPy: numpy.linalg.lstsq",
+   "url": "https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html"
+  },
+  {
+   "id": "np-sliding",
+   "title": "NumPy: numpy.lib.stride_tricks.sliding_window_view",
+   "url": "https://numpy.org/doc/stable/reference/generated/numpy.lib.stride_tricks.sliding_window_view.html"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "ndarray",
+   "def": "Arreglo n-dimensional de elementos de un mismo tipo."
+  },
+  {
+   "term": "shape",
+   "def": "Tupla con el largo de cada dimensión de un arreglo."
+  },
+  {
+   "term": "dtype",
+   "def": "Tipo de dato común a los elementos de un arreglo."
+  },
+  {
+   "term": "Vista",
+   "def": "Arreglo que comparte los datos de otro; modificarlo altera el original."
+  },
+  {
+   "term": "Broadcasting",
+   "def": "Reglas para operar arreglos de formas distintas pero compatibles."
+  },
+  {
+   "term": "Semilla",
+   "def": "Valor inicial que hace reproducible una secuencia pseudoaleatoria."
+  }
+ ],
+ "questions": [
+  {
+   "id": "numpy-001",
+   "sub": "ndarray",
+   "comp": "Leer shape, ndim y size",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.array([[1, 2, 3], [4, 5, 6]])\nprint(a.shape, a.ndim, a.size)"
+   },
+   "options": [
+    {
+     "t": "(3, 2) 2 6",
+     "ok": false,
+     "why": "shape se expresa como (filas, columnas)."
+    },
+    {
+     "t": "(2, 3) 2 6",
+     "ok": true,
+     "why": "Hay 2 filas y 3 columnas: 2 dimensiones y 6 elementos."
+    },
+    {
+     "t": "(2, 3) 6 2",
+     "ok": false,
+     "why": "ndim es el número de dimensiones y size el de elementos."
+    },
+    {
+     "t": "(2, 3) 2 2",
+     "ok": false,
+     "why": "size cuenta todos los elementos, no las filas."
+    }
+   ],
+   "concept": "shape, ndim y size describen la geometría del arreglo.",
+   "pitfall": "Confundir size con len, que solo cuenta la primera dimensión.",
+   "sec": 40,
+   "refs": [
+    "np-basics"
+   ],
+   "tags": [
+    "ndarray"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-002",
+   "sub": "dtype",
+   "comp": "Anticipar el tipo al mezclar valores",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.array([1, 2.5, 3])\nprint(a.dtype)"
+   },
+   "options": [
+    {
+     "t": "object",
+     "ok": false,
+     "why": "Los números se representan con un tipo numérico común."
+    },
+    {
+     "t": "float32",
+     "ok": false,
+     "why": "La precisión por defecto para decimales es de 64 bits."
+    },
+    {
+     "t": "int64",
+     "ok": false,
+     "why": "Convertir 2.5 a entero perdería información."
+    },
+    {
+     "t": "float64",
+     "ok": true,
+     "why": "Un ndarray tiene un solo tipo; enteros y un decimal se promueven a float64."
+    }
+   ],
+   "concept": "NumPy elige un dtype común capaz de representar todos los valores.",
+   "pitfall": "Esperar tipos distintos por elemento, como en una lista.",
+   "sec": 40,
+   "refs": [
+    "np-types"
+   ],
+   "tags": [
+    "dtype"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-003",
+   "sub": "dtype",
+   "comp": "Prever el truncamiento al asignar en un arreglo entero",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.array([1, 2, 3])\na[0] = 9.8\nprint(a)"
+   },
+   "options": [
+    {
+     "t": "Lanza TypeError",
+     "ok": false,
+     "why": "Asignar un float a un elemento entero está permitido y trunca."
+    },
+    {
+     "t": "[9.8 2.  3. ]",
+     "ok": false,
+     "why": "La asignación no cambia el dtype del arreglo."
+    },
+    {
+     "t": "[10  2  3]",
+     "ok": false,
+     "why": "No se redondea al entero más cercano."
+    },
+    {
+     "t": "[9 2 3]",
+     "ok": true,
+     "why": "El arreglo es entero: 9.8 se trunca a 9 al guardarse."
+    }
+   ],
+   "concept": "El dtype se fija al crear el arreglo.",
+   "pitfall": "Perder decimales al escribir sobre un arreglo entero.",
+   "sec": 55,
+   "refs": [
+    "np-types"
+   ],
+   "tags": [
+    "dtype"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-004",
+   "sub": "dtype",
+   "comp": "Reconocer el desbordamiento de enteros pequeños",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.array([100], dtype=np.int8)\nprint(a + a)"
+   },
+   "options": [
+    {
+     "t": "[200]",
+     "ok": false,
+     "why": "La suma de dos int8 sigue siendo int8."
+    },
+    {
+     "t": "Lanza OverflowError",
+     "ok": false,
+     "why": "En operaciones entre arreglos el desbordamiento es silencioso."
+    },
+    {
+     "t": "[127]",
+     "ok": false,
+     "why": "NumPy no satura en el máximo."
+    },
+    {
+     "t": "[-56]",
+     "ok": true,
+     "why": "int8 llega hasta 127; 200 se envuelve a 200 - 256 = -56."
+    }
+   ],
+   "concept": "Los enteros de ancho fijo desbordan sin aviso en operaciones de arreglos.",
+   "pitfall": "Reducir el dtype para ahorrar memoria sin revisar el rango.",
+   "sec": 75,
+   "refs": [
+    "np-types"
+   ],
+   "tags": [
+    "dtype"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-005",
+   "sub": "Slicing",
+   "comp": "Seleccionar submatrices",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.arange(9).reshape(3, 3)\nprint(a[:, 2])"
+   },
+   "options": [
+    {
+     "t": "[1 4 7]",
+     "ok": false,
+     "why": "Sería la columna de índice 1."
+    },
+    {
+     "t": "[2 5 8]",
+     "ok": true,
+     "why": "[:, 2] toma todas las filas de la columna de índice 2 en la matriz 3x3."
+    },
+    {
+     "t": "[3 4 5]",
+     "ok": false,
+     "why": "Sería la fila de índice 1."
+    },
+    {
+     "t": "[6 7 8]",
+     "ok": false,
+     "why": "Sería la fila de índice 2, a[2, :]."
+    }
+   ],
+   "concept": "En 2D se indexa a[filas, columnas].",
+   "pitfall": "Invertir filas y columnas.",
+   "sec": 40,
+   "refs": [
+    "np-index"
+   ],
+   "tags": [
+    "slicing"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-006",
+   "sub": "Vistas",
+   "comp": "Distinguir vista de copia en un slice",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.array([1, 2, 3, 4])\nv = a[1:3]\nv[0] = 99\nprint(a)"
+   },
+   "options": [
+    {
+     "t": "[99  3]",
+     "ok": false,
+     "why": "Se imprime a completo, no v."
+    },
+    {
+     "t": "[99  2  3  4]",
+     "ok": false,
+     "why": "El primer elemento de v corresponde a a[1]."
+    },
+    {
+     "t": "[ 1 99  3  4]",
+     "ok": true,
+     "why": "El slicing básico devuelve una vista: modificar v altera a."
+    },
+    {
+     "t": "[1 2 3 4]",
+     "ok": false,
+     "why": "Eso ocurriría con a[1:3].copy()."
+    }
+   ],
+   "concept": "Un slice de ndarray comparte memoria con el original, a diferencia de pandas 3.",
+   "pitfall": "Modificar un slice creyendo que es independiente.",
+   "sec": 55,
+   "refs": [
+    "np-copies"
+   ],
+   "tags": [
+    "vistas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-007",
+   "sub": "Vistas",
+   "comp": "Identificar operaciones que devuelven copias",
+   "level": 3,
+   "type": "multi",
+   "stem": "Dado a = np.arange(6), ¿qué expresiones devuelven un arreglo que NO comparte memoria con a? Selecciona todas las correctas.",
+   "options": [
+    {
+     "t": "a[1:4]",
+     "ok": false,
+     "why": "El slicing básico produce una vista."
+    },
+    {
+     "t": "a[a > 2]",
+     "ok": true,
+     "why": "La indexación booleana también copia."
+    },
+    {
+     "t": "a[::2]",
+     "ok": false,
+     "why": "Un slice con paso sigue siendo una vista."
+    },
+    {
+     "t": "a.reshape(2, 3)",
+     "ok": false,
+     "why": "En un arreglo contiguo reshape devuelve una vista."
+    },
+    {
+     "t": "a[[0, 1, 2]]",
+     "ok": true,
+     "why": "La indexación con lista de posiciones (avanzada) copia."
+    }
+   ],
+   "concept": "Indexación básica produce vistas; la avanzada, copias.",
+   "pitfall": "Suponer que toda selección copia.",
+   "sec": 75,
+   "refs": [
+    "np-copies"
+   ],
+   "tags": [
+    "vistas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-008",
+   "sub": "Indexación",
+   "comp": "Filtrar con máscaras booleanas",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.array([8, 3, 5, 2, 6])\nprint(a[(a > 4) & (a % 2 == 0)])"
+   },
+   "options": [
+    {
+     "t": "[8 6]",
+     "ok": true,
+     "why": "La máscara conserva los pares mayores que 4 en su orden original."
+    },
+    {
+     "t": "[ True False  True]",
+     "ok": false,
+     "why": "Se imprimen los valores seleccionados, no la máscara."
+    },
+    {
+     "t": "[6 8]",
+     "ok": false,
+     "why": "El filtrado no ordena."
+    },
+    {
+     "t": "[8 5 6]",
+     "ok": false,
+     "why": "5 es impar."
+    }
+   ],
+   "concept": "Las máscaras se combinan con &, | y ~ entre paréntesis.",
+   "pitfall": "Usar and entre arreglos.",
+   "sec": 40,
+   "refs": [
+    "np-index"
+   ],
+   "tags": [
+    "indexación"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-009",
+   "sub": "Broadcasting",
+   "comp": "Calcular la forma resultante",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.ones((3, 1))\nb = np.arange(4)\nprint((a + b).shape)"
+   },
+   "options": [
+    {
+     "t": "(3, 1)",
+     "ok": false,
+     "why": "La dimensión de largo 1 se expande a 4."
+    },
+    {
+     "t": "(4, 3)",
+     "ok": false,
+     "why": "El arreglo de largo 4 se alinea con la última dimensión."
+    },
+    {
+     "t": "(7,)",
+     "ok": false,
+     "why": "La suma no concatena."
+    },
+    {
+     "t": "(3, 4)",
+     "ok": true,
+     "why": "(3, 1) y (4,) se expanden a (3, 4)."
+    }
+   ],
+   "concept": "Las formas se comparan desde la derecha; son compatibles si coinciden o una es 1.",
+   "pitfall": "Pensar que se necesitan formas idénticas.",
+   "sec": 55,
+   "refs": [
+    "np-broadcast"
+   ],
+   "tags": [
+    "broadcasting"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-010",
+   "sub": "Broadcasting",
+   "comp": "Detectar formas incompatibles",
+   "level": 2,
+   "type": "single",
+   "stem": "m tiene shape (4, 3). ¿Con cuál de estos arreglos falla m + x?",
+   "options": [
+    {
+     "t": "x con shape (3,)",
+     "ok": false,
+     "why": "La última dimensión coincide."
+    },
+    {
+     "t": "x con shape (4, 1)",
+     "ok": false,
+     "why": "El 1 se expande a 3."
+    },
+    {
+     "t": "x con shape (1, 3)",
+     "ok": false,
+     "why": "El 1 se expande a 4."
+    },
+    {
+     "t": "x con shape (4,)",
+     "ok": true,
+     "why": "Al alinear por la derecha se compara 3 con 4 y ninguno es 1."
+    }
+   ],
+   "concept": "Broadcasting alinea las dimensiones finales.",
+   "pitfall": "Sumar un valor por fila sin darle forma (n, 1).",
+   "sec": 55,
+   "refs": [
+    "np-broadcast"
+   ],
+   "tags": [
+    "broadcasting"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-011",
+   "sub": "Broadcasting",
+   "comp": "Estandarizar columnas de una matriz",
+   "level": 3,
+   "type": "single",
+   "stem": "X tiene observaciones en filas y variables en columnas. ¿Qué expresión calcula el puntaje z de cada variable?",
+   "options": [
+    {
+     "t": "(X - X.mean(axis=0)) / X.std(axis=0)",
+     "ok": true,
+     "why": "axis=0 resume por columna y broadcasting aplica cada media y desviación a su columna."
+    },
+    {
+     "t": "(X - X.mean()) / X.std()",
+     "ok": false,
+     "why": "Usa una media y desviación globales que mezclan variables."
+    },
+    {
+     "t": "(X - X.mean(axis=1)) / X.std(axis=1)",
+     "ok": false,
+     "why": "axis=1 resume por fila, y además las formas no se alinean."
+    },
+    {
+     "t": "X - X.mean(axis=0) / X.std(axis=0)",
+     "ok": false,
+     "why": "Por precedencia solo la media se divide por la desviación."
+    }
+   ],
+   "concept": "z = (x - media) / desviación, calculado por variable.",
+   "pitfall": "Equivocar el eje.",
+   "sec": 75,
+   "refs": [
+    "np-broadcast",
+    "np-std"
+   ],
+   "tags": [
+    "broadcasting"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-012",
+   "sub": "Reshape",
+   "comp": "Usar -1 para inferir una dimensión",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.arange(12)\nprint(a.reshape(-1, 4).shape)"
+   },
+   "options": [
+    {
+     "t": "(4, 3)",
+     "ok": false,
+     "why": "El 4 indicado es el número de columnas."
+    },
+    {
+     "t": "(3, 4)",
+     "ok": true,
+     "why": "12 elementos en grupos de 4 columnas dan 3 filas."
+    },
+    {
+     "t": "(12, 4)",
+     "ok": false,
+     "why": "reshape no crea elementos nuevos."
+    },
+    {
+     "t": "(1, 4)",
+     "ok": false,
+     "why": "-1 no significa 1: se calcula según el total."
+    }
+   ],
+   "concept": "-1 pide a NumPy calcular esa dimensión.",
+   "pitfall": "Pedir una forma cuyo producto no coincide con size.",
+   "sec": 40,
+   "refs": [
+    "np-reshape"
+   ],
+   "tags": [
+    "reshape"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-013",
+   "sub": "Reshape",
+   "comp": "Diferenciar reshape de transponer",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.arange(6).reshape(2, 3)\nprint(a.reshape(3, 2)[0].tolist(), a.T[0].tolist())"
+   },
+   "options": [
+    {
+     "t": "[0, 3] [0, 3]",
+     "ok": false,
+     "why": "reshape(3, 2) no reordena los datos."
+    },
+    {
+     "t": "[0, 1] [0, 1]",
+     "ok": false,
+     "why": "La transpuesta tiene como primera fila la primera columna."
+    },
+    {
+     "t": "[0, 1] [0, 3]",
+     "ok": true,
+     "why": "reshape mantiene el orden de lectura; T intercambia filas por columnas."
+    },
+    {
+     "t": "[0, 3] [0, 1]",
+     "ok": false,
+     "why": "Están invertidos."
+    }
+   ],
+   "concept": "reshape cambia la forma; T cambia la orientación.",
+   "pitfall": "Usar reshape para transponer una tabla.",
+   "sec": 55,
+   "refs": [
+    "np-reshape"
+   ],
+   "tags": [
+    "reshape"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-014",
+   "sub": "Agregaciones",
+   "comp": "Sumar por eje",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.array([[1, 2, 3], [4, 5, 6]])\nprint(a.sum(axis=0))"
+   },
+   "options": [
+    {
+     "t": "21",
+     "ok": false,
+     "why": "Sería la suma sin axis."
+    },
+    {
+     "t": "[1 2 3]",
+     "ok": false,
+     "why": "Se suman ambas filas."
+    },
+    {
+     "t": "[5 7 9]",
+     "ok": true,
+     "why": "axis=0 colapsa las filas y deja un total por columna."
+    },
+    {
+     "t": "[ 6 15]",
+     "ok": false,
+     "why": "Serían los totales por fila (axis=1)."
+    }
+   ],
+   "concept": "axis indica la dimensión que se colapsa.",
+   "pitfall": "Interpretar axis=0 como 'por fila'.",
+   "sec": 40,
+   "refs": [
+    "np-basics"
+   ],
+   "tags": [
+    "agregaciones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-015",
+   "sub": "Agregaciones",
+   "comp": "Distinguir desviación poblacional y muestral",
+   "level": 3,
+   "type": "numeric",
+   "stem": "¿Qué valor imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.array([2, 4, 6])\nprint(a.var(ddof=1))"
+   },
+   "answer": 4,
+   "tol": 0.001,
+   "why": "Media 4; desviaciones al cuadrado 4, 0 y 4, suma 8. Con ddof=1: 8 / (3 - 1) = 4.",
+   "concept": "np.std usa ddof=0 por defecto (poblacional); ddof=1 da la muestral, que es el valor por defecto en pandas.",
+   "pitfall": "Comparar std de NumPy y pandas sin igualar ddof.",
+   "sec": 75,
+   "refs": [
+    "np-std"
+   ],
+   "tags": [
+    "agregaciones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-016",
+   "sub": "Agregaciones",
+   "comp": "Ubicar el máximo",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.array([40, 90, 15, 90])\nprint(a.argmax(), a.max())"
+   },
+   "options": [
+    {
+     "t": "1 90",
+     "ok": true,
+     "why": "argmax devuelve la posición de la primera aparición del máximo."
+    },
+    {
+     "t": "3 90",
+     "ok": false,
+     "why": "Ante empates se informa la primera aparición."
+    },
+    {
+     "t": "2 90",
+     "ok": false,
+     "why": "Las posiciones se cuentan desde 0."
+    },
+    {
+     "t": "90 90",
+     "ok": false,
+     "why": "argmax entrega la posición, no el valor."
+    }
+   ],
+   "concept": "max da el valor y argmax su posición.",
+   "pitfall": "Confundir posición con valor.",
+   "sec": 40,
+   "refs": [
+    "np-basics"
+   ],
+   "tags": [
+    "agregaciones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-017",
+   "sub": "NaN",
+   "comp": "Agregar ignorando faltantes",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.array([2.0, np.nan, 4.0])\nprint(np.mean(a), np.nanmean(a))"
+   },
+   "options": [
+    {
+     "t": "2.0 3.0",
+     "ok": false,
+     "why": "mean no reemplaza NaN por cero."
+    },
+    {
+     "t": "nan 2.0",
+     "ok": false,
+     "why": "nanmean no cuenta el NaN como cero."
+    },
+    {
+     "t": "3.0 3.0",
+     "ok": false,
+     "why": "A diferencia de pandas, np.mean no omite NaN."
+    },
+    {
+     "t": "nan 3.0",
+     "ok": true,
+     "why": "mean propaga NaN; nanmean lo excluye: (2 + 4) / 2 = 3."
+    }
+   ],
+   "concept": "Las funciones nan* omiten los valores faltantes.",
+   "pitfall": "Esperar el comportamiento de pandas en NumPy.",
+   "sec": 55,
+   "refs": [
+    "np-nanmean"
+   ],
+   "tags": [
+    "nan"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-018",
+   "sub": "NaN",
+   "comp": "Comparar valores NaN",
+   "level": 1,
+   "type": "tf",
+   "stem": "En NumPy, la expresión np.nan == np.nan devuelve True.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "NaN no es igual a ningún valor, ni siquiera a sí mismo."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "La comparación da False; para detectarlo se usa np.isnan."
+    }
+   ],
+   "concept": "NaN sigue la regla IEEE 754 de no igualdad.",
+   "pitfall": "Buscar faltantes con ==.",
+   "sec": 40,
+   "refs": [
+    "np-basics"
+   ],
+   "tags": [
+    "nan"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-019",
+   "sub": "Álgebra lineal",
+   "comp": "Distinguir producto matricial y elemento a elemento",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué número imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\nA = np.array([[1, 2], [3, 4]])\nB = np.array([[5, 6], [7, 8]])\nprint((A @ B)[0, 0] - (A * B)[0, 0] - 3)"
+   },
+   "answer": 11,
+   "tol": 0,
+   "why": "(A @ B)[0,0] = 1x5 + 2x7 = 19. (A * B)[0,0] = 1x5 = 5. 19 - 5 - 3 = 11.",
+   "concept": "* multiplica elemento a elemento; @ es el producto matricial.",
+   "pitfall": "Usar * esperando un producto de matrices.",
+   "sec": 55,
+   "refs": [
+    "np-linalg"
+   ],
+   "tags": [
+    "álgebra lineal"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-020",
+   "sub": "Álgebra lineal",
+   "comp": "Resolver un sistema lineal",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Cuál es la forma recomendada de resolver A x = b con A cuadrada e invertible?",
+   "options": [
+    {
+     "t": "np.linalg.solve(A, b)",
+     "ok": true,
+     "why": "Resuelve el sistema directamente, sin formar la inversa."
+    },
+    {
+     "t": "np.linalg.det(A) @ b",
+     "ok": false,
+     "why": "El determinante es un escalar y no resuelve el sistema."
+    },
+    {
+     "t": "np.linalg.inv(A) * b",
+     "ok": false,
+     "why": "* multiplica elemento a elemento, no es el producto matricial."
+    },
+    {
+     "t": "b / A",
+     "ok": false,
+     "why": "La división es elemento a elemento."
+    }
+   ],
+   "concept": "solve es más estable y eficiente que invertir.",
+   "pitfall": "Calcular la inversa y usar *.",
+   "sec": 55,
+   "refs": [
+    "np-linalg"
+   ],
+   "tags": [
+    "álgebra lineal"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-021",
+   "sub": "Álgebra lineal",
+   "comp": "Reconocer una matriz singular",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué ocurre al ejecutar este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\nA = np.array([[1.0, 2.0], [2.0, 4.0]])\ntry:\n    print(np.linalg.inv(A))\nexcept np.linalg.LinAlgError:\n    print('singular')"
+   },
+   "options": [
+    {
+     "t": "Imprime una matriz de ceros",
+     "ok": false,
+     "why": "inv no devuelve ceros para matrices singulares."
+    },
+    {
+     "t": "Imprime singular",
+     "ok": true,
+     "why": "La segunda fila es el doble de la primera: la matriz no tiene inversa y se lanza LinAlgError."
+    },
+    {
+     "t": "Imprime la matriz original",
+     "ok": false,
+     "why": "La inversa no existe y no se sustituye por A."
+    },
+    {
+     "t": "Imprime una matriz con inf",
+     "ok": false,
+     "why": "NumPy lanza una excepción en este caso."
+    }
+   ],
+   "concept": "Filas linealmente dependientes hacen singular a una matriz.",
+   "pitfall": "Ajustar modelos con variables colineales sin detectarlo.",
+   "sec": 75,
+   "refs": [
+    "np-linalg"
+   ],
+   "tags": [
+    "álgebra lineal"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-022",
+   "sub": "Aleatorios",
+   "comp": "Generar secuencias reproducibles",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.random.default_rng(42).integers(0, 100, size=3)\nb = np.random.default_rng(42).integers(0, 100, size=3)\nprint(np.array_equal(a, b))"
+   },
+   "options": [
+    {
+     "t": "Varía entre ejecuciones",
+     "ok": false,
+     "why": "Con semilla fija el resultado es determinista."
+    },
+    {
+     "t": "[ True  True  True]",
+     "ok": false,
+     "why": "array_equal devuelve un único booleano."
+    },
+    {
+     "t": "True",
+     "ok": true,
+     "why": "Dos generadores con la misma semilla y las mismas llamadas producen la misma secuencia."
+    },
+    {
+     "t": "False",
+     "ok": false,
+     "why": "La semilla fija el estado inicial de ambos."
+    }
+   ],
+   "concept": "default_rng(semilla) crea un generador reproducible.",
+   "pitfall": "No fijar semilla en un muestreo que debe auditarse.",
+   "sec": 55,
+   "refs": [
+    "np-random"
+   ],
+   "tags": [
+    "aleatorios"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-023",
+   "sub": "Aleatorios",
+   "comp": "Muestrear sin reemplazo",
+   "level": 2,
+   "type": "single",
+   "stem": "Con rng = np.random.default_rng(1), ¿cómo eliges 10 identificadores distintos del arreglo ids (sin valores repetidos en ids)?",
+   "options": [
+    {
+     "t": "rng.integers(ids, size=10)",
+     "ok": false,
+     "why": "integers genera enteros dentro de límites; no muestrea elementos."
+    },
+    {
+     "t": "rng.choice(ids, size=10)",
+     "ok": false,
+     "why": "Por defecto muestrea con reemplazo y puede repetir."
+    },
+    {
+     "t": "rng.choice(ids, size=10, replace=False)",
+     "ok": true,
+     "why": "replace=False impide seleccionar dos veces el mismo elemento."
+    },
+    {
+     "t": "rng.shuffle(ids, size=10)",
+     "ok": false,
+     "why": "shuffle reordena en el lugar y no acepta size."
+    }
+   ],
+   "concept": "choice controla el reemplazo con replace.",
+   "pitfall": "Dejar replace=True en una muestra de auditoría.",
+   "sec": 55,
+   "refs": [
+    "np-random"
+   ],
+   "tags": [
+    "aleatorios"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-024",
+   "sub": "ndarray",
+   "comp": "Asociar funciones de creación con su resultado",
+   "level": 1,
+   "type": "match",
+   "stem": "Asocia cada expresión con el arreglo que produce.",
+   "pairs": [
+    [
+     "np.arange(0, 10, 5)",
+     "[0, 5]"
+    ],
+    [
+     "np.linspace(0, 10, 3)",
+     "[0., 5., 10.]"
+    ],
+    [
+     "np.zeros(3)",
+     "[0., 0., 0.]"
+    ],
+    [
+     "np.full(3, 5)",
+     "[5, 5, 5]"
+    ]
+   ],
+   "why": "arange excluye el final; linspace lo incluye y reparte la cantidad de puntos pedida; zeros y full rellenan con un valor.",
+   "concept": "NumPy ofrece constructores para secuencias y arreglos rellenos.",
+   "pitfall": "Suponer que arange incluye el extremo final.",
+   "sec": 40,
+   "refs": [
+    "np-basics"
+   ],
+   "tags": [
+    "ndarray"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-025",
+   "sub": "Vectorización",
+   "comp": "Reemplazar valores con condición",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.array([-2, 4, -5, 7])\nprint(np.where(a < 0, 0, a))"
+   },
+   "options": [
+    {
+     "t": "[-2  0 -5  0]",
+     "ok": false,
+     "why": "La condición selecciona 0 para los negativos, no para los positivos."
+    },
+    {
+     "t": "[2 4 5 7]",
+     "ok": false,
+     "why": "No se calcula el valor absoluto."
+    },
+    {
+     "t": "[0 4 0 7]",
+     "ok": true,
+     "why": "np.where elige 0 donde el valor es negativo y conserva el resto."
+    },
+    {
+     "t": "[4 7]",
+     "ok": false,
+     "why": "where conserva el largo del arreglo."
+    }
+   ],
+   "concept": "np.where(condición, si, no) es un if vectorizado.",
+   "pitfall": "Filtrar cuando se quería reemplazar.",
+   "sec": 55,
+   "refs": [
+    "np-index"
+   ],
+   "tags": [
+    "vectorización"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-026",
+   "sub": "Combinación",
+   "comp": "Distinguir stack de concatenate",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.array([1, 2, 3])\nb = np.array([4, 5, 6])\nprint(np.concatenate([a, b]).shape, np.stack([a, b]).shape)"
+   },
+   "options": [
+    {
+     "t": "(2, 3) (6,)",
+     "ok": false,
+     "why": "Las dos funciones están intercambiadas."
+    },
+    {
+     "t": "(6,) (2, 3)",
+     "ok": true,
+     "why": "concatenate une sobre un eje existente; stack crea un eje nuevo."
+    },
+    {
+     "t": "(2, 3) (2, 3)",
+     "ok": false,
+     "why": "concatenate de arreglos 1D sigue siendo 1D."
+    },
+    {
+     "t": "(6,) (3, 2)",
+     "ok": false,
+     "why": "stack usa axis=0 por defecto: cada arreglo es una fila."
+    }
+   ],
+   "concept": "stack aumenta la dimensión; concatenate no.",
+   "pitfall": "Esperar una matriz de concatenate con vectores.",
+   "sec": 55,
+   "refs": [
+    "np-stack"
+   ],
+   "tags": [
+    "combinación"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-027",
+   "sub": "Frecuencias",
+   "comp": "Contar valores distintos",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\nx = np.array(['b', 'a', 'b', 'a', 'b'])\nv, n = np.unique(x, return_counts=True)\nprint(v, n)"
+   },
+   "options": [
+    {
+     "t": "['b' 'a'] [2 3]",
+     "ok": false,
+     "why": "No se conserva el orden de aparición."
+    },
+    {
+     "t": "['a' 'b'] [2 3]",
+     "ok": true,
+     "why": "unique devuelve los valores ordenados y return_counts sus frecuencias."
+    },
+    {
+     "t": "['a' 'b'] [3 2]",
+     "ok": false,
+     "why": "Los conteos siguen el orden de los valores: 'a' aparece 2 veces."
+    },
+    {
+     "t": "['b' 'a'] [3 2]",
+     "ok": false,
+     "why": "El resultado se ordena por valor, no por frecuencia."
+    }
+   ],
+   "concept": "np.unique con return_counts arma una tabla de frecuencias.",
+   "pitfall": "Suponer orden de aparición.",
+   "sec": 40,
+   "refs": [
+    "np-unique"
+   ],
+   "tags": [
+    "frecuencias"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-028",
+   "sub": "Ordenamiento",
+   "comp": "Ordenar un arreglo según otro",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\nnombres = np.array(['Ana', 'Beto', 'Caro'])\npuntaje = np.array([78, 55, 91])\nprint(nombres[np.argsort(puntaje)[::-1][:2]])"
+   },
+   "options": [
+    {
+     "t": "['Ana' 'Caro']",
+     "ok": false,
+     "why": "Al invertir, el puntaje mayor queda primero."
+    },
+    {
+     "t": "['Beto' 'Ana']",
+     "ok": false,
+     "why": "Esas son las dos personas con menor puntaje."
+    },
+    {
+     "t": "['Caro' 'Beto']",
+     "ok": false,
+     "why": "Beto tiene el puntaje más bajo de los tres."
+    },
+    {
+     "t": "['Caro' 'Ana']",
+     "ok": true,
+     "why": "argsort da las posiciones de menor a mayor; al invertir, las dos primeras son las de mayor puntaje."
+    }
+   ],
+   "concept": "argsort permite reordenar arreglos paralelos.",
+   "pitfall": "Ordenar cada arreglo por separado y perder la correspondencia.",
+   "sec": 75,
+   "refs": [
+    "np-argsort"
+   ],
+   "tags": [
+    "ordenamiento"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-029",
+   "sub": "Precisión",
+   "comp": "Comparar decimales de punto flotante",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = 0.1 + 0.2\nprint(a == 0.3, np.isclose(a, 0.3))"
+   },
+   "options": [
+    {
+     "t": "True True",
+     "ok": false,
+     "why": "La igualdad exacta falla por la representación binaria."
+    },
+    {
+     "t": "True False",
+     "ok": false,
+     "why": "Los resultados están invertidos."
+    },
+    {
+     "t": "False False",
+     "ok": false,
+     "why": "La diferencia está dentro de la tolerancia de isclose."
+    },
+    {
+     "t": "False True",
+     "ok": true,
+     "why": "La suma binaria no es exactamente 0.3; isclose compara con tolerancia."
+    }
+   ],
+   "concept": "Los flotantes se comparan con tolerancia.",
+   "pitfall": "Cuadrar montos calculados usando ==.",
+   "sec": 55,
+   "refs": [
+    "np-isclose"
+   ],
+   "tags": [
+    "precisión"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-030",
+   "sub": "Estadística",
+   "comp": "Calcular un promedio ponderado",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué valor imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\nnotas = np.array([4.0, 6.0])\npesos = np.array([1, 3])\nprint(np.average(notas, weights=pesos))"
+   },
+   "answer": 5.5,
+   "tol": 0.001,
+   "why": "(4 x 1 + 6 x 3) / (1 + 3) = 22 / 4 = 5,5.",
+   "concept": "El promedio ponderado es la suma de valor por peso dividida por la suma de pesos.",
+   "pitfall": "Promediar promedios de grupos de distinto tamaño.",
+   "sec": 55,
+   "refs": [
+    "np-average"
+   ],
+   "tags": [
+    "estadística"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-031",
+   "sub": "Estadística",
+   "comp": "Interpretar percentiles interpolados",
+   "level": 2,
+   "type": "numeric",
+   "stem": "¿Qué número imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.array([10, 20, 30, 40])\nprint(np.percentile(a, 75))"
+   },
+   "answer": 32.5,
+   "tol": 0.001,
+   "why": "La posición es 0,75 x (4 - 1) = 2,25: entre 30 y 40 se toma 30 + 0,25 x 10 = 32,5.",
+   "concept": "np.percentile interpola linealmente por defecto.",
+   "pitfall": "Suponer que el percentil siempre es un dato observado.",
+   "sec": 55,
+   "refs": [
+    "np-percentile"
+   ],
+   "tags": [
+    "estadística"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-032",
+   "sub": "Dimensiones",
+   "comp": "Conservar ejes para operar por fila",
+   "level": 3,
+   "type": "single",
+   "stem": "X tiene shape (4, 3) y valores positivos. Quieres dividir cada fila por su suma. ¿Qué expresión funciona?",
+   "options": [
+    {
+     "t": "X / X.sum(axis=1, keepdims=True)",
+     "ok": true,
+     "why": "La suma queda con shape (4, 1) y se expande sobre las columnas."
+    },
+    {
+     "t": "X / X.sum(axis=0, keepdims=True)",
+     "ok": false,
+     "why": "Divide cada columna por su total, no cada fila."
+    },
+    {
+     "t": "X / X.sum(axis=None, keepdims=True)",
+     "ok": false,
+     "why": "Divide todo por la suma global."
+    },
+    {
+     "t": "X / X.sum(axis=1)",
+     "ok": false,
+     "why": "La suma tiene shape (4,), incompatible con 3 columnas."
+    }
+   ],
+   "concept": "keepdims mantiene el eje reducido con largo 1.",
+   "pitfall": "Perder la dimensión y fallar al hacer broadcasting.",
+   "sec": 75,
+   "refs": [
+    "np-broadcast"
+   ],
+   "tags": [
+    "dimensiones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-033",
+   "sub": "Intervalos",
+   "comp": "Asignar tramos con límites ordenados",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\nlimites = np.array([500, 1000])\nmontos = np.array([300, 500, 1000])\nprint(np.searchsorted(limites, montos, side='right'))"
+   },
+   "options": [
+    {
+     "t": "[0 1 1]",
+     "ok": false,
+     "why": "1000 es igual al último límite y avanza al tramo 2."
+    },
+    {
+     "t": "[0 1 2]",
+     "ok": true,
+     "why": "Con side='right', un valor igual a un límite queda en el tramo siguiente."
+    },
+    {
+     "t": "[0 0 1]",
+     "ok": false,
+     "why": "Eso entrega side='left', el valor por defecto."
+    },
+    {
+     "t": "[1 2 3]",
+     "ok": false,
+     "why": "Los índices comienzan en 0."
+    }
+   ],
+   "concept": "searchsorted devuelve dónde insertar cada valor en un arreglo ordenado.",
+   "pitfall": "No decidir a qué tramo pertenecen los valores del borde.",
+   "sec": 75,
+   "refs": [
+    "np-searchsorted"
+   ],
+   "tags": [
+    "intervalos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-034",
+   "sub": "Indexación",
+   "comp": "Acumular sobre índices repetidos",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\nidx = np.array([0, 0, 1])\na = np.zeros(2, dtype=int)\nb = np.zeros(2, dtype=int)\na[idx] += 1\nnp.add.at(b, idx, 1)\nprint(a, b)"
+   },
+   "options": [
+    {
+     "t": "[2 1] [2 1]",
+     "ok": false,
+     "why": "La asignación con índices avanzados no acumula repetidos."
+    },
+    {
+     "t": "[2 1] [1 1]",
+     "ok": false,
+     "why": "Los comportamientos están invertidos."
+    },
+    {
+     "t": "[1 1] [1 1]",
+     "ok": false,
+     "why": "np.add.at sí suma dos veces en la posición 0."
+    },
+    {
+     "t": "[1 1] [2 1]",
+     "ok": true,
+     "why": "a[idx] += 1 aplica una sola vez por posición repetida; np.add.at acumula cada aparición."
+    }
+   ],
+   "concept": "ufunc.at opera sin búfer y respeta índices repetidos.",
+   "pitfall": "Contar eventos con += sobre un índice que repite.",
+   "sec": 90,
+   "refs": [
+    "np-ufuncat"
+   ],
+   "tags": [
+    "indexación"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-035",
+   "sub": "dtype",
+   "comp": "Anticipar errores en operaciones en el lugar",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.array([1, 2])\ntry:\n    a += 0.5\n    print(a)\nexcept TypeError:\n    print('error', a)"
+   },
+   "options": [
+    {
+     "t": "error [1.5 2.5]",
+     "ok": false,
+     "why": "El arreglo no se modifica cuando la operación falla."
+    },
+    {
+     "t": "[1.5 2.5]",
+     "ok": false,
+     "why": "La operación en el lugar no puede cambiar el dtype."
+    },
+    {
+     "t": "[1 2]",
+     "ok": false,
+     "why": "No se trunca en silencio: antes se lanza la excepción."
+    },
+    {
+     "t": "error [1 2]",
+     "ok": true,
+     "why": "El resultado float no puede escribirse en un arreglo entero, así que se lanza una excepción y a no cambia."
+    }
+   ],
+   "concept": "a += x escribe en el mismo arreglo y exige un tipo compatible; a = a + x crea otro.",
+   "pitfall": "Tratar += y = + como equivalentes.",
+   "sec": 90,
+   "refs": [
+    "np-types"
+   ],
+   "tags": [
+    "dtype"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-036",
+   "sub": "Ventanas",
+   "comp": "Calcular una media móvil vectorizada",
+   "level": 4,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\nfrom numpy.lib.stride_tricks import sliding_window_view\n\na = np.array([1, 2, 3, 4, 5])\nprint(sliding_window_view(a, 3).mean(axis=1))"
+   },
+   "options": [
+    {
+     "t": "[1.5 2.5 3.5 4.5]",
+     "ok": false,
+     "why": "Corresponde a ventanas de largo 2."
+    },
+    {
+     "t": "[1. 1.5 2. 3. 4.]",
+     "ok": false,
+     "why": "No se generan ventanas incompletas."
+    },
+    {
+     "t": "[6. 9. 12.]",
+     "ok": false,
+     "why": "Se pide el promedio de cada ventana, no la suma."
+    },
+    {
+     "t": "[2. 3. 4.]",
+     "ok": true,
+     "why": "Hay tres ventanas completas de largo 3 y se promedia cada una."
+    }
+   ],
+   "concept": "sliding_window_view crea una vista con todas las ventanas completas.",
+   "pitfall": "Esperar el mismo largo que la serie original.",
+   "sec": 90,
+   "refs": [
+    "np-sliding"
+   ],
+   "tags": [
+    "ventanas"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-037",
+   "sub": "Regresión",
+   "comp": "Ajustar una recta por mínimos cuadrados",
+   "level": 4,
+   "type": "numeric",
+   "stem": "¿Qué pendiente imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\nx = np.array([0.0, 1.0, 2.0])\ny = np.array([1.0, 2.0, 4.0])\nX = np.column_stack([np.ones(3), x])\ncoef = np.linalg.lstsq(X, y, rcond=None)[0]\nprint(round(float(coef[1]), 4))"
+   },
+   "answer": 1.5,
+   "tol": 0.001,
+   "why": "Con media de x = 1 y media de y = 7/3, la pendiente es suma((x - 1)(y - 7/3)) / suma((x - 1)^2) = 3 / 2 = 1,5.",
+   "concept": "lstsq busca los coeficientes que minimizan la suma de residuos al cuadrado.",
+   "pitfall": "Olvidar la columna de unos y forzar la recta por el origen.",
+   "sec": 90,
+   "refs": [
+    "np-lstsq"
+   ],
+   "tags": [
+    "regresión"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-038",
+   "sub": "Infinitos",
+   "comp": "Reconocer la división por cero en arreglos",
+   "level": 3,
+   "type": "tf",
+   "stem": "Con arreglos float de NumPy y la configuración por defecto, dividir un valor positivo por 0.0 lanza ZeroDivisionError.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "NumPy emite una advertencia y entrega inf; no lanza esa excepción."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "El resultado es inf con un RuntimeWarning y el programa continúa."
+    }
+   ],
+   "concept": "La aritmética de arreglos sigue IEEE 754.",
+   "pitfall": "No filtrar inf antes de promediar: np.isnan no lo detecta.",
+   "sec": 75,
+   "refs": [
+    "np-types"
+   ],
+   "tags": [
+    "infinitos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-039",
+   "sub": "Validación",
+   "comp": "Usar any y all para controlar datos",
+   "level": 1,
+   "type": "multi",
+   "stem": "Dado a = np.array([3, 0, 5]), ¿qué expresiones son True? Selecciona todas las correctas.",
+   "options": [
+    {
+     "t": "(a > 0).all()",
+     "ok": false,
+     "why": "El cero no es mayor que cero."
+    },
+    {
+     "t": "(a >= 0).all()",
+     "ok": true,
+     "why": "Ningún valor es negativo."
+    },
+    {
+     "t": "(a > 5).any()",
+     "ok": false,
+     "why": "Ningún valor supera 5."
+    },
+    {
+     "t": "(a == 0).any()",
+     "ok": true,
+     "why": "Existe un cero."
+    }
+   ],
+   "concept": "any pide al menos un verdadero; all, que todos lo sean.",
+   "pitfall": "Usar if directamente sobre un arreglo.",
+   "sec": 40,
+   "refs": [
+    "np-basics"
+   ],
+   "tags": [
+    "validación"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "numpy-040",
+   "sub": "Dimensiones",
+   "comp": "Agregar un eje para combinar todos con todos",
+   "level": 3,
+   "type": "single",
+   "stem": "¿Qué imprime este código?",
+   "code": {
+    "lang": "python",
+    "text": "import numpy as np\n\na = np.array([10, 20, 30])\nb = np.array([1, 2])\nprint((a[:, np.newaxis] - b).shape)"
+   },
+   "options": [
+    {
+     "t": "(3, 2)",
+     "ok": true,
+     "why": "a[:, np.newaxis] tiene shape (3, 1) y al restar b se obtienen todas las parejas."
+    },
+    {
+     "t": "(2, 3)",
+     "ok": false,
+     "why": "Las filas corresponden a a, el arreglo con el eje agregado."
+    },
+    {
+     "t": "(3,)",
+     "ok": false,
+     "why": "El eje nuevo evita la resta elemento a elemento."
+    },
+    {
+     "t": "(3, 1)",
+     "ok": false,
+     "why": "La dimensión de largo 1 se expande al largo de b."
+    }
+   ],
+   "concept": "np.newaxis inserta un eje de largo 1.",
+   "pitfall": "Restar vectores de distinto largo sin agregar un eje.",
+   "sec": 75,
+   "refs": [
+    "np-broadcast",
+    "np-index"
+   ],
+   "tags": [
+    "dimensiones"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  }
+ ],
+ "mixed": [
+  "numpy-001",
+  "numpy-002",
+  "numpy-003",
+  "numpy-004",
+  "numpy-005",
+  "numpy-006",
+  "numpy-007",
+  "numpy-008",
+  "numpy-009",
+  "numpy-010",
+  "numpy-011",
+  "numpy-012",
+  "numpy-013",
+  "numpy-014",
+  "numpy-015",
+  "numpy-016",
+  "numpy-017",
+  "numpy-018",
+  "numpy-019",
+  "numpy-020",
+  "numpy-021",
+  "numpy-022",
+  "numpy-023",
+  "numpy-024",
+  "numpy-025",
+  "numpy-026",
+  "numpy-027",
+  "numpy-028",
+  "numpy-029",
+  "numpy-030",
+  "numpy-031",
+  "numpy-032",
+  "numpy-033",
+  "numpy-034",
+  "numpy-035",
+  "numpy-036",
+  "numpy-037",
+  "numpy-038",
+  "numpy-039",
+  "numpy-040"
+ ]
+}

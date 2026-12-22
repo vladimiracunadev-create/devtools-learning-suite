@@ -163,7 +163,7 @@ test('H: el sistema existente exige inspección previa y no destruir lo anterior
   assert.ok(legacy.markdown.includes('Inspeccione el repositorio'));
   assert.ok(legacy.markdown.includes('No destruya funcionalidades preexistentes'));
   assert.ok(legacy.markdown.includes('Refactorizar no es reescribir'));
-  assert.ok(legacy.markdown.includes('vladimiracunadev-create/microsistemas'));
+  assert.ok(legacy.markdown.includes('vladimiracunadev-create/devtools-learning-suite'));
   for (const prompt of bundle.prompts.prompts) {
     assert.ok(prompt.markdown.includes('### Modo: sistema existente'));
   }

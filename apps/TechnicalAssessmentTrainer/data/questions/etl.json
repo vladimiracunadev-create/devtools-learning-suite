@@ -1,0 +1,1890 @@
+{
+ "schemaVersion": 1,
+ "area": "etl",
+ "reviewedAt": "2026-12-07",
+ "sources": [
+  {
+   "id": "msetl",
+   "title": "Extract, transform, and load (ETL) - Azure Architecture Center",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl"
+  },
+  {
+   "id": "airflow",
+   "title": "Apache Airflow: Dags",
+   "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html"
+  },
+  {
+   "id": "incr",
+   "title": "dbt: Incremental models",
+   "url": "https://docs.getdbt.com/docs/build/incremental-models"
+  },
+  {
+   "id": "contracts",
+   "title": "dbt: Model contracts",
+   "url": "https://docs.getdbt.com/docs/mesh/govern/model-contracts"
+  },
+  {
+   "id": "tests",
+   "title": "dbt: Data tests",
+   "url": "https://docs.getdbt.com/docs/build/data-tests"
+  },
+  {
+   "id": "lineage",
+   "title": "OpenLineage Documentation",
+   "url": "https://openlineage.io/docs/"
+  },
+  {
+   "id": "l21719",
+   "title": "Ley 21.719 (BCN), definiciones de anonimización y seudonimización",
+   "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+  },
+  {
+   "id": "olmodel",
+   "title": "OpenLineage: Object Model",
+   "url": "https://openlineage.io/docs/spec/object-model"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "ETL",
+   "def": "Extraer, transformar y luego cargar."
+  },
+  {
+   "term": "ELT",
+   "def": "Extraer, cargar y transformar dentro del destino."
+  },
+  {
+   "term": "Idempotencia",
+   "def": "Repetir una operación con la misma entrada deja el mismo estado final."
+  },
+  {
+   "term": "Linaje",
+   "def": "Registro del origen de los datos y de las transformaciones que recorren."
+  },
+  {
+   "term": "Data contract",
+   "def": "Acuerdo verificable entre productor y consumidor sobre esquema, semántica y condiciones de entrega."
+  },
+  {
+   "term": "CDC",
+   "def": "Captura de cambios de datos: inserciones, actualizaciones y eliminaciones en la fuente."
+  }
+ ],
+ "questions": [
+  {
+   "id": "etl-001",
+   "sub": "Arquitectura",
+   "comp": "Diferenciar ETL de ELT",
+   "level": 1,
+   "type": "single",
+   "stem": "¿Cuál es la diferencia esencial entre ETL y ELT?",
+   "options": [
+    {
+     "t": "ETL exige almacenamiento de objetos y ELT exige archivos locales",
+     "ok": false,
+     "why": "Ninguno impone esas tecnologías."
+    },
+    {
+     "t": "ELT omite la transformación y entrega siempre los datos en bruto",
+     "ok": false,
+     "why": "La transformación existe; ocurre después de cargar."
+    },
+    {
+     "t": "ETL procesa solamente flujos en tiempo real y ELT procesa solamente cargas nocturnas",
+     "ok": false,
+     "why": "Ambos pueden operar por lotes u otras frecuencias."
+    },
+    {
+     "t": "El lugar y momento de la transformación: antes de cargar o dentro del destino",
+     "ok": true,
+     "why": "En ELT se carga primero y se transforma usando el motor del destino."
+    }
+   ],
+   "concept": "El orden de las etapas condiciona dónde se gasta cómputo y qué datos en bruto se conservan.",
+   "pitfall": "Cargar datos sensibles en bruto en ELT sin controles de acceso.",
+   "sec": 45,
+   "refs": [
+    "msetl"
+   ],
+   "tags": [
+    "arquitectura"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "etl-002",
+   "sub": "Arquitectura",
+   "comp": "Ordenar un flujo ELT por capas",
+   "level": 1,
+   "type": "order",
+   "stem": "Ordena un flujo ELT con capas para publicar un indicador confiable.",
+   "items": [
+    "Extraer los datos desde el sistema de origen",
+    "Cargarlos sin alterar en una capa de aterrizaje",
+    "Limpiar, tipar y deduplicar en una capa intermedia",
+    "Construir el modelo de negocio y validarlo",
+    "Publicar para consumo de reportes"
+   ],
+   "why": "En ELT la carga precede a la transformación; se publica solo lo validado.",
+   "concept": "Las capas separan datos en bruto, depurados y listos para consumo.",
+   "pitfall": "Conectar los reportes directamente a la capa de aterrizaje.",
+   "sec": 60,
+   "refs": [
+    "msetl"
+   ],
+   "tags": [
+    "arquitectura"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-003",
+   "sub": "Calidad",
+   "comp": "Reconocer dimensiones de calidad",
+   "level": 1,
+   "type": "match",
+   "stem": "Relaciona cada hallazgo con la dimensión de calidad afectada.",
+   "pairs": [
+    [
+     "Faltan fechas de recepción en varias filas",
+     "Completitud"
+    ],
+    [
+     "El mismo pedido aparece dos veces",
+     "Unicidad"
+    ],
+    [
+     "Una comuna usa un código que no existe en el catálogo",
+     "Validez"
+    ],
+    [
+     "El tablero muestra datos de hace tres días y debía ser diario",
+     "Oportunidad"
+    ]
+   ],
+   "why": "Ausencia, duplicidad, dominio y actualidad son problemas distintos.",
+   "concept": "Cada dimensión requiere su propia regla medible.",
+   "pitfall": "Resumir la calidad como \"datos buenos o malos\".",
+   "sec": 60,
+   "refs": [
+    "tests"
+   ],
+   "tags": [
+    "calidad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-004",
+   "sub": "Calidad",
+   "comp": "Calcular completitud",
+   "level": 1,
+   "type": "numeric",
+   "stem": "En una carga de 2.400 registros, 180 no tienen el campo `fecha_entrega`, que es obligatorio. ¿Cuál es la completitud del campo, en porcentaje?",
+   "answer": 92.5,
+   "tol": 0.01,
+   "why": "Completitud = (2400 − 180) / 2400 × 100 = 2220 / 2400 × 100 = 92,5 %.",
+   "concept": "Completitud: proporción de valores presentes sobre los esperados.",
+   "pitfall": "Informar el porcentaje de faltantes (7,5 %) como si fuera la completitud.",
+   "sec": 90,
+   "refs": [
+    "tests"
+   ],
+   "tags": [
+    "calidad"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "etl-005",
+   "sub": "Calidad",
+   "comp": "Distinguir exactitud de validez",
+   "level": 2,
+   "type": "single",
+   "stem": "Una bodega registra 40 unidades; el formato y rango son correctos, pero el conteo físico muestra 31. ¿Qué dimensión falla?",
+   "options": [
+    {
+     "t": "Validez",
+     "ok": false,
+     "why": "El valor cumple formato y rango, así que es válido sintácticamente."
+    },
+    {
+     "t": "Completitud",
+     "ok": false,
+     "why": "El dato está presente."
+    },
+    {
+     "t": "Exactitud",
+     "ok": true,
+     "why": "El valor no representa la realidad que describe."
+    },
+    {
+     "t": "Unicidad",
+     "ok": false,
+     "why": "No se describe ningún duplicado."
+    }
+   ],
+   "concept": "Un dato puede ser válido y aun así inexacto.",
+   "pitfall": "Creer que las validaciones de esquema aseguran la veracidad.",
+   "sec": 55,
+   "refs": [
+    "tests"
+   ],
+   "tags": [
+    "calidad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-006",
+   "sub": "Calidad",
+   "comp": "Gestionar registros rechazados",
+   "level": 2,
+   "type": "single",
+   "stem": "Una carga diaria trae un 0,3 % de filas con montos no numéricos. La política permite publicar las filas válidas. ¿Qué práctica es la más adecuada?",
+   "options": [
+    {
+     "t": "Convertir los montos inválidos a cero y publicar la carga completa",
+     "ok": false,
+     "why": "Introduce valores falsos que alteran sumas y promedios."
+    },
+    {
+     "t": "Cambiar la columna de monto a texto en la tabla de consumo",
+     "ok": false,
+     "why": "Traslada el problema a cada consumidor."
+    },
+    {
+     "t": "Eliminar las filas inválidas sin registro para mantener limpio el destino",
+     "ok": false,
+     "why": "Se pierde trazabilidad y el total deja de cuadrar sin explicación."
+    },
+    {
+     "t": "Enviar las inválidas a cuarentena con el motivo, alertar y conciliar totales",
+     "ok": true,
+     "why": "Conserva evidencia, permite corregir y reprocesar y hace visible la diferencia."
+    }
+   ],
+   "concept": "Un error de datos debe quedar visible, atribuible y reprocesable.",
+   "pitfall": "Ocultar rechazos para que el proceso aparezca en verde.",
+   "sec": 55,
+   "refs": [
+    "msetl",
+    "tests"
+   ],
+   "tags": [
+    "calidad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-007",
+   "sub": "Calidad",
+   "comp": "Aplicar integridad referencial",
+   "level": 2,
+   "type": "single",
+   "stem": "Se detectan movimientos de inventario cuyo `producto_id` no existe en la dimensión de productos. ¿Qué control lo detecta de forma directa?",
+   "options": [
+    {
+     "t": "Una prueba de unicidad sobre el identificador de movimiento",
+     "ok": false,
+     "why": "Detecta duplicados, no claves huérfanas."
+    },
+    {
+     "t": "Una prueba de no nulidad sobre producto_id",
+     "ok": false,
+     "why": "Una clave puede no ser nula y aun así no existir."
+    },
+    {
+     "t": "Una prueba de frescura sobre la fecha de carga",
+     "ok": false,
+     "why": "Mide actualidad, no correspondencia entre tablas."
+    },
+    {
+     "t": "Una prueba de relación entre la clave del hecho y la dimensión",
+     "ok": true,
+     "why": "Verifica que cada clave foránea tenga correspondencia."
+    }
+   ],
+   "concept": "La integridad referencial garantiza que las referencias apunten a entidades existentes.",
+   "pitfall": "Usar un INNER JOIN que descarta silenciosamente las filas huérfanas.",
+   "sec": 55,
+   "refs": [
+    "tests"
+   ],
+   "tags": [
+    "calidad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "etl-008",
+   "sub": "Idempotencia",
+   "comp": "Diseñar cargas reejecutables",
+   "level": 2,
+   "type": "single",
+   "stem": "Un proceso carga las ventas de un día y a veces se reintenta tras fallar a medias. ¿Qué diseño es idempotente?",
+   "options": [
+    {
+     "t": "Agregar con INSERT todas las filas en cada intento",
+     "ok": false,
+     "why": "Los reintentos duplican filas."
+    },
+    {
+     "t": "Marcar el día como cargado antes de comenzar a escribir",
+     "ok": false,
+     "why": "Si falla a medias, quedará omitido e incompleto."
+    },
+    {
+     "t": "Asignar un identificador aleatorio nuevo a cada fila antes de insertar",
+     "ok": false,
+     "why": "Impide reconocer que dos filas son la misma."
+    },
+    {
+     "t": "Reemplazar de forma transaccional la partición de ese día",
+     "ok": true,
+     "why": "Cada ejecución deja la partición con el mismo contenido para la misma entrada."
+    }
+   ],
+   "concept": "Idempotencia: repetir no acumula efectos.",
+   "pitfall": "Confundir reintento automático con reejecución segura.",
+   "sec": 55,
+   "refs": [
+    "incr",
+    "airflow"
+   ],
+   "tags": [
+    "idempotencia"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-009",
+   "sub": "Incremental",
+   "comp": "Elegir clave para upsert",
+   "level": 2,
+   "type": "single",
+   "stem": "Una fuente reenvía pedidos corregidos con el mismo `pedido_id` y un `actualizado_en` posterior. ¿Cómo se mantiene el estado actual sin duplicados?",
+   "options": [
+    {
+     "t": "Usar actualizado_en como única clave de la tabla",
+     "ok": false,
+     "why": "No identifica al pedido; distintos pedidos pueden compartir la hora."
+    },
+    {
+     "t": "Insertar cada envío y sumar los montos por pedido_id",
+     "ok": false,
+     "why": "Suma versiones del mismo pedido e infla las cifras."
+    },
+    {
+     "t": "Upsert por pedido_id conservando la versión con actualizado_en más reciente",
+     "ok": true,
+     "why": "Actualiza la entidad existente e inserta las nuevas, sin que una versión antigua la pise."
+    },
+    {
+     "t": "Insertar únicamente los pedido_id que aún no existan y descartar las demás versiones",
+     "ok": false,
+     "why": "Se pierden las correcciones."
+    }
+   ],
+   "concept": "La clave de negocio identifica; la marca de actualización ordena versiones.",
+   "pitfall": "Hacer MERGE sin deduplicar antes el lote de entrada.",
+   "sec": 55,
+   "refs": [
+    "incr"
+   ],
+   "tags": [
+    "incremental"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "etl-010",
+   "sub": "Incremental",
+   "comp": "Tratar datos tardíos",
+   "level": 3,
+   "type": "single",
+   "stem": "Un incremental lee solo filas con `fecha_evento` mayor que el máximo cargado, y los eventos que llegan con dos días de atraso se pierden. ¿Qué cambio resuelve mejor el problema?",
+   "options": [
+    {
+     "t": "Releer una ventana de solapamiento e insertar todo sin comparar",
+     "ok": false,
+     "why": "Recupera atrasados, pero duplica lo ya cargado."
+    },
+    {
+     "t": "Cambiar la condición de mayor que a mayor o igual",
+     "ok": false,
+     "why": "Solo cubre el instante límite, no dos días de atraso."
+    },
+    {
+     "t": "Ejecutar el proceso incremental cada una hora",
+     "ok": false,
+     "why": "Una frecuencia mayor no recupera eventos con fecha anterior al máximo."
+    },
+    {
+     "t": "Releer una ventana de solapamiento y deduplicar por clave",
+     "ok": true,
+     "why": "Recupera atrasados dentro de la ventana sin duplicar."
+    }
+   ],
+   "concept": "La marca de agua incremental debe considerar el retraso real de llegada.",
+   "pitfall": "Usar fecha del evento como si fuera fecha de ingreso.",
+   "sec": 65,
+   "refs": [
+    "incr"
+   ],
+   "tags": [
+    "incremental"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "etl-011",
+   "sub": "Incremental",
+   "comp": "Reconocer la limitación de la extracción por fecha",
+   "level": 3,
+   "type": "single",
+   "stem": "La fuente borra filas físicamente. ¿Qué mecanismo permite reflejar esas eliminaciones de forma fiable?",
+   "options": [
+    {
+     "t": "Agregar una prueba de unicidad en la tabla destino",
+     "ok": false,
+     "why": "No detecta filas que debieron eliminarse."
+    },
+    {
+     "t": "Volver a ejecutar el upsert del último lote recibido",
+     "ok": false,
+     "why": "No informa qué claves desaparecieron."
+    },
+    {
+     "t": "CDC que capture eventos de eliminación, o conciliación periódica de claves",
+     "ok": true,
+     "why": "Un borrado no deja fila que consultar; se requiere el evento o comparar claves."
+    },
+    {
+     "t": "Filtrar la fuente por fecha de actualización posterior a la de la última ejecución",
+     "ok": false,
+     "why": "La fila borrada ya no aparece en la consulta."
+    }
+   ],
+   "concept": "La extracción por marca temporal no ve eliminaciones físicas.",
+   "pitfall": "Dar por sincronizado el destino porque no hay errores.",
+   "sec": 65,
+   "refs": [
+    "msetl"
+   ],
+   "tags": [
+    "incremental"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-012",
+   "sub": "Linaje",
+   "comp": "Identificar usos del linaje",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Para cuáles de estas tareas aporta directamente el linaje de datos?",
+   "options": [
+    {
+     "t": "Reemplazar los respaldos de las tablas críticas",
+     "ok": false,
+     "why": "No conserva copias de los datos."
+    },
+    {
+     "t": "Determinar qué reportes se afectan al cambiar una columna",
+     "ok": true,
+     "why": "El linaje descendente permite análisis de impacto."
+    },
+    {
+     "t": "Autorizar por sí solo el uso de datos personales",
+     "ok": false,
+     "why": "La licitud depende de la norma y la finalidad."
+    },
+    {
+     "t": "Garantizar que los valores de la fuente son verdaderos",
+     "ok": false,
+     "why": "El linaje describe el recorrido, no certifica la veracidad."
+    },
+    {
+     "t": "Rastrear de qué fuente y transformación proviene una cifra",
+     "ok": true,
+     "why": "El linaje ascendente apoya auditoría y diagnóstico."
+    }
+   ],
+   "concept": "El linaje conecta entradas, procesos y salidas.",
+   "pitfall": "Documentarlo a mano una vez y no mantenerlo.",
+   "sec": 70,
+   "refs": [
+    "lineage"
+   ],
+   "tags": [
+    "linaje"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-013",
+   "sub": "Data contracts",
+   "comp": "Definir el contenido de un contrato de datos",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué describe mejor un data contract entre un equipo productor y uno consumidor?",
+   "options": [
+    {
+     "t": "Un respaldo mensual de las tablas que usa el consumidor",
+     "ok": false,
+     "why": "Un respaldo no define expectativas."
+    },
+    {
+     "t": "Esquema, significado, reglas de calidad, frecuencia y gestión de cambios acordados",
+     "ok": true,
+     "why": "Define expectativas verificables y quién responde por ellas."
+    },
+    {
+     "t": "La contraseña compartida con la que el consumidor lee la base productiva",
+     "ok": false,
+     "why": "Es una credencial y compartirla es una mala práctica."
+    },
+    {
+     "t": "El diseño visual de los tableros que usan las tablas",
+     "ok": false,
+     "why": "La presentación no es el contrato de los datos."
+    }
+   ],
+   "concept": "Un data contract, en sentido amplio, hace explícitas las expectativas entre productor y consumidor y conviene validarlo automáticamente; algunas herramientas llaman contrato solo a la validación del esquema (por ejemplo, dbt model contracts).",
+   "pitfall": "Escribirlo como documento sin controles que lo hagan cumplir.",
+   "sec": 55,
+   "refs": [
+    "contracts"
+   ],
+   "tags": [
+    "data contracts"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-014",
+   "sub": "Data contracts",
+   "comp": "Evaluar cambios incompatibles",
+   "level": 3,
+   "type": "single",
+   "stem": "Un productor quiere cambiar `monto` de entero en pesos a decimal en miles de pesos, con el mismo nombre. ¿Cómo debe tratarse?",
+   "options": [
+    {
+     "t": "Como asunto del consumidor, que debe detectarlo al revisar las cifras",
+     "ok": false,
+     "why": "El contrato exige aviso y coordinación del productor."
+    },
+    {
+     "t": "Como corrección menor, porque un decimal admite cualquier entero",
+     "ok": false,
+     "why": "La escala cambia por un factor de mil."
+    },
+    {
+     "t": "Como cambio incompatible: versionar o crear otro campo y coordinar la migración",
+     "ok": true,
+     "why": "Cambian tipo y significado; los consumidores podrían calcular mal sin errores visibles."
+    },
+    {
+     "t": "Como cambio compatible, porque el nombre de la columna se conserva",
+     "ok": false,
+     "why": "El nombre igual oculta el cambio de unidad."
+    }
+   ],
+   "concept": "La compatibilidad incluye semántica y unidades, no solo tipos.",
+   "pitfall": "Validar el esquema y olvidar el significado.",
+   "sec": 65,
+   "refs": [
+    "contracts"
+   ],
+   "tags": [
+    "data contracts"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-015",
+   "sub": "Orquestación",
+   "comp": "Modelar dependencias en un DAG",
+   "level": 2,
+   "type": "single",
+   "stem": "En un orquestador como Airflow, ¿qué representa un DAG?",
+   "options": [
+    {
+     "t": "Un motor distribuido que reemplaza al procesamiento de Spark",
+     "ok": false,
+     "why": "La orquestación coordina; no es el motor de cómputo."
+    },
+    {
+     "t": "Un conjunto de tareas con dependencias dirigidas y sin ciclos",
+     "ok": true,
+     "why": "Define qué se ejecuta y en qué orden."
+    },
+    {
+     "t": "Una tabla que almacena los datos intermedios de cada tarea",
+     "ok": false,
+     "why": "El DAG describe el flujo, no es el almacenamiento de datos."
+    },
+    {
+     "t": "Un ciclo de tareas que se llaman entre sí hasta converger",
+     "ok": false,
+     "why": "Un DAG es acíclico."
+    }
+   ],
+   "concept": "Orquestar es ordenar, programar, reintentar y observar tareas.",
+   "pitfall": "Pasar grandes volúmenes de datos entre tareas a través del orquestador.",
+   "sec": 55,
+   "refs": [
+    "airflow"
+   ],
+   "tags": [
+    "orquestación"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "etl-016",
+   "sub": "Orquestación",
+   "comp": "Hacer backfills correctos",
+   "level": 3,
+   "type": "single",
+   "stem": "Una tarea diaria usa la fecha actual del sistema para filtrar los datos. ¿Por qué falla al reprocesar la semana pasada?",
+   "options": [
+    {
+     "t": "Porque toma el día de ejecución en vez del intervalo que se está reprocesando",
+     "ok": true,
+     "why": "El periodo debe recibirse como parámetro de la ejecución."
+    },
+    {
+     "t": "Porque los orquestadores impiden volver a ejecutar tareas de periodos ya cerrados",
+     "ok": false,
+     "why": "El reproceso histórico es una práctica soportada."
+    },
+    {
+     "t": "Porque los datos pasados quedan bloqueados después de 24 horas",
+     "ok": false,
+     "why": "No existe tal bloqueo general."
+    },
+    {
+     "t": "Porque un backfill solo puede usar cargas completas",
+     "ok": false,
+     "why": "Puede reprocesar particiones específicas."
+    }
+   ],
+   "concept": "Las tareas deben ser deterministas respecto de su intervalo lógico.",
+   "pitfall": "Usar now() dentro de transformaciones reprocesables.",
+   "sec": 65,
+   "refs": [
+    "airflow"
+   ],
+   "tags": [
+    "orquestación"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "etl-017",
+   "sub": "Observabilidad",
+   "comp": "Detectar fallas silenciosas",
+   "level": 3,
+   "type": "single",
+   "stem": "Un proceso termina sin errores, pero cargó 12 filas cuando suele cargar cerca de 50.000. ¿Qué control habría avisado?",
+   "options": [
+    {
+     "t": "Una validación de tipos de las columnas cargadas",
+     "ok": false,
+     "why": "Las 12 filas pueden tener tipos correctos."
+    },
+    {
+     "t": "Un reintento automático ante excepciones del proceso",
+     "ok": false,
+     "why": "No hubo excepción."
+    },
+    {
+     "t": "Un monitoreo de volumen contra un rango esperado",
+     "ok": true,
+     "why": "Detecta anomalías aunque el código no falle."
+    },
+    {
+     "t": "Una prueba de unicidad sobre la clave primaria",
+     "ok": false,
+     "why": "Pocas filas pueden ser todas únicas."
+    }
+   ],
+   "concept": "Observar datos incluye volumen, frescura, esquema y distribución.",
+   "pitfall": "Considerar éxito técnico como éxito de datos.",
+   "sec": 65,
+   "refs": [
+    "tests"
+   ],
+   "tags": [
+    "observabilidad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-018",
+   "sub": "Conciliación",
+   "comp": "Conciliar una carga",
+   "level": 2,
+   "type": "numeric",
+   "stem": "La fuente reporta 15.420 filas. El destino tiene 15.275 filas nuevas y la cuarentena 98. ¿Cuántas filas quedan sin explicar?",
+   "answer": 47,
+   "tol": 0,
+   "why": "Sin explicar = fuente − destino − cuarentena = 15420 − 15275 − 98 = 47.",
+   "concept": "La conciliación exige que cada registro de entrada tenga un destino conocido.",
+   "pitfall": "Dar por explicada la diferencia solo porque existe cuarentena.",
+   "sec": 100,
+   "refs": [
+    "msetl"
+   ],
+   "tags": [
+    "conciliación"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "etl-019",
+   "sub": "Modelado",
+   "comp": "Conservar historia en dimensiones",
+   "level": 3,
+   "type": "single",
+   "stem": "Se necesita saber a qué región pertenecía una unidad ficticia en la fecha de cada pedido, aunque luego cambie. ¿Qué enfoque corresponde?",
+   "options": [
+    {
+     "t": "Dimensión tipo 1, sobrescribiendo la región anterior",
+     "ok": false,
+     "why": "Se pierde la historia."
+    },
+    {
+     "t": "Tabla de hechos sin referencia a la unidad",
+     "ok": false,
+     "why": "No permitiría analizar por unidad."
+    },
+    {
+     "t": "Dimensión lentamente cambiante tipo 2, con vigencia por versión",
+     "ok": true,
+     "why": "Crea una versión por cambio y permite unir según la fecha."
+    },
+    {
+     "t": "Recalcular todos los pedidos históricos con la región vigente hoy",
+     "ok": false,
+     "why": "Reescribe el pasado con un atributo actual."
+    }
+   ],
+   "concept": "El tipo 2 preserva historia mediante claves sustitutas y rangos de vigencia.",
+   "pitfall": "Unir solo por la clave de negocio y duplicar hechos.",
+   "sec": 65,
+   "refs": [
+    "msetl"
+   ],
+   "tags": [
+    "modelado"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "etl-020",
+   "sub": "Anonimización",
+   "comp": "Distinguir seudonimización de anonimización",
+   "level": 2,
+   "type": "single",
+   "stem": "Se reemplaza el RUN por un código y se guarda aparte, protegida, la tabla que permite revertirlo. ¿Cómo se clasifica según las definiciones de la Ley 21.719?",
+   "options": [
+    {
+     "t": "Supresión",
+     "ok": false,
+     "why": "Los datos no se eliminaron."
+    },
+    {
+     "t": "Portabilidad",
+     "ok": false,
+     "why": "Es un derecho a obtener y trasladar datos, no una técnica de reemplazo."
+    },
+    {
+     "t": "Seudonimización",
+     "ok": true,
+     "why": "Con información adicional separada aún puede atribuirse el dato a su titular."
+    },
+    {
+     "t": "Anonimización",
+     "ok": false,
+     "why": "La anonimización es irreversible; aquí existe una tabla para revertir."
+    }
+   ],
+   "concept": "Un dato anonimizado deja de ser personal; uno seudonimizado no. La Ley 21.719 rige desde el 15 de octubre de 2027, pero la distinción técnica ya es aplicable al diseño.",
+   "pitfall": "Llamar anónimo a un conjunto que puede reidentificarse.",
+   "sec": 55,
+   "refs": [
+    "l21719"
+   ],
+   "tags": [
+    "anonimización"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "etl-021",
+   "sub": "Anonimización",
+   "comp": "Reconocer riesgo de reidentificación",
+   "level": 3,
+   "type": "single",
+   "stem": "Se eliminan nombre y RUN, pero quedan fecha de nacimiento, sexo, comuna y cargo único. ¿Cuál es el riesgo?",
+   "options": [
+    {
+     "t": "Solo perder integridad referencial entre las tablas del modelo",
+     "ok": false,
+     "why": "El problema principal descrito es de privacidad."
+    },
+    {
+     "t": "Reidentificar personas combinando esos atributos con otras fuentes",
+     "ok": true,
+     "why": "Son cuasi-identificadores; juntos pueden señalar a una sola persona."
+    },
+    {
+     "t": "Ninguno, porque se eliminaron los identificadores directos",
+     "ok": false,
+     "why": "Quitar identificadores directos no basta."
+    },
+    {
+     "t": "Que las fechas dejen de ser útiles para ordenar registros",
+     "ok": false,
+     "why": "No es el riesgo derivado de combinar atributos."
+    }
+   ],
+   "concept": "Generalizar, suprimir o agregar reduce el riesgo; debe evaluarse según contexto.",
+   "pitfall": "Publicar datos creyendo que son anónimos por no tener nombres.",
+   "sec": 65,
+   "refs": [
+    "l21719"
+   ],
+   "tags": [
+    "anonimización"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-022",
+   "sub": "Anonimización",
+   "comp": "Evaluar el uso de hashes",
+   "level": 3,
+   "type": "tf",
+   "stem": "Aplicar un hash sin secreto a un RUN garantiza que el dato quede anonimizado de forma irreversible.",
+   "options": [
+    {
+     "t": "Verdadero",
+     "ok": false,
+     "why": "Es falso: el espacio de RUN posibles es acotado y se puede calcular el hash de todos para compararlos. Además permite enlazar registros."
+    },
+    {
+     "t": "Falso",
+     "ok": true,
+     "why": "Es falso: el espacio de RUN posibles es acotado y se puede calcular el hash de todos para compararlos. Además permite enlazar registros."
+    }
+   ],
+   "concept": "Un hash es una transformación determinista, no una anonimización por sí misma.",
+   "pitfall": "Confundir \"no se lee a simple vista\" con anónimo.",
+   "sec": 50,
+   "refs": [
+    "l21719"
+   ],
+   "tags": [
+    "anonimización"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-023",
+   "sub": "Errores",
+   "comp": "Diseñar reintentos",
+   "level": 3,
+   "type": "single",
+   "stem": "Una API de origen responde a veces con errores transitorios de saturación. ¿Qué estrategia de reintento es adecuada?",
+   "options": [
+    {
+     "t": "Reintentos limitados con espera creciente y escritura idempotente",
+     "ok": true,
+     "why": "Da tiempo a la fuente y evita efectos duplicados."
+    },
+    {
+     "t": "Ignorar la página fallida y continuar sin dejar registro",
+     "ok": false,
+     "why": "Deja datos incompletos sin aviso."
+    },
+    {
+     "t": "Reiniciar toda la carga e insertar de nuevo lo ya cargado",
+     "ok": false,
+     "why": "Duplica datos y aumenta la carga sobre la fuente."
+    },
+    {
+     "t": "Reintentos inmediatos e ilimitados hasta recibir respuesta",
+     "ok": false,
+     "why": "Agrava la saturación y puede no terminar."
+    }
+   ],
+   "concept": "Backoff, límite e idempotencia van juntos.",
+   "pitfall": "Reintentar errores permanentes como credenciales inválidas.",
+   "sec": 65,
+   "refs": [
+    "airflow"
+   ],
+   "tags": [
+    "errores"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-024",
+   "sub": "Diseño",
+   "comp": "Diseñar un pipeline confiable",
+   "level": 4,
+   "type": "open",
+   "stem": "Caso ficticio: cada noche llegan archivos CSV de movimientos de tres bodegas. A veces llegan tarde, repetidos o con una columna nueva. Describe cómo diseñarías la carga.",
+   "model": "Aterrizar cada archivo sin alterar, registrando nombre, huella, hora y origen. Validar el esquema contra un contrato; las columnas nuevas se avisan y no rompen ni se publican sin acuerdo. Deduplicar por huella de archivo y clave de movimiento, aplicar upsert idempotente, aceptar atrasos con reproceso por fecha, enviar inválidos a cuarentena, conciliar conteos y montos, publicar solo si pasan las pruebas, alertar por frescura y volumen, y limitar el acceso a datos sensibles.",
+   "rubric": [
+    "Idempotencia frente a archivos repetidos",
+    "Manejo de atrasos y reprocesos",
+    "Control de esquema o contrato",
+    "Calidad, cuarentena y conciliación",
+    "Trazabilidad, alertas y control de acceso"
+   ],
+   "concept": "Un pipeline confiable asume fallas y las hace visibles.",
+   "pitfall": "Describir solo el camino feliz.",
+   "sec": 420,
+   "refs": [
+    "msetl",
+    "contracts",
+    "lineage"
+   ],
+   "tags": [
+    "diseño"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-025",
+   "sub": "dbt",
+   "comp": "Interpretar el resultado de una prueba de datos",
+   "level": 2,
+   "type": "single",
+   "stem": "En dbt, una prueba de datos es una consulta. ¿Cuándo se considera que pasa?",
+   "options": [
+    {
+     "t": "Cuando no devuelve ninguna fila que incumpla la condición",
+     "ok": true,
+     "why": "La consulta selecciona las filas que incumplen."
+    },
+    {
+     "t": "Cuando termina antes del tiempo máximo configurado, sin importar el resultado",
+     "ok": false,
+     "why": "La duración no define el resultado."
+    },
+    {
+     "t": "Cuando devuelve exactamente la misma cantidad de filas que tiene el modelo",
+     "ok": false,
+     "why": "Eso significaría que todas incumplen en una prueba típica."
+    },
+    {
+     "t": "Cuando devuelve al menos una fila con el valor verdadero en la primera columna",
+     "ok": false,
+     "why": "No funciona como un booleano."
+    }
+   ],
+   "concept": "Las pruebas buscan contraejemplos.",
+   "pitfall": "Escribir la consulta para devolver las filas correctas.",
+   "sec": 55,
+   "refs": [
+    "tests"
+   ],
+   "tags": [
+    "dbt"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "etl-026",
+   "sub": "dbt",
+   "comp": "Reconocer pruebas genéricas incluidas",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Cuáles son pruebas genéricas incluidas en dbt?",
+   "options": [
+    {
+     "t": "unique",
+     "ok": true,
+     "why": "Verifica que no haya valores repetidos."
+    },
+    {
+     "t": "accepted_values",
+     "ok": true,
+     "why": "Verifica un dominio de valores."
+    },
+    {
+     "t": "relationships",
+     "ok": true,
+     "why": "Verifica integridad referencial."
+    },
+    {
+     "t": "auto_fix",
+     "ok": false,
+     "why": "No existe una prueba que corrija datos."
+    },
+    {
+     "t": "not_null",
+     "ok": true,
+     "why": "Verifica que no haya nulos."
+    },
+    {
+     "t": "is_truthful",
+     "ok": false,
+     "why": "No existe; ninguna prueba certifica la veracidad real."
+    }
+   ],
+   "concept": "Son cuatro: unique, not_null, accepted_values y relationships.",
+   "pitfall": "Creer que con ellas se cubre toda la calidad.",
+   "sec": 70,
+   "refs": [
+    "tests"
+   ],
+   "tags": [
+    "dbt"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "etl-027",
+   "sub": "dbt",
+   "comp": "Predecir el comportamiento sin unique_key",
+   "level": 3,
+   "type": "single",
+   "stem": "Un modelo incremental sin `unique_key` agrega por día y se ejecuta dos veces sobre el mismo día, releyendo ese día. ¿Qué es esperable en la mayoría de los adaptadores?",
+   "options": [
+    {
+     "t": "La fila del día se reemplaza automáticamente porque dbt infiere la clave",
+     "ok": false,
+     "why": "No infiere la clave."
+    },
+    {
+     "t": "La segunda ejecución falla siempre por violar una restricción de unicidad",
+     "ok": false,
+     "why": "No hay tal restricción por defecto."
+    },
+    {
+     "t": "La tabla queda con una segunda fila para ese mismo día, además de la anterior",
+     "ok": true,
+     "why": "Sin clave única el comportamiento es de solo agregar."
+    },
+    {
+     "t": "La tabla se reconstruye completa al detectar que el día ya existía",
+     "ok": false,
+     "why": "Eso requiere un full refresh."
+    }
+   ],
+   "concept": "unique_key permite reemplazar filas existentes.",
+   "pitfall": "Suponer que incremental implica idempotente.",
+   "sec": 65,
+   "refs": [
+    "incr"
+   ],
+   "tags": [
+    "dbt"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "etl-028",
+   "sub": "dbt",
+   "comp": "Reconstruir tras cambiar la lógica",
+   "level": 3,
+   "type": "single",
+   "stem": "Cambió la fórmula de un modelo incremental y los datos históricos deben recalcularse. ¿Qué corresponde?",
+   "options": [
+    {
+     "t": "Cambiar on_schema_change a append_new_columns para recalcular el historial",
+     "ok": false,
+     "why": "Esa opción no rellena valores antiguos."
+    },
+    {
+     "t": "Esperar la siguiente ejecución incremental, que recalcula las filas antiguas",
+     "ok": false,
+     "why": "Solo procesa lo que pasa el filtro incremental."
+    },
+    {
+     "t": "Ejecutarlo con --full-refresh para reconstruir la tabla con la fórmula nueva",
+     "ok": true,
+     "why": "Reconstruye la tabla desde cero con la lógica nueva."
+    },
+    {
+     "t": "Eliminar la prueba de unicidad para permitir que convivan ambas versiones",
+     "ok": false,
+     "why": "Mezclaría resultados incompatibles."
+    }
+   ],
+   "concept": "Un incremental conserva lo ya calculado.",
+   "pitfall": "Dejar un historial con dos definiciones.",
+   "sec": 65,
+   "refs": [
+    "incr"
+   ],
+   "tags": [
+    "dbt"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "etl-029",
+   "sub": "dbt",
+   "comp": "Gestionar columnas nuevas en incrementales",
+   "level": 3,
+   "type": "single",
+   "stem": "Con la configuración por defecto de `on_schema_change` (`ignore`), la consulta de un modelo incremental empieza a producir una columna nueva. ¿Qué ocurre con la tabla destino?",
+   "options": [
+    {
+     "t": "La tabla se reemplaza por completo con el nuevo esquema en esa ejecución",
+     "ok": false,
+     "why": "No hay reconstrucción automática."
+    },
+    {
+     "t": "La columna nueva no se agrega a la tabla de destino",
+     "ok": true,
+     "why": "ignore no incorpora columnas nuevas."
+    },
+    {
+     "t": "La ejecución se detiene con error ante cualquier diferencia de esquema",
+     "ok": false,
+     "why": "Eso describe la opción fail."
+    },
+    {
+     "t": "La columna se agrega y dbt calcula sus valores para todas las filas antiguas",
+     "ok": false,
+     "why": "Ninguna opción rellena el historial automáticamente."
+    }
+   ],
+   "concept": "Las opciones son ignore, fail, append_new_columns y sync_all_columns.",
+   "pitfall": "Asumir que el cambio de modelo llega solo a la tabla.",
+   "sec": 65,
+   "refs": [
+    "incr"
+   ],
+   "tags": [
+    "dbt"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "etl-030",
+   "sub": "Orquestación",
+   "comp": "Conocer la regla de disparo por defecto",
+   "level": 2,
+   "type": "single",
+   "stem": "En Airflow, una tarea tiene tres tareas previas directas y usa la regla de disparo por defecto. ¿Cuándo se ejecuta?",
+   "options": [
+    {
+     "t": "Cuando las tres terminan, aunque alguna de ellas haya fallado",
+     "ok": false,
+     "why": "Eso requiere cambiar la regla."
+    },
+    {
+     "t": "Apenas cualquiera de las tres tareas previas termina con éxito",
+     "ok": false,
+     "why": "Eso correspondería a otra regla."
+    },
+    {
+     "t": "A la hora programada, sin considerar el estado de las previas",
+     "ok": false,
+     "why": "Las dependencias se respetan."
+    },
+    {
+     "t": "Cuando las tres tareas previas directas han terminado con éxito",
+     "ok": true,
+     "why": "La regla por defecto es all_success."
+    }
+   ],
+   "concept": "trigger_rule permite cambiar el criterio.",
+   "pitfall": "Usar all_done en publicación sin revisar fallas.",
+   "sec": 55,
+   "refs": [
+    "airflow"
+   ],
+   "tags": [
+    "orquestación"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "etl-031",
+   "sub": "Orquestación",
+   "comp": "Aplicar dependencia del pasado",
+   "level": 3,
+   "type": "single",
+   "stem": "Un cálculo de saldo de cada día requiere que el de esa misma tarea del día anterior haya terminado bien. ¿Qué configuración de Airflow lo expresa?",
+   "options": [
+    {
+     "t": "depends_on_past=True",
+     "ok": true,
+     "why": "La tarea espera el éxito de su ejecución anterior."
+    },
+    {
+     "t": "Una regla de disparo all_done sobre las tareas previas del mismo día",
+     "ok": false,
+     "why": "Se refiere a la misma ejecución."
+    },
+    {
+     "t": "catchup=False en el DAG, para que se omitan los periodos anteriores",
+     "ok": false,
+     "why": "Omite ejecuciones pasadas; no crea la dependencia."
+    },
+    {
+     "t": "Aumentar los reintentos de la tarea hasta que el saldo resulte correcto",
+     "ok": false,
+     "why": "Los reintentos no miran el día anterior."
+    }
+   ],
+   "concept": "Los acumulados tienen dependencia temporal.",
+   "pitfall": "Reprocesar días en paralelo cuando cada uno depende del anterior.",
+   "sec": 65,
+   "refs": [
+    "airflow"
+   ],
+   "tags": [
+    "orquestación"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "etl-032",
+   "sub": "Linaje",
+   "comp": "Relacionar entidades de OpenLineage",
+   "level": 3,
+   "type": "match",
+   "stem": "Relaciona cada concepto del modelo de OpenLineage con su significado.",
+   "pairs": [
+    [
+     "Job",
+     "Proceso que consume o produce datasets"
+    ],
+    [
+     "Run",
+     "Una ocurrencia concreta de un job en el tiempo"
+    ],
+    [
+     "Dataset",
+     "Colección de datos como una tabla o un objeto"
+    ],
+    [
+     "Facet",
+     "Metadato extensible asociado a una entidad"
+    ]
+   ],
+   "why": "Los facets permiten agregar esquema, estadísticas o errores.",
+   "concept": "El modelo separa definición, ejecución y datos.",
+   "pitfall": "Registrar solo el job y perder qué ejecución produjo cada salida.",
+   "sec": 80,
+   "refs": [
+    "olmodel"
+   ],
+   "tags": [
+    "linaje"
+   ],
+   "evidence": "requisito",
+   "verified": "doc"
+  },
+  {
+   "id": "etl-033",
+   "sub": "Modelado",
+   "comp": "Declarar el grano de una tabla de hechos",
+   "level": 2,
+   "type": "single",
+   "stem": "Antes de crear una tabla de hechos de despachos, ¿qué debe definirse para evitar sumas duplicadas?",
+   "options": [
+    {
+     "t": "El nombre del servidor donde se ejecutarán las consultas del tablero",
+     "ok": false,
+     "why": "No define el contenido."
+    },
+    {
+     "t": "Qué representa exactamente cada fila, es decir, el grano de la tabla",
+     "ok": true,
+     "why": "El grano determina qué medidas y dimensiones son compatibles."
+    },
+    {
+     "t": "El color y orden de las columnas que verá quien consulte el reporte final",
+     "ok": false,
+     "why": "La presentación no define el modelo."
+    },
+    {
+     "t": "La cantidad máxima de filas que se conservarán antes de truncar la tabla",
+     "ok": false,
+     "why": "Es una política de retención."
+    }
+   ],
+   "concept": "Grano: una línea de despacho, un despacho o un resumen diario.",
+   "pitfall": "Mezclar granos en una misma tabla.",
+   "sec": 55,
+   "refs": [
+    "msetl"
+   ],
+   "tags": [
+    "modelado"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  },
+  {
+   "id": "etl-034",
+   "sub": "Modelado",
+   "comp": "Detectar duplicación por join",
+   "level": 3,
+   "type": "single",
+   "stem": "Al unir despachos (una fila por despacho) con eventos de seguimiento (varios por despacho), el total de unidades despachadas se triplica. ¿Qué corrección es adecuada?",
+   "options": [
+    {
+     "t": "Reemplazar el join por una unión vertical de ambas tablas sin agregar",
+     "ok": false,
+     "why": "No resuelve la relación entre entidades."
+    },
+    {
+     "t": "Aplicar DISTINCT a la columna de unidades antes de calcular la suma total",
+     "ok": false,
+     "why": "Eliminaría despachos distintos con igual cantidad."
+    },
+    {
+     "t": "Dividir el total por tres, que es el promedio de eventos de la muestra",
+     "ok": false,
+     "why": "La cantidad de eventos varía."
+    },
+    {
+     "t": "Agregar los eventos a una fila por despacho antes de unir ambas tablas",
+     "ok": true,
+     "why": "Se respeta el grano de la tabla con las unidades."
+    }
+   ],
+   "concept": "La relación uno a muchos repite las medidas del lado uno.",
+   "pitfall": "Corregir con DISTINCT sin entender el grano.",
+   "sec": 65,
+   "refs": [
+    "msetl"
+   ],
+   "tags": [
+    "modelado"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-035",
+   "sub": "Fuentes",
+   "comp": "Proteger el sistema de origen",
+   "level": 2,
+   "type": "single",
+   "stem": "Una extracción completa cada hora está degradando la base transaccional de origen. ¿Qué alternativa es más adecuada?",
+   "options": [
+    {
+     "t": "Capturar solo cambios, o leer desde una réplica",
+     "ok": true,
+     "why": "Reduce la carga sobre el sistema operativo."
+    },
+    {
+     "t": "Bloquear las tablas de origen mientras dura cada extracción completa",
+     "ok": false,
+     "why": "Detendría la operación."
+    },
+    {
+     "t": "Abrir más conexiones en paralelo contra la base principal",
+     "ok": false,
+     "why": "Puede agravar la degradación."
+    },
+    {
+     "t": "Ejecutar la misma extracción completa cada diez minutos para repartirla",
+     "ok": false,
+     "why": "Multiplica la carga."
+    }
+   ],
+   "concept": "El pipeline no debe afectar la operación que alimenta.",
+   "pitfall": "Optimizar el destino ignorando la fuente.",
+   "sec": 55,
+   "refs": [
+    "msetl"
+   ],
+   "tags": [
+    "fuentes"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-036",
+   "sub": "Archivos",
+   "comp": "Detectar archivos incompletos",
+   "level": 2,
+   "type": "single",
+   "stem": "Un proceso toma a veces archivos que el emisor aún está escribiendo. ¿Qué acuerdo lo evita mejor?",
+   "options": [
+    {
+     "t": "Que el consumidor lea el archivo dos veces seguidas y use la segunda",
+     "ok": false,
+     "why": "La escritura puede continuar."
+    },
+    {
+     "t": "Publicar con nombre temporal y renombrar al terminar",
+     "ok": true,
+     "why": "El consumidor solo toma archivos completos; puede reforzarse con manifiesto."
+    },
+    {
+     "t": "Aumentar la memoria del proceso que consume para leer más rápido",
+     "ok": false,
+     "why": "No indica si el archivo terminó."
+    },
+    {
+     "t": "Procesar cualquier archivo cuyo tamaño sea mayor que cero bytes",
+     "ok": false,
+     "why": "Un archivo parcial también lo cumple."
+    }
+   ],
+   "concept": "Se necesita una señal explícita de completitud.",
+   "pitfall": "Confiar en esperas fijas.",
+   "sec": 55,
+   "refs": [
+    "msetl"
+   ],
+   "tags": [
+    "archivos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-037",
+   "sub": "Archivos",
+   "comp": "Controlar la codificación de texto",
+   "level": 2,
+   "type": "single",
+   "stem": "Al cargar un CSV aparecen \"Ã±\" donde debía haber \"ñ\". ¿Cuál es la causa probable?",
+   "options": [
+    {
+     "t": "La columna se declaró como numérica en la tabla de destino",
+     "ok": false,
+     "why": "Produciría errores de tipo."
+    },
+    {
+     "t": "El archivo contiene filas duplicadas en la cabecera",
+     "ok": false,
+     "why": "No altera caracteres."
+    },
+    {
+     "t": "El delimitador configurado es punto y coma en lugar de una coma",
+     "ok": false,
+     "why": "Afectaría la separación de columnas."
+    },
+    {
+     "t": "El archivo venía en UTF-8 y se leyó con una codificación distinta",
+     "ok": true,
+     "why": "La ñ en UTF-8 ocupa dos bytes que se interpretan por separado."
+    }
+   ],
+   "concept": "La codificación debe declararse en el contrato.",
+   "pitfall": "Reemplazar caracteres a mano en vez de corregir la lectura.",
+   "sec": 55,
+   "refs": [
+    "contracts"
+   ],
+   "tags": [
+    "archivos"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "etl-038",
+   "sub": "Fechas",
+   "comp": "Manejar zonas horarias",
+   "level": 3,
+   "type": "single",
+   "stem": "Tres sistemas registran horas locales sin zona y los eventos se desordenan al integrarlos, especialmente en cambios de horario. ¿Qué práctica corresponde?",
+   "options": [
+    {
+     "t": "Truncar las marcas de tiempo a la fecha para evitar las diferencias",
+     "ok": false,
+     "why": "Se pierde el orden dentro del día."
+    },
+    {
+     "t": "Restar siempre tres horas a todos los registros antes de cargarlos",
+     "ok": false,
+     "why": "El desfase no es constante ni igual para todos."
+    },
+    {
+     "t": "Usar la hora de carga en el destino como hora real de cada evento",
+     "ok": false,
+     "why": "Confunde ingreso con ocurrencia."
+    },
+    {
+     "t": "Convertir a UTC usando la zona horaria de cada sistema",
+     "ok": true,
+     "why": "Permite ordenar instantes y mostrar luego la hora local; en la hora que se repite al atrasar el reloj se necesita además el desfase u otro dato de origen."
+    }
+   ],
+   "concept": "La hora sin zona es ambigua.",
+   "pitfall": "Fijar el desfase en el código o suponer que toda hora local corresponde a un único instante; conviene registrar en origen en UTC o con desfase.",
+   "sec": 65,
+   "refs": [
+    "msetl"
+   ],
+   "tags": [
+    "fechas"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-039",
+   "sub": "Nulos",
+   "comp": "Distinguir nulo de cero",
+   "level": 2,
+   "type": "single",
+   "stem": "Un sensor ficticio no reportó consumo durante un día. ¿Cómo conviene representarlo?",
+   "options": [
+    {
+     "t": "Como cero, para que las sumas mensuales no muestren espacios vacíos",
+     "ok": false,
+     "why": "Inventa una medición."
+    },
+    {
+     "t": "Como un valor ausente, que se mantiene distinto de un consumo cero",
+     "ok": true,
+     "why": "Cero afirmaría que se midió y no hubo consumo."
+    },
+    {
+     "t": "Como el mismo valor del día anterior, sin marcarlo como estimado",
+     "ok": false,
+     "why": "Oculta que es una imputación."
+    },
+    {
+     "t": "Eliminando también el resto de los registros de ese sensor",
+     "ok": false,
+     "why": "Se pierde información válida."
+    }
+   ],
+   "concept": "La imputación debe ser explícita y justificada.",
+   "pitfall": "Rellenar con cero por comodidad.",
+   "sec": 55,
+   "refs": [
+    "tests"
+   ],
+   "tags": [
+    "nulos"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-040",
+   "sub": "Seguridad",
+   "comp": "Proteger credenciales y datos en pipelines",
+   "level": 2,
+   "type": "multi",
+   "stem": "¿Qué prácticas son adecuadas para un pipeline que accede a datos sensibles?",
+   "options": [
+    {
+     "t": "Copiar producción a los equipos de desarrollo",
+     "ok": false,
+     "why": "Dispersa datos sensibles."
+    },
+    {
+     "t": "Escribir la contraseña en el repositorio privado",
+     "ok": false,
+     "why": "Un repositorio privado igual la expone y la conserva en el historial."
+    },
+    {
+     "t": "Evitar registrar datos personales en los logs",
+     "ok": true,
+     "why": "Los logs suelen tener acceso más amplio."
+    },
+    {
+     "t": "Usar cuentas con mínimo privilegio",
+     "ok": true,
+     "why": "Limita el daño posible."
+    },
+    {
+     "t": "Guardar secretos en un gestor de secretos",
+     "ok": true,
+     "why": "Evita exponerlos en código."
+    }
+   ],
+   "concept": "La seguridad abarca transporte, almacenamiento, accesos y registros.",
+   "pitfall": "Creer que lo interno es seguro por defecto.",
+   "sec": 70,
+   "refs": [
+    "msetl"
+   ],
+   "tags": [
+    "seguridad"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-041",
+   "sub": "Calidad",
+   "comp": "Calcular la tasa de duplicación",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Un lote tiene 5.000 filas y 4.850 claves de negocio distintas, sin claves nulas. ¿Qué porcentaje de las filas es excedente por duplicación?",
+   "answer": 3,
+   "tol": 0.01,
+   "why": "Excedentes = 5000 − 4850 = 150; 150 / 5000 × 100 = 3 %.",
+   "concept": "El excedente es lo que sobra al dejar una fila por clave.",
+   "pitfall": "Contar como excedentes todas las filas de las claves repetidas.",
+   "sec": 110,
+   "refs": [
+    "tests"
+   ],
+   "tags": [
+    "calidad"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "etl-042",
+   "sub": "Incremental",
+   "comp": "Calcular la ventana de relectura",
+   "level": 3,
+   "type": "numeric",
+   "stem": "Una carga corre cada día y relee los últimos 3 días de datos. Cada día tiene 20.000 filas. ¿Cuántas filas lee en una ejecución?",
+   "answer": 60000,
+   "tol": 0,
+   "why": "3 días × 20.000 = 60.000 filas; el upsert evita duplicar las ya cargadas.",
+   "concept": "El solapamiento cambia costo por tolerancia a atrasos.",
+   "pitfall": "Suponer que solo lee el día nuevo.",
+   "sec": 110,
+   "refs": [
+    "incr"
+   ],
+   "tags": [
+    "incremental"
+   ],
+   "evidence": "requisito",
+   "verified": "exec"
+  },
+  {
+   "id": "etl-043",
+   "sub": "Cambios",
+   "comp": "Migrar una columna sin romper consumidores",
+   "level": 3,
+   "type": "order",
+   "stem": "Ordena una migración segura para reemplazar una columna usada por varios consumidores.",
+   "items": [
+    "Identificar consumidores mediante el linaje",
+    "Agregar la columna nueva junto a la anterior",
+    "Cargar y comparar ambas durante un periodo",
+    "Migrar los consumidores",
+    "Retirar la columna anterior tras avisar el plazo"
+   ],
+   "why": "El patrón expandir, migrar y contraer evita cortes.",
+   "concept": "La compatibilidad temporal permite volver atrás.",
+   "pitfall": "Renombrar directamente en producción.",
+   "sec": 80,
+   "refs": [
+    "contracts",
+    "lineage"
+   ],
+   "tags": [
+    "cambios"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-044",
+   "sub": "Operación",
+   "comp": "Publicar de forma atómica",
+   "level": 3,
+   "type": "single",
+   "stem": "Los usuarios ven totales incompletos mientras la tabla de reportes se recarga. ¿Qué diseño lo evita?",
+   "options": [
+    {
+     "t": "Recargar con mayor frecuencia para que cada ventana parcial sea breve",
+     "ok": false,
+     "why": "Sigue habiendo estados parciales."
+    },
+    {
+     "t": "Vaciar la tabla de reportes primero e insertar por lotes pequeños",
+     "ok": false,
+     "why": "Expone la tabla vacía o parcial."
+    },
+    {
+     "t": "Construir aparte, validar y recién entonces intercambiar",
+     "ok": true,
+     "why": "Los usuarios ven la versión anterior o la nueva completa."
+    },
+    {
+     "t": "Pedir a los usuarios que no consulten durante el horario de la carga",
+     "ok": false,
+     "why": "No es un control técnico."
+    }
+   ],
+   "concept": "Publicación atómica: todo o nada.",
+   "pitfall": "Publicar antes de validar.",
+   "sec": 65,
+   "refs": [
+    "msetl"
+   ],
+   "tags": [
+    "operación"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "razonado"
+  },
+  {
+   "id": "etl-045",
+   "sub": "Operación",
+   "comp": "Registrar una ejecución para auditarla",
+   "level": 2,
+   "type": "single",
+   "stem": "¿Qué registro permite explicar después cómo se generó una cifra publicada?",
+   "options": [
+    {
+     "t": "La captura de pantalla del tablero tomada el día de la publicación",
+     "ok": false,
+     "why": "Muestra el resultado, no cómo se obtuvo."
+    },
+    {
+     "t": "Solo un mensaje indicando que el proceso diario terminó correctamente",
+     "ok": false,
+     "why": "No identifica entradas ni versión."
+    },
+    {
+     "t": "La versión del código, las entradas usadas y los conteos de esa ejecución",
+     "ok": true,
+     "why": "Permite reconstruir y comparar el proceso."
+    },
+    {
+     "t": "El nombre de la persona que tenía turno cuando se ejecutó la carga",
+     "ok": false,
+     "why": "No describe el proceso."
+    }
+   ],
+   "concept": "La trazabilidad une datos, código y ejecución.",
+   "pitfall": "Conservar solo logs de errores.",
+   "sec": 55,
+   "refs": [
+    "olmodel",
+    "lineage"
+   ],
+   "tags": [
+    "operación"
+   ],
+   "evidence": "requisito",
+   "verified": "razonado",
+   "review": "doc"
+  }
+ ],
+ "mixed": [
+  "etl-001",
+  "etl-002",
+  "etl-003",
+  "etl-004",
+  "etl-005",
+  "etl-006",
+  "etl-007",
+  "etl-008",
+  "etl-009",
+  "etl-010",
+  "etl-011",
+  "etl-012",
+  "etl-013",
+  "etl-014",
+  "etl-015",
+  "etl-016",
+  "etl-017",
+  "etl-018",
+  "etl-019",
+  "etl-020",
+  "etl-021",
+  "etl-022",
+  "etl-023",
+  "etl-024",
+  "etl-025",
+  "etl-026",
+  "etl-027",
+  "etl-028",
+  "etl-029",
+  "etl-030",
+  "etl-031",
+  "etl-032",
+  "etl-033",
+  "etl-034",
+  "etl-035",
+  "etl-036",
+  "etl-037",
+  "etl-038",
+  "etl-039",
+  "etl-040",
+  "etl-041",
+  "etl-042",
+  "etl-043",
+  "etl-044",
+  "etl-045"
+ ]
+}

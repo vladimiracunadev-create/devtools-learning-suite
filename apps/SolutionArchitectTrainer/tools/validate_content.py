@@ -48,8 +48,7 @@ for name, items in (("preguntas", questions), ("términos", terms), ("casos", ca
     dup = [k for k, v in Counter(x["id"] for x in items).items() if v > 1]
     check(not dup, f"Ids repetidos en {name}: {dup[:5]}")
 
-required = ("id area subarea competencia dificultad tipo enunciado explicacion justificacion fuente segundos "
-            "puntaje etiquetas version revisado clasificacion").split()
+required = ["id", "area", "subarea", "competencia", "dificultad", "tipo", "enunciado", "explicacion", "justificacion", "fuente", "segundos", "puntaje", "etiquetas", "version", "revisado", "clasificacion"]
 for q in questions:
     i = q.get("id", "?")
     missing = [f for f in required if q.get(f) in (None, "", [])]
@@ -90,8 +89,7 @@ longest = sum(len(q["alternativas"][q["correctas"][0]]) == max(map(len, q["alter
 warnings.append(f"Posición de la correcta (única): {dict(sorted(positions.items()))}; "
                 f"es la más larga en {100 * longest // max(len(single), 1)} %")
 
-fields = ("id area es en simple formal proposito funcionamiento componentes ventajas limitaciones comparacion "
-          "usar evitar ejemploSimple ejemploProfesional pregunta refs").split()
+fields = ["id", "area", "es", "en", "simple", "formal", "proposito", "funcionamiento", "componentes", "ventajas", "limitaciones", "comparacion", "usar", "evitar", "ejemploSimple", "ejemploProfesional", "pregunta", "refs"]
 check(len(terms) >= 300, f"Términos: {len(terms)} < 300")
 for t in terms:
     missing = [f for f in fields if not t.get(f)]
