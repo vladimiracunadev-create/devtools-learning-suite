@@ -2,7 +2,6 @@
 import csv
 import io
 
-
 FUENTE = """folio,region,ingreso
 A1, norte ,1000
 A2,SUR,abc

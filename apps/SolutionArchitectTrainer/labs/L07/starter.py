@@ -2,7 +2,6 @@
 import csv  # noqa: F401 (lo usarás en los TODO)
 import io  # noqa: F401 (lo usarás en los TODO)
 
-
 FUENTE = """folio,region,ingreso
 A1, norte ,1000
 A2,SUR,abc
