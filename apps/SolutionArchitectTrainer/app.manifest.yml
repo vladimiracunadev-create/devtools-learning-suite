@@ -1,0 +1,7 @@
+name: SolutionArchitectTrainer
+type: static
+description: Preparación de evaluaciones de Arquitectura de Soluciones TI con banco de preguntas, simulacros cronometrados, casos y laboratorios.
+ports:
+  - 80
+healthcheck: /
+run_cmd: null

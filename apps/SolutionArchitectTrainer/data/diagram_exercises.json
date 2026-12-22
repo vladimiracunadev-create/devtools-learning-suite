@@ -1,0 +1,236 @@
+[
+ {
+  "id": "EJ-01",
+  "titulo": "Contexto de un sistema de encuestas",
+  "notacion": "C4 nivel 1",
+  "modalidad": "Construir",
+  "consigna": "Dibuja el diagrama de contexto de un sistema de recolección de encuestas usado por encuestadores y analistas, que consulta un registro administrativo externo y envía correos.",
+  "texto": "",
+  "diagrama": null,
+  "solucionTexto": "Encuestador -> [Sistema de recolección] : registra encuestas\nAnalista -> [Sistema de recolección] : revisa cobertura\n[Sistema de recolección] -> [Registro administrativo] : valida unidades\n[Sistema de recolección] -> [Servicio de correo] : notifica",
+  "criterios": [
+   "El sistema es una sola caja",
+   "Personas y sistemas externos identificados",
+   "Cada relación tiene verbo o propósito",
+   "No aparecen bases de datos internas ni contenedores"
+  ]
+ },
+ {
+  "id": "EJ-02",
+  "titulo": "Contenedores: corrige los errores",
+  "notacion": "C4 nivel 2",
+  "modalidad": "Corregir",
+  "consigna": "El diagrama tiene al menos tres problemas. Identifícalos y propone la corrección.",
+  "texto": "",
+  "diagrama": {
+   "titulo": "Contenedores con errores",
+   "nodos": [
+    {
+     "id": "pwa",
+     "label": "PWA encuestador",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 0
+    },
+    {
+     "id": "api",
+     "label": "API",
+     "tipo": "servicio",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "db",
+     "label": "Base de datos",
+     "tipo": "datos",
+     "col": 2,
+     "fila": 0
+    },
+    {
+     "id": "rep",
+     "label": "Reportes",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 2
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "pwa",
+     "a": "db",
+     "label": "SQL"
+    },
+    {
+     "de": "pwa",
+     "a": "api",
+     "label": ""
+    },
+    {
+     "de": "rep",
+     "a": "db",
+     "label": ""
+    },
+    {
+     "de": "api",
+     "a": "db",
+     "label": "SQL"
+    }
+   ]
+  },
+  "solucionTexto": "Eliminar PWA -> BD; etiquetar PWA -> API (HTTPS/JSON); agregar identidad (OIDC); separar la carga de reportes con una réplica de lectura si compite con la operación.",
+  "criterios": [
+   "Detecta el acceso directo del cliente a la base de datos",
+   "Detecta protocolos sin indicar",
+   "Detecta la falta de autenticación",
+   "No exige microservicios como solución"
+  ]
+ },
+ {
+  "id": "EJ-03",
+  "titulo": "Componentes de una API",
+  "notacion": "C4 nivel 3",
+  "modalidad": "Construir",
+  "consigna": "Descompón la API de recolección en componentes e indica sus dependencias.",
+  "texto": "",
+  "diagrama": null,
+  "solucionTexto": "Controlador HTTP -> Servicio de recepción -> {Validador, Repositorio de encuestas, Publicador de eventos (outbox)}",
+  "criterios": [
+   "Componentes con una responsabilidad clara",
+   "Dependencias hacia el dominio, no desde él hacia detalles",
+   "Acceso a datos aislado"
+  ]
+ },
+ {
+  "id": "EJ-04",
+  "titulo": "Secuencia con reintentos",
+  "notacion": "UML secuencia",
+  "modalidad": "Interpretar",
+  "consigna": "¿Qué ocurre si la respuesta del paso 3 se pierde y el cliente reintenta? ¿Qué falta?",
+  "texto": "PWA -> API: 1. POST /encuestas\nAPI -> BD: 2. INSERT\nAPI --x PWA: 3. 201 Created (se pierde)\nPWA -> API: 4. POST /encuestas",
+  "diagrama": null,
+  "solucionTexto": "Se inserta dos veces. Enviar Idempotency-Key generada en el cliente, guardarla con restricción única y responder el recurso existente.",
+  "criterios": [
+   "Reconoce el riesgo de duplicado",
+   "Propone clave de idempotencia con restricción única",
+   "Indica que el reintento devuelve el mismo resultado"
+  ]
+ },
+ {
+  "id": "EJ-05",
+  "titulo": "Clases: composición o agregación",
+  "notacion": "UML clases",
+  "modalidad": "Interpretar",
+  "consigna": "Explica las multiplicidades y decide si cada relación es composición, agregación o asociación.",
+  "texto": "Encuesta 1 ◆── 1..* Respuesta\nEncuestador 1 ──── 0..* Encuesta\nOperativo 1 ◇── 0..* Encuestador",
+  "diagrama": null,
+  "solucionTexto": "Respuesta es composición (no existe sin Encuesta). Encuestador-Encuesta es asociación. Operativo-Encuestador es agregación: la persona sobrevive al operativo.",
+  "criterios": [
+   "Distingue ciclo de vida compartido",
+   "Lee correctamente las multiplicidades"
+  ]
+ },
+ {
+  "id": "EJ-06",
+  "titulo": "Despliegue con alta disponibilidad",
+  "notacion": "UML despliegue",
+  "modalidad": "Construir",
+  "consigna": "Representa el despliegue de una aplicación web con dos nodos de aplicación y base de datos con réplica.",
+  "texto": "",
+  "diagrama": null,
+  "solucionTexto": "Zona pública: balanceador activo/pasivo.\nZona aplicación: nodo1 y nodo2 con el mismo artefacto.\nZona datos: primario -> réplica (replicación por streaming). Respaldos fuera del sitio.",
+  "criterios": [
+   "Nodos y artefactos diferenciados",
+   "Balanceador sin punto único o riesgo declarado",
+   "Protocolos y zonas de red",
+   "Sentido de la replicación"
+  ]
+ },
+ {
+  "id": "EJ-07",
+  "titulo": "Proceso de validación",
+  "notacion": "BPMN",
+  "modalidad": "Corregir",
+  "consigna": "El proceso descrito tiene errores de modelado. Corrígelos.",
+  "texto": "Inicio -> Validar registro -> (XOR) ¿válido?\n  sí -> (AND) espera ambos -> Fin\n  no -> Devolver a terreno (otro pool, con flujo de secuencia) -> sin fin",
+  "diagrama": null,
+  "solucionTexto": "La unión tras una XOR debe ser XOR (una AND quedaría bloqueada). Entre pools se usa flujo de mensaje. Agregar evento de espera de corrección y fin en la rama inválida.",
+  "criterios": [
+   "Cierra cada compuerta según su tipo",
+   "Usa flujo de mensaje entre pools, no de secuencia",
+   "Incluye evento de fin en todos los caminos"
+  ]
+ },
+ {
+  "id": "EJ-08",
+  "titulo": "Entidad-relación de encuestas",
+  "notacion": "ER",
+  "modalidad": "Construir",
+  "consigna": "Modela viviendas, hogares, personas y operativos, sin duplicar datos entre operativos.",
+  "texto": "",
+  "diagrama": null,
+  "solucionTexto": "vivienda(id, direccion)\nhogar(id, vivienda_id, operativo_id)\npersona(id)\nintegrante(hogar_id, persona_id, parentesco)\noperativo(id, periodo)",
+  "criterios": [
+   "Claves primarias y foráneas",
+   "Relación histórica por operativo",
+   "Tercera forma normal o desnormalización justificada"
+  ]
+ },
+ {
+  "id": "EJ-09",
+  "titulo": "Flujo de datos con datos sensibles",
+  "notacion": "DFD",
+  "modalidad": "Interpretar",
+  "consigna": "Señala dónde aplicar seudonimización, cifrado y control de divulgación.",
+  "texto": "Terreno -> Recepción -> Zona cruda -> Depuración -> Zona analítica -> Tabulados -> Portal público",
+  "diagrama": null,
+  "solucionTexto": "",
+  "criterios": [
+   "Seudonimiza antes del entorno analítico",
+   "Cifra en tránsito y reposo",
+   "Control de divulgación antes de publicar"
+  ]
+ },
+ {
+  "id": "EJ-10",
+  "titulo": "Vistas 4+1",
+  "notacion": "4+1",
+  "modalidad": "Comparar",
+  "consigna": "Asigna a cada vista una preocupación y un diagrama: lógica, desarrollo, procesos, física y escenarios.",
+  "texto": "",
+  "diagrama": null,
+  "solucionTexto": "Lógica: funcionalidad (clases). Desarrollo: organización del código (componentes/paquetes). Procesos: concurrencia (secuencia/actividad). Física: nodos (despliegue). Escenarios: casos de uso que validan las otras cuatro.",
+  "criterios": [
+   "Cinco vistas correctas",
+   "Un interesado por vista"
+  ]
+ },
+ {
+  "id": "EJ-11",
+  "titulo": "ArchiMate por capas",
+  "notacion": "ArchiMate",
+  "modalidad": "Construir",
+  "consigna": "Relaciona un servicio de negocio de publicación de cifras con su aplicación y tecnología.",
+  "texto": "",
+  "diagrama": null,
+  "solucionTexto": "Proceso «Publicar indicadores» realiza el servicio de negocio «Difusión».\nServicio de aplicación «API de datos» sirve al proceso y es realizado por el componente «Portal».\nServicio de tecnología «Alojamiento web» sirve al componente y lo realiza un nodo.",
+  "criterios": [
+   "Capas negocio, aplicación y tecnología",
+   "Relaciones de serving y realization con sentido correcto",
+   "Distingue servicio de componente"
+  ]
+ },
+ {
+  "id": "EJ-12",
+  "titulo": "C4 frente a UML y ArchiMate",
+  "notacion": "Varias",
+  "modalidad": "Comparar",
+  "consigna": "¿Qué notación usarías para el Comité de Arquitectura, para el equipo de desarrollo y para operación? Justifica.",
+  "texto": "",
+  "diagrama": null,
+  "solucionTexto": "Comité: ArchiMate o C4 de contexto. Desarrollo: C4 de contenedores/componentes y secuencia UML. Operación: diagrama de despliegue e infraestructura.",
+  "criterios": [
+   "Elige según audiencia y preocupación",
+   "Reconoce límites de cada notación"
+  ]
+ }
+]

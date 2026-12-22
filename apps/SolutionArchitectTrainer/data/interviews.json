@@ -1,0 +1,3502 @@
+[
+ {
+  "id": "ENT-001",
+  "tema": "decisiones",
+  "pregunta": "¿Cómo toma una decisión de arquitectura cuando la información está incompleta?",
+  "evalua": "Manejo de incertidumbre y reversibilidad",
+  "estructura": [
+   "Decisión y fundamento",
+   "Evidencia",
+   "Consecuencia",
+   "Revisión"
+  ],
+  "ejemplo": "Ejemplo hipotético: Separé lo reversible de lo irreversible, decidí solo lo mínimo necesario, anoté los supuestos abiertos y fijé una fecha para confirmarlos con datos.",
+  "errores": [
+   "Esperar certeza total",
+   "No explicitar supuestos"
+  ],
+  "repreguntas": [
+   "¿Qué dato le haría cambiar de opinión?",
+   "¿Quién debía aprobarlo?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Separa explícitamente lo reversible de lo irreversible y dice que decide lo mínimo necesario ahora",
+    "puntos": 4
+   },
+   {
+    "criterio": "Nombra los supuestos que adopta y cómo los confirmará (dato, prueba o consulta), con una fecha de verificación",
+    "puntos": 3
+   },
+   {
+    "criterio": "Admite que no esperará certeza total y indica qué hallazgo le haría cambiar la decisión",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-002",
+  "tema": "decisiones",
+  "pregunta": "Describa una decisión técnica suya que resultó equivocada.",
+  "evalua": "Aprendizaje y honestidad",
+  "estructura": [
+   "Decisión y fundamento",
+   "Evidencia",
+   "Consecuencia",
+   "Revisión"
+  ],
+  "ejemplo": "Ejemplo hipotético: Elegí una caché local sin prever varias instancias; detecté inconsistencias, la reemplacé y agregué la pregunta de escalado a la revisión de diseño.",
+  "errores": [
+   "Culpar a otros",
+   "Presentar un falso error sin costo"
+  ],
+  "repreguntas": [
+   "¿Cómo la detectó?",
+   "¿Qué cambió en su proceso?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Cuenta un error propio concreto (qué decidió y con qué información) sin atribuirlo a terceros",
+    "puntos": 3
+   },
+   {
+    "criterio": "Muestra el costo real que tuvo el error y cómo lo detectó y lo corrigió",
+    "puntos": 4
+   },
+   {
+    "criterio": "Cierra con un cambio de práctica verificable (checklist, revisión, criterio) que evita repetirlo",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-003",
+  "tema": "decisiones",
+  "pregunta": "¿Cómo documenta las decisiones de arquitectura para que sobrevivan a las personas?",
+  "evalua": "Disciplina de registro y trazabilidad",
+  "estructura": [
+   "Decisión y fundamento",
+   "Evidencia",
+   "Consecuencia",
+   "Revisión"
+  ],
+  "ejemplo": "Ejemplo hipotético: Uso registros ADR breves en el repositorio con contexto, opciones, decisión y consecuencias, enlazados desde el diagrama.",
+  "errores": [
+   "Documentos extensos que nadie lee",
+   "Registrar solo la opción ganadora"
+  ],
+  "repreguntas": [
+   "¿Qué hace cuando un ADR queda obsoleto?",
+   "¿Qué decisiones no registra?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Describe un formato breve y concreto de registro (contexto, opciones, decisión, consecuencias) y dónde vive, junto al código o en un repositorio",
+    "puntos": 3
+   },
+   {
+    "criterio": "Registra también las alternativas descartadas y el motivo, y enlaza la decisión con diagramas o requisitos",
+    "puntos": 3
+   },
+   {
+    "criterio": "Explica cómo se mantiene al día: estado, dueño y revisión, de modo que alguien nuevo la encuentre y la entienda",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-004",
+  "tema": "decisiones",
+  "pregunta": "¿Cuándo reabriría una decisión de arquitectura ya aprobada?",
+  "evalua": "Criterio para revisar sin paralizar",
+  "estructura": [
+   "Decisión y fundamento",
+   "Evidencia",
+   "Consecuencia",
+   "Revisión"
+  ],
+  "ejemplo": "Ejemplo hipotético: La reabro si cambia un supuesto explícito, como el volumen o una norma, y no por preferencia de un recién llegado.",
+  "errores": [
+   "Reabrir todo constantemente",
+   "Defenderla aunque el contexto cambió"
+  ],
+  "repreguntas": [
+   "¿Cómo comunica el cambio?",
+   "¿Quién asume el costo?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Enumera disparadores objetivos de reapertura: cambio de un supuesto, de una norma, de volumen o un incidente relevante",
+    "puntos": 5
+   },
+   {
+    "criterio": "Distingue un cambio de contexto de una simple preferencia y exige evidencia antes de reabrir",
+    "puntos": 3
+   },
+   {
+    "criterio": "Define un proceso acotado de revisión (quién, cuánto tiempo) y deja constancia de la nueva decisión sin paralizar al equipo",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-005",
+  "tema": "decisiones",
+  "pregunta": "¿Cómo decide entre una solución simple hoy y una preparada para crecer?",
+  "evalua": "Equilibrio entre necesidad actual y evolución",
+  "estructura": [
+   "Decisión y fundamento",
+   "Evidencia",
+   "Consecuencia",
+   "Revisión"
+  ],
+  "ejemplo": "Ejemplo hipotético: Parto simple con límites claros entre módulos y fijo el umbral medible que justificaría separar componentes.",
+  "errores": [
+   "Sobrediseñar por si acaso",
+   "Ignorar el crecimiento conocido"
+  ],
+  "repreguntas": [
+   "¿Qué umbral usaría?",
+   "¿Qué costaría cambiar después?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Parte de la necesidad actual y de los requisitos conocidos, no de crecimiento hipotético",
+    "puntos": 4
+   },
+   {
+    "criterio": "Deja costuras o límites entre módulos que permiten crecer después sin reescribir",
+    "puntos": 4
+   },
+   {
+    "criterio": "Fija un umbral medible (carga, equipos, costo) que justificaría escalar y lo vincula a una revisión programada",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-006",
+  "tema": "decisiones",
+  "pregunta": "¿Cómo actúa si la jefatura impone una solución que usted considera inadecuada?",
+  "evalua": "Lealtad institucional y franqueza",
+  "estructura": [
+   "Decisión y fundamento",
+   "Evidencia",
+   "Consecuencia",
+   "Revisión"
+  ],
+  "ejemplo": "Ejemplo hipotético: Expongo por escrito riesgos y una alternativa; si se mantiene, acuerdo mitigaciones y la ejecuto con seriedad, salvo que sea ilegal.",
+  "errores": [
+   "Sabotear o ejecutar sin advertir",
+   "Convertirlo en disputa personal"
+  ],
+  "repreguntas": [
+   "¿Qué haría si hay riesgo legal?",
+   "¿Cómo registra la objeción?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Expone por escrito riesgos concretos y una alternativa con datos, en el canal y momento adecuados",
+    "puntos": 4
+   },
+   {
+    "criterio": "Si la decisión se mantiene, acuerda mitigaciones y la ejecuta con compromiso, sin sabotear ni ejecutar callado",
+    "puntos": 3
+   },
+   {
+    "criterio": "Reconoce el límite: escala formalmente si hay ilegalidad o daño grave, y no personaliza el desacuerdo",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-007",
+  "tema": "decisiones",
+  "pregunta": "¿Qué criterios usa para decidir si algo debe ser estándar transversal o decisión de cada equipo?",
+  "evalua": "Autonomía versus coherencia",
+  "estructura": [
+   "Decisión y fundamento",
+   "Evidencia",
+   "Consecuencia",
+   "Revisión"
+  ],
+  "ejemplo": "Ejemplo hipotético: Estandarizo lo que afecta interoperabilidad, seguridad u operación compartida y dejo libre lo que queda contenido en el equipo.",
+  "errores": [
+   "Estandarizar todo",
+   "No estandarizar nada"
+  ],
+  "repreguntas": [
+   "¿Cómo gestiona excepciones?",
+   "¿Cada cuánto revisa el estándar?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Define criterios para estandarizar: interoperabilidad, seguridad, operación compartida o costo de soporte",
+    "puntos": 3
+   },
+   {
+    "criterio": "Deja libre lo que queda contenido dentro del equipo y explica por qué no justifica un estándar",
+    "puntos": 4
+   },
+   {
+    "criterio": "Describe cómo se publica, se hacen excepciones y se revisa el estándar para que no ahogue la autonomía",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-008",
+  "tema": "liderazgo",
+  "pregunta": "¿Cómo ejerce liderazgo técnico sin autoridad jerárquica?",
+  "evalua": "Influencia basada en evidencia y servicio",
+  "estructura": [
+   "Contexto",
+   "Acción de influencia",
+   "Apoyo al equipo",
+   "Resultado observable"
+  ],
+  "ejemplo": "Ejemplo hipotético: En un equipo hipotético resolví primero un dolor real con un prototipo y con eso gané apoyo para el estándar.",
+  "errores": [
+   "Apelar al título",
+   "Imponer por documento"
+  ],
+  "repreguntas": [
+   "¿Cómo trata a quien no adhiere?",
+   "¿Cómo mide la adopción?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Describe un contexto donde no tenía autoridad formal y qué problema real del equipo identificó",
+    "puntos": 3
+   },
+   {
+    "criterio": "Muestra una acción de influencia basada en evidencia o servicio, como un prototipo, una demo o resolver un dolor ajeno",
+    "puntos": 3
+   },
+   {
+    "criterio": "Reporta un resultado observable de adopción o apoyo y no apela al cargo ni impone por documento",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-009",
+  "tema": "liderazgo",
+  "pregunta": "¿Cómo desarrolla capacidades de arquitectura en otros?",
+  "evalua": "Mentoría y transferencia",
+  "estructura": [
+   "Contexto",
+   "Acción de influencia",
+   "Apoyo al equipo",
+   "Resultado observable"
+  ],
+  "ejemplo": "Ejemplo hipotético: Hago diseño en parejas y roto la autoría de ADR, revisando con preguntas en vez de entregar la respuesta.",
+  "errores": [
+   "Concentrar el conocimiento",
+   "Limitarse a charlas"
+  ],
+  "repreguntas": [
+   "¿Cómo sabe que aprendieron?",
+   "¿Qué delega primero?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Describe prácticas concretas de transferencia: diseño en parejas, rotación de autoría de ADR o revisiones guiadas",
+    "puntos": 5
+   },
+   {
+    "criterio": "Revisa con preguntas en lugar de dar la respuesta y deja que la otra persona decida y se equivoque con seguridad",
+    "puntos": 3
+   },
+   {
+    "criterio": "Mide el avance (quién ya diseña solo, qué decisiones asume) y evita concentrar el conocimiento en sí mismo",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-010",
+  "tema": "liderazgo",
+  "pregunta": "Cuente cómo alinearía a un equipo desmotivado por un proyecto que se ha reiniciado varias veces.",
+  "evalua": "Lectura del equipo y recuperación de confianza",
+  "estructura": [
+   "Contexto",
+   "Acción de influencia",
+   "Apoyo al equipo",
+   "Resultado observable"
+  ],
+  "ejemplo": "Ejemplo hipotético: Escucharía a cada integrante las causas de los reinicios, acordaría una primera entrega pequeña en pocas semanas y protegería al equipo con un registro visible de cambios.",
+  "errores": [
+   "Discursos motivacionales",
+   "Prometer que nada cambiará"
+  ],
+  "repreguntas": [
+   "¿Qué haría en la primera semana?",
+   "¿Cómo informa a la jefatura?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Escucha primero las causas concretas del desánimo (reinicios, falta de decisión, cambios sin registro) antes de proponer nada",
+    "puntos": 4
+   },
+   {
+    "criterio": "Acuerda una primera entrega pequeña y alcanzable que devuelva evidencia de avance",
+    "puntos": 4
+   },
+   {
+    "criterio": "Protege al equipo con un control de cambios visible y no hace promesas que no puede cumplir",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-011",
+  "tema": "liderazgo",
+  "pregunta": "¿Cómo facilita una reunión de diseño donde siempre opinan las mismas dos personas?",
+  "evalua": "Facilitación inclusiva",
+  "estructura": [
+   "Contexto",
+   "Acción de influencia",
+   "Apoyo al equipo",
+   "Resultado observable"
+  ],
+  "ejemplo": "Ejemplo hipotético: Pido propuestas escritas antes de la reunión, hago rondas de turno y separo generar opciones de evaluarlas, para que cada persona aporte antes de que se discuta.",
+  "errores": [
+   "Dejar que gane quien habla más",
+   "Exponer a los callados sin preparación"
+  ],
+  "repreguntas": [
+   "¿Cómo cierra la reunión?",
+   "¿Qué hace si no hay acuerdo?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Prepara la reunión con insumos previos: propuestas escritas, agenda y reglas de participación",
+    "puntos": 4
+   },
+   {
+    "criterio": "Usa dinámicas concretas como rondas de turno y separar generar opciones de evaluarlas",
+    "puntos": 3
+   },
+   {
+    "criterio": "Invita a los callados con preparación suficiente, sin exponerlos, y verifica que las decisiones recojan más voces",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-012",
+  "tema": "liderazgo",
+  "pregunta": "¿Qué hace cuando un especialista experimentado rechaza un nuevo lineamiento?",
+  "evalua": "Gestión de resistencia con respeto",
+  "estructura": [
+   "Contexto",
+   "Acción de influencia",
+   "Apoyo al equipo",
+   "Resultado observable"
+  ],
+  "ejemplo": "Ejemplo hipotético: Le pido el caso concreto donde falla y lo invito a corregir el lineamiento; muchas veces tiene razón.",
+  "errores": [
+   "Ignorarlo",
+   "Ceder sin análisis"
+  ],
+  "repreguntas": [
+   "¿Y si la objeción es solo costumbre?",
+   "¿Cuándo escala?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Pide el caso concreto donde el lineamiento falla y escucha la objeción técnica con respeto",
+    "puntos": 3
+   },
+   {
+    "criterio": "Acepta que puede corregir el lineamiento y lo ajusta si la evidencia lo respalda",
+    "puntos": 4
+   },
+   {
+    "criterio": "Si la objeción no prospera, acuerda una excepción acotada con dueño y fecha de revisión, sin ignorar ni ceder sin análisis",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-013",
+  "tema": "liderazgo",
+  "pregunta": "¿Cómo asume la responsabilidad por un fallo de diseño que ejecutó otro equipo?",
+  "evalua": "Responsabilidad compartida",
+  "estructura": [
+   "Contexto",
+   "Acción de influencia",
+   "Apoyo al equipo",
+   "Resultado observable"
+  ],
+  "ejemplo": "Ejemplo hipotético: Reconozco la parte del diseño, apoyo la corrección y reviso por qué el lineamiento permitió el error.",
+  "errores": [
+   "Buscar culpables",
+   "Asumir todo sin corregir el proceso"
+  ],
+  "repreguntas": [
+   "¿Qué revisaría en el post mortem?",
+   "¿Cómo evita repetirlo?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Reconoce la parte propia del fallo, por ejemplo qué dejó ambiguo en el diseño, sin buscar culpables",
+    "puntos": 3
+   },
+   {
+    "criterio": "Colabora en la corrección inmediata con el equipo que ejecutó",
+    "puntos": 3
+   },
+   {
+    "criterio": "Revisa qué en el lineamiento o en el proceso permitió el error y lo cambia para que no se repita",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-014",
+  "tema": "liderazgo",
+  "pregunta": "¿Cómo delega el diseño de una solución sin perder coherencia?",
+  "evalua": "Delegación con marco claro",
+  "estructura": [
+   "Contexto",
+   "Acción de influencia",
+   "Apoyo al equipo",
+   "Resultado observable"
+  ],
+  "ejemplo": "Ejemplo hipotético: Entrego principios, restricciones y puntos de revisión, y dejo la solución al responsable, disponible para consultas.",
+  "errores": [
+   "Delegar sin dar contexto ni restricciones",
+   "Rehacer el trabajo de la otra persona"
+  ],
+  "repreguntas": [
+   "¿Qué no delega?",
+   "¿Cómo corrige un desvío?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Entrega marco claro: principios, restricciones y objetivos de calidad, no el diseño terminado",
+    "puntos": 5
+   },
+   {
+    "criterio": "Define puntos de revisión acordados y su disponibilidad para consultas sin tomar el control",
+    "puntos": 3
+   },
+   {
+    "criterio": "Acepta soluciones distintas a la suya que cumplen el marco y evita rehacer el trabajo ajeno",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-015",
+  "tema": "selección tecnológica",
+  "pregunta": "¿Cómo selecciona una base de datos para un sistema nuevo?",
+  "evalua": "Método basado en requisitos",
+  "estructura": [
+   "Requisitos y restricciones",
+   "Alternativas",
+   "Criterios ponderados",
+   "Prueba y decisión"
+  ],
+  "ejemplo": "Ejemplo hipotético: Parto de patrones de acceso, consistencia, volumen y capacidad de operación; con esos criterios comparo y pruebo con datos sintéticos.",
+  "errores": [
+   "Elegir por moda",
+   "Olvidar quién la operará"
+  ],
+  "repreguntas": [
+   "¿Qué pesa más aquí?",
+   "¿Cómo evalúa la salida?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Parte de requisitos concretos: patrones de acceso, volumen, consistencia, disponibilidad y capacidad de operación",
+    "puntos": 4
+   },
+   {
+    "criterio": "Compara al menos dos alternativas con criterios ponderados y explicitados, no por moda",
+    "puntos": 4
+   },
+   {
+    "criterio": "Valida con una prueba con datos representativos y considera quién operará la base y el costo de salir",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-016",
+  "tema": "selección tecnológica",
+  "pregunta": "¿Cómo evalúa software de código abierto frente a un producto comercial?",
+  "evalua": "Análisis de costo total y sostenibilidad",
+  "estructura": [
+   "Requisitos y restricciones",
+   "Alternativas",
+   "Criterios ponderados",
+   "Prueba y decisión"
+  ],
+  "ejemplo": "Ejemplo hipotético: Comparo licencia, soporte, comunidad, habilidades internas y costo de salida en un horizonte de varios años.",
+  "errores": [
+   "Suponer que abierto es gratis",
+   "Suponer que pagar elimina el riesgo"
+  ],
+  "repreguntas": [
+   "¿Qué señales muestran un proyecto saludable?",
+   "¿Cómo considera la licencia?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Compara costo total en un horizonte de años: licencias, soporte, habilidades internas, integración y salida",
+    "puntos": 4
+   },
+   {
+    "criterio": "Evalúa la sostenibilidad del código abierto (comunidad, mantenedores, ritmo de versiones) y el riesgo de dependencia del proveedor comercial",
+    "puntos": 3
+   },
+   {
+    "criterio": "Desmiente las dos suposiciones comunes (abierto es gratis, pagar elimina el riesgo) y define un plan de salida",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-017",
+  "tema": "selección tecnológica",
+  "pregunta": "¿Qué debe demostrar una prueba de concepto antes de adoptar una tecnología?",
+  "evalua": "Diseño de experimentos con criterios previos",
+  "estructura": [
+   "Requisitos y restricciones",
+   "Alternativas",
+   "Criterios ponderados",
+   "Prueba y decisión"
+  ],
+  "ejemplo": "Ejemplo hipotético: Defino hipótesis, métricas de éxito y plazo antes de empezar y pruebo el riesgo mayor, no la demo fácil.",
+  "errores": [
+   "Convertir el prototipo en producción",
+   "Cambiar criterios al final"
+  ],
+  "repreguntas": [
+   "¿Qué hace si falla?",
+   "¿Quién participa?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Fija antes de empezar hipótesis, métricas de éxito y un plazo, y no los cambia al final",
+    "puntos": 3
+   },
+   {
+    "criterio": "Prueba el mayor riesgo técnico o de integración, no solo la demo favorable",
+    "puntos": 4
+   },
+   {
+    "criterio": "Declara que el prototipo se descarta o se reescribe y termina con una decisión documentada de adoptar o no",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-018",
+  "tema": "selección tecnológica",
+  "pregunta": "¿Cómo decide si la institución necesita Kubernetes?",
+  "evalua": "Proporcionalidad de la complejidad",
+  "estructura": [
+   "Requisitos y restricciones",
+   "Alternativas",
+   "Criterios ponderados",
+   "Prueba y decisión"
+  ],
+  "ejemplo": "Ejemplo hipotético: Miro cantidad de servicios, variabilidad de carga y madurez operativa; si son bajas, contenedores simples o máquinas bien automatizadas bastan.",
+  "errores": [
+   "Darlo por obligatorio",
+   "Ignorar el costo de operarlo"
+  ],
+  "repreguntas": [
+   "¿Qué capacidad exigiría al equipo?",
+   "¿Qué alternativa propone?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Evalúa necesidades concretas: cantidad de servicios, variabilidad de carga, despliegue frecuente y equipos",
+    "puntos": 3
+   },
+   {
+    "criterio": "Revisa la madurez operativa y el costo de operar y asegurar el clúster, incluidas las habilidades",
+    "puntos": 3
+   },
+   {
+    "criterio": "Presenta alternativas más simples (contenedores simples, máquinas automatizadas) y fija un criterio que activaría Kubernetes",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-019",
+  "tema": "selección tecnológica",
+  "pregunta": "¿Cómo gestiona la obsolescencia del catálogo de tecnologías?",
+  "evalua": "Ciclo de vida tecnológico",
+  "estructura": [
+   "Requisitos y restricciones",
+   "Alternativas",
+   "Criterios ponderados",
+   "Prueba y decisión"
+  ],
+  "ejemplo": "Ejemplo hipotético: Clasifico tecnologías como adoptar, mantener o retirar, con fechas de fin de soporte y plan por cada retiro.",
+  "errores": [
+   "Actualizar solo ante fallas",
+   "Publicar el catálogo sin dueños"
+  ],
+  "repreguntas": [
+   "¿Cómo prioriza retiros?",
+   "¿Qué excepciones acepta?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Mantiene un catálogo con estados de ciclo de vida (adoptar, mantener, retirar) y fechas de fin de soporte",
+    "puntos": 5
+   },
+   {
+    "criterio": "Asigna un dueño a cada tecnología y un plan de retiro con plazos y costo",
+    "puntos": 3
+   },
+   {
+    "criterio": "Revisa el catálogo periódicamente, no solo ante fallas, y cruza la información con los proyectos que dependen de cada tecnología",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-020",
+  "tema": "selección tecnológica",
+  "pregunta": "¿Cuándo preferiría un servicio en la nube y cuándo infraestructura propia para una institución pública?",
+  "evalua": "Criterio con restricciones normativas",
+  "estructura": [
+   "Requisitos y restricciones",
+   "Alternativas",
+   "Criterios ponderados",
+   "Prueba y decisión"
+  ],
+  "ejemplo": "Ejemplo hipotético: Analizo sensibilidad y ubicación de datos, contratos, elasticidad, costos y capacidad interna; admito un enfoque híbrido.",
+  "errores": [
+   "Defender un dogma a favor o en contra de la nube",
+   "Omitir cómo se sale del proveedor"
+  ],
+  "repreguntas": [
+   "¿Qué datos no movería sin análisis?",
+   "¿Cómo compra el servicio?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Clasifica los datos por sensibilidad y verifica restricciones legales de ubicación y contratos",
+    "puntos": 4
+   },
+   {
+    "criterio": "Compara elasticidad, costo total y capacidad interna de operación en ambas opciones",
+    "puntos": 4
+   },
+   {
+    "criterio": "Contempla un enfoque híbrido y exige un plan de salida del proveedor, sin dogmas",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-021",
+  "tema": "selección tecnológica",
+  "pregunta": "¿Cómo evalúa si un framework propuesto por un equipo debe aceptarse?",
+  "evalua": "Evaluación de adopción",
+  "estructura": [
+   "Requisitos y restricciones",
+   "Alternativas",
+   "Criterios ponderados",
+   "Prueba y decisión"
+  ],
+  "ejemplo": "Ejemplo hipotético: Reviso problema que resuelve, soporte, seguridad, habilidades disponibles y solapamiento con lo ya aprobado.",
+  "errores": [
+   "Aceptarlo por popularidad",
+   "Rechazarlo solo por ser nuevo"
+  ],
+  "repreguntas": [
+   "¿Quién lo mantendrá?",
+   "¿Qué condiciones de salida fija?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Pregunta qué problema concreto resuelve el framework y qué existe hoy para ese problema",
+    "puntos": 4
+   },
+   {
+    "criterio": "Revisa soporte y comunidad, seguridad, licencia, habilidades disponibles y solapamiento con lo ya aprobado",
+    "puntos": 3
+   },
+   {
+    "criterio": "Decide con criterios documentados (aceptar, acotar a un piloto o rechazar) y no por popularidad ni por novedad",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-022",
+  "tema": "conflictos",
+  "pregunta": "¿Cómo resuelve el desacuerdo entre desarrollo, que pide velocidad, y seguridad, que pide controles?",
+  "evalua": "Mediación técnica",
+  "estructura": [
+   "Intereses de cada parte",
+   "Datos comunes",
+   "Opciones",
+   "Acuerdo y seguimiento"
+  ],
+  "ejemplo": "Ejemplo hipotético: Traduzco ambos a riesgo y plazo, automatizo controles en el pipeline y acuerdo qué bloquea y qué solo advierte.",
+  "errores": [
+   "Elegir un bando",
+   "Postergar seguridad al final"
+  ],
+  "repreguntas": [
+   "¿Qué vulnerabilidad bloquearía?",
+   "¿Quién acepta el riesgo?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Traduce las posturas de ambos lados a riesgo y plazo e identifica el interés legítimo de cada uno",
+    "puntos": 3
+   },
+   {
+    "criterio": "Propone controles automatizados en el pipeline y define qué bloquea el despliegue y qué solo advierte",
+    "puntos": 4
+   },
+   {
+    "criterio": "Acuerda una forma de medir y revisar el resultado, sin tomar bando ni dejar seguridad para el final",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-023",
+  "tema": "conflictos",
+  "pregunta": "Dos áreas reclaman ser dueñas del mismo dato. ¿Qué hace?",
+  "evalua": "Gobierno de datos y negociación",
+  "estructura": [
+   "Intereses de cada parte",
+   "Datos comunes",
+   "Opciones",
+   "Acuerdo y seguimiento"
+  ],
+  "ejemplo": "Ejemplo hipotético: Mapeo quién lo crea, modifica y usa, propongo un responsable por atributo y escalo al comité si no hay acuerdo.",
+  "errores": [
+   "Duplicar el dato para cada área",
+   "Resolverlo solo técnicamente"
+  ],
+  "repreguntas": [
+   "¿Qué es un sistema de registro?",
+   "¿Cómo formaliza el acuerdo?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Mapea quién crea, modifica y consume el dato y los intereses de cada área",
+    "puntos": 3
+   },
+   {
+    "criterio": "Propone un responsable por atributo y reglas de calidad en vez de duplicar el dato",
+    "puntos": 3
+   },
+   {
+    "criterio": "Define una escalación al comité de gobierno si no hay acuerdo y registra la decisión",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-024",
+  "tema": "conflictos",
+  "pregunta": "¿Cómo maneja un conflicto con un proveedor que dice que el requisito no estaba en el contrato?",
+  "evalua": "Gestión contractual serena",
+  "estructura": [
+   "Intereses de cada parte",
+   "Datos comunes",
+   "Opciones",
+   "Acuerdo y seguimiento"
+  ],
+  "ejemplo": "Ejemplo hipotético: Reviso alcance y actas, separo defecto de cambio y canalizo por la contraparte formal.",
+  "errores": [
+   "Negociar de palabra",
+   "Amenazar sin respaldo"
+  ],
+  "repreguntas": [
+   "¿Cómo evitarlo en las bases?",
+   "¿Qué evidencia reúne?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Revisa contrato, alcance, actas y trazabilidad de requisitos antes de discutir",
+    "puntos": 5
+   },
+   {
+    "criterio": "Distingue defecto de cambio de alcance y propone cada camino con su costo",
+    "puntos": 3
+   },
+   {
+    "criterio": "Canaliza por la contraparte formal, deja todo por escrito y no amenaza sin respaldo",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-025",
+  "tema": "conflictos",
+  "pregunta": "Un usuario clave rechaza el sistema al final del proyecto. ¿Cómo procede?",
+  "evalua": "Recuperación de la relación",
+  "estructura": [
+   "Intereses de cada parte",
+   "Datos comunes",
+   "Opciones",
+   "Acuerdo y seguimiento"
+  ],
+  "ejemplo": "Ejemplo hipotético: Identifico si falla una necesidad real o la adopción, reviso criterios acordados y planteo correcciones priorizadas.",
+  "errores": [
+   "Exigir la firma",
+   "Rehacer todo sin análisis"
+  ],
+  "repreguntas": [
+   "¿Qué falló en la validación temprana?",
+   "¿Quién decide la salida?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Averigua si el rechazo se debe a una necesidad no cubierta, a fallas o a falta de adopción",
+    "puntos": 4
+   },
+   {
+    "criterio": "Contrasta con los criterios de aceptación acordados y con evidencia de uso",
+    "puntos": 4
+   },
+   {
+    "criterio": "Propone correcciones priorizadas con fechas y no exige la firma ni rehace todo sin análisis",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-026",
+  "tema": "conflictos",
+  "pregunta": "¿Cómo actúa si dos arquitectos proponen diseños incompatibles para integrar dos sistemas?",
+  "evalua": "Decisión por criterios",
+  "estructura": [
+   "Intereses de cada parte",
+   "Datos comunes",
+   "Opciones",
+   "Acuerdo y seguimiento"
+  ],
+  "ejemplo": "Ejemplo hipotético: Acordamos primero los criterios de evaluación y luego puntuamos ambos, con una prueba del punto discutido.",
+  "errores": [
+   "Fusionar ambos para contentar",
+   "Decidir por antigüedad"
+  ],
+  "repreguntas": [
+   "¿Qué criterio es innegociable?",
+   "¿Cómo cuida a quien no fue elegido?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Acuerda primero con ambos los criterios de evaluación (acoplamiento, operación, costo, riesgo)",
+    "puntos": 4
+   },
+   {
+    "criterio": "Puntúa ambas propuestas contra esos criterios y prueba el punto discutido con un experimento",
+    "puntos": 3
+   },
+   {
+    "criterio": "Decide por criterios, no por antigüedad ni fusionando para complacer, y registra la decisión",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-027",
+  "tema": "conflictos",
+  "pregunta": "¿Cómo enfrenta que un equipo use una tecnología fuera del estándar sin autorización?",
+  "evalua": "Firmeza proporcional",
+  "estructura": [
+   "Intereses de cada parte",
+   "Datos comunes",
+   "Opciones",
+   "Acuerdo y seguimiento"
+  ],
+  "ejemplo": "Ejemplo hipotético: Pregunto qué necesidad cubre, evalúo el riesgo y decido entre incorporar, acotar como excepción o migrar con plazo.",
+  "errores": [
+   "Sancionar de inmediato",
+   "Hacer la vista gorda"
+  ],
+  "repreguntas": [
+   "¿Qué plazo daría?",
+   "¿Qué revela sobre el estándar?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Pregunta qué necesidad cubre la tecnología no autorizada antes de juzgar",
+    "puntos": 3
+   },
+   {
+    "criterio": "Evalúa el riesgo concreto (seguridad, soporte, costo, dependencias) y los datos que ya maneja",
+    "puntos": 4
+   },
+   {
+    "criterio": "Ofrece un camino con plazo: incorporarla, acotarla como excepción o migrar, sin sancionar de inmediato ni ignorar",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-028",
+  "tema": "comunicación",
+  "pregunta": "¿Cómo explica a una autoridad no técnica por qué hay que renovar un sistema antiguo?",
+  "evalua": "Traducción a impacto institucional",
+  "estructura": [
+   "Audiencia",
+   "Mensaje principal",
+   "Apoyo visual",
+   "Comprobación de entendimiento"
+  ],
+  "ejemplo": "Ejemplo hipotético: Hablo de riesgo de no publicar a tiempo, costo de mantener y opciones con plazos, sin jerga.",
+  "errores": [
+   "Explicar la tecnología",
+   "Alarmar sin datos"
+  ],
+  "repreguntas": [
+   "¿Qué cifra mostraría?",
+   "¿Qué pide decidir?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Habla en términos de impacto institucional: riesgo de no cumplir, costo de mantener y continuidad, sin jerga",
+    "puntos": 3
+   },
+   {
+    "criterio": "Presenta opciones con costos, plazos y consecuencias de no actuar, con datos y no con alarma",
+    "puntos": 3
+   },
+   {
+    "criterio": "Comprueba que entendió y que sabe qué decisión se le pide",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-029",
+  "tema": "comunicación",
+  "pregunta": "¿Cómo adapta un diagrama a públicos distintos?",
+  "evalua": "Uso de vistas y niveles",
+  "estructura": [
+   "Audiencia",
+   "Mensaje principal",
+   "Apoyo visual",
+   "Comprobación de entendimiento"
+  ],
+  "ejemplo": "Ejemplo hipotético: Uso el nivel de contexto para jefaturas y contenedores y componentes para equipos, con la misma fuente.",
+  "errores": [
+   "Un diagrama gigante para todos",
+   "Notación sin leyenda"
+  ],
+  "repreguntas": [
+   "¿Cuándo usaría BPMN?",
+   "¿Cómo mantiene consistencia?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Usa vistas por nivel (contexto, contenedores, componentes) adecuadas a cada audiencia",
+    "puntos": 5
+   },
+   {
+    "criterio": "Mantiene una fuente única del modelo para que las vistas sean coherentes",
+    "puntos": 3
+   },
+   {
+    "criterio": "Incluye leyenda y notación explicada y valida con cada audiencia que entiende lo esencial",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-030",
+  "tema": "comunicación",
+  "pregunta": "¿Cómo comunica un incidente mientras aún no conoce la causa?",
+  "evalua": "Transparencia sin especular",
+  "estructura": [
+   "Audiencia",
+   "Mensaje principal",
+   "Apoyo visual",
+   "Comprobación de entendimiento"
+  ],
+  "ejemplo": "Ejemplo hipotético: Informo impacto, acciones en curso y hora del próximo reporte, separando hechos de hipótesis.",
+  "errores": [
+   "Guardar silencio hasta conocer la causa",
+   "Anunciar una causa no confirmada"
+  ],
+  "repreguntas": [
+   "¿A quién avisa primero?",
+   "¿Qué obligaciones de reporte revisaría?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Informa impacto, alcance y acciones en curso con hora del próximo reporte",
+    "puntos": 4
+   },
+   {
+    "criterio": "Separa hechos confirmados de hipótesis y no anuncia una causa no confirmada",
+    "puntos": 4
+   },
+   {
+    "criterio": "Adapta el mensaje a cada audiencia (técnica, directiva, usuarios) y comunica de forma regular sin silencio",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-031",
+  "tema": "comunicación",
+  "pregunta": "¿Cómo da retroalimentación negativa sobre un diseño?",
+  "evalua": "Respeto y especificidad",
+  "estructura": [
+   "Audiencia",
+   "Mensaje principal",
+   "Apoyo visual",
+   "Comprobación de entendimiento"
+  ],
+  "ejemplo": "Ejemplo hipotético: Señalo el riesgo concreto, el escenario donde aparece y ofrezco revisar alternativas juntos.",
+  "errores": [
+   "Juzgar a la persona en vez del diseño",
+   "Dar comentarios vagos sin escenario ni alternativa"
+  ],
+  "repreguntas": [
+   "¿Lo haría en público?",
+   "¿Cómo verifica la mejora?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Critica el diseño, no a la persona, y señala el riesgo concreto con el escenario donde aparece",
+    "puntos": 4
+   },
+   {
+    "criterio": "Ofrece alternativas o revisa juntos opciones en vez de quedarse en comentarios vagos",
+    "puntos": 3
+   },
+   {
+    "criterio": "Cuida el momento y canal y verifica que la otra persona entendió y puede responder",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-032",
+  "tema": "comunicación",
+  "pregunta": "¿Cómo consigue que un estándar de arquitectura sea comprendido y usado?",
+  "evalua": "Difusión práctica",
+  "estructura": [
+   "Audiencia",
+   "Mensaje principal",
+   "Apoyo visual",
+   "Comprobación de entendimiento"
+  ],
+  "ejemplo": "Ejemplo hipotético: Lo entrego con plantillas, ejemplos funcionando y una sesión de consultas, y recojo dudas para corregirlo.",
+  "errores": [
+   "Publicarlo y olvidarlo",
+   "Redactarlo sin usuarios"
+  ],
+  "repreguntas": [
+   "¿Cómo mide su uso?",
+   "¿Qué formato prefiere?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Identifica a quién va dirigido el estándar y qué problema le resuelve",
+    "puntos": 3
+   },
+   {
+    "criterio": "Lo entrega con plantillas, ejemplos funcionando y una vía de consulta",
+    "puntos": 4
+   },
+   {
+    "criterio": "Mide uso o recoge dudas y corrige el estándar con esa retroalimentación",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-033",
+  "tema": "comunicación",
+  "pregunta": "Si debe informar que un proyecto no cumplirá el plazo, ¿cómo lo plantea?",
+  "evalua": "Oportunidad y propuesta de opciones",
+  "estructura": [
+   "Audiencia",
+   "Mensaje principal",
+   "Apoyo visual",
+   "Comprobación de entendimiento"
+  ],
+  "ejemplo": "Ejemplo hipotético: Aviso apenas la tendencia es clara, con causa, opciones de alcance o fecha y mi recomendación.",
+  "errores": [
+   "Avisar al final",
+   "Traer el problema sin alternativas"
+  ],
+  "repreguntas": [
+   "¿Qué no recortaría?",
+   "¿Cómo evita la sorpresa?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Avisa en cuanto la tendencia es clara, no al final",
+    "puntos": 3
+   },
+   {
+    "criterio": "Explica la causa con hechos y no con excusas",
+    "puntos": 3
+   },
+   {
+    "criterio": "Trae opciones (recortar alcance, mover fecha, sumar recursos) con una recomendación propia",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-034",
+  "tema": "gobierno",
+  "pregunta": "¿Cómo organizaría un comité de arquitectura que no se vuelva un cuello de botella?",
+  "evalua": "Gobierno ágil",
+  "estructura": [
+   "Marco y roles",
+   "Proceso proporcional",
+   "Excepciones",
+   "Medición"
+  ],
+  "ejemplo": "Ejemplo hipotético: Revisa solo decisiones de alto impacto, con criterios publicados, plazos de respuesta y autoservicio para lo demás.",
+  "errores": [
+   "Aprobar cada cambio",
+   "Reunirse sin criterios"
+  ],
+  "repreguntas": [
+   "¿Qué es alto impacto?",
+   "¿Quién integra el comité?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Limita la revisión del comité a decisiones de alto impacto con criterios publicados",
+    "puntos": 5
+   },
+   {
+    "criterio": "Fija plazos de respuesta y un camino de autoservicio para lo demás",
+    "puntos": 3
+   },
+   {
+    "criterio": "Mide su efecto (tiempos de decisión, excepciones) y ajusta para que no sea un cuello de botella",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-035",
+  "tema": "gobierno",
+  "pregunta": "¿Cómo mantiene viva una arquitectura de referencia?",
+  "evalua": "Mantenimiento continuo",
+  "estructura": [
+   "Marco y roles",
+   "Proceso proporcional",
+   "Excepciones",
+   "Medición"
+  ],
+  "ejemplo": "Ejemplo hipotético: Le asigno dueño, versiones, revisión periódica y cambios propuestos desde los proyectos mediante control de versiones.",
+  "errores": [
+   "Publicarla una vez",
+   "No vincularla a proyectos"
+  ],
+  "repreguntas": [
+   "¿Qué gatilla una revisión?",
+   "¿Cómo retira una guía?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Asigna un dueño y versiona la arquitectura de referencia",
+    "puntos": 4
+   },
+   {
+    "criterio": "Define revisiones periódicas y un canal para que los proyectos propongan cambios",
+    "puntos": 4
+   },
+   {
+    "criterio": "La vincula a proyectos reales y controla su uso, no solo la publica",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-036",
+  "tema": "gobierno",
+  "pregunta": "¿Cómo verifica que un proyecto cumple la arquitectura definida?",
+  "evalua": "Validación basada en evidencia",
+  "estructura": [
+   "Marco y roles",
+   "Proceso proporcional",
+   "Excepciones",
+   "Medición"
+  ],
+  "ejemplo": "Ejemplo hipotético: Fijo puntos de control en diseño y antes de producción y automatizo lo verificable en el pipeline.",
+  "errores": [
+   "Revisar solo al final",
+   "Confiar en una declaración"
+  ],
+  "repreguntas": [
+   "¿Qué automatizaría?",
+   "¿Qué hace ante incumplimiento?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Fija puntos de control en diseño y antes de producción, no solo al final",
+    "puntos": 4
+   },
+   {
+    "criterio": "Automatiza en el pipeline lo verificable (reglas de arquitectura, dependencias, seguridad)",
+    "puntos": 3
+   },
+   {
+    "criterio": "Pide evidencia y no declaraciones, y documenta desviaciones con su tratamiento",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-037",
+  "tema": "gobierno",
+  "pregunta": "¿Qué roles definiría para gobernar los datos?",
+  "evalua": "Claridad de responsabilidades",
+  "estructura": [
+   "Marco y roles",
+   "Proceso proporcional",
+   "Excepciones",
+   "Medición"
+  ],
+  "ejemplo": "Ejemplo hipotético: Un propietario de negocio decide, un custodio de datos cuida definiciones y calidad y TI opera la plataforma.",
+  "errores": [
+   "Dejar todo a TI",
+   "Nombrar roles sin tiempo ni mandato"
+  ],
+  "repreguntas": [
+   "¿Cómo resuelve disputas?",
+   "¿Con qué dato empezaría?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Define roles concretos: propietario de negocio, custodio de datos y operador de plataforma",
+    "puntos": 3
+   },
+   {
+    "criterio": "Asigna mandato, tiempo y decisiones a cada rol",
+    "puntos": 4
+   },
+   {
+    "criterio": "Establece cómo se resuelven conflictos y cómo se mide que los roles funcionan",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-038",
+  "tema": "gobierno",
+  "pregunta": "¿Cómo gestiona la deuda técnica a nivel de cartera?",
+  "evalua": "Visibilidad y priorización",
+  "estructura": [
+   "Marco y roles",
+   "Proceso proporcional",
+   "Excepciones",
+   "Medición"
+  ],
+  "ejemplo": "Ejemplo hipotético: La registro con impacto y costo, reservo capacidad en cada ciclo y la informo junto a los riesgos.",
+  "errores": [
+   "Prometer eliminarla toda",
+   "Tratarla como asunto interno de TI"
+  ],
+  "repreguntas": [
+   "¿Qué pagaría primero?",
+   "¿Cómo la mide?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Registra la deuda con impacto, costo de no pagarla y dueño",
+    "puntos": 3
+   },
+   {
+    "criterio": "Reserva capacidad fija en cada ciclo para reducirla",
+    "puntos": 3
+   },
+   {
+    "criterio": "La reporta junto a los riesgos a quien decide y no promete eliminarla toda",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-039",
+  "tema": "gobierno",
+  "pregunta": "¿Cómo introduciría TOGAF sin generar burocracia?",
+  "evalua": "Adaptación del marco",
+  "estructura": [
+   "Marco y roles",
+   "Proceso proporcional",
+   "Excepciones",
+   "Medición"
+  ],
+  "ejemplo": "Ejemplo hipotético: Uso las fases y artefactos que responden preguntas actuales, partiendo por un dominio acotado.",
+  "errores": [
+   "Aplicar el ADM completo mecánicamente",
+   "Confundir marco con documentos"
+  ],
+  "repreguntas": [
+   "¿Qué artefacto haría primero?",
+   "¿Cómo muestra valor?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Adapta el marco: usa solo las fases y artefactos que responden preguntas actuales",
+    "puntos": 5
+   },
+   {
+    "criterio": "Empieza por un dominio acotado con un resultado visible",
+    "puntos": 3
+   },
+   {
+    "criterio": "Mide valor y retira lo que no se usa, sin aplicar el ADM completo ni confundir marco con documentos",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-040",
+  "tema": "riesgos",
+  "pregunta": "¿Cómo identifica los riesgos de una arquitectura antes de construirla?",
+  "evalua": "Análisis preventivo",
+  "estructura": [
+   "Identificación",
+   "Probabilidad e impacto",
+   "Tratamiento",
+   "Responsable y seguimiento"
+  ],
+  "ejemplo": "Ejemplo hipotético: Recorro escenarios de calidad, fallas de dependencias y amenazas con quienes operarán la solución.",
+  "errores": [
+   "Entregar una lista genérica de riesgos sin escenarios",
+   "Hacerlo solo, sin quienes operarán la solución"
+  ],
+  "repreguntas": [
+   "¿Qué es un punto único de falla?",
+   "¿Cuándo lo repite?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Recorre escenarios de calidad, fallas de dependencias y amenazas en lugar de una lista genérica",
+    "puntos": 4
+   },
+   {
+    "criterio": "Involucra a quienes operarán y a seguridad, negocio y otros equipos",
+    "puntos": 4
+   },
+   {
+    "criterio": "Documenta los riesgos con dueño y los revisa en hitos del proyecto",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-041",
+  "tema": "riesgos",
+  "pregunta": "¿Cómo prioriza riesgos cuando todos parecen críticos?",
+  "evalua": "Criterio comparativo",
+  "estructura": [
+   "Identificación",
+   "Probabilidad e impacto",
+   "Tratamiento",
+   "Responsable y seguimiento"
+  ],
+  "ejemplo": "Ejemplo hipotético: Defino escalas explícitas de impacto en servicio, datos y cumplimiento y ordeno por exposición y urgencia.",
+  "errores": [
+   "Marcar todo alto",
+   "Priorizar por quien insiste"
+  ],
+  "repreguntas": [
+   "¿Quién valida la escala?",
+   "¿Cómo trata riesgos raros pero graves?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Define escalas explícitas de impacto (servicio, datos, cumplimiento) y de probabilidad",
+    "puntos": 4
+   },
+   {
+    "criterio": "Ordena por exposición y urgencia con esos criterios, no por quién insiste",
+    "puntos": 3
+   },
+   {
+    "criterio": "Revisa la priorización cuando cambia el contexto y comunica por qué algo no es lo más urgente",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-042",
+  "tema": "riesgos",
+  "pregunta": "¿Cómo presenta un riesgo que la dirección quiere aceptar sin mitigar?",
+  "evalua": "Rendición de cuentas",
+  "estructura": [
+   "Identificación",
+   "Probabilidad e impacto",
+   "Tratamiento",
+   "Responsable y seguimiento"
+  ],
+  "ejemplo": "Ejemplo hipotético: Describo consecuencia y costo de mitigar, y pido aceptación formal con dueño y fecha de revisión.",
+  "errores": [
+   "Aceptarlo en silencio",
+   "Exagerarlo"
+  ],
+  "repreguntas": [
+   "¿Qué riesgos no son aceptables?",
+   "¿Cuándo lo revisa?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Describe la consecuencia concreta del riesgo y el costo de mitigarlo, sin exagerar",
+    "puntos": 3
+   },
+   {
+    "criterio": "Pide aceptación formal con dueño, fecha de revisión y condición de reapertura",
+    "puntos": 4
+   },
+   {
+    "criterio": "Deja constancia escrita y no acepta en silencio ni insiste una vez decidido",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-043",
+  "tema": "riesgos",
+  "pregunta": "¿Cómo evalúa la dependencia de un único proveedor?",
+  "evalua": "Gestión de concentración",
+  "estructura": [
+   "Identificación",
+   "Probabilidad e impacto",
+   "Tratamiento",
+   "Responsable y seguimiento"
+  ],
+  "ejemplo": "Ejemplo hipotético: Reviso datos exportables, interfaces estándar, contratos y esfuerzo de salida, y mitigo donde el daño sería alto.",
+  "errores": [
+   "Buscar independencia total a cualquier costo",
+   "No mirar los contratos"
+  ],
+  "repreguntas": [
+   "¿Qué incluiría en un plan de salida?",
+   "¿Cuándo es aceptable?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Identifica qué es crítico del proveedor: datos exportables, interfaces estándar y contratos",
+    "puntos": 3
+   },
+   {
+    "criterio": "Estima el esfuerzo de salida y el daño probable de una falla del proveedor",
+    "puntos": 3
+   },
+   {
+    "criterio": "Mitiga donde el daño sería alto (alternativa, cláusulas, copias) sin buscar independencia total a cualquier costo",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-044",
+  "tema": "riesgos",
+  "pregunta": "¿Qué riesgos considera al integrar datos de otra institución?",
+  "evalua": "Visión legal, técnica y de calidad",
+  "estructura": [
+   "Identificación",
+   "Probabilidad e impacto",
+   "Tratamiento",
+   "Responsable y seguimiento"
+  ],
+  "ejemplo": "Ejemplo hipotético: Reviso base legal, finalidad, calidad, cambios de formato, disponibilidad y protección en tránsito.",
+  "errores": [
+   "Pensar solo en la conectividad",
+   "No acordar responsables"
+  ],
+  "repreguntas": [
+   "¿Cómo detecta un cambio de esquema?",
+   "¿Qué dice el convenio?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Revisa base legal, finalidad y consentimiento o convenio para intercambiar los datos",
+    "puntos": 5
+   },
+   {
+    "criterio": "Evalúa la calidad de los datos, los cambios de formato y la disponibilidad del otro lado",
+    "puntos": 3
+   },
+   {
+    "criterio": "Acuerda responsables, protección en tránsito y un procedimiento ante cambios o incidentes",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-045",
+  "tema": "riesgos",
+  "pregunta": "¿Cómo gestiona el riesgo de que solo una persona conozca un sistema crítico?",
+  "evalua": "Continuidad del conocimiento",
+  "estructura": [
+   "Identificación",
+   "Probabilidad e impacto",
+   "Tratamiento",
+   "Responsable y seguimiento"
+  ],
+  "ejemplo": "Ejemplo hipotético: Priorizo documentar operación y recuperación, pareo a un respaldo y pruebo que pueda desplegar solo.",
+  "errores": [
+   "Pedir un manual enorme",
+   "Confiar en la permanencia"
+  ],
+  "repreguntas": [
+   "¿Cómo verifica el traspaso?",
+   "¿Qué documenta primero?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Prioriza documentar operación y recuperación del sistema crítico, no un manual enorme",
+    "puntos": 4
+   },
+   {
+    "criterio": "Empareja a un respaldo y rota tareas para repartir el conocimiento",
+    "puntos": 4
+   },
+   {
+    "criterio": "Prueba que otra persona puede desplegar y recuperar sola, sin confiar en la permanencia del experto",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-046",
+  "tema": "costos",
+  "pregunta": "¿Cómo estima el costo total de una solución?",
+  "evalua": "Visión de ciclo de vida",
+  "estructura": [
+   "Costo total",
+   "Supuestos",
+   "Alternativas",
+   "Beneficio y control"
+  ],
+  "ejemplo": "Ejemplo hipotético: Incluyo adquisición, implementación, migración, operación, soporte, capacitación y retiro, con rangos.",
+  "errores": [
+   "Contar solo licencias",
+   "Dar una cifra sin supuestos"
+  ],
+  "repreguntas": [
+   "¿En qué horizonte?",
+   "¿Cómo maneja la incertidumbre?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Incluye todo el ciclo de vida: adquisición, implementación, migración, operación, soporte, capacitación y retiro",
+    "puntos": 4
+   },
+   {
+    "criterio": "Declara supuestos y rangos de incertidumbre, no una cifra única",
+    "puntos": 3
+   },
+   {
+    "criterio": "Compara costo total entre alternativas y no solo licencias",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-047",
+  "tema": "costos",
+  "pregunta": "¿Cómo reduce costos sin degradar el servicio?",
+  "evalua": "Optimización informada",
+  "estructura": [
+   "Costo total",
+   "Supuestos",
+   "Alternativas",
+   "Beneficio y control"
+  ],
+  "ejemplo": "Ejemplo hipotético: Mido uso real, apago lo ocioso, ajusto tamaño y verifico con los objetivos de servicio antes y después.",
+  "errores": [
+   "Recortar parejo",
+   "Eliminar respaldos"
+  ],
+  "repreguntas": [
+   "¿Qué no tocaría?",
+   "¿Cómo mide el ahorro?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Mide uso real y costo por servicio antes de recortar",
+    "puntos": 3
+   },
+   {
+    "criterio": "Actúa sobre ociosidad y sobredimensionamiento sin recortar parejo ni eliminar respaldos",
+    "puntos": 4
+   },
+   {
+    "criterio": "Verifica contra objetivos de servicio antes y después del ahorro",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-048",
+  "tema": "costos",
+  "pregunta": "¿Cómo justifica invertir en automatización?",
+  "evalua": "Argumento cuantificado",
+  "estructura": [
+   "Costo total",
+   "Supuestos",
+   "Alternativas",
+   "Beneficio y control"
+  ],
+  "ejemplo": "Ejemplo hipotético: Estimo horas manuales, errores y demoras actuales y comparo con construir y mantener la automatización.",
+  "errores": [
+   "Automatizar lo raro e inestable",
+   "Prometer eliminar personal"
+  ],
+  "repreguntas": [
+   "¿Cuándo se recupera?",
+   "¿Qué automatiza primero?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Cuantifica el costo actual del proceso manual (horas, errores, demoras)",
+    "puntos": 3
+   },
+   {
+    "criterio": "Compara con el costo de construir y mantener la automatización, con plazo de recuperación",
+    "puntos": 3
+   },
+   {
+    "criterio": "Evita automatizar lo raro o inestable y no promete eliminar personal",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-049",
+  "tema": "costos",
+  "pregunta": "¿Qué considera al preparar especificaciones para una compra tecnológica pública?",
+  "evalua": "Neutralidad y verificabilidad",
+  "estructura": [
+   "Costo total",
+   "Supuestos",
+   "Alternativas",
+   "Beneficio y control"
+  ],
+  "ejemplo": "Ejemplo hipotético: Describo capacidades, estándares, niveles de servicio y propiedad de datos, con criterios comprobables y sin dirigir a una marca.",
+  "errores": [
+   "Copiar la ficha de un producto",
+   "Omitir la salida"
+  ],
+  "repreguntas": [
+   "¿Cómo evalúa ofertas?",
+   "¿Qué pide de transferencia?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Describe capacidades, estándares y niveles de servicio, no una marca ni una ficha de producto",
+    "puntos": 5
+   },
+   {
+    "criterio": "Incluye criterios comprobables, propiedad de los datos y condiciones de salida",
+    "puntos": 3
+   },
+   {
+    "criterio": "Mantiene neutralidad y trazabilidad para que la evaluación sea defendible",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-050",
+  "tema": "costos",
+  "pregunta": "¿Cómo controla el gasto variable en la nube?",
+  "evalua": "Disciplina financiera",
+  "estructura": [
+   "Costo total",
+   "Supuestos",
+   "Alternativas",
+   "Beneficio y control"
+  ],
+  "ejemplo": "Ejemplo hipotético: Uso etiquetas por proyecto, presupuestos, alertas y revisión mensual con los equipos responsables.",
+  "errores": [
+   "Mirar la factura al final del año",
+   "Centralizar sin informar equipos"
+  ],
+  "repreguntas": [
+   "¿Qué genera sorpresas?",
+   "¿Cómo asigna costos?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Etiqueta recursos por proyecto y responsable",
+    "puntos": 4
+   },
+   {
+    "criterio": "Fija presupuestos y alertas automáticas",
+    "puntos": 4
+   },
+   {
+    "criterio": "Revisa el gasto cada mes con los equipos responsables y actúa sobre las desviaciones",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-051",
+  "tema": "costos",
+  "pregunta": "¿Cómo compara construir a medida contra adoptar una solución existente?",
+  "evalua": "Juicio de diferenciación",
+  "estructura": [
+   "Costo total",
+   "Supuestos",
+   "Alternativas",
+   "Beneficio y control"
+  ],
+  "ejemplo": "Ejemplo hipotético: Construyo lo que es propio de la misión y no cubre el mercado; adopto lo común, contando adaptación y mantenimiento.",
+  "errores": [
+   "Creer que el desarrollo propio es gratis",
+   "Personalizar el producto hasta no poder actualizarlo"
+  ],
+  "repreguntas": [
+   "¿Qué función considera propia?",
+   "¿Cómo limita personalizaciones?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Distingue lo propio de la misión que no cubre el mercado de lo común",
+    "puntos": 4
+   },
+   {
+    "criterio": "Cuenta adaptación, mantenimiento y dependencia en ambos caminos",
+    "puntos": 3
+   },
+   {
+    "criterio": "Evita creer que lo propio es gratis y personalizar el producto hasta que no se pueda actualizar",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-052",
+  "tema": "modernización",
+  "pregunta": "¿Cómo modernizaría un monolito crítico sin detener la operación?",
+  "evalua": "Migración incremental",
+  "estructura": [
+   "Diagnóstico del legado",
+   "Estrategia incremental",
+   "Convivencia y datos",
+   "Retiro y medición"
+  ],
+  "ejemplo": "Ejemplo hipotético: Pongo una fachada, extraigo una capacidad de bajo acoplamiento, comparo resultados en paralelo y repito.",
+  "errores": [
+   "Reescritura total de una vez",
+   "Dividir sin entender el dominio"
+  ],
+  "repreguntas": [
+   "¿Cuál extraería primero?",
+   "¿Cómo revierte?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Mapea el monolito y sus dominios antes de dividir",
+    "puntos": 3
+   },
+   {
+    "criterio": "Aplica una estrategia incremental: fachada, extraer capacidades de bajo acoplamiento y comparar en paralelo",
+    "puntos": 4
+   },
+   {
+    "criterio": "Planifica la convivencia, los datos y el retiro de lo antiguo, sin reescritura total de una vez",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-053",
+  "tema": "modernización",
+  "pregunta": "¿Cómo decide si mantener, rehospedar, refactorizar o reemplazar una aplicación?",
+  "evalua": "Análisis de cartera",
+  "estructura": [
+   "Diagnóstico del legado",
+   "Estrategia incremental",
+   "Convivencia y datos",
+   "Retiro y medición"
+  ],
+  "ejemplo": "Ejemplo hipotético: Cruzo valor para el negocio con estado técnico y costo, y elijo por aplicación con su riesgo.",
+  "errores": [
+   "Aplicar la misma receta a todas las aplicaciones",
+   "Ignorar a usuarios y datos"
+  ],
+  "repreguntas": [
+   "¿Qué evidencia recoge?",
+   "¿Qué deja como está?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Evalúa cada aplicación según valor de negocio, estado técnico, costo y riesgo",
+    "puntos": 3
+   },
+   {
+    "criterio": "Elige por aplicación entre mantener, rehospedar, refactorizar o reemplazar, no una receta única",
+    "puntos": 3
+   },
+   {
+    "criterio": "Considera usuarios y datos y define un criterio de revisión periódica",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-054",
+  "tema": "modernización",
+  "pregunta": "¿Cómo recupera las reglas de un sistema sin documentación?",
+  "evalua": "Ingeniería inversa colaborativa",
+  "estructura": [
+   "Diagnóstico del legado",
+   "Estrategia incremental",
+   "Convivencia y datos",
+   "Retiro y medición"
+  ],
+  "ejemplo": "Ejemplo hipotético: Combino lectura de código, datos históricos, entrevistas y pruebas de caracterización antes de cambiar.",
+  "errores": [
+   "Confiar solo en la memoria",
+   "Cambiar sin pruebas"
+  ],
+  "repreguntas": [
+   "¿Qué hace con reglas contradictorias?",
+   "¿Quién las valida?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Combina lectura de código, datos históricos, entrevistas y operación real",
+    "puntos": 5
+   },
+   {
+    "criterio": "Escribe pruebas de caracterización antes de cambiar nada",
+    "puntos": 3
+   },
+   {
+    "criterio": "Valida con quienes conocen el negocio y documenta las reglas recuperadas",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-055",
+  "tema": "modernización",
+  "pregunta": "¿Cómo planifica la migración de datos históricos?",
+  "evalua": "Cuidado de integridad y trazabilidad",
+  "estructura": [
+   "Diagnóstico del legado",
+   "Estrategia incremental",
+   "Convivencia y datos",
+   "Retiro y medición"
+  ],
+  "ejemplo": "Ejemplo hipotético: Perfilo datos, defino mapeos versionados, ensayo varias veces y concilio conteos y totales antes del corte.",
+  "errores": [
+   "Migrar una sola vez sin ensayo",
+   "Limpiar borrando sin registro"
+  ],
+  "repreguntas": [
+   "¿Cómo vuelve atrás?",
+   "¿Qué conciliaciones exige?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Perfila los datos y define mapeos versionados",
+    "puntos": 4
+   },
+   {
+    "criterio": "Ensaya varias veces la migración y concilia conteos y totales antes del corte",
+    "puntos": 4
+   },
+   {
+    "criterio": "Mantiene trazabilidad y registro de lo limpiado, con plan de reversa",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-056",
+  "tema": "modernización",
+  "pregunta": "¿Cómo evita que la modernización replique procesos ineficientes?",
+  "evalua": "Rediseño junto a usuarios",
+  "estructura": [
+   "Diagnóstico del legado",
+   "Estrategia incremental",
+   "Convivencia y datos",
+   "Retiro y medición"
+  ],
+  "ejemplo": "Ejemplo hipotético: Modelo el proceso actual, elimino pasos sin valor y acuerdo el futuro antes de automatizar.",
+  "errores": [
+   "Copiar pantallas antiguas",
+   "Rediseñar sin quienes operan"
+  ],
+  "repreguntas": [
+   "¿Qué notación usaría?",
+   "¿Cómo mide la mejora?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Modela el proceso actual con quienes lo operan",
+    "puntos": 4
+   },
+   {
+    "criterio": "Elimina pasos sin valor antes de automatizar",
+    "puntos": 3
+   },
+   {
+    "criterio": "Acuerda el proceso futuro y evita copiar pantallas antiguas",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-057",
+  "tema": "modernización",
+  "pregunta": "¿Cómo sabe que un proyecto de modernización está dando resultados?",
+  "evalua": "Métricas de valor",
+  "estructura": [
+   "Diagnóstico del legado",
+   "Estrategia incremental",
+   "Convivencia y datos",
+   "Retiro y medición"
+  ],
+  "ejemplo": "Ejemplo hipotético: Comparo línea base de tiempos, incidentes, costo de cambio y satisfacción, y reviso el retiro efectivo de lo antiguo.",
+  "errores": [
+   "Medir solo líneas migradas",
+   "No tener línea base"
+  ],
+  "repreguntas": [
+   "¿Qué pasa si conviven dos sistemas años?",
+   "¿A quién reporta?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Establece una línea base de tiempos, incidentes, costo de cambio y satisfacción antes de empezar",
+    "puntos": 3
+   },
+   {
+    "criterio": "Compara las métricas durante y después con valores concretos",
+    "puntos": 4
+   },
+   {
+    "criterio": "Verifica el retiro efectivo de lo antiguo y no mide solo líneas migradas",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-058",
+  "tema": "calidad",
+  "pregunta": "¿Cómo convierte un pedido de que el sistema sea rápido en un requisito verificable?",
+  "evalua": "Especificación de atributos de calidad",
+  "estructura": [
+   "Atributos relevantes",
+   "Escenarios medibles",
+   "Verificación",
+   "Mejora"
+  ],
+  "ejemplo": "Ejemplo hipotético: Acuerdo operación, carga y percentil, por ejemplo una consulta bajo dos segundos en el percentil 95 con carga definida.",
+  "errores": [
+   "Aceptar adjetivos",
+   "Usar solo promedios"
+  ],
+  "repreguntas": [
+   "¿Cómo lo prueba?",
+   "¿Qué pasa fuera de la carga prevista?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Rechaza el adjetivo y pregunta qué operación, usuario y momento importan",
+    "puntos": 3
+   },
+   {
+    "criterio": "Fija una meta medible con carga y percentil, no solo promedio",
+    "puntos": 3
+   },
+   {
+    "criterio": "Define cómo se prueba y quién monitorea en producción, con acción si se incumple",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-059",
+  "tema": "calidad",
+  "pregunta": "¿Qué estrategia de pruebas propone para una integración entre sistemas?",
+  "evalua": "Cobertura proporcional",
+  "estructura": [
+   "Atributos relevantes",
+   "Escenarios medibles",
+   "Verificación",
+   "Mejora"
+  ],
+  "ejemplo": "Ejemplo hipotético: Pruebas unitarias, de contrato entre productor y consumidor y pocos flujos de extremo a extremo, incluidos errores.",
+  "errores": [
+   "Probar solo el caso feliz",
+   "Depender solo de pruebas manuales"
+  ],
+  "repreguntas": [
+   "¿Qué es una prueba de contrato?",
+   "¿Cómo simula caídas?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Propone una pirámide: unitarias, de contrato productor-consumidor y pocos flujos de extremo a extremo",
+    "puntos": 5
+   },
+   {
+    "criterio": "Cubre errores, reintentos y datos inválidos, no solo el caso feliz",
+    "puntos": 3
+   },
+   {
+    "criterio": "Automatiza en el pipeline y mantiene ambientes y datos de prueba controlados",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-060",
+  "tema": "calidad",
+  "pregunta": "¿Cómo asegura la calidad de los datos que alimentan una estadística?",
+  "evalua": "Control por dimensiones",
+  "estructura": [
+   "Atributos relevantes",
+   "Escenarios medibles",
+   "Verificación",
+   "Mejora"
+  ],
+  "ejemplo": "Ejemplo hipotético: Defino reglas de completitud, validez y consistencia en cada etapa, con umbrales, responsables y bitácora.",
+  "errores": [
+   "Corregir al final a mano",
+   "Borrar registros atípicos sin revisar"
+  ],
+  "repreguntas": [
+   "¿Qué bloquea el flujo?",
+   "¿Cómo informa la calidad?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Define reglas por dimensión (completitud, validez, consistencia, oportunidad) en cada etapa",
+    "puntos": 4
+   },
+   {
+    "criterio": "Fija umbrales, responsables y bitácora de lo corregido",
+    "puntos": 4
+   },
+   {
+    "criterio": "No borra atípicos sin revisión ni corrige solo al final a mano",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-061",
+  "tema": "calidad",
+  "pregunta": "¿Cómo equilibra mantenibilidad con la presión por entregar?",
+  "evalua": "Gestión consciente de deuda",
+  "estructura": [
+   "Atributos relevantes",
+   "Escenarios medibles",
+   "Verificación",
+   "Mejora"
+  ],
+  "ejemplo": "Ejemplo hipotético: Mantengo un mínimo no negociable de pruebas y revisión y registro atajos con fecha de pago.",
+  "errores": [
+   "Eliminar pruebas",
+   "Perfeccionar indefinidamente"
+  ],
+  "repreguntas": [
+   "¿Cuál es su mínimo?",
+   "¿Cómo cobra la deuda?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Define un mínimo no negociable (pruebas, revisión, seguridad)",
+    "puntos": 4
+   },
+   {
+    "criterio": "Registra los atajos como deuda con fecha de pago",
+    "puntos": 3
+   },
+   {
+    "criterio": "Negocia alcance y plazo con evidencia y evita eliminar pruebas o perfeccionar indefinidamente",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-062",
+  "tema": "calidad",
+  "pregunta": "¿Cómo aborda la accesibilidad en un servicio digital?",
+  "evalua": "Inclusión desde el diseño",
+  "estructura": [
+   "Atributos relevantes",
+   "Escenarios medibles",
+   "Verificación",
+   "Mejora"
+  ],
+  "ejemplo": "Ejemplo hipotético: La incluyo en requisitos, uso semántica y contraste adecuados y pruebo con teclado, lector de pantalla y usuarios.",
+  "errores": [
+   "Dejarla al final",
+   "Confiar solo en herramientas automáticas"
+  ],
+  "repreguntas": [
+   "¿Qué estándar usa como guía?",
+   "¿Cómo la verifica en compras?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Incluye la accesibilidad en los requisitos y criterios de aceptación desde el inicio",
+    "puntos": 3
+   },
+   {
+    "criterio": "Usa semántica, contraste y navegación por teclado como práctica de diseño",
+    "puntos": 4
+   },
+   {
+    "criterio": "Prueba con lector de pantalla y con personas usuarias, no solo con herramientas automáticas",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-063",
+  "tema": "calidad",
+  "pregunta": "¿Qué hace cuando los defectos reaparecen después de cada entrega?",
+  "evalua": "Análisis de causa raíz",
+  "estructura": [
+   "Atributos relevantes",
+   "Escenarios medibles",
+   "Verificación",
+   "Mejora"
+  ],
+  "ejemplo": "Ejemplo hipotético: Agrupo defectos por origen, agrego pruebas de regresión y corrijo la práctica que los permite.",
+  "errores": [
+   "Sumar aprobaciones",
+   "Culpar a pruebas"
+  ],
+  "repreguntas": [
+   "¿Qué métrica seguiría?",
+   "¿Cómo sabe que mejoró?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Agrupa los defectos por origen y causa raíz",
+    "puntos": 3
+   },
+   {
+    "criterio": "Agrega pruebas de regresión en los puntos de falla",
+    "puntos": 3
+   },
+   {
+    "criterio": "Corrige la práctica que los permite y mide si la reaparición baja",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-064",
+  "tema": "innovación",
+  "pregunta": "¿Cómo introduce innovación en un entorno de baja tolerancia al riesgo?",
+  "evalua": "Experimentación controlada",
+  "estructura": [
+   "Problema real",
+   "Hipótesis",
+   "Experimento acotado",
+   "Escalamiento o descarte"
+  ],
+  "ejemplo": "Ejemplo hipotético: Pruebo en un proceso no crítico con datos sintéticos, criterios de salida y posibilidad de revertir.",
+  "errores": [
+   "Probar en producción",
+   "Innovar sin problema que resolver"
+  ],
+  "repreguntas": [
+   "¿Cómo elige el piloto?",
+   "¿Quién autoriza?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Elige un proceso no crítico con límites claros",
+    "puntos": 5
+   },
+   {
+    "criterio": "Usa datos sintéticos y criterios de salida acordados, con reversa posible",
+    "puntos": 3
+   },
+   {
+    "criterio": "Obtiene aval de quienes gestionan el riesgo y no experimenta en producción",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-065",
+  "tema": "innovación",
+  "pregunta": "¿Para qué usaría inteligencia artificial en una oficina estadística y con qué límites?",
+  "evalua": "Criterio sobre casos y riesgos",
+  "estructura": [
+   "Problema real",
+   "Hipótesis",
+   "Experimento acotado",
+   "Escalamiento o descarte"
+  ],
+  "ejemplo": "Ejemplo hipotético: Evaluaría apoyo a codificación de respuestas, con medición de error, revisión humana y sin enviar datos reservados a terceros.",
+  "errores": [
+   "Aplicarla sin evaluar sesgo",
+   "Enviar microdatos a servicios externos"
+  ],
+  "repreguntas": [
+   "¿Cómo mide la calidad?",
+   "¿Cuándo no la usaría?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Propone casos acotados de uso (por ejemplo apoyo a la codificación) con un problema real detrás",
+    "puntos": 4
+   },
+   {
+    "criterio": "Mide error y sesgo con revisión humana",
+    "puntos": 4
+   },
+   {
+    "criterio": "Establece límites firmes: no enviar datos reservados a terceros y registrar el uso",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-066",
+  "tema": "innovación",
+  "pregunta": "¿Cómo vigila tecnologías emergentes sin distraer al equipo?",
+  "evalua": "Vigilancia enfocada",
+  "estructura": [
+   "Problema real",
+   "Hipótesis",
+   "Experimento acotado",
+   "Escalamiento o descarte"
+  ],
+  "ejemplo": "Ejemplo hipotético: Reservo tiempo acotado, evalúo contra problemas del catálogo y publico una recomendación breve.",
+  "errores": [
+   "Seguir cada moda tecnológica",
+   "No mirar hacia afuera ni evaluar nada nuevo"
+  ],
+  "repreguntas": [
+   "¿Qué fuentes consulta?",
+   "¿Cómo descarta?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Reserva tiempo acotado y un responsable para la vigilancia",
+    "puntos": 4
+   },
+   {
+    "criterio": "Evalúa cada tecnología contra problemas reales del catálogo, no por moda",
+    "puntos": 3
+   },
+   {
+    "criterio": "Publica una recomendación breve (adoptar, probar o descartar) con fecha de revisión",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-067",
+  "tema": "innovación",
+  "pregunta": "Cuente cómo convertiría una idea de automatización en un proyecto.",
+  "evalua": "Paso de idea a valor",
+  "estructura": [
+   "Problema real",
+   "Hipótesis",
+   "Experimento acotado",
+   "Escalamiento o descarte"
+  ],
+  "ejemplo": "Ejemplo hipotético: Cuantificaría el proceso actual, haría un prototipo, acordaría dueño y presupuesto de operación.",
+  "errores": [
+   "Prototipo sin dueño",
+   "Beneficios sin línea base"
+  ],
+  "repreguntas": [
+   "¿Quién lo mantiene?",
+   "¿Cuándo lo cancela?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Cuantifica el proceso actual y el beneficio esperado",
+    "puntos": 3
+   },
+   {
+    "criterio": "Hace un prototipo acotado con dueño y criterio de éxito",
+    "puntos": 4
+   },
+   {
+    "criterio": "Define presupuesto de operación y plan de escalamiento o descarte",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-068",
+  "tema": "innovación",
+  "pregunta": "¿Cómo favorece la reutilización de soluciones entre áreas?",
+  "evalua": "Diseño de capacidades comunes",
+  "estructura": [
+   "Problema real",
+   "Hipótesis",
+   "Experimento acotado",
+   "Escalamiento o descarte"
+  ],
+  "ejemplo": "Ejemplo hipotético: Publico un catálogo con dueño, interfaz documentada y soporte, partiendo de necesidades repetidas.",
+  "errores": [
+   "Crear plataformas sin usuarios",
+   "Copiar código entre áreas"
+  ],
+  "repreguntas": [
+   "¿Cómo financia lo común?",
+   "¿Cómo versiona?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Parte de necesidades repetidas observadas en varias áreas",
+    "puntos": 3
+   },
+   {
+    "criterio": "Publica un catálogo con dueño, interfaz documentada y soporte",
+    "puntos": 3
+   },
+   {
+    "criterio": "Mide el uso real y retira lo que nadie usa, sin copiar código entre áreas",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-069",
+  "tema": "innovación",
+  "pregunta": "¿Qué haría con un piloto exitoso que no puede operarse a escala?",
+  "evalua": "Realismo operativo",
+  "estructura": [
+   "Problema real",
+   "Hipótesis",
+   "Experimento acotado",
+   "Escalamiento o descarte"
+  ],
+  "ejemplo": "Ejemplo hipotético: Identificaría brechas de soporte, seguridad y costo y lo mantendría como piloto hasta cerrarlas o descartarlo.",
+  "errores": [
+   "Pasarlo igual a producción",
+   "Ocultar las limitaciones"
+  ],
+  "repreguntas": [
+   "¿Qué requisitos de paso exige?",
+   "¿Cómo lo comunica?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Identifica las brechas de soporte, seguridad y costo para operar a escala",
+    "puntos": 5
+   },
+   {
+    "criterio": "Mantiene el piloto como piloto hasta cerrarlas, o lo descarta",
+    "puntos": 3
+   },
+   {
+    "criterio": "Comunica las limitaciones con transparencia y no lo pasa a producción igual",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-070",
+  "tema": "continuidad",
+  "pregunta": "¿Cómo define RTO y RPO con las áreas usuarias?",
+  "evalua": "Acuerdo basado en impacto",
+  "estructura": [
+   "Impacto y objetivos RTO y RPO",
+   "Estrategia",
+   "Pruebas",
+   "Actualización"
+  ],
+  "ejemplo": "Ejemplo hipotético: Muestro qué ocurre tras horas y días de caída, cuánto dato puede rehacerse y el costo de cada nivel.",
+  "errores": [
+   "Fijarlos desde TI",
+   "Pedir cero para todo"
+  ],
+  "repreguntas": [
+   "¿Qué sistema es prioritario?",
+   "¿Cómo cambia en fechas de publicación?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Muestra al área usuaria qué pasa tras horas y días de caída",
+    "puntos": 4
+   },
+   {
+    "criterio": "Pregunta cuánto dato puede rehacerse y fija RPO y RTO por servicio",
+    "puntos": 4
+   },
+   {
+    "criterio": "Presenta el costo de cada nivel y cierra con un acuerdo firmado, no con cero para todo",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-071",
+  "tema": "continuidad",
+  "pregunta": "¿Cómo sabe que un respaldo sirve?",
+  "evalua": "Verificación de restauración",
+  "estructura": [
+   "Impacto y objetivos RTO y RPO",
+   "Estrategia",
+   "Pruebas",
+   "Actualización"
+  ],
+  "ejemplo": "Ejemplo hipotético: Programo restauraciones en un ambiente aislado, mido tiempo y compruebo integridad de la aplicación.",
+  "errores": [
+   "Confiar en el mensaje de éxito",
+   "Guardar copias junto al original"
+  ],
+  "repreguntas": [
+   "¿Cómo protege contra cifrado malicioso?",
+   "¿Con qué frecuencia?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Programa restauraciones periódicas en un ambiente aislado",
+    "puntos": 4
+   },
+   {
+    "criterio": "Mide el tiempo de recuperación y verifica la integridad de la aplicación",
+    "puntos": 3
+   },
+   {
+    "criterio": "Mantiene copias aisladas del original y no confía en el mensaje de éxito",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-072",
+  "tema": "continuidad",
+  "pregunta": "¿Cómo diseña la continuidad de una publicación estadística con fecha fija?",
+  "evalua": "Plan para hitos críticos",
+  "estructura": [
+   "Impacto y objetivos RTO y RPO",
+   "Estrategia",
+   "Pruebas",
+   "Actualización"
+  ],
+  "ejemplo": "Ejemplo hipotético: Congelo cambios, preparo un canal alternativo estático, ensayo la conmutación y asigno decisores.",
+  "errores": [
+   "Desplegar ese mismo día",
+   "Depender de una sola persona"
+  ],
+  "repreguntas": [
+   "¿Cuál es el plan B?",
+   "¿Quién decide activarlo?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Identifica los hitos críticos y congela cambios cerca de la fecha",
+    "puntos": 3
+   },
+   {
+    "criterio": "Prepara un canal alternativo (por ejemplo una publicación estática) y lo ensaya",
+    "puntos": 4
+   },
+   {
+    "criterio": "Asigna decisores y suplentes y no depende de una sola persona",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-073",
+  "tema": "continuidad",
+  "pregunta": "¿Qué diferencia alta disponibilidad de recuperación ante desastres en su diseño?",
+  "evalua": "Dominio conceptual aplicado",
+  "estructura": [
+   "Impacto y objetivos RTO y RPO",
+   "Estrategia",
+   "Pruebas",
+   "Actualización"
+  ],
+  "ejemplo": "Ejemplo hipotético: La primera tolera fallas de componentes; la segunda recupera ante pérdida del sitio o datos corrompidos y requiere copias aisladas.",
+  "errores": [
+   "Creer que replicar es respaldar",
+   "No probar la conmutación"
+  ],
+  "repreguntas": [
+   "¿Qué pasa con un borrado replicado?",
+   "¿Cuándo usa dos sitios?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Define alta disponibilidad como tolerancia a fallas de componentes con redundancia",
+    "puntos": 3
+   },
+   {
+    "criterio": "Define recuperación ante desastres como restauración tras pérdida del sitio o corrupción, con copias aisladas",
+    "puntos": 3
+   },
+   {
+    "criterio": "Explica que replicar no es respaldar y que ambas se prueban con simulacros",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-074",
+  "tema": "continuidad",
+  "pregunta": "¿Cómo ejecutaría un ejercicio de recuperación sin arriesgar producción?",
+  "evalua": "Planificación de pruebas",
+  "estructura": [
+   "Impacto y objetivos RTO y RPO",
+   "Estrategia",
+   "Pruebas",
+   "Actualización"
+  ],
+  "ejemplo": "Ejemplo hipotético: Parto con un ejercicio de mesa, sigo con restauración aislada y registro brechas con responsables.",
+  "errores": [
+   "Simulacro improvisado",
+   "No registrar hallazgos"
+  ],
+  "repreguntas": [
+   "¿Quién participa?",
+   "¿Qué éxito medirá?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Parte de un ejercicio de mesa y avanza a una restauración aislada",
+    "puntos": 5
+   },
+   {
+    "criterio": "Define alcance, reglas de detención y reversa para no arriesgar producción",
+    "puntos": 3
+   },
+   {
+    "criterio": "Registra brechas con responsables y plazos y repite el ejercicio",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-075",
+  "tema": "continuidad",
+  "pregunta": "¿Cómo opera el servicio de forma degradada ante la caída de una dependencia externa?",
+  "evalua": "Resiliencia",
+  "estructura": [
+   "Impacto y objetivos RTO y RPO",
+   "Estrategia",
+   "Pruebas",
+   "Actualización"
+  ],
+  "ejemplo": "Ejemplo hipotético: Aplico tiempos límite y corte de circuito, encolo lo diferible y aviso al usuario qué queda disponible.",
+  "errores": [
+   "Reintentar sin control",
+   "Fallar todo el sistema"
+  ],
+  "repreguntas": [
+   "¿Qué función sacrifica?",
+   "¿Cómo recupera lo encolado?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Aplica tiempos límite, reintentos acotados y corte de circuito",
+    "puntos": 4
+   },
+   {
+    "criterio": "Encola lo diferible y mantiene las funciones esenciales",
+    "puntos": 4
+   },
+   {
+    "criterio": "Avisa al usuario qué sigue disponible y prueba el modo degradado",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-076",
+  "tema": "seguridad",
+  "pregunta": "¿Cómo incorpora seguridad desde el diseño de una solución?",
+  "evalua": "Integración temprana",
+  "estructura": [
+   "Activos y amenazas",
+   "Controles en capas",
+   "Respuesta",
+   "Cumplimiento y evidencia"
+  ],
+  "ejemplo": "Ejemplo hipotético: Clasifico datos, modelo amenazas, defino controles como requisitos y los verifico en el pipeline.",
+  "errores": [
+   "Revisar al final",
+   "Confiar solo en el perímetro"
+  ],
+  "repreguntas": [
+   "¿Qué método de amenazas usa?",
+   "¿Quién acepta riesgos?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Clasifica los datos y modela amenazas al inicio del diseño",
+    "puntos": 4
+   },
+   {
+    "criterio": "Traduce los controles en requisitos verificables",
+    "puntos": 3
+   },
+   {
+    "criterio": "Los verifica en el pipeline y no depende solo del perímetro",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-077",
+  "tema": "seguridad",
+  "pregunta": "¿Cómo protege la información reservada de informantes en ambientes analíticos?",
+  "evalua": "Protección y secreto estadístico",
+  "estructura": [
+   "Activos y amenazas",
+   "Controles en capas",
+   "Respuesta",
+   "Cumplimiento y evidencia"
+  ],
+  "ejemplo": "Ejemplo hipotético: Separo identificadores, seudonimizo, otorgo acceso mínimo y temporal, registro consultas y controlo salidas.",
+  "errores": [
+   "Creer que quitar el nombre anonimiza",
+   "Copias locales sin control"
+  ],
+  "repreguntas": [
+   "¿Qué riesgo de reidentificación ve?",
+   "¿Cómo revisa salidas?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Separa identificadores y aplica seudonimización, reconociendo que quitar el nombre no anonimiza",
+    "puntos": 3
+   },
+   {
+    "criterio": "Da acceso mínimo y temporal, con registro de consultas",
+    "puntos": 4
+   },
+   {
+    "criterio": "Controla las salidas con revisión de riesgo de reidentificación y evita copias locales",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-078",
+  "tema": "seguridad",
+  "pregunta": "¿Qué haría al descubrir una credencial publicada en un repositorio?",
+  "evalua": "Reacción ordenada",
+  "estructura": [
+   "Activos y amenazas",
+   "Controles en capas",
+   "Respuesta",
+   "Cumplimiento y evidencia"
+  ],
+  "ejemplo": "Ejemplo hipotético: La revoco y roto de inmediato, reviso su uso, aviso según el procedimiento y agrego detección automática.",
+  "errores": [
+   "Solo borrar el archivo",
+   "No avisar"
+  ],
+  "repreguntas": [
+   "¿Por qué no basta reescribir el historial?",
+   "¿Cómo gestiona secretos?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "La revoca y rota de inmediato, antes de limpiar el repositorio",
+    "puntos": 3
+   },
+   {
+    "criterio": "Revisa su uso y el historial para evaluar un posible acceso no autorizado",
+    "puntos": 3
+   },
+   {
+    "criterio": "Avisa según el procedimiento y agrega detección automática de secretos",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-079",
+  "tema": "seguridad",
+  "pregunta": "¿Cómo prioriza la corrección de vulnerabilidades en dependencias?",
+  "evalua": "Priorización por riesgo",
+  "estructura": [
+   "Activos y amenazas",
+   "Controles en capas",
+   "Respuesta",
+   "Cumplimiento y evidencia"
+  ],
+  "ejemplo": "Ejemplo hipotético: Considero explotación conocida, exposición, criticidad del dato y disponibilidad de parche, con plazos por nivel.",
+  "errores": [
+   "Guiarse solo por el puntaje",
+   "Acumular excepciones sin fecha"
+  ],
+  "repreguntas": [
+   "¿Qué hace si no hay parche?",
+   "¿Cómo mantiene inventario?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Considera explotación conocida, exposición, criticidad del dato y disponibilidad del parche",
+    "puntos": 5
+   },
+   {
+    "criterio": "Fija plazos por nivel de riesgo y no solo por puntaje",
+    "puntos": 3
+   },
+   {
+    "criterio": "Acepta excepciones solo con dueño y fecha de vencimiento",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-080",
+  "tema": "seguridad",
+  "pregunta": "¿Cómo aplica confianza cero de manera realista?",
+  "evalua": "Adopción gradual",
+  "estructura": [
+   "Activos y amenazas",
+   "Controles en capas",
+   "Respuesta",
+   "Cumplimiento y evidencia"
+  ],
+  "ejemplo": "Ejemplo hipotético: Empiezo por identidad fuerte y segmentación de lo más sensible, autorizando cada acceso según contexto.",
+  "errores": [
+   "Comprar un producto y darlo por hecho",
+   "Cambiar todo a la vez"
+  ],
+  "repreguntas": [
+   "¿Qué protegería primero?",
+   "¿Cómo afecta a usuarios?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Define confianza cero como verificar cada acceso según identidad y contexto",
+    "puntos": 4
+   },
+   {
+    "criterio": "Empieza por identidad fuerte y segmentación de lo más sensible",
+    "puntos": 4
+   },
+   {
+    "criterio": "Avanza por etapas con métricas y evita comprar un producto y darlo por hecho",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-081",
+  "tema": "seguridad",
+  "pregunta": "¿Cómo participaría arquitectura en la respuesta a un incidente de ciberseguridad?",
+  "evalua": "Coordinación y obligaciones",
+  "estructura": [
+   "Activos y amenazas",
+   "Controles en capas",
+   "Respuesta",
+   "Cumplimiento y evidencia"
+  ],
+  "ejemplo": "Ejemplo hipotético: Aporto mapa de dependencias y opciones de contención, preservo evidencia y apoyo los reportes que exige la norma.",
+  "errores": [
+   "Reinstalar destruyendo evidencia",
+   "Actuar fuera del mando del incidente"
+  ],
+  "repreguntas": [
+   "¿Qué plazos de reporte revisaría?",
+   "¿Qué cambia después?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Aporta el mapa de dependencias y las opciones de contención",
+    "puntos": 4
+   },
+   {
+    "criterio": "Preserva la evidencia y no reinstala destruyéndola",
+    "puntos": 3
+   },
+   {
+    "criterio": "Actúa bajo el mando del incidente y apoya los reportes que exige la norma",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-082",
+  "tema": "función pública",
+  "pregunta": "¿Por qué quiere aportar como arquitecto en una institución pública de estadísticas?",
+  "evalua": "Motivación y comprensión del rol",
+  "estructura": [
+   "Deber y norma aplicable",
+   "Interés ciudadano",
+   "Actuación transparente",
+   "Registro"
+  ],
+  "ejemplo": "Ejemplo hipotético: Me interesa que datos confiables y oportunos sirvan a decisiones públicas; en mi trabajo previo ordené soluciones que producían información y quiero hacerlo con rigor y reserva de los datos.",
+  "errores": [
+   "Dar una respuesta genérica que serviría para cualquier institución",
+   "Hablar solo de estabilidad laboral"
+  ],
+  "repreguntas": [
+   "¿Qué sabe de la misión institucional?",
+   "¿Qué esperaría lograr el primer año?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Vincula su motivación con el valor de los datos para las decisiones públicas",
+    "puntos": 3
+   },
+   {
+    "criterio": "Muestra comprensión del rol (rigor, reserva, continuidad) y no solo de la estabilidad laboral",
+    "puntos": 4
+   },
+   {
+    "criterio": "Ejemplifica con una experiencia propia pertinente",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-083",
+  "tema": "función pública",
+  "pregunta": "Un proveedor le ofrece un viaje a un evento mientras evalúa su producto. ¿Qué hace?",
+  "evalua": "Probidad",
+  "estructura": [
+   "Deber y norma aplicable",
+   "Interés ciudadano",
+   "Actuación transparente",
+   "Registro"
+  ],
+  "ejemplo": "Ejemplo hipotético: Rechazo la invitación, lo informo por el canal que corresponde y mantengo la evaluación con criterios documentados; si hay duda, pido que otra persona valide el resultado.",
+  "errores": [
+   "Aceptar porque es capacitación",
+   "No informar"
+  ],
+  "repreguntas": [
+   "¿Qué norma interna revisaría?",
+   "¿Cómo evita conflictos de interés?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Rechaza el viaje de forma clara",
+    "puntos": 3
+   },
+   {
+    "criterio": "Lo informa por el canal que corresponde",
+    "puntos": 3
+   },
+   {
+    "criterio": "Mantiene la evaluación con criterios documentados y sin conflicto de interés",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-084",
+  "tema": "función pública",
+  "pregunta": "Le piden acceso anticipado a cifras aún no publicadas. ¿Cómo responde?",
+  "evalua": "Resguardo de la información",
+  "estructura": [
+   "Deber y norma aplicable",
+   "Interés ciudadano",
+   "Actuación transparente",
+   "Registro"
+  ],
+  "ejemplo": "Ejemplo hipotético: Me niego salvo autorización formal prevista, aunque lo pida un superior; derivo la solicitud al canal oficial y dejo registro de la petición y de mi respuesta.",
+  "errores": [
+   "Ceder por jerarquía",
+   "Enviar un extracto informal"
+  ],
+  "repreguntas": [
+   "¿Cómo lo previene el diseño?",
+   "¿A quién avisa?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Se niega salvo autorización formal prevista, aunque la petición venga de un superior",
+    "puntos": 5
+   },
+   {
+    "criterio": "Deriva la solicitud al canal oficial",
+    "puntos": 3
+   },
+   {
+    "criterio": "Deja registro y no envía extractos informales",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-085",
+  "tema": "función pública",
+  "pregunta": "¿Cómo trabaja con ciclos presupuestarios y compras que limitan la agilidad?",
+  "evalua": "Adaptación responsable",
+  "estructura": [
+   "Deber y norma aplicable",
+   "Interés ciudadano",
+   "Actuación transparente",
+   "Registro"
+  ],
+  "ejemplo": "Ejemplo hipotético: Planifico entregas modulares compatibles con el presupuesto anual y preparo especificaciones con anticipación.",
+  "errores": [
+   "Eludir los procedimientos",
+   "Fragmentar compras indebidamente"
+  ],
+  "repreguntas": [
+   "¿Qué pasa si no se aprueba el año siguiente?",
+   "¿Cómo reduce ese riesgo?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Planifica entregas modulares compatibles con el presupuesto anual",
+    "puntos": 4
+   },
+   {
+    "criterio": "Prepara especificaciones con anticipación",
+    "puntos": 4
+   },
+   {
+    "criterio": "Cumple los procedimientos y evita fragmentar compras para eludirlos",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-086",
+  "tema": "función pública",
+  "pregunta": "¿Cómo favorece la transparencia sin exponer información protegida?",
+  "evalua": "Equilibrio legal",
+  "estructura": [
+   "Deber y norma aplicable",
+   "Interés ciudadano",
+   "Actuación transparente",
+   "Registro"
+  ],
+  "ejemplo": "Ejemplo hipotético: Publico metodologías, metadatos y datos agregados y anonimizados, y consulto a jurídica los límites.",
+  "errores": [
+   "Publicar todo sin revisar la reserva legal",
+   "Negar todo por precaución"
+  ],
+  "repreguntas": [
+   "¿Qué son datos abiertos?",
+   "¿Quién decide una reserva?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Publica metodologías, metadatos y datos agregados",
+    "puntos": 4
+   },
+   {
+    "criterio": "Consulta a jurídica y aplica criterios de reserva",
+    "puntos": 3
+   },
+   {
+    "criterio": "Evita publicar todo y evita negar todo por precaución",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-087",
+  "tema": "función pública",
+  "pregunta": "¿Cómo colabora con otros organismos del Estado en interoperabilidad?",
+  "evalua": "Cooperación institucional",
+  "estructura": [
+   "Deber y norma aplicable",
+   "Interés ciudadano",
+   "Actuación transparente",
+   "Registro"
+  ],
+  "ejemplo": "Ejemplo hipotético: Acuerdo convenio, semántica, estándares, seguridad y responsables antes de elegir la tecnología.",
+  "errores": [
+   "Intercambiar planillas por correo",
+   "Imponer el propio formato"
+  ],
+  "repreguntas": [
+   "¿Qué estándar estadístico considera?",
+   "¿Cómo gestiona cambios?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Acuerda convenio, responsables y objetivos comunes antes de elegir la tecnología",
+    "puntos": 3
+   },
+   {
+    "criterio": "Define semántica, estándares y seguridad compartidos",
+    "puntos": 4
+   },
+   {
+    "criterio": "Evita intercambiar planillas por correo y evita imponer el propio formato",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-088",
+  "tema": "usuario",
+  "pregunta": "¿Cómo descubre lo que el usuario necesita más allá de lo que pide?",
+  "evalua": "Indagación",
+  "estructura": [
+   "Quién es el usuario",
+   "Necesidad observada",
+   "Diseño y validación",
+   "Medición"
+  ],
+  "ejemplo": "Ejemplo hipotético: Observo su trabajo, pregunto qué decisión toma con el resultado y valido con un prototipo.",
+  "errores": [
+   "Transcribir el pedido",
+   "Preguntar solo a la jefatura"
+  ],
+  "repreguntas": [
+   "¿Qué hace si usuarios se contradicen?",
+   "¿Cómo prioriza?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Observa el trabajo real de las personas usuarias",
+    "puntos": 3
+   },
+   {
+    "criterio": "Pregunta qué decisión toman con el resultado",
+    "puntos": 3
+   },
+   {
+    "criterio": "Valida con un prototipo y no solo con la jefatura",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-089",
+  "tema": "usuario",
+  "pregunta": "¿Cómo considera a quienes entregan datos como informantes?",
+  "evalua": "Empatía y carga de respuesta",
+  "estructura": [
+   "Quién es el usuario",
+   "Necesidad observada",
+   "Diseño y validación",
+   "Medición"
+  ],
+  "ejemplo": "Ejemplo hipotético: Busco cuestionarios breves, precarga autorizada, canales adecuados y confianza sobre la protección de sus datos.",
+  "errores": [
+   "Diseñar solo para analistas",
+   "Pedir datos que ya existen"
+  ],
+  "repreguntas": [
+   "¿Cómo mide la carga?",
+   "¿Cómo protege la confianza?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Reconoce a quienes informan como usuarios con carga de respuesta",
+    "puntos": 5
+   },
+   {
+    "criterio": "Reduce esa carga con cuestionarios breves y precarga autorizada",
+    "puntos": 3
+   },
+   {
+    "criterio": "Explica la protección de sus datos y no pide lo que ya existe",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-090",
+  "tema": "usuario",
+  "pregunta": "¿Cómo diseña para usuarios con conectividad limitada en terreno?",
+  "evalua": "Diseño para el contexto",
+  "estructura": [
+   "Quién es el usuario",
+   "Necesidad observada",
+   "Diseño y validación",
+   "Medición"
+  ],
+  "ejemplo": "Ejemplo hipotético: Captura local cifrada, sincronización diferida e idempotente y estado visible de lo pendiente.",
+  "errores": [
+   "Suponer red permanente",
+   "Perder datos al cerrar"
+  ],
+  "repreguntas": [
+   "¿Cómo resuelve conflictos?",
+   "¿Qué pasa si se pierde el equipo?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Diseña con captura local cifrada y sin red permanente",
+    "puntos": 4
+   },
+   {
+    "criterio": "Sincroniza de forma diferida e idempotente",
+    "puntos": 4
+   },
+   {
+    "criterio": "Muestra el estado de lo pendiente y no pierde datos al cerrar",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-091",
+  "tema": "usuario",
+  "pregunta": "¿Cómo gestiona la adopción de un sistema que cambia la rutina de las personas?",
+  "evalua": "Gestión del cambio",
+  "estructura": [
+   "Quién es el usuario",
+   "Necesidad observada",
+   "Diseño y validación",
+   "Medición"
+  ],
+  "ejemplo": "Ejemplo hipotético: Involucro referentes desde el diseño, capacito por rol, acompaño la salida y atiendo reclamos pronto.",
+  "errores": [
+   "Capacitar una sola vez",
+   "Tratar la resistencia como mala voluntad"
+  ],
+  "repreguntas": [
+   "¿Cuándo apaga el sistema antiguo?",
+   "¿Cómo mide adopción?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Involucra desde el diseño a referentes de los usuarios",
+    "puntos": 4
+   },
+   {
+    "criterio": "Capacita por rol y acompaña la salida en vivo",
+    "puntos": 3
+   },
+   {
+    "criterio": "Atiende reclamos con rapidez y no trata la resistencia como mala voluntad",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-092",
+  "tema": "usuario",
+  "pregunta": "¿Cómo atiende a consumidores externos de datos a través de una API?",
+  "evalua": "Producto orientado a consumidores",
+  "estructura": [
+   "Quién es el usuario",
+   "Necesidad observada",
+   "Diseño y validación",
+   "Medición"
+  ],
+  "ejemplo": "Ejemplo hipotético: Ofrezco contrato documentado, ejemplos, límites claros, versionado y aviso previo de cambios.",
+  "errores": [
+   "Romper compatibilidad sin avisar",
+   "Documentar después"
+  ],
+  "repreguntas": [
+   "¿Cómo depreca una versión?",
+   "¿Qué límites pondría?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Ofrece un contrato documentado con ejemplos",
+    "puntos": 3
+   },
+   {
+    "criterio": "Fija límites claros y versionado",
+    "puntos": 4
+   },
+   {
+    "criterio": "Avisa los cambios con anticipación y no rompe la compatibilidad",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-093",
+  "tema": "usuario",
+  "pregunta": "Si la opción más segura resulta difícil de usar, ¿qué hace?",
+  "evalua": "Equilibrio entre seguridad y usabilidad",
+  "estructura": [
+   "Quién es el usuario",
+   "Necesidad observada",
+   "Diseño y validación",
+   "Medición"
+  ],
+  "ejemplo": "Ejemplo hipotético: Busco reducir fricción, como inicio de sesión único con segundo factor, sin bajar el nivel requerido.",
+  "errores": [
+   "Quitar el control",
+   "Ignorar los atajos de usuarios"
+  ],
+  "repreguntas": [
+   "¿Cómo detecta atajos?",
+   "¿Quién decide el nivel?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Observa dónde se atascan los usuarios y qué atajos usan",
+    "puntos": 3
+   },
+   {
+    "criterio": "Reduce la fricción, por ejemplo con inicio único y segundo factor",
+    "puntos": 3
+   },
+   {
+    "criterio": "No baja el nivel de seguridad requerido ni quita el control",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-094",
+  "tema": "proyectos",
+  "pregunta": "¿Cuál es el papel del arquitecto en la planificación de un proyecto?",
+  "evalua": "Aporte temprano",
+  "estructura": [
+   "Objetivo y alcance",
+   "Plan y dependencias",
+   "Seguimiento",
+   "Cierre y aprendizaje"
+  ],
+  "ejemplo": "Ejemplo hipotético: Aclaro alcance técnico, dependencias, riesgos y decisiones que deben tomarse antes de comprometer fechas.",
+  "errores": [
+   "Entregar un diagrama y desaparecer",
+   "Suplantar al jefe de proyecto"
+  ],
+  "repreguntas": [
+   "¿Qué revisa en el hito de diseño?",
+   "¿Cómo estima?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Aclara el alcance técnico y las dependencias antes de comprometer fechas",
+    "puntos": 5
+   },
+   {
+    "criterio": "Identifica riesgos y decisiones pendientes con el jefe de proyecto",
+    "puntos": 3
+   },
+   {
+    "criterio": "Acompaña la ejecución, sin entregar un diagrama y desaparecer ni suplantar al jefe de proyecto",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-095",
+  "tema": "proyectos",
+  "pregunta": "¿Cómo maneja un cambio de alcance a mitad de proyecto?",
+  "evalua": "Control de cambios",
+  "estructura": [
+   "Objetivo y alcance",
+   "Plan y dependencias",
+   "Seguimiento",
+   "Cierre y aprendizaje"
+  ],
+  "ejemplo": "Ejemplo hipotético: Evalúo impacto en diseño, plazo, costo y riesgo y lo llevo a quien decide con opciones.",
+  "errores": [
+   "Aceptarlo informalmente",
+   "Rechazarlo de plano"
+  ],
+  "repreguntas": [
+   "¿Qué registra?",
+   "¿Qué sale a cambio?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Evalúa el impacto en diseño, plazo, costo y riesgo",
+    "puntos": 4
+   },
+   {
+    "criterio": "Lleva opciones a quien decide con una recomendación",
+    "puntos": 4
+   },
+   {
+    "criterio": "Registra la decisión y no acepta informalmente ni rechaza de plano",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-096",
+  "tema": "proyectos",
+  "pregunta": "¿Cómo secuencia las entregas de una solución grande?",
+  "evalua": "Entrega incremental",
+  "estructura": [
+   "Objetivo y alcance",
+   "Plan y dependencias",
+   "Seguimiento",
+   "Cierre y aprendizaje"
+  ],
+  "ejemplo": "Ejemplo hipotético: Empiezo con un flujo delgado de extremo a extremo que pruebe los riesgos mayores y luego amplío.",
+  "errores": [
+   "Construir por capas sin integrar",
+   "Dejar la integración al final"
+  ],
+  "repreguntas": [
+   "¿Qué incluye el primer incremento?",
+   "¿Cómo coordina dependencias?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Empieza con un flujo delgado de extremo a extremo que pruebe los riesgos mayores",
+    "puntos": 4
+   },
+   {
+    "criterio": "Amplía por incrementos con valor visible",
+    "puntos": 3
+   },
+   {
+    "criterio": "Integra de forma continua y no deja la integración al final",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-097",
+  "tema": "proyectos",
+  "pregunta": "¿Cómo gestiona dependencias con equipos que no controla?",
+  "evalua": "Coordinación anticipada",
+  "estructura": [
+   "Objetivo y alcance",
+   "Plan y dependencias",
+   "Seguimiento",
+   "Cierre y aprendizaje"
+  ],
+  "ejemplo": "Ejemplo hipotético: Acuerdo interfaces y fechas tempranas, uso simuladores y escalo con evidencia cuando hay desvío.",
+  "errores": [
+   "Asumir que cumplirán",
+   "Escalar sin conversar"
+  ],
+  "repreguntas": [
+   "¿Cómo detecta atrasos?",
+   "¿Qué alternativa prepara?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Acuerda interfaces y fechas tempranas con quienes dependen",
+    "puntos": 3
+   },
+   {
+    "criterio": "Usa simuladores para no quedar bloqueado",
+    "puntos": 4
+   },
+   {
+    "criterio": "Escala con evidencia, tras conversar, cuando hay desvío",
+    "puntos": 3
+   }
+  ]
+ },
+ {
+  "id": "ENT-098",
+  "tema": "proyectos",
+  "pregunta": "¿Qué revisa antes de autorizar el paso a producción?",
+  "evalua": "Criterios de salida",
+  "estructura": [
+   "Objetivo y alcance",
+   "Plan y dependencias",
+   "Seguimiento",
+   "Cierre y aprendizaje"
+  ],
+  "ejemplo": "Ejemplo hipotético: Pruebas, seguridad, monitoreo, respaldo, reversa, soporte y aceptación de usuarios, con evidencia.",
+  "errores": [
+   "Aprobar por fecha",
+   "No ensayar la reversa"
+  ],
+  "repreguntas": [
+   "¿Qué deja pasar con plan?",
+   "¿Quién autoriza?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Verifica pruebas, seguridad, monitoreo y respaldo con evidencia",
+    "puntos": 3
+   },
+   {
+    "criterio": "Ensaya la reversa y confirma el soporte",
+    "puntos": 3
+   },
+   {
+    "criterio": "Obtiene la aceptación de usuarios y no aprueba solo por fecha",
+    "puntos": 4
+   }
+  ]
+ },
+ {
+  "id": "ENT-099",
+  "tema": "proyectos",
+  "pregunta": "Ha recibido un proyecto atrasado y sin documentación. ¿Cómo lo aborda?",
+  "evalua": "Diagnóstico y reencauce",
+  "estructura": [
+   "Objetivo y alcance",
+   "Plan y dependencias",
+   "Seguimiento",
+   "Cierre y aprendizaje"
+  ],
+  "ejemplo": "Ejemplo hipotético: Reviso estado real funcionando, riesgos y compromisos, y en pocas semanas propongo un plan acotado.",
+  "errores": [
+   "Reiniciar desde cero",
+   "Prometer la fecha original"
+  ],
+  "repreguntas": [
+   "¿Qué pregunta el primer día?",
+   "¿Qué detiene?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Revisa el estado real del software que funciona, los riesgos y los compromisos",
+    "puntos": 5
+   },
+   {
+    "criterio": "Recorre el proyecto con el equipo y los usuarios para recuperar conocimiento",
+    "puntos": 3
+   },
+   {
+    "criterio": "Propone en pocas semanas un plan acotado, sin reiniciar de cero ni prometer la fecha original",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "ENT-100",
+  "tema": "proyectos",
+  "pregunta": "¿Cómo informa el avance técnico de un proyecto a quienes lo financian?",
+  "evalua": "Reporte útil para decidir",
+  "estructura": [
+   "Objetivo y alcance",
+   "Plan y dependencias",
+   "Seguimiento",
+   "Cierre y aprendizaje"
+  ],
+  "ejemplo": "Ejemplo hipotético: Muestro hitos funcionando, riesgos con dueño, decisiones pendientes y desvíos frente al plan, y pido a quien financia las decisiones concretas que necesito, sin porcentajes subjetivos.",
+  "errores": [
+   "Informar todo en verde",
+   "Llenar de detalle técnico"
+  ],
+  "repreguntas": [
+   "¿Qué decisión pide?",
+   "¿Con qué frecuencia?"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Muestra hitos funcionando y no porcentajes subjetivos",
+    "puntos": 4
+   },
+   {
+    "criterio": "Informa riesgos, decisiones pendientes y desvíos con claridad",
+    "puntos": 4
+   },
+   {
+    "criterio": "Adapta el detalle a quien financia y evita informar todo en verde",
+    "puntos": 2
+   }
+  ]
+ }
+]

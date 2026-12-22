@@ -25,7 +25,7 @@ Es la **pagina principal** de la suite. Cuando un usuario accede a `http://local
 **Como funciona internamente?**
 
 1. Carga el autoloader de Composer (`vendor/autoload.php`) para habilitar las clases del Core.
-2. Renderiza un **grid responsivo** con tarjetas (cards) para cada una de las 13 micro-aplicaciones.
+2. Renderiza un **grid responsivo** con tarjetas (cards) para cada una de las 14 micro-aplicaciones.
 3. Usa un **diseno Dark Mode** con variables CSS personalizadas (`--bg-color`, `--card-bg`, `--accent`).
 4. Cada tarjeta muestra: badge de tecnologia (PHP/JS/DevOps), nombre, descripcion y un boton "Abrir Herramienta".
 5. Incluye enlaces en el header a la documentacion del usuario y la guia de instalacion via `doc.php`.

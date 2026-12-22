@@ -1,0 +1,639 @@
+[
+ {
+  "id": "kernel",
+  "area": "A06",
+  "es": "Núcleo del sistema operativo",
+  "en": "Kernel",
+  "sigla": "",
+  "simple": "La parte central que administra el equipo.",
+  "formal": "Componente privilegiado que gestiona procesos, memoria, dispositivos y llamadas al sistema.",
+  "proposito": "Compartir el hardware de forma segura.",
+  "funcionamiento": "Los programas piden servicios mediante llamadas al sistema; el núcleo planifica y aísla.",
+  "componentes": [
+   "Planificador",
+   "Gestor de memoria",
+   "Controladores",
+   "Sistema de archivos virtual"
+  ],
+  "ventajas": [
+   "Aislamiento",
+   "Abstracción del hardware"
+  ],
+  "limitaciones": [
+   "Una falla afecta todo el equipo",
+   "Actualizarlo suele requerir reinicio"
+  ],
+  "comparacion": "El espacio de usuario no accede al hardware sin pasar por el núcleo.",
+  "usar": "Al analizar rendimiento, contenedores o parches.",
+  "evitar": "Modificar parámetros sin medir ni documentar.",
+  "ejemploSimple": "Un portero que asigna turnos y salas.",
+  "ejemploProfesional": "Revisar la versión del núcleo de los nodos antes de habilitar funciones de aislamiento en una plataforma de contenedores.",
+  "pregunta": "¿Qué comparten los contenedores que las máquinas virtuales no?",
+  "refs": [
+   "linux"
+  ]
+ },
+ {
+  "id": "proceso-linux",
+  "area": "A06",
+  "es": "Proceso y señal",
+  "en": "Process and signal",
+  "sigla": "",
+  "simple": "Un programa en ejecución y los avisos que puede recibir.",
+  "formal": "Instancia de ejecución con identificador PID, memoria y credenciales, controlable mediante señales. Siglas: PID: Process Identifier, identificador de proceso; SIGTERM: señal que pide terminar ordenadamente; SIGKILL: señal que termina un proceso de inmediato.",
+  "proposito": "Ejecutar y administrar programas.",
+  "funcionamiento": "SIGTERM pide terminar ordenadamente; SIGKILL fuerza el fin sin limpieza.",
+  "componentes": [
+   "PID",
+   "Proceso padre",
+   "Descriptores",
+   "Señales"
+  ],
+  "ventajas": [
+   "Control fino",
+   "Aislamiento de memoria"
+  ],
+  "limitaciones": [
+   "Procesos huérfanos o zombis si se gestionan mal",
+   "Límites de descriptores"
+  ],
+  "comparacion": "Un hilo comparte la memoria de su proceso; un proceso no.",
+  "usar": "Al diagnosticar consumo o apagados.",
+  "evitar": "Usar SIGKILL como forma habitual de detener.",
+  "ejemploSimple": "Cerrar un programa amablemente antes de forzarlo.",
+  "ejemploProfesional": "Servicio que al recibir SIGTERM deja de aceptar solicitudes y termina las pendientes.",
+  "pregunta": "¿Por qué un contenedor debe manejar SIGTERM?",
+  "refs": [
+   "linux"
+  ]
+ },
+ {
+  "id": "systemd",
+  "area": "A06",
+  "es": "Gestor de servicios systemd",
+  "en": "systemd",
+  "sigla": "",
+  "simple": "El encargado de arrancar y vigilar servicios en Linux.",
+  "formal": "Sistema de inicio y gestor de unidades con dependencias, reinicio y registro.",
+  "proposito": "Administrar servicios de forma declarativa.",
+  "funcionamiento": "Archivos de unidad definen comando, usuario y política de reinicio; systemctl controla y journalctl consulta registros.",
+  "componentes": [
+   "Unidades",
+   "Targets",
+   "Timers",
+   "Journal"
+  ],
+  "ventajas": [
+   "Arranque ordenado",
+   "Reinicio automático"
+  ],
+  "limitaciones": [
+   "Curva de aprendizaje",
+   "Depuración de dependencias"
+  ],
+  "comparacion": "A diferencia de Kubernetes, administra servicios de un solo equipo.",
+  "usar": "En servicios sobre máquinas Linux.",
+  "evitar": "Dentro de un contenedor de un solo proceso.",
+  "ejemploSimple": "Que el servidor web vuelva a subir tras reiniciar.",
+  "ejemploProfesional": "Unidad con Restart=on-failure, usuario sin privilegios y límites de memoria.",
+  "pregunta": "¿Cómo investiga un servicio que no inicia?",
+  "refs": [
+   "linux"
+  ]
+ },
+ {
+  "id": "permisos-linux",
+  "area": "A06",
+  "es": "Permisos de archivos",
+  "en": "File permissions",
+  "sigla": "",
+  "simple": "Quién puede leer, escribir o ejecutar un archivo.",
+  "formal": "Control discrecional por propietario, grupo y otros, complementado por listas de acceso y bits especiales. Siglas: SELinux: Security-Enhanced Linux.",
+  "proposito": "Restringir acceso a recursos.",
+  "funcionamiento": "chmod cambia modos como 640, chown el propietario; en directorios, ejecutar permite atravesar.",
+  "componentes": [
+   "Propietario",
+   "Grupo",
+   "Modos",
+   "Listas de control de acceso"
+  ],
+  "ventajas": [
+   "Simple y efectivo",
+   "Auditable"
+  ],
+  "limitaciones": [
+   "Granularidad limitada sin listas",
+   "Errores dan accesos amplios"
+  ],
+  "comparacion": "SELinux y AppArmor agregan control obligatorio por política.",
+  "usar": "En todo archivo de configuración y datos.",
+  "evitar": "Aplicar 777 para resolver un error.",
+  "ejemploSimple": "Un diario que solo su dueño abre.",
+  "ejemploProfesional": "Archivo con credenciales en modo 600 propiedad de la cuenta del servicio.",
+  "pregunta": "¿Qué significa el modo 750 en un directorio?",
+  "refs": [
+   "linux"
+  ]
+ },
+ {
+  "id": "ssh",
+  "area": "A06",
+  "es": "Intérprete de órdenes seguro",
+  "en": "Secure Shell",
+  "sigla": "SSH",
+  "simple": "Conectarse de forma cifrada a un servidor remoto.",
+  "formal": "Protocolo de administración remota, transferencia y túneles con cifrado y autenticación. Siglas: SSH: Secure Shell.",
+  "proposito": "Operar servidores sin exponer credenciales en la red.",
+  "funcionamiento": "El cliente verifica la clave del servidor y se autentica, preferentemente con par de claves.",
+  "componentes": [
+   "Cliente",
+   "Servidor",
+   "Claves pública y privada",
+   "Archivo de hosts conocidos"
+  ],
+  "ventajas": [
+   "Cifrado",
+   "Automatizable"
+  ],
+  "limitaciones": [
+   "Claves mal custodiadas comprometen servidores",
+   "Exponerlo a Internet atrae ataques"
+  ],
+  "comparacion": "Telnet transmite en claro; SSH cifra.",
+  "usar": "Para administración controlada mediante bastión.",
+  "evitar": "Compartir una misma clave privada entre personas.",
+  "ejemploSimple": "Entrar a otro equipo con una llave digital.",
+  "ejemploProfesional": "Acceso solo por bastión con claves individuales, sin ingreso directo de root y con registro.",
+  "pregunta": "¿Cómo revoca el acceso de alguien que dejó el equipo?",
+  "refs": [
+   "linux"
+  ]
+ },
+ {
+  "id": "maquina-virtual",
+  "area": "A06",
+  "es": "Máquina virtual",
+  "en": "Virtual machine",
+  "sigla": "VM",
+  "simple": "Un computador simulado dentro de otro.",
+  "formal": "Entorno con hardware virtualizado y sistema operativo propio administrado por un hipervisor. Siglas: VM: Virtual Machine, máquina virtual; CPU: Central Processing Unit, procesador.",
+  "proposito": "Aislar cargas y consolidar servidores.",
+  "funcionamiento": "El hipervisor asigna CPU, memoria, disco y red virtuales a cada huésped.",
+  "componentes": [
+   "Hipervisor",
+   "Sistema huésped",
+   "Discos virtuales",
+   "Red virtual"
+  ],
+  "ventajas": [
+   "Aislamiento fuerte",
+   "Instantáneas y migración"
+  ],
+  "limitaciones": [
+   "Mayor consumo y arranque lento",
+   "Más sistemas que parchar"
+  ],
+  "comparacion": "El contenedor comparte el núcleo; la máquina virtual trae el suyo.",
+  "usar": "Para sistemas heredados, bases de datos o aislamiento estricto.",
+  "evitar": "Para procesos muy efímeros donde basta un contenedor.",
+  "ejemploSimple": "Un Windows dentro de un Linux.",
+  "ejemploProfesional": "Mantener un sistema legado en una máquina virtual mientras se modernizan sus interfaces.",
+  "pregunta": "¿Cuándo elegiría máquinas virtuales en vez de contenedores?",
+  "refs": [
+   "linux",
+   "mslearn"
+  ]
+ },
+ {
+  "id": "hipervisor",
+  "area": "A06",
+  "es": "Hipervisor",
+  "en": "Hypervisor",
+  "sigla": "",
+  "simple": "El software que crea y reparte máquinas virtuales.",
+  "formal": "Capa de virtualización, tipo 1 sobre el hardware o tipo 2 sobre un sistema anfitrión.",
+  "proposito": "Compartir recursos físicos.",
+  "funcionamiento": "Intercepta operaciones privilegiadas y planifica recursos entre huéspedes, con apoyo del procesador.",
+  "componentes": [
+   "Planificador",
+   "Conmutador virtual",
+   "Almacenamiento virtual",
+   "Consola"
+  ],
+  "ventajas": [
+   "Consolidación",
+   "Alta disponibilidad de huéspedes"
+  ],
+  "limitaciones": [
+   "Sobreasignación causa contención",
+   "Punto crítico de seguridad"
+  ],
+  "comparacion": "El motor de contenedores aísla procesos, no virtualiza hardware.",
+  "usar": "En plataformas de servidores compartidos.",
+  "evitar": "Sobreasignar memoria a bases críticas sin medir.",
+  "ejemploSimple": "Un administrador de edificio que reparte departamentos.",
+  "ejemploProfesional": "Clúster de hipervisores con capacidad N+1 para reiniciar máquinas si cae un anfitrión.",
+  "pregunta": "¿Qué significa capacidad N+1?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "balanceador-carga",
+  "area": "A06",
+  "es": "Balanceador de carga",
+  "en": "Load balancer",
+  "sigla": "LB",
+  "simple": "Reparte solicitudes entre varios servidores.",
+  "formal": "Componente que distribuye tráfico en capa 4 o 7 y excluye instancias no saludables. Siglas: LB: Load Balancer, balanceador de carga.",
+  "proposito": "Escalar y tolerar fallas.",
+  "funcionamiento": "Aplica algoritmos como turnos o menor número de conexiones y verifica salud periódicamente.",
+  "componentes": [
+   "Frontales",
+   "Grupo de destinos",
+   "Comprobaciones de salud",
+   "Algoritmo"
+  ],
+  "ventajas": [
+   "Disponibilidad",
+   "Despliegues sin corte"
+  ],
+  "limitaciones": [
+   "Puede ser punto único de falla",
+   "Sesiones locales complican"
+  ],
+  "comparacion": "El proxy inverso puede atender un solo destino; el balanceador reparte entre varios.",
+  "usar": "Con dos o más instancias equivalentes.",
+  "evitar": "Como remedio para una base de datos saturada.",
+  "ejemploSimple": "Un anfitrión que envía clientes a la caja libre.",
+  "ejemploProfesional": "Par redundante con verificación de disponibilidad y sesiones guardadas fuera de las instancias.",
+  "pregunta": "¿Qué diferencia hay entre balanceo de capa 4 y capa 7?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "proxy-inverso",
+  "area": "A06",
+  "es": "Proxy inverso",
+  "en": "Reverse proxy",
+  "sigla": "",
+  "simple": "Un intermediario que recibe las peticiones por los servidores.",
+  "formal": "Servidor que representa a los servicios internos ante los clientes, terminando conexiones y enrutando. Siglas: TLS: Transport Layer Security; API: Application Programming Interface, interfaz de programación.",
+  "proposito": "Centralizar acceso, TLS y caché.",
+  "funcionamiento": "Recibe la solicitud, decide el destino por nombre o ruta y la reenvía.",
+  "componentes": [
+   "Escucha",
+   "Reglas de enrutamiento",
+   "Certificados",
+   "Caché"
+  ],
+  "ventajas": [
+   "Oculta la red interna",
+   "Centraliza cifrado"
+  ],
+  "limitaciones": [
+   "Otro salto",
+   "Mala configuración de encabezados permite suplantación"
+  ],
+  "comparacion": "El proxy directo representa a los clientes; el inverso, a los servidores.",
+  "usar": "Delante de aplicaciones web y API.",
+  "evitar": "Si no aporta control alguno.",
+  "ejemploSimple": "La recepción de una oficina.",
+  "ejemploProfesional": "Nginx que termina TLS y enruta /api al servicio y el resto al portal.",
+  "pregunta": "¿Cómo conserva la dirección real del cliente?",
+  "refs": [
+   "mslearn",
+   "rfc9110"
+  ]
+ },
+ {
+  "id": "dns",
+  "area": "A06",
+  "es": "Sistema de nombres de dominio",
+  "en": "Domain Name System",
+  "sigla": "DNS",
+  "simple": "La guía que traduce nombres a direcciones.",
+  "formal": "Base jerárquica distribuida que resuelve nombres a registros como A, AAAA, CNAME o MX. Siglas: DNS: Domain Name System, sistema de nombres de dominio; AAAA: registro DNS de dirección IPv6; CNAME: registro DNS de alias (canonical name); MX: Mail Exchange, registro DNS de correo; TTL: Time To Live, tiempo de vida en caché.",
+  "proposito": "Localizar servicios sin memorizar direcciones.",
+  "funcionamiento": "El resolutor consulta raíz, dominio superior y autoritativo, y guarda en caché según el TTL.",
+  "componentes": [
+   "Resolutor",
+   "Servidor autoritativo",
+   "Zonas",
+   "Registros"
+  ],
+  "ventajas": [
+   "Flexibilidad",
+   "Escala global"
+  ],
+  "limitaciones": [
+   "Cachés retrasan cambios",
+   "Su caída afecta todo"
+  ],
+  "comparacion": "No es un balanceador fino: la caché limita el control.",
+  "usar": "En todo servicio de red y conmutación de sitios.",
+  "evitar": "Fiar una conmutación inmediata a registros con TTL alto.",
+  "ejemploSimple": "La agenda de contactos del teléfono.",
+  "ejemploProfesional": "Reducir el TTL antes de migrar un portal para conmutar con menor espera.",
+  "pregunta": "¿Cómo influye el TTL en la recuperación?",
+  "refs": [
+   "linux",
+   "mslearn"
+  ]
+ },
+ {
+  "id": "tcp-ip",
+  "area": "A06",
+  "es": "Protocolos de transporte e Internet",
+  "en": "Transmission Control Protocol and Internet Protocol",
+  "sigla": "TCP/IP",
+  "simple": "El idioma base de las redes.",
+  "formal": "Familia de protocolos por capas en que IP direcciona y enruta, y TCP entrega flujos fiables y ordenados. Siglas: TCP: Transmission Control Protocol; IP: Internet Protocol (dirección de red); UDP: User Datagram Protocol; DNS: Domain Name System, sistema de nombres de dominio.",
+  "proposito": "Comunicar sistemas heterogéneos.",
+  "funcionamiento": "TCP abre conexión con tres mensajes, numera segmentos, retransmite y controla congestión.",
+  "componentes": [
+   "Direcciones IP",
+   "Puertos",
+   "Segmentos",
+   "Enrutadores"
+  ],
+  "ventajas": [
+   "Universal",
+   "Fiable sobre redes imperfectas"
+  ],
+  "limitaciones": [
+   "Latencia de establecimiento",
+   "Conexiones agotables"
+  ],
+  "comparacion": "UDP no garantiza entrega ni orden, pero tiene menos sobrecarga.",
+  "usar": "Al diagnosticar conectividad y diseñar redes.",
+  "evitar": "Suponer que una conexión TCP prueba que la aplicación funciona.",
+  "ejemploSimple": "Correo certificado con acuse de recibo.",
+  "ejemploProfesional": "Separar un rechazo de puerto de un tiempo de espera agotado para saber si es servicio o cortafuegos.",
+  "pregunta": "¿Cómo distingue un problema de DNS de uno de puerto?",
+  "refs": [
+   "linux",
+   "rfc9110"
+  ]
+ },
+ {
+  "id": "vlan-subred",
+  "area": "A06",
+  "es": "Segmentación en subredes y redes virtuales",
+  "en": "Subnet and Virtual LAN",
+  "sigla": "VLAN",
+  "simple": "Separar la red en zonas.",
+  "formal": "División lógica por direccionamiento de capa 3 y etiquetas de capa 2 para aislar dominios. Siglas: LAN: Local Area Network, red de área local; VLAN: Virtual Local Area Network, red local virtual.",
+  "proposito": "Limitar propagación de fallas y ataques.",
+  "funcionamiento": "Cada zona tiene su rango y el tráfico entre ellas pasa por enrutamiento con reglas.",
+  "componentes": [
+   "Rangos de direcciones",
+   "Etiquetas",
+   "Enrutamiento",
+   "Reglas de filtrado"
+  ],
+  "ventajas": [
+   "Contención",
+   "Orden operativo"
+  ],
+  "limitaciones": [
+   "Reglas numerosas",
+   "La segmentación sola no autentica"
+  ],
+  "comparacion": "La microsegmentación aplica políticas por carga, más fina que por subred.",
+  "usar": "Para separar usuarios, aplicaciones, datos y administración.",
+  "evitar": "Crear zonas sin filtrar el tráfico entre ellas.",
+  "ejemploSimple": "Salas con puertas distintas.",
+  "ejemploProfesional": "Zonas pública, de aplicación y de datos; solo la aplicación llega al puerto de la base.",
+  "pregunta": "¿Qué flujos permitiría hacia la zona de datos?",
+  "refs": [
+   "nist-zt",
+   "linux"
+  ]
+ },
+ {
+  "id": "raid",
+  "area": "A06",
+  "es": "Arreglo redundante de discos",
+  "en": "Redundant Array of Independent Disks",
+  "sigla": "RAID",
+  "simple": "Varios discos que trabajan juntos para rendir o tolerar fallas.",
+  "formal": "Combinación de discos mediante reflejo, distribución o paridad. Siglas: RAID: Redundant Array of Independent Disks.",
+  "proposito": "Continuar operando si falla un disco.",
+  "funcionamiento": "RAID 1 refleja; RAID 5 tolera una falla con paridad; RAID 6 dos; RAID 10 combina reflejo y distribución.",
+  "componentes": [
+   "Discos",
+   "Paridad o espejo",
+   "Controlador",
+   "Disco de reserva"
+  ],
+  "ventajas": [
+   "Tolerancia a fallas",
+   "Mejor lectura"
+  ],
+  "limitaciones": [
+   "Reconstrucción lenta",
+   "No protege ante borrado o desastre"
+  ],
+  "comparacion": "No es respaldo: replica al instante cualquier corrupción.",
+  "usar": "En servidores con almacenamiento local.",
+  "evitar": "Como sustituto de copias de seguridad.",
+  "ejemploSimple": "Dos cuadernos con los mismos apuntes.",
+  "ejemploProfesional": "RAID 10 para una base con muchas escrituras y RAID 6 para archivos de gran capacidad.",
+  "pregunta": "¿Por qué RAID no reemplaza el respaldo?",
+  "refs": [
+   "linux"
+  ]
+ },
+ {
+  "id": "almacenamiento-bloque-objeto",
+  "area": "A06",
+  "es": "Almacenamiento de bloques, archivos y objetos",
+  "en": "Block, file and object storage",
+  "sigla": "",
+  "simple": "Tres formas de guardar: disco, carpeta compartida o depósito con claves.",
+  "formal": "Bloques entrega volúmenes crudos; archivos, jerarquía compartida por protocolo como NFS; objetos, datos y metadatos vía API. Siglas: NFS: Network File System; API: Application Programming Interface, interfaz de programación; HTTP: HyperText Transfer Protocol.",
+  "proposito": "Elegir según acceso, latencia y escala.",
+  "funcionamiento": "La base monta bloques; varios servidores comparten archivos; las aplicaciones suben objetos por HTTP.",
+  "componentes": [
+   "Volúmenes",
+   "Sistema de archivos",
+   "Depósitos",
+   "Metadatos"
+  ],
+  "ventajas": [
+   "Cada tipo optimiza un patrón",
+   "Objetos escalan bien"
+  ],
+  "limitaciones": [
+   "Objetos no permiten edición parcial eficiente",
+   "Archivos compartidos sufren bloqueos"
+  ],
+  "comparacion": "Bloques para bases, archivos para compartir y objetos para volúmenes masivos.",
+  "usar": "Al dimensionar una solución.",
+  "evitar": "Poner una base transaccional sobre almacenamiento de objetos sin soporte.",
+  "ejemploSimple": "Disco, carpeta de oficina y bodega con casilleros.",
+  "ejemploProfesional": "Base en volumen de bloques e imágenes de cuestionarios como objetos con versionado.",
+  "pregunta": "¿Qué tipo usaría para documentos escaneados y por qué?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "dimensionamiento-almacenamiento",
+  "area": "A06",
+  "es": "Dimensionamiento de almacenamiento",
+  "en": "Storage sizing",
+  "sigla": "",
+  "simple": "Calcular cuánto disco se necesitará.",
+  "formal": "Estimación de capacidad a partir del volumen diario, retención, copias, sobrecarga, compresión y margen. Siglas: IOPS: operaciones de entrada y salida por segundo; GB: gigabyte; KB: kilobyte; TB: terabyte.",
+  "proposito": "Comprar o reservar sin quedarse corto ni exceder.",
+  "funcionamiento": "Se calcula el dato neto del periodo, se ajusta por índices, compresión y copias y se divide por la ocupación máxima.",
+  "componentes": [
+   "Volumen diario",
+   "Retención",
+   "Factor de réplica",
+   "Sobrecarga",
+   "Ocupación objetivo"
+  ],
+  "ventajas": [
+   "Presupuesto fundado",
+   "Alertas anticipadas"
+  ],
+  "limitaciones": [
+   "Depende de supuestos de crecimiento",
+   "No incluye IOPS"
+  ],
+  "comparacion": "Capacidad en bytes no garantiza rendimiento; también se dimensiona IOPS y ancho de banda.",
+  "usar": "En proyectos nuevos y revisiones de capacidad.",
+  "evitar": "Proyectar sin medir tamaños reales.",
+  "ejemploSimple": "Fotos por día por tamaño por días guardados.",
+  "ejemploProfesional": "Repositorio de cuestionarios digitalizados con réplica y 70 % de ocupación máxima.",
+  "pregunta": "¿Qué factores multiplican el dato neto?",
+  "refs": [
+   "mslearn"
+  ],
+  "formula": {
+   "expresion": "C = (N x S x D x (1 + o) x R / k) / u",
+   "variables": "C: capacidad a aprovisionar; N: registros por día; S: tamaño medio; D: días de retención; o: sobrecarga de índices y metadatos; R: número de copias; k: razón de compresión; u: ocupación máxima",
+   "unidades": "C en bytes (1 GB = 10^9 bytes); N en registros/día; S en bytes; D en días; o, u en fracción; R, k adimensionales",
+   "ejemplo": "N=20.000, S=500 KB, D=365, o=0,2, R=2, k=1, u=0,7: neto = 3,65 TB; con sobrecarga y copias 8,76 TB; C = 8,76 / 0,7 = 12,51 TB"
+  }
+ },
+ {
+  "id": "concurrencia-little",
+  "area": "A06",
+  "es": "Dimensionamiento de concurrencia",
+  "en": "Concurrency sizing (Little's Law)",
+  "sigla": "",
+  "simple": "Calcular cuántas solicitudes hay al mismo tiempo.",
+  "formal": "Ley de Little: en un sistema estable, el promedio de elementos en curso es la tasa de llegada por el tiempo de permanencia.",
+  "proposito": "Dimensionar hilos, conexiones e instancias.",
+  "funcionamiento": "Se mide la tasa en la hora punta y el tiempo de respuesta, se calcula concurrencia y se divide por la capacidad por instancia.",
+  "componentes": [
+   "Tasa de llegada",
+   "Tiempo de respuesta",
+   "Capacidad por instancia",
+   "Margen"
+  ],
+  "ventajas": [
+   "Cálculo simple y general",
+   "Detecta límites de conexiones"
+  ],
+  "limitaciones": [
+   "Usa promedios",
+   "No predice colas cerca de saturación"
+  ],
+  "comparacion": "Usuarios registrados no son usuarios concurrentes.",
+  "usar": "Antes de pruebas de carga y al fijar réplicas.",
+  "evitar": "Como sustituto de una prueba de carga.",
+  "ejemploSimple": "Si entran 2 personas por minuto y cada una está 10 minutos, hay 20 dentro.",
+  "ejemploProfesional": "Portal de declaración con punta de fin de plazo dimensionado con instancias N+1.",
+  "pregunta": "¿Qué ocurre con la concurrencia si la latencia se duplica?",
+  "refs": [
+   "sre",
+   "mslearn"
+  ],
+  "formula": {
+   "expresion": "L = λ x W ; n = techo(L / (c x u)) + 1",
+   "variables": "L: solicitudes concurrentes; λ: tasa de llegada; W: tiempo medio en el sistema; n: instancias con una de reserva; c: concurrencia máxima por instancia; u: utilización objetivo",
+   "unidades": "L y c en solicitudes; λ en solicitudes/segundo; W en segundos; u en fracción",
+   "ejemplo": "λ=200 sol/s y W=0,4 s: L=80; con c=50 y u=0,6: n = techo(80/30) + 1 = 3 + 1 = 4 instancias"
+  }
+ },
+ {
+  "id": "planificacion-capacidad",
+  "area": "A06",
+  "es": "Planificación de capacidad",
+  "en": "Capacity planning",
+  "sigla": "",
+  "simple": "Prever recursos antes de que falten.",
+  "formal": "Proceso de estimar demanda futura y asegurar recursos que cumplan objetivos de servicio con margen.",
+  "proposito": "Evitar saturación y gasto innecesario.",
+  "funcionamiento": "Se mide la línea base, se proyecta demanda, se prueba el límite y se calcula la fecha de agotamiento.",
+  "componentes": [
+   "Línea base",
+   "Proyección",
+   "Pruebas de carga",
+   "Umbrales"
+  ],
+  "ventajas": [
+   "Compras oportunas",
+   "Menos incidentes"
+  ],
+  "limitaciones": [
+   "Proyecciones inciertas",
+   "Requiere datos históricos"
+  ],
+  "comparacion": "El autoescalado reacciona; la planificación asegura límites, cuotas y presupuesto.",
+  "usar": "En sistemas críticos y con estacionalidad.",
+  "evitar": "Planificar solo con promedios anuales.",
+  "ejemploSimple": "Calcular cuándo se llenará el disco.",
+  "ejemploProfesional": "Preparar un operativo censal con pruebas al doble de la punta esperada.",
+  "pregunta": "¿Cuánto margen dejaría y por qué?",
+  "refs": [
+   "sre"
+  ],
+  "formula": {
+   "expresion": "U = D / C ; t = ln(Cmax / D0) / ln(1 + g)",
+   "variables": "U: utilización; D: demanda; C: capacidad; t: meses hasta alcanzar el umbral; Cmax: demanda máxima admisible; D0: demanda actual; g: crecimiento mensual",
+   "unidades": "D, C, D0, Cmax en la misma unidad (por ejemplo solicitudes/segundo); g fracción por mes; t en meses",
+   "ejemplo": "D0=300 sol/s, capacidad 800 y umbral 70 % (Cmax=560), g=0,05: t = ln(1,867)/ln(1,05) = 12,8 meses"
+  }
+ },
+ {
+  "id": "infraestructura-codigo",
+  "area": "A06",
+  "es": "Infraestructura como código",
+  "en": "Infrastructure as Code",
+  "sigla": "IaC",
+  "simple": "Definir servidores y redes en archivos versionados.",
+  "formal": "Gestión de infraestructura mediante definiciones declarativas o scripts reproducibles. Siglas: IaC: Infrastructure as Code, infraestructura como código.",
+  "proposito": "Crear entornos repetibles y auditables.",
+  "funcionamiento": "La herramienta compara estado deseado con el real, muestra un plan y lo aplica.",
+  "componentes": [
+   "Código",
+   "Estado",
+   "Plan",
+   "Módulos"
+  ],
+  "ventajas": [
+   "Reproducibilidad",
+   "Revisión por pares"
+  ],
+  "limitaciones": [
+   "El estado puede contener secretos",
+   "Cambios manuales causan deriva"
+  ],
+  "comparacion": "Terraform aprovisiona recursos; Ansible suele configurar sistemas.",
+  "usar": "En entornos que se recrean o auditan.",
+  "evitar": "Modificar a mano lo administrado por código.",
+  "ejemploSimple": "Una receta que produce siempre la misma cocina.",
+  "ejemploProfesional": "Módulos para pruebas y producción con estado remoto cifrado y bloqueo.",
+  "pregunta": "¿Cómo detecta y corrige la deriva?",
+  "refs": [
+   "terraform"
+  ]
+ }
+]

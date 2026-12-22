@@ -5,6 +5,7 @@ on:
     branches: [ main ]
     paths:
       - 'landing/**'
+      - 'apps/SolutionArchitectTrainer/**'
       - 'docs/LANDING_PAGE.md'
       - 'README.md'
       - '.github/workflows/pages.yml'
@@ -33,10 +34,19 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
-      - name: Upload landing artifact
+      - name: Ensamblar sitio (landing + Solution Architect Trainer)
+        run: |
+          mkdir -p _site/trainer
+          cp -r landing/. _site/
+          cp -r apps/SolutionArchitectTrainer/. _site/trainer/
+          # El sitio publicado es solo estatico: se omiten pruebas y herramientas de mantenimiento.
+          rm -rf _site/trainer/tests _site/trainer/tools _site/trainer/health _site/trainer/ready
+          touch _site/.nojekyll
+
+      - name: Upload site artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: ./landing
+          path: ./_site
 
       - name: Deploy to GitHub Pages
         id: deployment

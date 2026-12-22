@@ -52,6 +52,40 @@ Todos los cambios notables en este proyecto seran documentados en este archivo. 
 - `AwsGenerator` y `CicdLibrary` no tienen `app.manifest.yml`: el Hub y el generador
   de catalogo no las detectan. Registrado en `ROADMAP.md`.
 
+## [4.1.0] - 2026-12-21
+
+### Agregado
+
+- Microapp `SolutionArchitectTrainer` 0.2.0 (categoria Evaluaciones): perfil
+  `CL-INE-SOLUTION-ARCHITECT-2026`, 750 preguntas, 15 simulacros de 120 minutos,
+  30 casos, 24 laboratorios, 310 terminos de glosario, 100 preguntas de entrevista,
+  planificador y 11 PDF.
+- 39 lecciones de estudio (12 areas y 3 de metodo para rendir la prueba) con
+  tablas, diagramas, ideas clave, trampas y autoevaluacion; practica por tema.
+- Tarjetas de repaso espaciado (cajas Leitner) sobre glosario y lecciones.
+- Uso desde el celular: app instalable (PWA), menu compacto, barra inferior,
+  objetivos tactiles de 44 px y modo sin conexion. Publicada en GitHub Pages
+  bajo `/trainer/`; ver `apps/SolutionArchitectTrainer/docs/MOVIL.md`.
+- Instaladores en la release: APK de Android y paquetes de Windows, macOS y Linux,
+  compilados por `.github/workflows/release-apps.yml` (el APK se prueba en un emulador).
+- Herramientas MCP de solo lectura `sat_*`, que no entregan respuestas.
+- Job de CI `test-solution-architect` y playbook `skills/solution-architect-tutor`.
+
+### Cambiado
+
+- El workflow de Pages ensambla la landing y el entrenador (`_site/trainer`).
+- Las 100 rubricas de entrevista ahora son especificas de cada pregunta.
+- Las alternativas del banco se barajaron para que la posicion de la correcta
+  no siga un patron; revision independiente de claves y explicaciones.
+
+### Corregido
+
+- La biblioteca documental mostraba `[object Object]` en normativa e IPNOS.
+- Filtros de laboratorios solapados o incompletos: ahora cada laboratorio
+  pertenece a un grupo.
+- La cache HTTP podia mezclar versiones tras una actualizacion: los contenidos y
+  el service worker revalidan con el servidor.
+
 ## [4.0.0] - 2026-12-01
 
 ### 🚨 BREAKING CHANGES

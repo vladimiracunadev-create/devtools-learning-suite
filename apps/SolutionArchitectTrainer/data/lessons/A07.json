@@ -1,0 +1,594 @@
+[
+ {
+  "id": "LEC-A07-1",
+  "area": "A07",
+  "titulo": "Docker: imágenes, capas, Dockerfile, Compose, volúmenes y redes",
+  "minutos": 25,
+  "competencia": "C06",
+  "objetivo": "Explicar cómo se construye y ejecuta un contenedor, escribir un Dockerfile razonable y decidir cuándo usar volúmenes, redes y Compose.",
+  "prerrequisitos": [
+   "Nociones de procesos y sistema de archivos en Linux",
+   "Línea de comandos básica"
+  ],
+  "secciones": [
+   {
+    "titulo": "Imagen, contenedor y capas",
+    "parrafos": [
+     "Una imagen es una plantilla de solo lectura que contiene el sistema de archivos de una aplicación y sus dependencias, más metadatos como el comando de arranque. Un contenedor es un proceso (o grupo de procesos) de Linux aislado mediante namespaces y limitado mediante cgroups, que arranca a partir de una imagen y añade una capa fina de escritura. No es una máquina virtual: comparte el kernel del anfitrión, por eso arranca en segundos y pesa megabytes en lugar de gigabytes.",
+     "Cada instrucción que modifica el sistema de archivos crea una capa inmutable identificada por un hash. Las capas se comparten entre imágenes: si diez servicios parten de la misma base, esa base se almacena y descarga una sola vez. Cuando una capa cambia, se invalida la caché de todas las capas posteriores, de modo que el orden de las instrucciones determina la velocidad de construcción."
+    ],
+    "puntos": [
+     "Imagen: inmutable, versionada por etiqueta y por digest (sha256).",
+     "Contenedor: instancia efímera; lo que escribe en su capa superior se pierde al eliminarlo.",
+     "Registro (registry): repositorio que almacena imágenes, por ejemplo uno privado institucional."
+    ]
+   },
+   {
+    "titulo": "Dockerfile: construir bien",
+    "parrafos": [
+     "El Dockerfile describe la construcción paso a paso. Las buenas prácticas apuntan a imágenes pequeñas, reproducibles y con poca superficie de ataque: base mínima, multi-stage build para dejar fuera compiladores y herramientas, usuario sin privilegios, y dependencias antes del código para aprovechar la caché."
+    ],
+    "codigo": "# Etapa 1: compilar (se descarta al final)\nFROM golang:1.22 AS build\nWORKDIR /src\nCOPY go.mod go.sum ./\nRUN go mod download            # capa cacheada mientras no cambien las dependencias\nCOPY . .\nRUN CGO_ENABLED=0 go build -o /app ./cmd/api\n\n# Etapa 2: imagen final mínima\nFROM gcr.io/distroless/static:nonroot\nCOPY --from=build /app /app\nUSER nonroot                   # nunca ejecutar como root\nEXPOSE 8080                    # documenta el puerto; no lo publica\nENTRYPOINT [\"/app\"]",
+    "puntos": [
+     "CMD define argumentos por defecto; ENTRYPOINT define el ejecutable.",
+     "COPY es preferible a ADD salvo que se necesite descomprimir o descargar.",
+     "Fijar versiones de la base (mejor por digest) evita sorpresas con la etiqueta latest."
+    ]
+   },
+   {
+    "titulo": "Volúmenes y redes",
+    "parrafos": [
+     "Como la capa del contenedor es efímera, los datos que deben sobrevivir (una base de datos, archivos subidos) se guardan en volúmenes administrados por Docker o en bind mounts a una ruta del anfitrión. Los volúmenes son la opción recomendada en producción porque Docker gestiona su ciclo de vida y no dependen de la estructura de directorios del host; los bind mounts se usan en desarrollo para ver cambios del código al instante.",
+     "En redes, el modo bridge por defecto aísla los contenedores del exterior: solo los puertos publicados con -p 8080:8080 son accesibles. En una red bridge definida por el usuario, los contenedores se resuelven por nombre de servicio mediante el DNS interno. El modo host elimina el aislamiento de red y el modo none deja al contenedor sin red."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Mecanismo",
+      "Persistencia",
+      "Uso típico"
+     ],
+     "filas": [
+      [
+       "Capa del contenedor",
+       "Se pierde al eliminarlo",
+       "Archivos temporales"
+      ],
+      [
+       "Volumen",
+       "Sobrevive al contenedor",
+       "Datos de una base de datos"
+      ],
+      [
+       "Bind mount",
+       "Ruta del anfitrión",
+       "Desarrollo local"
+      ],
+      [
+       "tmpfs",
+       "Solo en memoria",
+       "Datos sensibles transitorios"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Docker Compose",
+    "parrafos": [
+     "Compose describe en un archivo YAML una aplicación de varios contenedores: servicios, redes y volúmenes. Con docker compose up se levanta todo el conjunto, lo que lo hace ideal para desarrollo, pruebas de integración y demostraciones. No reemplaza a un orquestador: no reprograma contenedores caídos entre nodos ni escala de forma automática."
+    ],
+    "codigo": "services:\n  api:\n    build: .\n    ports: [\"8080:8080\"]\n    environment:\n      DB_HOST: db            # el nombre del servicio funciona como nombre DNS\n    depends_on:\n      db: {condition: service_healthy}\n  db:\n    image: postgres:16\n    volumes: [\"datos:/var/lib/postgresql/data\"]   # persiste entre reinicios\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\nvolumes:\n  datos: {}",
+    "diagrama": {
+     "titulo": "Compose: api, base de datos y volumen",
+     "nodos": [
+      {
+       "id": "usr",
+       "label": "Navegador",
+       "tipo": "cliente",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "api",
+       "label": "api (contenedor)",
+       "tipo": "servicio",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "db",
+       "label": "db PostgreSQL",
+       "tipo": "datos",
+       "col": 4,
+       "fila": 1
+      },
+      {
+       "id": "vol",
+       "label": "Volumen datos",
+       "tipo": "datos",
+       "col": 4,
+       "fila": 3
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "usr",
+       "a": "api",
+       "label": "puerto 8080"
+      },
+      {
+       "de": "api",
+       "a": "db",
+       "label": "red interna"
+      },
+      {
+       "de": "db",
+       "a": "vol",
+       "label": "datos persistentes"
+      }
+     ]
+    }
+   }
+  ],
+  "claves": [
+   "Un contenedor comparte el kernel del host; una VM trae su propio kernel.",
+   "Las imágenes son inmutables y se componen de capas compartidas y cacheables.",
+   "Ordenar el Dockerfile de lo que menos cambia a lo que más cambia acelera la construcción.",
+   "Multi-stage y usuario no root reducen tamaño y superficie de ataque.",
+   "El almacenamiento del contenedor es efímero: los datos persistentes van en volúmenes.",
+   "En una red definida por el usuario los servicios se encuentran por nombre.",
+   "Compose sirve para un host; la orquestación entre nodos requiere Kubernetes u otro orquestador."
+  ],
+  "trampas": [
+   "Creer que EXPOSE publica el puerto: solo lo documenta; se publica con -p o ports.",
+   "Guardar secretos en variables ENV del Dockerfile: quedan en las capas y en el historial de la imagen.",
+   "Usar la etiqueta latest en producción: el contenido cambia sin aviso y se pierde reproducibilidad.",
+   "Confundir imagen (plantilla) con contenedor (instancia en ejecución).",
+   "Ejecutar el proceso como root dentro del contenedor porque 'está aislado'."
+  ],
+  "enExamen": [
+   "Se presenta un Dockerfile y se pide por qué la construcción es lenta: busque COPY . . antes de instalar dependencias.",
+   "Preguntas de comparación contenedor frente a máquina virtual: responda con kernel compartido, arranque y aislamiento.",
+   "Si un contenedor pierde datos al reiniciar, la respuesta suele ser un volumen no montado."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué recurso del kernel limita CPU y memoria de un contenedor?",
+    "r": "Los cgroups; los namespaces aportan el aislamiento de procesos, red y sistema de archivos."
+   },
+   {
+    "p": "¿Por qué importa el orden de las instrucciones del Dockerfile?",
+    "r": "Un cambio invalida la caché de las capas siguientes; lo estable (dependencias) va antes de lo cambiante (código)."
+   },
+   {
+    "p": "¿Qué aporta un multi-stage build?",
+    "r": "Una imagen final sin compiladores ni herramientas de construcción: más pequeña y con menos superficie de ataque."
+   },
+   {
+    "p": "¿Cómo se comunican dos servicios de Compose?",
+    "r": "Por el nombre del servicio, resuelto por el DNS interno de la red del proyecto."
+   },
+   {
+    "p": "¿Volumen o bind mount para una base de datos en producción?",
+    "r": "Volumen, porque Docker gestiona su ciclo de vida y no depende de rutas del host."
+   }
+  ],
+  "etiquetas": [
+   "docker",
+   "contenedores",
+   "dockerfile",
+   "compose",
+   "volumenes"
+  ],
+  "fuentes": [
+   "docker",
+   "linux",
+   "12factor"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A07-2",
+  "area": "A07",
+  "titulo": "Arquitectura de Kubernetes y sus objetos principales",
+  "minutos": 28,
+  "competencia": "C06",
+  "objetivo": "Describir los componentes del control plane y de los nodos, y elegir el objeto correcto (Pod, Deployment, StatefulSet, Service, Ingress, ConfigMap, Secret, PV/PVC) para cada necesidad.",
+  "prerrequisitos": [
+   "LEC-A07-1: contenedores e imágenes",
+   "Conceptos de balanceo de carga y DNS"
+  ],
+  "secciones": [
+   {
+    "titulo": "Control plane y nodos",
+    "parrafos": [
+     "Kubernetes es un orquestador declarativo: usted describe el estado deseado (por ejemplo, tres réplicas de la API) y el sistema trabaja continuamente para que el estado real coincida. El control plane toma las decisiones y los nodos ejecutan la carga.",
+     "Componentes del control plane: kube-apiserver, la puerta única de entrada para toda operación; etcd, la base clave-valor consistente donde se guarda el estado del clúster; kube-scheduler, que asigna cada Pod nuevo a un nodo con recursos suficientes; y kube-controller-manager, que agrupa los controladores que reconcilian el estado. En cada nodo trabajan el kubelet, que arranca los contenedores mediante el runtime y reporta su salud, y kube-proxy, que implementa el enrutamiento de los Services."
+    ],
+    "diagrama": {
+     "titulo": "Arquitectura de un clúster",
+     "nodos": [
+      {
+       "id": "cli",
+       "label": "kubectl / CI",
+       "tipo": "cliente",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "api",
+       "label": "kube-apiserver",
+       "tipo": "servicio",
+       "col": 1,
+       "fila": 1
+      },
+      {
+       "id": "etcd",
+       "label": "etcd",
+       "tipo": "datos",
+       "col": 1,
+       "fila": 3
+      },
+      {
+       "id": "sch",
+       "label": "scheduler, controllers",
+       "tipo": "proceso",
+       "col": 2,
+       "fila": 0
+      },
+      {
+       "id": "n1",
+       "label": "Nodo 1: kubelet",
+       "tipo": "servicio",
+       "col": 3,
+       "fila": 1
+      },
+      {
+       "id": "n2",
+       "label": "Nodo 2: kubelet",
+       "tipo": "servicio",
+       "col": 3,
+       "fila": 3
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "cli",
+       "a": "api",
+       "label": "HTTPS"
+      },
+      {
+       "de": "api",
+       "a": "etcd",
+       "label": "estado"
+      },
+      {
+       "de": "sch",
+       "a": "api",
+       "label": "observa"
+      },
+      {
+       "de": "api",
+       "a": "n1",
+       "label": "órdenes"
+      },
+      {
+       "de": "api",
+       "a": "n2",
+       "label": "órdenes"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Pod, Deployment y StatefulSet",
+    "parrafos": [
+     "El Pod es la unidad mínima de despliegue: uno o más contenedores que comparten red (una IP) y volúmenes. Rara vez se crea a mano porque es efímero: si el nodo falla, nadie lo reemplaza. Por eso se administra mediante controladores.",
+     "Un Deployment gestiona réplicas intercambiables de una aplicación sin estado (apoyándose en un ReplicaSet) y permite actualizaciones graduales y retroceso. Un StatefulSet es para cargas con estado: cada réplica tiene identidad estable (db-0, db-1), nombre DNS persistente y su propio volumen, y se crea y elimina en orden. Úselo para bases de datos o clústeres tipo Kafka, siempre que la plataforma lo justifique; muchas instituciones prefieren una base de datos administrada fuera del clúster."
+    ],
+    "codigo": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: api\nspec:\n  replicas: 3                  # estado deseado: tres Pods\n  selector:\n    matchLabels: {app: api}    # el Deployment gestiona los Pods con esta etiqueta\n  template:                    # plantilla del Pod\n    metadata:\n      labels: {app: api}\n    spec:\n      containers:\n      - name: api\n        image: registro.ejemplo.cl/api:1.4.2   # versión fija, no latest\n        ports: [{containerPort: 8080}]\n        envFrom:\n        - configMapRef: {name: api-config}     # configuración no sensible\n        - secretRef: {name: api-secreto}       # credenciales"
+   },
+   {
+    "titulo": "Service, Ingress, ConfigMap y Secret",
+    "parrafos": [
+     "Los Pods nacen y mueren con IP cambiante, así que se exponen mediante un Service: una IP virtual estable y un nombre DNS que reparte tráfico entre los Pods seleccionados por etiquetas. ClusterIP es solo interno; NodePort abre un puerto en cada nodo; LoadBalancer pide un balanceador al proveedor. Un Ingress agrega enrutamiento HTTP/HTTPS por host y ruta (api.ejemplo.cl/v1) y terminación TLS, pero requiere un controlador de Ingress instalado.",
+     "ConfigMap guarda configuración no sensible y Secret guarda datos sensibles. Atención: un Secret está codificado en base64, no cifrado; hay que habilitar el cifrado en reposo de etcd, restringir el acceso con RBAC o usar un gestor externo de secretos."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Necesidad",
+      "Objeto",
+      "Nota"
+     ],
+     "filas": [
+      [
+       "Réplicas sin estado",
+       "Deployment",
+       "Actualización gradual y rollback"
+      ],
+      [
+       "Identidad y disco por réplica",
+       "StatefulSet",
+       "Orden y nombres estables"
+      ],
+      [
+       "Acceso estable interno",
+       "Service ClusterIP",
+       "Balanceo por etiquetas"
+      ],
+      [
+       "Rutas HTTP y TLS",
+       "Ingress",
+       "Necesita controlador"
+      ],
+      [
+       "Configuración",
+       "ConfigMap",
+       "No usar para claves"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Almacenamiento persistente: PV y PVC",
+    "parrafos": [
+     "Un PersistentVolume (PV) es un recurso de almacenamiento del clúster; un PersistentVolumeClaim (PVC) es la solicitud que hace una aplicación (por ejemplo, 20 Gi de lectura y escritura). Con una StorageClass el aprovisionamiento es dinámico: al crear el PVC se crea el disco. Así la aplicación no conoce el proveedor concreto del almacenamiento."
+    ],
+    "codigo": "apiVersion: v1\nkind: PersistentVolumeClaim\nmetadata: {name: datos-db}\nspec:\n  accessModes: [ReadWriteOnce]   # un solo nodo escribe a la vez\n  storageClassName: estandar     # clase que aprovisiona el disco\n  resources:\n    requests: {storage: 20Gi}"
+   }
+  ],
+  "claves": [
+   "Kubernetes reconcilia continuamente el estado real con el deseado.",
+   "Todo pasa por el kube-apiserver; etcd guarda el estado y su respaldo es crítico.",
+   "El scheduler elige nodo; el kubelet ejecuta; kube-proxy enruta Services.",
+   "El Pod es efímero: se gestiona con Deployment (sin estado) o StatefulSet (con estado).",
+   "Service da una identidad estable; Ingress agrega enrutamiento HTTP y TLS.",
+   "Secret no es cifrado por defecto, solo codificado en base64.",
+   "PVC solicita almacenamiento y la StorageClass lo aprovisiona."
+  ],
+  "trampas": [
+   "Pensar que un Secret protege por sí mismo: sin cifrado en etcd y RBAC es casi texto plano.",
+   "Crear Pods sueltos en producción: no se recrean ante fallos.",
+   "Usar StatefulSet solo por tener persistencia: un Deployment con PVC no da identidad por réplica.",
+   "Confundir Service (tráfico interno estable) con Ingress (entrada HTTP externa).",
+   "Olvidar que el Ingress no hace nada sin un controlador."
+  ],
+  "enExamen": [
+   "Se muestra un YAML y se pregunta qué ocurre si se elimina un Pod: el Deployment lo recrea hasta alcanzar replicas.",
+   "Identificar qué componente falla cuando un Pod queda en Pending sin nodo asignado: scheduler o falta de recursos.",
+   "Elegir objeto para una base de datos con réplicas: StatefulSet con PVC, justificando identidad estable."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué almacena etcd?",
+    "r": "El estado completo del clúster; su pérdida sin respaldo implica perder la configuración."
+   },
+   {
+    "p": "¿Qué diferencia hay entre Deployment y StatefulSet?",
+    "r": "El Deployment maneja réplicas intercambiables; el StatefulSet da identidad, DNS y volumen propios a cada réplica."
+   },
+   {
+    "p": "¿Para qué sirve un Service?",
+    "r": "Para dar IP y nombre DNS estables y balancear entre los Pods elegidos por etiquetas."
+   },
+   {
+    "p": "¿Un Secret está cifrado?",
+    "r": "No por defecto: está en base64; se requiere cifrado en reposo y control de acceso."
+   },
+   {
+    "p": "¿Qué relación hay entre PVC, PV y StorageClass?",
+    "r": "El PVC solicita; la StorageClass aprovisiona dinámicamente el PV que satisface la solicitud."
+   }
+  ],
+  "etiquetas": [
+   "kubernetes",
+   "control-plane",
+   "deployment",
+   "statefulset",
+   "service",
+   "ingress",
+   "pvc"
+  ],
+  "fuentes": [
+   "kubernetes",
+   "docker",
+   "cncf"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A07-3",
+  "area": "A07",
+  "titulo": "Operar Kubernetes: probes, recursos, escalado, seguridad y diagnóstico",
+  "minutos": 28,
+  "competencia": "C06",
+  "objetivo": "Configurar una carga para operar de forma estable, diagnosticar fallos comunes con kubectl y juzgar cuándo Kubernetes no es la solución adecuada.",
+  "prerrequisitos": [
+   "LEC-A07-2: objetos básicos de Kubernetes"
+  ],
+  "secciones": [
+   {
+    "titulo": "Probes y recursos",
+    "parrafos": [
+     "Las probes informan al kubelet sobre la salud de la aplicación. La liveness probe reinicia el contenedor si está bloqueado; la readiness probe lo retira de los Service mientras no pueda atender tráfico; la startup probe da más tiempo a aplicaciones de arranque lento. Confundirlas es un clásico: una liveness probe que depende de la base de datos puede provocar reinicios en cascada cuando esta falla.",
+     "Requests es lo que el scheduler reserva para ubicar el Pod; limits es el máximo permitido. Superar el límite de memoria termina el contenedor con OOMKilled; superar el de CPU solo lo ralentiza (throttling). Sin requests el scheduler decide a ciegas."
+    ],
+    "codigo": "containers:\n- name: api\n  image: registro.ejemplo.cl/api:1.4.2\n  resources:\n    requests: {cpu: 250m, memory: 256Mi}   # reserva para planificar\n    limits:   {cpu: \"1\",  memory: 512Mi}   # tope: más memoria => OOMKilled\n  readinessProbe:                          # ¿puede recibir tráfico?\n    httpGet: {path: /ready, port: 8080}\n    periodSeconds: 5\n  livenessProbe:                           # ¿sigue vivo? (no consultar dependencias)\n    httpGet: {path: /health, port: 8080}\n    initialDelaySeconds: 20\n    failureThreshold: 3"
+   },
+   {
+    "titulo": "Escalado y actualizaciones",
+    "parrafos": [
+     "El HorizontalPodAutoscaler (HPA) ajusta el número de réplicas según métricas, típicamente el uso de CPU respecto del request. Con un objetivo de 70 % y Pods que piden 250m, el HPA agrega réplicas cuando el promedio supera 175m. Requiere requests definidos y un servidor de métricas.",
+     "La estrategia RollingUpdate por defecto reemplaza Pods gradualmente: maxSurge permite crear Pods adicionales y maxUnavailable limita cuántos pueden faltar. Con readiness probes correctas, el tráfico no llega a un Pod nuevo hasta que está listo. Recreate detiene todo y luego arranca la versión nueva: simple, pero con indisponibilidad. kubectl rollout undo vuelve a la revisión anterior."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Estrategia",
+      "Efecto",
+      "Cuándo"
+     ],
+     "filas": [
+      [
+       "RollingUpdate",
+       "Sin corte si hay readiness",
+       "Por defecto en APIs"
+      ],
+      [
+       "Recreate",
+       "Corte breve",
+       "Versiones incompatibles entre sí"
+      ],
+      [
+       "Blue-green / canary",
+       "Requiere herramientas extra",
+       "Riesgo alto de cambio"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Seguridad: NetworkPolicy y RBAC",
+    "parrafos": [
+     "Por defecto todos los Pods pueden hablar con todos. Una NetworkPolicy restringe el tráfico por etiquetas, puertos y espacios de nombres; exige un plugin de red que la implemente. El patrón recomendado es denegar todo y luego permitir lo estrictamente necesario.",
+     "RBAC define quién puede hacer qué: un Role (en un namespace) o ClusterRole lista verbos sobre recursos, y un RoleBinding lo asigna a un usuario, grupo o ServiceAccount. Se aplica mínimo privilegio: una cuenta de CI que despliega no necesita leer Secrets de otros equipos."
+    ],
+    "codigo": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata: {name: db-solo-api}\nspec:\n  podSelector: {matchLabels: {app: db}}   # protege los Pods de la base\n  policyTypes: [Ingress]\n  ingress:\n  - from:\n    - podSelector: {matchLabels: {app: api}}   # solo la API puede entrar\n    ports: [{port: 5432}]",
+    "diagrama": {
+     "titulo": "Tráfico permitido por NetworkPolicy",
+     "nodos": [
+      {
+       "id": "ing",
+       "label": "Ingress",
+       "tipo": "cliente",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "api",
+       "label": "Pods api",
+       "tipo": "servicio",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "db",
+       "label": "Pods db",
+       "tipo": "datos",
+       "col": 4,
+       "fila": 1
+      },
+      {
+       "id": "otro",
+       "label": "Otro Pod",
+       "tipo": "externo",
+       "col": 2,
+       "fila": 3
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "ing",
+       "a": "api",
+       "label": "permitido"
+      },
+      {
+       "de": "api",
+       "a": "db",
+       "label": "permitido 5432"
+      },
+      {
+       "de": "otro",
+       "a": "db",
+       "label": "bloqueado"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Diagnóstico con kubectl",
+    "parrafos": [
+     "Un orden de trabajo eficaz parte de lo general a lo particular. Primero kubectl get pods para ver el estado; luego kubectl describe pod, cuyos eventos explican la mayoría de los fallos; después kubectl logs (con --previous si el contenedor ya se reinició); y por último kubectl exec para inspeccionar desde dentro."
+    ],
+    "puntos": [
+     "Pending: sin nodo; revisar requests excesivos, taints o PVC sin enlazar.",
+     "ImagePullBackOff: imagen o credenciales del registro incorrectas.",
+     "CrashLoopBackOff: el proceso termina al arrancar; revisar logs y configuración.",
+     "OOMKilled: memoria superior al límite; ajustar limits o corregir fuga.",
+     "Service sin tráfico: comparar el selector con las etiquetas con kubectl get endpoints."
+    ]
+   },
+   {
+    "titulo": "Cuándo NO usar Kubernetes",
+    "parrafos": [
+     "Kubernetes tiene costo operativo: actualizar el clúster, seguridad, redes, almacenamiento y personal capacitado. No se justifica para una aplicación monolítica con carga estable y un equipo pequeño: una o dos máquinas virtuales con Compose, o un servicio administrado de contenedores, resultan más simples y baratas. Tampoco conviene si el equipo no domina contenedores, si se busca solo 'modernizar' sin necesidad de escalado o autorrecuperación, o si hay bases de datos críticas sin experiencia en operadores con estado.",
+     "Se justifica cuando hay muchos servicios con ciclos de despliegue independientes, necesidad de autoescalado, múltiples equipos que comparten plataforma y una capacidad de operación (propia o administrada) disponible."
+    ]
+   }
+  ],
+  "claves": [
+   "Readiness decide si recibe tráfico; liveness decide si se reinicia.",
+   "Requests planifican; limits acotan. Memoria excedida mata el contenedor; CPU excedida lo frena.",
+   "El HPA necesita requests y métricas, y no arregla cuellos de botella externos.",
+   "RollingUpdate con readiness evita cortes; kubectl rollout undo revierte.",
+   "NetworkPolicy: denegar por defecto y abrir lo necesario; requiere plugin compatible.",
+   "RBAC con mínimo privilegio para personas y ServiceAccounts.",
+   "Diagnosticar con get, describe, logs y exec en ese orden.",
+   "Kubernetes no es obligatorio: evaluar costo operativo frente a beneficio."
+  ],
+  "trampas": [
+   "Poner dependencias externas en la liveness probe y provocar reinicios en cascada.",
+   "Definir limits de CPU muy bajos y sufrir throttling sin saberlo.",
+   "Suponer que una NetworkPolicy funciona sin un plugin de red que la soporte.",
+   "Dar cluster-admin a la cuenta de CI por comodidad.",
+   "Adoptar Kubernetes para una sola aplicación pequeña."
+  ],
+  "enExamen": [
+   "Dado un estado de Pod (CrashLoopBackOff, Pending, OOMKilled), se pide la causa probable y el comando para confirmarla.",
+   "Preguntas de diseño: justifique si una institución con tres aplicaciones debería usar Kubernetes; valore costo, equipo y escalado.",
+   "Interpretar un YAML con requests, limits y probes e identificar el error de configuración."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué hace la readiness probe cuando falla?",
+    "r": "Retira el Pod de los endpoints del Service sin reiniciarlo."
+   },
+   {
+    "p": "¿Qué ocurre si un contenedor supera su límite de memoria?",
+    "r": "Es terminado por el kernel y aparece como OOMKilled."
+   },
+   {
+    "p": "¿Qué necesita el HPA para escalar por CPU?",
+    "r": "Requests de CPU definidos y un servidor de métricas disponible."
+   },
+   {
+    "p": "¿Cómo se restringe que solo la API hable con la base?",
+    "r": "Con una NetworkPolicy que permita ingreso a los Pods de base solo desde los Pods con etiqueta de la API."
+   },
+   {
+    "p": "Nombre dos señales de que Kubernetes no conviene.",
+    "r": "Una sola aplicación con carga estable y equipo pequeño; falta de capacidad para operar el clúster."
+   },
+   {
+    "p": "¿Qué comando muestra los eventos de un Pod?",
+    "r": "kubectl describe pod nombre."
+   }
+  ],
+  "etiquetas": [
+   "kubernetes",
+   "probes",
+   "hpa",
+   "networkpolicy",
+   "rbac",
+   "kubectl",
+   "diagnostico"
+  ],
+  "fuentes": [
+   "kubernetes",
+   "cncf",
+   "sre"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ }
+]

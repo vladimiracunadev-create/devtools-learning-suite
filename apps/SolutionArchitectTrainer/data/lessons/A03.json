@@ -1,0 +1,585 @@
+[
+ {
+  "id": "LEC-A03-1",
+  "area": "A03",
+  "titulo": "Modelo C4: niveles y cómo dibujarlos bien",
+  "minutos": 25,
+  "competencia": "C11",
+  "objetivo": "Dibujar y leer diagramas C4 de contexto, contenedores, componentes y código, evitando los errores más comunes.",
+  "prerrequisitos": [
+   "Noción de sistema, usuario y componente"
+  ],
+  "secciones": [
+   {
+    "titulo": "Por qué C4",
+    "parrafos": [
+     "C4 es una forma de describir arquitectura de software con diagramas jerárquicos, como un mapa que se puede ampliar. Su ventaja es la sencillez: pocos tipos de elementos (persona, sistema, contenedor, componente) y niveles claros que permiten hablar con audiencias distintas sin cambiar de notación. No es un estándar formal como UML: es un enfoque, y su valor depende de la disciplina con que se etiqueta cada elemento y cada relación.",
+     "Un diagrama sin leyenda, con cajas sin descripción y flechas sin verbo obliga al lector a adivinar. La regla básica es que cada caja diga qué es y qué tecnología usa, y cada flecha, qué se comunica y por qué medio."
+    ]
+   },
+   {
+    "titulo": "Los cuatro niveles",
+    "parrafos": [
+     "Nivel 1, contexto: el sistema como una sola caja, rodeado por sus usuarios y los sistemas con los que se relaciona. Responde 'qué hace y con quién interactúa' y lo puede entender una persona no técnica. Nivel 2, contenedores: muestra las unidades ejecutables o de almacenamiento que componen el sistema, como una aplicación web, una API, una base de datos o una cola. Aquí 'contenedor' no significa Docker, sino algo desplegable por separado. Nivel 3, componentes: abre un contenedor y muestra sus agrupaciones internas, como controladores, servicios de dominio y repositorios. Nivel 4, código: clases o tablas; casi siempre se genera desde el código o se omite.",
+     "Se dibuja hasta donde la conversación lo necesita. Para la mayoría de las decisiones, los niveles 1 y 2 bastan. El nivel 3 se reserva para contenedores complejos o críticos."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Nivel",
+      "Muestra",
+      "Audiencia",
+      "Ejemplo"
+     ],
+     "filas": [
+      [
+       "1 Contexto",
+       "Sistema, personas y sistemas externos",
+       "Todos",
+       "Portal de encuestas con encuestadores y registro civil"
+      ],
+      [
+       "2 Contenedores",
+       "Aplicaciones, APIs, bases de datos",
+       "Equipo técnico y arquitectos",
+       "SPA, API REST, base PostgreSQL, cola"
+      ],
+      [
+       "3 Componentes",
+       "Piezas dentro de un contenedor",
+       "Desarrolladores",
+       "Controlador, validador, repositorio"
+      ],
+      [
+       "4 Código",
+       "Clases y tablas",
+       "Desarrolladores",
+       "Diagrama de clases generado"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Ejemplo de nivel 2",
+    "parrafos": [
+     "Para un sistema de captura de encuestas: la persona encuestadora usa una aplicación móvil que envía datos por HTTPS a una API; la API valida y guarda en una base relacional y publica un mensaje en una cola; un proceso de consolidación lo consume y alimenta un repositorio analítico. Cada contenedor se rotula con su tecnología y cada flecha con el protocolo."
+    ],
+    "diagrama": {
+     "titulo": "Contenedores de captura",
+     "nodos": [
+      {
+       "id": "app",
+       "label": "App móvil",
+       "tipo": "cliente",
+       "col": 0,
+       "fila": 0
+      },
+      {
+       "id": "api",
+       "label": "API de captura",
+       "tipo": "servicio",
+       "col": 1,
+       "fila": 0
+      },
+      {
+       "id": "bd",
+       "label": "Base relacional",
+       "tipo": "datos",
+       "col": 2,
+       "fila": 0
+      },
+      {
+       "id": "cola",
+       "label": "Cola de mensajes",
+       "tipo": "mensajeria",
+       "col": 1,
+       "fila": 2
+      },
+      {
+       "id": "cons",
+       "label": "Consolidador",
+       "tipo": "servicio",
+       "col": 3,
+       "fila": 2
+      },
+      {
+       "id": "dwh",
+       "label": "Repositorio analítico",
+       "tipo": "datos",
+       "col": 4,
+       "fila": 2
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "app",
+       "a": "api",
+       "label": "HTTPS JSON"
+      },
+      {
+       "de": "api",
+       "a": "bd",
+       "label": "SQL"
+      },
+      {
+       "de": "api",
+       "a": "cola",
+       "label": "publica evento"
+      },
+      {
+       "de": "cola",
+       "a": "cons",
+       "label": "consume"
+      },
+      {
+       "de": "cons",
+       "a": "dwh",
+       "label": "carga"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Errores frecuentes",
+    "parrafos": [
+     "Mezclar niveles: dibujar en una misma vista el sistema externo, un contenedor y una clase. Usar 'contenedor' como sinónimo de Docker. Flechas sin dirección o sin descripción. Cajas genéricas como 'Servicio' o 'Backend'. Incluir demasiados elementos: si no cabe en una página, se divide. Y olvidar al usuario humano, que en el nivel 1 es esencial porque da sentido al sistema."
+    ],
+    "puntos": [
+     "Titular cada diagrama con su nivel y alcance.",
+     "Incluir siempre una leyenda.",
+     "Una flecha, un propósito y una dirección."
+    ]
+   },
+   {
+    "titulo": "Ejemplo de nivel 1 y de nivel 3",
+    "parrafos": [
+     "Nivel 1: el sistema 'Plataforma de difusión' aparece como una caja; a su izquierda, el analista institucional que publica cuadros y el ciudadano que consulta; a su derecha, el sistema de identidad institucional y el repositorio de microdatos del que obtiene información. Cuatro flechas, cada una con su verbo: publica, consulta, autentica, lee. Nivel 3 del contenedor API: un controlador de consultas, un servicio de cubos, un componente de control de confidencialidad que aplica reglas de secreto estadístico y un repositorio de acceso a datos. Ese componente de confidencialidad es el que interesa al auditor, y por eso se justifica abrir el nivel 3 solo allí.",
+     "Una buena prueba final: si alguien nuevo puede responder con el diagrama quién usa el sistema, qué piezas lo componen y cómo se comunican, el diagrama cumple."
+    ]
+   }
+  ],
+  "claves": [
+   "C4 tiene cuatro niveles: contexto, contenedores, componentes y código.",
+   "Contexto: sistema, usuarios y sistemas externos.",
+   "Contenedor es una unidad desplegable, no necesariamente Docker.",
+   "Rotular elementos con tecnología y flechas con propósito.",
+   "Dibujar solo hasta el nivel necesario.",
+   "No mezclar niveles en una vista.",
+   "No es un estándar formal; se apoya en disciplina."
+  ],
+  "trampas": [
+   "Confundir contenedor C4 con contenedor Docker.",
+   "Flechas sin etiqueta.",
+   "Un único diagrama para todas las audiencias.",
+   "Dibujar el nivel 4 a mano y dejarlo desactualizado."
+  ],
+  "enExamen": [
+   "Si muestran un diagrama con una caja de base de datos y una clase, identifique la mezcla de niveles.",
+   "Si preguntan qué nivel enseñar a un directivo, el 1."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué muestra el nivel 1?",
+    "r": "El sistema, sus usuarios y los sistemas externos."
+   },
+   {
+    "p": "¿Qué es un contenedor en C4?",
+    "r": "Una aplicación o almacén de datos desplegable por separado."
+   },
+   {
+    "p": "¿Cuándo usar el nivel 3?",
+    "r": "Para abrir un contenedor complejo o crítico."
+   },
+   {
+    "p": "¿Qué debe llevar cada flecha?",
+    "r": "Dirección, propósito y medio o protocolo."
+   },
+   {
+    "p": "¿Por qué C4 no es estándar formal?",
+    "r": "Es un enfoque de diagramación, no una especificación normativa."
+   }
+  ],
+  "etiquetas": [
+   "c4",
+   "contexto",
+   "contenedores"
+  ],
+  "fuentes": [
+   "c4"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A03-2",
+  "area": "A03",
+  "titulo": "UML y BPMN: usos correctos y errores típicos",
+  "minutos": 30,
+  "competencia": "C11",
+  "objetivo": "Elegir y leer diagramas UML de secuencia, clases y despliegue y modelos BPMN, detectando errores comunes.",
+  "prerrequisitos": [
+   "Modelo C4",
+   "Noción de proceso de negocio"
+  ],
+  "secciones": [
+   {
+    "titulo": "UML: elegir el diagrama según la pregunta",
+    "parrafos": [
+     "UML es un lenguaje estándar del Object Management Group con diagramas de estructura y de comportamiento. En la práctica se usa un subconjunto. El criterio de elección es la pregunta: ¿qué elementos existen y cómo se relacionan? Diagrama de clases. ¿Cómo colaboran en el tiempo para cumplir un escenario? Secuencia. ¿Dónde se ejecuta cada artefacto? Despliegue. Dibujar todos los diagramas por costumbre es costo sin valor."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Diagrama",
+      "Responde",
+      "Elementos clave",
+      "Error típico"
+     ],
+     "filas": [
+      [
+       "Clases",
+       "Estructura y relaciones",
+       "Clases, atributos, asociaciones, multiplicidad",
+       "Confundir agregación con composición"
+      ],
+      [
+       "Secuencia",
+       "Orden de mensajes en un escenario",
+       "Líneas de vida, mensajes, fragmentos alt y loop",
+       "Mostrar todos los caminos en uno solo"
+      ],
+      [
+       "Despliegue",
+       "Artefactos sobre nodos",
+       "Nodos, artefactos, canales",
+       "Mezclar lógica y física"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Secuencia, clases y despliegue con ejemplos",
+    "parrafos": [
+     "En secuencia, el tiempo corre hacia abajo y cada participante tiene una línea de vida. Un mensaje síncrono se dibuja con flecha llena y su retorno con línea punteada. Los fragmentos 'alt' representan alternativas y 'loop' repeticiones. Un escenario por diagrama: el 'camino feliz' y el de error van aparte. Ejemplo: usuario envía formulario, API valida, si es válido guarda y responde 201; si no, responde 422.",
+     "En clases, la multiplicidad es esencial: una encuesta tiene de 1 a muchas preguntas (1..*) y cada respuesta pertenece exactamente a una encuesta. La composición indica que la parte no existe sin el todo (una pregunta sin su encuesta); la agregación, que puede existir por separado. En despliegue, se muestran nodos (servidores, contenedores, nubes), artefactos instalados y los canales de comunicación con su protocolo."
+    ],
+    "diagrama": {
+     "titulo": "Secuencia simplificada",
+     "nodos": [
+      {
+       "id": "u",
+       "label": "Usuario",
+       "tipo": "cliente",
+       "col": 0,
+       "fila": 0
+      },
+      {
+       "id": "api",
+       "label": "API",
+       "tipo": "servicio",
+       "col": 1,
+       "fila": 0
+      },
+      {
+       "id": "val",
+       "label": "Validador",
+       "tipo": "servicio",
+       "col": 2,
+       "fila": 0
+      },
+      {
+       "id": "bd",
+       "label": "Base de datos",
+       "tipo": "datos",
+       "col": 3,
+       "fila": 0
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "u",
+       "a": "api",
+       "label": "1 envia formulario"
+      },
+      {
+       "de": "api",
+       "a": "val",
+       "label": "2 valida"
+      },
+      {
+       "de": "val",
+       "a": "api",
+       "label": "3 resultado"
+      },
+      {
+       "de": "api",
+       "a": "bd",
+       "label": "4 guarda si valido"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "BPMN: procesos de negocio",
+    "parrafos": [
+     "BPMN modela procesos con un lenguaje legible para negocio y TI. Elementos básicos: eventos (inicio, intermedio, fin), actividades (tareas y subprocesos), compuertas (exclusiva, paralela, inclusiva, basada en eventos), flujos de secuencia y de mensaje, y carriles (lanes) y piscinas (pools) para los participantes. La compuerta exclusiva elige un camino; la paralela divide en caminos simultáneos y debe cerrarse con otra paralela para sincronizar.",
+     "Errores típicos: usar flujo de secuencia entre piscinas distintas (entre ellas solo van flujos de mensaje); omitir el evento de fin; dividir con compuerta paralela y unir con exclusiva, lo que deja el proceso colgado o duplica ejecuciones; usar un carril por sistema en lugar de por rol responsable; nombres de tareas con sustantivos y no con verbo más objeto, como 'Validación' en lugar de 'Validar solicitud'. Ejemplo estadístico: proceso de revisión de microdatos con tareas de validación automática, revisión manual si hay errores y compuerta de aprobación final."
+    ]
+   },
+   {
+    "titulo": "Cuándo no usar cada notación",
+    "parrafos": [
+     "UML de clases no sirve para explicar a un directivo el panorama. BPMN no describe estructura de datos ni despliegue. La notación debe ayudar a decidir, y si el diagrama necesita una hora de explicación, está mal elegido o mal dibujado."
+    ]
+   },
+   {
+    "titulo": "Ejemplo breve de error y corrección",
+    "parrafos": [
+     "Un equipo modela la tramitación de una solicitud con un flujo de secuencia que cruza de la piscina del ciudadano a la del servicio. Corrección: el cruce debe ser un flujo de mensaje, y la tarea de recepción se modela como evento de mensaje. Otro equipo dibuja una secuencia con diez participantes y cuatro alternativas; es ilegible. Corrección: dividir en un diagrama del flujo exitoso y otro de manejo de errores, y dejar solo los participantes que aportan. Un tercer equipo usa un diagrama de clases con treinta entidades para explicar el sistema a la jefatura; la corrección es un contexto C4 de una página. En los tres casos la causa es la misma: la notación no coincidía con la pregunta ni con el lector."
+    ]
+   }
+  ],
+  "claves": [
+   "Elegir el diagrama UML por la pregunta que responde.",
+   "Secuencia: un escenario, tiempo hacia abajo.",
+   "Composición implica dependencia de existencia; agregación no.",
+   "Despliegue muestra dónde corre cada artefacto.",
+   "BPMN: flujos de secuencia dentro de una piscina; mensajes entre piscinas.",
+   "La compuerta paralela se cierra con paralela.",
+   "Nombrar tareas con verbo y objeto."
+  ],
+  "trampas": [
+   "Mezclar flujos de secuencia entre piscinas.",
+   "Usar compuertas inconsistentes al abrir y cerrar.",
+   "Agregar todos los caminos a una sola secuencia.",
+   "Diagramar por obligación, sin pregunta que responder."
+  ],
+  "enExamen": [
+   "Preguntas de lectura: identifique el elemento y su regla (por ejemplo, mensajes entre piscinas).",
+   "Si piden elegir diagrama para un caso, nombre la pregunta que cada uno responde."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué diagrama UML muestra el orden de mensajes?",
+    "r": "El de secuencia."
+   },
+   {
+    "p": "¿Qué flujo cruza piscinas en BPMN?",
+    "r": "El flujo de mensaje."
+   },
+   {
+    "p": "¿Diferencia entre composición y agregación?",
+    "r": "En la composición la parte no existe sin el todo."
+   },
+   {
+    "p": "¿Con qué se cierra una compuerta paralela?",
+    "r": "Con otra compuerta paralela."
+   },
+   {
+    "p": "¿Qué muestra el diagrama de despliegue?",
+    "r": "Artefactos instalados sobre nodos y sus canales."
+   }
+  ],
+  "etiquetas": [
+   "uml",
+   "bpmn",
+   "secuencia",
+   "clases",
+   "despliegue"
+  ],
+  "fuentes": [
+   "uml",
+   "bpmn"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A03-3",
+  "area": "A03",
+  "titulo": "ArchiMate por capas, 4+1 y elección de notación",
+  "minutos": 25,
+  "competencia": "C11",
+  "objetivo": "Leer un modelo ArchiMate por capas, conocer la vista 4+1 y elegir la notación adecuada según la audiencia.",
+  "prerrequisitos": [
+   "Modelos C4",
+   "UML y BPMN"
+  ],
+  "secciones": [
+   {
+    "titulo": "ArchiMate: capas y relaciones",
+    "parrafos": [
+     "ArchiMate es el lenguaje de modelado de arquitectura empresarial del Open Group. Organiza los elementos en capas: negocio (actores, roles, procesos, servicios de negocio), aplicación (componentes, servicios e interfaces de aplicación, datos) y tecnología (nodos, software de sistema, redes, artefactos). Además incluye elementos de estrategia, motivación (objetivos, requisitos, principios) e implementación y migración (paquetes de trabajo, entregables, mesetas).",
+     "Lo valioso es la trazabilidad entre capas. Las relaciones más usadas son servicio ('realiza' o 'sirve'), asignación, acceso, flujo y desencadenamiento. Una cadena típica: un proceso de negocio recibe servicio de una aplicación, que se asigna a un nodo de tecnología. El lector puede seguir la cadena y responder qué proceso se ve afectado si un servidor cae."
+    ],
+    "diagrama": {
+     "titulo": "Cadena entre capas",
+     "nodos": [
+      {
+       "id": "proc",
+       "label": "Proceso: validar datos",
+       "tipo": "proceso",
+       "col": 0,
+       "fila": 0
+      },
+      {
+       "id": "srv",
+       "label": "Servicio de validacion",
+       "tipo": "servicio",
+       "col": 1,
+       "fila": 0
+      },
+      {
+       "id": "app",
+       "label": "Componente validador",
+       "tipo": "servicio",
+       "col": 2,
+       "fila": 0
+      },
+      {
+       "id": "nodo",
+       "label": "Servidor aplicaciones",
+       "tipo": "externo",
+       "col": 3,
+       "fila": 0
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "srv",
+       "a": "proc",
+       "label": "sirve"
+      },
+      {
+       "de": "app",
+       "a": "srv",
+       "label": "realiza"
+      },
+      {
+       "de": "nodo",
+       "a": "app",
+       "label": "aloja"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "La vista 4+1",
+    "parrafos": [
+     "El modelo 4+1 de Kruchten describe una arquitectura mediante cinco vistas. La lógica muestra las abstracciones del dominio y la estructura funcional; la de procesos, la concurrencia y el rendimiento; la de desarrollo, la organización del código en módulos y equipos; la física, el mapeo a hardware y red. La quinta vista, de escenarios o casos de uso, une a las demás: valida que la arquitectura soporte los escenarios clave. Su aporte es recordar que una sola vista nunca basta y que cada interesado necesita la suya.",
+     "La idea sobrevive en modelos más modernos: C4 y ArchiMate también ofrecen múltiples vistas sobre un mismo modelo."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Vista 4+1",
+      "Pregunta",
+      "Interesado principal"
+     ],
+     "filas": [
+      [
+       "Lógica",
+       "¿Qué abstracciones y responsabilidades hay?",
+       "Analistas, diseñadores"
+      ],
+      [
+       "Procesos",
+       "¿Cómo se ejecuta y escala?",
+       "Integradores, rendimiento"
+      ],
+      [
+       "Desarrollo",
+       "¿Cómo se organiza el código?",
+       "Programadores, líderes técnicos"
+      ],
+      [
+       "Física",
+       "¿Dónde se despliega?",
+       "Operaciones, infraestructura"
+      ],
+      [
+       "Escenarios",
+       "¿Funciona en los casos clave?",
+       "Todos"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Elegir notación según la audiencia",
+    "parrafos": [
+     "El criterio de decisión es quién lee y qué debe decidir. A un directivo que aprueba presupuesto se le muestra un contexto C4 o una vista ArchiMate de capacidades y aplicaciones, con pocas cajas. A un comité de arquitectura se le muestra ArchiMate por capas con trazabilidad de requisitos a soluciones. A un equipo de desarrollo, C4 de contenedores y componentes y UML de secuencia para escenarios complejos. A operaciones, el diagrama de despliegue y flujos de red. Al dueño del proceso, BPMN.",
+     "Regla práctica: un modelo, varias vistas; no cuatro dibujos desconectados. Si el nombre de un sistema difiere entre diagramas, el lector perderá confianza en todos. Se define un glosario y se mantiene una fuente única, con un responsable de actualizarla."
+    ],
+    "puntos": [
+     "Usar la notación que la audiencia ya conoce cuando sea posible.",
+     "Ocultar detalle que no ayuda a decidir.",
+     "Versionar los diagramas junto con los ADR."
+    ]
+   },
+   {
+    "titulo": "Caso de uso: informe al directorio",
+    "parrafos": [
+     "Una institución estadística debe presentar el plan de consolidar tres plataformas de recolección. Para el comité ejecutivo se entrega un contexto con usuarios y sistemas, y una vista de capas simplificada de seis elementos. Para el comité técnico, el modelo completo y la matriz de trazabilidad de requisitos. Para el equipo de implementación, los contenedores C4 y los diagramas de secuencia de los dos flujos críticos. El mismo modelo alimenta todo, por lo que un cambio se propaga sin contradicciones."
+    ]
+   },
+   {
+    "titulo": "Checklist de calidad de un modelo",
+    "parrafos": [
+     "Antes de entregar un modelo, verifique cinco cosas. Primero, que cada elemento tenga nombre único y consistente en todas las vistas. Segundo, que cada relación tenga tipo y dirección. Tercero, que la vista indique su propósito y audiencia en el título. Cuarto, que ningún diagrama supere unos quince elementos sin agrupar. Quinto, que exista una fecha de revisión y un responsable. Estas verificaciones, simples, evitan la mayoría de las objeciones de forma que la discusión se concentre en las decisiones y no en entender el dibujo."
+    ]
+   }
+  ],
+  "claves": [
+   "ArchiMate organiza capas de negocio, aplicación y tecnología.",
+   "Su valor es la trazabilidad entre capas.",
+   "Incluye motivación, estrategia e implementación y migración.",
+   "4+1 propone vistas lógica, procesos, desarrollo, física y escenarios.",
+   "La vista de escenarios valida la arquitectura.",
+   "Notación según audiencia y decisión.",
+   "Un modelo, varias vistas, una fuente única."
+  ],
+  "trampas": [
+   "Creer que ArchiMate sustituye a UML en todo.",
+   "Presentar el modelo completo a una audiencia ejecutiva.",
+   "Diagramas desconectados con nombres distintos.",
+   "Olvidar la vista de escenarios en 4+1."
+  ],
+  "enExamen": [
+   "Piden elegir notación para una audiencia: responda con la que muestra lo que esa persona decide.",
+   "En preguntas de capas, siga la cadena proceso, servicio, aplicación y nodo."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué capas tiene ArchiMate?",
+    "r": "Negocio, aplicación y tecnología, más extensiones."
+   },
+   {
+    "p": "¿Cuáles son las vistas 4+1?",
+    "r": "Lógica, procesos, desarrollo, física y escenarios."
+   },
+   {
+    "p": "¿Qué unifica las vistas 4+1?",
+    "r": "La vista de escenarios."
+   },
+   {
+    "p": "¿Qué notación para un directivo?",
+    "r": "Contexto C4 o capas ArchiMate simplificadas."
+   },
+   {
+    "p": "¿Qué es mejor que varios dibujos sueltos?",
+    "r": "Un modelo único con varias vistas."
+   }
+  ],
+  "etiquetas": [
+   "archimate",
+   "4+1",
+   "vistas",
+   "notacion"
+  ],
+  "fuentes": [
+   "archimate",
+   "c4",
+   "uml"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ }
+]

@@ -1,0 +1,1026 @@
+[
+ {
+  "id": "modelo-arquitectura",
+  "area": "A03",
+  "es": "Modelo de arquitectura",
+  "en": "Architecture Model",
+  "sigla": "",
+  "simple": "Una representación simplificada del sistema para entenderlo y decidir.",
+  "formal": "Abstracción formal o semiformal de elementos y relaciones de un sistema desde la cual se derivan vistas.",
+  "proposito": "Analizar, comunicar y evaluar antes y durante la construcción.",
+  "funcionamiento": "Se definen elementos y relaciones con una notación; las vistas seleccionan subconjuntos según audiencia.",
+  "componentes": [
+   "Elementos",
+   "Relaciones",
+   "Notación",
+   "Vistas"
+  ],
+  "ventajas": [
+   "Consistencia",
+   "Análisis de impacto"
+  ],
+  "limitaciones": [
+   "Simplifica y omite",
+   "Envejece"
+  ],
+  "comparacion": "Un diagrama es una imagen; el modelo es la información que puede generar muchos diagramas.",
+  "usar": "Cuando hay que razonar sobre dependencias o comunicar.",
+  "evitar": "Modelando detalles que nadie consultará.",
+  "ejemploSimple": "Un plano de casa frente a una foto.",
+  "ejemploProfesional": "Desde un modelo único se obtiene qué procesos se afectan al apagar un servidor.",
+  "pregunta": "¿Qué diferencia un modelo de un dibujo?",
+  "refs": [
+   "archimate",
+   "c4"
+  ]
+ },
+ {
+  "id": "archimate-lenguaje",
+  "area": "A03",
+  "es": "Lenguaje ArchiMate",
+  "en": "ArchiMate Modeling Language",
+  "sigla": "",
+  "simple": "Un idioma gráfico para mostrar la organización, sus aplicaciones y tecnología juntas.",
+  "formal": "ArchiMate: estándar de The Open Group para modelar arquitectura empresarial con capas, aspectos y relaciones tipadas.",
+  "proposito": "Relacionar negocio, aplicaciones y tecnología en un modelo coherente.",
+  "funcionamiento": "Elementos de estructura activa, comportamiento y estructura pasiva se conectan con relaciones como servicio, realización o asignación.",
+  "componentes": [
+   "Capas de negocio, aplicación y tecnología",
+   "Elementos de motivación y estrategia",
+   "Relaciones",
+   "Puntos de vista"
+  ],
+  "ventajas": [
+   "Trazabilidad entre capas",
+   "Semántica definida"
+  ],
+  "limitaciones": [
+   "Curva de aprendizaje",
+   "No detalla flujos ni código"
+  ],
+  "comparacion": "ArchiMate muestra el panorama; BPMN detalla procesos y UML el diseño de software.",
+  "usar": "En arquitectura empresarial y análisis de impacto.",
+  "evitar": "Para explicar el detalle de una clase o algoritmo.",
+  "ejemploSimple": "Un servicio de aplicación que sirve a un proceso de negocio.",
+  "ejemploProfesional": "Se modela cómo el proceso de difusión depende de una aplicación alojada en un nodo específico.",
+  "pregunta": "¿Qué relación usaría entre una aplicación y el proceso al que apoya?",
+  "refs": [
+   "archimate"
+  ]
+ },
+ {
+  "id": "archimate-capas",
+  "area": "A03",
+  "es": "Capas de ArchiMate",
+  "en": "ArchiMate Layers",
+  "sigla": "",
+  "simple": "Los niveles negocio, aplicación y tecnología del modelo.",
+  "formal": "Organización del núcleo de ArchiMate en capas de negocio, aplicación y tecnología, complementadas por estrategia, motivación, implementación y migración.",
+  "proposito": "Separar niveles de preocupación mostrando cómo se sirven entre sí.",
+  "funcionamiento": "La capa inferior ofrece servicios a la superior mediante relaciones de servicio y realización.",
+  "componentes": [
+   "Negocio",
+   "Aplicación",
+   "Tecnología",
+   "Estrategia",
+   "Migración"
+  ],
+  "ventajas": [
+   "Lectura ordenada",
+   "Trazabilidad vertical"
+  ],
+  "limitaciones": [
+   "Diagramas con todas las capas se saturan"
+  ],
+  "comparacion": "La capa física, para instalaciones y equipos, se trata dentro de tecnología.",
+  "usar": "Para vistas transversales.",
+  "evitar": "Cuando la audiencia solo necesita un nivel.",
+  "ejemploSimple": "Servidor sustenta aplicación y aplicación apoya proceso.",
+  "ejemploProfesional": "Una vista en capas muestra el impacto de reemplazar un motor de base de datos sobre un servicio al usuario.",
+  "pregunta": "¿Qué elemento de tecnología sirve a un componente de aplicación?",
+  "refs": [
+   "archimate"
+  ]
+ },
+ {
+  "id": "archimate-relaciones",
+  "area": "A03",
+  "es": "Relaciones de ArchiMate",
+  "en": "ArchiMate Relationships",
+  "sigla": "",
+  "simple": "Las líneas que dicen cómo se conectan los elementos.",
+  "formal": "Relaciones estructurales (composición, agregación, asignación, realización), de dependencia (servicio, acceso, influencia, asociación), dinámicas (disparo, flujo) y otras (especialización).",
+  "proposito": "Dar significado preciso a cada conexión.",
+  "funcionamiento": "Cada tipo tiene notación propia y reglas sobre qué elementos puede unir.",
+  "componentes": [
+   "Estructurales",
+   "De dependencia",
+   "Dinámicas",
+   "Especialización"
+  ],
+  "ventajas": [
+   "Permite derivar y analizar dependencias"
+  ],
+  "limitaciones": [
+   "Es fácil confundir realización, asignación y servicio"
+  ],
+  "comparacion": "Disparo expresa causalidad o secuencia; flujo, transferencia de algo entre elementos.",
+  "usar": "Al construir modelos analizables.",
+  "evitar": "Usando asociación genérica para todo.",
+  "ejemploSimple": "Un actor asignado a un rol.",
+  "ejemploProfesional": "Un componente realiza un servicio de aplicación y ese servicio sirve a un proceso.",
+  "pregunta": "¿Cuál es la diferencia entre realización y servicio?",
+  "refs": [
+   "archimate"
+  ]
+ },
+ {
+  "id": "bpmn-notacion",
+  "area": "A03",
+  "es": "Notación BPMN",
+  "en": "Business Process Model and Notation",
+  "sigla": "BPMN",
+  "simple": "Un estándar de diagramas para dibujar procesos paso a paso.",
+  "formal": "BPMN (Business Process Model and Notation): estándar de OMG (Object Management Group) para procesos, con eventos, actividades, compuertas, flujos y participantes.",
+  "proposito": "Describir procesos de forma comprensible para negocio y ejecutable por herramientas.",
+  "funcionamiento": "Un testigo avanza desde el evento de inicio por actividades y compuertas hasta un evento de fin.",
+  "componentes": [
+   "Eventos",
+   "Actividades",
+   "Compuertas",
+   "Flujos",
+   "Pools y lanes"
+  ],
+  "ventajas": [
+   "Preciso",
+   "Ampliamente soportado"
+  ],
+  "limitaciones": [
+   "Se vuelve ilegible con muchas excepciones",
+   "No modela estructura de sistemas"
+  ],
+  "comparacion": "El diagrama de actividad de UML es parecido; BPMN se orienta a procesos de negocio y participantes.",
+  "usar": "Para analizar, mejorar o automatizar procesos.",
+  "evitar": "Para mostrar la arquitectura de componentes.",
+  "ejemploSimple": "Recibir solicitud, revisarla y responder.",
+  "ejemploProfesional": "Se modela la validación de encuestas con excepciones por plazo y reenvío al informante.",
+  "pregunta": "¿Qué diferencia un flujo de secuencia de uno de mensaje?",
+  "refs": [
+   "bpmn"
+  ]
+ },
+ {
+  "id": "bpmn-compuerta",
+  "area": "A03",
+  "es": "Compuerta BPMN",
+  "en": "BPMN Gateway",
+  "sigla": "",
+  "simple": "El rombo que divide o une caminos del proceso.",
+  "formal": "Elemento que controla convergencia y divergencia: exclusiva (XOR), paralela (AND), inclusiva (OR), basada en eventos y compleja.",
+  "proposito": "Expresar decisiones y paralelismo sin ambigüedad.",
+  "funcionamiento": "La exclusiva sigue un camino; la paralela activa todos y espera a todos al unir; la inclusiva uno o varios.",
+  "componentes": [
+   "XOR",
+   "AND",
+   "OR",
+   "Basada en eventos"
+  ],
+  "ventajas": [
+   "Semántica clara"
+  ],
+  "limitaciones": [
+   "Combinar mal divisiones y uniones produce bloqueos o duplicados"
+  ],
+  "comparacion": "La basada en eventos decide según qué evento ocurre primero, no según datos.",
+  "usar": "Cuando el flujo se bifurca o sincroniza.",
+  "evitar": "Para representar una tarea.",
+  "ejemploSimple": "Si el monto supera el límite, va a jefatura.",
+  "ejemploProfesional": "Se abre en paralelo codificación y control de coherencia y se une antes de tabular.",
+  "pregunta": "¿Qué ocurre si divide con XOR y une con AND?",
+  "refs": [
+   "bpmn"
+  ]
+ },
+ {
+  "id": "bpmn-pool",
+  "area": "A03",
+  "es": "Pool y carril",
+  "en": "Pool and Lane",
+  "sigla": "",
+  "simple": "El pool es un participante y los carriles sus roles internos.",
+  "formal": "Un pool representa un participante de una colaboración; las lanes subdividen actividades por rol o unidad. Entre pools solo hay flujos de mensaje.",
+  "proposito": "Mostrar quién hace qué y cómo se comunican las organizaciones.",
+  "funcionamiento": "Las actividades se ubican en el carril responsable y la interacción externa se dibuja con mensajes.",
+  "componentes": [
+   "Pool",
+   "Lane",
+   "Flujo de mensaje"
+  ],
+  "ventajas": [
+   "Responsabilidades visibles"
+  ],
+  "limitaciones": [
+   "Muchos carriles cruzan líneas y confunden"
+  ],
+  "comparacion": "El flujo de secuencia no cruza pools; para eso está el de mensaje.",
+  "usar": "Con varios roles u organizaciones.",
+  "evitar": "Cuando un solo rol ejecuta todo y no aporta.",
+  "ejemploSimple": "Cliente y tienda en pools distintos.",
+  "ejemploProfesional": "El informante es un pool externo y la institución tiene carriles de terreno y de validación.",
+  "pregunta": "¿Puede una secuencia cruzar de un pool a otro?",
+  "refs": [
+   "bpmn"
+  ]
+ },
+ {
+  "id": "bpmn-evento",
+  "area": "A03",
+  "es": "Evento BPMN",
+  "en": "BPMN Event",
+  "sigla": "",
+  "simple": "Algo que ocurre y que inicia, interrumpe o termina un proceso.",
+  "formal": "Círculo que representa un suceso de inicio, intermedio o fin, con disparadores como mensaje, temporizador, error o señal.",
+  "proposito": "Modelar reacciones y excepciones.",
+  "funcionamiento": "Un evento de borde adjunto a una actividad la interrumpe o lanza un camino paralelo según sea interruptor o no.",
+  "componentes": [
+   "Inicio",
+   "Intermedio",
+   "Fin",
+   "Borde"
+  ],
+  "ventajas": [
+   "Expresa plazos y errores"
+  ],
+  "limitaciones": [
+   "La variedad de tipos puede confundir"
+  ],
+  "comparacion": "El evento ocurre; la actividad se ejecuta.",
+  "usar": "Para tiempos límite, mensajes y fallos.",
+  "evitar": "Para representar trabajo que toma tiempo.",
+  "ejemploSimple": "Inicia cuando llega una solicitud.",
+  "ejemploProfesional": "Un temporizador de borde no interruptor envía recordatorio a los 5 días sin cerrar la tarea.",
+  "pregunta": "¿Qué distingue un evento de borde interruptor?",
+  "refs": [
+   "bpmn"
+  ]
+ },
+ {
+  "id": "dmn",
+  "area": "A03",
+  "es": "Modelo y notación de decisiones",
+  "en": "Decision Model and Notation",
+  "sigla": "DMN",
+  "simple": "Un estándar para escribir reglas de decisión en tablas.",
+  "formal": "DMN (Decision Model and Notation): estándar de OMG para modelar decisiones, sus requisitos de información y su lógica, por ejemplo con tablas de decisión.",
+  "proposito": "Separar reglas de negocio del flujo del proceso.",
+  "funcionamiento": "Una tarea del proceso invoca la decisión; la tabla evalúa condiciones y devuelve un resultado según su política de acierto.",
+  "componentes": [
+   "Diagrama de requisitos de decisión",
+   "Tabla",
+   "Política de acierto"
+  ],
+  "ventajas": [
+   "Reglas legibles y probables",
+   "Menos compuertas"
+  ],
+  "limitaciones": [
+   "Requiere motor o implementación",
+   "No modela secuencias"
+  ],
+  "comparacion": "BPMN dice cuándo decidir; DMN, cómo decidir.",
+  "usar": "Con reglas numerosas y cambiantes.",
+  "evitar": "Para una sola condición trivial.",
+  "ejemploSimple": "Una tabla que asigna prioridad según edad y urgencia.",
+  "ejemploProfesional": "La clasificación de inconsistencias de una encuesta se expresa en una tabla revisada por metodólogos.",
+  "pregunta": "¿Por qué no modelar 30 reglas con compuertas?",
+  "refs": [
+   "bpmn"
+  ]
+ },
+ {
+  "id": "c4-modelo",
+  "area": "A03",
+  "es": "Modelo C4",
+  "en": "C4 Model",
+  "sigla": "C4",
+  "simple": "Cuatro niveles de zoom para dibujar software.",
+  "formal": "C4 (Context, Containers, Components, Code): enfoque jerárquico de diagramas de arquitectura de software, independiente de notación.",
+  "proposito": "Comunicar el software a distintas audiencias con abstracciones consistentes.",
+  "funcionamiento": "Se parte del contexto y se profundiza solo donde aporta, etiquetando elementos y relaciones.",
+  "componentes": [
+   "Contexto",
+   "Contenedores",
+   "Componentes",
+   "Código"
+  ],
+  "ventajas": [
+   "Simple",
+   "Fácil de enseñar"
+  ],
+  "limitaciones": [
+   "No cubre procesos de negocio ni datos en detalle",
+   "El nivel código rara vez vale mantenerlo"
+  ],
+  "comparacion": "C4 se centra en software; ArchiMate abarca la empresa.",
+  "usar": "Para documentar sistemas y su contexto.",
+  "evitar": "Para modelar capacidades institucionales.",
+  "ejemploSimple": "Primero quién usa el sistema y luego qué aplicaciones lo forman.",
+  "ejemploProfesional": "La documentación incluye contexto y contenedores versionados junto al código.",
+  "pregunta": "¿Qué niveles mantendría siempre actualizados?",
+  "refs": [
+   "c4"
+  ]
+ },
+ {
+  "id": "c4-contexto",
+  "area": "A03",
+  "es": "Diagrama de contexto C4",
+  "en": "System Context Diagram",
+  "sigla": "",
+  "simple": "El sistema como una caja, con sus usuarios y sistemas vecinos.",
+  "formal": "Primer nivel de C4: muestra el sistema en alcance, personas y sistemas externos y sus relaciones.",
+  "proposito": "Acordar fronteras y dependencias.",
+  "funcionamiento": "Se dibuja el sistema al centro y se etiqueta cada relación con su propósito.",
+  "componentes": [
+   "Personas",
+   "Sistema",
+   "Sistemas externos",
+   "Relaciones"
+  ],
+  "ventajas": [
+   "Comprensible para no técnicos"
+  ],
+  "limitaciones": [
+   "No muestra tecnología interna"
+  ],
+  "comparacion": "El de contenedores abre la caja; el de contexto no.",
+  "usar": "Al iniciar un proyecto y explicar alcance.",
+  "evitar": "Para resolver dudas de despliegue.",
+  "ejemploSimple": "Ciudadano, portal y servicio de correo.",
+  "ejemploProfesional": "Se descubre en el contexto que falta considerar el sistema de registro de unidades externo.",
+  "pregunta": "¿Qué pondría y qué no en este nivel?",
+  "refs": [
+   "c4"
+  ]
+ },
+ {
+  "id": "c4-contenedor",
+  "area": "A03",
+  "es": "Contenedor en C4",
+  "en": "C4 Container",
+  "sigla": "",
+  "simple": "Una aplicación o almacén de datos que debe estar ejecutándose.",
+  "formal": "Unidad ejecutable o de almacenamiento (aplicación web, API, base de datos, broker) del sistema. No equivale a un contenedor Docker.",
+  "proposito": "Mostrar las grandes piezas técnicas y su comunicación.",
+  "funcionamiento": "Cada contenedor indica responsabilidad y tecnología; las relaciones indican protocolo.",
+  "componentes": [
+   "Aplicaciones",
+   "Bases de datos",
+   "Brokers",
+   "Protocolos"
+  ],
+  "ventajas": [
+   "Vista muy útil para desarrollo y operación"
+  ],
+  "limitaciones": [
+   "No muestra réplicas ni infraestructura"
+  ],
+  "comparacion": "El diagrama de despliegue indica dónde corren; éste, qué existe.",
+  "usar": "Para describir la estructura de una solución.",
+  "evitar": "Confundiéndolo con contenedores de sistema operativo.",
+  "ejemploSimple": "Una web, una API y una base.",
+  "ejemploProfesional": "Portal, API de publicación, base PostgreSQL y cola, con HTTPS y AMQP (Advanced Message Queuing Protocol) rotulados.",
+  "pregunta": "¿Un contenedor C4 es un contenedor Docker?",
+  "refs": [
+   "c4"
+  ]
+ },
+ {
+  "id": "c4-componente",
+  "area": "A03",
+  "es": "Componente en C4",
+  "en": "C4 Component",
+  "sigla": "",
+  "simple": "Una parte interna de una aplicación con una responsabilidad.",
+  "formal": "Agrupación de funcionalidad relacionada tras una interfaz, dentro de un contenedor y no desplegable por separado.",
+  "proposito": "Explicar la organización interna a desarrolladores.",
+  "funcionamiento": "Se descompone un contenedor en componentes y se muestran dependencias.",
+  "componentes": [
+   "Controladores",
+   "Servicios",
+   "Repositorios",
+   "Clientes externos"
+  ],
+  "ventajas": [
+   "Orienta el desarrollo"
+  ],
+  "limitaciones": [
+   "Se desactualiza rápido si se dibuja a mano"
+  ],
+  "comparacion": "Un contenedor se despliega; un componente vive dentro de uno.",
+  "usar": "En contenedores complejos.",
+  "evitar": "En aplicaciones triviales.",
+  "ejemploSimple": "El módulo de notificaciones dentro de la API.",
+  "ejemploProfesional": "Se muestra que solo el componente de repositorio accede a la base.",
+  "pregunta": "¿Cuándo vale la pena este nivel?",
+  "refs": [
+   "c4"
+  ]
+ },
+ {
+  "id": "uml-lenguaje",
+  "area": "A03",
+  "es": "Lenguaje unificado de modelado",
+  "en": "Unified Modeling Language",
+  "sigla": "UML",
+  "simple": "Un conjunto estándar de diagramas para diseñar software.",
+  "formal": "UML (Unified Modeling Language): estándar de OMG con diagramas estructurales y de comportamiento.",
+  "proposito": "Especificar y comunicar diseño de sistemas.",
+  "funcionamiento": "Se escoge el diagrama adecuado a la pregunta: clases, secuencia, estados, despliegue, entre otros.",
+  "componentes": [
+   "Diagramas estructurales",
+   "Diagramas de comportamiento",
+   "Estereotipos"
+  ],
+  "ventajas": [
+   "Estándar conocido",
+   "Preciso"
+  ],
+  "limitaciones": [
+   "Extenso",
+   "Usar todo es innecesario"
+  ],
+  "comparacion": "UML diseña software; BPMN modela procesos de negocio.",
+  "usar": "Para aclarar interacciones o estructuras complejas.",
+  "evitar": "Para documentar cada línea de código.",
+  "ejemploSimple": "Un diagrama de secuencia del inicio de sesión.",
+  "ejemploProfesional": "Se usan secuencia y estados para definir el ciclo de vida de un cuestionario.",
+  "pregunta": "¿Qué diagrama UML usaría para una integración?",
+  "refs": [
+   "uml"
+  ]
+ },
+ {
+  "id": "diagrama-secuencia",
+  "area": "A03",
+  "es": "Diagrama de secuencia",
+  "en": "Sequence Diagram",
+  "sigla": "",
+  "simple": "Muestra quién le envía qué a quién y en qué orden.",
+  "formal": "Diagrama de interacción UML con líneas de vida y mensajes ordenados temporalmente, con fragmentos para alternativas, opciones y ciclos.",
+  "proposito": "Analizar flujos, errores y latencias de una interacción.",
+  "funcionamiento": "El tiempo avanza hacia abajo; las flechas indican llamadas síncronas o asíncronas y retornos.",
+  "componentes": [
+   "Participantes",
+   "Líneas de vida",
+   "Mensajes",
+   "Fragmentos alt, opt, loop"
+  ],
+  "ventajas": [
+   "Revela acoplamientos y viajes excesivos"
+  ],
+  "limitaciones": [
+   "Crece mucho con ramas",
+   "No muestra estructura"
+  ],
+  "comparacion": "El de comunicación muestra enlaces; el de secuencia enfatiza el orden.",
+  "usar": "En integraciones y protocolos de autenticación.",
+  "evitar": "Para procesos largos con muchos actores humanos.",
+  "ejemploSimple": "Usuario pide, API consulta, base responde.",
+  "ejemploProfesional": "Se dibuja el envío de encuesta con confirmación, reintento y caso de duplicado.",
+  "pregunta": "¿Cómo representaría un mensaje asíncrono?",
+  "refs": [
+   "uml"
+  ]
+ },
+ {
+  "id": "diagrama-clases",
+  "area": "A03",
+  "es": "Diagrama de clases",
+  "en": "Class Diagram",
+  "sigla": "",
+  "simple": "Muestra clases, sus atributos y cómo se relacionan.",
+  "formal": "Diagrama estructural UML con clasificadores, atributos, operaciones, asociaciones, multiplicidad, herencia, agregación y composición.",
+  "proposito": "Definir la estructura estática del modelo.",
+  "funcionamiento": "Las líneas indican relaciones; los números, cuántas instancias participan.",
+  "componentes": [
+   "Clases",
+   "Asociaciones",
+   "Multiplicidad",
+   "Generalización"
+  ],
+  "ventajas": [
+   "Base para diseño y discusión de dominio"
+  ],
+  "limitaciones": [
+   "No muestra comportamiento temporal"
+  ],
+  "comparacion": "En composición la parte depende del ciclo de vida del todo; en agregación no necesariamente.",
+  "usar": "Para modelar dominios complejos.",
+  "evitar": "Como copia automática de todo el código.",
+  "ejemploSimple": "Una factura tiene una o más líneas.",
+  "ejemploProfesional": "El modelo relaciona encuesta, periodo y respuesta con sus multiplicidades.",
+  "pregunta": "¿Qué significa 1..*?",
+  "refs": [
+   "uml"
+  ]
+ },
+ {
+  "id": "diagrama-estados",
+  "area": "A03",
+  "es": "Diagrama de máquina de estados",
+  "en": "State Machine Diagram",
+  "sigla": "",
+  "simple": "Muestra por qué estados pasa un objeto y qué lo hace cambiar.",
+  "formal": "Diagrama UML de estados, transiciones, eventos, guardas y acciones de un elemento.",
+  "proposito": "Controlar ciclos de vida y prohibir transiciones inválidas.",
+  "funcionamiento": "Ante un evento, si se cumple la guarda, se ejecuta la acción y se cambia de estado.",
+  "componentes": [
+   "Estados",
+   "Transiciones",
+   "Eventos",
+   "Guardas",
+   "Acciones"
+  ],
+  "ventajas": [
+   "Detecta casos no previstos"
+  ],
+  "limitaciones": [
+   "Explosión de estados si se mezclan dimensiones"
+  ],
+  "comparacion": "El de actividad muestra flujo de trabajo; éste, la vida de una entidad.",
+  "usar": "Cuando el estado determina lo permitido.",
+  "evitar": "Para objetos sin ciclo relevante.",
+  "ejemploSimple": "Pedido: creado, pagado, enviado.",
+  "ejemploProfesional": "Cuestionario: asignado, en terreno, recibido, validado o devuelto.",
+  "pregunta": "¿Qué hace una guarda?",
+  "refs": [
+   "uml"
+  ]
+ },
+ {
+  "id": "diagrama-actividad",
+  "area": "A03",
+  "es": "Diagrama de actividad",
+  "en": "Activity Diagram",
+  "sigla": "",
+  "simple": "Muestra el flujo de pasos y decisiones de una operación.",
+  "formal": "Diagrama de comportamiento UML con acciones, decisiones, bifurcaciones, uniones y particiones.",
+  "proposito": "Describir algoritmos y flujos de casos de uso.",
+  "funcionamiento": "El control avanza de nodo en nodo; fork abre paralelismo y join lo sincroniza.",
+  "componentes": [
+   "Acciones",
+   "Decisiones",
+   "Fork y join",
+   "Particiones"
+  ],
+  "ventajas": [
+   "Intuitivo"
+  ],
+  "limitaciones": [
+   "Menos expresivo que BPMN en eventos de negocio"
+  ],
+  "comparacion": "BPMN es preferible con participantes organizacionales y mensajes.",
+  "usar": "Para lógica de un sistema.",
+  "evitar": "Para estructura de componentes.",
+  "ejemploSimple": "Validar, si falla avisar, si no guardar.",
+  "ejemploProfesional": "Se describe la carga de un archivo con verificación de formato y contenido en paralelo.",
+  "pregunta": "¿Cuándo elegiría BPMN?",
+  "refs": [
+   "uml"
+  ]
+ },
+ {
+  "id": "diagrama-despliegue",
+  "area": "A03",
+  "es": "Diagrama de despliegue",
+  "en": "Deployment Diagram",
+  "sigla": "",
+  "simple": "Muestra en qué máquinas o entornos corre cada cosa.",
+  "formal": "Diagrama con nodos, entornos de ejecución, artefactos y rutas de comunicación.",
+  "proposito": "Planificar infraestructura, redes y redundancia.",
+  "funcionamiento": "Los artefactos se ubican en nodos y las conexiones indican protocolos y zonas.",
+  "componentes": [
+   "Nodos",
+   "Artefactos",
+   "Entornos",
+   "Conexiones"
+  ],
+  "ventajas": [
+   "Útil para operación y seguridad"
+  ],
+  "limitaciones": [
+   "Cambia frecuentemente",
+   "Conviene generarlo desde código de infraestructura"
+  ],
+  "comparacion": "Difiere del de contenedores C4 en que muestra ubicación física o virtual.",
+  "usar": "Al preparar producción y continuidad.",
+  "evitar": "Para explicar reglas de negocio.",
+  "ejemploSimple": "La web en un servidor y la base en otro.",
+  "ejemploProfesional": "Dos réplicas por zona, balanceador en la red expuesta y base en red privada.",
+  "pregunta": "¿Qué información de seguridad incluiría?",
+  "refs": [
+   "uml",
+   "c4"
+  ]
+ },
+ {
+  "id": "casos-uso",
+  "area": "A03",
+  "es": "Diagrama de casos de uso",
+  "en": "Use Case Diagram",
+  "sigla": "",
+  "simple": "Muestra qué puede hacer cada actor con el sistema.",
+  "formal": "Diagrama UML de actores, casos de uso, límite del sistema y relaciones include y extend.",
+  "proposito": "Delimitar alcance funcional.",
+  "funcionamiento": "Cada caso se asocia a actores; su detalle se describe en texto con flujo principal y alternativos.",
+  "componentes": [
+   "Actores",
+   "Casos",
+   "Límite",
+   "Include",
+   "Extend"
+  ],
+  "ventajas": [
+   "Fácil de conversar"
+  ],
+  "limitaciones": [
+   "Sin la descripción textual dice poco",
+   "No muestra orden"
+  ],
+  "comparacion": "Include siempre se ejecuta; extend agrega comportamiento condicional.",
+  "usar": "En levantamiento de requisitos.",
+  "evitar": "Para diseñar la estructura interna.",
+  "ejemploSimple": "El usuario descarga un informe.",
+  "ejemploProfesional": "Analista ejecuta validación, que incluye autenticarse.",
+  "pregunta": "¿Cuál es la diferencia entre include y extend?",
+  "refs": [
+   "uml"
+  ]
+ },
+ {
+  "id": "der",
+  "area": "A03",
+  "es": "Diagrama entidad-relación",
+  "en": "Entity-Relationship Diagram",
+  "sigla": "ERD",
+  "simple": "Dibuja las entidades de datos y cómo se vinculan.",
+  "formal": "ERD (Entity-Relationship Diagram): modelo de entidades, atributos, claves, relaciones y cardinalidades.",
+  "proposito": "Diseñar y comunicar la estructura de datos.",
+  "funcionamiento": "Se identifican entidades y claves, se definen cardinalidades y las relaciones muchos a muchos se resuelven con tabla intermedia.",
+  "componentes": [
+   "Entidades",
+   "Atributos",
+   "Claves",
+   "Cardinalidades"
+  ],
+  "ventajas": [
+   "Base del esquema relacional"
+  ],
+  "limitaciones": [
+   "No representa flujos ni procesos"
+  ],
+  "comparacion": "El diagrama de clases incluye comportamiento; el ERD se centra en datos.",
+  "usar": "Al diseñar bases y revisar integridad.",
+  "evitar": "Para documentar la secuencia de una API.",
+  "ejemploSimple": "Un hogar tiene varias personas.",
+  "ejemploProfesional": "Se separa vivienda, hogar y persona con claves foráneas y periodo de levantamiento.",
+  "pregunta": "¿Cómo modela una relación muchos a muchos?",
+  "refs": [
+   "postgresql",
+   "dama"
+  ]
+ },
+ {
+  "id": "modelo-conceptual-logico",
+  "area": "A03",
+  "es": "Modelos conceptual, lógico y físico",
+  "en": "Conceptual, Logical and Physical Models",
+  "sigla": "",
+  "simple": "Tres niveles de detalle: ideas del negocio, estructura y tecnología concreta.",
+  "formal": "El conceptual define entidades y relaciones de negocio; el lógico, atributos y claves independientes del motor; el físico, tipos, índices y particiones.",
+  "proposito": "Separar decisiones de negocio de decisiones técnicas.",
+  "funcionamiento": "Se refina de conceptual a físico manteniendo trazabilidad.",
+  "componentes": [
+   "Conceptual",
+   "Lógico",
+   "Físico"
+  ],
+  "ventajas": [
+   "Cambiar de motor afecta sobre todo el físico"
+  ],
+  "limitaciones": [
+   "Mantener tres niveles cuesta"
+  ],
+  "comparacion": "Esta separación también se aplica a arquitectura: lo lógico no nombra productos.",
+  "usar": "En diseño de datos relevante.",
+  "evitar": "Para una tabla temporal.",
+  "ejemploSimple": "Persona, luego sus atributos, luego el tipo de cada columna.",
+  "ejemploProfesional": "El físico particiona las respuestas por periodo sin alterar el modelo lógico.",
+  "pregunta": "¿En cuál nivel definiría un índice?",
+  "refs": [
+   "dama"
+  ]
+ },
+ {
+  "id": "dfd",
+  "area": "A03",
+  "es": "Diagrama de flujo de datos",
+  "en": "Data Flow Diagram",
+  "sigla": "DFD",
+  "simple": "Muestra por dónde viajan y dónde se guardan los datos.",
+  "formal": "DFD (Data Flow Diagram): representación con entidades externas, procesos, almacenes y flujos, a menudo con límites de confianza.",
+  "proposito": "Analizar movimiento de datos y amenazas.",
+  "funcionamiento": "Se descompone en niveles y se marcan las fronteras de confianza para el modelado de amenazas.",
+  "componentes": [
+   "Entidades externas",
+   "Procesos",
+   "Almacenes",
+   "Flujos",
+   "Límites de confianza"
+  ],
+  "ventajas": [
+   "Simple",
+   "Útil en seguridad y privacidad"
+  ],
+  "limitaciones": [
+   "No muestra control ni tiempo"
+  ],
+  "comparacion": "El diagrama de flujo muestra decisiones; el DFD, datos.",
+  "usar": "En modelado de amenazas y linaje.",
+  "evitar": "Para describir lógica condicional.",
+  "ejemploSimple": "Formulario, validador y base.",
+  "ejemploProfesional": "Se marca que los datos identificables cruzan de la red pública a la interna y se exige cifrado.",
+  "pregunta": "¿Qué es un límite de confianza?",
+  "refs": [
+   "owasp"
+  ]
+ },
+ {
+  "id": "linaje-diagrama",
+  "area": "A03",
+  "es": "Diagrama de linaje de datos",
+  "en": "Data Lineage Diagram",
+  "sigla": "",
+  "simple": "El recorrido de un dato desde su origen hasta el resultado.",
+  "formal": "Representación de fuentes, transformaciones y destinos de datos, a nivel de conjunto o de columna.",
+  "proposito": "Explicar resultados, auditar y evaluar impacto.",
+  "funcionamiento": "Se capturan metadatos de procesos y se enlazan entradas con salidas y versiones.",
+  "componentes": [
+   "Fuentes",
+   "Transformaciones",
+   "Destinos",
+   "Versiones"
+  ],
+  "ventajas": [
+   "Reproducibilidad",
+   "Análisis de impacto"
+  ],
+  "limitaciones": [
+   "Difícil de mantener a mano"
+  ],
+  "comparacion": "El DFD muestra flujos de diseño; el linaje rastrea la procedencia real de datos concretos.",
+  "usar": "En producción de cifras oficiales.",
+  "evitar": "En datos descartables.",
+  "ejemploSimple": "Saber de qué archivo salió un total.",
+  "ejemploProfesional": "Desde una celda publicada se rastrea el programa, versión y lote que la originó.",
+  "pregunta": "¿Qué linaje necesitaría para corregir una cifra?",
+  "refs": [
+   "dama"
+  ]
+ },
+ {
+  "id": "notacion-leyenda",
+  "area": "A03",
+  "es": "Leyenda y convenciones de diagramas",
+  "en": "Diagram Key and Conventions",
+  "sigla": "",
+  "simple": "La explicación de qué significa cada forma, color y flecha.",
+  "formal": "Conjunto de convenciones de título, alcance, leyenda, etiquetas y dirección que hacen autoexplicativo un diagrama.",
+  "proposito": "Evitar interpretaciones distintas.",
+  "funcionamiento": "Cada elemento tiene nombre, tipo y responsabilidad; cada flecha, un verbo y protocolo.",
+  "componentes": [
+   "Título",
+   "Leyenda",
+   "Etiquetas",
+   "Fecha y versión"
+  ],
+  "ventajas": [
+   "Lectura sin el autor"
+  ],
+  "limitaciones": [
+   "Exige disciplina"
+  ],
+  "comparacion": "Un estándar como UML define notación; C4 deja libertad y por eso la leyenda es esencial.",
+  "usar": "En todo diagrama compartido.",
+  "evitar": "No conviene omitirlas salvo en un boceto de pizarra efímero.",
+  "ejemploSimple": "Línea punteada igual a comunicación asíncrona.",
+  "ejemploProfesional": "La revisión rechaza flechas sin etiqueta ni dirección de dependencia.",
+  "pregunta": "¿Qué errores comunes busca al revisar un diagrama?",
+  "refs": [
+   "c4"
+  ]
+ },
+ {
+  "id": "diagramas-como-codigo",
+  "area": "A03",
+  "es": "Diagramas como código",
+  "en": "Diagrams as Code",
+  "sigla": "",
+  "simple": "Escribir el diagrama en texto y generar la imagen.",
+  "formal": "Práctica de definir modelos y vistas en lenguajes textuales versionados, renderizados por herramientas como PlantUML, Mermaid o Structurizr.",
+  "proposito": "Mantener diagramas revisables y sincronizados.",
+  "funcionamiento": "El texto se revisa en solicitudes de cambio y un proceso genera las imágenes.",
+  "componentes": [
+   "Fuente textual",
+   "Control de versiones",
+   "Generador"
+  ],
+  "ventajas": [
+   "Historial",
+   "Revisión",
+   "Automatización"
+  ],
+  "limitaciones": [
+   "Menor control visual",
+   "Requiere aprender sintaxis"
+  ],
+  "comparacion": "Las herramientas de dibujo dan libertad pero dificultan comparar versiones.",
+  "usar": "En documentación que vive junto al código.",
+  "evitar": "En una lluvia de ideas rápida.",
+  "ejemploSimple": "Editar una línea para agregar un servicio.",
+  "ejemploProfesional": "La integración continua falla si el diagrama no compila.",
+  "pregunta": "¿Garantiza esto que el diagrama sea correcto?",
+  "refs": [
+   "c4",
+   "git"
+  ]
+ },
+ {
+  "id": "modelo-amenazas",
+  "area": "A03",
+  "es": "Modelo de amenazas",
+  "en": "Threat Model",
+  "sigla": "",
+  "simple": "Pensar qué puede salir mal en seguridad sobre un dibujo del sistema.",
+  "formal": "Análisis estructurado de activos, flujos, amenazas y controles, con marcos como STRIDE (Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege).",
+  "proposito": "Incorporar seguridad en el diseño.",
+  "funcionamiento": "Se diagraman flujos y límites, se enumeran amenazas por elemento, se priorizan y se asignan mitigaciones.",
+  "componentes": [
+   "Activos",
+   "Flujos",
+   "Amenazas",
+   "Controles",
+   "Riesgo residual"
+  ],
+  "ventajas": [
+   "Detecta fallos antes de construir"
+  ],
+  "limitaciones": [
+   "Depende de la experiencia",
+   "Debe actualizarse"
+  ],
+  "comparacion": "No reemplaza pruebas de penetración: actúa en diseño.",
+  "usar": "En sistemas con datos sensibles o exposición externa.",
+  "evitar": "Como trámite único sin seguimiento.",
+  "ejemploSimple": "Preguntar qué pasa si alguien suplanta a un usuario.",
+  "ejemploProfesional": "Para el portal de informantes se identifica manipulación de identificadores y se exige autorización por objeto.",
+  "pregunta": "¿Qué significa cada letra de STRIDE?",
+  "refs": [
+   "owasp"
+  ]
+ },
+ {
+  "id": "event-storming",
+  "area": "A03",
+  "es": "Tormenta de eventos",
+  "en": "Event Storming",
+  "sigla": "",
+  "simple": "Taller con notas donde se cuenta el proceso mediante hechos ocurridos.",
+  "formal": "Técnica colaborativa que explora un dominio ordenando eventos en el tiempo y agregando comandos, actores, políticas y agregados.",
+  "proposito": "Descubrir el proceso y límites de contexto con expertos.",
+  "funcionamiento": "Se pegan eventos en pasado, se ordenan, se marcan dudas y se agrupan.",
+  "componentes": [
+   "Eventos",
+   "Comandos",
+   "Actores",
+   "Políticas",
+   "Puntos críticos"
+  ],
+  "ventajas": [
+   "Rápido",
+   "Participativo"
+  ],
+  "limitaciones": [
+   "Requiere facilitación",
+   "El resultado es informal"
+  ],
+  "comparacion": "BPMN formaliza un proceso ya entendido; esta técnica lo descubre.",
+  "usar": "Al iniciar el diseño de un dominio.",
+  "evitar": "Cuando el proceso ya está precisamente especificado.",
+  "ejemploSimple": "Nota: Encuesta enviada.",
+  "ejemploProfesional": "El taller revela que la devolución a terreno no tenía responsable definido.",
+  "pregunta": "¿Por qué escribir los eventos en pasado?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "modelo-informacion",
+  "area": "A03",
+  "es": "Modelo de información de referencia",
+  "en": "Information Model",
+  "sigla": "",
+  "simple": "Un vocabulario común de los objetos de información y sus relaciones.",
+  "formal": "Modelo conceptual de objetos de información compartidos, como GSIM (Generic Statistical Information Model) en estadística.",
+  "proposito": "Alinear significados entre procesos y sistemas.",
+  "funcionamiento": "Se definen objetos y relaciones y se mapean los esquemas concretos a ellos.",
+  "componentes": [
+   "Objetos de información",
+   "Definiciones",
+   "Relaciones",
+   "Mapeos"
+  ],
+  "ventajas": [
+   "Interoperabilidad semántica"
+  ],
+  "limitaciones": [
+   "Abstracto",
+   "Exige adopción"
+  ],
+  "comparacion": "Un modelo físico describe tablas; éste, conceptos.",
+  "usar": "Al integrar varios dominios.",
+  "evitar": "Como sustituto del diseño físico.",
+  "ejemploSimple": "Distinguir variable de su valor.",
+  "ejemploProfesional": "Se mapea cada encuesta a conceptos comunes de variable, población y unidad.",
+  "pregunta": "¿Qué aporta un modelo de información frente a un esquema?",
+  "refs": [
+   "ddi",
+   "sdmx"
+  ]
+ },
+ {
+  "id": "matriz-trazabilidad",
+  "area": "A03",
+  "es": "Matriz de trazabilidad",
+  "en": "Traceability Matrix",
+  "sigla": "",
+  "simple": "Tabla que vincula requisitos con componentes y pruebas.",
+  "formal": "Matriz que relaciona requisitos con elementos de diseño, implementación y verificación.",
+  "proposito": "Comprobar cobertura y analizar impacto de cambios.",
+  "funcionamiento": "Cada requisito se enlaza con componentes y pruebas; los vacíos indican omisiones.",
+  "componentes": [
+   "Requisitos",
+   "Componentes",
+   "Pruebas",
+   "Vínculos"
+  ],
+  "ventajas": [
+   "Cobertura verificable"
+  ],
+  "limitaciones": [
+   "Mantención laboriosa"
+  ],
+  "comparacion": "El modelo gráfico muestra estructura; la matriz verifica correspondencias.",
+  "usar": "En contratos y sistemas regulados.",
+  "evitar": "Con un detalle que nadie actualizará.",
+  "ejemploSimple": "El requisito 3 lo cumple el módulo de auditoría y lo prueba el caso 12.",
+  "ejemploProfesional": "Antes de recibir un producto se verifica que cada requisito de seguridad tenga evidencia.",
+  "pregunta": "¿Qué indica un componente sin requisito asociado?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "mapa-aplicaciones",
+  "area": "A03",
+  "es": "Mapa de aplicaciones e interfaces",
+  "en": "Application Cooperation View",
+  "sigla": "",
+  "simple": "Un plano de qué sistemas existen y cuáles intercambian datos.",
+  "formal": "Vista de componentes de aplicación, sus interfaces y flujos de información.",
+  "proposito": "Entender dependencias y planificar cambios.",
+  "funcionamiento": "Se inventarían aplicaciones, se trazan flujos con datos y protocolo y se asignan dueños.",
+  "componentes": [
+   "Aplicaciones",
+   "Interfaces",
+   "Flujos",
+   "Dueños"
+  ],
+  "ventajas": [
+   "Análisis de impacto"
+  ],
+  "limitaciones": [
+   "Ilegible con cientos de enlaces si no se filtra"
+  ],
+  "comparacion": "El de contexto C4 se centra en un sistema; éste, en el conjunto.",
+  "usar": "En integración y modernización.",
+  "evitar": "Sin mantener el inventario.",
+  "ejemploSimple": "Ventas envía pedidos a facturación.",
+  "ejemploProfesional": "El mapa revela un sistema con veinte integraciones punto a punto que se prioriza desacoplar.",
+  "pregunta": "¿Cómo evitaría un mapa imposible de leer?",
+  "refs": [
+   "archimate"
+  ]
+ }
+]

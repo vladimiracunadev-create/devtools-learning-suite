@@ -1,0 +1,940 @@
+[
+ {
+  "id": "triada-cia",
+  "area": "A09",
+  "es": "Confidencialidad, integridad y disponibilidad",
+  "en": "Confidentiality, Integrity and Availability",
+  "sigla": "CIA",
+  "simple": "Los tres objetivos básicos de proteger información.",
+  "formal": "Propiedades de seguridad: acceso solo autorizado, exactitud sin alteración indebida y acceso oportuno. Siglas: CIA: Confidentiality, Integrity, Availability.",
+  "proposito": "Guiar el análisis de riesgo y controles.",
+  "funcionamiento": "Se valora el impacto de perder cada propiedad por activo y se eligen controles.",
+  "componentes": [
+   "Confidencialidad",
+   "Integridad",
+   "Disponibilidad"
+  ],
+  "ventajas": [
+   "Marco simple",
+   "Prioriza controles"
+  ],
+  "limitaciones": [
+   "No cubre por sí solo autenticidad ni privacidad",
+   "Objetivos en tensión"
+  ],
+  "comparacion": "La privacidad trata derechos de las personas; la triada, propiedades de la información.",
+  "usar": "Al clasificar activos.",
+  "evitar": "Tratar los tres como igual de críticos sin analizar.",
+  "ejemploSimple": "Carta cerrada, sin alteraciones y entregada a tiempo.",
+  "ejemploProfesional": "Microdatos con prioridad de confidencialidad y publicación con prioridad de integridad.",
+  "pregunta": "¿Qué propiedad afecta un ransomware?",
+  "refs": [
+   "iso27001"
+  ]
+ },
+ {
+  "id": "gestion-riesgos",
+  "area": "A09",
+  "es": "Gestión de riesgos de seguridad",
+  "en": "Security risk management",
+  "sigla": "",
+  "simple": "Identificar qué puede salir mal y decidir qué hacer.",
+  "formal": "Proceso de identificación, análisis, evaluación y tratamiento del riesgo según impacto y probabilidad.",
+  "proposito": "Invertir donde el riesgo lo justifica.",
+  "funcionamiento": "Se listan activos, amenazas y vulnerabilidades; se trata mitigando, transfiriendo, evitando o aceptando.",
+  "componentes": [
+   "Activos",
+   "Amenazas",
+   "Controles",
+   "Riesgo residual"
+  ],
+  "ventajas": [
+   "Decisiones fundadas",
+   "Priorización"
+  ],
+  "limitaciones": [
+   "Estimaciones subjetivas",
+   "Requiere revisión periódica"
+  ],
+  "comparacion": "La vulnerabilidad es la debilidad; el riesgo combina amenaza, probabilidad e impacto.",
+  "usar": "En proyectos y cambios relevantes.",
+  "evitar": "Como planilla anual sin seguimiento.",
+  "ejemploSimple": "Decidir si vale la pena un seguro.",
+  "ejemploProfesional": "Registro de riesgos de un portal con dueño, plan y riesgo residual aceptado formalmente.",
+  "pregunta": "¿Quién puede aceptar un riesgo residual?",
+  "refs": [
+   "iso27001",
+   "nist-csf"
+  ]
+ },
+ {
+  "id": "sgsi",
+  "area": "A09",
+  "es": "Sistema de gestión de seguridad de la información",
+  "en": "Information Security Management System",
+  "sigla": "SGSI",
+  "simple": "La forma organizada de gestionar la seguridad.",
+  "formal": "Conjunto de políticas, procesos y controles de mejora continua conforme a ISO/IEC 27001. Siglas: SGSI: Sistema de Gestión de Seguridad de la Información; ISO: International Organization for Standardization; IEC: International Electrotechnical Commission; NIST: National Institute of Standards and Technology; CSF: Cybersecurity Framework, marco de ciberseguridad.",
+  "proposito": "Gestionar la seguridad de forma sistemática.",
+  "funcionamiento": "Define alcance, evalúa riesgos, selecciona controles, audita y mejora.",
+  "componentes": [
+   "Alcance",
+   "Política",
+   "Declaración de aplicabilidad",
+   "Auditoría"
+  ],
+  "ventajas": [
+   "Orden y evidencia",
+   "Mejora continua"
+  ],
+  "limitaciones": [
+   "Certificar no garantiza invulnerabilidad",
+   "Esfuerzo documental"
+  ],
+  "comparacion": "ISO/IEC 27001 fija requisitos; NIST CSF organiza resultados.",
+  "usar": "Cuando se necesita gobierno formal.",
+  "evitar": "Como papeleo desligado de la operación.",
+  "ejemploSimple": "Un plan de salud con controles periódicos.",
+  "ejemploProfesional": "Alcance sobre la plataforma de recolección con revisión por la dirección.",
+  "pregunta": "¿Qué es la declaración de aplicabilidad?",
+  "refs": [
+   "iso27001"
+  ]
+ },
+ {
+  "id": "nist-csf-marco",
+  "area": "A09",
+  "es": "Marco de ciberseguridad NIST",
+  "en": "NIST Cybersecurity Framework",
+  "sigla": "CSF",
+  "simple": "Guía para ordenar la ciberseguridad.",
+  "formal": "Marco voluntario; su versión 2.0 tiene las funciones Gobernar, Identificar, Proteger, Detectar, Responder y Recuperar. Siglas: NIST: National Institute of Standards and Technology; CSF: Cybersecurity Framework, marco de ciberseguridad; ISO: International Organization for Standardization; IEC: International Electrotechnical Commission.",
+  "proposito": "Evaluar madurez y planificar brechas.",
+  "funcionamiento": "Se compara perfil actual con objetivo y se priorizan acciones.",
+  "componentes": [
+   "Funciones",
+   "Categorías",
+   "Perfiles",
+   "Niveles"
+  ],
+  "ventajas": [
+   "Lenguaje común",
+   "Adaptable"
+  ],
+  "limitaciones": [
+   "No es una certificación",
+   "Requiere traducir a controles"
+  ],
+  "comparacion": "Complementa ISO/IEC 27001 más que reemplazarlo.",
+  "usar": "Para diagnóstico y hoja de ruta.",
+  "evitar": "Usarlo como lista de productos a comprar.",
+  "ejemploSimple": "Una revisión médica por sistemas.",
+  "ejemploProfesional": "Perfil objetivo para una institución con brechas priorizadas en detección y recuperación.",
+  "pregunta": "¿Qué función agregó la versión 2.0?",
+  "refs": [
+   "nist-csf"
+  ]
+ },
+ {
+  "id": "autenticacion-autorizacion",
+  "area": "A09",
+  "es": "Autenticación y autorización",
+  "en": "Authentication and authorization",
+  "sigla": "AuthN/AuthZ",
+  "simple": "Saber quién eres y qué puedes hacer.",
+  "formal": "La autenticación verifica identidad; la autorización decide permisos sobre recursos. Siglas: API: Application Programming Interface, interfaz de programación.",
+  "proposito": "Controlar acceso.",
+  "funcionamiento": "Primero se comprueban credenciales y luego se evalúan políticas en cada operación.",
+  "componentes": [
+   "Identidad",
+   "Credenciales",
+   "Políticas",
+   "Recursos"
+  ],
+  "ventajas": [
+   "Control y trazabilidad"
+  ],
+  "limitaciones": [
+   "Confundirlas deja accesos abiertos",
+   "Sesiones robadas"
+  ],
+  "comparacion": "Iniciar sesión no implica poder ver cualquier registro.",
+  "usar": "En toda aplicación y API.",
+  "evitar": "Autorizar solo ocultando botones en la interfaz.",
+  "ejemploSimple": "Carnet en la puerta y llave para una oficina.",
+  "ejemploProfesional": "La API verifica en el servidor que el usuario tenga permiso sobre esa región.",
+  "pregunta": "¿Qué es un control de acceso a nivel de objeto?",
+  "refs": [
+   "owasp"
+  ]
+ },
+ {
+  "id": "mfa",
+  "area": "A09",
+  "es": "Autenticación multifactor",
+  "en": "Multi-Factor Authentication",
+  "sigla": "MFA",
+  "simple": "Pedir más de una prueba de identidad.",
+  "formal": "Autenticación con factores de categorías distintas: saber, tener, ser. Siglas: MFA: Multi-Factor Authentication, autenticación multifactor; SMS: Short Message Service, mensaje de texto; FIDO2: estándar de autenticación de la alianza FIDO (Fast IDentity Online).",
+  "proposito": "Resistir robo de contraseñas.",
+  "funcionamiento": "Tras la clave se exige un segundo factor como aplicación, llave física o biometría.",
+  "componentes": [
+   "Factores",
+   "Proveedor de identidad",
+   "Recuperación"
+  ],
+  "ventajas": [
+   "Gran reducción de riesgo"
+  ],
+  "limitaciones": [
+   "Fatiga de notificaciones",
+   "Recuperación débil la anula"
+  ],
+  "comparacion": "Dos contraseñas no son dos factores.",
+  "usar": "En accesos administrativos y remotos.",
+  "evitar": "Depender de SMS en cuentas críticas si hay alternativas.",
+  "ejemploSimple": "Clave más el teléfono.",
+  "ejemploProfesional": "Llaves FIDO2 para administradores y aplicación autenticadora para el resto.",
+  "pregunta": "¿Qué factor resiste el phishing?",
+  "refs": [
+   "nist-csf",
+   "owasp"
+  ]
+ },
+ {
+  "id": "sso",
+  "area": "A09",
+  "es": "Inicio de sesión único",
+  "en": "Single Sign-On",
+  "sigla": "SSO",
+  "simple": "Una sola entrada para varios sistemas.",
+  "formal": "Delegación de autenticación a un proveedor de identidad compartido mediante protocolos como OIDC o SAML. Siglas: SSO: Single Sign-On, inicio de sesión único; OIDC: OpenID Connect; SAML: Security Assertion Markup Language; MFA: Multi-Factor Authentication, autenticación multifactor.",
+  "proposito": "Simplificar y centralizar el control de acceso.",
+  "funcionamiento": "La aplicación redirige al proveedor y recibe una aserción o token válido.",
+  "componentes": [
+   "Proveedor de identidad",
+   "Aplicaciones",
+   "Aserciones",
+   "Sesiones"
+  ],
+  "ventajas": [
+   "Menos contraseñas",
+   "Baja centralizada"
+  ],
+  "limitaciones": [
+   "Punto crítico de falla y ataque",
+   "Cierre de sesión complejo"
+  ],
+  "comparacion": "No resuelve la autorización de cada aplicación.",
+  "usar": "Con varios sistemas y directorio corporativo.",
+  "evitar": "Sin MFA ni contingencia.",
+  "ejemploSimple": "Una credencial para todo el edificio.",
+  "ejemploProfesional": "Acceso institucional a portales internos con baja inmediata al desvincularse.",
+  "pregunta": "¿Qué riesgo introduce y cómo lo mitiga?",
+  "refs": [
+   "oidc"
+  ]
+ },
+ {
+  "id": "oauth2",
+  "area": "A09",
+  "es": "Autorización delegada OAuth 2.0",
+  "en": "OAuth 2.0",
+  "sigla": "",
+  "simple": "Dar permiso a una aplicación sin entregarle la contraseña.",
+  "formal": "Marco de autorización delegada que emite tokens de acceso con alcance limitado. Siglas: OAuth: Open Authorization, autorización abierta; API: Application Programming Interface, interfaz de programación; PKCE: Proof Key for Code Exchange; OIDC: OpenID Connect.",
+  "proposito": "Acceso a API en nombre de un usuario o servicio.",
+  "funcionamiento": "El cliente obtiene un código o usa sus credenciales y canjea un token; PKCE protege el código.",
+  "componentes": [
+   "Servidor de autorización",
+   "Cliente",
+   "Servidor de recursos",
+   "Token"
+  ],
+  "ventajas": [
+   "Alcances limitados",
+   "Revocación"
+  ],
+  "limitaciones": [
+   "Mala configuración de redirecciones",
+   "Token portador robable"
+  ],
+  "comparacion": "OAuth autoriza; OIDC agrega identidad.",
+  "usar": "Para API y aplicaciones de terceros.",
+  "evitar": "Usar el flujo implícito o de contraseña en diseños nuevos.",
+  "ejemploSimple": "Llave de valet que solo mueve el auto.",
+  "ejemploProfesional": "Servicio batch con client credentials y alcance de solo lectura.",
+  "pregunta": "¿Qué flujo usaría para una aplicación web pública?",
+  "refs": [
+   "oauth"
+  ]
+ },
+ {
+  "id": "oidc",
+  "area": "A09",
+  "es": "Conexión de identidad OpenID",
+  "en": "OpenID Connect",
+  "sigla": "OIDC",
+  "simple": "Capa de identidad sobre OAuth.",
+  "formal": "Protocolo que entrega un ID token firmado con datos verificables del usuario. Siglas: OIDC: OpenID Connect; OAuth: Open Authorization, autorización abierta; ID: identificador; SAML: Security Assertion Markup Language; XML: eXtensible Markup Language; JSON: JavaScript Object Notation.",
+  "proposito": "Autenticar usuarios entre dominios.",
+  "funcionamiento": "El cliente solicita el alcance openid y valida firma, emisor, audiencia y expiración.",
+  "componentes": [
+   "ID token",
+   "Proveedor",
+   "Claims",
+   "Endpoint de claves"
+  ],
+  "ventajas": [
+   "Estándar interoperable"
+  ],
+  "limitaciones": [
+   "Validación incompleta permite suplantación",
+   "Dependencia del proveedor"
+  ],
+  "comparacion": "SAML usa XML y es común en entornos heredados; OIDC usa JSON.",
+  "usar": "Para inicio de sesión moderno.",
+  "evitar": "Usar el token de acceso como prueba de identidad.",
+  "ejemploSimple": "Un pasaporte firmado.",
+  "ejemploProfesional": "Portal que autentica con el proveedor institucional y mapea claims a roles.",
+  "pregunta": "¿Qué verifica en un ID token?",
+  "refs": [
+   "oidc"
+  ]
+ },
+ {
+  "id": "jwt",
+  "area": "A09",
+  "es": "Token web en formato JSON",
+  "en": "JSON Web Token",
+  "sigla": "JWT",
+  "simple": "Un texto firmado con datos sobre una sesión o permiso.",
+  "formal": "Formato compacto de claims firmado y opcionalmente cifrado. Siglas: JSON: JavaScript Object Notation; JWT: JSON Web Token; API: Application Programming Interface, interfaz de programación.",
+  "proposito": "Transportar afirmaciones verificables.",
+  "funcionamiento": "Encabezado, carga y firma en base64url; el receptor valida firma, algoritmo y expiración.",
+  "componentes": [
+   "Encabezado",
+   "Claims",
+   "Firma",
+   "Claves"
+  ],
+  "ventajas": [
+   "Verificación sin consultar estado"
+  ],
+  "limitaciones": [
+   "Difícil de revocar",
+   "La carga es legible si no se cifra"
+  ],
+  "comparacion": "Una sesión opaca requiere consulta pero se revoca de inmediato.",
+  "usar": "En API con expiración corta.",
+  "evitar": "Guardar datos sensibles en la carga.",
+  "ejemploSimple": "Un boleto con sello.",
+  "ejemploProfesional": "Token de cinco minutos validado por cada servicio con la clave pública publicada.",
+  "pregunta": "¿Cómo revoca un token antes de que expire?",
+  "refs": [
+   "oidc",
+   "oauth"
+  ]
+ },
+ {
+  "id": "rbac-abac",
+  "area": "A09",
+  "es": "Control de acceso por roles y por atributos",
+  "en": "Role-Based and Attribute-Based Access Control",
+  "sigla": "RBAC/ABAC",
+  "simple": "Permisos según cargo o según condiciones.",
+  "formal": "RBAC asigna permisos a roles; ABAC evalúa atributos de sujeto, recurso, acción y contexto. Siglas: RBAC: Role-Based Access Control, control por roles; ABAC: Attribute-Based Access Control, control por atributos.",
+  "proposito": "Gestionar permisos a escala.",
+  "funcionamiento": "El motor combina rol o políticas y decide permitir o denegar por defecto.",
+  "componentes": [
+   "Roles",
+   "Atributos",
+   "Políticas",
+   "Motor de decisión"
+  ],
+  "ventajas": [
+   "RBAC simple y auditable",
+   "ABAC granular"
+  ],
+  "limitaciones": [
+   "Explosión de roles",
+   "Políticas ABAC difíciles de auditar"
+  ],
+  "comparacion": "Suelen combinarse: rol para lo general y atributo para el territorio.",
+  "usar": "Según complejidad de reglas.",
+  "evitar": "Crear un rol por cada persona.",
+  "ejemploSimple": "Guardia: por cargo o por hora y lugar.",
+  "ejemploProfesional": "Analista ve solo microdatos de su proyecto y dentro de la red institucional.",
+  "pregunta": "¿Cuándo pasaría de RBAC a ABAC?",
+  "refs": [
+   "nist-zt"
+  ]
+ },
+ {
+  "id": "minimo-privilegio",
+  "area": "A09",
+  "es": "Principio de mínimo privilegio",
+  "en": "Principle of least privilege",
+  "sigla": "",
+  "simple": "Dar solo los permisos necesarios.",
+  "formal": "Cada identidad recibe los accesos mínimos y por el tiempo requerido. Siglas: API: Application Programming Interface, interfaz de programación; DDL: Data Definition Language, lenguaje de definición de datos.",
+  "proposito": "Reducir el daño de errores o robo.",
+  "funcionamiento": "Se parte sin permisos, se concede por función y se revisa periódicamente.",
+  "componentes": [
+   "Roles",
+   "Revisión",
+   "Accesos temporales"
+  ],
+  "ventajas": [
+   "Menor impacto"
+  ],
+  "limitaciones": [
+   "Fricción operativa",
+   "Requiere mantenimiento"
+  ],
+  "comparacion": "La segregación de funciones además impide que una persona complete sola una acción crítica.",
+  "usar": "Siempre.",
+  "evitar": "Usar cuentas administradoras para tareas diarias.",
+  "ejemploSimple": "Llave de una sala, no de todo el edificio.",
+  "ejemploProfesional": "La cuenta de la API solo lee y escribe sus tablas, sin permisos de DDL.",
+  "pregunta": "¿Cómo detecta permisos excesivos?",
+  "refs": [
+   "nist-zt"
+  ]
+ },
+ {
+  "id": "zero-trust",
+  "area": "A09",
+  "es": "Confianza cero",
+  "en": "Zero Trust",
+  "sigla": "ZT",
+  "simple": "No confiar por estar dentro de la red.",
+  "formal": "Modelo de NIST SP 800-207 que exige verificación continua por solicitud según identidad, dispositivo y contexto. Siglas: ZT: Zero Trust, confianza cero; NIST: National Institute of Standards and Technology; SP: Special Publication (publicación especial del NIST).",
+  "proposito": "Reducir movimiento lateral.",
+  "funcionamiento": "Un punto de decisión evalúa políticas y un punto de aplicación permite cada acceso.",
+  "componentes": [
+   "Motor de políticas",
+   "Punto de aplicación",
+   "Identidad",
+   "Telemetría"
+  ],
+  "ventajas": [
+   "Contención",
+   "Acceso remoto coherente"
+  ],
+  "limitaciones": [
+   "Adopción gradual",
+   "No es un producto"
+  ],
+  "comparacion": "El modelo perimetral confía en la red interna.",
+  "usar": "En entornos distribuidos y remotos.",
+  "evitar": "Comprar una herramienta y declararlo resuelto.",
+  "ejemploSimple": "Pedir credencial en cada puerta.",
+  "ejemploProfesional": "Acceso a microdatos con identidad, dispositivo conforme y sesión breve.",
+  "pregunta": "¿Qué primer paso daría para adoptarlo?",
+  "refs": [
+   "nist-zt"
+  ]
+ },
+ {
+  "id": "defensa-profundidad",
+  "area": "A09",
+  "es": "Defensa en profundidad",
+  "en": "Defense in depth",
+  "sigla": "",
+  "simple": "Varias barreras de protección.",
+  "formal": "Estrategia de controles independientes en capas preventivas, detectivas y correctivas. Siglas: WAF: Web Application Firewall; API: Application Programming Interface, interfaz de programación.",
+  "proposito": "Que una falla no comprometa todo.",
+  "funcionamiento": "Red, identidad, aplicación, datos y monitoreo se refuerzan entre sí.",
+  "componentes": [
+   "Capas",
+   "Controles",
+   "Detección",
+   "Respuesta"
+  ],
+  "ventajas": [
+   "Resiliencia"
+  ],
+  "limitaciones": [
+   "Costo y complejidad",
+   "Capas redundantes sin gestión"
+  ],
+  "comparacion": "No es lo mismo que Zero Trust, aunque se complementan.",
+  "usar": "En sistemas con datos sensibles.",
+  "evitar": "Apilar herramientas que nadie vigila.",
+  "ejemploSimple": "Cerradura, alarma y caja fuerte.",
+  "ejemploProfesional": "WAF, autorización en API, cifrado de datos y alertas de acceso anómalo.",
+  "pregunta": "¿Qué capas pondría a un portal de datos?",
+  "refs": [
+   "nist-csf"
+  ]
+ },
+ {
+  "id": "cifrado-transito-reposo",
+  "area": "A09",
+  "es": "Cifrado en tránsito y en reposo",
+  "en": "Encryption in transit and at rest",
+  "sigla": "",
+  "simple": "Proteger datos mientras viajan y mientras se guardan.",
+  "formal": "Cifrado de canales con TLS y de almacenamiento o campos con claves gestionadas. Siglas: TLS: Transport Layer Security; AES: Advanced Encryption Standard, estándar de cifrado avanzado.",
+  "proposito": "Impedir lectura no autorizada.",
+  "funcionamiento": "TLS negocia claves; en reposo se cifra disco, base o columna con AES.",
+  "componentes": [
+   "Algoritmos",
+   "Claves",
+   "Certificados",
+   "Gestor de claves"
+  ],
+  "ventajas": [
+   "Protege ante interceptación y robo de discos"
+  ],
+  "limitaciones": [
+   "No protege de una aplicación autorizada comprometida",
+   "Claves perdidas equivalen a datos perdidos"
+  ],
+  "comparacion": "El cifrado de disco no oculta datos a quien consulta la base.",
+  "usar": "Siempre en tránsito y para datos sensibles en reposo.",
+  "evitar": "Crear algoritmos propios.",
+  "ejemploSimple": "Candado al camión y a la bodega.",
+  "ejemploProfesional": "TLS 1.3 en servicios, respaldos cifrados y claves separadas de los datos.",
+  "pregunta": "¿Qué amenaza no cubre el cifrado en reposo?",
+  "refs": [
+   "nist-csf",
+   "owasp"
+  ]
+ },
+ {
+  "id": "tls",
+  "area": "A09",
+  "es": "Seguridad de la capa de transporte",
+  "en": "Transport Layer Security",
+  "sigla": "TLS",
+  "simple": "El candado de las conexiones.",
+  "formal": "Protocolo que aporta confidencialidad, integridad y autenticación del servidor, y opcionalmente del cliente. Siglas: TLS: Transport Layer Security.",
+  "proposito": "Proteger comunicaciones.",
+  "funcionamiento": "El saludo verifica el certificado y acuerda claves de sesión.",
+  "componentes": [
+   "Certificado",
+   "Autoridad certificadora",
+   "Claves",
+   "Suites"
+  ],
+  "ventajas": [
+   "Ampliamente soportado"
+  ],
+  "limitaciones": [
+   "Certificados vencidos cortan servicios",
+   "Terminación expone tráfico interno"
+  ],
+  "comparacion": "mTLS autentica ambos extremos.",
+  "usar": "En todo tráfico, interno y externo.",
+  "evitar": "Desactivar la validación del certificado.",
+  "ejemploSimple": "Sobre sellado con remitente verificado.",
+  "ejemploProfesional": "Renovación automática y alerta 30 días antes del vencimiento.",
+  "pregunta": "¿Qué agrega mTLS?",
+  "refs": [
+   "rfc9110",
+   "nist-zt"
+  ]
+ },
+ {
+  "id": "pki",
+  "area": "A09",
+  "es": "Infraestructura de clave pública",
+  "en": "Public Key Infrastructure",
+  "sigla": "PKI",
+  "simple": "El sistema que emite y verifica certificados.",
+  "formal": "Conjunto de autoridades, políticas y certificados que vinculan claves con identidades. Siglas: PKI: Public Key Infrastructure, infraestructura de clave pública; TLS: Transport Layer Security.",
+  "proposito": "Confiar en claves públicas.",
+  "funcionamiento": "Una autoridad firma certificados, hay cadena de confianza y revocación.",
+  "componentes": [
+   "Autoridad raíz",
+   "Intermedias",
+   "Certificados",
+   "Revocación"
+  ],
+  "ventajas": [
+   "Identidad verificable",
+   "Firma digital"
+  ],
+  "limitaciones": [
+   "Raíz comprometida afecta todo",
+   "Gestión compleja"
+  ],
+  "comparacion": "La clave privada firma o descifra; la pública verifica o cifra.",
+  "usar": "Para TLS, firmas y mTLS.",
+  "evitar": "Compartir claves privadas.",
+  "ejemploSimple": "Un registro civil digital.",
+  "ejemploProfesional": "Autoridad interna con rotación automática de certificados de servicio.",
+  "pregunta": "¿Para qué sirve una autoridad intermedia?",
+  "refs": [
+   "nist-zt"
+  ]
+ },
+ {
+  "id": "gestion-secretos",
+  "area": "A09",
+  "es": "Gestión de secretos",
+  "en": "Secrets management",
+  "sigla": "",
+  "simple": "Guardar claves y contraseñas de forma controlada.",
+  "formal": "Almacenamiento, entrega, rotación y auditoría centralizados de credenciales y claves.",
+  "proposito": "Evitar secretos dispersos.",
+  "funcionamiento": "La aplicación se identifica y recibe el secreto, idealmente temporal.",
+  "componentes": [
+   "Bóveda",
+   "Identidad de carga",
+   "Rotación",
+   "Auditoría"
+  ],
+  "ventajas": [
+   "Menos fugas",
+   "Revocación"
+  ],
+  "limitaciones": [
+   "La bóveda es crítica",
+   "Problema del primer secreto"
+  ],
+  "comparacion": "Un archivo .env no rota ni audita.",
+  "usar": "En todo sistema con credenciales.",
+  "evitar": "Guardar claves en código o imágenes.",
+  "ejemploSimple": "Una caja fuerte con registro de aperturas.",
+  "ejemploProfesional": "Credenciales de base temporales y escaneo de secretos en el repositorio.",
+  "pregunta": "¿Qué hace si un secreto llegó a Git?",
+  "refs": [
+   "owasp",
+   "git"
+  ]
+ },
+ {
+  "id": "hash-contrasenas",
+  "area": "A09",
+  "es": "Hash de contraseñas y sal",
+  "en": "Password hashing and salting",
+  "sigla": "",
+  "simple": "Guardar una huella de la clave, no la clave.",
+  "formal": "Función unidireccional lenta, como Argon2id o bcrypt, con sal única por usuario. Siglas: MD5: Message Digest 5, función de resumen obsoleta.",
+  "proposito": "Resistir ataques si se filtra la base.",
+  "funcionamiento": "Se calcula el hash con sal y costo; al entrar se compara.",
+  "componentes": [
+   "Algoritmo",
+   "Sal",
+   "Factor de costo"
+  ],
+  "ventajas": [
+   "Sin recuperar claves en claro"
+  ],
+  "limitaciones": [
+   "Claves débiles siguen vulnerables",
+   "Ajustar costo"
+  ],
+  "comparacion": "El cifrado es reversible; el hash no. SHA-256 rápido no basta.",
+  "usar": "Al almacenar contraseñas.",
+  "evitar": "Usar MD5 o hash sin sal.",
+  "ejemploSimple": "Huella que no permite reconstruir el dedo.",
+  "ejemploProfesional": "Migrar hashes antiguos a Argon2id al próximo inicio de sesión.",
+  "pregunta": "¿Para qué sirve la sal?",
+  "refs": [
+   "owasp"
+  ]
+ },
+ {
+  "id": "owasp-top10",
+  "area": "A09",
+  "es": "Lista OWASP Top Ten",
+  "en": "OWASP Top Ten",
+  "sigla": "OWASP",
+  "simple": "Los riesgos web más relevantes.",
+  "formal": "Documento de concienciación con las principales categorías de riesgo de aplicaciones, como control de acceso roto e inyección. Siglas: OWASP: Open Worldwide Application Security Project; ASVS: Application Security Verification Standard de OWASP; API: Application Programming Interface, interfaz de programación.",
+  "proposito": "Priorizar defensas.",
+  "funcionamiento": "Se revisa diseño y pruebas contra cada categoría.",
+  "componentes": [
+   "Categorías",
+   "Ejemplos",
+   "Mitigaciones"
+  ],
+  "ventajas": [
+   "Referencia común"
+  ],
+  "limitaciones": [
+   "No es un estándar de verificación completo",
+   "Cambia entre ediciones"
+  ],
+  "comparacion": "ASVS ofrece requisitos verificables más detallados.",
+  "usar": "Para capacitación y revisión inicial.",
+  "evitar": "Declarar seguro un sistema solo por cubrirlo.",
+  "ejemploSimple": "Lista de errores frecuentes al conducir.",
+  "ejemploProfesional": "Revisión de la API contra control de acceso, inyección y configuración insegura.",
+  "pregunta": "¿Cómo prueba el control de acceso roto?",
+  "refs": [
+   "owasp"
+  ]
+ },
+ {
+  "id": "inyeccion-sql",
+  "area": "A09",
+  "es": "Inyección SQL",
+  "en": "SQL injection",
+  "sigla": "SQLi",
+  "simple": "Engañar a la base metiendo órdenes en un campo.",
+  "formal": "Vulnerabilidad en que datos no confiables se interpretan como parte de una sentencia. Siglas: SQL: Structured Query Language, lenguaje de consulta; SQLi: SQL injection, inyección SQL (Structured Query Language); ORM: Object-Relational Mapping, mapeo objeto-relacional.",
+  "proposito": "Comprender y prevenir el robo o alteración de datos.",
+  "funcionamiento": "Al concatenar texto, la entrada cambia la consulta.",
+  "componentes": [
+   "Entrada",
+   "Consulta dinámica",
+   "Permisos"
+  ],
+  "ventajas": [
+   "Se evita con consultas parametrizadas"
+  ],
+  "limitaciones": [
+   "Los ORM también fallan con SQL crudo",
+   "Permisos amplios agravan"
+  ],
+  "comparacion": "Escapar manualmente es frágil; parametrizar separa código de datos.",
+  "usar": "En revisión de código y pruebas.",
+  "evitar": "Construir SQL concatenando entradas.",
+  "ejemploSimple": "Escribir una orden en un formulario y que la obedezcan.",
+  "ejemploProfesional": "Reemplazar concatenación por parámetros y limitar la cuenta de la aplicación.",
+  "pregunta": "¿Cómo corregiría una consulta concatenada?",
+  "refs": [
+   "owasp",
+   "postgresql"
+  ]
+ },
+ {
+  "id": "waf",
+  "area": "A09",
+  "es": "Cortafuegos de aplicaciones web",
+  "en": "Web Application Firewall",
+  "sigla": "WAF",
+  "simple": "Filtro de peticiones web maliciosas.",
+  "formal": "Control que inspecciona tráfico HTTP con reglas para bloquear patrones de ataque. Siglas: WAF: Web Application Firewall; HTTP: HyperText Transfer Protocol.",
+  "proposito": "Mitigar y ganar tiempo.",
+  "funcionamiento": "Se ubica delante de la aplicación, primero en observación y luego bloqueando.",
+  "componentes": [
+   "Reglas",
+   "Modo detección",
+   "Registros"
+  ],
+  "ventajas": [
+   "Parche virtual",
+   "Visibilidad"
+  ],
+  "limitaciones": [
+   "Falsos positivos",
+   "Evadible"
+  ],
+  "comparacion": "No reemplaza corregir el código ni el cortafuegos de red.",
+  "usar": "En aplicaciones expuestas.",
+  "evitar": "Como única protección.",
+  "ejemploSimple": "Un guardia que revisa paquetes.",
+  "ejemploProfesional": "Regla temporal ante una vulnerabilidad mientras se despliega el parche.",
+  "pregunta": "¿Qué diferencia un WAF de un firewall de red?",
+  "refs": [
+   "owasp"
+  ]
+ },
+ {
+  "id": "gestion-vulnerabilidades",
+  "area": "A09",
+  "es": "Gestión de vulnerabilidades",
+  "en": "Vulnerability management",
+  "sigla": "",
+  "simple": "Encontrar, priorizar y corregir debilidades.",
+  "formal": "Ciclo continuo de inventario, detección, priorización, remediación y verificación. Siglas: CVSS: Common Vulnerability Scoring System.",
+  "proposito": "Reducir la ventana de explotación.",
+  "funcionamiento": "Escaneos y avisos se priorizan por explotación, exposición y severidad CVSS.",
+  "componentes": [
+   "Inventario",
+   "Escáner",
+   "Plazos",
+   "Excepciones"
+  ],
+  "ventajas": [
+   "Reducción de riesgo medible"
+  ],
+  "limitaciones": [
+   "Volumen alto",
+   "Parches pueden romper"
+  ],
+  "comparacion": "El puntaje CVSS mide severidad, no el riesgo en contexto.",
+  "usar": "De forma permanente.",
+  "evitar": "Priorizar solo por puntaje.",
+  "ejemploSimple": "Revisar goteras antes de la lluvia.",
+  "ejemploProfesional": "Plazo corto para fallas explotadas en sistemas expuestos, con verificación posterior.",
+  "pregunta": "¿Cómo prioriza dos vulnerabilidades críticas?",
+  "refs": [
+   "nist-csf"
+  ]
+ },
+ {
+  "id": "modelado-amenazas",
+  "area": "A09",
+  "es": "Modelado de amenazas STRIDE",
+  "en": "STRIDE threat modeling",
+  "sigla": "STRIDE",
+  "simple": "Pensar cómo atacarían el sistema antes de construirlo.",
+  "formal": "Análisis de flujos de datos y límites de confianza con categorías de suplantación, manipulación, repudio, divulgación, denegación y elevación. Siglas: STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.",
+  "proposito": "Diseñar controles temprano.",
+  "funcionamiento": "Se dibuja el flujo, se aplican categorías y se asignan mitigaciones.",
+  "componentes": [
+   "Diagrama",
+   "Límites de confianza",
+   "Amenazas",
+   "Mitigaciones"
+  ],
+  "ventajas": [
+   "Hallazgos tempranos"
+  ],
+  "limitaciones": [
+   "Depende de la experiencia",
+   "Debe actualizarse"
+  ],
+  "comparacion": "La prueba de penetración verifica lo construido; el modelado anticipa.",
+  "usar": "En diseño y cambios de arquitectura.",
+  "evitar": "Hacerlo una vez y archivarlo.",
+  "ejemploSimple": "Imaginar por dónde entraría un ladrón.",
+  "ejemploProfesional": "Flujo de carga de archivos analizado en el límite entre Internet y la zona interna.",
+  "pregunta": "¿Qué significa cada letra de STRIDE?",
+  "refs": [
+   "owasp"
+  ]
+ },
+ {
+  "id": "prueba-penetracion",
+  "area": "A09",
+  "es": "Prueba de penetración",
+  "en": "Penetration test",
+  "sigla": "",
+  "simple": "Un ataque autorizado para hallar fallas.",
+  "formal": "Evaluación controlada que intenta explotar debilidades dentro de un alcance acordado.",
+  "proposito": "Validar la efectividad de controles.",
+  "funcionamiento": "Se pactan reglas, se explora, se explota con cuidado y se informa.",
+  "componentes": [
+   "Alcance",
+   "Autorización",
+   "Informe",
+   "Retest"
+  ],
+  "ventajas": [
+   "Evidencia realista"
+  ],
+  "limitaciones": [
+   "Foto de un momento",
+   "Puede afectar servicios"
+  ],
+  "comparacion": "El escaneo lista posibles fallas; la prueba las comprueba.",
+  "usar": "Antes de exponer sistemas críticos.",
+  "evitar": "Sin autorización escrita.",
+  "ejemploSimple": "Contratar a alguien para probar las cerraduras.",
+  "ejemploProfesional": "Prueba al portal previa al operativo con correcciones reverificadas.",
+  "pregunta": "¿Qué debe incluir la autorización?",
+  "refs": [
+   "nist-csf"
+  ]
+ },
+ {
+  "id": "registro-auditoria",
+  "area": "A09",
+  "es": "Registro de auditoría",
+  "en": "Audit log",
+  "sigla": "",
+  "simple": "Quién hizo qué y cuándo.",
+  "formal": "Registro cronológico protegido de acciones relevantes de identidades sobre recursos.",
+  "proposito": "Rendición de cuentas e investigación.",
+  "funcionamiento": "Cada acción genera un evento con actor, objeto, resultado y hora sincronizada, enviado a un almacén inalterable.",
+  "componentes": [
+   "Actor",
+   "Acción",
+   "Objeto",
+   "Marca de tiempo"
+  ],
+  "ventajas": [
+   "Trazabilidad",
+   "Detección"
+  ],
+  "limitaciones": [
+   "Volumen",
+   "Puede contener datos sensibles"
+  ],
+  "comparacion": "El log de depuración ayuda a programar; el de auditoría prueba responsabilidad.",
+  "usar": "En accesos a datos sensibles y cambios administrativos.",
+  "evitar": "Registrar contraseñas o microdatos.",
+  "ejemploSimple": "La bitácora de ingreso al edificio.",
+  "ejemploProfesional": "Registro de cada consulta a microdatos con retención y acceso restringido.",
+  "pregunta": "¿Cómo protege el log de su propio administrador?",
+  "refs": [
+   "iso27001",
+   "owasp"
+  ]
+ },
+ {
+  "id": "siem-soc",
+  "area": "A09",
+  "es": "Gestión de eventos de seguridad y centro de operaciones",
+  "en": "Security Information and Event Management and Security Operations Center",
+  "sigla": "SIEM/SOC",
+  "simple": "Herramienta que junta alertas y equipo que las atiende.",
+  "formal": "El SIEM correlaciona registros; el SOC monitorea, investiga y responde. Siglas: SIEM: Security Information and Event Management; SOC: Security Operations Center, centro de operaciones de seguridad.",
+  "proposito": "Detectar incidentes a tiempo.",
+  "funcionamiento": "Se ingieren eventos, reglas generan alertas y analistas las clasifican.",
+  "componentes": [
+   "Fuentes",
+   "Reglas",
+   "Playbooks",
+   "Analistas"
+  ],
+  "ventajas": [
+   "Visibilidad central"
+  ],
+  "limitaciones": [
+   "Fatiga de alertas",
+   "Costo de ingesta"
+  ],
+  "comparacion": "Observabilidad mira salud del servicio; SIEM, actividad maliciosa.",
+  "usar": "Con sistemas críticos.",
+  "evitar": "Ingerir todo sin casos de uso.",
+  "ejemploSimple": "Central de cámaras con guardias.",
+  "ejemploProfesional": "Alerta por descargas masivas fuera de horario.",
+  "pregunta": "¿Qué caso de detección crearía primero?",
+  "refs": [
+   "nist-csf"
+  ]
+ },
+ {
+  "id": "respuesta-incidentes",
+  "area": "A09",
+  "es": "Respuesta a incidentes",
+  "en": "Incident response",
+  "sigla": "",
+  "simple": "Qué hacer cuando ocurre un ataque o falla de seguridad.",
+  "formal": "Proceso de preparación, detección, contención, erradicación, recuperación y lecciones.",
+  "proposito": "Limitar el daño y cumplir obligaciones.",
+  "funcionamiento": "Se activa un equipo, se preserva evidencia, se contiene, se informa y se restaura.",
+  "componentes": [
+   "Plan",
+   "Roles",
+   "Comunicación",
+   "Evidencia"
+  ],
+  "ventajas": [
+   "Reacción ordenada"
+  ],
+  "limitaciones": [
+   "Sin ensayos falla",
+   "Coordinación compleja"
+  ],
+  "comparacion": "La recuperación ante desastres restaura servicio; el incidente además investiga al atacante.",
+  "usar": "Ante sospecha fundada.",
+  "evitar": "Borrar equipos antes de preservar evidencia.",
+  "ejemploSimple": "Plan de evacuación y primeros auxilios.",
+  "ejemploProfesional": "Revocar credenciales, aislar el servidor y reportar al organismo competente según la normativa.",
+  "pregunta": "¿Contener o erradicar primero?",
+  "refs": [
+   "nist-csf",
+   "anci"
+  ]
+ }
+]

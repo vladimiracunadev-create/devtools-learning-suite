@@ -1,0 +1,247 @@
+{
+ "revisado": "2026-12-21",
+ "confirmado": [
+  {
+   "dato": "Cargo: Arquitecto(a) de Soluciones TI, convocatoria 144441, Santiago.",
+   "fuente": "convocatoria",
+   "revisado": "2026-12-21"
+  },
+  {
+   "dato": "Institución: Instituto Nacional de Estadísticas (Ministerio de Economía, Fomento y Turismo).",
+   "fuente": "convocatoria",
+   "revisado": "2026-12-21"
+  },
+  {
+   "dato": "Vacantes: 2, a contrata, renta bruta mensual $3.119.367.",
+   "fuente": "convocatoria",
+   "revisado": "2026-12-21"
+  },
+  {
+   "dato": "Ponderación de Conocimientos (máximo 30 puntos), C01 a C11, sin diferencias con el contrato de contenidos.",
+   "fuente": "convocatoria",
+   "revisado": "2026-12-21",
+   "detalle": [
+    {
+     "id": "C01",
+     "competencia": "Arquitectura empresarial y de soluciones",
+     "nivel": "avanzado",
+     "puntos": 5
+    },
+    {
+     "id": "C02",
+     "competencia": "Diseño de arquitecturas de aplicaciones, datos e integración",
+     "nivel": "avanzado",
+     "puntos": 5
+    },
+    {
+     "id": "C03",
+     "competencia": "APIs y servicios digitales (REST, SOAP, eventos y mensajería)",
+     "nivel": "avanzado",
+     "puntos": 3
+    },
+    {
+     "id": "C04",
+     "competencia": "Gobierno e integración de datos",
+     "nivel": "avanzado",
+     "puntos": 3
+    },
+    {
+     "id": "C05",
+     "competencia": "Modelamiento de datos, SQL Server, PostgreSQL, MariaDB y Data Lake",
+     "nivel": "avanzado",
+     "puntos": 3
+    },
+    {
+     "id": "C06",
+     "competencia": "Plataformas Linux, Docker y Kubernetes",
+     "nivel": "intermedio",
+     "puntos": 3
+    },
+    {
+     "id": "C07",
+     "competencia": "DevOps y CI/CD",
+     "nivel": "intermedio",
+     "puntos": 2
+    },
+    {
+     "id": "C08",
+     "competencia": "Seguridad de la información",
+     "nivel": "intermedio",
+     "puntos": 2
+    },
+    {
+     "id": "C09",
+     "competencia": "Observabilidad y monitoreo",
+     "nivel": "intermedio",
+     "puntos": 1
+    },
+    {
+     "id": "C10",
+     "competencia": "Continuidad operacional",
+     "nivel": "intermedio",
+     "puntos": 1
+    },
+    {
+     "id": "C11",
+     "competencia": "ArchiMate, BPMN, C4, UML o equivalentes",
+     "nivel": "intermedio",
+     "puntos": 2
+    }
+   ]
+  },
+  {
+   "dato": "Otros factores publicados: Formación 30, experiencia TI (5 años o más) 20, experiencia como arquitecto (3 años o más) 20.",
+   "fuente": "convocatoria",
+   "revisado": "2026-12-21"
+  },
+  {
+   "dato": "Calendario publicado: postulación 30/10/2026 a 06/11/2026; evaluación y selección 09/11/2026 a 25/11/2026; finalización 26/11/2026 a 23/12/2026.",
+   "fuente": "convocatoria",
+   "revisado": "2026-12-21"
+  },
+  {
+   "dato": "El anexo 1 del informe de calidad de la 19a ENUSC 2022 muestra el GSBPM 5.1 adaptado por el INE, con 8 fases (página 58).",
+   "fuente": "ine-gsbpm",
+   "revisado": "2026-12-21"
+  },
+  {
+   "dato": "El INE publica el secreto estadístico citando los artículos 29 y 30 de la Ley 17.374.",
+   "fuente": "ine-secreto",
+   "revisado": "2026-12-21"
+  }
+ ],
+ "noVerificado": [
+  "Los datos de la convocatoria provienen de un agregador no oficial; el aviso en empleospublicos.cl respondió 403 y no se pudo contrastar.",
+  "Prueba técnica presencial de 120 minutos: no aparece en la página de la convocatoria consultada (ni fecha, formato, temario o duración de evaluaciones). Confirmar con la citación oficial.",
+  "El plazo publicado para evaluación y selección (hasta 25/11/2026) ya venció a la fecha de revisión y la finalización figura hasta el 23/12/2026; el estado real del proceso no está verificado.",
+  "Ley 21.459 (delitos informáticos) y Ley 21.180 (transformación digital del Estado): solo vistas en resúmenes de búsqueda; no se comprobó su texto ni vigencia en fuente oficial.",
+  "Proyecto de nueva institucionalidad estadística (boletín 10.372-03): no se comprobó si fue publicado como ley ni si sustituye a la Ley 17.374.",
+  "No se revisó el texto consolidado en Ley Chile (BCN) de las normas listadas; podrían existir modificaciones posteriores no detectadas.",
+  "No se verificó el contenido de las fuentes marcadas como no-verificada en sources.json."
+ ],
+ "ipnos": [
+  {
+   "tema": "estandarización",
+   "recomendacion": "Preferir soluciones estándar o plataformas preconfiguradas frente al alto volumen de desarrollo a medida, y diseñar las soluciones con criterios de estandarización y pocas personalizaciones.",
+   "paginas": [
+    98,
+    170
+   ],
+   "fuente": "ipnos"
+  },
+  {
+   "tema": "reutilización",
+   "recomendacion": "No se localizó una recomendación que use el término. Lo más cercano es aprovechar soluciones y herramientas ya existentes (seguridad, HelpDesk, activos, recolección de datos).",
+   "paginas": [
+    98,
+    170,
+    176
+   ],
+   "fuente": "ipnos"
+  },
+  {
+   "tema": "CI/CD",
+   "recomendacion": "Estandarizar los sistemas automatizados de producción de software (CI/CD) con enfoque DevOps y contar con una guía operativa sobre uso y límites de sus herramientas y prácticas.",
+   "paginas": [
+    98,
+    170
+   ],
+   "fuente": "ipnos"
+  },
+  {
+   "tema": "datos",
+   "recomendacion": "Detallar en la documentación operacional las fases, participantes y roles del ciclo de vida de los datos, con revisión periódica.",
+   "paginas": [
+    98
+   ],
+   "fuente": "ipnos"
+  },
+  {
+   "tema": "datos",
+   "recomendacion": "Sistematizar esquemas de metadatos para todo tipo de datos y vincularlos directamente a ellos; armonizar y documentar la anonimización.",
+   "paginas": [
+    172
+   ],
+   "fuente": "ipnos"
+  },
+  {
+   "tema": "trazabilidad",
+   "recomendacion": "Mejora continua de la documentación del ciclo GSBPM como herramienta operativa para trazabilidad; centralizar incidencias en el ITSM y los activos tecnológicos en una CMDB única.",
+   "paginas": [
+    170,
+    171
+   ],
+   "fuente": "ipnos"
+  },
+  {
+   "tema": "modernización",
+   "recomendacion": "Visión estratégica de TI con hoja de ruta medible; evaluar la viabilidad de SaaS en áreas clave con enfoque híbrido y transición escalonada.",
+   "paginas": [
+    169
+   ],
+   "fuente": "ipnos"
+  },
+  {
+   "tema": "modernización",
+   "recomendacion": "Impulsar desarrollo interno del sitio web con frameworks modernos para mayor control de la publicación y difusión.",
+   "paginas": [
+    171
+   ],
+   "fuente": "ipnos"
+  },
+  {
+   "tema": "documentación",
+   "recomendacion": "Complementar los instructivos con guías claras por rol; migrar la documentación de microdatos desde informes PDF hacia metadatos vinculados a los datos.",
+   "paginas": [
+    170,
+    172
+   ],
+   "fuente": "ipnos"
+  }
+ ],
+ "normativa": [
+  {
+   "norma": "Ley 17.374",
+   "materia": "Ley orgánica del INE; secreto estadístico (arts. 29 y 30).",
+   "ambito": "secreto estadístico",
+   "vigencia": "Citada como vigente por la página del INE; la copia de Ley Chile alojada en ine.gob.cl indica última versión desde 02-02-2017.",
+   "evidencia": [
+    "https://www.ine.gob.cl/institucional/nuestra-institucion/secreto-estadistico",
+    "https://www.ine.gob.cl/docs/default-source/institucionalidad/normativa/sen/ley-17374-organica-del-instituto-nacional-de-estadisticas-10-12-1970.pdf"
+   ],
+   "revisado": "2026-12-21"
+  },
+  {
+   "norma": "Ley 21.719 (modifica la Ley 19.628)",
+   "materia": "Protección y tratamiento de datos personales; crea la Agencia de Protección de Datos Personales.",
+   "ambito": "datos personales",
+   "vigencia": "Publicada el 13-12-2024, pero sus modificaciones AÚN NO rigen: la Ley 21.855 fijó la entrada en vigencia el 15-10-2027 (reemplaza la fecha original del 01-12-2026). Hasta entonces rige la Ley 19.628 sin esas modificaciones.",
+   "evidencia": [
+    "https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/13/44023/01/2583630.pdf",
+    "https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf"
+   ],
+   "revisado": "2026-12-21"
+  },
+  {
+   "norma": "Ley 21.855",
+   "materia": "Posterga al 15-10-2027 la vigencia de la Ley 21.719 y ajusta el Consejo Directivo de la Agencia.",
+   "ambito": "datos personales",
+   "vigencia": "Publicada en el Diario Oficial el 23-11-2026.",
+   "evidencia": [
+    "https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf"
+   ],
+   "revisado": "2026-12-21"
+  },
+  {
+   "norma": "Ley 21.663",
+   "materia": "Ley Marco de Ciberseguridad; ANCI, deberes y reporte de incidentes (art. 9: alerta temprana en máximo 3 horas para las instituciones obligadas).",
+   "ambito": "ciberseguridad",
+   "vigencia": "En vigencia desde el 01-01-2025; artículos 5, 8, 9 y Título VII desde el 01-03-2025 (DFL 1-21.663, publicado el 24-12-2024).",
+   "evidencia": [
+    "https://www.diariooficial.interior.gob.cl/publicaciones/2024/04/08/43820/01/2475674.pdf",
+    "https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/24/44032/01/2588834.pdf"
+   ],
+   "revisado": "2026-12-21"
+  }
+ ]
+}

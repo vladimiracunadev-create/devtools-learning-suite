@@ -1,0 +1,1106 @@
+[
+ {
+  "id": "api",
+  "area": "A04",
+  "es": "Interfaz de programación de aplicaciones",
+  "en": "Application Programming Interface",
+  "sigla": "API",
+  "simple": "La forma acordada en que un programa pide cosas a otro.",
+  "formal": "API (Application Programming Interface): contrato que expone operaciones, datos y reglas de un componente, ocultando su implementación.",
+  "proposito": "Integrar y reutilizar capacidades.",
+  "funcionamiento": "El consumidor invoca operaciones según el contrato y recibe respuestas o errores definidos.",
+  "componentes": [
+   "Operaciones",
+   "Esquemas",
+   "Autenticación",
+   "Errores",
+   "Versión"
+  ],
+  "ventajas": [
+   "Desacopla",
+   "Permite automatizar"
+  ],
+  "limitaciones": [
+   "Romper el contrato afecta a consumidores",
+   "Requiere seguridad y soporte"
+  ],
+  "comparacion": "Una API puede ser REST, SOAP, gRPC o una biblioteca local.",
+  "usar": "Para acceso programático estable.",
+  "evitar": "Exponiendo directamente tablas internas.",
+  "ejemploSimple": "Una aplicación consulta el clima por API.",
+  "ejemploProfesional": "Se publica una API de indicadores con documentación, cuotas y versionado.",
+  "pregunta": "¿Qué hace que una API sea un buen producto?",
+  "refs": [
+   "openapi"
+  ]
+ },
+ {
+  "id": "rest",
+  "area": "A04",
+  "es": "Transferencia de estado representacional",
+  "en": "Representational State Transfer",
+  "sigla": "REST",
+  "simple": "Un estilo para diseñar servicios web usando recursos y verbos HTTP.",
+  "formal": "REST (Representational State Transfer): estilo con restricciones cliente-servidor, sin estado, cacheable, interfaz uniforme, sistema en capas y código bajo demanda opcional.",
+  "proposito": "Lograr servicios simples, escalables y evolucionables.",
+  "funcionamiento": "Cada recurso tiene URI (Uniform Resource Identifier); se manipulan representaciones con métodos HTTP.",
+  "componentes": [
+   "Recursos",
+   "URI",
+   "Representaciones",
+   "Métodos",
+   "Códigos de estado"
+  ],
+  "ventajas": [
+   "Aprovecha HTTP y caché",
+   "Amplio soporte"
+  ],
+  "limitaciones": [
+   "Múltiples viajes para datos relacionados",
+   "Convenciones interpretadas de modo dispar"
+  ],
+  "comparacion": "REST es un estilo; SOAP, un protocolo de mensajes.",
+  "usar": "En API de recursos para consumidores diversos.",
+  "evitar": "Cuando se requiere streaming bidireccional de baja latencia.",
+  "ejemploSimple": "GET /encuestas/7 devuelve la encuesta 7.",
+  "ejemploProfesional": "La API de difusión usa paginación, filtros y ETag para validar caché.",
+  "pregunta": "¿Por qué usar POST /crearEncuesta no es buen diseño REST?",
+  "refs": [
+   "rfc9110"
+  ]
+ },
+ {
+  "id": "http-metodos",
+  "area": "A04",
+  "es": "Métodos HTTP",
+  "en": "HTTP Methods",
+  "sigla": "HTTP",
+  "simple": "Los verbos que indican qué se quiere hacer con un recurso.",
+  "formal": "HTTP (Hypertext Transfer Protocol) define GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS y TRACE; PATCH se define en RFC 5789. RFC significa Request for Comments.",
+  "proposito": "Expresar intención con propiedades conocidas (seguro, idempotente, cacheable).",
+  "funcionamiento": "GET lee sin efectos pretendidos, POST procesa o crea, PUT reemplaza, PATCH modifica en parte y DELETE elimina.",
+  "componentes": [
+   "Método",
+   "URI",
+   "Cabeceras",
+   "Cuerpo"
+  ],
+  "ventajas": [
+   "Semántica estándar para intermediarios"
+  ],
+  "limitaciones": [
+   "Muchos sistemas los usan mal"
+  ],
+  "comparacion": "Seguro significa sin cambios pretendidos; idempotente, mismo efecto al repetir.",
+  "usar": "Al diseñar recursos.",
+  "evitar": "Usando GET para borrar.",
+  "ejemploSimple": "PUT dos veces deja el mismo estado.",
+  "ejemploProfesional": "POST crea el envío y devuelve 201 con Location; PUT reemplaza el borrador completo.",
+  "pregunta": "¿Es PATCH idempotente?",
+  "refs": [
+   "rfc9110"
+  ]
+ },
+ {
+  "id": "codigos-estado",
+  "area": "A04",
+  "es": "Códigos de estado HTTP",
+  "en": "HTTP Status Codes",
+  "sigla": "",
+  "simple": "Números que dicen cómo resultó la petición.",
+  "formal": "Códigos de tres dígitos: 1xx informativos, 2xx éxito, 3xx redirección, 4xx error del cliente, 5xx error del servidor.",
+  "proposito": "Que clientes e intermediarios reaccionen correctamente.",
+  "funcionamiento": "201 creado, 202 aceptado para proceso asíncrono, 400 solicitud inválida, 401 no autenticado, 403 prohibido, 404 no existe, 409 conflicto, 503 no disponible.",
+  "componentes": [
+   "Código",
+   "Cabeceras",
+   "Cuerpo de error"
+  ],
+  "ventajas": [
+   "Estandariza manejo de errores"
+  ],
+  "limitaciones": [
+   "Devolver 200 con error dentro engaña monitoreo"
+  ],
+  "comparacion": "401 indica falta de credenciales válidas; 403, identidad sin permiso.",
+  "usar": "En toda API HTTP.",
+  "evitar": "Inventando significados propios.",
+  "ejemploSimple": "404 cuando se pide algo inexistente.",
+  "ejemploProfesional": "Una carga masiva responde 202 con un enlace para consultar el avance.",
+  "pregunta": "¿Qué diferencia hay entre 502 y 503?",
+  "refs": [
+   "rfc9110"
+  ]
+ },
+ {
+  "id": "soap",
+  "area": "A04",
+  "es": "Protocolo de mensajes SOAP",
+  "en": "SOAP",
+  "sigla": "",
+  "simple": "Un protocolo que envía mensajes XML con estructura estricta.",
+  "formal": "SOAP (originalmente Simple Object Access Protocol): protocolo de mensajería basado en XML (Extensible Markup Language) con sobre, cabecera y cuerpo, sobre HTTP u otros transportes.",
+  "proposito": "Intercambiar mensajes con contrato formal y extensiones estándar.",
+  "funcionamiento": "El cliente arma el sobre según el WSDL; errores se devuelven como Fault.",
+  "componentes": [
+   "Envelope",
+   "Header",
+   "Body",
+   "Fault",
+   "WS-Security"
+  ],
+  "ventajas": [
+   "Contrato estricto",
+   "Seguridad a nivel de mensaje"
+  ],
+  "limitaciones": [
+   "Verboso",
+   "Mayor complejidad"
+  ],
+  "comparacion": "A diferencia de REST, expone operaciones y no depende de la semántica HTTP.",
+  "usar": "Con sistemas existentes o contratos que lo exigen.",
+  "evitar": "En API públicas ligeras nuevas sin requisito específico.",
+  "ejemploSimple": "Un sobre XML que pide consultar un registro.",
+  "ejemploProfesional": "Un organismo consume un servicio SOAP firmado y lo expone internamente mediante un adaptador.",
+  "pregunta": "¿Cuándo mantendría SOAP?",
+  "refs": [
+   "wsdl"
+  ]
+ },
+ {
+  "id": "wsdl-doc",
+  "area": "A04",
+  "es": "Descripción de servicios web",
+  "en": "Web Services Description Language",
+  "sigla": "WSDL",
+  "simple": "El documento XML que describe qué ofrece un servicio SOAP y dónde.",
+  "formal": "WSDL (Web Services Description Language): lenguaje XML que describe interfaces, operaciones, mensajes, enlaces (bindings) y puntos de acceso.",
+  "proposito": "Permitir generar clientes y validar contratos.",
+  "funcionamiento": "El consumidor lee el WSDL y genera código para invocar las operaciones.",
+  "componentes": [
+   "Tipos",
+   "Interfaz o portType",
+   "Binding",
+   "Servicio y endpoint"
+  ],
+  "ventajas": [
+   "Contrato formal automatizable"
+  ],
+  "limitaciones": [
+   "Difícil de leer",
+   "Diferencias entre versiones 1.1 y 2.0"
+  ],
+  "comparacion": "Cumple para SOAP un rol similar al de OpenAPI para HTTP.",
+  "usar": "En integraciones SOAP.",
+  "evitar": "Para describir API REST modernas.",
+  "ejemploSimple": "Un archivo que lista la operación consultarRUT.",
+  "ejemploProfesional": "Antes de cambiar el servicio se compara el WSDL para detectar rupturas.",
+  "pregunta": "¿Qué diferencia binding de interfaz?",
+  "refs": [
+   "wsdl"
+  ]
+ },
+ {
+  "id": "openapi-spec",
+  "area": "A04",
+  "es": "Especificación OpenAPI",
+  "en": "OpenAPI Specification",
+  "sigla": "OAS",
+  "simple": "Un archivo que describe una API HTTP para personas y herramientas.",
+  "formal": "OAS (OpenAPI Specification): formato en YAML o JSON que describe rutas, operaciones, parámetros, esquemas, seguridad y respuestas. YAML (YAML Ain't Markup Language) y JSON (JavaScript Object Notation).",
+  "proposito": "Documentar, validar y generar código a partir de un contrato.",
+  "funcionamiento": "Se escribe el contrato antes o desde el código; se usa en pruebas, mocks y documentación.",
+  "componentes": [
+   "info",
+   "paths",
+   "components",
+   "schemas",
+   "securitySchemes"
+  ],
+  "ventajas": [
+   "Contrato primero",
+   "Ecosistema de herramientas"
+  ],
+  "limitaciones": [
+   "Puede divergir de la implementación",
+   "No expresa todas las reglas de negocio"
+  ],
+  "comparacion": "OpenAPI cubre peticiones HTTP; AsyncAPI describe interfaces basadas en mensajes.",
+  "usar": "En API HTTP compartidas.",
+  "evitar": "Como documentación manual desconectada.",
+  "ejemploSimple": "Una ruta GET con su respuesta de ejemplo.",
+  "ejemploProfesional": "La integración continua rechaza cambios incompatibles en el contrato.",
+  "pregunta": "¿Qué es diseño contract-first?",
+  "refs": [
+   "openapi"
+  ]
+ },
+ {
+  "id": "json-schema",
+  "area": "A04",
+  "es": "Esquema JSON",
+  "en": "JSON Schema",
+  "sigla": "",
+  "simple": "Reglas que dicen qué forma debe tener un documento JSON.",
+  "formal": "Vocabulario declarativo para validar estructura, tipos, obligatoriedad y restricciones de documentos JSON (JavaScript Object Notation).",
+  "proposito": "Validar datos en las fronteras.",
+  "funcionamiento": "Un validador compara el documento con el esquema y reporta errores por ruta.",
+  "componentes": [
+   "type",
+   "properties",
+   "required",
+   "enum",
+   "pattern"
+  ],
+  "ventajas": [
+   "Validación automatizable",
+   "Contrato claro"
+  ],
+  "limitaciones": [
+   "No valida reglas entre sistemas",
+   "Versionado necesario"
+  ],
+  "comparacion": "XSD (XML Schema Definition) cumple el papel análogo en XML.",
+  "usar": "En API y eventos.",
+  "evitar": "Para reglas estadísticas complejas entre registros.",
+  "ejemploSimple": "El campo edad debe ser entero mayor o igual a 0.",
+  "ejemploProfesional": "El ingreso de encuestas rechaza documentos sin identificador y devuelve las rutas con error.",
+  "pregunta": "¿Validar el esquema garantiza calidad del dato?",
+  "refs": [
+   "openapi"
+  ]
+ },
+ {
+  "id": "versionado-api",
+  "area": "A04",
+  "es": "Versionado de API",
+  "en": "API Versioning",
+  "sigla": "",
+  "simple": "Cambiar una API sin romper a quienes ya la usan.",
+  "formal": "Política para introducir cambios compatibles e incompatibles, identificando versiones por URI, cabecera o tipo de medio y gestionando su retiro.",
+  "proposito": "Evolucionar con estabilidad.",
+  "funcionamiento": "Los cambios aditivos mantienen versión; las rupturas crean versión nueva con plazo de deprecación comunicado.",
+  "componentes": [
+   "Política",
+   "Identificador",
+   "Deprecación",
+   "Pruebas de compatibilidad"
+  ],
+  "ventajas": [
+   "Previsibilidad"
+  ],
+  "limitaciones": [
+   "Mantener varias versiones cuesta"
+  ],
+  "comparacion": "Agregar un campo opcional suele ser compatible; quitar o renombrar no.",
+  "usar": "Con consumidores independientes.",
+  "evitar": "Creando versión nueva por cada cambio menor.",
+  "ejemploSimple": "/v1 sigue funcionando mientras aparece /v2.",
+  "ejemploProfesional": "Se monitorea quién usa v1 antes de retirarla.",
+  "pregunta": "¿Qué cambios considera incompatibles?",
+  "refs": [
+   "openapi"
+  ]
+ },
+ {
+  "id": "graphql",
+  "area": "A04",
+  "es": "GraphQL",
+  "en": "GraphQL",
+  "sigla": "",
+  "simple": "El cliente pide exactamente los campos que necesita en una consulta.",
+  "formal": "Lenguaje de consulta para API con esquema tipado, consultas, mutaciones y suscripciones resueltas por funciones (resolvers).",
+  "proposito": "Evitar exceso o falta de datos en clientes diversos.",
+  "funcionamiento": "El cliente envía una consulta a un punto de acceso; el servidor la valida y resuelve cada campo.",
+  "componentes": [
+   "Schema",
+   "Query",
+   "Mutation",
+   "Resolver"
+  ],
+  "ventajas": [
+   "Flexibilidad para el cliente"
+  ],
+  "limitaciones": [
+   "Caché HTTP menos directa",
+   "Problema N+1",
+   "Consultas costosas"
+  ],
+  "comparacion": "REST expone recursos fijos; GraphQL un grafo consultable.",
+  "usar": "Con múltiples clientes y datos relacionados.",
+  "evitar": "En API simples o de descarga masiva.",
+  "ejemploSimple": "Pedir solo nombre y fecha.",
+  "ejemploProfesional": "Un panel compone datos de varias fuentes, con límites de profundidad y costo.",
+  "pregunta": "¿Cómo mitiga el problema N+1?",
+  "refs": [
+   "openapi",
+   "mslearn"
+  ]
+ },
+ {
+  "id": "grpc",
+  "area": "A04",
+  "es": "Llamada a procedimientos remotos gRPC",
+  "en": "gRPC Remote Procedure Calls",
+  "sigla": "gRPC",
+  "simple": "Llamar funciones de otro servicio con mensajes binarios rápidos.",
+  "formal": "gRPC: marco RPC (Remote Procedure Call) sobre HTTP/2 que usa habitualmente Protocol Buffers, con llamadas unarias y en streaming.",
+  "proposito": "Comunicación eficiente y tipada entre servicios.",
+  "funcionamiento": "Se define el servicio en un archivo proto, se genera código y se invocan métodos con plazos.",
+  "componentes": [
+   "Proto",
+   "Stubs",
+   "HTTP/2",
+   "Streaming",
+   "Deadlines"
+  ],
+  "ventajas": [
+   "Compacto",
+   "Streaming",
+   "Tipado"
+  ],
+  "limitaciones": [
+   "Poco legible",
+   "Navegadores requieren adaptación"
+  ],
+  "comparacion": "REST con JSON es más universal; gRPC más eficiente en tráfico interno.",
+  "usar": "Entre servicios internos de alta frecuencia.",
+  "evitar": "Para consumidores externos heterogéneos que esperan HTTP simple.",
+  "ejemploSimple": "Un servicio pide a otro validar un registro.",
+  "ejemploProfesional": "El motor de validación recibe registros en streaming desde el servicio de ingestión.",
+  "pregunta": "¿Qué aporta HTTP/2 a gRPC?",
+  "refs": [
+   "cncf"
+  ]
+ },
+ {
+  "id": "webhook",
+  "area": "A04",
+  "es": "Webhook",
+  "en": "Webhook",
+  "sigla": "",
+  "simple": "Un aviso automático que un sistema envía a una dirección cuando algo ocurre.",
+  "formal": "Notificación saliente por HTTP que el productor hace a un punto de acceso registrado por el consumidor.",
+  "proposito": "Evitar consultas periódicas.",
+  "funcionamiento": "Ocurre el evento, se envía POST firmado; el receptor verifica, responde rápido y procesa después.",
+  "componentes": [
+   "URL receptora",
+   "Firma",
+   "Reintentos",
+   "Identificador del evento"
+  ],
+  "ventajas": [
+   "Casi inmediato",
+   "Simple"
+  ],
+  "limitaciones": [
+   "El receptor debe estar disponible",
+   "Duplicados y desorden posibles"
+  ],
+  "comparacion": "Polling pregunta repetidamente; webhook avisa.",
+  "usar": "Para integraciones entre organizaciones con eventos moderados.",
+  "evitar": "Sin autenticar el origen.",
+  "ejemploSimple": "El repositorio avisa que hubo un cambio.",
+  "ejemploProfesional": "Se valida la firma HMAC (Hash-based Message Authentication Code) y se descartan identificadores ya procesados.",
+  "pregunta": "¿Cómo protege un receptor de webhooks?",
+  "refs": [
+   "rfc9110",
+   "gha"
+  ]
+ },
+ {
+  "id": "mensajeria-asincrona",
+  "area": "A04",
+  "es": "Mensajería asíncrona",
+  "en": "Asynchronous Messaging",
+  "sigla": "",
+  "simple": "Enviar un mensaje y seguir sin esperar la respuesta.",
+  "formal": "Comunicación mediante intermediario que almacena mensajes hasta que los consumidores los procesan.",
+  "proposito": "Desacoplar en el tiempo y absorber picos.",
+  "funcionamiento": "El productor publica, el broker persiste y entrega, el consumidor confirma.",
+  "componentes": [
+   "Productor",
+   "Broker",
+   "Cola o tópico",
+   "Consumidor",
+   "Confirmación"
+  ],
+  "ventajas": [
+   "Resiliencia",
+   "Amortigua carga"
+  ],
+  "limitaciones": [
+   "Consistencia eventual",
+   "Depuración más difícil",
+   "Duplicados"
+  ],
+  "comparacion": "La llamada síncrona requiere que ambos estén activos a la vez.",
+  "usar": "En procesos largos o picos.",
+  "evitar": "Cuando el usuario necesita el resultado inmediato.",
+  "ejemploSimple": "Dejar un encargo en un buzón.",
+  "ejemploProfesional": "Las encuestas recibidas se encolan y se validan a ritmo controlado.",
+  "pregunta": "¿Qué gana y qué pierde al pasar a asíncrono?",
+  "refs": [
+   "rabbitmq"
+  ]
+ },
+ {
+  "id": "cola-mensajes",
+  "area": "A04",
+  "es": "Cola de mensajes",
+  "en": "Message Queue",
+  "sigla": "",
+  "simple": "Una fila donde cada mensaje lo atiende un solo trabajador.",
+  "formal": "Canal punto a punto que almacena mensajes y los distribuye entre consumidores competidores.",
+  "proposito": "Repartir trabajo y nivelar carga.",
+  "funcionamiento": "Cada mensaje se entrega a un consumidor y se elimina al confirmarse; sin confirmación se reentrega.",
+  "componentes": [
+   "Cola",
+   "Consumidores",
+   "ACK (Acknowledgement, confirmación)",
+   "Profundidad"
+  ],
+  "ventajas": [
+   "Escala agregando consumidores"
+  ],
+  "limitaciones": [
+   "El orden puede perderse",
+   "La cola crece si no hay capacidad"
+  ],
+  "comparacion": "En publicar-suscribir cada suscriptor recibe copia.",
+  "usar": "Para tareas en segundo plano.",
+  "evitar": "Cuando varios sistemas necesitan releer el historial.",
+  "ejemploSimple": "Tres trabajadores toman tareas de una fila.",
+  "ejemploProfesional": "La generación de reportes se encola y se vigila la antigüedad del mensaje más viejo.",
+  "pregunta": "¿Qué métrica alertaría en una cola?",
+  "refs": [
+   "rabbitmq"
+  ]
+ },
+ {
+  "id": "publicar-suscribir",
+  "area": "A04",
+  "es": "Publicación y suscripción",
+  "en": "Publish-Subscribe",
+  "sigla": "Pub/Sub",
+  "simple": "Quien publica no sabe quién escucha; todos los interesados reciben copia.",
+  "formal": "Pub/Sub (Publish/Subscribe): patrón en que productores emiten a tópicos y cada suscripción recibe los mensajes.",
+  "proposito": "Difundir hechos a múltiples consumidores sin acoplarlos.",
+  "funcionamiento": "El broker enruta por tópico o reglas a cada suscripción independiente.",
+  "componentes": [
+   "Publicador",
+   "Tópico",
+   "Suscripción",
+   "Broker"
+  ],
+  "ventajas": [
+   "Extensible sin tocar al productor"
+  ],
+  "limitaciones": [
+   "Difícil saber todos los efectos",
+   "Evolución de esquemas"
+  ],
+  "comparacion": "La cola reparte; pub/sub replica.",
+  "usar": "Cuando varios sistemas reaccionan al mismo hecho.",
+  "evitar": "Cuando se necesita una respuesta directa.",
+  "ejemploSimple": "Un anuncio que escuchan varios.",
+  "ejemploProfesional": "Al publicar cifras, se notifican portal, API y servicio de correo.",
+  "pregunta": "¿Cómo agregaría un consumidor nuevo?",
+  "refs": [
+   "rabbitmq",
+   "kafka"
+  ]
+ },
+ {
+  "id": "broker",
+  "area": "A04",
+  "es": "Intermediario de mensajes",
+  "en": "Message Broker",
+  "sigla": "",
+  "simple": "El servidor que recibe, guarda y entrega mensajes.",
+  "formal": "Middleware que gestiona enrutamiento, persistencia, entrega y confirmación de mensajes.",
+  "proposito": "Desacoplar productores y consumidores.",
+  "funcionamiento": "Recibe publicaciones, las almacena según durabilidad y las entrega o permite leerlas.",
+  "componentes": [
+   "Colas o tópicos",
+   "Enrutamiento",
+   "Persistencia",
+   "Réplicas"
+  ],
+  "ventajas": [
+   "Confiabilidad",
+   "Flexibilidad"
+  ],
+  "limitaciones": [
+   "Componente crítico que operar",
+   "Puede ser cuello de botella"
+  ],
+  "comparacion": "Un bus de servicios agrega transformaciones y orquestación; el broker se centra en transportar.",
+  "usar": "En integración asíncrona.",
+  "evitar": "Para una sola llamada simple entre dos componentes.",
+  "ejemploSimple": "Una oficina de correos interna.",
+  "ejemploProfesional": "Se despliega en clúster replicado con monitoreo y control de acceso por tópico.",
+  "pregunta": "¿Qué pasa si el broker cae?",
+  "refs": [
+   "rabbitmq",
+   "kafka"
+  ]
+ },
+ {
+  "id": "kafka-log",
+  "area": "A04",
+  "es": "Plataforma de eventos Apache Kafka",
+  "en": "Apache Kafka",
+  "sigla": "",
+  "simple": "Un registro ordenado de eventos que muchos pueden leer y releer.",
+  "formal": "Plataforma distribuida que almacena registros en tópicos particionados y replicados; los consumidores llevan su desplazamiento (offset).",
+  "proposito": "Procesar flujos de eventos con alto volumen y retención.",
+  "funcionamiento": "El productor escribe en particiones según la clave; cada grupo de consumidores reparte particiones y confirma offsets.",
+  "componentes": [
+   "Tópico",
+   "Partición",
+   "Offset",
+   "Grupo de consumidores",
+   "Réplicas"
+  ],
+  "ventajas": [
+   "Alto throughput",
+   "Reproceso"
+  ],
+  "limitaciones": [
+   "Operación compleja",
+   "Orden solo dentro de una partición"
+  ],
+  "comparacion": "RabbitMQ enfatiza enrutamiento y colas; Kafka, registro retenido.",
+  "usar": "Con muchos consumidores y necesidad de releer.",
+  "evitar": "Para pocas tareas ocasionales.",
+  "ejemploSimple": "Un diario donde cada lector marca hasta dónde leyó.",
+  "ejemploProfesional": "Con clave por folio, los cambios de una encuesta quedan en orden en la misma partición.",
+  "pregunta": "¿Qué limita el paralelismo de un grupo de consumidores?",
+  "refs": [
+   "kafka"
+  ],
+  "formula": {
+   "expresion": "consumidores activos útiles por grupo <= particiones del tópico",
+   "variables": "particiones: divisiones del tópico; consumidores: instancias del grupo",
+   "unidades": "cantidad",
+   "ejemplo": "con 6 particiones y 8 consumidores, 2 quedan ociosos"
+  }
+ },
+ {
+  "id": "rabbitmq-broker",
+  "area": "A04",
+  "es": "Broker RabbitMQ",
+  "en": "RabbitMQ",
+  "sigla": "",
+  "simple": "Un intermediario que reparte mensajes a colas según reglas.",
+  "formal": "Broker de mensajería con intercambiadores (exchanges), enlaces y colas; soporta AMQP (Advanced Message Queuing Protocol) y otros protocolos.",
+  "proposito": "Enrutar trabajo de forma flexible y confiable.",
+  "funcionamiento": "El productor publica en un exchange (direct, topic, fanout o headers), que envía a colas enlazadas; el consumidor confirma.",
+  "componentes": [
+   "Exchange",
+   "Binding",
+   "Cola",
+   "ACK",
+   "Publisher confirms"
+  ],
+  "ventajas": [
+   "Enrutamiento rico",
+   "Buen manejo de tareas"
+  ],
+  "limitaciones": [
+   "En colas clásicas el mensaje consumido no se relee",
+   "Acumulación grande degrada"
+  ],
+  "comparacion": "Kafka retiene un log; RabbitMQ clásico elimina al confirmar, aunque ofrece streams.",
+  "usar": "Para tareas y enrutamiento por reglas.",
+  "evitar": "Como archivo histórico permanente.",
+  "ejemploSimple": "Los errores van a una cola y los avisos a otra.",
+  "ejemploProfesional": "Un exchange topic dirige encuestas por región a colas distintas, con colas quorum replicadas.",
+  "pregunta": "¿Para qué sirve un exchange fanout?",
+  "refs": [
+   "rabbitmq"
+  ]
+ },
+ {
+  "id": "dlq",
+  "area": "A04",
+  "es": "Cola de mensajes fallidos",
+  "en": "Dead Letter Queue",
+  "sigla": "DLQ",
+  "simple": "El lugar donde van los mensajes que no se pudieron procesar.",
+  "formal": "DLQ (Dead Letter Queue): destino de mensajes rechazados, expirados o que superan los reintentos.",
+  "proposito": "Evitar que un mensaje defectuoso bloquee el flujo y permitir analizarlo.",
+  "funcionamiento": "Tras el límite de intentos se desvía; se alerta, corrige y reprocesa.",
+  "componentes": [
+   "Cola destino",
+   "Política de reintentos",
+   "Alertas",
+   "Reproceso"
+  ],
+  "ventajas": [
+   "No se pierde información"
+  ],
+  "limitaciones": [
+   "Si nadie la revisa es un basurero",
+   "Reprocesar puede alterar orden"
+  ],
+  "comparacion": "El reintento trata fallos transitorios; la DLQ, los persistentes.",
+  "usar": "En consumidores críticos.",
+  "evitar": "Sin responsable ni monitoreo.",
+  "ejemploSimple": "Una carta sin dirección va a devoluciones.",
+  "ejemploProfesional": "Un formulario con esquema inválido queda en DLQ con la causa y se reprocesa tras corregir.",
+  "pregunta": "¿Qué es un mensaje envenenado?",
+  "refs": [
+   "rabbitmq"
+  ]
+ },
+ {
+  "id": "entrega-al-menos-una",
+  "area": "A04",
+  "es": "Garantías de entrega",
+  "en": "Delivery Semantics",
+  "sigla": "",
+  "simple": "Cuántas veces puede llegar un mensaje: a lo más una, al menos una o exactamente una.",
+  "formal": "Semánticas at-most-once, at-least-once y exactly-once; esta última solo se logra bajo condiciones y límites específicos.",
+  "proposito": "Elegir entre riesgo de pérdida y de duplicado.",
+  "funcionamiento": "Confirmar antes de procesar puede perder; confirmar después puede duplicar.",
+  "componentes": [
+   "Confirmaciones",
+   "Reintentos",
+   "Deduplicación",
+   "Transacciones"
+  ],
+  "ventajas": [
+   "Expectativas explícitas"
+  ],
+  "limitaciones": [
+   "Exactly-once de extremo a extremo con sistemas externos suele requerir idempotencia"
+  ],
+  "comparacion": "Al menos una vez más consumidor idempotente da un efecto único.",
+  "usar": "Al diseñar cada flujo.",
+  "evitar": "Asumiendo que el broker evita todo duplicado.",
+  "ejemploSimple": "Un aviso repetido no debe cobrar dos veces.",
+  "ejemploProfesional": "El consumidor usa una tabla de eventos procesados con restricción única.",
+  "pregunta": "¿Cuándo aceptaría at-most-once?",
+  "refs": [
+   "kafka",
+   "rabbitmq"
+  ]
+ },
+ {
+  "id": "outbox",
+  "area": "A04",
+  "es": "Bandeja de salida transaccional",
+  "en": "Transactional Outbox",
+  "sigla": "",
+  "simple": "Guardar el evento junto con el dato para no perderlo al publicar.",
+  "formal": "Patrón que escribe el cambio de negocio y el mensaje en una tabla de salida en la misma transacción; un proceso lo publica después.",
+  "proposito": "Evitar la doble escritura inconsistente entre base y broker.",
+  "funcionamiento": "Un relé lee la tabla o el registro de cambios, publica y marca; puede repetir, por lo que se requiere idempotencia.",
+  "componentes": [
+   "Transacción local",
+   "Tabla outbox",
+   "Relé",
+   "Broker"
+  ],
+  "ventajas": [
+   "Atomicidad local sin transacción distribuida"
+  ],
+  "limitaciones": [
+   "Latencia adicional",
+   "Limpieza de la tabla"
+  ],
+  "comparacion": "Sin outbox, confirmar en la base y fallar al publicar pierde el evento.",
+  "usar": "Cuando un cambio debe generar un evento confiable.",
+  "evitar": "Si perder el aviso es irrelevante.",
+  "ejemploSimple": "Anotar la carta pendiente al registrar la venta.",
+  "ejemploProfesional": "Al validar una encuesta se inserta el evento en outbox dentro del mismo commit.",
+  "pregunta": "¿Por qué el outbox no elimina duplicados?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "saga",
+  "area": "A04",
+  "es": "Patrón saga",
+  "en": "Saga Pattern",
+  "sigla": "",
+  "simple": "Una transacción larga dividida en pasos, cada uno con su deshacer.",
+  "formal": "Secuencia de transacciones locales con acciones compensatorias, coordinada por orquestación o coreografía.",
+  "proposito": "Mantener consistencia entre servicios sin transacción distribuida.",
+  "funcionamiento": "Si un paso falla, se ejecutan compensaciones de los anteriores.",
+  "componentes": [
+   "Pasos",
+   "Compensaciones",
+   "Orquestador o eventos",
+   "Estado"
+  ],
+  "ventajas": [
+   "No bloquea recursos globalmente"
+  ],
+  "limitaciones": [
+   "Sin aislamiento ACID (Atomicidad, Consistencia, Aislamiento, Durabilidad)",
+   "Compensar no siempre es posible"
+  ],
+  "comparacion": "2PC (Two-Phase Commit, confirmación en dos fases) bloquea para lograr atomicidad; la saga acepta estados intermedios.",
+  "usar": "En procesos que cruzan servicios.",
+  "evitar": "Si una sola base resuelve con transacción local.",
+  "ejemploSimple": "Si falla el hotel, se anula el vuelo.",
+  "ejemploProfesional": "Publicar un producto estadístico genera archivo, catálogo y aviso, con retiro compensatorio si falla.",
+  "pregunta": "¿Qué diferencia hay entre compensar y revertir?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "orquestacion-coreografia",
+  "area": "A04",
+  "es": "Orquestación y coreografía",
+  "en": "Orchestration and Choreography",
+  "sigla": "",
+  "simple": "Un director indica cada paso, o cada participante reacciona solo a eventos.",
+  "formal": "En orquestación un coordinador controla el flujo; en coreografía los servicios reaccionan a eventos sin control central.",
+  "proposito": "Elegir cómo coordinar procesos distribuidos.",
+  "funcionamiento": "El orquestador invoca y guarda estado; en coreografía cada servicio publica lo que hizo.",
+  "componentes": [
+   "Coordinador",
+   "Eventos",
+   "Estado del proceso"
+  ],
+  "ventajas": [
+   "Orquestación: visibilidad",
+   "Coreografía: bajo acoplamiento"
+  ],
+  "limitaciones": [
+   "Orquestación: punto central",
+   "Coreografía: flujo difícil de seguir"
+  ],
+  "comparacion": "La orquestación es explícita; la coreografía emerge de las suscripciones.",
+  "usar": "Orquestar flujos complejos; coreografiar reacciones simples.",
+  "evitar": "Coreografiar un proceso con muchas ramas y plazos.",
+  "ejemploSimple": "Director de orquesta frente a bailarines que se siguen.",
+  "ejemploProfesional": "Un motor de procesos orquesta la producción mensual y los avisos se difunden por eventos.",
+  "pregunta": "¿Cómo rastrearía un proceso coreografiado?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "arquitectura-eventos",
+  "area": "A04",
+  "es": "Arquitectura dirigida por eventos",
+  "en": "Event-Driven Architecture",
+  "sigla": "EDA",
+  "simple": "Los sistemas reaccionan a hechos que otros anuncian.",
+  "formal": "EDA (Event-Driven Architecture): estilo en que componentes producen, transportan y consumen eventos que describen hechos ocurridos.",
+  "proposito": "Desacoplar y reaccionar oportunamente.",
+  "funcionamiento": "El productor emite un evento; el intermediario lo distribuye y los consumidores actualizan sus estados.",
+  "componentes": [
+   "Productores",
+   "Eventos",
+   "Broker",
+   "Consumidores",
+   "Esquemas"
+  ],
+  "ventajas": [
+   "Escalabilidad",
+   "Extensibilidad"
+  ],
+  "limitaciones": [
+   "Consistencia eventual",
+   "Trazabilidad compleja"
+  ],
+  "comparacion": "Un comando pide hacer algo; un evento informa que ya ocurrió.",
+  "usar": "Con múltiples reacciones a hechos del negocio.",
+  "evitar": "Para consultas simples de ida y vuelta.",
+  "ejemploSimple": "EncuestaRecibida dispara validación.",
+  "ejemploProfesional": "Los eventos llevan identificador, versión de esquema y correlación.",
+  "pregunta": "¿Qué diferencia un evento de un comando?",
+  "refs": [
+   "kafka",
+   "mslearn"
+  ]
+ },
+ {
+  "id": "event-sourcing",
+  "area": "A04",
+  "es": "Abastecimiento por eventos",
+  "en": "Event Sourcing",
+  "sigla": "",
+  "simple": "Guardar todos los cambios y calcular el estado a partir de ellos.",
+  "formal": "Persistencia en que la fuente de verdad es una secuencia inmutable de eventos; el estado se reconstruye o se proyecta.",
+  "proposito": "Conservar historia completa y permitir nuevas vistas.",
+  "funcionamiento": "Cada cambio agrega un evento; instantáneas aceleran la reconstrucción.",
+  "componentes": [
+   "Almacén de eventos",
+   "Proyecciones",
+   "Snapshots",
+   "Versionado"
+  ],
+  "ventajas": [
+   "Auditoría",
+   "Reproducción"
+  ],
+  "limitaciones": [
+   "Complejidad",
+   "Cambiar esquemas antiguos",
+   "Borrar datos personales es difícil"
+  ],
+  "comparacion": "Una tabla de auditoría acompaña al estado; aquí los eventos son el estado.",
+  "usar": "Cuando la historia es parte esencial del dominio.",
+  "evitar": "En mantenedores simples.",
+  "ejemploSimple": "La cartola bancaria y el saldo.",
+  "ejemploProfesional": "Las correcciones de un dato se registran como eventos con autor y motivo.",
+  "pregunta": "¿Es lo mismo que usar Kafka?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "cqrs",
+  "area": "A04",
+  "es": "Separación de comandos y consultas",
+  "en": "Command Query Responsibility Segregation",
+  "sigla": "CQRS",
+  "simple": "Usar un modelo para escribir y otro para leer.",
+  "formal": "CQRS (Command Query Responsibility Segregation): separa operaciones que modifican estado de las que lo consultan, con modelos distintos.",
+  "proposito": "Optimizar y escalar lecturas y escrituras por separado.",
+  "funcionamiento": "Los comandos validan y escriben; las proyecciones alimentan el modelo de lectura.",
+  "componentes": [
+   "Comandos",
+   "Consultas",
+   "Modelo de escritura",
+   "Modelo de lectura",
+   "Sincronización"
+  ],
+  "ventajas": [
+   "Lecturas eficientes"
+  ],
+  "limitaciones": [
+   "Consistencia eventual si hay almacenes separados",
+   "Más código"
+  ],
+  "comparacion": "No exige event sourcing, aunque suelen combinarse.",
+  "usar": "Con cargas o modelos de lectura muy distintos.",
+  "evitar": "En aplicaciones CRUD (Create, Read, Update, Delete) simples.",
+  "ejemploSimple": "Registro en una tabla y reportes desde otra.",
+  "ejemploProfesional": "Los tableros leen vistas precalculadas sin afectar la captura.",
+  "pregunta": "¿Qué problema introduce la separación física?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "cdc",
+  "area": "A04",
+  "es": "Captura de datos de cambios",
+  "en": "Change Data Capture",
+  "sigla": "CDC",
+  "simple": "Detectar qué cambió en una base y propagarlo.",
+  "formal": "CDC (Change Data Capture): técnica que captura inserciones, actualizaciones y borrados, idealmente desde el registro de transacciones.",
+  "proposito": "Sincronizar con baja latencia sin consultas completas.",
+  "funcionamiento": "Un conector lee el log y publica cambios ordenados con su posición.",
+  "componentes": [
+   "Log de transacciones",
+   "Conector",
+   "Destino",
+   "Offset"
+  ],
+  "ventajas": [
+   "Baja carga en origen",
+   "Casi en tiempo real"
+  ],
+  "limitaciones": [
+   "Acopla al esquema físico",
+   "Requiere gestionar cambios de estructura"
+  ],
+  "comparacion": "Frente a consultar por fecha de actualización, el log detecta también borrados.",
+  "usar": "Para replicar hacia analítica o desacoplar un sistema heredado.",
+  "evitar": "Exponiendo tablas internas como contrato público.",
+  "ejemploSimple": "Avisar cuando cambia una fila.",
+  "ejemploProfesional": "Los cambios del sistema antiguo alimentan la nueva plataforma durante la migración.",
+  "pregunta": "¿Cómo evitaría que CDC acople consumidores al esquema?",
+  "refs": [
+   "sqlserver",
+   "kafka"
+  ]
+ },
+ {
+  "id": "esb",
+  "area": "A04",
+  "es": "Bus de servicios empresarial",
+  "en": "Enterprise Service Bus",
+  "sigla": "ESB",
+  "simple": "Una capa central que conecta sistemas, traduce y enruta mensajes.",
+  "formal": "ESB (Enterprise Service Bus): middleware de integración que ofrece mediación, transformación, enrutamiento y conectores.",
+  "proposito": "Evitar integraciones punto a punto.",
+  "funcionamiento": "Los sistemas se conectan al bus, que transforma formatos y dirige mensajes.",
+  "componentes": [
+   "Adaptadores",
+   "Transformaciones",
+   "Enrutador",
+   "Monitoreo"
+  ],
+  "ventajas": [
+   "Reutiliza conectores",
+   "Centraliza control"
+  ],
+  "limitaciones": [
+   "Cuello de botella organizacional",
+   "Lógica de negocio escondida"
+  ],
+  "comparacion": "El estilo de microservicios prefiere extremos inteligentes y canales simples.",
+  "usar": "Con muchos sistemas heterogéneos heredados.",
+  "evitar": "Para pocas integraciones simples.",
+  "ejemploSimple": "Un traductor central entre oficinas.",
+  "ejemploProfesional": "El bus convierte XML antiguo a JSON para un portal nuevo sin modificar el origen.",
+  "pregunta": "¿Qué lógica evitaría poner en el bus?",
+  "refs": [
+   "wsdl",
+   "mslearn"
+  ]
+ },
+ {
+  "id": "punto-a-punto",
+  "area": "A04",
+  "es": "Integración punto a punto",
+  "en": "Point-to-Point Integration",
+  "sigla": "",
+  "simple": "Conectar cada sistema directamente con el que necesita.",
+  "formal": "Integración en que productor y consumidor establecen enlaces dedicados, sin mediación común.",
+  "proposito": "Resolver intercambios específicos con mínima infraestructura.",
+  "funcionamiento": "Cada par define formato, protocolo y manejo de errores propio.",
+  "componentes": [
+   "Emisor",
+   "Receptor",
+   "Contrato particular"
+  ],
+  "ventajas": [
+   "Simple al inicio",
+   "Poca latencia"
+  ],
+  "limitaciones": [
+   "El número de enlaces crece cuadráticamente",
+   "Cambios se propagan"
+  ],
+  "comparacion": "Un intermediario reduce enlaces a uno por sistema.",
+  "usar": "Con pocos sistemas estables.",
+  "evitar": "Cuando muchos consumidores necesitan los mismos datos.",
+  "ejemploSimple": "Dos oficinas con teléfono directo.",
+  "ejemploProfesional": "Cinco sistemas totalmente conectados requieren 10 enlaces y se evalúa una API común.",
+  "pregunta": "¿Cuántos enlaces exigen n sistemas?",
+  "refs": [
+   "mslearn"
+  ],
+  "formula": {
+   "expresion": "E = n × (n − 1) / 2",
+   "variables": "E: enlaces bidireccionales posibles; n: sistemas",
+   "unidades": "enlaces",
+   "ejemplo": "para 10 sistemas, 45"
+  }
+ },
+ {
+  "id": "interoperabilidad-semantica",
+  "area": "A04",
+  "es": "Interoperabilidad semántica",
+  "en": "Semantic Interoperability",
+  "sigla": "",
+  "simple": "Que ambos sistemas entiendan lo mismo por cada dato.",
+  "formal": "Capacidad de intercambiar información conservando su significado mediante vocabularios, clasificaciones y metadatos comunes.",
+  "proposito": "Evitar datos bien transmitidos pero mal interpretados.",
+  "funcionamiento": "Se acuerdan definiciones, códigos y unidades y se mapean los modelos locales.",
+  "componentes": [
+   "Vocabularios",
+   "Clasificadores",
+   "Metadatos",
+   "Mapeos"
+  ],
+  "ventajas": [
+   "Comparabilidad"
+  ],
+  "limitaciones": [
+   "Acuerdos lentos",
+   "Mantención de mapeos"
+  ],
+  "comparacion": "La sintáctica asegura formato legible; la semántica, significado compartido.",
+  "usar": "Al combinar fuentes distintas.",
+  "evitar": "Creyendo que usar JSON la resuelve.",
+  "ejemploSimple": "Fecha de registro no es fecha del hecho.",
+  "ejemploProfesional": "Dos organismos acuerdan códigos territoriales y su vigencia antes de cruzar datos.",
+  "pregunta": "¿Cómo detectaría una discrepancia semántica?",
+  "refs": [
+   "sdmx",
+   "ddi"
+  ]
+ },
+ {
+  "id": "sftp-archivos",
+  "area": "A04",
+  "es": "Intercambio por archivos y SFTP",
+  "en": "File Transfer via SFTP",
+  "sigla": "SFTP",
+  "simple": "Enviar datos como archivos por un canal cifrado.",
+  "formal": "SFTP (SSH File Transfer Protocol): transferencia de archivos sobre SSH (Secure Shell); la integración por archivos agrega convenciones de nombre, manifiesto y control.",
+  "proposito": "Intercambiar lotes con sistemas que no ofrecen API.",
+  "funcionamiento": "El emisor deposita el archivo con nombre temporal, lo renombra al terminar y publica su suma de verificación.",
+  "componentes": [
+   "Servidor",
+   "Llaves",
+   "Manifiesto",
+   "Checksum",
+   "Cuarentena"
+  ],
+  "ventajas": [
+   "Simple",
+   "Sirve para grandes volúmenes"
+  ],
+  "limitaciones": [
+   "Latencia",
+   "Errores silenciosos sin controles"
+  ],
+  "comparacion": "FTPS es FTP (File Transfer Protocol) sobre TLS (Transport Layer Security); SFTP es un protocolo distinto.",
+  "usar": "Para entregas periódicas masivas.",
+  "evitar": "Para consultas en línea.",
+  "ejemploSimple": "Dejar una planilla en una carpeta segura cada lunes.",
+  "ejemploProfesional": "La recepción verifica hash, cantidad de registros y esquema antes de cargar.",
+  "pregunta": "¿Cómo evita leer un archivo a medio subir?",
+  "refs": [
+   "linux"
+  ]
+ },
+ {
+  "id": "contrato-consumidor",
+  "area": "A04",
+  "es": "Pruebas de contrato guiadas por el consumidor",
+  "en": "Consumer-Driven Contract Testing",
+  "sigla": "CDCT",
+  "simple": "Comprobar que el proveedor no rompe lo que los consumidores esperan.",
+  "formal": "CDCT (Consumer-Driven Contract Testing): los consumidores declaran expectativas que el proveedor verifica en su integración continua.",
+  "proposito": "Detectar rupturas antes de desplegar.",
+  "funcionamiento": "Se generan contratos desde pruebas del consumidor y el proveedor los ejecuta.",
+  "componentes": [
+   "Contrato",
+   "Consumidor",
+   "Proveedor",
+   "Verificación"
+  ],
+  "ventajas": [
+   "Retroalimentación temprana sin entorno integrado completo"
+  ],
+  "limitaciones": [
+   "Requiere cooperación",
+   "No cubre rendimiento ni flujo completo"
+  ],
+  "comparacion": "La prueba de extremo a extremo valida el conjunto; la de contrato, la compatibilidad de la interfaz.",
+  "usar": "Con varios equipos y despliegues independientes.",
+  "evitar": "Con consumidores desconocidos que no aportan contratos.",
+  "ejemploSimple": "El proveedor no puede quitar un campo que alguien usa.",
+  "ejemploProfesional": "El pipeline falla si la API de unidades cambia el tipo de un identificador.",
+  "pregunta": "¿Qué no detecta una prueba de contrato?",
+  "refs": [
+   "openapi"
+  ]
+ }
+]

@@ -1,0 +1,916 @@
+{
+ "nota": "Documentado: los nombres de las 8 etapas y sus actividades (subprocesos) provienen del anexo 1 (página 58) del informe de calidad de la 19a ENUSC 2022, que presenta el GSBPM 5.1 (enero 2019) adaptado por el INE (fuente ine-gsbpm). La etapa 1 figura allí como 'Detección y evaluación de necesidades' (no 'Identificación de necesidades'). Adaptación propuesta para estudio, no atribuible al INE: objetivo, entradas, salidas, actores, software, datos, integraciones, riesgos, calidad, seguridad, indicadores, automatización, arquitectura, diagramas, preguntas y casos.",
+ "etapas": [
+  {
+   "n": 1,
+   "nombre": "Detección y evaluación de necesidades",
+   "objetivo": "Entender qué información se requiere, para quién y si es factible producirla.",
+   "actividades": [
+    "Identificar necesidades",
+    "Comprender en detalle la necesidad",
+    "Evaluar factibilidad",
+    "Formalizar requerimiento"
+   ],
+   "entradas": [
+    "Solicitudes de usuarios y organismos",
+    "Mandatos legales",
+    "Inventario de fuentes y registros"
+   ],
+   "salidas": [
+    "Requerimiento formalizado",
+    "Evaluación de factibilidad"
+   ],
+   "actores": [
+    "Usuarios demandantes",
+    "Equipo temático",
+    "Arquitectura TI",
+    "Jurídica"
+   ],
+   "software": [
+    "Gestor de requerimientos",
+    "Catálogo de datos",
+    "Repositorio de arquitectura"
+   ],
+   "datos": "Requerimientos, definiciones conceptuales y metadatos de fuentes existentes.",
+   "integraciones": [
+    "Catálogo de registros administrativos",
+    "Gestor de proyectos"
+   ],
+   "riesgos": [
+    "Duplicar una estadística existente",
+    "Necesidad mal definida"
+   ],
+   "calidad": [
+    "Criterios de aceptación verificables",
+    "Trazabilidad necesidad-producto"
+   ],
+   "seguridad": [
+    "Clasificar la sensibilidad de los datos requeridos",
+    "Revisar base legal"
+   ],
+   "indicadores": [
+    "Requerimientos con criterios de aceptación",
+    "Plazo de evaluación de factibilidad"
+   ],
+   "automatizacion": [
+    "Flujo de aprobación",
+    "Búsqueda de fuentes reutilizables"
+   ],
+   "arquitectura": "Capacidades de negocio y vista de motivación; reutilizar antes de construir.",
+   "diagrama": {
+    "titulo": "Flujo de estudio: Detección y evaluación de necesidades",
+    "nodos": [
+     {
+      "id": "u",
+      "label": "Usuarios",
+      "tipo": "externo",
+      "col": 0,
+      "fila": 0
+     },
+     {
+      "id": "r",
+      "label": "Requerimientos",
+      "tipo": "proceso",
+      "col": 1,
+      "fila": 0
+     },
+     {
+      "id": "c",
+      "label": "Catálogo de datos",
+      "tipo": "datos",
+      "col": 1,
+      "fila": 1
+     },
+     {
+      "id": "f",
+      "label": "Factibilidad",
+      "tipo": "proceso",
+      "col": 2,
+      "fila": 0
+     }
+    ],
+    "enlaces": [
+     {
+      "de": "u",
+      "a": "r",
+      "label": "solicita"
+     },
+     {
+      "de": "r",
+      "a": "f",
+      "label": "evalúa"
+     },
+     {
+      "de": "c",
+      "a": "f",
+      "label": "fuentes"
+     }
+    ]
+   },
+   "preguntas": [
+    "¿Cómo verificaría que una necesidad no está cubierta por un producto existente?",
+    "¿Qué atributos de arquitectura deben levantarse desde el requerimiento?"
+   ],
+   "caso": "Caso hipotético: un organismo pide un indicador mensual que podría derivarse de un registro administrativo; evalúe factibilidad y riesgos."
+  },
+  {
+   "n": 2,
+   "nombre": "Diseño y planificación",
+   "objetivo": "Definir resultados, variables, recolección, muestra, procesamiento y sistemas antes de construir.",
+   "actividades": [
+    "Diseñar los resultados",
+    "Diseñar la descripción de variables",
+    "Diseñar la recolección de datos",
+    "Diseñar marco y muestra",
+    "Diseñar el procesamiento y análisis",
+    "Diseñar los sistemas de información y el flujo de trabajo"
+   ],
+   "entradas": [
+    "Requerimiento formalizado",
+    "Arquitectura de referencia",
+    "Estándares de metadatos"
+   ],
+   "salidas": [
+    "Diseño metodológico",
+    "Diseño de solución",
+    "Plan y presupuesto"
+   ],
+   "actores": [
+    "Metodólogos",
+    "Equipo temático",
+    "Arquitectura TI",
+    "Seguridad"
+   ],
+   "software": [
+    "Repositorio de metadatos",
+    "Herramienta de modelado",
+    "Gestor de proyectos"
+   ],
+   "datos": "Definiciones de variables, clasificadores y especificación de la muestra.",
+   "integraciones": [
+    "Repositorio de metadatos",
+    "Sistema de marco muestral"
+   ],
+   "riesgos": [
+    "Diseño acoplado a una sola operación",
+    "Cambios metodológicos tardíos"
+   ],
+   "calidad": [
+    "Revisión de diseño entre pares",
+    "Variables alineadas a clasificadores"
+   ],
+   "seguridad": [
+    "Seguridad y privacidad desde el diseño",
+    "Mínimo privilegio"
+   ],
+   "indicadores": [
+    "Desviación del plan",
+    "Componentes reutilizados sobre el total"
+   ],
+   "automatizacion": [
+    "Plantillas de diseño",
+    "Generación de esquemas desde metadatos"
+   ],
+   "arquitectura": "Diseño dirigido por metadatos, vistas lógica y de datos, registro de decisiones (ADR).",
+   "diagrama": {
+    "titulo": "Flujo de estudio: Diseño y planificación",
+    "nodos": [
+     {
+      "id": "r",
+      "label": "Requerimiento",
+      "tipo": "proceso",
+      "col": 0,
+      "fila": 0
+     },
+     {
+      "id": "d",
+      "label": "Diseño de solución",
+      "tipo": "proceso",
+      "col": 1,
+      "fila": 0
+     },
+     {
+      "id": "m",
+      "label": "Metadatos",
+      "tipo": "datos",
+      "col": 1,
+      "fila": 1
+     },
+     {
+      "id": "p",
+      "label": "Plan de proyecto",
+      "tipo": "proceso",
+      "col": 2,
+      "fila": 0
+     }
+    ],
+    "enlaces": [
+     {
+      "de": "r",
+      "a": "d",
+      "label": "guía"
+     },
+     {
+      "de": "m",
+      "a": "d",
+      "label": "define"
+     },
+     {
+      "de": "d",
+      "a": "p",
+      "label": "planifica"
+     }
+    ]
+   },
+   "preguntas": [
+    "¿Qué decisiones registraría en un ADR durante el diseño?",
+    "¿Cómo permitiría cambiar un clasificador sin reescribir los sistemas?"
+   ],
+   "caso": "Caso hipotético: dos encuestas diseñan por separado el mismo módulo de codificación; proponga un diseño común."
+  },
+  {
+   "n": 3,
+   "nombre": "Construcción",
+   "objetivo": "Construir, configurar y probar los instrumentos y componentes de producción y difusión.",
+   "actividades": [
+    "Construir instrumentos de recolección",
+    "Construir o mejorar componentes",
+    "Construir o mejorar componentes de difusión",
+    "Configurar el flujo de trabajo",
+    "Probar el sistema de producción",
+    "Probar piloto del proceso estadístico",
+    "Finalizar los sistemas de producción"
+   ],
+   "entradas": [
+    "Diseño de solución",
+    "Estándares de desarrollo"
+   ],
+   "salidas": [
+    "Sistemas probados",
+    "Instrumentos validados",
+    "Informe de piloto"
+   ],
+   "actores": [
+    "Desarrollo",
+    "QA",
+    "Operaciones",
+    "Metodólogos"
+   ],
+   "software": [
+    "Control de versiones",
+    "Pipeline CI/CD",
+    "Registro de artefactos"
+   ],
+   "datos": "Datos sintéticos o anonimizados para pruebas; configuración versionada.",
+   "integraciones": [
+    "APIs internas",
+    "Sistema de identidad"
+   ],
+   "riesgos": [
+    "Datos reales en ambientes de prueba",
+    "Despliegues manuales"
+   ],
+   "calidad": [
+    "Pruebas automatizadas",
+    "Piloto con criterios de salida"
+   ],
+   "seguridad": [
+    "Análisis de dependencias",
+    "Gestión de secretos"
+   ],
+   "indicadores": [
+    "Cobertura de pruebas críticas",
+    "Defectos hallados en piloto"
+   ],
+   "automatizacion": [
+    "CI/CD",
+    "Infraestructura como código"
+   ],
+   "arquitectura": "Componentes reutilizables, contenedores cuando aporten y ambientes reproducibles.",
+   "diagrama": {
+    "titulo": "Flujo de estudio: Construcción",
+    "nodos": [
+     {
+      "id": "g",
+      "label": "Repositorio Git",
+      "tipo": "proceso",
+      "col": 0,
+      "fila": 0
+     },
+     {
+      "id": "ci",
+      "label": "Pipeline CI",
+      "tipo": "proceso",
+      "col": 1,
+      "fila": 0
+     },
+     {
+      "id": "s",
+      "label": "Análisis seguridad",
+      "tipo": "seguridad",
+      "col": 1,
+      "fila": 1
+     },
+     {
+      "id": "q",
+      "label": "Ambiente de prueba",
+      "tipo": "servicio",
+      "col": 2,
+      "fila": 0
+     }
+    ],
+    "enlaces": [
+     {
+      "de": "g",
+      "a": "ci",
+      "label": "cambio"
+     },
+     {
+      "de": "s",
+      "a": "ci",
+      "label": "controla"
+     },
+     {
+      "de": "ci",
+      "a": "q",
+      "label": "despliega"
+     }
+    ]
+   },
+   "preguntas": [
+    "¿Qué puertas de calidad exigiría antes del piloto?",
+    "¿Cómo generaría datos de prueba sin exponer información reservada?"
+   ],
+   "caso": "Caso hipotético: el piloto falla porque el ambiente difiere de producción; proponga correcciones."
+  },
+  {
+   "n": 4,
+   "nombre": "Recolección de datos",
+   "objetivo": "Obtener los datos de informantes o fuentes con calidad y cobertura controladas.",
+   "actividades": [
+    "Conformar el marco muestral y selección de la muestra",
+    "Establecer la logística para la recolección de datos",
+    "Ejecutar, supervisar y finalizar la recolección"
+   ],
+   "entradas": [
+    "Marco muestral",
+    "Instrumentos validados",
+    "Plan de campo"
+   ],
+   "salidas": [
+    "Datos crudos",
+    "Paradatos",
+    "Reporte de cobertura"
+   ],
+   "actores": [
+    "Encuestadores",
+    "Supervisores",
+    "Informantes",
+    "Soporte TI"
+   ],
+   "software": [
+    "Aplicaciones de captura CAPI, CATI o CAWI",
+    "Panel de seguimiento"
+   ],
+   "datos": "Respuestas, paradatos y registros administrativos recibidos.",
+   "integraciones": [
+    "Servicio de sincronización",
+    "Transferencia segura con proveedores de datos"
+   ],
+   "riesgos": [
+    "Pérdida de datos sin conectividad",
+    "Alta no respuesta"
+   ],
+   "calidad": [
+    "Validaciones en captura",
+    "Seguimiento de cobertura"
+   ],
+   "seguridad": [
+    "Cifrado en tránsito y reposo",
+    "Autenticación de dispositivos"
+   ],
+   "indicadores": [
+    "Tasa de respuesta",
+    "Registros sincronizados a tiempo"
+   ],
+   "automatizacion": [
+    "Precarga y validación automática",
+    "Alertas de avance"
+   ],
+   "arquitectura": "Captura offline con sincronización idempotente y zona de ingesta inmutable.",
+   "diagrama": {
+    "titulo": "Flujo de estudio: Recolección de datos",
+    "nodos": [
+     {
+      "id": "d",
+      "label": "Dispositivo campo",
+      "tipo": "cliente",
+      "col": 0,
+      "fila": 0
+     },
+     {
+      "id": "a",
+      "label": "API de ingesta",
+      "tipo": "servicio",
+      "col": 1,
+      "fila": 0
+     },
+     {
+      "id": "q",
+      "label": "Cola de mensajes",
+      "tipo": "mensajeria",
+      "col": 2,
+      "fila": 0
+     },
+     {
+      "id": "z",
+      "label": "Zona cruda",
+      "tipo": "datos",
+      "col": 3,
+      "fila": 0
+     }
+    ],
+    "enlaces": [
+     {
+      "de": "d",
+      "a": "a",
+      "label": "HTTPS"
+     },
+     {
+      "de": "a",
+      "a": "q",
+      "label": "publica"
+     },
+     {
+      "de": "q",
+      "a": "z",
+      "label": "almacena"
+     }
+    ]
+   },
+   "preguntas": [
+    "¿Cómo evita duplicados cuando un dispositivo reintenta el envío?",
+    "¿Qué monitorearía durante el levantamiento?"
+   ],
+   "caso": "Caso hipotético: cientos de dispositivos sincronizan a la vez al final del día y la API colapsa; rediseñe la ingesta."
+  },
+  {
+   "n": 5,
+   "nombre": "Procesamiento",
+   "objetivo": "Transformar datos crudos en archivos depurados, ponderados y agregados.",
+   "actividades": [
+    "Integrar datos",
+    "Clasificar y codificar",
+    "Revisar y validar",
+    "Editar e imputar",
+    "Derivar nuevas variables y unidades",
+    "Calcular ponderadores",
+    "Calcular agregaciones",
+    "Finalizar los archivos de datos"
+   ],
+   "entradas": [
+    "Datos crudos",
+    "Reglas de validación",
+    "Clasificadores"
+   ],
+   "salidas": [
+    "Base depurada",
+    "Ponderadores",
+    "Agregados"
+   ],
+   "actores": [
+    "Analistas de datos",
+    "Metodólogos",
+    "Ingeniería de datos"
+   ],
+   "software": [
+    "Orquestador",
+    "Motor SQL",
+    "Lenguajes estadísticos",
+    "Data Lake"
+   ],
+   "datos": "Capas crudas, validadas y curadas con linaje y versiones.",
+   "integraciones": [
+    "Repositorio de metadatos",
+    "Registros administrativos"
+   ],
+   "riesgos": [
+    "Resultados no reproducibles",
+    "Ediciones manuales sin registro"
+   ],
+   "calidad": [
+    "Reglas de validación versionadas",
+    "Conciliación de totales"
+   ],
+   "seguridad": [
+    "Acceso segregado a identificadores",
+    "Seudonimización"
+   ],
+   "indicadores": [
+    "Registros imputados sobre el total",
+    "Duración del proceso"
+   ],
+   "automatizacion": [
+    "Orquestación de flujos",
+    "Pruebas de calidad de datos"
+   ],
+   "arquitectura": "Pipelines reproducibles con linaje; separar almacenamiento de cómputo si el volumen lo justifica.",
+   "diagrama": {
+    "titulo": "Flujo de estudio: Procesamiento",
+    "nodos": [
+     {
+      "id": "z",
+      "label": "Zona cruda",
+      "tipo": "datos",
+      "col": 0,
+      "fila": 0
+     },
+     {
+      "id": "v",
+      "label": "Validación",
+      "tipo": "proceso",
+      "col": 1,
+      "fila": 0
+     },
+     {
+      "id": "i",
+      "label": "Edición e imputación",
+      "tipo": "proceso",
+      "col": 2,
+      "fila": 0
+     },
+     {
+      "id": "c",
+      "label": "Zona curada",
+      "tipo": "datos",
+      "col": 3,
+      "fila": 0
+     }
+    ],
+    "enlaces": [
+     {
+      "de": "z",
+      "a": "v",
+      "label": "lee"
+     },
+     {
+      "de": "v",
+      "a": "i",
+      "label": "depura"
+     },
+     {
+      "de": "i",
+      "a": "c",
+      "label": "publica"
+     }
+    ]
+   },
+   "preguntas": [
+    "¿Cómo demostraría que puede reproducir una cifra publicada?",
+    "¿Dónde guardaría las reglas de validación y quién las aprueba?"
+   ],
+   "caso": "Caso hipotético: una corrección manual cambió un agregado y nadie sabe cuál fue; diseñe la trazabilidad."
+  },
+  {
+   "n": 6,
+   "nombre": "Análisis de resultados",
+   "objetivo": "Validar, explicar y proteger los resultados antes de publicarlos.",
+   "actividades": [
+    "Preparar borradores de resultados",
+    "Validar los resultados",
+    "Interpretar y explicar los resultados",
+    "Aplicar control a la divulgación",
+    "Finalizar los resultados"
+   ],
+   "entradas": [
+    "Agregados",
+    "Series anteriores",
+    "Criterios de calidad"
+   ],
+   "salidas": [
+    "Resultados aprobados",
+    "Notas metodológicas"
+   ],
+   "actores": [
+    "Analistas",
+    "Jefaturas temáticas",
+    "Comité de validación"
+   ],
+   "software": [
+    "Herramientas estadísticas",
+    "BI",
+    "Control de divulgación"
+   ],
+   "datos": "Tabulados preliminares y microdatos con acceso restringido.",
+   "integraciones": [
+    "Data Lake curado",
+    "Sistema de aprobación"
+   ],
+   "riesgos": [
+    "Filtración anticipada",
+    "Reidentificación en celdas pequeñas"
+   ],
+   "calidad": [
+    "Comparación con series",
+    "Revisión por pares"
+   ],
+   "seguridad": [
+    "Control de divulgación",
+    "Embargo y registro de accesos"
+   ],
+   "indicadores": [
+    "Errores detectados antes de publicar",
+    "Cumplimiento del calendario"
+   ],
+   "automatizacion": [
+    "Reportes reproducibles",
+    "Alertas de variaciones atípicas"
+   ],
+   "arquitectura": "Zona analítica restringida, con flujo de aprobación y bitácora.",
+   "diagrama": {
+    "titulo": "Flujo de estudio: Análisis de resultados",
+    "nodos": [
+     {
+      "id": "c",
+      "label": "Zona curada",
+      "tipo": "datos",
+      "col": 0,
+      "fila": 0
+     },
+     {
+      "id": "a",
+      "label": "Análisis",
+      "tipo": "proceso",
+      "col": 1,
+      "fila": 0
+     },
+     {
+      "id": "s",
+      "label": "Control divulgación",
+      "tipo": "seguridad",
+      "col": 2,
+      "fila": 0
+     },
+     {
+      "id": "p",
+      "label": "Aprobación",
+      "tipo": "proceso",
+      "col": 3,
+      "fila": 0
+     }
+    ],
+    "enlaces": [
+     {
+      "de": "c",
+      "a": "a",
+      "label": "consulta"
+     },
+     {
+      "de": "a",
+      "a": "s",
+      "label": "tabulados"
+     },
+     {
+      "de": "s",
+      "a": "p",
+      "label": "revisa"
+     }
+    ]
+   },
+   "preguntas": [
+    "¿Qué controles aplicaría a una tabla con pocas observaciones?",
+    "¿Cómo controlaría el acceso durante el embargo?"
+   ],
+   "caso": "Caso hipotético: un borrador con cifras embargadas circula por correo; rediseñe el flujo."
+  },
+  {
+   "n": 7,
+   "nombre": "Difusión",
+   "objetivo": "Publicar productos accesibles y puntuales y atender a sus usuarios.",
+   "actividades": [
+    "Actualizar sistemas de salida",
+    "Generar productos de difusión",
+    "Gestionar la publicación de productos de difusión",
+    "Promocionar productos de difusión",
+    "Gestionar soporte a usuarios"
+   ],
+   "entradas": [
+    "Resultados aprobados",
+    "Calendario de publicación"
+   ],
+   "salidas": [
+    "Boletines, tabulados y APIs",
+    "Respuestas a usuarios"
+   ],
+   "actores": [
+    "Comunicaciones",
+    "Equipo web",
+    "Atención ciudadana",
+    "Usuarios"
+   ],
+   "software": [
+    "Sitio web",
+    "Portal de datos",
+    "API pública",
+    "CRM"
+   ],
+   "datos": "Productos agregados y archivos de uso público anonimizados.",
+   "integraciones": [
+    "Portal de datos",
+    "SDMX",
+    "CDN"
+   ],
+   "riesgos": [
+    "Caída por demanda al publicar",
+    "Versiones inconsistentes"
+   ],
+   "calidad": [
+    "Misma cifra en todos los canales",
+    "Accesibilidad"
+   ],
+   "seguridad": [
+    "Protección contra DDoS",
+    "Publicación solo de datos aprobados"
+   ],
+   "indicadores": [
+    "Disponibilidad al publicar",
+    "Tiempo de respuesta a consultas"
+   ],
+   "automatizacion": [
+    "Publicación programada",
+    "Pruebas de carga"
+   ],
+   "arquitectura": "Generar todos los productos desde una sola fuente aprobada, con caché y API versionada.",
+   "diagrama": {
+    "titulo": "Flujo de estudio: Difusión",
+    "nodos": [
+     {
+      "id": "p",
+      "label": "Datos aprobados",
+      "tipo": "datos",
+      "col": 0,
+      "fila": 0
+     },
+     {
+      "id": "a",
+      "label": "API pública",
+      "tipo": "servicio",
+      "col": 1,
+      "fila": 0
+     },
+     {
+      "id": "w",
+      "label": "Portal web",
+      "tipo": "servicio",
+      "col": 1,
+      "fila": 1
+     },
+     {
+      "id": "u",
+      "label": "Usuarios",
+      "tipo": "externo",
+      "col": 2,
+      "fila": 0
+     }
+    ],
+    "enlaces": [
+     {
+      "de": "p",
+      "a": "a",
+      "label": "expone"
+     },
+     {
+      "de": "p",
+      "a": "w",
+      "label": "publica"
+     },
+     {
+      "de": "a",
+      "a": "u",
+      "label": "SDMX o JSON"
+     },
+     {
+      "de": "w",
+      "a": "u",
+      "label": "HTTPS"
+     }
+    ]
+   },
+   "preguntas": [
+    "¿Cómo prepararía el portal para un pico a la hora de publicación?",
+    "¿Cómo versionaría una API cuando cambia una serie?"
+   ],
+   "caso": "Caso hipotético: tabulado y API muestran valores distintos; identifique causas y rediseñe."
+  },
+  {
+   "n": 8,
+   "nombre": "Evaluación y retroalimentación",
+   "objetivo": "Evaluar el ciclo y convertir los hallazgos en acciones de mejora.",
+   "actividades": [
+    "Reunir antecedentes para la evaluación",
+    "Realizar evaluación",
+    "Elaborar plan de acción o mejora"
+   ],
+   "entradas": [
+    "Indicadores del proceso",
+    "Incidentes",
+    "Comentarios de usuarios"
+   ],
+   "salidas": [
+    "Informe de evaluación",
+    "Plan de mejora"
+   ],
+   "actores": [
+    "Jefaturas",
+    "Calidad",
+    "Equipos de cada fase",
+    "Usuarios"
+   ],
+   "software": [
+    "Panel de indicadores",
+    "Gestor de acciones"
+   ],
+   "datos": "Métricas, bitácoras e incidencias de todas las fases.",
+   "integraciones": [
+    "Observabilidad",
+    "Sistema de tickets"
+   ],
+   "riesgos": [
+    "Hallazgos sin responsable",
+    "Métricas sin contexto"
+   ],
+   "calidad": [
+    "Acciones con dueño y plazo",
+    "Seguimiento en el siguiente ciclo"
+   ],
+   "seguridad": [
+    "Anonimizar datos en reportes",
+    "Revisar incidentes de seguridad"
+   ],
+   "indicadores": [
+    "Acciones cerradas a tiempo",
+    "Reincidencia de incidentes"
+   ],
+   "automatizacion": [
+    "Recolección automática de métricas",
+    "Tableros"
+   ],
+   "arquitectura": "Telemetría transversal y repositorio de lecciones que alimenta la arquitectura de referencia.",
+   "diagrama": {
+    "titulo": "Flujo de estudio: Evaluación y retroalimentación",
+    "nodos": [
+     {
+      "id": "m",
+      "label": "Métricas",
+      "tipo": "datos",
+      "col": 0,
+      "fila": 0
+     },
+     {
+      "id": "e",
+      "label": "Evaluación",
+      "tipo": "proceso",
+      "col": 1,
+      "fila": 0
+     },
+     {
+      "id": "p",
+      "label": "Plan de mejora",
+      "tipo": "proceso",
+      "col": 2,
+      "fila": 0
+     },
+     {
+      "id": "r",
+      "label": "Arquitectura ref.",
+      "tipo": "datos",
+      "col": 3,
+      "fila": 0
+     }
+    ],
+    "enlaces": [
+     {
+      "de": "m",
+      "a": "e",
+      "label": "alimenta"
+     },
+     {
+      "de": "e",
+      "a": "p",
+      "label": "acuerda"
+     },
+     {
+      "de": "p",
+      "a": "r",
+      "label": "actualiza"
+     }
+    ]
+   },
+   "preguntas": [
+    "¿Qué indicadores técnicos aportaría a la evaluación?",
+    "¿Cómo aseguraría que las mejoras lleguen a la arquitectura de referencia?"
+   ],
+   "caso": "Caso hipotético: el mismo incidente se repite en tres ciclos; proponga un mecanismo de cierre."
+  }
+ ]
+}

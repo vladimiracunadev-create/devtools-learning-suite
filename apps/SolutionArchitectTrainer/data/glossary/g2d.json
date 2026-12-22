@@ -1,0 +1,649 @@
+[
+ {
+  "id": "devops",
+  "area": "A08",
+  "es": "Cultura DevOps",
+  "en": "DevOps",
+  "sigla": "",
+  "simple": "Desarrollo y operación colaboran para entregar mejor.",
+  "formal": "Conjunto de prácticas culturales y técnicas que integran construcción y operación con retroalimentación. Siglas: SRE: Site Reliability Engineering, ingeniería de confiabilidad.",
+  "proposito": "Entregar valor con rapidez y estabilidad.",
+  "funcionamiento": "Responsabilidad compartida, automatización, métricas y aprendizaje sin culpa.",
+  "componentes": [
+   "Cultura",
+   "Automatización",
+   "Medición",
+   "Retroalimentación"
+  ],
+  "ventajas": [
+   "Menor tiempo de entrega",
+   "Menos traspasos"
+  ],
+  "limitaciones": [
+   "Requiere cambio organizacional",
+   "No se compra como herramienta"
+  ],
+  "comparacion": "SRE es una forma concreta de aplicar ingeniería a la operación.",
+  "usar": "En equipos que mantienen software vivo.",
+  "evitar": "Renombrar un área sin cambiar el flujo.",
+  "ejemploSimple": "Quien cocina también escucha a quien sirve.",
+  "ejemploProfesional": "Equipo de producto que despliega, monitorea y atiende su servicio con apoyo de plataforma.",
+  "pregunta": "¿Cómo mediría una mejora DevOps?",
+  "refs": [
+   "sre",
+   "cncf"
+  ]
+ },
+ {
+  "id": "integracion-continua",
+  "area": "A08",
+  "es": "Integración continua",
+  "en": "Continuous Integration",
+  "sigla": "CI",
+  "simple": "Unir cambios con frecuencia y probarlos automáticamente.",
+  "formal": "Práctica de integrar en la rama principal de forma frecuente con compilación y pruebas automáticas. Siglas: CI: Continuous Integration, integración continua; CD: Continuous Delivery o Continuous Deployment, entrega o despliegue continuo.",
+  "proposito": "Detectar errores pronto.",
+  "funcionamiento": "Cada envío o solicitud de cambios dispara el pipeline y bloquea si falla.",
+  "componentes": [
+   "Repositorio",
+   "Ejecutor",
+   "Pruebas",
+   "Artefactos"
+  ],
+  "ventajas": [
+   "Retroalimentación rápida",
+   "Menos conflictos"
+  ],
+  "limitaciones": [
+   "Pruebas lentas o inestables erosionan confianza",
+   "Requiere cobertura útil"
+  ],
+  "comparacion": "CI verifica integración; CD lleva el artefacto hacia ambientes.",
+  "usar": "En todo proyecto con varios cambios.",
+  "evitar": "Ramas que viven meses sin integrarse.",
+  "ejemploSimple": "Revisar cada pieza apenas se arma.",
+  "ejemploProfesional": "Pipeline con lint, pruebas, análisis y construcción de imagen en cada cambio.",
+  "pregunta": "¿Qué haría ante pruebas inestables?",
+  "refs": [
+   "gha",
+   "git"
+  ]
+ },
+ {
+  "id": "entrega-continua",
+  "area": "A08",
+  "es": "Entrega y despliegue continuo",
+  "en": "Continuous Delivery and Continuous Deployment",
+  "sigla": "CD",
+  "simple": "Tener el software siempre listo para producción, o publicarlo solo.",
+  "formal": "En entrega continua el paso a producción requiere aprobación; en despliegue continuo es automático. Siglas: CD: Continuous Delivery o Continuous Deployment, entrega o despliegue continuo.",
+  "proposito": "Liberar cambios pequeños y seguros.",
+  "funcionamiento": "El artefacto probado se promueve por ambientes con controles y reversión.",
+  "componentes": [
+   "Pipeline",
+   "Ambientes",
+   "Aprobaciones",
+   "Rollback"
+  ],
+  "ventajas": [
+   "Menor riesgo por cambio",
+   "Rapidez"
+  ],
+  "limitaciones": [
+   "Exige pruebas y observabilidad",
+   "Migraciones de datos complejas"
+  ],
+  "comparacion": "La diferencia es la compuerta manual antes de producción.",
+  "usar": "Con automatización madura.",
+  "evitar": "Despliegue automático sin monitoreo ni reversión.",
+  "ejemploSimple": "Paquete listo para enviar en cualquier momento.",
+  "ejemploProfesional": "Promoción del mismo artefacto a calidad y producción con aprobación registrada.",
+  "pregunta": "¿Cuándo mantendría la aprobación manual?",
+  "refs": [
+   "gha"
+  ]
+ },
+ {
+  "id": "pipeline",
+  "area": "A08",
+  "es": "Pipeline de entrega",
+  "en": "Delivery pipeline",
+  "sigla": "",
+  "simple": "La cadena de pasos automáticos desde el código al despliegue.",
+  "formal": "Flujo definido como código con etapas, dependencias y compuertas.",
+  "proposito": "Hacer repetible y auditable la entrega.",
+  "funcionamiento": "Un evento inicia trabajos que producen artefactos y evidencias; una falla detiene el avance.",
+  "componentes": [
+   "Disparadores",
+   "Etapas",
+   "Ejecutores",
+   "Secretos"
+  ],
+  "ventajas": [
+   "Consistencia",
+   "Trazabilidad"
+  ],
+  "limitaciones": [
+   "Es un objetivo de ataque",
+   "Mantenimiento propio"
+  ],
+  "comparacion": "Un script manual no deja la misma evidencia ni control.",
+  "usar": "Para construir, probar y desplegar.",
+  "evitar": "Dar credenciales amplias a todos los trabajos.",
+  "ejemploSimple": "Una línea de montaje.",
+  "ejemploProfesional": "Flujo de GitHub Actions con permisos mínimos y entorno protegido.",
+  "pregunta": "¿Cómo protege los secretos del pipeline?",
+  "refs": [
+   "gha"
+  ]
+ },
+ {
+  "id": "devsecops",
+  "area": "A08",
+  "es": "Seguridad integrada en DevOps",
+  "en": "DevSecOps",
+  "sigla": "",
+  "simple": "Poner la seguridad desde el inicio y en cada paso.",
+  "formal": "Integración de controles de seguridad automatizados y responsabilidad compartida en el ciclo de entrega.",
+  "proposito": "Encontrar y corregir fallas antes.",
+  "funcionamiento": "Análisis de código, dependencias, secretos e imágenes con umbrales en el pipeline.",
+  "componentes": [
+   "Modelado de amenazas",
+   "Escáneres",
+   "Políticas",
+   "Remediación"
+  ],
+  "ventajas": [
+   "Correcciones más baratas",
+   "Evidencia continua"
+  ],
+  "limitaciones": [
+   "Falsos positivos",
+   "Herramientas no reemplazan diseño seguro"
+  ],
+  "comparacion": "Frente a una revisión final, es continuo.",
+  "usar": "En todo software con datos o exposición.",
+  "evitar": "Bloquear todo sin priorizar ni explicar.",
+  "ejemploSimple": "Revisar frenos durante el armado, no después.",
+  "ejemploProfesional": "Bloqueo de vulnerabilidades críticas con excepciones firmadas y con fecha.",
+  "pregunta": "¿Qué controles pondría en cada etapa?",
+  "refs": [
+   "owasp"
+  ]
+ },
+ {
+  "id": "gitflow-trunk",
+  "area": "A08",
+  "es": "Estrategias de ramas",
+  "en": "Branching strategies (trunk-based, Git Flow)",
+  "sigla": "",
+  "simple": "Cómo organiza el equipo sus ramas.",
+  "formal": "Convención para integrar cambios: trunk-based usa ramas cortas; Git Flow, ramas de larga duración. Siglas: CI: Continuous Integration, integración continua.",
+  "proposito": "Coordinar trabajo y versiones.",
+  "funcionamiento": "Los cambios pasan por solicitud de revisión y se integran; las versiones se etiquetan.",
+  "componentes": [
+   "Rama principal",
+   "Ramas cortas",
+   "Etiquetas",
+   "Revisión"
+  ],
+  "ventajas": [
+   "Orden",
+   "Trazabilidad"
+  ],
+  "limitaciones": [
+   "Ramas largas generan conflictos",
+   "Trunk exige pruebas y banderas"
+  ],
+  "comparacion": "Trunk favorece CI; Git Flow, liberaciones programadas.",
+  "usar": "Trunk en entregas frecuentes.",
+  "evitar": "Git Flow en equipos que despliegan a diario sin necesidad.",
+  "ejemploSimple": "Borradores cortos que se integran cada día.",
+  "ejemploProfesional": "Ramas de menos de dos días con revisión obligatoria y etiquetas de versión.",
+  "pregunta": "¿Qué estrategia elegiría y por qué?",
+  "refs": [
+   "git"
+  ]
+ },
+ {
+  "id": "versionado-semantico",
+  "area": "A08",
+  "es": "Versionado semántico",
+  "en": "Semantic Versioning",
+  "sigla": "SemVer",
+  "simple": "Números de versión que dicen qué tipo de cambio hubo.",
+  "formal": "Esquema MAYOR.MENOR.PARCHE según incompatibilidad, funcionalidad o corrección. Siglas: MAYOR: primer número de la versión (no es sigla); MENOR: segundo número de la versión (no es sigla); PARCHE: tercer número de la versión (no es sigla); API: Application Programming Interface, interfaz de programación.",
+  "proposito": "Comunicar compatibilidad.",
+  "funcionamiento": "Cambio incompatible sube mayor; función compatible, menor; corrección, parche.",
+  "componentes": [
+   "Mayor",
+   "Menor",
+   "Parche",
+   "Preliberación"
+  ],
+  "ventajas": [
+   "Expectativas claras",
+   "Gestión de dependencias"
+  ],
+  "limitaciones": [
+   "Depende de disciplina",
+   "No describe el detalle"
+  ],
+  "comparacion": "El versionado por fecha indica cuándo, no compatibilidad.",
+  "usar": "En bibliotecas y API.",
+  "evitar": "Publicar rupturas como parche.",
+  "ejemploSimple": "2.0.0 avisa que algo dejó de funcionar igual.",
+  "ejemploProfesional": "Cambiar el tipo de un campo de una API obliga a versión mayor y plan de transición.",
+  "pregunta": "¿Qué versión sube al agregar un campo opcional?",
+  "refs": [
+   "git"
+  ]
+ },
+ {
+  "id": "sbom",
+  "area": "A08",
+  "es": "Lista de materiales de software",
+  "en": "Software Bill of Materials",
+  "sigla": "SBOM",
+  "simple": "Inventario de componentes dentro de un software.",
+  "formal": "Relación estructurada de dependencias, versiones y licencias, en formatos como SPDX o CycloneDX. Siglas: SBOM: Software Bill of Materials, lista de materiales de software; SPDX: System Package Data Exchange.",
+  "proposito": "Saber rápido si una vulnerabilidad afecta.",
+  "funcionamiento": "Se genera en la construcción y se cruza con bases de vulnerabilidades.",
+  "componentes": [
+   "Componentes",
+   "Versiones",
+   "Licencias",
+   "Relaciones"
+  ],
+  "ventajas": [
+   "Respuesta veloz",
+   "Transparencia"
+  ],
+  "limitaciones": [
+   "No dice si la falla es explotable",
+   "Debe actualizarse"
+  ],
+  "comparacion": "El escáner detecta fallas; el SBOM es el inventario que consulta.",
+  "usar": "En software entregado o crítico.",
+  "evitar": "Generarlo una vez y olvidarlo.",
+  "ejemploSimple": "La etiqueta de ingredientes.",
+  "ejemploProfesional": "Buscar en los inventarios qué sistemas usan una librería recién comprometida.",
+  "pregunta": "¿Cómo usaría un SBOM ante una vulnerabilidad nueva?",
+  "refs": [
+   "owasp",
+   "cncf"
+  ]
+ },
+ {
+  "id": "sast-dast",
+  "area": "A08",
+  "es": "Pruebas estáticas y dinámicas de seguridad",
+  "en": "Static and Dynamic Application Security Testing",
+  "sigla": "SAST/DAST",
+  "simple": "Revisar el código sin ejecutarlo y atacar la aplicación en ejecución.",
+  "formal": "SAST analiza fuente o binario; DAST prueba desde fuera la aplicación desplegada. Siglas: SAST: Static Application Security Testing, prueba estática; DAST: Dynamic Application Security Testing, prueba dinámica; SCA: Software Composition Analysis, análisis de componentes.",
+  "proposito": "Hallar vulnerabilidades complementarias.",
+  "funcionamiento": "SAST señala líneas inseguras en el pipeline; DAST envía peticiones a un ambiente de prueba.",
+  "componentes": [
+   "Reglas",
+   "Escáner",
+   "Ambiente de prueba",
+   "Triaje"
+  ],
+  "ventajas": [
+   "Detección temprana y en ejecución"
+  ],
+  "limitaciones": [
+   "Falsos positivos",
+   "No cubren lógica de negocio completa"
+  ],
+  "comparacion": "SCA revisa dependencias de terceros.",
+  "usar": "Combinados, según etapa.",
+  "evitar": "Ejecutar DAST agresivo en producción sin autorización.",
+  "ejemploSimple": "Leer la receta frente a probar el plato.",
+  "ejemploProfesional": "SAST en cada solicitud de cambios y DAST programado en calidad.",
+  "pregunta": "¿Qué detecta DAST que SAST no?",
+  "refs": [
+   "owasp"
+  ]
+ },
+ {
+  "id": "pruebas-piramide",
+  "area": "A08",
+  "es": "Pirámide de pruebas",
+  "en": "Test pyramid",
+  "sigla": "",
+  "simple": "Muchas pruebas pequeñas y pocas completas.",
+  "formal": "Modelo que distribuye pruebas unitarias, de integración y de extremo a extremo según costo y velocidad. Siglas: API: Application Programming Interface, interfaz de programación.",
+  "proposito": "Cobertura rápida y confiable.",
+  "funcionamiento": "La base verifica unidades; el medio, contratos y datos; la cima, flujos críticos.",
+  "componentes": [
+   "Unitarias",
+   "Integración",
+   "Extremo a extremo"
+  ],
+  "ventajas": [
+   "Retroalimentación rápida",
+   "Diagnóstico preciso"
+  ],
+  "limitaciones": [
+   "No es una proporción rígida",
+   "Dobles de prueba pueden mentir"
+  ],
+  "comparacion": "Invertirla produce suites lentas y frágiles.",
+  "usar": "Al definir estrategia de calidad.",
+  "evitar": "Confiar solo en pruebas manuales.",
+  "ejemploSimple": "Revisar piezas, uniones y luego el mueble entero.",
+  "ejemploProfesional": "Pruebas de reglas de validación, de API con base real y pocos flujos de usuario.",
+  "pregunta": "¿Qué probaría en cada nivel?",
+  "refs": [
+   "gha"
+  ]
+ },
+ {
+  "id": "contract-testing",
+  "area": "A08",
+  "es": "Pruebas de contrato",
+  "en": "Contract testing",
+  "sigla": "",
+  "simple": "Verificar que dos sistemas se entienden.",
+  "formal": "Comprobación automática de que proveedor y consumidor respetan un contrato de interfaz. Siglas: API: Application Programming Interface, interfaz de programación.",
+  "proposito": "Cambiar servicios sin romper integraciones.",
+  "funcionamiento": "El consumidor declara expectativas y el proveedor las valida en su pipeline.",
+  "componentes": [
+   "Contrato",
+   "Consumidor",
+   "Proveedor",
+   "Verificación"
+  ],
+  "ventajas": [
+   "Detecta rupturas temprano"
+  ],
+  "limitaciones": [
+   "No prueba el flujo completo",
+   "Requiere cooperación"
+  ],
+  "comparacion": "Frente a extremo a extremo, es más rápida y localizada.",
+  "usar": "Entre equipos con API o eventos.",
+  "evitar": "Con un solo módulo interno.",
+  "ejemploSimple": "Comprobar que el enchufe encaja.",
+  "ejemploProfesional": "Validación de la especificación OpenAPI para evitar quitar campos usados.",
+  "pregunta": "¿Qué cambio de API rompe compatibilidad?",
+  "refs": [
+   "openapi"
+  ]
+ },
+ {
+  "id": "blue-green",
+  "area": "A08",
+  "es": "Despliegue azul-verde",
+  "en": "Blue-green deployment",
+  "sigla": "",
+  "simple": "Dos ambientes iguales y se cambia el tráfico.",
+  "formal": "Estrategia con dos entornos productivos donde se conmuta el tráfico a la nueva versión.",
+  "proposito": "Publicar y revertir rápido.",
+  "funcionamiento": "Se despliega en el inactivo, se verifica y se redirige el balanceador.",
+  "componentes": [
+   "Entorno azul",
+   "Entorno verde",
+   "Conmutador",
+   "Base compartida"
+  ],
+  "ventajas": [
+   "Reversión inmediata",
+   "Sin corte perceptible"
+  ],
+  "limitaciones": [
+   "Duplica recursos",
+   "Esquema de datos debe ser compatible"
+  ],
+  "comparacion": "Canary expone gradualmente; azul-verde cambia de una vez.",
+  "usar": "Cuando la reversión rápida es prioritaria.",
+  "evitar": "Con cambios de datos incompatibles.",
+  "ejemploSimple": "Preparar un segundo escenario y girar las luces.",
+  "ejemploProfesional": "Nueva versión del portal verificada antes de abrir el plazo, conservando la anterior.",
+  "pregunta": "¿Cómo maneja la base de datos en azul-verde?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "canary",
+  "area": "A08",
+  "es": "Despliegue canario",
+  "en": "Canary release",
+  "sigla": "",
+  "simple": "Probar la versión nueva con pocos usuarios.",
+  "formal": "Liberación progresiva de tráfico a una versión, evaluando métricas antes de ampliar.",
+  "proposito": "Limitar el impacto de defectos.",
+  "funcionamiento": "Se envía por ejemplo 5 %, se comparan errores y latencia y se avanza o revierte.",
+  "componentes": [
+   "Enrutamiento ponderado",
+   "Métricas",
+   "Criterios de avance"
+  ],
+  "ventajas": [
+   "Riesgo acotado",
+   "Evidencia real"
+  ],
+  "limitaciones": [
+   "Requiere observabilidad",
+   "Dos versiones conviven"
+  ],
+  "comparacion": "La actualización progresiva reemplaza instancias sin necesariamente controlar porcentaje de tráfico.",
+  "usar": "En servicios de alto tráfico.",
+  "evitar": "Con muy poco tráfico que no da señal.",
+  "ejemploSimple": "Probar un bocado antes de servir a todos.",
+  "ejemploProfesional": "Liberar a una región piloto y avanzar si la tasa de error no sube.",
+  "pregunta": "¿Qué métricas decidirían el rollback?",
+  "refs": [
+   "sre",
+   "mslearn"
+  ]
+ },
+ {
+  "id": "feature-flag",
+  "area": "A08",
+  "es": "Bandera de funcionalidad",
+  "en": "Feature flag",
+  "sigla": "",
+  "simple": "Un interruptor para activar funciones sin redesplegar.",
+  "formal": "Condición configurable en ejecución que habilita comportamiento por usuario o ambiente.",
+  "proposito": "Separar despliegue de liberación.",
+  "funcionamiento": "El código consulta la bandera y sigue una rama.",
+  "componentes": [
+   "Bandera",
+   "Reglas",
+   "Panel",
+   "Fecha de retiro"
+  ],
+  "ventajas": [
+   "Reversión rápida",
+   "Pruebas graduales"
+  ],
+  "limitaciones": [
+   "Deuda si no se retiran",
+   "Combinaciones difíciles de probar"
+  ],
+  "comparacion": "El canario decide por versión; la bandera, por función.",
+  "usar": "Para cambios riesgosos o por etapas.",
+  "evitar": "Para control de acceso de seguridad.",
+  "ejemploSimple": "Encender una luz nueva cuando se desee.",
+  "ejemploProfesional": "Activar un validador nuevo solo para un equipo piloto.",
+  "pregunta": "¿Cómo gestiona la deuda de banderas?",
+  "refs": [
+   "12factor"
+  ]
+ },
+ {
+  "id": "gitops",
+  "area": "A08",
+  "es": "Operación basada en Git",
+  "en": "GitOps",
+  "sigla": "",
+  "simple": "Git describe cómo debe estar la plataforma.",
+  "formal": "Modelo en que el estado deseado versionado se reconcilia automáticamente por un agente. Siglas: CI: Continuous Integration, integración continua.",
+  "proposito": "Cambios auditables y reversibles.",
+  "funcionamiento": "El agente compara Git con el clúster y sincroniza.",
+  "componentes": [
+   "Repositorio",
+   "Agente",
+   "Manifiestos",
+   "Reconciliación"
+  ],
+  "ventajas": [
+   "Historial",
+   "Detección de deriva"
+  ],
+  "limitaciones": [
+   "Secretos requieren tratamiento",
+   "Depende del repositorio"
+  ],
+  "comparacion": "CI empuja cambios; GitOps suele tirarlos desde dentro.",
+  "usar": "En plataformas declarativas.",
+  "evitar": "Editar el clúster a mano.",
+  "ejemploSimple": "Un plano oficial que la obra siempre sigue.",
+  "ejemploProfesional": "Revertir una configuración con revert del commit.",
+  "pregunta": "¿Qué ventaja da el modelo pull?",
+  "refs": [
+   "cncf",
+   "git"
+  ]
+ },
+ {
+  "id": "metricas-dora",
+  "area": "A08",
+  "es": "Métricas DORA",
+  "en": "DORA metrics",
+  "sigla": "DORA",
+  "simple": "Cuatro medidas de rapidez y estabilidad de entrega.",
+  "formal": "Frecuencia de despliegue, plazo de cambios, tasa de fallas por cambio y tiempo de recuperación. Siglas: DORA: DevOps Research and Assessment.",
+  "proposito": "Evaluar la mejora del flujo.",
+  "funcionamiento": "Se calculan desde pipeline e incidentes y se observan tendencias por servicio.",
+  "componentes": [
+   "Frecuencia",
+   "Plazo",
+   "Tasa de fallas",
+   "Recuperación"
+  ],
+  "ventajas": [
+   "Equilibra velocidad y calidad"
+  ],
+  "limitaciones": [
+   "Se pueden manipular",
+   "No comparar equipos distintos sin contexto"
+  ],
+  "comparacion": "Miden entrega, no valor de negocio.",
+  "usar": "Para diagnosticar y priorizar mejoras.",
+  "evitar": "Como evaluación individual.",
+  "ejemploSimple": "Cuántas veces entrego y cuántas fallan.",
+  "ejemploProfesional": "2 fallas en 40 despliegues son 5 % de tasa de fallas.",
+  "pregunta": "¿Qué métricas son de estabilidad?",
+  "refs": [
+   "sre",
+   "cncf"
+  ]
+ },
+ {
+  "id": "configuracion-externa",
+  "area": "A08",
+  "es": "Configuración externalizada",
+  "en": "Externalized configuration",
+  "sigla": "",
+  "simple": "Ajustes fuera del código.",
+  "formal": "Principio de separar configuración por ambiente del artefacto, por variables o servicios.",
+  "proposito": "Usar el mismo binario en todos los ambientes.",
+  "funcionamiento": "La aplicación lee parámetros al arrancar o en caliente y valida obligatorios.",
+  "componentes": [
+   "Variables",
+   "Archivos",
+   "Gestor de secretos",
+   "Validación"
+  ],
+  "ventajas": [
+   "Portabilidad",
+   "Seguridad"
+  ],
+  "limitaciones": [
+   "Deriva entre ambientes",
+   "Errores solo en ejecución"
+  ],
+  "comparacion": "Es uno de los factores de la metodología Twelve-Factor.",
+  "usar": "En aplicaciones con varios ambientes.",
+  "evitar": "Codificar direcciones y claves en el fuente.",
+  "ejemploSimple": "Cambiar la dirección sin reconstruir.",
+  "ejemploProfesional": "La misma imagen apunta a la base de calidad o producción mediante variables.",
+  "pregunta": "¿Qué no debe quedar en el repositorio?",
+  "refs": [
+   "12factor"
+  ]
+ },
+ {
+  "id": "idempotencia-despliegue",
+  "area": "A08",
+  "es": "Automatización idempotente",
+  "en": "Idempotent automation",
+  "sigla": "",
+  "simple": "Ejecutar dos veces deja el mismo resultado.",
+  "formal": "Propiedad por la que repetir una operación no produce efectos adicionales.",
+  "proposito": "Reintentar sin daño.",
+  "funcionamiento": "El script comprueba el estado antes de actuar o declara el resultado deseado.",
+  "componentes": [
+   "Estado deseado",
+   "Comprobaciones",
+   "Operaciones seguras"
+  ],
+  "ventajas": [
+   "Recuperación simple",
+   "Menos errores"
+  ],
+  "limitaciones": [
+   "No toda operación lo es",
+   "Requiere diseño"
+  ],
+  "comparacion": "Un script imperativo que siempre agrega líneas no lo es.",
+  "usar": "En despliegues, migraciones y consumidores de mensajes.",
+  "evitar": "Asumirla sin probar la repetición.",
+  "ejemploSimple": "Apretar dos veces el botón de encendido no crea dos luces.",
+  "ejemploProfesional": "Playbook que solo cambia lo distinto y reporta cero cambios al repetir.",
+  "pregunta": "¿Cómo probaría la idempotencia?",
+  "refs": [
+   "terraform"
+  ]
+ },
+ {
+  "id": "migracion-esquema",
+  "area": "A08",
+  "es": "Migración de esquema versionada",
+  "en": "Versioned schema migration",
+  "sigla": "",
+  "simple": "Cambios de la base guardados como pasos numerados.",
+  "formal": "Scripts versionados que evolucionan el esquema de forma reproducible.",
+  "proposito": "Sincronizar código y datos.",
+  "funcionamiento": "La herramienta registra versiones aplicadas y ejecuta las pendientes; expandir y contraer evita cortes.",
+  "componentes": [
+   "Scripts",
+   "Tabla de control",
+   "Pruebas",
+   "Plan de reversión"
+  ],
+  "ventajas": [
+   "Trazabilidad",
+   "Ambientes iguales"
+  ],
+  "limitaciones": [
+   "Reversión de datos no siempre posible",
+   "Bloqueos en tablas grandes"
+  ],
+  "comparacion": "Editar a mano no deja historia.",
+  "usar": "En toda base de aplicación.",
+  "evitar": "Borrar una columna en la misma versión que aún la usa.",
+  "ejemploSimple": "Una bitácora de reformas.",
+  "ejemploProfesional": "Agregar columna nueva, copiar datos, cambiar la aplicación y retirar la antigua después.",
+  "pregunta": "¿Cómo cambia un esquema sin detener el servicio?",
+  "refs": [
+   "postgresql",
+   "git"
+  ]
+ }
+]

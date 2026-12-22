@@ -1,0 +1,788 @@
+[
+ {
+  "id": "contenedor",
+  "area": "A07",
+  "es": "Contenedor",
+  "en": "Container",
+  "sigla": "",
+  "simple": "Un programa empaquetado con lo que necesita, aislado.",
+  "formal": "Proceso aislado mediante namespaces y limitado con cgroups que comparte el núcleo del anfitrión. Siglas: API: Application Programming Interface, interfaz de programación.",
+  "proposito": "Ejecutar igual en distintos entornos.",
+  "funcionamiento": "El motor crea el proceso desde una imagen con sistema de archivos, red y límites propios.",
+  "componentes": [
+   "Imagen",
+   "Namespaces",
+   "Cgroups",
+   "Capa de escritura"
+  ],
+  "ventajas": [
+   "Ligero",
+   "Arranque rápido"
+  ],
+  "limitaciones": [
+   "Aislamiento menor que una máquina virtual",
+   "Datos efímeros"
+  ],
+  "comparacion": "La imagen es la plantilla; el contenedor, su ejecución.",
+  "usar": "Para servicios sin estado y procesos reproducibles.",
+  "evitar": "Guardar datos únicos en su capa de escritura.",
+  "ejemploSimple": "Una lonchera con todo lo necesario.",
+  "ejemploProfesional": "API empaquetada que corre igual en desarrollo y producción, con configuración externa.",
+  "pregunta": "¿Qué se pierde al eliminar un contenedor?",
+  "refs": [
+   "docker"
+  ]
+ },
+ {
+  "id": "imagen-contenedor",
+  "area": "A07",
+  "es": "Imagen de contenedor",
+  "en": "Container image",
+  "sigla": "",
+  "simple": "La plantilla desde la que se crean contenedores.",
+  "formal": "Paquete inmutable de capas y metadatos según la especificación OCI. Siglas: OCI: Open Container Initiative.",
+  "proposito": "Distribuir software versionado.",
+  "funcionamiento": "Cada instrucción genera capas reutilizables identificadas por un digest.",
+  "componentes": [
+   "Capas",
+   "Manifiesto",
+   "Configuración",
+   "Digest"
+  ],
+  "ventajas": [
+   "Inmutable",
+   "Caché eficiente"
+  ],
+  "limitaciones": [
+   "Puede arrastrar vulnerabilidades",
+   "Imágenes grandes demoran"
+  ],
+  "comparacion": "Una etiqueta puede moverse; el digest identifica contenido exacto.",
+  "usar": "Como artefacto único promovido entre entornos.",
+  "evitar": "Desplegar la etiqueta latest en producción.",
+  "ejemploSimple": "Un molde de galletas.",
+  "ejemploProfesional": "Construir una vez, escanear y promover el mismo digest a producción.",
+  "pregunta": "¿Por qué fijar imágenes por digest?",
+  "refs": [
+   "docker"
+  ]
+ },
+ {
+  "id": "dockerfile",
+  "area": "A07",
+  "es": "Archivo de construcción",
+  "en": "Dockerfile",
+  "sigla": "",
+  "simple": "La receta para construir una imagen.",
+  "formal": "Archivo de instrucciones como FROM, COPY, RUN, USER y CMD que define una imagen. Siglas: FROM: instrucción Dockerfile que fija la imagen base; COPY: instrucción de copia de archivos; RUN: instrucción Dockerfile que ejecuta un comando al construir; USER: instrucción Dockerfile que fija el usuario; CMD: instrucción Dockerfile que define el comando por defecto.",
+  "proposito": "Construcción reproducible y revisable.",
+  "funcionamiento": "El constructor ejecuta las instrucciones en orden y reutiliza capas no modificadas.",
+  "componentes": [
+   "Imagen base",
+   "Instrucciones",
+   "Contexto",
+   "Archivo dockerignore"
+  ],
+  "ventajas": [
+   "Versionable",
+   "Automatizable"
+  ],
+  "limitaciones": [
+   "Mal orden invalida la caché",
+   "Secretos pueden quedar en capas"
+  ],
+  "comparacion": "Compose describe cómo ejecutar varios servicios; el Dockerfile, cómo construir uno.",
+  "usar": "Para cada aplicación empaquetada.",
+  "evitar": "Copiar credenciales dentro de la imagen.",
+  "ejemploSimple": "Instrucciones de armado de un mueble.",
+  "ejemploProfesional": "Copiar primero el archivo de dependencias, usar usuario sin privilegios y base mínima.",
+  "pregunta": "¿Cómo optimizaría un Dockerfile lento?",
+  "refs": [
+   "docker"
+  ]
+ },
+ {
+  "id": "construccion-multietapa",
+  "area": "A07",
+  "es": "Construcción multietapa",
+  "en": "Multi-stage build",
+  "sigla": "",
+  "simple": "Compilar en una etapa y entregar solo el resultado.",
+  "formal": "Uso de varias etapas FROM para copiar únicamente artefactos a la imagen final. Siglas: FROM: instrucción Dockerfile que fija la imagen base; COPY: instrucción de copia de archivos.",
+  "proposito": "Reducir tamaño y superficie de ataque.",
+  "funcionamiento": "La etapa de compilación tiene herramientas; la final copia los binarios con COPY --from.",
+  "componentes": [
+   "Etapa de compilación",
+   "Etapa de ejecución",
+   "Artefactos"
+  ],
+  "ventajas": [
+   "Imágenes pequeñas",
+   "Sin compiladores en producción"
+  ],
+  "limitaciones": [
+   "Depuración más difícil",
+   "Archivo más elaborado"
+  ],
+  "comparacion": "Evita mantener dos Dockerfile separados.",
+  "usar": "En lenguajes compilados o con empaquetado.",
+  "evitar": "En scripts triviales sin dependencias.",
+  "ejemploSimple": "Fabricar en el taller y entregar solo la silla.",
+  "ejemploProfesional": "Servicio Java compilado con la herramienta de build y ejecutado sobre un entorno de ejecución mínimo.",
+  "pregunta": "¿Qué riesgos reduce una imagen final mínima?",
+  "refs": [
+   "docker"
+  ]
+ },
+ {
+  "id": "registro-imagenes",
+  "area": "A07",
+  "es": "Registro de imágenes",
+  "en": "Container registry",
+  "sigla": "",
+  "simple": "El almacén de imágenes.",
+  "formal": "Servicio que almacena y distribuye imágenes con control de acceso y políticas.",
+  "proposito": "Compartir artefactos confiables.",
+  "funcionamiento": "El pipeline publica con push y los nodos descargan con pull.",
+  "componentes": [
+   "Repositorios",
+   "Etiquetas",
+   "Credenciales",
+   "Escáner"
+  ],
+  "ventajas": [
+   "Control central",
+   "Trazabilidad"
+  ],
+  "limitaciones": [
+   "Dependencia crítica",
+   "Acumula imágenes"
+  ],
+  "comparacion": "Un repositorio Git guarda código; el registro, binarios ejecutables.",
+  "usar": "En equipos con despliegue automatizado.",
+  "evitar": "Descargar a producción imágenes públicas sin revisar.",
+  "ejemploSimple": "Una bodega de cajas etiquetadas.",
+  "ejemploProfesional": "Registro interno con firma, escaneo y retención de versiones desplegadas.",
+  "pregunta": "¿Cómo evita ejecutar imágenes no autorizadas?",
+  "refs": [
+   "docker",
+   "cncf"
+  ]
+ },
+ {
+  "id": "docker-compose",
+  "area": "A07",
+  "es": "Orquestación local con Compose",
+  "en": "Docker Compose",
+  "sigla": "",
+  "simple": "Levantar varios contenedores con un solo archivo.",
+  "formal": "Herramienta que declara servicios, redes y volúmenes en YAML para un host. Siglas: YAML: YAML Ain't Markup Language, formato de datos legible; API: Application Programming Interface, interfaz de programación.",
+  "proposito": "Reproducir un entorno completo.",
+  "funcionamiento": "docker compose up crea la red, resuelve nombres de servicio y arranca según dependencias y salud.",
+  "componentes": [
+   "Servicios",
+   "Redes",
+   "Volúmenes",
+   "Variables"
+  ],
+  "ventajas": [
+   "Simple",
+   "Ideal para desarrollo"
+  ],
+  "limitaciones": [
+   "Sin reprogramación entre nodos",
+   "Alta disponibilidad limitada"
+  ],
+  "comparacion": "Kubernetes orquesta un clúster; Compose, principalmente un equipo.",
+  "usar": "En desarrollo, pruebas o cargas pequeñas.",
+  "evitar": "Para alta disponibilidad multinodo.",
+  "ejemploSimple": "Encender toda la maqueta con un botón.",
+  "ejemploProfesional": "Entorno local con API, base PostgreSQL y cola con comprobaciones de salud.",
+  "pregunta": "¿depends_on garantiza que la base esté lista?",
+  "refs": [
+   "docker"
+  ]
+ },
+ {
+  "id": "volumen-contenedor",
+  "area": "A07",
+  "es": "Volumen persistente de contenedor",
+  "en": "Container volume",
+  "sigla": "",
+  "simple": "Un disco que sobrevive al contenedor.",
+  "formal": "Almacenamiento gestionado fuera de la capa de escritura y montado en el contenedor.",
+  "proposito": "Conservar datos.",
+  "funcionamiento": "El motor monta un directorio o dispositivo en una ruta del contenedor.",
+  "componentes": [
+   "Volumen",
+   "Punto de montaje",
+   "Controlador"
+  ],
+  "ventajas": [
+   "Persistencia",
+   "Mejor rendimiento de escritura"
+  ],
+  "limitaciones": [
+   "Requiere respaldo propio",
+   "Permisos pueden fallar"
+  ],
+  "comparacion": "El bind mount expone una ruta del anfitrión; el volumen lo administra el motor.",
+  "usar": "Para bases y archivos que deben permanecer.",
+  "evitar": "Para temporales descartables.",
+  "ejemploSimple": "Un pendrive que se cambia de equipo.",
+  "ejemploProfesional": "Volumen para PostgreSQL con respaldo lógico programado y restauración probada.",
+  "pregunta": "¿Un volumen es un respaldo?",
+  "refs": [
+   "docker"
+  ]
+ },
+ {
+  "id": "cgroups-namespaces",
+  "area": "A07",
+  "es": "Espacios de nombres y grupos de control",
+  "en": "Namespaces and control groups",
+  "sigla": "",
+  "simple": "Lo que permite aislar y limitar contenedores.",
+  "formal": "Namespaces aíslan la vista de procesos, red y archivos; cgroups limitan y contabilizan CPU, memoria y E/S. Siglas: CPU: Central Processing Unit, procesador; PID: Process Identifier, identificador de proceso.",
+  "proposito": "Aislar cargas en un mismo núcleo.",
+  "funcionamiento": "El motor crea ambos al iniciar el contenedor; exceder memoria provoca terminación por falta de memoria.",
+  "componentes": [
+   "Espacios de PID y red",
+   "Límites de CPU",
+   "Límites de memoria"
+  ],
+  "ventajas": [
+   "Aislamiento ligero",
+   "Control de recursos"
+  ],
+  "limitaciones": [
+   "Comparten núcleo",
+   "Límites bajos causan reinicios"
+  ],
+  "comparacion": "El namespace define qué ve; el cgroup, cuánto usa.",
+  "usar": "Al diagnosticar consumo y aislamiento.",
+  "evitar": "Suponer que equivalen a una frontera de máquina virtual.",
+  "ejemploSimple": "Oficina con tabiques y medidor de luz.",
+  "ejemploProfesional": "Investigar un contenedor terminado con código 137 por exceder memoria.",
+  "pregunta": "¿Qué indica el código de salida 137?",
+  "refs": [
+   "linux",
+   "docker"
+  ]
+ },
+ {
+  "id": "kubernetes",
+  "area": "A07",
+  "es": "Orquestador Kubernetes",
+  "en": "Kubernetes",
+  "sigla": "K8s",
+  "simple": "Un sistema que administra contenedores en varios servidores.",
+  "formal": "Plataforma declarativa que programa, escala y recupera cargas en un clúster mediante controladores. Siglas: K8s: abreviatura de Kubernetes (8 letras entre K y s); API: Application Programming Interface, interfaz de programación.",
+  "proposito": "Operar aplicaciones distribuidas de forma consistente.",
+  "funcionamiento": "Se declara el estado deseado en la API y los controladores lo reconcilian continuamente.",
+  "componentes": [
+   "Plano de control",
+   "Nodos",
+   "Pods",
+   "Controladores"
+  ],
+  "ventajas": [
+   "Autorreparación",
+   "Escalado",
+   "Portabilidad"
+  ],
+  "limitaciones": [
+   "Complejidad operativa",
+   "Exige equipo capacitado"
+  ],
+  "comparacion": "Para pocas aplicaciones, máquinas virtuales o Compose pueden bastar.",
+  "usar": "Con muchos servicios, despliegues frecuentes y capacidad de operarlo.",
+  "evitar": "Adoptarlo solo por moda.",
+  "ejemploSimple": "Un capataz que repone trabajadores ausentes.",
+  "ejemploProfesional": "Clúster con varios nodos, espacios por ambiente y cuotas para servicios institucionales.",
+  "pregunta": "¿Qué problema justificaría adoptar Kubernetes?",
+  "refs": [
+   "kubernetes"
+  ]
+ },
+ {
+  "id": "plano-control",
+  "area": "A07",
+  "es": "Plano de control de Kubernetes",
+  "en": "Control plane",
+  "sigla": "",
+  "simple": "El cerebro del clúster.",
+  "formal": "Conjunto formado por API server, etcd, scheduler y gestores de controladores. Siglas: API: Application Programming Interface, interfaz de programación.",
+  "proposito": "Mantener el estado deseado.",
+  "funcionamiento": "La API valida y persiste en etcd; el scheduler asigna nodos; los controladores corrigen diferencias.",
+  "componentes": [
+   "API server",
+   "etcd",
+   "Scheduler",
+   "Controller manager"
+  ],
+  "ventajas": [
+   "Control central declarativo",
+   "Admite redundancia"
+  ],
+  "limitaciones": [
+   "Su pérdida impide cambios",
+   "etcd requiere respaldo"
+  ],
+  "comparacion": "El plano de datos son los nodos que ejecutan las cargas.",
+  "usar": "Al diseñar alta disponibilidad y recuperación.",
+  "evitar": "Con un solo nodo de control en producción crítica.",
+  "ejemploSimple": "La torre de control de un aeropuerto.",
+  "ejemploProfesional": "Tres nodos de control para mantener quórum de etcd y respaldos probados.",
+  "pregunta": "¿Por qué etcd usa un número impar de miembros?",
+  "refs": [
+   "kubernetes"
+  ]
+ },
+ {
+  "id": "pod",
+  "area": "A07",
+  "es": "Pod",
+  "en": "Pod",
+  "sigla": "",
+  "simple": "El grupo mínimo de contenedores que se ejecuta junto.",
+  "formal": "Unidad de despliegue con uno o más contenedores que comparten red y volúmenes. Siglas: IP: Internet Protocol (dirección de red); API: Application Programming Interface, interfaz de programación.",
+  "proposito": "Agrupar procesos estrechamente ligados.",
+  "funcionamiento": "El scheduler lo ubica en un nodo; recibe una IP y es efímero.",
+  "componentes": [
+   "Contenedores",
+   "IP",
+   "Volúmenes",
+   "Especificación"
+  ],
+  "ventajas": [
+   "Comunicación local",
+   "Modelo uniforme"
+  ],
+  "limitaciones": [
+   "No sobrevive solo",
+   "IP cambiante"
+  ],
+  "comparacion": "Un Deployment administra réplicas de Pods; no conviene crearlos sueltos.",
+  "usar": "Como plantilla dentro de un controlador.",
+  "evitar": "Juntar aplicación y base en un mismo Pod.",
+  "ejemploSimple": "Compañeros en la misma oficina.",
+  "ejemploProfesional": "API con un contenedor auxiliar que envía registros.",
+  "pregunta": "¿Cuándo pondría dos contenedores en un Pod?",
+  "refs": [
+   "kubernetes"
+  ]
+ },
+ {
+  "id": "deployment",
+  "area": "A07",
+  "es": "Despliegue declarativo",
+  "en": "Deployment",
+  "sigla": "",
+  "simple": "Mantiene la cantidad deseada de copias y las actualiza.",
+  "formal": "Controlador que gestiona ReplicaSets para cargas sin estado con actualizaciones progresivas. Siglas: API: Application Programming Interface, interfaz de programación.",
+  "proposito": "Actualizar sin interrumpir y revertir.",
+  "funcionamiento": "Al cambiar la plantilla crea un nuevo ReplicaSet y sustituye Pods según maxSurge y maxUnavailable.",
+  "componentes": [
+   "ReplicaSet",
+   "Plantilla",
+   "Estrategia",
+   "Historial"
+  ],
+  "ventajas": [
+   "Rollback",
+   "Escalado"
+  ],
+  "limitaciones": [
+   "No garantiza identidad ni orden",
+   "Migraciones de datos quedan fuera"
+  ],
+  "comparacion": "StatefulSet da identidad estable; DaemonSet un Pod por nodo.",
+  "usar": "Para API y sitios sin estado.",
+  "evitar": "Para bases que requieren identidad estable.",
+  "ejemploSimple": "Cambiar empleados de turno de a uno.",
+  "ejemploProfesional": "Actualizar un portal con cuatro réplicas, maxUnavailable 0 y prueba de disponibilidad.",
+  "pregunta": "¿Cómo revierte un despliegue defectuoso?",
+  "refs": [
+   "kubernetes"
+  ]
+ },
+ {
+  "id": "statefulset",
+  "area": "A07",
+  "es": "Conjunto con estado",
+  "en": "StatefulSet",
+  "sigla": "",
+  "simple": "Copias con nombre y disco propios.",
+  "formal": "Controlador con identidad de red estable, orden de despliegue y volumen persistente por réplica.",
+  "proposito": "Operar cargas con estado.",
+  "funcionamiento": "Crea Pods numerados y asocia a cada uno su reclamación de volumen.",
+  "componentes": [
+   "Ordinales",
+   "Servicio sin cabeza",
+   "Plantillas de volumen"
+  ],
+  "ventajas": [
+   "Identidad estable",
+   "Persistencia por réplica"
+  ],
+  "limitaciones": [
+   "No configura la replicación de la base",
+   "Operación delicada"
+  ],
+  "comparacion": "Un operador agrega la lógica de respaldo y conmutación que StatefulSet no tiene.",
+  "usar": "En bases o colas distribuidas dentro del clúster.",
+  "evitar": "Si un servicio gestionado externo es más seguro de operar.",
+  "ejemploSimple": "Casilleros numerados que conservan su contenido.",
+  "ejemploProfesional": "Clúster de mensajería de tres miembros con discos individuales.",
+  "pregunta": "¿StatefulSet asegura alta disponibilidad de una base?",
+  "refs": [
+   "kubernetes"
+  ]
+ },
+ {
+  "id": "service-k8s",
+  "area": "A07",
+  "es": "Servicio de Kubernetes",
+  "en": "Kubernetes Service",
+  "sigla": "",
+  "simple": "Una dirección estable para un grupo de Pods.",
+  "formal": "Abstracción que expone Pods seleccionados por etiquetas mediante ClusterIP, NodePort o LoadBalancer. Siglas: IP: Internet Protocol (dirección de red); DNS: Domain Name System, sistema de nombres de dominio; HTTP: HyperText Transfer Protocol; API: Application Programming Interface, interfaz de programación.",
+  "proposito": "Desacoplar clientes de IP efímeras.",
+  "funcionamiento": "El nombre DNS apunta a una IP virtual que reparte entre endpoints listos.",
+  "componentes": [
+   "Selector",
+   "Puertos",
+   "Endpoints",
+   "Tipo"
+  ],
+  "ventajas": [
+   "Descubrimiento",
+   "Balanceo básico"
+  ],
+  "limitaciones": [
+   "Opera en capa 4",
+   "Etiquetas erróneas dejan sin destinos"
+  ],
+  "comparacion": "Ingress enruta HTTP; Service conecta a nivel de transporte.",
+  "usar": "Para comunicación interna entre servicios.",
+  "evitar": "Para reglas avanzadas por ruta.",
+  "ejemploSimple": "El número central de una oficina.",
+  "ejemploProfesional": "La API llama a http://catalogo dentro del espacio, sin conocer IP de Pods.",
+  "pregunta": "¿Qué revisa si un Service no responde?",
+  "refs": [
+   "kubernetes"
+  ]
+ },
+ {
+  "id": "ingress",
+  "area": "A07",
+  "es": "Entrada HTTP al clúster",
+  "en": "Ingress and Gateway API",
+  "sigla": "",
+  "simple": "La puerta web hacia los servicios internos.",
+  "formal": "Recurso que define enrutamiento HTTP y TLS aplicado por un controlador; Gateway API es su evolución. Siglas: HTTP: HyperText Transfer Protocol; API: Application Programming Interface, interfaz de programación; TLS: Transport Layer Security.",
+  "proposito": "Publicar varios servicios por una entrada.",
+  "funcionamiento": "El controlador lee reglas de host y ruta y configura el proxy.",
+  "componentes": [
+   "Reglas",
+   "Controlador",
+   "Certificados",
+   "Servicios destino"
+  ],
+  "ventajas": [
+   "Centraliza TLS",
+   "Menos direcciones públicas"
+  ],
+  "limitaciones": [
+   "Depende del controlador",
+   "Anotaciones poco portables"
+  ],
+  "comparacion": "LoadBalancer expone un servicio; Ingress comparte entrada por reglas.",
+  "usar": "Para sitios y API HTTP.",
+  "evitar": "Para protocolos no HTTP sin soporte.",
+  "ejemploSimple": "El directorio de un edificio.",
+  "ejemploProfesional": "Publicar portal y API bajo un dominio con TLS y límites de solicitudes.",
+  "pregunta": "¿Qué pasa si hay un Ingress sin controlador?",
+  "refs": [
+   "kubernetes"
+  ]
+ },
+ {
+  "id": "configmap-secret",
+  "area": "A07",
+  "es": "Configuración y secretos del clúster",
+  "en": "ConfigMap and Secret",
+  "sigla": "",
+  "simple": "Ajustes y claves fuera de la imagen.",
+  "formal": "Objetos que inyectan configuración no confidencial y datos sensibles como variables o archivos. Siglas: RBAC: Role-Based Access Control, control por roles.",
+  "proposito": "Separar configuración de código.",
+  "funcionamiento": "Se referencian desde el Pod; un Secret va en base64, que no es cifrado.",
+  "componentes": [
+   "ConfigMap",
+   "Secret",
+   "Montajes",
+   "Permisos"
+  ],
+  "ventajas": [
+   "Misma imagen en varios ambientes",
+   "Acceso controlable"
+  ],
+  "limitaciones": [
+   "Secretos requieren cifrado en reposo y RBAC",
+   "Variables no se refrescan solas"
+  ],
+  "comparacion": "Un gestor externo de secretos agrega rotación y auditoría.",
+  "usar": "Para parámetros por ambiente.",
+  "evitar": "Versionar secretos en Git en claro.",
+  "ejemploSimple": "Un sobre de ajustes aparte de la máquina.",
+  "ejemploProfesional": "Cifrado de etcd, permisos mínimos y secretos sincronizados desde una bóveda.",
+  "pregunta": "¿Es base64 una protección?",
+  "refs": [
+   "kubernetes"
+  ]
+ },
+ {
+  "id": "probes",
+  "area": "A07",
+  "es": "Sondas de salud",
+  "en": "Liveness, readiness and startup probes",
+  "sigla": "",
+  "simple": "Preguntas periódicas para saber si la aplicación está bien.",
+  "formal": "Comprobaciones que determinan reinicio, envío de tráfico y finalización del arranque.",
+  "proposito": "Recuperar y enrutar correctamente.",
+  "funcionamiento": "Liveness reinicia; readiness retira del Service; startup posterga las otras durante el arranque.",
+  "componentes": [
+   "Sonda",
+   "Umbral",
+   "Periodo",
+   "Tiempo límite"
+  ],
+  "ventajas": [
+   "Menos errores al usuario",
+   "Autorreparación"
+  ],
+  "limitaciones": [
+   "Liveness dependiente de la base causa reinicios en cascada",
+   "Umbrales mal puestos"
+  ],
+  "comparacion": "Vivo no significa listo para atender.",
+  "usar": "En todo servicio de larga duración.",
+  "evitar": "Usar una prueba costosa en cada sonda.",
+  "ejemploSimple": "Tocar la puerta antes de enviar clientes.",
+  "ejemploProfesional": "Readiness verifica el pool de conexiones; liveness solo el proceso.",
+  "pregunta": "¿Qué diferencia hay entre liveness y readiness?",
+  "refs": [
+   "kubernetes"
+  ]
+ },
+ {
+  "id": "requests-limits",
+  "area": "A07",
+  "es": "Solicitudes y límites de recursos",
+  "en": "Resource requests and limits",
+  "sigla": "",
+  "simple": "Cuánto reserva y cuánto puede usar un contenedor.",
+  "formal": "Request guía la programación; limit impone el máximo de CPU o memoria. Siglas: CPU: Central Processing Unit, procesador.",
+  "proposito": "Repartir recursos y evitar vecinos abusivos.",
+  "funcionamiento": "El scheduler suma requests; exceder CPU la restringe y exceder memoria termina el contenedor.",
+  "componentes": [
+   "Requests",
+   "Limits",
+   "Clases de calidad de servicio",
+   "Cuotas"
+  ],
+  "ventajas": [
+   "Predictibilidad",
+   "Protección del nodo"
+  ],
+  "limitaciones": [
+   "Valores altos desperdician",
+   "Bajos causan inestabilidad"
+  ],
+  "comparacion": "El request es reserva; el limit, techo.",
+  "usar": "En todo despliegue productivo.",
+  "evitar": "Copiar cifras sin medir consumo.",
+  "ejemploSimple": "Reservar mesa frente al aforo máximo.",
+  "ejemploProfesional": "Ajustar valores según percentil de consumo observado en pruebas de carga.",
+  "pregunta": "¿Qué diferencia produce exceder CPU frente a memoria?",
+  "refs": [
+   "kubernetes"
+  ]
+ },
+ {
+  "id": "hpa",
+  "area": "A07",
+  "es": "Escalador horizontal de Pods",
+  "en": "Horizontal Pod Autoscaler",
+  "sigla": "HPA",
+  "simple": "Agrega o quita copias según la carga.",
+  "formal": "Controlador que ajusta réplicas según métricas observadas respecto de un objetivo. Siglas: HPA: Horizontal Pod Autoscaler; CPU: Central Processing Unit, procesador.",
+  "proposito": "Absorber variaciones de demanda.",
+  "funcionamiento": "Calcula réplicas deseadas en proporción al valor actual sobre el objetivo, con ventanas de estabilización.",
+  "componentes": [
+   "Métricas",
+   "Objetivo",
+   "Mínimo y máximo"
+  ],
+  "ventajas": [
+   "Elasticidad",
+   "Uso eficiente"
+  ],
+  "limitaciones": [
+   "Reacciona con retraso",
+   "No escala la base de datos"
+  ],
+  "comparacion": "El escalado vertical cambia tamaño de Pods; el de clúster agrega nodos.",
+  "usar": "En servicios sin estado con carga variable.",
+  "evitar": "Sin requests definidos al usar porcentaje de CPU.",
+  "ejemploSimple": "Abrir más cajas cuando hay fila.",
+  "ejemploProfesional": "De 3 a 12 réplicas en la punta de plazo, con CPU objetivo 60 %.",
+  "pregunta": "¿Cuántas réplicas pide con 4 Pods al 90 % y objetivo 60 %?",
+  "refs": [
+   "kubernetes"
+  ],
+  "formula": {
+   "expresion": "deseadas = techo(actuales x valorActual / valorObjetivo)",
+   "variables": "actuales: réplicas en ejecución; valorActual: métrica media observada; valorObjetivo: meta",
+   "unidades": "réplicas en unidades; métricas en la misma unidad (por ejemplo % de CPU)",
+   "ejemplo": "techo(4 x 90 / 60) = 6 réplicas"
+  }
+ },
+ {
+  "id": "namespace-k8s",
+  "area": "A07",
+  "es": "Espacio de nombres de Kubernetes",
+  "en": "Kubernetes namespace",
+  "sigla": "",
+  "simple": "Una división lógica dentro del clúster.",
+  "formal": "Ámbito para nombres, permisos, cuotas y políticas de recursos. Siglas: RBAC: Role-Based Access Control, control por roles.",
+  "proposito": "Organizar equipos y ambientes.",
+  "funcionamiento": "Los objetos se crean en un espacio y RBAC y ResourceQuota se aplican sobre él.",
+  "componentes": [
+   "Cuotas",
+   "Roles",
+   "Políticas de red"
+  ],
+  "ventajas": [
+   "Orden",
+   "Delegación"
+  ],
+  "limitaciones": [
+   "No aísla por sí solo la red",
+   "Recursos globales quedan fuera"
+  ],
+  "comparacion": "No confundir con los namespaces del núcleo Linux.",
+  "usar": "Para separar equipos o aplicaciones.",
+  "evitar": "Como aislamiento fuerte entre entornos hostiles.",
+  "ejemploSimple": "Carpetas en un archivador.",
+  "ejemploProfesional": "Espacio por sistema con cuota y política de red que niega por defecto.",
+  "pregunta": "¿Basta un namespace para aislar producción?",
+  "refs": [
+   "kubernetes"
+  ]
+ },
+ {
+  "id": "network-policy",
+  "area": "A07",
+  "es": "Política de red",
+  "en": "NetworkPolicy",
+  "sigla": "",
+  "simple": "Reglas de quién puede hablar con quién dentro del clúster.",
+  "formal": "Recurso que restringe tráfico de entrada y salida de Pods según etiquetas, espacios y puertos. Siglas: DNS: Domain Name System, sistema de nombres de dominio; API: Application Programming Interface, interfaz de programación.",
+  "proposito": "Aplicar mínimo privilegio de red.",
+  "funcionamiento": "El complemento de red hace cumplir las reglas; al seleccionar un Pod, lo no permitido se deniega en esa dirección.",
+  "componentes": [
+   "Selectores",
+   "Reglas de entrada",
+   "Reglas de salida",
+   "Complemento de red"
+  ],
+  "ventajas": [
+   "Contiene movimientos laterales"
+  ],
+  "limitaciones": [
+   "No tiene efecto sin soporte del complemento",
+   "Olvidar DNS rompe servicios"
+  ],
+  "comparacion": "Es un cortafuegos interno, no sustituye autenticación.",
+  "usar": "En clústeres compartidos o con datos sensibles.",
+  "evitar": "Aplicar denegación total sin inventariar flujos.",
+  "ejemploSimple": "Lista de visitas permitidas por oficina.",
+  "ejemploProfesional": "Solo la API puede conectar al puerto de la base.",
+  "pregunta": "¿Qué flujo suele olvidarse al denegar la salida?",
+  "refs": [
+   "kubernetes",
+   "nist-zt"
+  ]
+ },
+ {
+  "id": "persistent-volume-claim",
+  "area": "A07",
+  "es": "Reclamación de volumen persistente",
+  "en": "PersistentVolumeClaim",
+  "sigla": "PVC",
+  "simple": "Pedir disco al clúster.",
+  "formal": "Solicitud de almacenamiento que se enlaza a un PersistentVolume, a menudo aprovisionado por una StorageClass. Siglas: PVC: PersistentVolumeClaim, reclamación de volumen; PV: PersistentVolume, volumen persistente.",
+  "proposito": "Separar la necesidad de la implementación del disco.",
+  "funcionamiento": "El Pod referencia la reclamación y el clúster monta el volumen.",
+  "componentes": [
+   "PVC",
+   "PV",
+   "StorageClass",
+   "Política de recuperación"
+  ],
+  "ventajas": [
+   "Aprovisionamiento automático",
+   "Portabilidad"
+  ],
+  "limitaciones": [
+   "Zonas limitan reubicación",
+   "La política Delete borra datos"
+  ],
+  "comparacion": "El PV es el recurso; la PVC es la petición.",
+  "usar": "En cargas con estado.",
+  "evitar": "Para temporales que pueden usar emptyDir.",
+  "ejemploSimple": "Solicitar un casillero de cierto tamaño.",
+  "ejemploProfesional": "Clase con política Retain y expansión habilitada para datos críticos.",
+  "pregunta": "¿Qué riesgo tiene la política Delete?",
+  "refs": [
+   "kubernetes"
+  ]
+ },
+ {
+  "id": "helm",
+  "area": "A07",
+  "es": "Gestor de paquetes Helm",
+  "en": "Helm",
+  "sigla": "",
+  "simple": "Plantillas para instalar aplicaciones en Kubernetes.",
+  "formal": "Herramienta que empaqueta manifiestos parametrizados en charts y gestiona versiones de instalación.",
+  "proposito": "Reutilizar y revertir despliegues.",
+  "funcionamiento": "Combina plantillas con valores y registra cada revisión.",
+  "componentes": [
+   "Chart",
+   "Valores",
+   "Plantillas",
+   "Release"
+  ],
+  "ventajas": [
+   "Reutilización",
+   "Rollback"
+  ],
+  "limitaciones": [
+   "Plantillas complejas",
+   "Charts de terceros requieren revisión"
+  ],
+  "comparacion": "Kustomize superpone parches sin plantillas.",
+  "usar": "Para aplicaciones con varios ambientes.",
+  "evitar": "Para un manifiesto único y trivial.",
+  "ejemploSimple": "Un instalador con opciones.",
+  "ejemploProfesional": "Un chart interno con valores distintos por ambiente versionado en Git.",
+  "pregunta": "¿Cómo revisa lo que Helm aplicará?",
+  "refs": [
+   "kubernetes",
+   "cncf"
+  ]
+ }
+]

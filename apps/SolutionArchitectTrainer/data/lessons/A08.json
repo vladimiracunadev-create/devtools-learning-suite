@@ -1,0 +1,580 @@
+[
+ {
+  "id": "LEC-A08-1",
+  "area": "A08",
+  "titulo": "CI/CD, GitOps y estrategias de despliegue",
+  "minutos": 25,
+  "competencia": "C07",
+  "objetivo": "Distinguir integración, entrega y despliegue continuos, diseñar un pipeline típico y elegir la estrategia de despliegue y de retroceso según el riesgo.",
+  "prerrequisitos": [
+   "Control de versiones con Git",
+   "Nociones de pruebas automatizadas"
+  ],
+  "secciones": [
+   {
+    "titulo": "Integración, entrega y despliegue continuos",
+    "parrafos": [
+     "La integración continua (CI) consiste en fusionar cambios pequeños en la rama principal varias veces al día, y que cada fusión dispare compilación y pruebas automáticas. Su propósito es detectar pronto los conflictos y los defectos, cuando arreglarlos es barato.",
+     "La entrega continua (continuous delivery) extiende la CI: cada cambio que pasa el pipeline queda en estado desplegable, pero la salida a producción requiere una aprobación humana. El despliegue continuo (continuous deployment) elimina esa aprobación: todo cambio que supera las pruebas llega a producción automáticamente. Una institución pública con requisitos de control de cambios suele optar por entrega continua, con aprobaciones registradas, y automatiza por completo los ambientes previos."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Práctica",
+      "Qué automatiza",
+      "Paso manual"
+     ],
+     "filas": [
+      [
+       "Integración continua",
+       "Compilar y probar cada cambio",
+       "Revisión de código"
+      ],
+      [
+       "Entrega continua",
+       "Dejar el artefacto listo para producción",
+       "Aprobación del paso a producción"
+      ],
+      [
+       "Despliegue continuo",
+       "Llegar a producción sin intervención",
+       "Ninguno; exige pruebas muy sólidas"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Pipeline típico",
+    "parrafos": [
+     "Un pipeline es una secuencia de etapas con puertas de calidad: si una etapa falla, el cambio no avanza. Un principio central es construir el artefacto una sola vez y promover ese mismo artefacto inmutable entre ambientes; reconstruirlo por ambiente rompe la trazabilidad, porque lo que se probó ya no es lo que se despliega."
+    ],
+    "codigo": "# .github/workflows/ci.yml (esquema)\nname: ci\non: [pull_request, push]\njobs:\n  build-test:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@v4\n    - run: make test              # pruebas unitarias; falla => se detiene\n    - run: docker build -t api:${{ github.sha }} .   # artefacto identificado por commit\n    - run: make scan              # escaneo de seguridad antes de publicar",
+    "diagrama": {
+     "titulo": "Pipeline de entrega",
+     "nodos": [
+      {
+       "id": "git",
+       "label": "Commit en Git",
+       "tipo": "cliente",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "ci",
+       "label": "Build y pruebas",
+       "tipo": "proceso",
+       "col": 1,
+       "fila": 1
+      },
+      {
+       "id": "reg",
+       "label": "Registro de imágenes",
+       "tipo": "datos",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "stg",
+       "label": "Ambiente pruebas",
+       "tipo": "servicio",
+       "col": 3,
+       "fila": 1
+      },
+      {
+       "id": "prod",
+       "label": "Producción",
+       "tipo": "servicio",
+       "col": 4,
+       "fila": 1
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "git",
+       "a": "ci",
+       "label": "dispara"
+      },
+      {
+       "de": "ci",
+       "a": "reg",
+       "label": "publica"
+      },
+      {
+       "de": "reg",
+       "a": "stg",
+       "label": "despliega"
+      },
+      {
+       "de": "stg",
+       "a": "prod",
+       "label": "aprobación"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "GitOps",
+    "parrafos": [
+     "GitOps usa un repositorio Git como única fuente de verdad del estado deseado de la infraestructura y las aplicaciones. Un agente dentro del clúster (como Argo CD o Flux) compara continuamente lo declarado con lo real y corrige la diferencia. Ventajas: auditoría natural mediante el historial de Git, retroceso con un git revert y menos credenciales de producción fuera del clúster, porque el agente extrae (pull) los cambios en lugar de que el pipeline los empuje. Limitaciones: exige disciplina para no modificar el clúster a mano, y los secretos requieren un mecanismo aparte, nunca texto plano en el repositorio."
+    ]
+   },
+   {
+    "titulo": "Estrategias de despliegue y retroceso",
+    "parrafos": [
+     "Rolling reemplaza instancias gradualmente: sencillo y sin costo extra, pero conviven dos versiones un rato. Blue-green mantiene dos entornos completos y conmuta el tráfico de uno a otro: el retroceso es inmediato, a cambio de duplicar recursos y de cuidar las migraciones de base de datos compartida. Canary envía por ejemplo el 5 % del tráfico a la versión nueva, observa métricas (errores, latencia) y amplía el porcentaje si todo va bien. Las feature flags separan desplegar de liberar: el código llega a producción apagado y se activa por usuario o porcentaje, con posibilidad de apagarlo sin nuevo despliegue.",
+     "El retroceso (rollback) debe ser un procedimiento ensayado, no una improvisación. Para que sea posible, los cambios de esquema de base de datos deben ser compatibles hacia atrás (patrón expandir y luego contraer): primero se agrega la columna, después se cambia el código y solo más tarde se elimina lo antiguo."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Estrategia",
+      "Ventaja",
+      "Costo o riesgo"
+     ],
+     "filas": [
+      [
+       "Rolling",
+       "Sin recursos extra",
+       "Dos versiones conviven"
+      ],
+      [
+       "Blue-green",
+       "Retroceso inmediato",
+       "Doble capacidad"
+      ],
+      [
+       "Canary",
+       "Riesgo acotado con datos reales",
+       "Requiere métricas y enrutamiento fino"
+      ],
+      [
+       "Feature flag",
+       "Liberar sin desplegar",
+       "Deuda de flags antiguas"
+      ]
+     ]
+    }
+   }
+  ],
+  "claves": [
+   "CI integra y prueba cada cambio; entrega continua deja listo; despliegue continuo publica sin aprobación.",
+   "Construir una vez y promover el mismo artefacto inmutable entre ambientes.",
+   "Una etapa fallida detiene el pipeline: las puertas de calidad son automáticas.",
+   "GitOps: Git como fuente de verdad y un agente que reconcilia el clúster.",
+   "Blue-green da retroceso inmediato a costa de duplicar recursos.",
+   "Canary limita el impacto probando con un porcentaje pequeño del tráfico.",
+   "Las feature flags separan despliegue de liberación.",
+   "El esquema de base de datos debe ser compatible hacia atrás para poder retroceder."
+  ],
+  "trampas": [
+   "Llamar despliegue continuo a cualquier pipeline automatizado: si hay aprobación manual, es entrega continua.",
+   "Reconstruir la imagen en cada ambiente y perder la garantía de lo probado.",
+   "Guardar secretos en texto plano en el repositorio GitOps.",
+   "Creer que blue-green resuelve las migraciones de datos: la base suele ser compartida.",
+   "Dejar flags olvidadas que complican el código."
+  ],
+  "enExamen": [
+   "Se describe un pipeline con aprobación manual antes de producción y se pregunta qué práctica es: entrega continua.",
+   "Casos de elección: sistema crítico con tolerancia cero a fallas pide canary o blue-green; justifique con el retroceso.",
+   "Preguntas sobre ventajas de GitOps: auditoría, reversibilidad y modelo pull."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué diferencia hay entre entrega y despliegue continuo?",
+    "r": "En la entrega la salida a producción requiere aprobación humana; en el despliegue continuo es automática."
+   },
+   {
+    "p": "¿Por qué construir el artefacto una sola vez?",
+    "r": "Para que lo probado sea exactamente lo desplegado y se conserve la trazabilidad."
+   },
+   {
+    "p": "¿Qué es GitOps?",
+    "r": "Gestionar el estado deseado en Git y dejar que un agente lo reconcilie con el clúster."
+   },
+   {
+    "p": "¿Cuándo usar canary en lugar de rolling?",
+    "r": "Cuando se quiere observar métricas con tráfico real en un porcentaje pequeño antes de ampliar."
+   },
+   {
+    "p": "¿Qué patrón permite retroceder tras una migración de base de datos?",
+    "r": "Expandir y contraer: cambios compatibles hacia atrás en pasos separados."
+   }
+  ],
+  "etiquetas": [
+   "cicd",
+   "pipeline",
+   "gitops",
+   "canary",
+   "blue-green",
+   "rollback"
+  ],
+  "fuentes": [
+   "gha",
+   "git",
+   "12factor",
+   "sre"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A08-2",
+  "area": "A08",
+  "titulo": "DevSecOps: seguridad integrada en el pipeline y la cadena de suministro",
+  "minutos": 25,
+  "competencia": "C07",
+  "objetivo": "Ubicar las pruebas SAST, DAST y SCA en el pipeline, explicar el valor del SBOM y proponer controles para secretos, imágenes y cadena de suministro.",
+  "prerrequisitos": [
+   "LEC-A08-1: pipeline CI/CD",
+   "Nociones de vulnerabilidades y OWASP"
+  ],
+  "secciones": [
+   {
+    "titulo": "Shift left: seguridad desde el inicio",
+    "parrafos": [
+     "DevSecOps incorpora controles de seguridad automáticos en cada etapa del ciclo de vida, en lugar de dejarlos para una auditoría final. La idea de desplazar a la izquierda (shift left) busca encontrar los defectos donde corregirlos es más barato: una vulnerabilidad detectada en el commit toma minutos; la misma en producción exige un parche urgente, comunicación y quizá una investigación de incidente.",
+     "La seguridad no es solo herramientas: requiere responsabilidad compartida entre desarrollo, operación y seguridad, umbrales claros (por ejemplo, bloquear con hallazgos críticos) y un camino para gestionar excepciones con fecha de vencimiento."
+    ]
+   },
+   {
+    "titulo": "SAST, DAST, SCA e IAST",
+    "parrafos": [
+     "SAST (Static Application Security Testing) analiza el código fuente sin ejecutarlo: encuentra patrones inseguros como concatenar entradas en una consulta SQL. Es temprano y apunta a la línea exacta, pero genera falsos positivos y no ve problemas de configuración en ejecución. DAST (Dynamic) prueba la aplicación en ejecución desde fuera, como lo haría un atacante, y encuentra fallas de configuración y de autenticación, pero llega tarde y no señala la línea de código. SCA (Software Composition Analysis) inventaría las dependencias de terceros y las cruza con vulnerabilidades conocidas; es esencial porque la mayor parte del código de una aplicación moderna proviene de bibliotecas externas. IAST (Interactive) combina ambos enfoques con un agente dentro de la aplicación en ejecución durante las pruebas: ve el código y el comportamiento a la vez, pero exige instrumentar el entorno."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Técnica",
+      "Qué analiza",
+      "Momento",
+      "Limitación"
+     ],
+     "filas": [
+      [
+       "SAST",
+       "Código fuente",
+       "Commit o pull request",
+       "Falsos positivos"
+      ],
+      [
+       "SCA",
+       "Dependencias",
+       "Build",
+       "Solo conocidas públicamente"
+      ],
+      [
+       "Escaneo de imagen",
+       "Capas y paquetes del SO",
+       "Tras construir",
+       "Ruido en bases amplias"
+      ],
+      [
+       "DAST",
+       "Aplicación en ejecución",
+       "Ambiente de pruebas",
+       "Tarde y sin línea de código"
+      ]
+     ]
+    },
+    "diagrama": {
+     "titulo": "Controles de seguridad en el pipeline",
+     "nodos": [
+      {
+       "id": "dev",
+       "label": "Commit",
+       "tipo": "cliente",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "sast",
+       "label": "SAST y secretos",
+       "tipo": "seguridad",
+       "col": 1,
+       "fila": 1
+      },
+      {
+       "id": "sca",
+       "label": "SCA y SBOM",
+       "tipo": "seguridad",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "img",
+       "label": "Escaneo de imagen",
+       "tipo": "seguridad",
+       "col": 3,
+       "fila": 1
+      },
+      {
+       "id": "dast",
+       "label": "DAST en pruebas",
+       "tipo": "seguridad",
+       "col": 4,
+       "fila": 1
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "dev",
+       "a": "sast",
+       "label": "pre-commit"
+      },
+      {
+       "de": "sast",
+       "a": "sca",
+       "label": "build"
+      },
+      {
+       "de": "sca",
+       "a": "img",
+       "label": "imagen"
+      },
+      {
+       "de": "img",
+       "a": "dast",
+       "label": "despliegue"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Secretos y SBOM",
+    "parrafos": [
+     "Los secretos (claves de API, contraseñas, tokens) no deben vivir en el código ni en las imágenes. Controles: escáneres de secretos en el commit, variables inyectadas en ejecución desde un gestor de secretos, credenciales de corta duración y rotación periódica. Si un secreto llegó a un repositorio, se considera comprometido y se rota, aunque se haya borrado del historial.",
+     "Un SBOM (Software Bill of Materials) es el inventario de componentes de un artefacto, con nombre y versión de cada dependencia, en formatos como SPDX o CycloneDX. Cuando aparece una vulnerabilidad nueva, el SBOM permite responder en minutos qué aplicaciones usan el componente afectado, sin revisar proyecto por proyecto."
+    ]
+   },
+   {
+    "titulo": "Cadena de suministro",
+    "parrafos": [
+     "Los ataques a la cadena de suministro comprometen lo que se incorpora al software: una dependencia maliciosa, un paquete con nombre parecido (typosquatting), una imagen base alterada o el propio sistema de construcción. Medidas prácticas: fijar versiones y verificar integridad con hashes, usar un registro y repositorio de paquetes internos como espejo controlado, firmar los artefactos y verificar la firma antes de desplegar, usar imágenes base mínimas de origen confiable, proteger el pipeline con mínimo privilegio y exigir revisión de código y autenticación fuerte en el repositorio. Un marco de referencia es SLSA, que gradúa la madurez de la procedencia del build."
+    ]
+   }
+  ],
+  "claves": [
+   "Shift left: cuanto antes se detecta una falla, más barata es su corrección.",
+   "SAST mira el código; DAST ataca la aplicación en ejecución; SCA vigila dependencias.",
+   "Escanear imágenes complementa SCA con paquetes del sistema operativo.",
+   "Los secretos van en un gestor, nunca en el repositorio ni en la imagen; el expuesto se rota.",
+   "El SBOM acelera la respuesta cuando aparece una vulnerabilidad nueva.",
+   "Firmar y verificar artefactos protege la cadena de suministro.",
+   "Definir umbrales de bloqueo y un proceso de excepciones con vencimiento."
+  ],
+  "trampas": [
+   "Creer que una herramienta basta: sin proceso y responsables, los hallazgos se acumulan.",
+   "Confiar en SAST como única defensa e ignorar dependencias y configuración.",
+   "Borrar un secreto del historial y no rotarlo.",
+   "Aceptar siempre la última versión de una dependencia sin verificar su procedencia.",
+   "Bloquear todo hallazgo sin priorizar y provocar que el equipo evite el pipeline."
+  ],
+  "enExamen": [
+   "Se pide asociar cada técnica (SAST, DAST, SCA) con lo que analiza y su momento ideal.",
+   "Escenario de una vulnerabilidad crítica en una biblioteca: responda con SBOM para localizar, parche y redespliegue por el pipeline.",
+   "Preguntas de diseño: ubicar los controles en el pipeline y definir qué bloquea el avance."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué analiza SAST y qué no puede ver?",
+    "r": "Analiza código sin ejecutarlo; no ve problemas de configuración ni de comportamiento en ejecución."
+   },
+   {
+    "p": "¿Qué aporta un SBOM?",
+    "r": "Un inventario de componentes y versiones para saber rápidamente qué sistemas usan una dependencia vulnerable."
+   },
+   {
+    "p": "¿Qué se hace si una clave llegó a un repositorio?",
+    "r": "Se rota de inmediato; se considera comprometida aunque se borre del historial."
+   },
+   {
+    "p": "¿Qué es typosquatting?",
+    "r": "Publicar paquetes con nombre casi idéntico a uno legítimo para que se instalen por error."
+   },
+   {
+    "p": "¿Para qué firmar artefactos?",
+    "r": "Para verificar antes de desplegar que provienen del pipeline autorizado y no fueron alterados."
+   }
+  ],
+  "etiquetas": [
+   "devsecops",
+   "sast",
+   "dast",
+   "sca",
+   "sbom",
+   "secretos",
+   "supply-chain"
+  ],
+  "fuentes": [
+   "owasp",
+   "nist-csf",
+   "gha"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A08-3",
+  "area": "A08",
+  "titulo": "Estandarizar pipelines en una institución",
+  "minutos": 22,
+  "competencia": "C07",
+  "objetivo": "Proponer un modelo para estandarizar pipelines entre equipos, equilibrando control institucional y autonomía, y definir métricas para medir su efecto.",
+  "prerrequisitos": [
+   "LEC-A08-1 y LEC-A08-2"
+  ],
+  "secciones": [
+   {
+    "titulo": "El problema de la heterogeneidad",
+    "parrafos": [
+     "Cuando cada equipo construye su propio pipeline aparecen síntomas conocidos: herramientas distintas para lo mismo, controles de seguridad desiguales, incapacidad de auditar y conocimiento atrapado en una persona. En una institución con decenas de sistemas, esto multiplica el costo de mantenimiento y el riesgo. Estandarizar no significa uniformar todo, sino acordar un mínimo común obligatorio y dejar libertad en lo demás.",
+     "Primero conviene levantar un inventario: qué sistemas existen, qué lenguaje usan, cómo se despliegan hoy y quién los opera. Con ese diagnóstico se agrupan por patrones (API web, aplicación por lotes, biblioteca) y se diseña un camino estándar para cada patrón."
+    ]
+   },
+   {
+    "titulo": "Plantillas reutilizables y camino pavimentado",
+    "parrafos": [
+     "La técnica central es publicar plantillas reutilizables y versionadas: un pipeline base mantenido por un equipo de plataforma que cada proyecto invoca con pocos parámetros. Cuando la plantilla se mejora (por ejemplo, se agrega escaneo de imágenes), todos los proyectos se benefician al actualizar la versión. A esto se le llama camino pavimentado (golden path): la opción más fácil es también la correcta; salirse es posible pero requiere justificación."
+    ],
+    "codigo": "# Proyecto consumidor: casi todo viene de la plantilla institucional\njobs:\n  pipeline:\n    uses: institucion/plataforma/.github/workflows/api-estandar.yml@v2\n    with:\n      nombre-servicio: padron-api\n      lenguaje: java\n    secrets: inherit      # secretos gestionados centralmente",
+    "diagrama": {
+     "titulo": "Modelo de plataforma de entrega",
+     "nodos": [
+      {
+       "id": "pf",
+       "label": "Equipo de plataforma",
+       "tipo": "proceso",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "tpl",
+       "label": "Plantillas versionadas",
+       "tipo": "datos",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "e1",
+       "label": "Proyecto A",
+       "tipo": "servicio",
+       "col": 4,
+       "fila": 0
+      },
+      {
+       "id": "e2",
+       "label": "Proyecto B",
+       "tipo": "servicio",
+       "col": 4,
+       "fila": 2
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "pf",
+       "a": "tpl",
+       "label": "mantiene"
+      },
+      {
+       "de": "tpl",
+       "a": "e1",
+       "label": "usa v2"
+      },
+      {
+       "de": "tpl",
+       "a": "e2",
+       "label": "usa v2"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Puertas de calidad y gobierno",
+    "parrafos": [
+     "El estándar debe fijar puertas obligatorias: pruebas unitarias con cobertura mínima acordada, análisis estático, escaneo de dependencias e imágenes, ausencia de secretos y aprobación de pull request por otra persona. Se exigen en la plantilla, no en un documento que nadie lee, de modo que el control sea automático y auditable. Las excepciones se registran con responsable y fecha de término.",
+     "En gobierno, cuentan la propiedad clara de la plantilla (un equipo con presupuesto y soporte), un proceso para recibir mejoras, versionado semántico para no romper a los consumidores y documentación breve con ejemplos. Las aprobaciones de paso a producción quedan registradas, lo que sirve como evidencia de control de cambios."
+    ]
+   },
+   {
+    "titulo": "Adopción y métricas",
+    "parrafos": [
+     "Imponer por decreto genera resistencia. Funciona mejor comenzar con un piloto en dos o tres equipos, medir, ajustar la plantilla y luego ampliar, con apoyo directo en la migración. Para evaluar el efecto se usan las métricas DORA: frecuencia de despliegue, tiempo de espera de los cambios, tasa de fallo de cambios y tiempo de recuperación. Se miden para mejorar el sistema, no para comparar o castigar a personas. A estas se suman el porcentaje de proyectos con el pipeline estándar y el tiempo promedio de corrección de vulnerabilidades críticas."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "Métrica",
+      "Qué indica"
+     ],
+     "filas": [
+      [
+       "Frecuencia de despliegue",
+       "Qué tan seguido se entrega valor"
+      ],
+      [
+       "Tiempo de espera de cambios",
+       "Cuánto tarda un commit en llegar a producción"
+      ],
+      [
+       "Tasa de fallo de cambios",
+       "Proporción de despliegues que causan incidentes"
+      ],
+      [
+       "Tiempo de recuperación",
+       "Cuánto tarda en restablecerse el servicio"
+      ]
+     ]
+    }
+   }
+  ],
+  "claves": [
+   "Estandarizar es fijar un mínimo obligatorio, no uniformar todo.",
+   "Se parte de un inventario y se agrupan los sistemas por patrones.",
+   "Las plantillas versionadas mantenidas por un equipo de plataforma son la herramienta principal.",
+   "El camino pavimentado hace que lo correcto sea lo más fácil.",
+   "Las puertas de calidad van dentro de la plantilla, de forma automática y auditable.",
+   "Un piloto antes de la expansión reduce la resistencia.",
+   "Las métricas DORA miden el sistema, no a las personas."
+  ],
+  "trampas": [
+   "Imponer una herramienta única sin contemplar casos legítimos distintos.",
+   "Plantilla sin dueño ni soporte: se abandona y los equipos la copian y modifican.",
+   "Cambiar la plantilla sin versionar y romper todos los proyectos a la vez.",
+   "Usar las métricas como ranking individual.",
+   "Documentar el estándar en un PDF sin aplicarlo automáticamente."
+  ],
+  "enExamen": [
+   "Pregunta abierta: proponga cómo estandarizar pipelines en una institución con equipos autónomos; incluya inventario, plantillas, puertas, piloto y métricas.",
+   "Identificar el riesgo de un estándar rígido: baja la adopción y genera pipelines paralelos.",
+   "Relacionar una métrica DORA con el problema que revela."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué es un camino pavimentado?",
+    "r": "Una ruta estándar, soportada y fácil de usar, que incorpora los controles obligatorios."
+   },
+   {
+    "p": "¿Por qué versionar las plantillas?",
+    "r": "Para que los cambios no rompan a los consumidores y cada proyecto actualice cuando esté listo."
+   },
+   {
+    "p": "Nombre las cuatro métricas DORA.",
+    "r": "Frecuencia de despliegue, tiempo de espera de cambios, tasa de fallo de cambios y tiempo de recuperación."
+   },
+   {
+    "p": "¿Cómo se maneja una excepción al estándar?",
+    "r": "Se registra con responsable, justificación y fecha de término."
+   }
+  ],
+  "etiquetas": [
+   "estandarizacion",
+   "pipeline",
+   "plataforma",
+   "dora",
+   "gobierno"
+  ],
+  "fuentes": [
+   "gha",
+   "sre",
+   "terraform"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ }
+]

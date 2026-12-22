@@ -1,0 +1,1107 @@
+[
+ {
+  "id": "arquitectura-empresarial",
+  "area": "A01",
+  "es": "Arquitectura empresarial",
+  "en": "Enterprise Architecture",
+  "sigla": "EA",
+  "simple": "El plano que muestra cómo negocio, información, aplicaciones y tecnología de una organización encajan y hacia dónde deben cambiar.",
+  "formal": "EA (Enterprise Architecture): disciplina que describe la estructura de la organización, sus componentes y relaciones, y gobierna su evolución hacia un estado objetivo alineado con la estrategia.",
+  "proposito": "Alinear inversiones tecnológicas con objetivos institucionales y evitar soluciones aisladas o duplicadas.",
+  "funcionamiento": "Se documenta la línea base, se define el objetivo, se identifican brechas y se ordenan en una hoja de ruta que un órgano de gobierno controla.",
+  "componentes": [
+   "Arquitectura de negocio",
+   "Arquitectura de datos",
+   "Arquitectura de aplicaciones",
+   "Arquitectura tecnológica",
+   "Gobierno"
+  ],
+  "ventajas": [
+   "Visión transversal",
+   "Priorización de inversiones con criterio",
+   "Menos redundancia"
+  ],
+  "limitaciones": [
+   "Requiere patrocinio directivo",
+   "Puede derivar en documentación que nadie usa",
+   "Sus beneficios tardan en verse"
+  ],
+  "comparacion": "La arquitectura de soluciones diseña un sistema concreto; la empresarial fija el marco en que todas las soluciones deben encajar.",
+  "usar": "Cuando hay muchos sistemas, áreas y cambios que coordinar.",
+  "evitar": "Como ejercicio documental exhaustivo previo a cualquier entrega o sin decisiones que alimentar.",
+  "ejemploSimple": "Antes de comprar otro sistema de encuestas, se revisa si una capacidad existente ya lo cubre.",
+  "ejemploProfesional": "Un instituto estadístico mapea capacidades de recolección, detecta tres herramientas solapadas y planifica converger en una plataforma común.",
+  "pregunta": "¿Cómo demostraría en doce meses que la arquitectura empresarial aportó valor?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "togaf",
+  "area": "A01",
+  "es": "Marco TOGAF",
+  "en": "The Open Group Architecture Framework",
+  "sigla": "TOGAF",
+  "simple": "Un método y un conjunto de guías para desarrollar arquitectura empresarial paso a paso.",
+  "formal": "TOGAF (The Open Group Architecture Framework): estándar de The Open Group que incluye el método ADM, el marco de contenidos, el repositorio y el marco de capacidad de arquitectura.",
+  "proposito": "Dar un proceso y un vocabulario comunes para planificar, diseñar y gobernar el cambio.",
+  "funcionamiento": "Se adapta a la organización y se recorre su ciclo ADM de forma iterativa, gestionando requisitos en el centro.",
+  "componentes": [
+   "ADM",
+   "Metamodelo de contenidos",
+   "Repositorio de arquitectura",
+   "Capacidad y gobierno de arquitectura"
+  ],
+  "ventajas": [
+   "Lenguaje compartido",
+   "Método adaptable",
+   "Ampliamente reconocido"
+  ],
+  "limitaciones": [
+   "Extenso",
+   "Aplicado sin adaptación genera burocracia",
+   "No prescribe una notación ni una solución técnica"
+  ],
+  "comparacion": "TOGAF es un método de trabajo; ArchiMate es un lenguaje de modelado que puede expresar sus resultados.",
+  "usar": "Para estructurar una práctica de arquitectura institucional o un programa de transformación.",
+  "evitar": "Como lista de entregables obligatorios en un cambio pequeño y de bajo riesgo.",
+  "ejemploSimple": "Un equipo usa solo visión, brechas y hoja de ruta para ordenar un proyecto mediano.",
+  "ejemploProfesional": "Un organismo público adapta el ADM a sus hitos presupuestarios y crea un comité que revisa cumplimiento.",
+  "pregunta": "¿Qué partes de TOGAF omitiría en un proyecto de seis semanas y por qué?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "adm",
+  "area": "A01",
+  "es": "Método de desarrollo de arquitectura",
+  "en": "Architecture Development Method",
+  "sigla": "ADM",
+  "simple": "El ciclo de fases con que TOGAF construye y mantiene una arquitectura.",
+  "formal": "ADM (Architecture Development Method): fase Preliminar, A Visión, B Negocio, C Sistemas de información, D Tecnología, E Oportunidades y soluciones, F Planificación de la migración, G Gobierno de la implementación y H Gestión de cambios, con Gestión de requisitos al centro.",
+  "proposito": "Llevar desde la motivación del cambio hasta su implementación gobernada.",
+  "funcionamiento": "Cada fase toma entradas, produce entregables y puede iterar o volver a fases previas cuando cambian los requisitos.",
+  "componentes": [
+   "Fase Preliminar",
+   "Fases A a H",
+   "Gestión de requisitos",
+   "Iteraciones"
+  ],
+  "ventajas": [
+   "Trazabilidad de requisitos",
+   "Secuencia clara",
+   "Admite iteración"
+  ],
+  "limitaciones": [
+   "Puede interpretarse como cascada",
+   "Exige adaptación",
+   "Las fases B a D requieren especialistas distintos"
+  ],
+  "comparacion": "No es una metodología de desarrollo de software como Scrum; opera al nivel de la arquitectura y puede convivir con entregas ágiles.",
+  "usar": "En cambios que afectan varias capas o áreas de la organización.",
+  "evitar": "Para corregir un defecto o ajustar una pantalla.",
+  "ejemploSimple": "En la fase A se acuerda el alcance y los interesados de la modernización de un portal.",
+  "ejemploProfesional": "La fase E agrupa brechas en paquetes de trabajo y la F los ordena por valor, dependencia y riesgo.",
+  "pregunta": "¿En qué fase se decide el orden de los proyectos de migración?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "arquitectura-negocio",
+  "area": "A01",
+  "es": "Arquitectura de negocio",
+  "en": "Business Architecture",
+  "sigla": "BA",
+  "simple": "Describe qué hace la organización, para quién, con qué procesos y roles.",
+  "formal": "BA (Business Architecture): representación de estrategia, capacidades, flujos de valor, procesos, organización e información de negocio, independiente de la tecnología.",
+  "proposito": "Asegurar que las soluciones respondan a necesidades institucionales y no al revés.",
+  "funcionamiento": "Se modelan capacidades y flujos de valor, se cruzan con actores y procesos y se detectan brechas.",
+  "componentes": [
+   "Capacidades",
+   "Flujos de valor",
+   "Procesos",
+   "Actores y roles",
+   "Servicios de negocio"
+  ],
+  "ventajas": [
+   "Base estable para priorizar",
+   "Lenguaje entendible por directivos"
+  ],
+  "limitaciones": [
+   "Requiere participación del negocio",
+   "Se desactualiza si no tiene dueño"
+  ],
+  "comparacion": "El mapa de capacidades dice qué se hace; el modelo de procesos describe cómo se hace.",
+  "usar": "Al iniciar transformaciones o definir alcance de una plataforma.",
+  "evitar": "Como requisito previo interminable para un cambio puramente técnico.",
+  "ejemploSimple": "Identificar que publicar resultados es una capacidad usada por varias encuestas.",
+  "ejemploProfesional": "Un instituto ordena sus servicios a informantes, usuarios de datos y organismos antes de rediseñar sistemas.",
+  "pregunta": "¿Qué diferencia hay entre una capacidad y un proceso?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "capacidad-negocio",
+  "area": "A01",
+  "es": "Capacidad de negocio",
+  "en": "Business Capability",
+  "sigla": "",
+  "simple": "Algo que la organización necesita saber hacer, sin decir cómo.",
+  "formal": "Habilidad que posee o requiere una organización para lograr un resultado, combinando personas, procesos, información y tecnología.",
+  "proposito": "Ofrecer una unidad estable para planificar inversiones.",
+  "funcionamiento": "Se descomponen en niveles, se evalúa su madurez e importancia y se asocian a las aplicaciones que las soportan.",
+  "componentes": [
+   "Resultado esperado",
+   "Personas",
+   "Procesos",
+   "Información",
+   "Tecnología"
+  ],
+  "ventajas": [
+   "Estable frente a reorganizaciones",
+   "Revela duplicidades y vacíos"
+  ],
+  "limitaciones": [
+   "La valoración de madurez es subjetiva si no tiene criterios",
+   "Demasiados niveles la vuelven inmanejable"
+  ],
+  "comparacion": "Se nombra como sustantivo de habilidad, por ejemplo gestión de muestras; un proceso se nombra como secuencia de acciones.",
+  "usar": "Para priorizar cartera y comparar estado actual con objetivo.",
+  "evitar": "Para detallar pasos operativos o reglas de excepción.",
+  "ejemploSimple": "Gestionar la muestra es una capacidad aunque cambie el software que la apoya.",
+  "ejemploProfesional": "Un mapa de calor muestra que codificación automática es crítica e inmadura, por lo que encabeza la hoja de ruta.",
+  "pregunta": "¿Cómo usaría un mapa de capacidades para decidir qué modernizar primero?",
+  "refs": [
+   "togaf",
+   "archimate"
+  ]
+ },
+ {
+  "id": "flujo-valor",
+  "area": "A01",
+  "es": "Flujo de valor",
+  "en": "Value Stream",
+  "sigla": "",
+  "simple": "La secuencia de grandes etapas que entrega un resultado útil a alguien, de principio a fin.",
+  "formal": "Representación de las etapas que crean valor para un interesado, desde el evento que las inicia hasta el resultado obtenido.",
+  "proposito": "Ver el recorrido completo por encima de las fronteras de cada área.",
+  "funcionamiento": "Se define el interesado y el valor esperado, se dividen las etapas y se asocia cada una a capacidades.",
+  "componentes": [
+   "Interesado",
+   "Disparador",
+   "Etapas",
+   "Valor entregado",
+   "Capacidades habilitantes"
+  ],
+  "ventajas": [
+   "Expone esperas y traspasos",
+   "Orienta la mejora al usuario"
+  ],
+  "limitaciones": [
+   "No detalla excepciones",
+   "Fácil de confundir con un proceso"
+  ],
+  "comparacion": "El flujo de valor es de alto nivel y orientado al resultado; un proceso BPMN detalla actividades, decisiones y eventos.",
+  "usar": "Para alinear capacidades con la experiencia de un usuario.",
+  "evitar": "Para automatizar directamente en un motor de procesos.",
+  "ejemploSimple": "Desde que un usuario pide datos hasta que recibe un archivo utilizable.",
+  "ejemploProfesional": "Se descubre que la etapa de anonimización concentra la mayor espera entre levantamiento y publicación de microdatos.",
+  "pregunta": "¿Qué interesado y qué valor definiría para publicar una cifra oficial?",
+  "refs": [
+   "togaf",
+   "archimate"
+  ]
+ },
+ {
+  "id": "stakeholder",
+  "area": "A01",
+  "es": "Parte interesada",
+  "en": "Stakeholder",
+  "sigla": "",
+  "simple": "Cualquier persona o grupo que afecta o se ve afectado por una arquitectura.",
+  "formal": "Individuo, equipo u organización con intereses o preocupaciones respecto de un sistema o de su evolución.",
+  "proposito": "Asegurar que el diseño responda a preocupaciones reales y obtener decisiones a tiempo.",
+  "funcionamiento": "Se identifican, se analizan influencia e interés, se registran sus preocupaciones y se eligen vistas para cada uno.",
+  "componentes": [
+   "Identificación",
+   "Preocupaciones",
+   "Matriz de poder e interés",
+   "Plan de comunicación"
+  ],
+  "ventajas": [
+   "Reduce rechazo tardío",
+   "Aclara quién decide"
+  ],
+  "limitaciones": [
+   "Los intereses pueden contradecirse",
+   "El mapa cambia con el tiempo"
+  ],
+  "comparacion": "Un interesado no es necesariamente usuario: auditoría o presupuesto influyen sin usar el sistema.",
+  "usar": "Desde la visión y ante cada cambio relevante.",
+  "evitar": "Como lista estática sin acciones asociadas.",
+  "ejemploSimple": "El área de seguridad debe opinar antes de elegir el proveedor de autenticación.",
+  "ejemploProfesional": "En una plataforma de recolección se atiende a encuestadores, metodólogos, informantes, seguridad y jefaturas con vistas distintas.",
+  "pregunta": "¿Cómo resolvería preocupaciones opuestas entre seguridad y usabilidad?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "vista-punto-vista",
+  "area": "A01",
+  "es": "Vista y punto de vista",
+  "en": "View and Viewpoint",
+  "sigla": "",
+  "simple": "El punto de vista es la plantilla desde donde mirar; la vista es el dibujo o texto resultante.",
+  "formal": "Un punto de vista define propósito, audiencia, convenciones y técnicas; una vista representa el sistema según ese punto de vista para atender preocupaciones concretas.",
+  "proposito": "Comunicar solo lo relevante a cada audiencia manteniendo coherencia.",
+  "funcionamiento": "Se elige el punto de vista según la preocupación y se genera la vista desde un modelo común.",
+  "componentes": [
+   "Audiencia",
+   "Preocupaciones",
+   "Notación",
+   "Modelo subyacente"
+  ],
+  "ventajas": [
+   "Evita el diagrama que intenta mostrarlo todo",
+   "Mejora la revisión"
+  ],
+  "limitaciones": [
+   "Muchas vistas sin modelo común se contradicen"
+  ],
+  "comparacion": "El modelo es el conjunto de elementos; la vista es un recorte de él.",
+  "usar": "Al documentar para audiencias distintas.",
+  "evitar": "Cuando un solo esquema sencillo basta para todos.",
+  "ejemploSimple": "Un plano de despliegue para operaciones y un mapa de servicios para la jefatura.",
+  "ejemploProfesional": "La vista de seguridad muestra zonas y flujos cifrados del mismo modelo que la vista de integración.",
+  "pregunta": "¿Qué vista entregaría a un director y cuál a un administrador de plataforma?",
+  "refs": [
+   "togaf",
+   "archimate"
+  ]
+ },
+ {
+  "id": "linea-base-objetivo",
+  "area": "A01",
+  "es": "Arquitectura de línea base y objetivo",
+  "en": "Baseline and Target Architecture",
+  "sigla": "",
+  "simple": "Cómo se está hoy y cómo se quiere estar.",
+  "formal": "La línea base describe el estado actual relevante; la arquitectura objetivo describe el estado futuro acordado para un horizonte determinado.",
+  "proposito": "Permitir comparar y planificar el cambio con un punto de partida y un destino.",
+  "funcionamiento": "Se levanta lo actual con el detalle suficiente, se diseña el destino y se comparan por dominio.",
+  "componentes": [
+   "Inventario actual",
+   "Diseño futuro",
+   "Principios",
+   "Horizonte temporal"
+  ],
+  "ventajas": [
+   "Hace explícitas las brechas",
+   "Facilita medir avance"
+  ],
+  "limitaciones": [
+   "Levantar lo actual en exceso consume tiempo",
+   "El objetivo envejece"
+  ],
+  "comparacion": "Una arquitectura de transición es un estado intermedio operable entre ambas.",
+  "usar": "En migraciones y planes plurianuales.",
+  "evitar": "Si no se usará para decidir nada.",
+  "ejemploSimple": "Hoy hay archivos por correo; el objetivo es una API con validación.",
+  "ejemploProfesional": "La línea base registra cargas nocturnas manuales y el objetivo define ingestión automatizada con trazabilidad.",
+  "pregunta": "¿Cuánto detalle de la línea base es suficiente?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "analisis-brechas",
+  "area": "A01",
+  "es": "Análisis de brechas",
+  "en": "Gap Analysis",
+  "sigla": "",
+  "simple": "Comparar lo que hay con lo que se necesita y listar lo que falta, sobra o cambia.",
+  "formal": "Técnica que contrasta línea base y objetivo para clasificar elementos como mantenidos, modificados, nuevos o eliminados.",
+  "proposito": "Convertir la diferencia entre estados en trabajo planificable.",
+  "funcionamiento": "Se cruzan elementos en una matriz, se anota la causa de cada brecha y se agrupan en paquetes de trabajo.",
+  "componentes": [
+   "Matriz comparativa",
+   "Clasificación de cambios",
+   "Dependencias",
+   "Paquetes de trabajo"
+  ],
+  "ventajas": [
+   "Detecta omisiones",
+   "Base objetiva de la hoja de ruta"
+  ],
+  "limitaciones": [
+   "Depende de la calidad de ambos modelos",
+   "No prioriza por sí solo"
+  ],
+  "comparacion": "Identifica qué falta; el análisis de riesgos evalúa qué puede salir mal.",
+  "usar": "Antes de planificar una migración.",
+  "evitar": "Cuando el objetivo aún no está acordado.",
+  "ejemploSimple": "Falta cifrado en reposo: es una brecha nueva.",
+  "ejemploProfesional": "Se detecta que la función de validación del sistema antiguo no existe en el diseño futuro y se evita perderla.",
+  "pregunta": "¿Qué hace con una función presente en la línea base y ausente en el objetivo?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "hoja-ruta",
+  "area": "A01",
+  "es": "Hoja de ruta de arquitectura",
+  "en": "Architecture Roadmap",
+  "sigla": "",
+  "simple": "El calendario ordenado de cambios para llegar al objetivo.",
+  "formal": "Plan escalonado de paquetes de trabajo y arquitecturas de transición, con dependencias, valor y riesgo.",
+  "proposito": "Secuenciar la transformación entregando valor de forma incremental.",
+  "funcionamiento": "Se priorizan paquetes, se resuelven dependencias, se ubican hitos y se revisa periódicamente.",
+  "componentes": [
+   "Paquetes de trabajo",
+   "Hitos",
+   "Dependencias",
+   "Transiciones",
+   "Indicadores"
+  ],
+  "ventajas": [
+   "Visibilidad para presupuesto",
+   "Entregas graduales"
+  ],
+  "limitaciones": [
+   "Fechas lejanas son inciertas",
+   "Se invalida si no se revisa"
+  ],
+  "comparacion": "No es la carta Gantt de un proyecto: cubre varios proyectos y sus estados intermedios.",
+  "usar": "Para programas con varias iniciativas interdependientes.",
+  "evitar": "Para detallar tareas diarias de un equipo.",
+  "ejemploSimple": "Primero identidad central, después las aplicaciones que dependen de ella.",
+  "ejemploProfesional": "Una ruta de tres etapas parte por inventario y API de lectura, migra escritura y finalmente retira el sistema antiguo.",
+  "pregunta": "¿Qué criterio usaría para ordenar dos iniciativas de igual valor?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "principio-arquitectura",
+  "area": "A01",
+  "es": "Principio de arquitectura",
+  "en": "Architecture Principle",
+  "sigla": "",
+  "simple": "Una regla duradera que guía las decisiones de diseño.",
+  "formal": "Enunciado general y estable, con nombre, declaración, justificación e implicancias, que orienta el uso de recursos y activos.",
+  "proposito": "Lograr decisiones coherentes sin discutir desde cero cada vez.",
+  "funcionamiento": "Se acuerdan con la dirección, se aplican en revisiones y las excepciones se registran.",
+  "componentes": [
+   "Nombre",
+   "Declaración",
+   "Justificación",
+   "Implicancias"
+  ],
+  "ventajas": [
+   "Coherencia",
+   "Criterio explícito para rechazar opciones"
+  ],
+  "limitaciones": [
+   "Principios vagos no permiten decidir",
+   "Demasiados se ignoran"
+  ],
+  "comparacion": "Un principio orienta; un estándar fija un producto, versión o norma concreta; una política impone obligación organizacional.",
+  "usar": "Al establecer gobierno de arquitectura.",
+  "evitar": "Como eslogan sin implicancias verificables.",
+  "ejemploSimple": "Los datos se capturan una vez y se reutilizan.",
+  "ejemploProfesional": "El principio de interfaces documentadas obliga a publicar contrato antes de integrar dos sistemas.",
+  "pregunta": "¿Cómo sabría si una solución cumple un principio?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "gobierno-arquitectura",
+  "area": "A01",
+  "es": "Gobierno de arquitectura",
+  "en": "Architecture Governance",
+  "sigla": "",
+  "simple": "Las reglas, roles e instancias que hacen que las decisiones de arquitectura se cumplan.",
+  "formal": "Práctica que dirige y controla la arquitectura mediante responsabilidades, revisiones de conformidad, gestión de excepciones y seguimiento.",
+  "proposito": "Asegurar coherencia y responsabilidad en el cambio.",
+  "funcionamiento": "Proyectos presentan su diseño en hitos; se evalúa conformidad y se aprueba, condiciona o concede una excepción con plazo.",
+  "componentes": [
+   "Comité",
+   "Criterios de revisión",
+   "Contratos de arquitectura",
+   "Registro de excepciones"
+  ],
+  "ventajas": [
+   "Controla deuda técnica",
+   "Deja trazabilidad de decisiones"
+  ],
+  "limitaciones": [
+   "Puede volverse cuello de botella",
+   "Sin autoridad es simbólico"
+  ],
+  "comparacion": "El gobierno decide y controla; la gestión de proyectos ejecuta plazos y recursos.",
+  "usar": "Cuando varios equipos construyen sobre una base común.",
+  "evitar": "Con la misma rigurosidad para todo cambio, por menor que sea.",
+  "ejemploSimple": "Toda aplicación nueva debe integrarse al inicio de sesión común.",
+  "ejemploProfesional": "Una revisión liviana por riesgo permite aprobar cambios menores sin comité y exige sesión para los críticos.",
+  "pregunta": "¿Cómo evitaría que el comité frene las entregas?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "arb",
+  "area": "A01",
+  "es": "Comité de revisión de arquitectura",
+  "en": "Architecture Review Board",
+  "sigla": "ARB",
+  "simple": "El grupo que revisa y decide sobre diseños relevantes.",
+  "formal": "ARB (Architecture Review Board): órgano transversal que supervisa el cumplimiento de la estrategia de arquitectura, aprueba diseños y resuelve excepciones.",
+  "proposito": "Tomar decisiones compartidas y consistentes.",
+  "funcionamiento": "Recibe el diseño con antelación, evalúa contra principios y atributos de calidad y registra acuerdos, responsables y plazos.",
+  "componentes": [
+   "Integrantes",
+   "Criterios",
+   "Agenda",
+   "Acta de decisiones"
+  ],
+  "ventajas": [
+   "Visión multidisciplinaria",
+   "Precedentes reutilizables"
+  ],
+  "limitaciones": [
+   "Riesgo de revisión tardía",
+   "Disponibilidad limitada de miembros"
+  ],
+  "comparacion": "Difiere de la revisión de código, que examina implementación y no decisiones estructurales.",
+  "usar": "Para decisiones costosas de revertir o que cruzan áreas.",
+  "evitar": "Para aprobar cada tarea técnica.",
+  "ejemploSimple": "El comité revisa la elección de un nuevo motor de base de datos.",
+  "ejemploProfesional": "Un proyecto obtiene excepción por seis meses para usar una interfaz antigua con plan de retiro comprometido.",
+  "pregunta": "¿Qué información mínima exigiría antes de revisar un diseño?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "repositorio-arquitectura",
+  "area": "A01",
+  "es": "Repositorio de arquitectura",
+  "en": "Architecture Repository",
+  "sigla": "",
+  "simple": "El lugar ordenado donde se guardan modelos, estándares y decisiones.",
+  "formal": "Almacén de metamodelo, paisaje de arquitectura, estándares, material de referencia y registro de gobierno.",
+  "proposito": "Reutilizar y mantener trazable el conocimiento de arquitectura.",
+  "funcionamiento": "Los artefactos se publican versionados, con dueño y estado, y se consultan al iniciar proyectos.",
+  "componentes": [
+   "Metamodelo",
+   "Paisaje",
+   "Estándares",
+   "Referencias",
+   "Registro de gobierno"
+  ],
+  "ventajas": [
+   "Evita rehacer análisis",
+   "Facilita auditoría"
+  ],
+  "limitaciones": [
+   "Se degrada sin mantenimiento",
+   "La búsqueda importa tanto como el contenido"
+  ],
+  "comparacion": "Un repositorio de código guarda implementación; éste guarda descripciones y decisiones, aunque puede usar la misma tecnología.",
+  "usar": "Cuando hay artefactos que varios equipos deben compartir.",
+  "evitar": "Como depósito de documentos sin vigencia declarada.",
+  "ejemploSimple": "Buscar el estándar de autenticación antes de diseñar.",
+  "ejemploProfesional": "Modelos en formato textual y decisiones en Git, con revisión por solicitud de cambio.",
+  "pregunta": "¿Cómo detectaría un artefacto obsoleto?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "adr",
+  "area": "A01",
+  "es": "Registro de decisión de arquitectura",
+  "en": "Architecture Decision Record",
+  "sigla": "ADR",
+  "simple": "Una nota corta que dice qué se decidió, por qué y con qué consecuencias.",
+  "formal": "ADR (Architecture Decision Record): documento breve y versionado con contexto, decisión, alternativas, estado y consecuencias de una elección significativa.",
+  "proposito": "Conservar la razón de las decisiones para quienes llegan después.",
+  "funcionamiento": "Se redacta al decidir, se revisa y, si cambia, se crea otro que reemplaza al anterior sin borrarlo.",
+  "componentes": [
+   "Contexto",
+   "Decisión",
+   "Alternativas",
+   "Consecuencias",
+   "Estado"
+  ],
+  "ventajas": [
+   "Barato",
+   "Trazable",
+   "Evita repetir debates"
+  ],
+  "limitaciones": [
+   "Inútil si omite el porqué",
+   "Requiere disciplina"
+  ],
+  "comparacion": "Un documento de diseño describe la solución completa; el ADR registra una sola decisión.",
+  "usar": "En elecciones difíciles de revertir o discutidas.",
+  "evitar": "Para preferencias triviales de estilo.",
+  "ejemploSimple": "Elegimos PostgreSQL por soporte geoespacial y experiencia del equipo.",
+  "ejemploProfesional": "El ADR 7 acepta consistencia eventual en el catálogo y explicita la demora máxima tolerada.",
+  "pregunta": "¿Qué haría si una decisión registrada resulta equivocada?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "building-block",
+  "area": "A01",
+  "es": "Bloque de construcción",
+  "en": "Building Block",
+  "sigla": "ABB/SBB",
+  "simple": "Una pieza reutilizable con la que se arma la arquitectura.",
+  "formal": "Componente de capacidad que puede combinarse con otros. ABB (Architecture Building Block) describe lo requerido; SBB (Solution Building Block) la solución concreta que lo implementa.",
+  "proposito": "Favorecer reutilización y separar necesidad de producto.",
+  "funcionamiento": "Se definen interfaces y responsabilidades del ABB y luego se asigna uno o varios SBB.",
+  "componentes": [
+   "Función",
+   "Interfaces",
+   "Dependencias",
+   "Implementación"
+  ],
+  "ventajas": [
+   "Permite cambiar de producto",
+   "Estandariza"
+  ],
+  "limitaciones": [
+   "Granularidad difícil de fijar",
+   "Abstracción excesiva confunde"
+  ],
+  "comparacion": "El ABB dice gestor de identidad; el SBB nombra el producto instalado.",
+  "usar": "Al construir catálogos reutilizables.",
+  "evitar": "Para piezas internas sin reutilización posible.",
+  "ejemploSimple": "Servicio de notificaciones como bloque, implementado con un servidor de correo.",
+  "ejemploProfesional": "El ABB de mensajería exige entrega al menos una vez; el SBB elegido es un broker específico.",
+  "pregunta": "¿Por qué conviene definir el ABB antes de elegir producto?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "zachman",
+  "area": "A01",
+  "es": "Marco de Zachman",
+  "en": "Zachman Framework",
+  "sigla": "",
+  "simple": "Una tabla que ordena las descripciones de la organización por pregunta y perspectiva.",
+  "formal": "Ontología de arquitectura empresarial que cruza interrogantes (qué, cómo, dónde, quién, cuándo, por qué) con perspectivas de distintos participantes.",
+  "proposito": "Clasificar artefactos y detectar vacíos de descripción.",
+  "funcionamiento": "Cada artefacto se ubica en una celda; las celdas vacías señalan aspectos no descritos.",
+  "componentes": [
+   "Seis interrogantes",
+   "Perspectivas",
+   "Celdas"
+  ],
+  "ventajas": [
+   "Visión completa",
+   "Independiente de tecnología"
+  ],
+  "limitaciones": [
+   "No define un proceso",
+   "Llenar todo es costoso"
+  ],
+  "comparacion": "Zachman clasifica qué describir; TOGAF indica cómo desarrollarlo.",
+  "usar": "Como lista de control de cobertura.",
+  "evitar": "Como método de ejecución paso a paso.",
+  "ejemploSimple": "La celda dónde y perspectiva técnica contiene la topología de red.",
+  "ejemploProfesional": "Un equipo revisa que tiene modelos de datos y procesos, pero ninguno sobre motivación.",
+  "pregunta": "¿Por qué se dice que Zachman no es una metodología?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "raci",
+  "area": "A01",
+  "es": "Matriz de responsabilidades",
+  "en": "Responsibility Assignment Matrix",
+  "sigla": "RACI",
+  "simple": "Una tabla que dice quién hace, quién responde, a quién se consulta y a quién se informa.",
+  "formal": "RACI (Responsible, Accountable, Consulted, Informed): matriz que asigna roles por actividad, con un único responsable final (Accountable) por cada una.",
+  "proposito": "Eliminar ambigüedad en la toma de decisiones.",
+  "funcionamiento": "Se cruzan actividades con roles y se revisa que no falten ejecutores ni haya dos responsables finales.",
+  "componentes": [
+   "Actividades",
+   "Roles",
+   "Asignaciones R, A, C, I"
+  ],
+  "ventajas": [
+   "Claridad",
+   "Detecta sobrecarga"
+  ],
+  "limitaciones": [
+   "No describe cómo colaborar",
+   "Se desactualiza con cambios de equipo"
+  ],
+  "comparacion": "Responsible ejecuta; Accountable rinde cuentas y aprueba.",
+  "usar": "En procesos que cruzan varias unidades.",
+  "evitar": "En tareas de una sola persona.",
+  "ejemploSimple": "El jefe de datos es A en la publicación del diccionario.",
+  "ejemploProfesional": "Se define que seguridad es consultada y el dueño del producto es responsable final del paso a producción.",
+  "pregunta": "¿Puede haber dos Accountable para una actividad?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "gestion-cartera",
+  "area": "A01",
+  "es": "Gestión de cartera de aplicaciones",
+  "en": "Application Portfolio Management",
+  "sigla": "APM",
+  "simple": "Revisar el conjunto de aplicaciones para decidir cuáles mantener, cambiar o retirar.",
+  "formal": "APM (Application Portfolio Management): inventario y evaluación continua de aplicaciones según valor, costo, riesgo y calidad técnica. La sigla APM también se usa para Application Performance Monitoring.",
+  "proposito": "Reducir costo y riesgo y orientar la inversión.",
+  "funcionamiento": "Se inventaría, se puntúa valor y salud técnica y se clasifica: tolerar, invertir, migrar o eliminar.",
+  "componentes": [
+   "Inventario",
+   "Criterios",
+   "Dueños",
+   "Plan de disposición"
+  ],
+  "ventajas": [
+   "Hace visibles duplicidades y obsolescencia"
+  ],
+  "limitaciones": [
+   "Datos de costo difíciles de obtener",
+   "Las puntuaciones pueden sesgarse"
+  ],
+  "comparacion": "Gestiona activos existentes; la cartera de proyectos gestiona iniciativas.",
+  "usar": "Al planificar modernización o presupuesto.",
+  "evitar": "Como inventario de una sola vez.",
+  "ejemploSimple": "Dos sistemas hacen lo mismo y se retira uno.",
+  "ejemploProfesional": "Un sistema de alto valor y mala salud se marca para migrar antes de que venza el soporte de su plataforma.",
+  "pregunta": "¿Qué variables usaría para clasificar una aplicación?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "deuda-tecnica",
+  "area": "A01",
+  "es": "Deuda técnica",
+  "en": "Technical Debt",
+  "sigla": "",
+  "simple": "El costo futuro de haber tomado un atajo técnico.",
+  "formal": "Consecuencia de decisiones de diseño o implementación que facilitan el corto plazo y aumentan el esfuerzo de cambios posteriores.",
+  "proposito": "Hacer visible y gestionable ese costo.",
+  "funcionamiento": "Se registra con impacto y plan de pago; se prioriza junto a funcionalidades según riesgo y frecuencia de cambio.",
+  "componentes": [
+   "Registro",
+   "Principal",
+   "Interés",
+   "Plan de pago"
+  ],
+  "ventajas": [
+   "Permite decidir atajos conscientemente"
+  ],
+  "limitaciones": [
+   "Difícil de cuantificar",
+   "Puede usarse para justificar cualquier reescritura"
+  ],
+  "comparacion": "Un defecto produce comportamiento incorrecto; la deuda puede funcionar bien hoy y encarecer el mañana.",
+  "usar": "Al negociar plazos y planificar capacidad.",
+  "evitar": "Como etiqueta para código que solo no gusta.",
+  "ejemploSimple": "Copiar una regla en tres sistemas obliga a cambiarla tres veces.",
+  "ejemploProfesional": "Un sistema sin pruebas exige semanas de verificación manual por cambio y se reserva parte de cada iteración para cubrirlo.",
+  "pregunta": "¿Cómo priorizaría la deuda frente a nuevas funciones?",
+  "refs": [
+   "12factor",
+   "mslearn"
+  ]
+ },
+ {
+  "id": "vendor-lock-in",
+  "area": "A01",
+  "es": "Dependencia de proveedor",
+  "en": "Vendor Lock-in",
+  "sigla": "",
+  "simple": "Quedar atado a un proveedor porque salir cuesta demasiado.",
+  "formal": "Situación en que costos técnicos, contractuales o de conocimiento dificultan sustituir un producto o servicio.",
+  "proposito": "Evaluar y mitigar el riesgo al seleccionar tecnología.",
+  "funcionamiento": "Se analiza portabilidad de datos, interfaces estándar, cláusulas de salida y costo de cambio.",
+  "componentes": [
+   "Formatos",
+   "Interfaces",
+   "Contratos",
+   "Competencias"
+  ],
+  "ventajas": [
+   "Aceptarlo puede dar velocidad y funciones propias"
+  ],
+  "limitaciones": [
+   "Menor poder de negociación",
+   "Riesgo ante discontinuidad"
+  ],
+  "comparacion": "Usar estándares reduce el acoplamiento, pero no lo elimina.",
+  "usar": "En licitaciones y adopción de servicios gestionados.",
+  "evitar": "Como razón para rechazar todo servicio propietario sin medir costo de salida.",
+  "ejemploSimple": "Exportar los datos en formato abierto facilita cambiar de herramienta.",
+  "ejemploProfesional": "Las bases técnicas exigen entrega de datos, esquemas y documentación al término del contrato.",
+  "pregunta": "¿Qué incluiría en un plan de salida?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "tco",
+  "area": "A01",
+  "es": "Costo total de propiedad",
+  "en": "Total Cost of Ownership",
+  "sigla": "TCO",
+  "simple": "Todo lo que cuesta algo durante su vida, no solo comprarlo.",
+  "formal": "TCO (Total Cost of Ownership): suma de costos de adquisición, implementación, operación, soporte, capacitación y retiro en un horizonte definido.",
+  "proposito": "Comparar alternativas con la misma base económica.",
+  "funcionamiento": "Se fija horizonte, se estiman costos por categoría y se analiza sensibilidad de los supuestos.",
+  "componentes": [
+   "Inversión inicial",
+   "Operación anual",
+   "Personal",
+   "Migración",
+   "Retiro"
+  ],
+  "ventajas": [
+   "Evita decidir solo por precio de entrada"
+  ],
+  "limitaciones": [
+   "Depende de supuestos",
+   "Ignora beneficios"
+  ],
+  "comparacion": "El TCO mide costo; el retorno sobre la inversión relaciona beneficio neto con costo.",
+  "usar": "Al evaluar construir, comprar o contratar en nube.",
+  "evitar": "Cuando el horizonte y alcance de las alternativas no son comparables.",
+  "ejemploSimple": "Un software gratuito puede costar mucho en soporte.",
+  "ejemploProfesional": "A cinco años, la opción con menor licencia resulta más cara por requerir dos administradores dedicados.",
+  "pregunta": "¿Qué costos suelen omitirse?",
+  "refs": [
+   "togaf"
+  ],
+  "formula": {
+   "expresion": "TCO = CI + suma de CO por año + CR",
+   "variables": "CI: inversión inicial; CO: costo operativo anual; CR: costo de retiro",
+   "unidades": "unidades monetarias para un horizonte en años",
+   "ejemplo": "CI 100, CO 40 por 5 años y CR 20 dan 320"
+  }
+ },
+ {
+  "id": "interoperabilidad-organizacional",
+  "area": "A01",
+  "es": "Interoperabilidad organizacional",
+  "en": "Organizational Interoperability",
+  "sigla": "",
+  "simple": "Que distintas instituciones puedan colaborar porque sus procesos, acuerdos y responsabilidades calzan.",
+  "formal": "Dimensión de la interoperabilidad que alinea procesos, gobernanza, responsabilidades y acuerdos entre organizaciones, además de lo semántico, técnico y legal.",
+  "proposito": "Permitir intercambios sostenibles entre entidades.",
+  "funcionamiento": "Se firman acuerdos, se definen dueños, niveles de servicio, finalidad del dato y procedimientos ante incidentes.",
+  "componentes": [
+   "Convenios",
+   "Procesos conjuntos",
+   "Roles",
+   "Niveles de servicio"
+  ],
+  "ventajas": [
+   "Sostiene la integración en el tiempo"
+  ],
+  "limitaciones": [
+   "Negociación lenta",
+   "Depende de prioridades institucionales"
+  ],
+  "comparacion": "Tener una API resuelve lo técnico, no quién responde por el dato ni su uso permitido.",
+  "usar": "Al compartir registros administrativos entre organismos.",
+  "evitar": "Como sustituto de acuerdos sobre significado y formatos.",
+  "ejemploSimple": "Dos servicios acuerdan quién corrige un dato erróneo.",
+  "ejemploProfesional": "Un convenio de entrega mensual de registros fija variables, plazos, resguardos y contacto de soporte.",
+  "pregunta": "¿Qué puede fallar aunque la interfaz técnica funcione?",
+  "refs": [
+   "gobdigital"
+  ]
+ },
+ {
+  "id": "driver-motivacion",
+  "area": "A01",
+  "es": "Impulsor, objetivo y requisito",
+  "en": "Driver, Goal and Requirement",
+  "sigla": "",
+  "simple": "El motivo del cambio, lo que se quiere lograr y lo que debe cumplirse.",
+  "formal": "Elementos de motivación: un impulsor es una condición que motiva el cambio, un objetivo es un resultado deseado y un requisito es una necesidad que la arquitectura debe satisfacer.",
+  "proposito": "Trazar cada componente hasta una razón institucional.",
+  "funcionamiento": "El impulsor origina una evaluación, de ella surgen objetivos y éstos se concretan en requisitos.",
+  "componentes": [
+   "Impulsor",
+   "Evaluación",
+   "Objetivo",
+   "Resultado",
+   "Requisito",
+   "Restricción"
+  ],
+  "ventajas": [
+   "Justifica alcance",
+   "Detecta funciones sin propósito"
+  ],
+  "limitaciones": [
+   "Exige mantener la trazabilidad"
+  ],
+  "comparacion": "Una restricción limita las opciones de diseño; un requisito describe lo que se debe lograr.",
+  "usar": "En la visión de arquitectura y casos de negocio.",
+  "evitar": "En cambios operativos sin decisiones de diseño.",
+  "ejemploSimple": "Nueva normativa, objetivo de cumplimiento y requisito de auditoría de accesos.",
+  "ejemploProfesional": "Se enlaza la demanda de resultados más oportunos con el requisito de validar datos al ingreso.",
+  "pregunta": "¿Cómo trazaría un componente hasta un objetivo estratégico?",
+  "refs": [
+   "archimate",
+   "togaf"
+  ]
+ },
+ {
+  "id": "arquitectura-transicion",
+  "area": "A01",
+  "es": "Arquitectura de transición",
+  "en": "Transition Architecture",
+  "sigla": "",
+  "simple": "Un estado intermedio que funciona mientras se avanza al objetivo.",
+  "formal": "Arquitectura que describe un punto intermedio estable y medible entre la línea base y el objetivo, con valor propio.",
+  "proposito": "Reducir el riesgo de cambios de gran salto.",
+  "funcionamiento": "Se define qué convive, cómo se sincroniza y qué condición habilita pasar a la siguiente.",
+  "componentes": [
+   "Componentes antiguos",
+   "Componentes nuevos",
+   "Adaptadores",
+   "Criterios de salida"
+  ],
+  "ventajas": [
+   "Entrega valor temprano",
+   "Permite detenerse de forma segura"
+  ],
+  "limitaciones": [
+   "Coexistencia cuesta",
+   "Lo temporal tiende a quedarse"
+  ],
+  "comparacion": "No es un prototipo: opera en producción.",
+  "usar": "En migraciones de sistemas críticos.",
+  "evitar": "Cuando un reemplazo directo es pequeño y reversible.",
+  "ejemploSimple": "El portal nuevo lee del sistema antiguo durante unos meses.",
+  "ejemploProfesional": "Primera transición: consultas en la plataforma nueva y registro en la antigua, con conciliación diaria.",
+  "pregunta": "¿Qué criterio de salida exigiría para retirar un adaptador temporal?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "requisito-no-funcional",
+  "area": "A01",
+  "es": "Requisito no funcional",
+  "en": "Non-functional Requirement",
+  "sigla": "NFR",
+  "simple": "Una condición sobre cómo debe comportarse el sistema: rapidez, seguridad, disponibilidad.",
+  "formal": "NFR (Non-Functional Requirement): requisito sobre atributos de calidad o restricciones, expresado de forma medible y verificable.",
+  "proposito": "Orientar decisiones estructurales y criterios de aceptación.",
+  "funcionamiento": "Se define estímulo, contexto, respuesta y medida, y se comprueba con pruebas o monitoreo.",
+  "componentes": [
+   "Atributo",
+   "Métrica",
+   "Umbral",
+   "Condición de carga",
+   "Verificación"
+  ],
+  "ventajas": [
+   "Evita expectativas ambiguas"
+  ],
+  "limitaciones": [
+   "Difícil de estimar temprano",
+   "Atributos en conflicto"
+  ],
+  "comparacion": "El funcional dice qué hace; el no funcional, con qué calidad.",
+  "usar": "En todo diseño antes de elegir patrones.",
+  "evitar": "Redactado como debe ser rápido, sin métrica.",
+  "ejemploSimple": "El 95 % de las consultas responde en menos de 2 segundos con 500 usuarios.",
+  "ejemploProfesional": "Las bases exigen disponibilidad mensual, tiempo de recuperación y cifrado, con método de medición.",
+  "pregunta": "¿Cómo convertiría que sea seguro en requisitos verificables?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "construir-comprar",
+  "area": "A01",
+  "es": "Decisión de construir o comprar",
+  "en": "Build vs Buy",
+  "sigla": "",
+  "simple": "Elegir entre desarrollar una solución propia o adquirir una existente.",
+  "formal": "Análisis que compara desarrollo interno, producto, servicio y software de código abierto según ajuste, costo, riesgo y diferenciación.",
+  "proposito": "Asignar el esfuerzo propio donde aporta más.",
+  "funcionamiento": "Se definen requisitos críticos, se evalúan alternativas con pesos, se prueba y se estima costo de vida.",
+  "componentes": [
+   "Criterios ponderados",
+   "Prueba de concepto",
+   "Costo total",
+   "Plan de salida"
+  ],
+  "ventajas": [
+   "Decisión transparente y auditable"
+  ],
+  "limitaciones": [
+   "Las ponderaciones pueden acomodarse",
+   "Personalizar un producto puede igualar el costo de construir"
+  ],
+  "comparacion": "Construir da control y carga de mantención; comprar da rapidez y dependencia.",
+  "usar": "Antes de iniciar un sistema relevante.",
+  "evitar": "Cuando una solución institucional ya cubre la necesidad.",
+  "ejemploSimple": "No conviene programar un servidor de correo propio.",
+  "ejemploProfesional": "Se compra la gestión de identidad y se construye el motor de reglas propio de la metodología.",
+  "pregunta": "¿Qué funcionalidad consideraría diferenciadora?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "patron-referencia",
+  "area": "A01",
+  "es": "Arquitectura de referencia",
+  "en": "Reference Architecture",
+  "sigla": "",
+  "simple": "Un diseño modelo que se adapta a cada caso.",
+  "formal": "Plantilla de estructura, componentes, interfaces y buenas prácticas para un dominio o tipo de solución.",
+  "proposito": "Acelerar diseños y homogeneizar decisiones.",
+  "funcionamiento": "El proyecto parte de la referencia, ajusta según requisitos y documenta las desviaciones.",
+  "componentes": [
+   "Vistas tipo",
+   "Componentes",
+   "Estándares",
+   "Guías de decisión"
+  ],
+  "ventajas": [
+   "Reutilización",
+   "Menos errores conocidos"
+  ],
+  "limitaciones": [
+   "Puede imponerse donde no calza",
+   "Necesita actualización"
+  ],
+  "comparacion": "Es genérica; la arquitectura de solución es concreta y con requisitos propios.",
+  "usar": "Cuando hay proyectos similares repetidos.",
+  "evitar": "Como receta obligatoria sin revisar requisitos.",
+  "ejemploSimple": "Toda aplicación web usa la misma puerta de entrada y registro de eventos.",
+  "ejemploProfesional": "Una referencia de ingestión define recepción, validación, cuarentena y auditoría para todas las fuentes.",
+  "pregunta": "¿Cuándo se justifica desviarse de la referencia?",
+  "refs": [
+   "togaf",
+   "mslearn"
+  ]
+ },
+ {
+  "id": "gestion-cambio-arquitectura",
+  "area": "A01",
+  "es": "Gestión de cambios de arquitectura",
+  "en": "Architecture Change Management",
+  "sigla": "",
+  "simple": "Vigilar lo que cambia y decidir si hay que actualizar la arquitectura.",
+  "formal": "Fase H del ADM que monitorea tecnología, negocio y desempeño para clasificar cambios y activar actualizaciones o un nuevo ciclo.",
+  "proposito": "Mantener la arquitectura vigente y útil.",
+  "funcionamiento": "Se reciben solicitudes, se evalúa impacto y se resuelve como cambio simplificado, incremental o rediseño.",
+  "componentes": [
+   "Monitoreo",
+   "Solicitud de cambio",
+   "Análisis de impacto",
+   "Decisión"
+  ],
+  "ventajas": [
+   "Evita la obsolescencia del modelo"
+  ],
+  "limitaciones": [
+   "Requiere capacidad permanente"
+  ],
+  "comparacion": "Difiere de la gestión operativa de cambios, que controla despliegues en producción.",
+  "usar": "Después de implementar, de forma continua.",
+  "evitar": "Para autorizar cada parche rutinario.",
+  "ejemploSimple": "Una ley nueva obliga a revisar retención de datos.",
+  "ejemploProfesional": "El fin de soporte de un motor dispara análisis de impacto sobre las aplicaciones que lo usan.",
+  "pregunta": "¿Qué cambios iniciarían un nuevo ciclo ADM?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "contrato-arquitectura",
+  "area": "A01",
+  "es": "Contrato de arquitectura",
+  "en": "Architecture Contract",
+  "sigla": "",
+  "simple": "El acuerdo sobre lo que un proyecto debe cumplir respecto de la arquitectura.",
+  "formal": "Acuerdo entre quienes desarrollan y quienes gobiernan sobre entregables, calidad y criterios de aceptación.",
+  "proposito": "Hacer exigible la conformidad.",
+  "funcionamiento": "Se fijan obligaciones y hitos, se verifica en revisiones y se gestionan desviaciones.",
+  "componentes": [
+   "Alcance",
+   "Criterios de conformidad",
+   "Responsables",
+   "Plazos"
+  ],
+  "ventajas": [
+   "Expectativas claras",
+   "Base para revisar a proveedores"
+  ],
+  "limitaciones": [
+   "Rígido si no prevé cambios"
+  ],
+  "comparacion": "No reemplaza el contrato comercial, aunque puede anexarse a él.",
+  "usar": "Con proveedores o equipos en proyectos relevantes.",
+  "evitar": "En experimentos descartables.",
+  "ejemploSimple": "El proveedor se compromete a entregar APIs documentadas.",
+  "ejemploProfesional": "El contrato exige pruebas de carga y diagramas actualizados como condición de recepción.",
+  "pregunta": "¿Cómo verificaría su cumplimiento?",
+  "refs": [
+   "togaf"
+  ]
+ },
+ {
+  "id": "escenario-calidad",
+  "area": "A01",
+  "es": "Escenario de atributo de calidad",
+  "en": "Quality Attribute Scenario",
+  "sigla": "",
+  "simple": "Una situación concreta para probar si el diseño cumple una calidad.",
+  "formal": "Descripción compuesta por fuente del estímulo, estímulo, entorno, artefacto, respuesta y medida de respuesta.",
+  "proposito": "Volver evaluables los atributos de calidad.",
+  "funcionamiento": "Se redactan con interesados, se priorizan y se contrastan las tácticas de diseño contra ellos.",
+  "componentes": [
+   "Fuente",
+   "Estímulo",
+   "Entorno",
+   "Artefacto",
+   "Respuesta",
+   "Medida"
+  ],
+  "ventajas": [
+   "Comparación objetiva de alternativas"
+  ],
+  "limitaciones": [
+   "Elaborarlos toma tiempo",
+   "Solo cubren situaciones imaginadas"
+  ],
+  "comparacion": "A diferencia de un caso de uso, evalúa la calidad de la respuesta y no la función.",
+  "usar": "En evaluaciones de arquitectura como ATAM (Architecture Tradeoff Analysis Method).",
+  "evitar": "Para atributos irrelevantes en el contexto.",
+  "ejemploSimple": "Si cae un servidor en horario punta, el servicio sigue en menos de un minuto.",
+  "ejemploProfesional": "Se compara réplica activa y pasiva frente al escenario de pérdida de la base principal.",
+  "pregunta": "¿Cómo formularía un escenario de modificabilidad?",
+  "refs": [
+   "mslearn"
+  ]
+ }
+]

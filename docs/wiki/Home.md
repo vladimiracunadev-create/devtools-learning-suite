@@ -6,7 +6,8 @@
 
 ## 🕒 Historial de Versiones
 
-- **v4.0.0** (Actual): **System Architect Studio**, PHP 8.6.0, MySQL 8.4 LTS, retiro de XAMPP y revision de CVE.
+- **v4.1.0** (Actual): **Solution Architect Trainer** - preparacion de evaluaciones de arquitectura TI (lecciones, tarjetas, 750 preguntas, simulacros, casos), instalable en el celular.
+- **v4.0.0**: **System Architect Studio**, PHP 8.6.0, MySQL 8.4 LTS, retiro de XAMPP y revision de CVE.
 - **v3.1.0**: **PythonEval3000** - Evaluador de 3000 preguntas Python/DataScience, modo quiz + explorador + filtros + localStorage.
 - **v3.0.0**: **Hardening Fase 2/3** - Apache no-root, CSRF SqlViewer, rate limiting, supply-chain scan, Servidor MCP Local.
 - **v2.3.0**: **Skills System** - playbooks de integracion + fix CI/CD Trivy + validacion Markdown pre-push.

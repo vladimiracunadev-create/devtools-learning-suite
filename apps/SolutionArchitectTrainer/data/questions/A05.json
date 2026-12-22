@@ -1,0 +1,3394 @@
+[
+ {
+  "id": "A05-001",
+  "area": "A05",
+  "subarea": "Modelamiento",
+  "competencia": "C05",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "Un equipo necesita acordar con usuarios de negocio qué entidades existen y cómo se relacionan, sin decidir todavía motor, tipos de dato ni índices. ¿Qué modelo corresponde?",
+  "codigo": "",
+  "alternativas": [
+   "Modelo conceptual",
+   "Plan de ejecución",
+   "Modelo lógico completamente atributado",
+   "Modelo físico"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Se modela de lo conceptual a lo lógico y luego a lo físico, agregando detalle en cada paso.",
+  "justificacion": "El nivel conceptual expresa entidades y relaciones del dominio con independencia tecnológica.",
+  "porQueNo": {
+   "1": "Es la estrategia del optimizador para una consulta, no un modelo de datos.",
+   "2": "El lógico detalla atributos, claves y normalización, un nivel posterior al acuerdo de conceptos.",
+   "3": "El físico ya fija motor, tipos, índices y almacenamiento."
+  },
+  "fuente": "dama",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "modelamiento",
+   "conceptual"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-002",
+  "area": "A05",
+  "subarea": "Normalización",
+  "competencia": "C05",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "La tabla del fragmento guarda varios teléfonos en una sola columna de texto. ¿Qué forma normal se incumple primero?",
+  "codigo": "persona(id PK, nombre, telefonos)\n(7, 'Persona ficticia', '111;222;333')",
+  "alternativas": [
+   "Tercera forma normal, por dependencia transitiva",
+   "Forma normal de Boyce-Codd, por claves candidatas solapadas",
+   "Segunda forma normal, porque hay dependencia parcial",
+   "Primera forma normal, porque el atributo no es atómico"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Un valor multivaluado en una celda impide filtrar y restringir cada teléfono.",
+  "justificacion": "1FN exige un valor atómico por atributo; los teléfonos deben ir en una tabla hija.",
+  "porQueNo": {
+   "0": "No se muestra un atributo no clave que determine otro.",
+   "1": "No hay claves candidatas compuestas que se solapen.",
+   "2": "La clave es simple, por lo que no puede haber dependencia parcial de ella."
+  },
+  "fuente": "postgresql",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "normalizacion",
+   "1fn",
+   "codigo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-003",
+  "area": "A05",
+  "subarea": "Normalización",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Dada la relación y sus dependencias, ¿cuál es el diseño correcto para alcanzar 3FN?",
+  "codigo": "inscripcion(alumno_id, cod_curso, nombre_curso, nota)\nPK (alumno_id, cod_curso)\ncod_curso -> nombre_curso\n(alumno_id, cod_curso) -> nota",
+  "alternativas": [
+   "Separar curso(cod_curso, nombre_curso) y dejar inscripcion(alumno_id, cod_curso, nota)",
+   "Crear un índice sobre nombre_curso manteniendo la tabla original",
+   "Separar nota(alumno_id, nota) de inscripcion(alumno_id, cod_curso)",
+   "Agregar un id autoincremental y conservar todas las columnas en la misma tabla"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "nombre_curso depende solo de parte de la clave, una dependencia parcial.",
+  "justificacion": "La descomposición elimina la violación de 2FN, conserva las dependencias y es un join sin pérdida por cod_curso.",
+  "porQueNo": {
+   "1": "Un índice mejora búsquedas, pero no corrige la anomalía de actualización.",
+   "2": "La nota depende del par alumno y curso; al separarla así se pierde a qué curso pertenece.",
+   "3": "Una clave sustituta no elimina la redundancia de nombre_curso."
+  },
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "normalizacion",
+   "2fn",
+   "codigo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-004",
+  "area": "A05",
+  "subarea": "Modelamiento",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se diseña un data mart de entrevistas con medidas de duración y cantidad, analizadas por fecha, región y encuesta. ¿Qué estructura es la más adecuada para consultas analíticas simples?",
+  "codigo": "",
+  "alternativas": [
+   "Esquema totalmente normalizado igual al del sistema transaccional",
+   "Modelo en estrella con una tabla de hechos y dimensiones desnormalizadas",
+   "Modelo entidad-atributo-valor para todas las medidas y dimensiones",
+   "Una tabla por cada combinación de región, fecha y encuesta"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La estrella separa medidas (hechos) de contexto (dimensiones) y es fácil de consultar.",
+  "justificacion": "La desnormalización controlada de dimensiones reduce joins en cargas OLAP.",
+  "porQueNo": {
+   "0": "Multiplica los joins y está optimizado para escrituras, no para análisis.",
+   "2": "EAV obliga a pivotar y complica los agregados.",
+   "3": "Genera miles de tablas imposibles de consultar y mantener."
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "modelamiento",
+   "dimensional",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-005",
+  "area": "A05",
+  "subarea": "Modelamiento",
+  "competencia": "C05",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Una comuna cambia de región administrativa. Los reportes históricos deben seguir mostrando la región vigente en la fecha de cada hecho. ¿Qué técnica aplica a la dimensión?",
+  "codigo": "",
+  "alternativas": [
+   "Tipo 0, rechazando cualquier cambio posterior a la carga",
+   "Dimensión de cambio lento tipo 2, con filas versionadas y vigencia",
+   "Borrar la comuna y recargar todos los hechos con la región actual",
+   "Tipo 1, sobrescribiendo la región en la fila existente"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Cada versión de la dimensión tiene su clave sustituta y un intervalo de vigencia.",
+  "justificacion": "SCD tipo 2 preserva la asociación histórica entre hecho y atributo.",
+  "porQueNo": {
+   "0": "Los hechos nuevos quedarían asignados a la región antigua.",
+   "2": "Destruye la trazabilidad y falsea la historia.",
+   "3": "Reescribe la historia: los hechos antiguos aparecerían en la región nueva."
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "modelamiento",
+   "scd",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-006",
+  "area": "A05",
+  "subarea": "Modelamiento",
+  "competencia": "C05",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "Usar una clave sustituta como clave primaria hace innecesario declarar restricciones de unicidad sobre la clave natural.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Dos filas con distinto id pueden representar el mismo objeto real.",
+  "justificacion": "La integridad de entidad de negocio se garantiza con restricciones declarativas sobre los atributos que la identifican.",
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "modelamiento",
+   "claves"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Falso",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: la clave sustituta no impide duplicar la entidad de negocio; se requiere UNIQUE sobre la clave natural.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A05-007",
+  "area": "A05",
+  "subarea": "Índices",
+  "competencia": "C05",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es el costo principal de agregar muchos índices a una tabla con alta tasa de escritura?",
+  "codigo": "",
+  "alternativas": [
+   "Las lecturas dejan de poder usar la tabla base",
+   "Las claves foráneas dejan de validarse",
+   "El motor deja de ofrecer transacciones sobre esa tabla mientras existan índices secundarios activos",
+   "Cada inserción y varias actualizaciones deben mantener los índices y usan más almacenamiento"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Un índice acelera lecturas a cambio de trabajo en las escrituras.",
+  "justificacion": "Las estructuras secundarias deben mantenerse de forma síncrona con los datos.",
+  "porQueNo": {
+   "0": "El optimizador siempre puede recorrer la tabla.",
+   "1": "La validación de claves foráneas no se desactiva por tener índices.",
+   "2": "Los índices no afectan las garantías transaccionales."
+  },
+  "fuente": "postgresql",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "indices",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-008",
+  "area": "A05",
+  "subarea": "Índices",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Existe un índice B-tree sobre (region, fecha). ¿Cuál de las consultas lo aprovecha mejor?",
+  "codigo": "CREATE INDEX ix ON entrevista (region, fecha);",
+  "alternativas": [
+   "WHERE upper(region) = '05'",
+   "WHERE region = '05' AND fecha >= '2026-01-01'",
+   "WHERE fecha >= '2026-01-01'",
+   "WHERE region <> '05'"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Igualdad en la primera columna y rango en la segunda delimitan un tramo contiguo.",
+  "justificacion": "En B-tree compuestos el orden de columnas determina qué predicados acotan la búsqueda.",
+  "porQueNo": {
+   "0": "La función sobre la columna impide usar el índice simple.",
+   "2": "Sin la columna inicial el índice es, por lo general, poco eficiente.",
+   "3": "La desigualdad suele abarcar gran parte de la tabla y no acota el recorrido."
+  },
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "indices",
+   "codigo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-009",
+  "area": "A05",
+  "subarea": "Índices",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Una consulta frecuente en SQL Server filtra por estado y devuelve folio y fecha. El plan muestra Index Seek más Key Lookup por cada fila. ¿Qué cambio es el más directo?",
+  "codigo": "SELECT folio, fecha FROM solicitud WHERE estado = @estado;",
+  "alternativas": [
+   "Agregar el hint NOLOCK a la consulta",
+   "Aumentar el MAXDOP de la instancia",
+   "Crear un índice no clusterizado por estado con INCLUDE (folio, fecha)",
+   "Crear un segundo índice clusterizado por folio, además del que ya tiene la tabla"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El índice cubriente contiene todo lo que la consulta necesita.",
+  "justificacion": "INCLUDE agrega columnas en el nivel hoja sin formar parte de la clave.",
+  "porQueNo": {
+   "0": "Cambia el aislamiento y permite lecturas sucias; no elimina el lookup.",
+   "1": "El paralelismo no evita ir a la tabla por columnas faltantes.",
+   "3": "Una tabla solo admite un índice clusterizado."
+  },
+  "fuente": "sqlserver",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "indices",
+   "covering",
+   "SQLServer",
+   "configuracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-010",
+  "area": "A05",
+  "subarea": "Índices",
+  "competencia": "C05",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "En PostgreSQL falla un CREATE UNIQUE INDEX CONCURRENTLY porque había duplicados. ¿Qué queda y qué debe hacerse?",
+  "codigo": "",
+  "alternativas": [
+   "La tabla queda bloqueada hasta reiniciar el servidor",
+   "El índice queda activo para las consultas y el motor lo completa solo cuando desaparecen los duplicados",
+   "Puede quedar un índice INVALID; se corrigen los duplicados, se elimina y se vuelve a crear",
+   "Nada, porque todo se revierte como en cualquier transacción"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El índice inválido sigue teniendo costo de mantenimiento.",
+  "justificacion": "La documentación indica eliminar el índice inválido y reintentar, o reconstruirlo.",
+  "porQueNo": {
+   "0": "La creación concurrente no deja bloqueos persistentes tras fallar.",
+   "1": "Un índice inválido no se usa en consultas ni se repara solo.",
+   "3": "CONCURRENTLY usa varias transacciones y no puede ir dentro de un bloque transaccional."
+  },
+  "fuente": "postgresql",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "indices",
+   "PostgreSQL",
+   "error",
+   "produccion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-011",
+  "area": "A05",
+  "subarea": "Planes de ejecución",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "El plan estima 10 filas y obtiene 900.000, y el optimizador eligió un Nested Loop costoso. ¿Cuál es la primera línea de diagnóstico?",
+  "codigo": "Nested Loop (rows=10) (actual rows=900000 loops=1)\n  -> Seq Scan on a (rows=10) (actual rows=30000)\n  -> Index Scan on b (actual rows=30 loops=30000)",
+  "alternativas": [
+   "Pasar la base a modo de solo lectura",
+   "Revisar estadísticas desactualizadas o correlación entre predicados que distorsiona la estimación",
+   "Reducir el tamaño del log de transacciones",
+   "Forzar el Nested Loop con un hint en la consulta, de modo que el plan quede estable ante cualquier volumen de datos"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Una gran brecha entre filas estimadas y reales explica malas elecciones de join.",
+  "justificacion": "ANALYZE o estadísticas extendidas (o UPDATE STATISTICS en SQL Server) corrigen la entrada del optimizador.",
+  "porQueNo": {
+   "0": "No mejora las estimaciones e interrumpe las escrituras.",
+   "2": "El log no participa en la estimación de cardinalidad.",
+   "3": "Fija justamente la estrategia que está fallando."
+  },
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "planes",
+   "codigo",
+   "error"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-012",
+  "area": "A05",
+  "subarea": "Planes de ejecución",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "La columna creado_en (timestamp) está indexada. ¿Qué reescritura permite usar el índice para obtener los registros de 2026?",
+  "codigo": "",
+  "alternativas": [
+   "creado_en >= '2026-01-01' AND creado_en < '2027-01-01'",
+   "creado_en BETWEEN '2026-01-01' AND '2026-12-31'",
+   "EXTRACT(YEAR FROM creado_en) = 2026",
+   "CAST(creado_en AS text) LIKE '2026%'"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Un rango semiabierto es correcto y sargable.",
+  "justificacion": "Los predicados sobre la columna sin transformar permiten acotar el recorrido del B-tree.",
+  "porQueNo": {
+   "1": "Excluye casi todo el 31 de diciembre, porque el límite es la medianoche.",
+   "2": "Aplica una función a la columna y el índice simple no sirve.",
+   "3": "La conversión de la columna impide el uso del índice."
+  },
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "planes",
+   "sargable",
+   "codigo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-013",
+  "area": "A05",
+  "subarea": "Planes de ejecución",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Un recorrido secuencial en un plan de ejecución siempre indica un problema que debe corregirse con un índice.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El plan óptimo depende del volumen y la selectividad.",
+  "justificacion": "El optimizador compara costos; el acceso aleatorio por índice tiene un precio.",
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "planes",
+   "seqscan"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Falso",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: en tablas pequeñas o predicados poco selectivos, leer toda la tabla puede ser más barato que usar el índice.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A05-014",
+  "area": "A05",
+  "subarea": "Planes de ejecución",
+  "competencia": "C05",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Un reporte que tardaba 3 s ahora tarda 4 minutos, sin cambios de código. Describe cómo lo diagnosticarías y corregirías en SQL Server o PostgreSQL sin actuar a ciegas.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa un método basado en evidencia.",
+  "justificacion": "La regresión de plan sin cambio de código suele deberse a datos, estadísticas o parámetros.",
+  "fuente": "sqlserver",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "planes",
+   "resolucion-errores",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Obtiene evidencia del plan real y de las esperas antes de cambiar",
+    "puntos": 2
+   },
+   {
+    "criterio": "Considera estadísticas, volumen, parámetros y bloqueos como causas",
+    "puntos": 2
+   },
+   {
+    "criterio": "Aplica un cambio acotado, lo valida y prevé reversión",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Medir y reproducir; comparar plan actual con el anterior (Query Store en SQL Server, pg_stat_statements y EXPLAIN (ANALYZE, BUFFERS) o auto_explain en PostgreSQL); revisar estimadas contra reales, estadísticas, crecimiento de datos, parámetros sensibles, bloqueos y esperas; aplicar el cambio mínimo (estadísticas, índice, reescritura o plan forzado temporal), validar en un entorno representativo y monitorear con posibilidad de revertir."
+ },
+ {
+  "id": "A05-015",
+  "area": "A05",
+  "subarea": "Transacciones",
+  "competencia": "C05",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "Una transferencia interna debe descontar un registro y sumar a otro: o ambas operaciones ocurren o ninguna. ¿Qué propiedad ACID lo garantiza?",
+  "codigo": "",
+  "alternativas": [
+   "Aislamiento",
+   "Consistencia",
+   "Durabilidad",
+   "Atomicidad"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La atomicidad trata la transacción como una unidad indivisible.",
+  "justificacion": "Ante error o caída, el motor revierte los cambios parciales.",
+  "porQueNo": {
+   "0": "Regula la interferencia entre transacciones concurrentes.",
+   "1": "Se refiere a que la transacción deje los datos cumpliendo las reglas, no al todo o nada.",
+   "2": "Asegura que lo confirmado sobreviva a fallas."
+  },
+  "fuente": "postgresql",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "acid"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-016",
+  "area": "A05",
+  "subarea": "Aislamiento",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Dos sesiones ejecutan el fragmento en Read Committed y el resultado final es 110 en lugar de 120. ¿Cuál es la corrección adecuada?",
+  "codigo": "S1: SELECT saldo -> 100\nS2: SELECT saldo -> 100\nS1: UPDATE c SET saldo = 110; COMMIT\nS2: UPDATE c SET saldo = 110; COMMIT",
+  "alternativas": [
+   "Hacer el incremento en una sola sentencia o bloquear la fila con SELECT ... FOR UPDATE",
+   "Bajar el aislamiento a Read Uncommitted",
+   "Agregar un índice sobre la columna saldo",
+   "Confirmar la transacción entre la lectura y la escritura para liberar cuanto antes los recursos tomados"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Es una actualización perdida: ambas leyeron 100 y sobrescribieron.",
+  "justificacion": "El UPDATE relativo o el bloqueo de fila evitan el patrón leer, calcular y escribir sin protección.",
+  "porQueNo": {
+   "1": "Reduce garantías y no evita escribir a partir de un valor obsoleto.",
+   "2": "Un índice no serializa la lectura y la escritura.",
+   "3": "Amplía la ventana en la que otra sesión modifica el valor."
+  },
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "aislamiento",
+   "codigo",
+   "anomalia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-017",
+  "area": "A05",
+  "subarea": "Aislamiento",
+  "competencia": "C05",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "Sin configuración adicional, ¿cuál es el nivel de aislamiento por defecto de InnoDB (MariaDB y MySQL)?",
+  "codigo": "",
+  "alternativas": [
+   "Serializable",
+   "Repeatable Read",
+   "Read Committed",
+   "Read Uncommitted"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Los valores por defecto difieren entre motores y afectan el comportamiento al migrar.",
+  "justificacion": "InnoDB usa REPEATABLE-READ salvo que se configure otro nivel.",
+  "porQueNo": {
+   "0": "Es el más estricto y debe configurarse explícitamente.",
+   "2": "Es el valor por defecto de PostgreSQL y de SQL Server en instalación local.",
+   "3": "Ninguno de estos motores lo usa por defecto."
+  },
+  "fuente": "mariadb",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "aislamiento",
+   "defaults",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-018",
+  "area": "A05",
+  "subarea": "Aislamiento",
+  "competencia": "C05",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Dos médicos de turno ficticios leen que hay 2 personas de guardia y cada uno se da de baja actualizando solo su fila. Queda 0. Bajo aislamiento por instantánea, ¿qué anomalía es y cómo evitarla en PostgreSQL?",
+  "codigo": "",
+  "alternativas": [
+   "Lectura sucia; subir a Read Committed",
+   "Lectura no repetible; basta con usar el nivel Repeatable Read de PostgreSQL",
+   "Deadlock; reducir el tiempo de espera de bloqueos",
+   "Write skew; usar Serializable y reintentar las transacciones abortadas"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Cada transacción es válida por sí sola, pero juntas rompen la regla.",
+  "justificacion": "Serializable en PostgreSQL detecta dependencias peligrosas (SSI) y aborta una con SQLSTATE 40001.",
+  "porQueNo": {
+   "0": "No se leyó ningún dato sin confirmar.",
+   "1": "Repeatable Read es aislamiento por instantánea y permite write skew.",
+   "2": "Actualizan filas distintas y no se esperan mutuamente."
+  },
+  "fuente": "postgresql",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "aislamiento",
+   "serializable",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-019",
+  "area": "A05",
+  "subarea": "Aislamiento",
+  "competencia": "C05",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "Sobre READ_COMMITTED_SNAPSHOT (RCSI) en SQL Server, selecciona las afirmaciones correctas.",
+  "codigo": "",
+  "alternativas": [
+   "Permite leer datos aún no confirmados",
+   "Introduce costo de versionado de filas que debe vigilarse",
+   "Las lecturas en Read Committed usan versiones de fila y no bloquean a los escritores",
+   "Elimina los conflictos y deadlocks entre escritores",
+   "Convierte Read Committed en Serializable"
+  ],
+  "correctas": [
+   1,
+   2
+  ],
+  "explicacion": "RCSI reduce el bloqueo entre lectores y escritores.",
+  "justificacion": "Las versiones se guardan en el version store (tempdb o, con ADR, en la propia base).",
+  "porQueNo": {
+   "0": "Lee la última versión confirmada.",
+   "3": "Los escritores siguen tomando bloqueos y pueden interbloquearse.",
+   "4": "Solo entrega consistencia a nivel de sentencia, no serialización."
+  },
+  "fuente": "sqlserver",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "aislamiento",
+   "SQLServer",
+   "mvcc"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-020",
+  "area": "A05",
+  "subarea": "Deadlocks",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Según la traza, ¿qué medida reduce de raíz este deadlock?",
+  "codigo": "T1: UPDATE expediente (lock)  -> espera persona\nT2: UPDATE persona    (lock)  -> espera expediente\nError 1205: transaction was chosen as the deadlock victim",
+  "alternativas": [
+   "Ejecutar ambas transacciones con lecturas sucias",
+   "Acceder a las tablas en el mismo orden en ambas transacciones",
+   "Agregar memoria al servidor de base de datos",
+   "Aumentar indefinidamente el tiempo de espera de bloqueos"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Cada transacción tiene lo que la otra necesita.",
+  "justificacion": "Un orden global de adquisición de recursos impide ciclos; además conviene reintentar ante el error.",
+  "porQueNo": {
+   "0": "Las escrituras siguen tomando bloqueos exclusivos.",
+   "2": "No altera el orden en que se toman los bloqueos.",
+   "3": "Un ciclo de espera no se resuelve esperando más."
+  },
+  "fuente": "sqlserver",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "deadlock",
+   "codigo",
+   "log"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-021",
+  "area": "A05",
+  "subarea": "Deadlocks",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué prácticas ayudan a manejar deadlocks en una aplicación?",
+  "codigo": "",
+  "alternativas": [
+   "Reintentar de forma acotada la transacción completa que fue abortada",
+   "Desactivar las claves foráneas en producción",
+   "Mantener las transacciones cortas, sin esperar interacción del usuario",
+   "Reintentar solo la última sentencia después del aborto",
+   "Abrir la transacción antes de llamar a servicios externos lentos"
+  ],
+  "correctas": [
+   0,
+   2
+  ],
+  "explicacion": "Los deadlocks son posibles en sistemas concurrentes; se previenen y se toleran.",
+  "justificacion": "El motor aborta una víctima y la aplicación debe poder repetir la unidad de trabajo de forma segura.",
+  "porQueNo": {
+   "1": "Sacrifica integridad para ocultar un problema de concurrencia.",
+   "3": "La transacción víctima se revirtió; repetir una sentencia deja la operación incompleta.",
+   "4": "Prolonga los bloqueos y aumenta la probabilidad de ciclos."
+  },
+  "fuente": "sqlserver",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "deadlock",
+   "resolucion-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-022",
+  "area": "A05",
+  "subarea": "Transacciones",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Con replicación asíncrona, una transacción confirmada en el primario puede perderse si este falla antes de que el cambio llegue a la réplica y se promueve esta.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Durabilidad local no es lo mismo que supervivencia ante pérdida del nodo.",
+  "justificacion": "La replicación síncrona reduce el riesgo a cambio de latencia y dependencia de la réplica.",
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "acid",
+   "durabilidad",
+   "replicacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Verdadero",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: el commit no espera confirmación de la réplica, por lo que existe un RPO mayor que cero.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A05-023",
+  "area": "A05",
+  "subarea": "Replicación",
+  "competencia": "C05",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "El disco del primario PostgreSQL se llena de archivos WAL y la consulta muestra un slot inactivo. ¿Qué está pasando y qué corresponde hacer?",
+  "codigo": "slot_name | active | retenido\ncdc_dw    | f      | 480 GB",
+  "alternativas": [
+   "El autovacuum genera WAL infinito; desactivarlo definitivamente",
+   "Aumentar shared_buffers para absorber el WAL",
+   "Borrar manualmente los archivos más antiguos del directorio pg_wal hasta liberar espacio en el disco",
+   "El slot retiene WAL; recuperar al consumidor o eliminar el slot, y limitar y monitorear la retención"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Un slot garantiza que no se descarte el WAL que su consumidor aún necesita.",
+  "justificacion": "max_slot_wal_keep_size limita la retención; eliminar el slot puede obligar a resincronizar al consumidor.",
+  "porQueNo": {
+   "0": "El síntoma apunta al slot; desactivar autovacuum agrava otros riesgos.",
+   "1": "La memoria compartida no limpia el WAL retenido.",
+   "2": "Puede corromper la base o impedir la recuperación."
+  },
+  "fuente": "postgresql",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "replicacion",
+   "PostgreSQL",
+   "log",
+   "error"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-024",
+  "area": "A05",
+  "subarea": "Replicación",
+  "competencia": "C05",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Se migra con replicación lógica de PostgreSQL 16 entre dos servidores. ¿Qué riesgo debe tratarse antes del corte?",
+  "codigo": "",
+  "alternativas": [
+   "No es posible replicar entre versiones mayores distintas",
+   "Solo es posible replicar si ambos servidores comparten el mismo volumen de almacenamiento",
+   "El DDL y los valores de las secuencias no se replican y deben sincronizarse aparte",
+   "Las filas insertadas después de la copia inicial nunca llegan"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Secuencias atrasadas producen claves duplicadas al abrir escrituras.",
+  "justificacion": "La documentación lista estas restricciones de la replicación lógica.",
+  "porQueNo": {
+   "0": "La replicación lógica permite justamente migrar entre versiones mayores.",
+   "1": "Funciona a través de la red entre servidores independientes.",
+   "3": "Tras la copia inicial se transmiten los cambios continuos."
+  },
+  "fuente": "postgresql",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "replicacion",
+   "logica",
+   "migracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-025",
+  "area": "A05",
+  "subarea": "Particionamiento",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Una tabla de eventos crece 50 millones de filas al mes y deben conservarse 24 meses. Las consultas filtran por fecha. ¿Qué estrategia facilita consultar y expirar datos?",
+  "codigo": "",
+  "alternativas": [
+   "Crear una base de datos nueva cada día",
+   "Particionar por rango mensual y desacoplar o eliminar las particiones vencidas",
+   "Particionar por hash del identificador del evento",
+   "Mantener una sola tabla y ejecutar cada noche un DELETE de las filas vencidas sin índice por fecha"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La poda de particiones reduce lo leído y eliminar una partición es casi inmediato.",
+  "justificacion": "La clave de partición debe coincidir con los filtros y la política de retención.",
+  "porQueNo": {
+   "0": "Complica las consultas y la operación sin necesidad.",
+   "2": "No permite podar por fecha ni expirar un mes completo.",
+   "3": "Genera gran volumen de log y trabajo de limpieza."
+  },
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "particionamiento",
+   "retencion",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-026",
+  "area": "A05",
+  "subarea": "Sharding",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En un sharding por fecha de creación, casi todas las escrituras recientes caen en un solo nodo. ¿Qué problema es y cuál es una alternativa razonable?",
+  "codigo": "",
+  "alternativas": [
+   "Punto caliente; elegir una clave de alta cardinalidad y distribución uniforme según las consultas",
+   "Falta de normalización; aplicar la tercera forma normal a todas las tablas para repartir mejor las escrituras",
+   "Lectura sucia; activar réplicas síncronas",
+   "Deadlock distribuido; subir a Serializable"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Una clave monótona concentra las inserciones en el último rango.",
+  "justificacion": "La clave de shard debe equilibrar la carga y permitir que las consultas frecuentes vayan a pocos shards.",
+  "porQueNo": {
+   "1": "La normalización no reparte escrituras entre nodos.",
+   "2": "El síntoma es de distribución de carga, no de visibilidad.",
+   "3": "No hay ciclo de espera, sino carga desbalanceada."
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "sharding",
+   "clave",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-027",
+  "area": "A05",
+  "subarea": "Sharding",
+  "competencia": "C05",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "Antes de adoptar sharding horizontal, ¿qué costos deben considerarse?",
+  "codigo": "",
+  "alternativas": [
+   "Las transacciones entre shards requieren coordinación o compensaciones",
+   "Cada shard debe tener un motor de base de datos diferente",
+   "El rebalanceo de datos exige planificación operativa",
+   "Desaparece la necesidad de respaldar cada nodo",
+   "Consultas y joins que cruzan shards se vuelven más complejos"
+  ],
+  "correctas": [
+   0,
+   2,
+   4
+  ],
+  "explicacion": "El sharding escala escrituras a costa de complejidad distribuida.",
+  "justificacion": "Conviene agotar antes índices, escalado vertical, réplicas y particionamiento.",
+  "porQueNo": {
+   "1": "Lo habitual es usar el mismo motor y esquema.",
+   "3": "Cada shard contiene datos únicos y debe respaldarse."
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "sharding",
+   "comparacion",
+   "compromisos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-028",
+  "area": "A05",
+  "subarea": "Particionamiento",
+  "competencia": "C05",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "Particionar una tabla dentro de un mismo servidor es equivalente a hacer sharding entre varios servidores.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Solo el segundo agrega capacidad de cómputo y escritura de otros servidores.",
+  "justificacion": "Las implicancias de transacciones y operación son distintas.",
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "particionamiento",
+   "sharding",
+   "conceptos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Falso",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: el particionamiento divide físicamente dentro de una instancia; el sharding distribuye datos entre instancias o nodos.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A05-029",
+  "area": "A05",
+  "subarea": "Arquitectura analítica",
+  "competencia": "C05",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué distingue principalmente a un data lake de un data warehouse tradicional?",
+  "codigo": "",
+  "alternativas": [
+   "Conserva datos crudos en formatos diversos y aplica esquema al leer",
+   "Garantiza calidad de datos sin procesos adicionales",
+   "Reemplaza las bases transaccionales que usan las aplicaciones operacionales",
+   "Solo admite datos relacionales ya modelados"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El lago privilegia flexibilidad; el warehouse, datos integrados y modelados.",
+  "justificacion": "Schema-on-read frente a schema-on-write es la diferencia clásica.",
+  "porQueNo": {
+   "1": "Sin gobierno puede degradarse en un pantano de datos.",
+   "2": "No está pensado para transacciones operacionales.",
+   "3": "Eso describe más bien a un warehouse."
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "data-lake",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-030",
+  "area": "A05",
+  "subarea": "Arquitectura analítica",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se quiere mantener archivos abiertos en almacenamiento de objetos y además contar con transacciones ACID, evolución de esquema y consultas SQL sobre ellos. ¿Qué enfoque responde?",
+  "codigo": "",
+  "alternativas": [
+   "Base OLTP con réplicas de lectura",
+   "Data lake de archivos CSV sin catálogo",
+   "Lakehouse con un formato de tabla transaccional",
+   "Data mart relacional por departamento"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El lakehouse combina almacenamiento de lago con gestión propia de warehouse.",
+  "justificacion": "Formatos como Delta Lake o Apache Iceberg agregan un registro transaccional sobre los archivos.",
+  "porQueNo": {
+   "0": "No almacena en archivos abiertos sobre objetos.",
+   "1": "Los archivos sueltos no aportan transacciones ni evolución controlada.",
+   "3": "Es un subconjunto temático, no una capa sobre archivos abiertos."
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "lakehouse",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-031",
+  "area": "A05",
+  "subarea": "Arquitectura analítica",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "El área de encuestas de hogares necesita un conjunto acotado, con sus indicadores y definiciones, alimentado desde el repositorio institucional integrado. ¿Qué se debe construir?",
+  "codigo": "",
+  "alternativas": [
+   "Un data mart dependiente del warehouse",
+   "Un segundo warehouse independiente con fuentes propias",
+   "Una copia del sistema transaccional para analistas",
+   "Planillas compartidas actualizadas a mano"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El mart dependiente hereda datos conformados y sirve a un dominio.",
+  "justificacion": "Evita silos y mantiene una única definición de los datos compartidos.",
+  "porQueNo": {
+   "1": "Crea definiciones paralelas y duplica integración.",
+   "2": "No ofrece modelo analítico ni integración.",
+   "3": "No asegura linaje, consistencia ni control de acceso."
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "data-mart",
+   "diseño",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-032",
+  "area": "A05",
+  "subarea": "Integración de datos",
+  "competencia": "C04",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es la diferencia esencial entre ETL y ELT?",
+  "codigo": "",
+  "alternativas": [
+   "En ELT los datos se cargan primero y se transforman en la plataforma destino",
+   "ELT no realiza ninguna transformación",
+   "ELT exige que el sistema de origen y la plataforma de destino usen el mismo motor de datos",
+   "ETL solo sirve para tiempo real"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Cambia dónde y cuándo se transforma.",
+  "justificacion": "ELT aprovecha el cómputo del destino y permite conservar el dato crudo.",
+  "porQueNo": {
+   "1": "Transforma, pero después de cargar.",
+   "2": "No impone ese requisito.",
+   "3": "ETL se usa mucho en procesos por lotes."
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "etl",
+   "elt",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-033",
+  "area": "A05",
+  "subarea": "Integración de datos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Una carga se reintenta tras un corte y duplica registros. ¿Qué diseño corrige el problema?",
+  "codigo": "INSERT INTO destino SELECT * FROM origen_del_dia;\n-- corte a mitad de proceso multi-lote; se vuelve a ejecutar",
+  "alternativas": [
+   "Ejecutar la carga solo en horario nocturno",
+   "Configurar más reintentos automáticos hasta que la carga completa termine sin errores",
+   "Eliminar la restricción de unicidad del destino",
+   "Cargar a staging y hacer upsert por clave de negocio, de forma idempotente"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Un proceso idempotente produce el mismo estado aunque se ejecute varias veces.",
+  "justificacion": "La clave de negocio y la operación de fusión evitan duplicar.",
+  "porQueNo": {
+   "0": "No cambia el comportamiento ante reintentos.",
+   "1": "Cada reintento vuelve a insertar.",
+   "2": "Permite aún más duplicados."
+  },
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "etl",
+   "idempotencia",
+   "codigo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-034",
+  "area": "A05",
+  "subarea": "CDC",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se deben propagar inserciones, actualizaciones y borrados casi en tiempo real con bajo impacto sobre las consultas del origen. ¿Qué opción es la más adecuada?",
+  "codigo": "",
+  "alternativas": [
+   "Exportar la base completa cada hora",
+   "Escritura doble desde la aplicación a origen y destino sin coordinación",
+   "Consultar cada minuto las filas con fecha_modificacion reciente",
+   "CDC leyendo el registro de transacciones"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El log contiene todos los cambios confirmados en orden.",
+  "justificacion": "CDC basado en log captura borrados sin consultar las tablas repetidamente.",
+  "porQueNo": {
+   "0": "Es costoso y no es casi en tiempo real.",
+   "1": "Puede dejar ambos inconsistentes ante fallas parciales.",
+   "2": "No detecta borrados físicos y carga al origen."
+  },
+  "fuente": "sqlserver",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "cdc",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-035",
+  "area": "A05",
+  "subarea": "CDC",
+  "competencia": "C04",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Diseña la alimentación incremental desde un SQL Server operacional hacia una plataforma analítica, con datos personales sintéticos. Indica captura, entrega, manejo de cambios de esquema, conciliación y seguridad.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Una buena solución considera fallas y evolución, no solo el flujo feliz.",
+  "justificacion": "La entrega al menos una vez exige consumidores que toleren repetidos.",
+  "fuente": "sqlserver",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "cdc",
+   "diseño",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Define snapshot inicial y captura incremental sin huecos",
+    "puntos": 1
+   },
+   {
+    "criterio": "Trata duplicados, orden y reproceso con idempotencia",
+    "puntos": 2
+   },
+   {
+    "criterio": "Gestiona cambios de esquema y conciliación",
+    "puntos": 1
+   },
+   {
+    "criterio": "Protege datos personales y monitorea retraso",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "CDC basado en log hacia un canal durable; snapshot inicial coordinado con la posición del log; consumidores idempotentes por clave y orden (entrega al menos una vez); contrato de esquema versionado con cambios compatibles; conciliación por conteos y sumas de control; monitoreo de retraso y retención del log; minimización o seudonimización, cifrado y mínimo privilegio; procedimiento de reproceso."
+ },
+ {
+  "id": "A05-036",
+  "area": "A05",
+  "subarea": "Gobierno de datos",
+  "competencia": "C04",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "En el marco DAMA-DMBOK, ¿qué rol cumple el gobierno de datos respecto de las demás disciplinas de gestión de datos?",
+  "codigo": "",
+  "alternativas": [
+   "Administra únicamente los respaldos de las bases",
+   "Reemplaza a las disciplinas de arquitectura, seguridad y calidad de datos",
+   "Ejerce autoridad, define políticas y supervisa la gestión de los datos",
+   "Desarrolla las interfaces de usuario de reportes"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Gobierno decide y controla; la gestión ejecuta.",
+  "justificacion": "DAMA sitúa el gobierno en el centro de las áreas de conocimiento.",
+  "porQueNo": {
+   "0": "Es una tarea operativa acotada.",
+   "1": "Las coordina y orienta, no las sustituye.",
+   "3": "No es una función de gobierno."
+  },
+  "fuente": "dama",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "dama",
+   "gobierno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-037",
+  "area": "A05",
+  "subarea": "Roles",
+  "competencia": "C04",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Quién suele tener la responsabilidad final sobre un dominio de datos, incluida la aprobación de accesos y el riesgo asociado?",
+  "codigo": "",
+  "alternativas": [
+   "El data steward técnico",
+   "El administrador de base de datos",
+   "El data owner",
+   "El analista que consume los reportes"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Ser dueño es rendir cuentas por el dato desde el negocio.",
+  "justificacion": "La separación entre propietario, steward y custodio evita vacíos de responsabilidad.",
+  "porQueNo": {
+   "0": "Cuida definiciones y calidad en el día a día, sin la responsabilidad final.",
+   "1": "Opera la plataforma; es custodio, no dueño del dato.",
+   "3": "Es usuario del dato."
+  },
+  "fuente": "dama",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "data-owner",
+   "steward",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-038",
+  "area": "A05",
+  "subarea": "Roles",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Dos áreas calculan de forma distinta el concepto 'hogar encuestado'. ¿Qué actuación corresponde primero a un data steward?",
+  "codigo": "",
+  "alternativas": [
+   "Eliminar una de las tablas de origen",
+   "Mantener ambas con el mismo nombre en todos los reportes",
+   "Facilitar una definición acordada, documentarla en el glosario y escalar el desacuerdo si persiste",
+   "Elegir por su cuenta la fórmula más fácil de programar y aplicarla en los reportes sin comunicarlo a las áreas"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El steward cuida el significado y la calidad de los datos de su dominio.",
+  "justificacion": "Las definiciones comunes se gobiernan con acuerdos explícitos y trazables.",
+  "porQueNo": {
+   "0": "No aclara el significado y puede destruir información necesaria.",
+   "1": "Perpetúa resultados contradictorios.",
+   "3": "Omite al negocio y no resuelve la ambigüedad."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "data-steward",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-039",
+  "area": "A05",
+  "subarea": "Catálogo y metadatos",
+  "competencia": "C04",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál de estos es un metadato de negocio?",
+  "codigo": "",
+  "alternativas": [
+   "La duración de la última ejecución de una carga",
+   "El tipo VARCHAR(50) de una columna",
+   "El valor de ingreso de un registro",
+   "La definición acordada de un indicador y su responsable"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Los metadatos describen los datos desde distintas perspectivas.",
+  "justificacion": "Se distinguen metadatos de negocio, técnicos y operacionales.",
+  "porQueNo": {
+   "0": "Es metadato operacional.",
+   "1": "Es metadato técnico.",
+   "2": "Es un dato, no un metadato."
+  },
+  "fuente": "dama",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "metadatos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-040",
+  "area": "A05",
+  "subarea": "Catálogo y metadatos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Los analistas no saben qué conjuntos existen ni si pueden usarlos, pese a que hay un data lake. ¿Qué capacidad falta principalmente?",
+  "codigo": "",
+  "alternativas": [
+   "Un balanceador delante del motor de consultas",
+   "Más capacidad de almacenamiento en el lago",
+   "Aumentar la frecuencia de los respaldos del lago y conservarlos durante más tiempo",
+   "Un catálogo con descripción, responsable, clasificación y linaje de cada conjunto"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El catálogo permite descubrir, entender y usar datos con control.",
+  "justificacion": "Sin metadatos el lago se degrada en un repositorio inutilizable.",
+  "porQueNo": {
+   "0": "Reparte tráfico, no documenta datos.",
+   "1": "No ayuda a descubrir ni comprender datos.",
+   "2": "Protege datos, pero no los hace localizables."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "catalogo",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-041",
+  "area": "A05",
+  "subarea": "Linaje",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Según el diagrama, se cambiará el significado de la columna ingreso en la fuente. ¿Qué información permite el linaje obtener antes del cambio?",
+  "codigo": "fuente.ingreso -> staging -> mart_hogares -> tablero\n                                        \\-> boletin",
+  "alternativas": [
+   "Que solo se verá afectada la fuente, porque cada copia posterior es independiente de su origen",
+   "Que el cambio puede afectar a staging, al mart y a los dos productos que lo consumen",
+   "Cuántos usuarios concurrentes soportará el tablero",
+   "Qué índice usará cada consulta sobre el mart"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El linaje permite análisis de impacto y trazabilidad de origen.",
+  "justificacion": "Siguiendo las dependencias aguas abajo se identifican todos los consumidores.",
+  "porQueNo": {
+   "0": "Las transformaciones derivadas heredan el cambio de significado.",
+   "2": "Es un asunto de capacidad.",
+   "3": "Eso lo muestra el plan de ejecución."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "linaje",
+   "impacto",
+   "diagrama"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-042",
+  "area": "A05",
+  "subarea": "Calidad de datos",
+  "competencia": "C04",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "Un 8 % de las fichas no tiene comuna informada, siendo obligatoria. ¿Qué dimensión de calidad se ve afectada directamente?",
+  "codigo": "",
+  "alternativas": [
+   "Consistencia",
+   "Completitud",
+   "Unicidad",
+   "Oportunidad"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Falta un valor que debería existir.",
+  "justificacion": "Completitud mide la presencia de los valores requeridos.",
+  "porQueNo": {
+   "0": "Trata sobre contradicciones entre datos.",
+   "2": "Trata sobre duplicados.",
+   "3": "Se refiere a disponer del dato a tiempo."
+  },
+  "fuente": "dama",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "calidad",
+   "dimensiones"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-043",
+  "area": "A05",
+  "subarea": "Calidad de datos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué dimensión está controlando la consulta?",
+  "codigo": "SELECT folio, COUNT(*)\nFROM ficha\nGROUP BY folio\nHAVING COUNT(*) > 1;",
+  "alternativas": [
+   "Completitud del campo folio",
+   "Exactitud frente a la realidad",
+   "Oportunidad de la carga",
+   "Unicidad de la clave de negocio"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Los grupos con más de una fila revelan duplicados.",
+  "justificacion": "GROUP BY con HAVING COUNT(*) > 1 detecta claves repetidas.",
+  "porQueNo": {
+   "0": "No cuenta valores nulos como objetivo.",
+   "1": "No compara con una fuente de verdad externa.",
+   "2": "No examina fechas de disponibilidad."
+  },
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calidad",
+   "codigo",
+   "SQL"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-044",
+  "area": "A05",
+  "subarea": "Calidad de datos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Propón cómo incorporar controles de calidad en una carga de registros administrativos sintéticos, desde la recepción hasta la publicación interna.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "La calidad se controla en el proceso, no solo al final.",
+  "justificacion": "Reglas, severidad y responsables convierten la calidad en algo gestionable.",
+  "fuente": "dama",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "calidad",
+   "diseño",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Define reglas medibles, umbrales y responsables",
+    "puntos": 2
+   },
+   {
+    "criterio": "Controla en varias etapas y gestiona rechazos sin perder el original",
+    "puntos": 2
+   },
+   {
+    "criterio": "Mide, informa y retroalimenta a la fuente",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Acordar reglas y umbrales con el responsable; validar formato y esquema al recibir; aplicar reglas de completitud, unicidad, validez, consistencia y oportunidad; separar rechazos en cuarentena con motivo sin modificar el original; detener o advertir según severidad; registrar métricas y linaje; devolver hallazgos al proveedor y revisar tendencias."
+ },
+ {
+  "id": "A05-045",
+  "area": "A05",
+  "subarea": "Datos maestros",
+  "competencia": "C04",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál de estos conjuntos es un candidato típico a gestión de datos maestros?",
+  "codigo": "",
+  "alternativas": [
+   "Unidades territoriales compartidas por varios sistemas",
+   "Trazas de depuración de una aplicación",
+   "Archivos intermedios de una transformación",
+   "Carrito temporal de una sesión web"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Los datos maestros o de referencia se comparten y requieren una versión confiable.",
+  "justificacion": "Gestionarlos evita códigos divergentes entre sistemas; los códigos territoriales suelen tratarse como datos de referencia.",
+  "porQueNo": {
+   "1": "Son datos operativos efímeros.",
+   "2": "Se regeneran y no representan entidades compartidas.",
+   "3": "Es transitorio y local a una aplicación."
+  },
+  "fuente": "dama",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "mdm"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-046",
+  "area": "A05",
+  "subarea": "Datos maestros",
+  "competencia": "C04",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Varios sistemas seguirán creando registros de unidades económicas. Se necesita una vista unificada sin reemplazar de inmediato los sistemas fuente. ¿Qué estilo de MDM es el más adecuado para empezar?",
+  "codigo": "",
+  "alternativas": [
+   "Reemplazo total: fusionar físicamente todas las bases de los sistemas fuente en una sola antes de publicar",
+   "Ninguno: que cada reporte resuelva sus propios duplicados",
+   "Centralizado: obligar desde el primer día a crear solo en el hub",
+   "Consolidación: integrar y deduplicar en un hub para consumo, manteniendo la creación en las fuentes"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La consolidación entrega valor con baja intrusión.",
+  "justificacion": "Los estilos registro, consolidación, coexistencia y centralizado difieren en dónde se crea y se gobierna el dato.",
+  "porQueNo": {
+   "0": "Es un reemplazo de alto riesgo.",
+   "1": "No genera una vista común ni reglas compartidas.",
+   "2": "Exige modificar los sistemas fuente, contrario a la restricción."
+  },
+  "fuente": "dama",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "mdm",
+   "arquitectura",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-047",
+  "area": "A05",
+  "subarea": "Retención",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se cumplió el plazo de retención de un conjunto, pero existe una orden vigente de conservación por una auditoría. ¿Qué se debe hacer?",
+  "codigo": "",
+  "alternativas": [
+   "Eliminar igual, porque el plazo programado manda siempre",
+   "Conservar para siempre todos los conjuntos de la institución",
+   "Suspender la eliminación de los datos alcanzados y documentar la excepción",
+   "Copiar los datos a un equipo personal del auditor y después borrar el original"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La retención tiene reglas y excepciones formales.",
+  "justificacion": "Una retención legal o de auditoría prevalece sobre el borrado programado mientras esté vigente.",
+  "porQueNo": {
+   "0": "Ignora una obligación vigente de conservación.",
+   "1": "Excede el alcance de la excepción.",
+   "3": "Pierde controles de seguridad y trazabilidad."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "retencion",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-048",
+  "area": "A05",
+  "subarea": "Clasificación",
+  "competencia": "C04",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Para qué se clasifica la información?",
+  "codigo": "",
+  "alternativas": [
+   "Para aplicar controles proporcionales a su sensibilidad",
+   "Para acelerar las consultas del optimizador",
+   "Para eliminar la necesidad de control de acceso",
+   "Para normalizar el modelo relacional"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "No todos los datos requieren la misma protección.",
+  "justificacion": "La etiqueta determina cifrado, acceso, retención y compartición.",
+  "porQueNo": {
+   "1": "La clasificación no influye en el plan.",
+   "2": "Al contrario, orienta qué acceso permitir.",
+   "3": "La normalización es una técnica de diseño distinta."
+  },
+  "fuente": "dama",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "clasificacion",
+   "seguridad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-049",
+  "area": "A05",
+  "subarea": "Anonimización",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se reemplaza el RUN ficticio por un token y se guarda aparte una tabla que permite revertirlo. ¿Cómo se denomina?",
+  "codigo": "",
+  "alternativas": [
+   "Agregación estadística",
+   "Cifrado del canal",
+   "Seudonimización",
+   "Anonimización irreversible"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El dato seudonimizado sigue siendo vinculable a una persona.",
+  "justificacion": "La tabla de correspondencia debe protegerse y el conjunto seguir tratándose como sensible.",
+  "porQueNo": {
+   "0": "No se resumen registros en grupos.",
+   "1": "Protege datos en tránsito, no sustituye identificadores almacenados.",
+   "3": "Aquí existe un mecanismo para recuperar la identidad."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "anonimizacion",
+   "seudonimizacion",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-050",
+  "area": "A05",
+  "subarea": "Anonimización",
+  "competencia": "C04",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un microdato sin nombres conserva comuna, fecha de nacimiento completa y sexo, y hay una sola persona con esa combinación. ¿Cuál es el juicio correcto?",
+  "codigo": "",
+  "alternativas": [
+   "Hay riesgo de reidentificación; se deben generalizar o suprimir cuasi-identificadores y evaluar el riesgo",
+   "Basta cifrar el archivo completo, porque un conjunto cifrado se considera anónimo aunque luego se descifre",
+   "Es anónimo, porque no contiene nombre ni identificador oficial",
+   "Basta aplicar un hash a la columna sexo"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Quitar identificadores directos no basta.",
+  "justificacion": "Técnicas como k-anonimato, generalización y supresión reducen la unicidad, sin eliminar todo riesgo.",
+  "porQueNo": {
+   "1": "El cifrado controla acceso, pero quien descifra ve lo mismo.",
+   "2": "Los cuasi-identificadores combinados pueden identificar.",
+   "3": "Un dominio tan pequeño se revierte trivialmente y no quita unicidad."
+  },
+  "fuente": "dama",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "anonimizacion",
+   "reidentificacion",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-051",
+  "area": "A05",
+  "subarea": "Anonimización",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Aplicar un hash sin secreto a un identificador nacional lo anonimiza de forma irreversible.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El hash determinista además permite cruzar registros.",
+  "justificacion": "Como seudonimización se requiere al menos un HMAC con clave protegida.",
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "anonimizacion",
+   "hash"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Falso",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: el espacio de valores es pequeño y predecible, por lo que se puede recalcular por fuerza bruta.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A05-052",
+  "area": "A05",
+  "subarea": "SQL Server",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Una base SQL Server en modelo de recuperación FULL no tiene respaldos de log y su archivo de log crece sin parar. ¿Qué corresponde?",
+  "codigo": "",
+  "alternativas": [
+   "Reducir el archivo de log cada hora sin respaldarlo",
+   "Agregar más índices a las tablas principales para que se genere menos log",
+   "Programar respaldos del log según el RPO y vigilar qué impide su reutilización",
+   "Borrar el archivo .ldf con el servicio detenido"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "En FULL, el log se reutiliza tras respaldarlo.",
+  "justificacion": "log_reuse_wait_desc en sys.databases indica la causa de retención.",
+  "porQueNo": {
+   "0": "El log no se trunca sin respaldo y volverá a crecer.",
+   "1": "Los índices adicionales aumentan las escrituras registradas.",
+   "3": "Arriesga la integridad de la base."
+  },
+  "fuente": "sqlserver",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "sqlserver",
+   "respaldo",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-053",
+  "area": "A05",
+  "subarea": "SQL Server",
+  "competencia": "C05",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "¿Qué combinación es característica de un grupo de disponibilidad Always On con commit síncrono y conmutación automática?",
+  "codigo": "",
+  "alternativas": [
+   "Las secundarias aceptan escrituras simultáneas sobre la misma base",
+   "Cada réplica tiene su copia de datos y el primario espera la confirmación del log en la secundaria sincronizada",
+   "La conmutación es automática aunque el primario no espere a la secundaria y no exista ningún mecanismo de clúster",
+   "Todas las réplicas comparten un único disco de datos"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El grupo replica bases; la FCI protege una instancia sobre almacenamiento compartido.",
+  "justificacion": "El commit síncrono permite conmutar sin pérdida cuando la secundaria está sincronizada.",
+  "porQueNo": {
+   "0": "Solo el primario acepta escrituras.",
+   "2": "La conmutación automática necesita un administrador de clúster.",
+   "3": "Eso describe una instancia en clúster de conmutación (FCI)."
+  },
+  "fuente": "sqlserver",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "sqlserver",
+   "disponibilidad",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-054",
+  "area": "A05",
+  "subarea": "PostgreSQL",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Tras muchas actualizaciones, una tabla PostgreSQL ocupa mucho más de lo esperado. ¿Qué mecanismo se debe revisar primero?",
+  "codigo": "",
+  "alternativas": [
+   "El número máximo de índices por tabla",
+   "El nivel de log de conexiones",
+   "La compresión del protocolo de red",
+   "Autovacuum y transacciones largas que impiden limpiar tuplas muertas"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "MVCC deja versiones antiguas que VACUUM recupera.",
+  "justificacion": "Una transacción abierta mantiene visible el horizonte y bloquea la limpieza.",
+  "porQueNo": {
+   "0": "No explica versiones antiguas acumuladas.",
+   "1": "No influye en el tamaño de la tabla.",
+   "2": "No afecta el espacio en disco."
+  },
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "postgresql",
+   "vacuum",
+   "mvcc"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-055",
+  "area": "A05",
+  "subarea": "MariaDB y MySQL",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué solución del ecosistema MariaDB ofrece replicación virtualmente síncrona multi-primaria?",
+  "codigo": "",
+  "alternativas": [
+   "Caché de consultas",
+   "Replicación asíncrona basada en binlog",
+   "Galera Cluster",
+   "Motor de almacenamiento Aria"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Galera certifica las transacciones en todos los nodos.",
+  "justificacion": "Los conflictos entre nodos se detectan al confirmar, por lo que la aplicación debe tolerar abortos.",
+  "porQueNo": {
+   "0": "Almacena resultados, no replica.",
+   "1": "Es asíncrona y con un flujo de primario a réplicas.",
+   "3": "Es un motor de tablas, no un clúster."
+  },
+  "fuente": "mariadb",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "mariadb",
+   "galera",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-056",
+  "area": "A05",
+  "subarea": "MariaDB y MySQL",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se planea cambiar una aplicación de MySQL 8 a MariaDB asumiendo compatibilidad total. ¿Cuál es la recomendación correcta?",
+  "codigo": "",
+  "alternativas": [
+   "Cambiar el binario en producción, porque son idénticos",
+   "Asumir que basta con que el driver conecte",
+   "Convertir antes todas las tablas a MyISAM, ya que ese formato garantiza la compatibilidad entre ambos motores",
+   "Verificar diferencias de versión, funciones, JSON y replicación y probar la migración antes del cambio"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Comparten origen, pero son productos distintos.",
+  "justificacion": "La documentación de MariaDB enumera incompatibilidades con versiones de MySQL.",
+  "porQueNo": {
+   "0": "Han divergido y existen incompatibilidades.",
+   "1": "La conexión no garantiza la misma semántica.",
+   "2": "Se pierden transacciones y claves foráneas."
+  },
+  "fuente": "mariadb",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "mysql",
+   "mariadb",
+   "migracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-057",
+  "area": "A05",
+  "subarea": "Comparación de motores",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "Al evaluar migrar procedimientos de SQL Server a PostgreSQL, ¿qué afirmaciones son correctas?",
+  "codigo": "",
+  "alternativas": [
+   "Basta comparar conteos de filas para validar la lógica migrada",
+   "Deben probarse diferencias de intercalación, mayúsculas y tipos de dato",
+   "El código T-SQL requiere conversión, por ejemplo a PL/pgSQL",
+   "PostgreSQL ejecuta T-SQL de forma nativa sin extensiones ni conversión"
+  ],
+  "correctas": [
+   1,
+   2
+  ],
+  "explicacion": "Una migración heterogénea convierte esquema, código y datos.",
+  "justificacion": "Las pruebas de equivalencia funcional y de rendimiento son parte del proyecto.",
+  "porQueNo": {
+   "0": "Los conteos no prueban que los cálculos sean equivalentes.",
+   "3": "La instalación estándar no interpreta T-SQL."
+  },
+  "fuente": "postgresql",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "migracion",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-058",
+  "area": "A05",
+  "subarea": "PostgreSQL",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "PostgreSQL crea automáticamente un índice en las columnas referenciantes de una clave foránea.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Sin él, borrar en la tabla padre puede exigir recorrer la tabla hija.",
+  "justificacion": "La documentación de restricciones recomienda evaluar ese índice.",
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "postgresql",
+   "indices",
+   "fk"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Falso",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: entre las restricciones, las de clave primaria, unicidad y exclusión crean índice, pero no la clave foránea; el de la columna referenciante debe declararse si se necesita.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A05-059",
+  "area": "A05",
+  "subarea": "Comparación de motores",
+  "competencia": "C05",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Un sistema institucional nuevo puede usar SQL Server o PostgreSQL. Explica cómo tomarías la decisión sin basarte en preferencias.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "No existe un motor mejor en abstracto.",
+  "justificacion": "Las decisiones de arquitectura se justifican con criterios y compromisos explícitos.",
+  "fuente": "postgresql",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "diseño",
+   "comparacion",
+   "compromisos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Explicita criterios derivados de requisitos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Incluye costo total, competencias y operación",
+    "puntos": 2
+   },
+   {
+    "criterio": "Valida con prueba de concepto y registra la decisión",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Partir de requisitos (carga, disponibilidad, seguridad, integración, plazos), considerar plataforma y competencias existentes, soporte, licencias y costo total, herramientas de respaldo y observabilidad, portabilidad y riesgo de migración; ponderar criterios, hacer una prueba de concepto con datos sintéticos y registrar la decisión en un ADR con consecuencias."
+ },
+ {
+  "id": "A05-060",
+  "area": "A05",
+  "subarea": "Integración de datos",
+  "competencia": "C04",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un servicio guarda un pedido y luego publica un evento. Si cae entre ambos pasos, el evento se pierde. ¿Qué patrón resuelve la inconsistencia?",
+  "codigo": "servicio -> [1] COMMIT en BD\n         -> [2] publicar evento   (caída entre 1 y 2)",
+  "alternativas": [
+   "Aumentar el timeout del productor",
+   "Transactional outbox: guardar el evento en la misma transacción y publicarlo después",
+   "Usar Read Uncommitted en el consumidor",
+   "Publicar primero el evento en el canal y confirmar la transacción de la base solo después"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La escritura local es atómica y un relay publica lo pendiente.",
+  "justificacion": "La publicación puede repetirse, por lo que los consumidores deben ser idempotentes.",
+  "porQueNo": {
+   "0": "No cubre la caída del proceso.",
+   "2": "No recupera un evento que jamás se publicó.",
+   "3": "Puede anunciar un cambio que nunca se confirmó."
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "outbox",
+   "consistencia",
+   "diagrama"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-061",
+  "area": "A05",
+  "subarea": "Gobierno de datos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Una institución ficticia parte sin gobierno de datos formal. Propón un plan inicial realista de seis meses.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Un comienzo acotado muestra valor y reduce resistencia.",
+  "justificacion": "El gobierno es un programa organizacional continuo, no solo una herramienta.",
+  "fuente": "dama",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "gobierno",
+   "diseño",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Prioriza un dominio y asegura patrocinio",
+    "puntos": 1
+   },
+   {
+    "criterio": "Asigna roles y responsabilidades claras",
+    "puntos": 2
+   },
+   {
+    "criterio": "Define entregables de catálogo, calidad y clasificación",
+    "puntos": 1
+   },
+   {
+    "criterio": "Mide avance y planifica expansión",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Obtener patrocinio; elegir un dominio prioritario; nombrar owner y stewards; crear glosario y catálogo mínimo; clasificar datos; definir pocas reglas de calidad con línea base; políticas de acceso y retención; comité con escalamiento; indicadores de avance y expansión gradual."
+ },
+ {
+  "id": "A05-062",
+  "area": "A05",
+  "subarea": "Arquitectura analítica",
+  "competencia": "C05",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Analiza el flujo mostrado, identifica sus debilidades y propone una arquitectura de datos mejorada sin imponer tecnologías específicas.",
+  "codigo": "App -> BD producción <- reporte A (SQL directo)\n                    <- planilla B (copia manual)\n                    <- reporte C (otra definición)",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Separar operación y análisis mejora rendimiento y gobierno.",
+  "justificacion": "La arquitectura objetivo debe justificar latencia, costo y complejidad.",
+  "fuente": "mslearn",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "diagrama",
+   "diseño",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Identifica impacto sobre OLTP y falta de trazabilidad",
+    "puntos": 2
+   },
+   {
+    "criterio": "Propone capas, calidad y definiciones comunes",
+    "puntos": 2
+   },
+   {
+    "criterio": "Plantea migración gradual y control de acceso",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Los reportes consultan producción y compiten con la operación, hay extracciones manuales, definiciones duplicadas y sin linaje. Proponer ingesta controlada (lotes o CDC), zona cruda, transformaciones versionadas con controles de calidad, modelo conformado y marts, catálogo y linaje, acceso por roles, y transición gradual con conciliación."
+ },
+ {
+  "id": "A05-063",
+  "area": "A05",
+  "subarea": "Retención",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Define un esquema de retención y eliminación para datos de una encuesta ficticia, incluyendo respaldos y derivados.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "La retención afecta todo el ciclo de vida.",
+  "justificacion": "Borrar solo la tabla principal deja copias que siguen expuestas.",
+  "fuente": "dama",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "retencion",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Define plazos por categoría y finalidad sin inventar norma",
+    "puntos": 2
+   },
+   {
+    "criterio": "Incluye copias, derivados y respaldos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Contempla excepciones y evidencia",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Inventariar datos, copias y derivados; fijar plazo por categoría según finalidad y norma aplicable validada con el área legal; separar identificadores; archivar con acceso restringido; eliminar o anonimizar al vencer; cubrir respaldos por expiración y reaplicar borrados al restaurar; manejar retenciones legales y dejar evidencia."
+ },
+ {
+  "id": "A05-064",
+  "area": "A05",
+  "subarea": "Normalización",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "Se propone desnormalizar una tabla de resumen para acelerar un reporte. ¿Qué condiciones hacen razonable la decisión?",
+  "codigo": "",
+  "alternativas": [
+   "Se desnormaliza todo el modelo transaccional de forma preventiva",
+   "La tabla normalizada original se elimina aunque otros procesos la usen",
+   "Existe una medición que muestra el problema y alternativas más simples no bastan",
+   "Se define cómo y cuándo se actualiza la copia y cómo se detectan diferencias"
+  ],
+  "correctas": [
+   2,
+   3
+  ],
+  "explicacion": "La desnormalización cambia redundancia por velocidad de lectura.",
+  "justificacion": "Toda redundancia necesita un mecanismo de sincronización verificable.",
+  "porQueNo": {
+   "0": "Introduce anomalías sin una necesidad demostrada.",
+   "1": "Se pierde la fuente de verdad y se rompen consumidores."
+  },
+  "fuente": "postgresql",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "normalizacion",
+   "desnormalizacion",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-065",
+  "area": "A05",
+  "subarea": "Índices",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "Sobre el índice del fragmento, selecciona las afirmaciones correctas.",
+  "codigo": "CREATE INDEX ix_pend ON solicitud (creado_en)\nWHERE estado = 'PENDIENTE';",
+  "alternativas": [
+   "Impide insertar filas con otro estado",
+   "Es un índice parcial: solo contiene las filas pendientes",
+   "Puede servir a consultas cuyo filtro incluya estado = 'PENDIENTE' y busquen por creado_en",
+   "Acelera igualmente las búsquedas sobre filas cerradas"
+  ],
+  "correctas": [
+   1,
+   2
+  ],
+  "explicacion": "Un índice parcial es pequeño y útil cuando se consulta un subconjunto estable.",
+  "justificacion": "El planificador lo usa si el predicado de la consulta implica el del índice.",
+  "porQueNo": {
+   "0": "La cláusula WHERE limita el índice, no la tabla.",
+   "3": "Esas filas no están en el índice."
+  },
+  "fuente": "postgresql",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "indices",
+   "configuracion",
+   "PostgreSQL",
+   "codigo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-066",
+  "area": "A05",
+  "subarea": "Calidad de datos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "Un indicador publicado internamente resulta erróneo por un dato de origen. ¿Qué acciones son adecuadas?",
+  "codigo": "",
+  "alternativas": [
+   "Editar a mano la cifra en el tablero sin dejar registro",
+   "Borrar el historial de cargas para evitar confusiones",
+   "Usar el linaje para identificar productos afectados e informar a sus responsables",
+   "Corregir en el punto de origen o con una regla trazable y reprocesar",
+   "Registrar la causa y agregar un control que detecte la recurrencia"
+  ],
+  "correctas": [
+   2,
+   3,
+   4
+  ],
+  "explicacion": "Un incidente de datos se contiene, corrige y previene.",
+  "justificacion": "La trazabilidad permite acotar el impacto y reproducir el resultado corregido.",
+  "porQueNo": {
+   "0": "La corrección se pierde y no es trazable.",
+   "1": "Destruye la evidencia necesaria para reproducir."
+  },
+  "fuente": "dama",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "calidad",
+   "linaje",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-067",
+  "area": "A05",
+  "subarea": "Integración de datos",
+  "competencia": "C04",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "Conservar el dato crudo sin modificar en una zona controlada facilita reprocesar cuando cambia una regla de transformación.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Sin el original habría que volver a pedir los datos a la fuente.",
+  "justificacion": "La inmutabilidad de la entrada favorece reproducibilidad y linaje.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "etl",
+   "elt",
+   "datos-crudos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Verdadero",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: permite recalcular desde la entrada original y auditar el resultado, sujeto a retención y control de acceso.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A05-068",
+  "area": "A05",
+  "subarea": "Replicación",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Compara replicación síncrona y asíncrona para una base crítica con un sitio secundario distante e indica cuándo elegirías cada una.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "La distancia convierte la sincronía en latencia por cada commit.",
+  "justificacion": "La decisión nace de los objetivos de recuperación.",
+  "fuente": "postgresql",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "replicacion",
+   "diseño",
+   "compromisos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Relaciona cada modo con RPO, latencia y disponibilidad",
+    "puntos": 2
+   },
+   {
+    "criterio": "Propone una elección justificada por requisitos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Menciona respaldos y pruebas de conmutación",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "La síncrona espera confirmación remota: permite RPO cercano a cero pero agrega latencia y puede detener escrituras si la réplica no responde; la asíncrona no penaliza la latencia pero admite pérdida. Elegir según RPO, distancia y volumen; combinar síncrona local con asíncrona remota; ninguna sustituye respaldos; probar la conmutación."
+ },
+ {
+  "id": "A05-069",
+  "area": "A05",
+  "subarea": "Aislamiento",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Explica la diferencia entre un bloqueo prolongado y un deadlock, y cómo investigarías cada uno.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "El diagnóstico y la solución no son iguales.",
+  "justificacion": "Tratar un bloqueo como deadlock lleva a medidas inútiles.",
+  "fuente": "postgresql",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "deadlock",
+   "aislamiento",
+   "resolucion-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Distingue espera lineal de ciclo",
+    "puntos": 2
+   },
+   {
+    "criterio": "Usa evidencia adecuada para cada caso",
+    "puntos": 2
+   },
+   {
+    "criterio": "Propone prevención y manejo en la aplicación",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Un bloqueo es una espera que termina cuando el poseedor confirma o revierte; el deadlock es un ciclo que el motor rompe abortando una víctima. Para bloqueos: identificar la sesión cabeza de cadena (DMVs, pg_blocking_pids) y la duración de su transacción. Para deadlocks: revisar el grafo o log, orden de acceso, índices y acortar transacciones; reintentar."
+ },
+ {
+  "id": "A05-070",
+  "area": "A05",
+  "subarea": "Modelamiento",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "A partir de la tabla plana, propone un modelo relacional en 3FN con claves y restricciones principales.",
+  "codigo": "visitas(folio, fecha, encuestador_id, encuestador_nombre,\n        comuna_cod, comuna_nombre, region_cod, region_nombre, resultado)",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "El modelo elimina repetición de nombres y regiones.",
+  "justificacion": "Cada hecho se almacena una sola vez y la integridad la asegura el motor.",
+  "fuente": "postgresql",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "modelamiento",
+   "diseño",
+   "codigo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Identifica dependencias y separa entidades",
+    "puntos": 2
+   },
+   {
+    "criterio": "Declara claves primarias y foráneas",
+    "puntos": 2
+   },
+   {
+    "criterio": "Agrega restricciones pertinentes",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Entidades encuestador(id, nombre), comuna(codigo, nombre, region_codigo), region(codigo, nombre) y visita(folio, fecha, encuestador_id, comuna_codigo, resultado). PK en cada entidad, FK desde visita y comuna, NOT NULL donde sea obligatorio y UNIQUE sobre la clave natural de visita; índices según consultas."
+ },
+ {
+  "id": "A05-071",
+  "area": "A05",
+  "subarea": "Data Lake",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En una arquitectura por capas (bronce, plata, oro) de un data lake, ¿qué se hace principalmente al pasar de la capa bronce a la plata?",
+  "codigo": "",
+  "alternativas": [
+   "Se limpian, deduplican y estandarizan los datos, aplicando tipos y reglas de calidad",
+   "Se eliminan los datos de origen para ahorrar almacenamiento",
+   "Se construyen los agregados finales listos para un tablero de un área específica",
+   "Se conserva el dato tal como llegó, sin ninguna transformación ni validación"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Cada capa aumenta la calidad y el valor del dato.",
+  "justificacion": "La plata aplica depuración y conformación; la bronce guarda lo recibido y la oro sirve al consumo.",
+  "porQueNo": {
+   "1": "El dato crudo se conserva para poder reprocesar; no se elimina al avanzar de capa.",
+   "2": "Eso corresponde a la capa oro, orientada al consumo.",
+   "3": "Eso describe la capa bronce (cruda), no la plata."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "lakehouse",
+   "medallion",
+   "capas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-072",
+  "area": "A05",
+  "subarea": "Linaje",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Según el linaje de columna del fragmento, la regla de limpieza de ingreso en la capa staging cambiará. ¿Qué debe revisarse como impacto?",
+  "codigo": "src.encuesta_raw.ing -> stg.ingreso_limpio.ingreso\nstg.ingreso_limpio.ingreso -> mart.ingreso_hogar_prom.promedio\nmart.ingreso_hogar_prom -> tablero 'Ingresos'",
+  "alternativas": [
+   "Solo la tabla stg.ingreso_limpio, porque el cambio ocurre en ella",
+   "La tabla de origen src.encuesta_raw, para corregir allí el valor",
+   "mart.ingreso_hogar_prom y los tableros o reportes que consumen ese indicador",
+   "Nada, pues las columnas calculadas se recalculan solas sin riesgo"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El análisis de impacto sigue el linaje hacia los consumidores.",
+  "justificacion": "Un cambio en una transformación intermedia altera todo lo derivado de ella.",
+  "porQueNo": {
+   "0": "El cambio se propaga aguas abajo por la dependencia declarada.",
+   "1": "El origen no cambia; el impacto va hacia los consumidores, no hacia atrás.",
+   "3": "Recalcular no evita que cambien los valores publicados ni su interpretación."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "linaje",
+   "impacto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-073",
+  "area": "A05",
+  "subarea": "Calidad de datos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En una carga de 50.000 registros, 4.000 no tienen la comuna informada, siendo obligatoria. ¿Cuál es la completitud de ese campo?",
+  "codigo": "",
+  "alternativas": [
+   "92 %",
+   "88 %",
+   "8 %",
+   "96 %"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Completitud = registros con valor / total de registros.",
+  "justificacion": "(50.000 - 4.000) / 50.000 = 0,92, es decir 92 %.",
+  "porQueNo": {
+   "1": "Resultaría con 6.000 faltantes.",
+   "2": "Es la proporción de faltantes, no la de completitud.",
+   "3": "Sería correcto con 2.000 faltantes; aquí faltan 4.000."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calidad",
+   "completitud",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-074",
+  "area": "A05",
+  "subarea": "Calidad de datos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Una tabla tiene 50.000 filas y solo 48.500 identificadores distintos. ¿Qué proporción de filas sobrantes por duplicidad existe respecto del total?",
+  "codigo": "",
+  "alternativas": [
+   "1.500 %",
+   "97 %",
+   "3 %",
+   "1,5 %"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Filas sobrantes = filas - claves distintas.",
+  "justificacion": "50.000 - 48.500 = 1.500 filas sobrantes; 1.500 / 50.000 = 3 %.",
+  "porQueNo": {
+   "0": "Se confunden las filas sobrantes con un porcentaje.",
+   "1": "Es la proporción de identificadores distintos, no la de duplicidad.",
+   "3": "Es la cifra de filas sobrantes dividida por 100.000, no por 50.000."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calidad",
+   "unicidad",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-075",
+  "area": "A05",
+  "subarea": "Roles de datos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué rol corresponde al custodio técnico de un conjunto de datos, a diferencia del responsable (data owner)?",
+  "codigo": "",
+  "alternativas": [
+   "Aprobar el glosario de negocio y las reglas de calidad esperadas",
+   "Definir el indicador oficial y su fórmula de cálculo",
+   "Decidir el significado de negocio y la política de uso del dato",
+   "Implementar y operar controles de almacenamiento, respaldo y acceso según las políticas definidas"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El custodio opera la tecnología; el responsable responde por el dato.",
+  "justificacion": "Separa la autoridad sobre el significado y uso del dato de la operación técnica.",
+  "porQueNo": {
+   "0": "Son decisiones del responsable y los stewards del dominio.",
+   "1": "La fórmula del indicador es responsabilidad de negocio.",
+   "2": "Eso lo define el responsable del dominio, no quien lo custodia técnicamente."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "roles",
+   "custodio",
+   "gobierno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-076",
+  "area": "A05",
+  "subarea": "Formatos",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un análisis lee solo 3 de las 80 columnas de una tabla de 400 millones de filas en el lake. ¿Qué formato de archivo es más adecuado frente a CSV?",
+  "codigo": "",
+  "alternativas": [
+   "Un CSV comprimido, porque el texto se lee igual de rápido por columna",
+   "Un formato columnar comprimido como Parquet",
+   "Un archivo plano de ancho fijo para saltar columnas",
+   "Un XML con esquema, por su validación estricta"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La analítica lee pocas columnas de muchas filas.",
+  "justificacion": "El almacenamiento columnar lee solo las columnas pedidas y comprime mejor.",
+  "porQueNo": {
+   "0": "El CSV es por filas: hay que leer todas las columnas para extraer tres.",
+   "2": "Obliga a recorrer cada fila completa y no comprime por columna.",
+   "3": "Es verboso y no ofrece lectura columnar eficiente."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "lake",
+   "parquet",
+   "formato"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-077",
+  "area": "A05",
+  "subarea": "Data Lake",
+  "competencia": "C05",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un lake particiona por id_persona y ahora hay millones de archivos de pocos KB, y las consultas son lentas. ¿Cuál es la corrección más adecuada?",
+  "codigo": "lake/enc/id_persona=000001/part-0.parquet (4 KB)\nlake/enc/id_persona=000002/part-0.parquet (3 KB)\n... (3.200.000 particiones)",
+  "alternativas": [
+   "Subir la memoria del motor de consultas para abrir más archivos a la vez",
+   "Particionar por cada valor de la clave primaria para maximizar el paralelismo",
+   "Eliminar toda partición y guardar un único archivo gigante",
+   "Particionar por un atributo de baja cardinalidad usado en filtros, como año y mes, y compactar los archivos pequeños"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Demasiadas particiones generan el problema de archivos pequeños.",
+  "justificacion": "La partición debe equilibrar poda de datos y tamaño razonable de archivos.",
+  "porQueNo": {
+   "0": "No resuelve la sobrecarga de listar y abrir millones de archivos.",
+   "1": "Aumenta aún más los archivos pequeños y los metadatos.",
+   "2": "Impide podar partición y obliga a leer todo para cada consulta."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "lake",
+   "particiones",
+   "rendimiento"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-078",
+  "area": "A05",
+  "subarea": "Evolución de esquema",
+  "competencia": "C04",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "El área proveedora renombró la columna ingreso a ingreso_bruto en el archivo diario y los tableros dejaron de cargar. ¿Qué práctica evita este problema?",
+  "codigo": "",
+  "alternativas": [
+   "Pedir a los consumidores que adivinen el nuevo nombre por contexto",
+   "Versionar el contrato de datos, agregar la columna nueva y mantener la antigua durante un periodo de convivencia avisado",
+   "Prohibir cualquier cambio de esquema durante toda la vida del conjunto",
+   "Reprocesar el histórico sin avisar para unificar los nombres"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Los cambios de esquema deben gestionarse con contrato y compatibilidad.",
+  "justificacion": "Un periodo de convivencia permite migrar a los consumidores sin ruptura.",
+  "porQueNo": {
+   "0": "No es un mecanismo de control: depende de suposiciones.",
+   "2": "Impide la evolución legítima y se termina esquivando.",
+   "3": "Sorprende a los consumidores y puede alterar resultados ya publicados."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "contrato",
+   "esquema",
+   "cambios"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-079",
+  "area": "A05",
+  "subarea": "Lakehouse",
+  "competencia": "C05",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se borraron por error filas de una tabla en formato transaccional sobre almacenamiento de objetos. ¿Qué capacidad típica del formato permite recuperarlas?",
+  "codigo": "",
+  "alternativas": [
+   "Recalcular las filas a partir de los índices secundarios del motor",
+   "Consultar o restaurar una versión anterior mediante los snapshots de la tabla (time travel)",
+   "Ejecutar un VACUUM inmediato que reconstruye los datos eliminados",
+   "Esperar a que la replicación geográfica restaure el borrado"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El registro de transacciones guarda versiones consultables de la tabla.",
+  "justificacion": "Mientras los archivos de la versión previa no se purguen, se puede volver a ella.",
+  "porQueNo": {
+   "0": "Estas tablas no dependen de índices para reconstruir filas borradas.",
+   "2": "VACUUM elimina físicamente archivos antiguos y puede impedir la recuperación.",
+   "3": "La replicación copia también el borrado; no es una versión previa."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "lakehouse",
+   "versionado",
+   "recuperacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-080",
+  "area": "A05",
+  "subarea": "Calidad de datos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un registro administrativo debe estar disponible 2 días hábiles tras el cierre, pero llega a los 10. ¿Qué dimensión de calidad se incumple principalmente?",
+  "codigo": "",
+  "alternativas": [
+   "Exactitud",
+   "Oportunidad",
+   "Consistencia",
+   "Unicidad"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La oportunidad mide la distancia entre el evento y la disponibilidad del dato.",
+  "justificacion": "El requisito es de plazo; el incumplimiento es de puntualidad, no de contenido.",
+  "porQueNo": {
+   "0": "El valor podría ser correcto aunque llegue tarde.",
+   "2": "No se contrasta con otra fuente ni regla entre campos.",
+   "3": "No se menciona repetición de registros."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calidad",
+   "oportunidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-081",
+  "area": "A05",
+  "subarea": "Datos maestros",
+  "competencia": "C04",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Dos fuentes registran la misma unidad económica con distinta dirección y fecha de actualización. ¿Qué mecanismo decide qué valor conserva el registro maestro unificado?",
+  "codigo": "",
+  "alternativas": [
+   "Siempre el de la fuente que cargó primero",
+   "Reglas de supervivencia (survivorship) basadas en confiabilidad de la fuente y recencia del dato",
+   "Mantener ambas versiones sin unificar para no perder información",
+   "El promedio de ambas direcciones"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El registro de oro se arma campo a campo con reglas explícitas.",
+  "justificacion": "La supervivencia define la fuente prioritaria por atributo y de forma auditable.",
+  "porQueNo": {
+   "0": "Es arbitrario; ignora confiabilidad y vigencia.",
+   "2": "Se pierde el propósito de un registro maestro único.",
+   "3": "Una dirección no es un valor numérico que se pueda promediar."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "mdm",
+   "golden-record",
+   "survivorship"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-082",
+  "area": "A05",
+  "subarea": "Gobierno de datos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En una matriz RACI para aprobar un cambio en la definición de un indicador, ¿cuántas personas o roles deben ser Accountable?",
+  "codigo": "",
+  "alternativas": [
+   "Al menos dos, para tener respaldo",
+   "Ninguno, pues basta con el rol Responsible",
+   "Todos los participantes, para repartir la responsabilidad",
+   "Exactamente uno"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Una sola persona o rol rinde cuentas por cada actividad.",
+  "justificacion": "La regla RACI es un único Accountable, aunque haya varios Responsible.",
+  "porQueNo": {
+   "0": "Genera ambigüedad sobre quién responde.",
+   "1": "Sin Accountable nadie responde del resultado.",
+   "2": "Diluye la rendición de cuentas."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "raci",
+   "gobierno",
+   "roles"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-083",
+  "area": "A05",
+  "subarea": "Arquitectura de datos",
+  "competencia": "C04",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un enfoque de malla de datos (data mesh) propone que cada dominio publique sus datos como productos. ¿Qué condición es imprescindible para que no derive en silos?",
+  "codigo": "",
+  "alternativas": [
+   "Un equipo central que construya todos los productos",
+   "Gobierno federado con estándares comunes de interoperabilidad, catálogo y seguridad",
+   "Eliminar los metadatos porque el dominio ya conoce sus datos",
+   "Que cada dominio use su propio formato sin coordinación para ganar velocidad"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Descentralizar la propiedad exige reglas comunes.",
+  "justificacion": "Sin estándares transversales los productos no son descubribles ni combinables.",
+  "porQueNo": {
+   "0": "Contradice el principio de propiedad por dominio.",
+   "2": "Los consumidores necesitan descubrimiento y definiciones.",
+   "3": "Impide que los productos se combinen entre sí."
+  },
+  "fuente": "dama",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "data-mesh",
+   "gobierno",
+   "dominios"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-084",
+  "area": "A05",
+  "subarea": "Contratos de datos",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "Dado el contrato y el estado observado, ¿qué cláusulas se incumplen?",
+  "codigo": "dataset: hogares_curado\nowner: unidad-muestras\nschema:\n  - {name: id_hogar, type: string, required: true}\n  - {name: ingreso, type: decimal, nullable: true}\nsla:\n  freshness: 24h\nquality:\n  - rule: id_hogar unique\n# Observado: ultima carga hace 30 h; 2 id_hogar repetidos; 0 nulos",
+  "alternativas": [
+   "Unicidad de id_hogar: hay 2 identificadores repetidos",
+   "Frescura (freshness): la última carga tiene 30 horas",
+   "Responsable del conjunto: no coincide con la unidad declarada",
+   "Obligatoriedad de id_hogar: hay valores nulos"
+  ],
+  "correctas": [
+   0,
+   1
+  ],
+  "explicacion": "Se contrastan las reglas con los hechos observados.",
+  "justificacion": "Solo frescura y unicidad tienen evidencia de incumplimiento.",
+  "porQueNo": {
+   "2": "No se menciona ningún dato sobre el responsable.",
+   "3": "El estado observado no informa nulos en esa columna."
+  },
+  "fuente": "dama",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "contrato",
+   "yaml",
+   "calidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-085",
+  "area": "A05",
+  "subarea": "Lakehouse",
+  "competencia": "C05",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "¿Qué aportan los formatos de tabla transaccionales abiertos sobre almacenamiento de objetos?",
+  "codigo": "",
+  "alternativas": [
+   "Garantizan por sí solos que los datos sean correctos y completos",
+   "Eliminan la necesidad de definir responsables y reglas de calidad",
+   "Escrituras atómicas con aislamiento entre lectores y escritores",
+   "Historial de versiones que permite auditar y volver a estados anteriores"
+  ],
+  "correctas": [
+   2,
+   3
+  ],
+  "explicacion": "Aportan fiabilidad de almacenamiento, no gobierno.",
+  "justificacion": "Las propiedades ACID y el versionado se apoyan en un registro de transacciones.",
+  "porQueNo": {
+   "0": "Aseguran consistencia de escritura, no calidad del contenido.",
+   "1": "El formato no gobierna ni valida el significado de los datos."
+  },
+  "fuente": "dama",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "lakehouse",
+   "acid",
+   "formato"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A05-086",
+  "area": "A05",
+  "subarea": "Linaje",
+  "competencia": "C04",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Conocer el linaje a nivel de tabla basta para evaluar con precisión el impacto de modificar una sola columna.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La granularidad importa para el impacto.",
+  "justificacion": "El linaje de columna indica qué campos derivados dependen de la modificada; el de tabla sobreestima o subestima.",
+  "fuente": "dama",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "linaje",
+   "impacto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Falso",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: el linaje de tabla es demasiado grueso para saber qué columnas y reportes se ven afectados.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A05-087",
+  "area": "A05",
+  "subarea": "Data Lake",
+  "competencia": "C04",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "Un data lake sin catálogo, responsables ni controles de calidad tiende a degradarse en un pantano de datos (data swamp).",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El almacenamiento barato no reemplaza el gobierno.",
+  "justificacion": "Sin metadatos y custodia, los usuarios no encuentran ni confían en los datos.",
+  "fuente": "dama",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "lake",
+   "gobierno",
+   "swamp"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Verdadero",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: sin catálogo ni gobierno los datos pierden descubribilidad, contexto y confianza.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A05-088",
+  "area": "A05",
+  "subarea": "Calidad de datos",
+  "competencia": "C04",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Define un conjunto de indicadores de calidad para un conjunto de registros administrativos, con umbrales, responsable y escalamiento ante incumplimiento.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se valora que cada indicador sea medible y accionable.",
+  "justificacion": "Un tablero de calidad sin dueño ni umbral no conduce a acciones.",
+  "porQueNo": {},
+  "fuente": "dama",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "calidad",
+   "indicadores",
+   "gobierno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Define indicadores medibles por dimensión con fórmula",
+    "puntos": 2
+   },
+   {
+    "criterio": "Fija umbrales, frecuencia y responsable por indicador",
+    "puntos": 2
+   },
+   {
+    "criterio": "Establece escalamiento, acciones y registro de resultados",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Indicadores: completitud (% de campos obligatorios informados), unicidad (% de claves duplicadas), validez (% dentro de rango o catálogo), oportunidad (días de retraso). Umbrales, por ejemplo completitud >= 98 % y duplicidad <= 0,5 %. Cada uno con fórmula, medición por carga y steward responsable. Ante incumplimiento: alerta, cuarentena del lote, aviso al proveedor, plan con plazo y registro histórico en un tablero."
+ },
+ {
+  "id": "A05-089",
+  "area": "A05",
+  "subarea": "Gestión de cambios",
+  "competencia": "C04",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Un tablero falla tras un cambio de esquema en una tabla aguas arriba. A partir del linaje y el contrato, describe cómo evitarías que se repita.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se espera control de cambios sobre contratos y pruebas automáticas.",
+  "justificacion": "Detectar rupturas antes de producción es más barato que corregirlas después.",
+  "porQueNo": {},
+  "fuente": "dama",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "linaje",
+   "contrato",
+   "cambios"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Usa linaje para identificar consumidores afectados",
+    "puntos": 2
+   },
+   {
+    "criterio": "Propone contrato versionado, convivencia y avisos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Incluye pruebas automáticas y plan de reversión",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Consultar el linaje para listar consumidores, notificar y acordar fecha. Exigir contrato de datos versionado con cambios compatibles hacia atrás, columna nueva y antigua conviviendo y fecha de retiro. Pruebas de contrato en el pipeline que fallen si el esquema difiere, ambiente de pruebas con consumidores clave, despliegue gradual y reversión del cambio. Registrar incidente y lección aprendida."
+ },
+ {
+  "id": "A05-090",
+  "area": "A05",
+  "subarea": "Data Lake",
+  "competencia": "C05",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Diseña las zonas y controles de un lakehouse que integre datos de encuestas y registros administrativos con distintos niveles de sensibilidad.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se valora separar zonas, controlar acceso y trazar el linaje.",
+  "justificacion": "Las zonas organizan la calidad; los controles protegen la sensibilidad.",
+  "porQueNo": {},
+  "fuente": "dama",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "lakehouse",
+   "zonas",
+   "seguridad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Define zonas cruda, curada y de consumo con propósito",
+    "puntos": 2
+   },
+   {
+    "criterio": "Controla acceso por sensibilidad y separa identificadores",
+    "puntos": 2
+   },
+   {
+    "criterio": "Incluye catálogo, linaje y calidad automatizados",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Zona cruda inmutable, curada (limpia, tipada, con claves seudonimizadas) y de consumo (agregados y marts). Identificadores directos en zona restringida con tabla de correspondencia separada. Acceso por roles y clasificación, cifrado, auditoría. Formato de tabla transaccional, catálogo con glosario, linaje automático, reglas de calidad por capa y retención por clasificación."
+ }
+]

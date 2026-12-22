@@ -1,0 +1,1806 @@
+[
+ {
+  "id": "A09-001",
+  "area": "A09",
+  "subarea": "CIA",
+  "competencia": "C08",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "Un atacante modifica cifras de una base antes de su publicación, sin extraerlas. ¿Qué propiedad se afectó principalmente?",
+  "codigo": "",
+  "alternativas": [
+   "Autenticidad del canal",
+   "Integridad",
+   "Disponibilidad",
+   "Confidencialidad"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La integridad protege contra modificaciones no autorizadas.",
+  "justificacion": "La tríada CIA distingue confidencialidad, integridad y disponibilidad.",
+  "porQueNo": {
+   "0": "El problema es la alteración de los datos almacenados.",
+   "2": "El sistema y los datos siguen accesibles.",
+   "3": "No hubo acceso o divulgación descrita como objetivo del daño."
+  },
+  "fuente": "iso27001",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-002",
+  "area": "A09",
+  "subarea": "Riesgos",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué es el riesgo residual?",
+  "codigo": "",
+  "alternativas": [
+   "El riesgo que existe antes de considerar cualquier control implementado",
+   "El riesgo que permanece después de aplicar los controles de tratamiento",
+   "El riesgo de los sistemas retirados que ya no reciben soporte del proveedor",
+   "El riesgo que la organización transfiere íntegramente a una aseguradora externa"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Se compara con el apetito de riesgo.",
+  "justificacion": "Si excede lo aceptable, se requiere tratamiento adicional o aceptación formal.",
+  "porQueNo": {
+   "0": "Ese es el riesgo inherente.",
+   "2": "No se define por obsolescencia.",
+   "3": "La transferencia es una opción de tratamiento."
+  },
+  "fuente": "iso27001",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-003",
+  "area": "A09",
+  "subarea": "Riesgos",
+  "competencia": "C08",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "Con una matriz probabilidad por impacto (1 a 5), el riesgo A tiene 4 y 3, y el B tiene 2 y 5. ¿Cuál es la priorización según el producto?",
+  "codigo": "",
+  "alternativas": [
+   "B primero, con 25 puntos frente a 12 puntos obtenidos por el riesgo A",
+   "A primero, con 12 puntos frente a 10 de B",
+   "Ambos iguales, porque las sumas de sus dos valores coinciden en siete",
+   "B primero, porque su impacto máximo siempre domina sobre cualquier producto"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "4×3=12 y 2×5=10.",
+  "justificacion": "En la práctica también se revisan los impactos extremos.",
+  "porQueNo": {
+   "0": "El producto de B es 2 × 5 = 10.",
+   "2": "Se pide el producto, no la suma.",
+   "3": "El enunciado pide priorizar por el producto."
+  },
+  "fuente": "nist-csf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-004",
+  "area": "A09",
+  "subarea": "Riesgos",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es un ejemplo de mitigación de un riesgo?",
+  "codigo": "",
+  "alternativas": [
+   "Dejar de ofrecer el servicio que origina la exposición a la amenaza",
+   "Contratar un seguro que cubra las pérdidas económicas de un incidente",
+   "Documentar que la dirección asume el riesgo sin aplicar cambios",
+   "Implementar MFA para reducir la probabilidad de acceso no autorizado"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Mitigar reduce probabilidad o impacto.",
+  "justificacion": "Las cuatro opciones clásicas son mitigar, transferir, evitar y aceptar.",
+  "porQueNo": {
+   "0": "Es evitar el riesgo.",
+   "1": "Es transferencia o compartición.",
+   "2": "Es aceptación."
+  },
+  "fuente": "iso27001",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-005",
+  "area": "A09",
+  "subarea": "Zero Trust",
+  "competencia": "C08",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es un principio central de Zero Trust según NIST SP 800-207?",
+  "codigo": "",
+  "alternativas": [
+   "Permitir acceso permanente a usuarios que aprobaron la autenticación inicial",
+   "No conceder confianza implícita por la ubicación de red y evaluar cada acceso a los recursos",
+   "Sustituir toda la segmentación de red por una única VPN corporativa cifrada",
+   "Confiar en todo equipo conectado a la red interna una vez superado el firewall perimetral institucional"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La red se asume potencialmente hostil.",
+  "justificacion": "Las decisiones consideran identidad, dispositivo y contexto.",
+  "porQueNo": {
+   "0": "El acceso se evalúa por sesión y contexto.",
+   "2": "Una VPN amplia mantiene confianza implícita.",
+   "3": "Es el modelo perimetral que se busca superar."
+  },
+  "fuente": "nist-zt",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-006",
+  "area": "A09",
+  "subarea": "Zero Trust",
+  "competencia": "C08",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "En la arquitectura Zero Trust de NIST, ¿qué componente aplica la decisión de acceso en el camino hacia el recurso?",
+  "codigo": "",
+  "alternativas": [
+   "Policy Administrator",
+   "Sistema SIEM",
+   "Policy Engine",
+   "Policy Enforcement Point"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El PEP habilita, monitorea y termina conexiones.",
+  "justificacion": "PE y PA forman el punto de decisión de políticas.",
+  "porQueNo": {
+   "0": "Establece o corta la comunicación según el motor, no es el punto de aplicación.",
+   "1": "Recopila y correlaciona eventos.",
+   "2": "Toma la decisión, pero no está en el camino aplicándola."
+  },
+  "fuente": "nist-zt",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-007",
+  "area": "A09",
+  "subarea": "IAM",
+  "competencia": "C08",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué diferencia hay entre autenticación y autorización?",
+  "codigo": "",
+  "alternativas": [
+   "La autenticación verifica la identidad; la autorización determina qué puede hacer",
+   "La autenticación asigna permisos; la autorización verifica la contraseña del usuario",
+   "La autenticación cifra el canal; la autorización firma los datos transmitidos",
+   "La autenticación aplica a sistemas; la autorización aplica solamente a personas"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Primero se establece quién es y luego sus permisos.",
+  "justificacion": "Separarlas evita controles incompletos.",
+  "porQueNo": {
+   "1": "Está invertido.",
+   "2": "Son funciones criptográficas distintas.",
+   "3": "Ambas aplican a personas y sistemas."
+  },
+  "fuente": "nist-csf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-008",
+  "area": "A09",
+  "subarea": "RBAC/ABAC",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se requiere que un analista vea microdatos solo si pertenece al proyecto, en horario laboral y desde un equipo gestionado. ¿Qué modelo expresa mejor la regla?",
+  "codigo": "",
+  "alternativas": [
+   "ABAC, evaluando atributos del usuario, recurso y contexto",
+   "RBAC puro, con un solo rol de analista para toda la institución",
+   "DAC, dejando que el propietario del archivo decida quién lo copia",
+   "Lista de control por dirección IP, sin identificar a las personas"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "ABAC evalúa políticas sobre atributos.",
+  "justificacion": "Puede combinarse con RBAC.",
+  "porQueNo": {
+   "1": "El rol no captura horario ni dispositivo.",
+   "2": "No impone condiciones contextuales centralizadas.",
+   "3": "No considera proyecto ni identidad."
+  },
+  "fuente": "nist-zt",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-009",
+  "area": "A09",
+  "subarea": "OAuth2",
+  "competencia": "C08",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es el propósito de OAuth 2.0?",
+  "codigo": "",
+  "alternativas": [
+   "Almacenar contraseñas de usuarios usando funciones de derivación resistentes",
+   "Delegar acceso limitado a recursos sin compartir la contraseña del usuario con el cliente",
+   "Cifrar la comunicación entre el navegador y el servidor mediante certificados",
+   "Autenticar al usuario entregando al cliente un token de identidad estandarizado junto al access token"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Es un marco de autorización.",
+  "justificacion": "El access token representa permisos delegados.",
+  "porQueNo": {
+   "0": "No es su propósito.",
+   "2": "Es función de TLS.",
+   "3": "Eso lo agrega OpenID Connect."
+  },
+  "fuente": "oauth",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-010",
+  "area": "A09",
+  "subarea": "OAuth2",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un proceso batch sin usuario debe llamar a una API protegida. ¿Qué flujo OAuth 2.0 corresponde?",
+  "codigo": "",
+  "alternativas": [
+   "Client Credentials",
+   "Resource Owner Password Credentials",
+   "Implicit",
+   "Authorization Code"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El cliente actúa en nombre propio.",
+  "justificacion": "Se autentica el cliente confidencial y recibe un token.",
+  "porQueNo": {
+   "1": "Requiere credenciales de un usuario y se desaconseja.",
+   "2": "Fue diseñado para navegador y hoy se desaconseja.",
+   "3": "Requiere interacción de un usuario."
+  },
+  "fuente": "oauth",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-011",
+  "area": "A09",
+  "subarea": "OAuth2",
+  "competencia": "C08",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Una SPA pública usará Authorization Code. ¿Qué medida protege el código ante interceptación?",
+  "codigo": "",
+  "alternativas": [
+   "PKCE con code_verifier y code_challenge S256",
+   "Ampliar la vigencia del código de autorización",
+   "Incluir el client secret dentro del código JavaScript",
+   "Enviar el access token como parámetro de la URL"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "PKCE liga el código con quien lo pidió.",
+  "justificacion": "Es la práctica recomendada para clientes públicos y también confidenciales.",
+  "porQueNo": {
+   "1": "Aumenta la ventana de abuso.",
+   "2": "Un cliente público no puede guardar secretos.",
+   "3": "Expone el token en historiales y logs."
+  },
+  "fuente": "oauth",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "analisis-configuracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-012",
+  "area": "A09",
+  "subarea": "OIDC",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué aporta OpenID Connect sobre OAuth 2.0?",
+  "codigo": "",
+  "alternativas": [
+   "Un formato XML de aserciones para federar identidades entre organizaciones",
+   "Un protocolo de cifrado de extremo a extremo para proteger las respuestas",
+   "Una capa de identidad con ID Token y claims sobre la autenticación del usuario",
+   "Un reemplazo completo de OAuth que elimina los access tokens de las APIs"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "OIDC permite inicio de sesión federado.",
+  "justificacion": "El ID Token es para el cliente; el access token es para la API.",
+  "porQueNo": {
+   "0": "Eso describe SAML.",
+   "1": "No es cifrado.",
+   "3": "OIDC se construye sobre OAuth."
+  },
+  "fuente": "oidc",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-013",
+  "area": "A09",
+  "subarea": "JWT",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Una API recibe este JWT firmado. ¿Qué validación es obligatoria antes de confiar en él?",
+  "codigo": "header:  {\"alg\":\"RS256\",\"kid\":\"k1\"}\npayload: {\"iss\":\"https://idp.example\",\"aud\":\"api-censo\",\"exp\":1790000000}",
+  "alternativas": [
+   "Decodificar el payload en base64 y confiar si contiene los campos esperados",
+   "Aceptar el algoritmo indicado en el header, sea cual sea, para ser compatible con los distintos clientes",
+   "Verificar la firma con el algoritmo permitido y validar emisor, audiencia y expiración",
+   "Comprobar solamente que la fecha exp esté en el futuro respecto del servidor"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El JWT firmado es legible pero no confiable sin validación.",
+  "justificacion": "iss, aud y exp acotan quién, para quién y hasta cuándo.",
+  "porQueNo": {
+   "0": "Sin firma cualquiera puede fabricarlo.",
+   "1": "Permite ataques de confusión de algoritmo o alg none.",
+   "3": "No prueba autenticidad ni destinatario."
+  },
+  "fuente": "oauth",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "analisis-configuracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-014",
+  "area": "A09",
+  "subarea": "JWT",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué afirmación sobre un JWT firmado (JWS) es correcta?",
+  "codigo": "",
+  "alternativas": [
+   "Puede revocarse siempre de inmediato sin mecanismos adicionales en la API",
+   "Reemplaza a TLS porque protege el transporte de las credenciales del cliente hacia la API protegida",
+   "Su contenido queda cifrado y solo el emisor puede leer los claims incluidos",
+   "Su contenido puede leerse por quien lo posea; la firma protege integridad, no confidencialidad"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "No deben incluirse datos sensibles en los claims.",
+  "justificacion": "Firma y cifrado son garantías distintas.",
+  "porQueNo": {
+   "0": "La revocación requiere listas, introspección o vida corta.",
+   "1": "Se sigue requiriendo TLS.",
+   "2": "Para cifrar se usa JWE."
+  },
+  "fuente": "oauth",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-015",
+  "area": "A09",
+  "subarea": "SAML",
+  "competencia": "C08",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál describe correctamente a SAML 2.0?",
+  "codigo": "",
+  "alternativas": [
+   "Directorio que almacena usuarios y grupos consultados mediante consultas LDAP",
+   "Algoritmo de firma usado para derivar claves simétricas a partir de contraseñas",
+   "Protocolo de autorización de APIs basado en JSON y en access tokens de corta vida enviados por HTTPS",
+   "Estándar de federación basado en aserciones XML entre proveedor de identidad y de servicio"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Es común en inicio de sesión único empresarial.",
+  "justificacion": "El SP confía en aserciones firmadas por el IdP.",
+  "porQueNo": {
+   "0": "Eso es un directorio.",
+   "1": "No es un algoritmo de derivación.",
+   "2": "Se parece a OAuth, no a SAML."
+  },
+  "fuente": "oidc",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-016",
+  "area": "A09",
+  "subarea": "MFA",
+  "competencia": "C08",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál combinación constituye autenticación multifactor?",
+  "codigo": "",
+  "alternativas": [
+   "Dos contraseñas distintas",
+   "Contraseña y llave de seguridad física",
+   "Contraseña y pregunta secreta",
+   "Huella y reconocimiento facial"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "MFA exige factores de categorías distintas.",
+  "justificacion": "Conocimiento, posesión e inherencia.",
+  "porQueNo": {
+   "0": "Es un solo factor repetido.",
+   "2": "Ambos son conocimiento.",
+   "3": "Ambos son inherencia."
+  },
+  "fuente": "nist-csf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-017",
+  "area": "A09",
+  "subarea": "MFA",
+  "competencia": "C08",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "¿Qué segundo factor resiste mejor el phishing?",
+  "codigo": "",
+  "alternativas": [
+   "Enlace de aprobación enviado al correo institucional",
+   "Código enviado por SMS al teléfono del usuario",
+   "Credenciales FIDO2/WebAuthn ligadas al origen",
+   "Código TOTP generado en una aplicación móvil"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La firma queda atada al dominio legítimo.",
+  "justificacion": "Un sitio falso no puede reutilizar la credencial.",
+  "porQueNo": {
+   "0": "Puede ser reenviado o suplantado.",
+   "1": "Puede capturarse o desviarse.",
+   "3": "El usuario puede entregarlo a un sitio falso."
+  },
+  "fuente": "owasp",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-018",
+  "area": "A09",
+  "subarea": "OWASP",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué vulnerabilidad tiene este código y cómo se corrige?",
+  "codigo": "q = \"SELECT * FROM encuesta WHERE folio='\" + folio + \"'\"\ncursor.execute(q)",
+  "alternativas": [
+   "Inyección SQL; usar consultas parametrizadas",
+   "CSRF; agregar un token anti-falsificación",
+   "Cross-site scripting; escapar la salida HTML",
+   "Deserialización insegura; cambiar el formato"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "La entrada se interpreta como parte del SQL.",
+  "justificacion": "Los parámetros separan código de datos.",
+  "porQueNo": {
+   "1": "No se trata de peticiones falsificadas.",
+   "2": "El defecto está en la consulta SQL.",
+   "3": "No hay deserialización."
+  },
+  "fuente": "owasp",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "interpretacion-codigo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-019",
+  "area": "A09",
+  "subarea": "OWASP",
+  "competencia": "C08",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "Cambiando el número de folio en la URL, un usuario ve encuestas de otro hogar. ¿Qué falla es?",
+  "codigo": "",
+  "alternativas": [
+   "Registro insuficiente de eventos",
+   "Falla criptográfica en el transporte",
+   "Inyección de comandos del sistema",
+   "Control de acceso roto a nivel de objeto"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Falta verificar la propiedad del objeto solicitado.",
+  "justificacion": "La autorización se comprueba en el servidor en cada petición.",
+  "porQueNo": {
+   "0": "Podría agravar, pero no causa el acceso.",
+   "1": "El acceso se obtiene con la sesión legítima.",
+   "2": "No se ejecutan comandos."
+  },
+  "fuente": "owasp",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-020",
+  "area": "A09",
+  "subarea": "OWASP",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué es SSRF y cómo se reduce?",
+  "codigo": "",
+  "alternativas": [
+   "El navegador ejecuta scripts inyectados; se limita con política de contenido y escape contextual de salida",
+   "El atacante adivina contraseñas; se limita con bloqueo de intentos y MFA",
+   "El usuario es forzado a enviar peticiones; se limita con tokens y cookies SameSite",
+   "El servidor es inducido a llamar destinos no previstos; se limita con lista permitida y control de egreso"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La petición sale desde el servidor, con su posición de red.",
+  "justificacion": "Validar destinos y restringir egreso reduce el alcance.",
+  "porQueNo": {
+   "0": "Eso es XSS.",
+   "1": "Es fuerza bruta.",
+   "2": "Eso es CSRF."
+  },
+  "fuente": "owasp",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-021",
+  "area": "A09",
+  "subarea": "Cifrado",
+  "competencia": "C08",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué afirmación sobre cifrado simétrico y asimétrico es correcta?",
+  "codigo": "",
+  "alternativas": [
+   "El asimétrico es el más rápido y por ello cifra normalmente los grandes volúmenes de información institucional",
+   "El simétrico usa un par de claves; el asimétrico comparte la misma clave secreta",
+   "El simétrico es eficiente para datos; el asimétrico facilita intercambio de claves y firmas",
+   "El simétrico no sirve para datos en reposo y el asimétrico no sirve en tránsito"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Los protocolos suelen combinarlos.",
+  "justificacion": "TLS usa asimétrica para autenticar y acordar claves, y simétrica para los datos.",
+  "porQueNo": {
+   "0": "Es más costoso.",
+   "1": "Está invertido.",
+   "3": "Ambos se usan en esos contextos."
+  },
+  "fuente": "nist-csf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-022",
+  "area": "A09",
+  "subarea": "Gestión de claves",
+  "competencia": "C08",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "¿Qué ventaja aporta el cifrado de sobre (envelope encryption)?",
+  "codigo": "",
+  "alternativas": [
+   "Cifra datos con claves de datos protegidas por una clave maestra, lo que facilita la rotación y el control",
+   "Elimina la necesidad de auditar el uso de claves porque cada dato tiene la suya",
+   "Guarda la clave maestra junto a los datos cifrados para simplificar la recuperación ante fallas",
+   "Permite consultar datos cifrados sin descifrarlos en ningún componente del sistema"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "La clave maestra permanece en un KMS o HSM.",
+  "justificacion": "Rotar la maestra puede requerir solo recifrar las claves de datos.",
+  "porQueNo": {
+   "1": "La auditoría sigue siendo necesaria.",
+   "2": "Anula la protección.",
+   "3": "Eso sería otro tipo de técnica."
+  },
+  "fuente": "nist-csf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-023",
+  "area": "A09",
+  "subarea": "Segmentación",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué diseño limita mejor el movimiento lateral en una plataforma con portal público y base de datos sensible?",
+  "codigo": "",
+  "alternativas": [
+   "Base de datos en la zona pública con contraseña robusta y puerto no estándar",
+   "Firewall perimetral único, permitiendo cualquier tráfico entre servidores internos",
+   "Una sola red plana con antivirus actualizado en todos los servidores de la plataforma",
+   "Zonas separadas con reglas de denegación por defecto que permiten solo los flujos necesarios"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La segmentación contiene incidentes.",
+  "justificacion": "El portal no debería acceder directo a la base si hay una capa de aplicación.",
+  "porQueNo": {
+   "0": "Expone innecesariamente.",
+   "1": "Deja el interior sin control.",
+   "2": "No limita comunicaciones."
+  },
+  "fuente": "nist-zt",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-024",
+  "area": "A09",
+  "subarea": "Seguridad de APIs",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Una API recibe un token válido pero sin permiso para la operación. ¿Qué código HTTP corresponde?",
+  "codigo": "",
+  "alternativas": [
+   "403 Forbidden",
+   "401 Unauthorized",
+   "429 Too Many Requests",
+   "400 Bad Request"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "La identidad se conoce, pero no está autorizada.",
+  "justificacion": "RFC 9110 distingue 401 y 403.",
+  "porQueNo": {
+   "1": "Se usa cuando faltan credenciales válidas.",
+   "2": "Se usa al exceder límites de tasa.",
+   "3": "La petición no está mal formada."
+  },
+  "fuente": "rfc9110",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "resolucion-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-025",
+  "area": "A09",
+  "subarea": "Seguridad de APIs",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué combinación protege mejor una API pública contra abuso automatizado?",
+  "codigo": "",
+  "alternativas": [
+   "Devolver los errores internos completos para que los clientes corrijan sus llamadas",
+   "Ocultar la documentación y usar nombres de rutas difíciles de adivinar por terceros",
+   "Permitir CORS para cualquier origen y confiar en el navegador para filtrar clientes",
+   "Límites de tasa y cuotas, autenticación, validación de entrada y monitoreo de anomalías"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Se requieren controles en capas.",
+  "justificacion": "Los límites acotan consumo de recursos.",
+  "porQueNo": {
+   "0": "Filtra información.",
+   "1": "La oscuridad no es un control suficiente.",
+   "2": "CORS no frena clientes que no son navegadores."
+  },
+  "fuente": "owasp",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-026",
+  "area": "A09",
+  "subarea": "Auditoría",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué debe registrar un log de auditoría de acceso a datos sensibles?",
+  "codigo": "",
+  "alternativas": [
+   "Solo los errores del sistema, ya que los accesos exitosos no tienen valor de auditoría",
+   "Quién, qué recurso, qué acción, cuándo, desde dónde y el resultado, con protección contra alteración",
+   "Las contraseñas y tokens usados, para verificar la identidad de quien accedió",
+   "El contenido completo de los registros consultados para reconstruir cada pantalla vista por cada usuario"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Debe permitir atribuir y reconstruir acciones.",
+  "justificacion": "La integridad y retención dan valor probatorio.",
+  "porQueNo": {
+   "0": "Los accesos exitosos son esenciales.",
+   "2": "Nunca deben registrarse secretos.",
+   "3": "Duplica datos sensibles."
+  },
+  "fuente": "iso27001",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-027",
+  "area": "A09",
+  "subarea": "ISO 27001",
+  "competencia": "C08",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué especifica ISO/IEC 27001?",
+  "codigo": "",
+  "alternativas": [
+   "Un catálogo de algoritmos criptográficos obligatorios para toda organización",
+   "Una certificación de productos de software libres de vulnerabilidades",
+   "Requisitos para un sistema de gestión de seguridad de la información",
+   "Un protocolo técnico para federar identidades entre instituciones"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Se basa en gestión de riesgos y mejora continua.",
+  "justificacion": "Los controles se seleccionan según el riesgo y la declaración de aplicabilidad.",
+  "porQueNo": {
+   "0": "No impone algoritmos.",
+   "1": "No certifica productos.",
+   "3": "No es un protocolo."
+  },
+  "fuente": "iso27001",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-028",
+  "area": "A09",
+  "subarea": "NIST CSF",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cuáles son las funciones del NIST CSF 2.0?",
+  "codigo": "",
+  "alternativas": [
+   "Identify, Encrypt, Block, Monitor, Restore y Certify",
+   "Plan, Do, Check, Act, Report y Audit",
+   "Govern, Identify, Protect, Detect, Respond y Recover",
+   "Spoofing, Tampering, Repudiation, Disclosure, Denial y Elevation"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La versión 2.0 agregó Govern.",
+  "justificacion": "Organizan resultados de ciberseguridad.",
+  "porQueNo": {
+   "0": "Mezcla actividades técnicas.",
+   "1": "No son las funciones del CSF.",
+   "3": "Es STRIDE."
+  },
+  "fuente": "nist-csf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-029",
+  "area": "A09",
+  "subarea": "Datos personales",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué práctica aplica minimización de datos?",
+  "codigo": "",
+  "alternativas": [
+   "Recolectar y exponer solo los campos necesarios para la finalidad declarada",
+   "Conservar indefinidamente todos los datos por si surgen nuevos usos futuros",
+   "Solicitar el identificador nacional como clave en todos los sistemas internos",
+   "Copiar la base productiva completa a cada ambiente de desarrollo y prueba"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Menos datos implica menor riesgo.",
+  "justificacion": "La finalidad delimita qué se necesita.",
+  "porQueNo": {
+   "1": "Contradice finalidad y retención limitada.",
+   "2": "Propaga un identificador sensible.",
+   "3": "Multiplica la exposición."
+  },
+  "fuente": "gobdigital",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-030",
+  "area": "A09",
+  "subarea": "Datos personales",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué distingue la seudonimización de la anonimización?",
+  "codigo": "",
+  "alternativas": [
+   "La seudonimización permite reidentificar usando información adicional resguardada; la anonimización busca impedirlo",
+   "La seudonimización solo cifra el canal y la anonimización cifra los discos",
+   "No hay diferencia técnica cuando se elimina únicamente la columna del nombre",
+   "La seudonimización elimina toda posibilidad de reidentificar y la anonimización permite revertirla mediante una clave"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Los datos seudonimizados siguen requiriendo protección.",
+  "justificacion": "La tabla de correspondencia es un activo crítico.",
+  "porQueNo": {
+   "1": "Son controles de cifrado, no de identificación.",
+   "2": "Quitar el nombre no garantiza anonimato.",
+   "3": "Está invertido."
+  },
+  "fuente": "nist-csf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-031",
+  "area": "A09",
+  "subarea": "Secreto estadístico",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Una tabla publicada tiene una celda con 2 empresas en una comuna y su facturación total. ¿Cuál es el riesgo y la respuesta apropiada?",
+  "codigo": "",
+  "alternativas": [
+   "El riesgo se elimina cifrando el archivo publicado mediante HTTPS en el portal",
+   "No hay riesgo porque la tabla no incluye nombres ni identificadores directos",
+   "Puede revelar datos de una de ellas; aplicar control de divulgación, como supresión o agregación",
+   "Basta con registrar en un log quién descarga la tabla desde el sitio institucional cada vez que ocurra"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Los agregados pequeños permiten inferencias.",
+  "justificacion": "El control de divulgación estadística protege a los informantes.",
+  "porQueNo": {
+   "0": "TLS protege el transporte, no el contenido publicado.",
+   "1": "Cada empresa puede inferir el valor de la otra.",
+   "3": "No evita la divulgación."
+  },
+  "fuente": "ine-secreto",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-032",
+  "area": "A09",
+  "subarea": "CIA",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué controles contribuyen principalmente a la integridad?",
+  "codigo": "",
+  "alternativas": [
+   "Aumentar el ancho de banda",
+   "Control de cambios con registro",
+   "Balanceo de carga entre servidores",
+   "Firmas digitales",
+   "Verificación de hashes de archivos frente a un valor confiable"
+  ],
+  "correctas": [
+   1,
+   3,
+   4
+  ],
+  "explicacion": "La integridad exige detectar o prevenir alteraciones.",
+  "justificacion": "Cada control seleccionado lo hace.",
+  "porQueNo": {
+   "0": "Apoya capacidad, no integridad.",
+   "2": "Apoya disponibilidad."
+  },
+  "fuente": "nist-csf",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-033",
+  "area": "A09",
+  "subarea": "Zero Trust",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué medidas son coherentes con Zero Trust?",
+  "codigo": "",
+  "alternativas": [
+   "Confianza permanente para equipos de la oficina",
+   "Autenticación y autorización por cada acceso a recursos",
+   "Evaluación del estado del dispositivo",
+   "Cuentas compartidas para simplificar",
+   "Mínimo privilegio"
+  ],
+  "correctas": [
+   1,
+   2,
+   4
+  ],
+  "explicacion": "Se combina identidad, contexto y política.",
+  "justificacion": "Reduce el radio de impacto.",
+  "porQueNo": {
+   "0": "Contradice el principio.",
+   "3": "Impiden atribución."
+  },
+  "fuente": "nist-zt",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-034",
+  "area": "A09",
+  "subarea": "OWASP",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué medidas ayudan a prevenir XSS?",
+  "codigo": "",
+  "alternativas": [
+   "Cifrar la base de datos en reposo",
+   "Codificar la salida según el contexto",
+   "Aplicar Content Security Policy como defensa adicional",
+   "Validar solo en el navegador con JavaScript"
+  ],
+  "correctas": [
+   1,
+   2
+  ],
+  "explicacion": "El escape contextual es la defensa principal.",
+  "justificacion": "CSP limita la ejecución si algo se escapa.",
+  "porQueNo": {
+   "0": "No impide ejecutar scripts.",
+   "3": "Se puede eludir."
+  },
+  "fuente": "owasp",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "interpretacion-codigo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-035",
+  "area": "A09",
+  "subarea": "Datos personales",
+  "competencia": "C08",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "Para que analistas trabajen con microdatos, ¿qué medidas son pertinentes?",
+  "codigo": "",
+  "alternativas": [
+   "Enviar los archivos por correo personal",
+   "Retirar identificadores directos y controlar el riesgo de reidentificación",
+   "Registro de accesos y compromisos de confidencialidad",
+   "Permitir descarga libre por estar dentro de la institución",
+   "Acceso en entorno controlado con revisión de resultados antes de su salida"
+  ],
+  "correctas": [
+   1,
+   2,
+   4
+  ],
+  "explicacion": "Se combinan controles técnicos y organizativos.",
+  "justificacion": "Protege la confidencialidad de los informantes.",
+  "porQueNo": {
+   "0": "Pierde control del dato.",
+   "3": "Ignora necesidad de acceso."
+  },
+  "fuente": "ine-secreto",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-036",
+  "area": "A09",
+  "subarea": "Seguridad de APIs",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "Respuesta de una API con error. ¿Qué problemas presenta?",
+  "codigo": "HTTP/1.1 500\n{\"error\":\"...\", \"stack\":\"at db.py:88\",\n \"conn\":\"postgres://admin:clave@10.0.0.5/censo\"}",
+  "alternativas": [
+   "Expone credenciales de la base de datos",
+   "El código 500 obliga a incluir la traza",
+   "Usa JSON, que es inseguro por diseño",
+   "Revela detalles internos útiles para un atacante"
+  ],
+  "correctas": [
+   0,
+   3
+  ],
+  "explicacion": "Los errores deben ser genéricos con identificador de correlación.",
+  "justificacion": "Las credenciales expuestas deben rotarse.",
+  "porQueNo": {
+   "1": "HTTP no lo exige.",
+   "2": "El formato no es el problema."
+  },
+  "fuente": "owasp",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "analisis-configuracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-037",
+  "area": "A09",
+  "subarea": "Cifrado",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "El cifrado en tránsito con TLS protege también los datos almacenados en la base de datos.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "TLS cubre solo la comunicación.",
+  "justificacion": "En reposo se requiere otro control.",
+  "porQueNo": {},
+  "fuente": "nist-csf",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige el valor de verdad correcto",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: En reposo se requiere otro control.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A09-038",
+  "area": "A09",
+  "subarea": "Zero Trust",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Zero Trust es un producto que se instala para reemplazar todos los firewalls.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Es un conjunto de principios de arquitectura.",
+  "justificacion": "Puede implementarse gradualmente y convive con otros controles.",
+  "porQueNo": {},
+  "fuente": "nist-zt",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige el valor de verdad correcto",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: Zero Trust es un conjunto de principios de arquitectura, no un producto; se adopta gradualmente y convive con los firewalls.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A09-039",
+  "area": "A09",
+  "subarea": "JWT",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Codificar en base64url el payload de un JWT impide que un tercero lea los claims.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La codificación es reversible sin clave.",
+  "justificacion": "No proporciona confidencialidad.",
+  "porQueNo": {},
+  "fuente": "oauth",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "analisis-configuracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige el valor de verdad correcto",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: No proporciona confidencialidad.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A09-040",
+  "area": "A09",
+  "subarea": "Secreto estadístico",
+  "competencia": "C08",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "Eliminar el nombre y el RUT de un archivo garantiza que nadie pueda ser reidentificado.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Combinaciones de cuasi identificadores pueden singularizar personas.",
+  "justificacion": "Se requiere evaluar el riesgo de divulgación.",
+  "porQueNo": {},
+  "fuente": "ine-secreto",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige el valor de verdad correcto",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: Combinaciones de cuasi identificadores pueden singularizar a una persona aunque se eliminen nombre y RUT.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A09-041",
+  "area": "A09",
+  "subarea": "IAM",
+  "competencia": "C08",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "El principio de mínimo privilegio implica otorgar solo los permisos necesarios para la función, revisándolos periódicamente.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Limita abuso y errores.",
+  "justificacion": "Los permisos se acumulan si no se revisan.",
+  "porQueNo": {},
+  "fuente": "nist-csf",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige el valor de verdad correcto",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: Los permisos se acumulan si no se revisan.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A09-042",
+  "area": "A09",
+  "subarea": "Arquitectura segura",
+  "competencia": "C08",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Diseñe los controles de seguridad de un portal de encuestas en línea que recoge datos personales.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Defensa en profundidad guiada por riesgos.",
+  "justificacion": "Cubre confidencialidad, integridad y disponibilidad.",
+  "porQueNo": {},
+  "fuente": "nist-zt",
+  "segundos": 300,
+  "puntaje": 6,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "TLS, WAF y rate limit, autenticación adecuada con MFA para internos, autorización por objeto, validación, segmentación, cifrado en reposo y gestión de claves, minimización, seudonimización, logs, respaldo, pruebas de seguridad y respuesta a incidentes.",
+  "rubrica": [
+   {
+    "criterio": "Identifica riesgos y datos a proteger",
+    "puntos": 1
+   },
+   {
+    "criterio": "Controles de identidad y acceso",
+    "puntos": 2
+   },
+   {
+    "criterio": "Protección de datos y red",
+    "puntos": 2
+   },
+   {
+    "criterio": "Monitoreo y respuesta",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A09-043",
+  "area": "A09",
+  "subarea": "Riesgos",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Evalúe el riesgo de un servidor sin soporte que aloja un sistema interno necesario. Proponga tratamiento.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se trata con controles compensatorios y plan de salida.",
+  "justificacion": "La aceptación debe ser explícita y temporal.",
+  "porQueNo": {},
+  "fuente": "iso27001",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Identificar activos, amenazas, vulnerabilidad, probabilidad e impacto; compensar con segmentación, acceso restringido, monitoreo, respaldo; plan de migración con fechas; riesgo residual aceptado por el dueño.",
+  "rubrica": [
+   {
+    "criterio": "Analiza probabilidad e impacto",
+    "puntos": 2
+   },
+   {
+    "criterio": "Propone controles compensatorios",
+    "puntos": 2
+   },
+   {
+    "criterio": "Define plan, responsable y riesgo residual",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A09-044",
+  "area": "A09",
+  "subarea": "OAuth2",
+  "competencia": "C08",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Explique el flujo del diagrama e indique qué token usa cada componente y qué validaciones hace la API.",
+  "codigo": "Usuario -> SPA -> Proveedor de identidad (code + PKCE)\nProveedor -> SPA: id_token, access_token\nSPA -> API: access_token",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Separar identidad y autorización.",
+  "justificacion": "Usar ID token para la API es un error.",
+  "porQueNo": {},
+  "fuente": "oidc",
+  "segundos": 300,
+  "puntaje": 6,
+  "etiquetas": [
+   "interpretacion-diagrama"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Authorization Code con PKCE; el ID token informa la autenticación al cliente y no autoriza la API; el access token va a la API, que valida firma o introspección, emisor, audiencia, expiración, scopes y autorización sobre el objeto.",
+  "rubrica": [
+   {
+    "criterio": "Describe el flujo y PKCE",
+    "puntos": 2
+   },
+   {
+    "criterio": "Distingue ambos tokens",
+    "puntos": 2
+   },
+   {
+    "criterio": "Enumera validaciones de la API",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A09-045",
+  "area": "A09",
+  "subarea": "Incidentes",
+  "competencia": "C08",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Se detectan descargas masivas de microdatos por una cuenta legítima a las 3 a. m. Describa su respuesta.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Contener sin destruir evidencia.",
+  "justificacion": "Las obligaciones legales se confirman con las áreas competentes.",
+  "porQueNo": {},
+  "fuente": "nist-csf",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "resolucion-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Confirmar y clasificar, contener (suspender sesión y credenciales), preservar evidencia, determinar alcance, escalar al responsable de seguridad y jurídico, evaluar notificaciones según la normativa aplicable vigente, recuperar, y mejorar controles (alertas, MFA, DLP, límites).",
+  "rubrica": [
+   {
+    "criterio": "Contención y preservación",
+    "puntos": 2
+   },
+   {
+    "criterio": "Alcance y escalamiento",
+    "puntos": 2
+   },
+   {
+    "criterio": "Mejora de controles",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A09-046",
+  "area": "A09",
+  "subarea": "RBAC/ABAC",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Proponga un modelo de autorización para un sistema con encuestadores, supervisores y analistas, por región.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "RBAC simplifica y ABAC acota por contexto.",
+  "justificacion": "Evita explosión de roles por región.",
+  "porQueNo": {},
+  "fuente": "nist-zt",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Roles por función combinados con atributos de región, proyecto y periodo; denegación por defecto; verificación en servidor por objeto; segregación, altas y bajas, revisión periódica y auditoría.",
+  "rubrica": [
+   {
+    "criterio": "Define roles y atributos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Aplica control en servidor y mínimo privilegio",
+    "puntos": 2
+   },
+   {
+    "criterio": "Gestiona ciclo de vida y auditoría",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A09-047",
+  "area": "A09",
+  "subarea": "Cifrado",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Compare cifrado en reposo de disco, de base de datos y de campo, indicando qué amenaza cubre cada uno.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Cada nivel protege de un adversario distinto.",
+  "justificacion": "La elección depende del modelo de amenazas.",
+  "porQueNo": {},
+  "fuente": "nist-csf",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Disco: robo físico; base (TDE): archivos y respaldos; campo o aplicación: accesos desde la base o administradores, con costo en búsquedas y gestión de claves. Ninguno sustituye el control de acceso.",
+  "rubrica": [
+   {
+    "criterio": "Explica los tres niveles",
+    "puntos": 3
+   },
+   {
+    "criterio": "Señala límites y costos",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A09-048",
+  "area": "A09",
+  "subarea": "Seguridad de APIs",
+  "competencia": "C08",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Revise esta configuración y señale problemas y correcciones.",
+  "codigo": "cors: {origin: \"*\", credentials: true}\nauth: {jwt_verify: false}\nrate_limit: off\ntls_min_version: \"1.0\"",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Cada línea debilita una capa.",
+  "justificacion": "Los valores seguros deben ser los predeterminados.",
+  "porQueNo": {},
+  "fuente": "owasp",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "analisis-configuracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "CORS abierto con credenciales (rechazado por navegadores y peligroso si se refleja el origen): lista de orígenes; verificar JWT con algoritmo, emisor, audiencia y expiración; habilitar límites; exigir TLS 1.2 o superior.",
+  "rubrica": [
+   {
+    "criterio": "Detecta la falta de verificación del token",
+    "puntos": 2
+   },
+   {
+    "criterio": "Corrige CORS y TLS",
+    "puntos": 2
+   },
+   {
+    "criterio": "Aplica límites de tasa",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A09-049",
+  "area": "A09",
+  "subarea": "Auditoría",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué medida protege mejor los registros de auditoría frente a un administrador que quiera borrar sus huellas?",
+  "codigo": "",
+  "alternativas": [
+   "Comprimirlos con contraseña conocida por el mismo administrador",
+   "Rotarlos cada hora y conservar únicamente el archivo más reciente",
+   "Guardarlos en el mismo servidor con permisos de administrador local y respaldo diario",
+   "Enviarlos a un repositorio separado, de solo anexado, administrado por otro rol"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La separación de funciones protege la evidencia.",
+  "justificacion": "Centralización e inmutabilidad dificultan la manipulación.",
+  "porQueNo": {
+   "0": "No impide borrado ni alteración.",
+   "1": "Destruye evidencia.",
+   "2": "El propio administrador puede alterarlos."
+  },
+  "fuente": "nist-csf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A09-050",
+  "area": "A09",
+  "subarea": "Gestión de claves",
+  "competencia": "C08",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se sospecha que una clave de firma de tokens fue copiada. ¿Qué respuesta es correcta?",
+  "codigo": "",
+  "alternativas": [
+   "Aumentar la vigencia de los tokens para reducir las firmas futuras",
+   "Publicar la clave pública nuevamente sin cambiar el par de claves",
+   "Retirarla, emitir una nueva, invalidar lo firmado con ella y revisar su uso",
+   "Mantenerla hasta la rotación anual programada para no cortar sesiones"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Una clave privada expuesta deja de ser confiable.",
+  "justificacion": "El identificador kid facilita el recambio.",
+  "porQueNo": {
+   "0": "Aumenta la exposición.",
+   "1": "El par comprometido sigue vigente.",
+   "3": "Permite falsificar tokens."
+  },
+  "fuente": "nist-csf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ }
+]

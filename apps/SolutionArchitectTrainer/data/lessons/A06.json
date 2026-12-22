@@ -1,0 +1,523 @@
+[
+ {
+  "id": "LEC-A06-1",
+  "area": "A06",
+  "titulo": "Linux esencial para un arquitecto: permisos, procesos, systemd, red, DNS, TLS y proxy inverso",
+  "minutos": 30,
+  "competencia": "C06",
+  "objetivo": "Leer y diagnosticar un servidor Linux: interpretar permisos, controlar servicios con systemd, revisar puertos y DNS, entender TLS y ubicar un proxy inverso.",
+  "prerrequisitos": [
+   "Uso básico de la terminal",
+   "Modelo TCP/IP"
+  ],
+  "secciones": [
+   {
+    "titulo": "Permisos, usuarios y procesos",
+    "parrafos": [
+     "Cada archivo tiene dueño, grupo y tres juegos de permisos (dueño, grupo, otros), cada uno con lectura (r=4), escritura (w=2) y ejecución (x=1). El modo 750 significa dueño rwx (7), grupo r-x (5) y otros sin acceso (0). Un secreto de configuración suele ir en 600 o 640; nunca en 777. El principio de mínimo privilegio también aplica a los servicios: se ejecutan con un usuario propio sin shell y sin permisos de administrador (root).",
+     "Un proceso es un programa en ejecución con un PID. ps y top muestran consumo de CPU y memoria; kill envía señales: SIGTERM (15) pide terminar con orden y SIGKILL (9) mata sin dar oportunidad de limpiar, por lo que se usa al final. Si la memoria se agota, el kernel puede activar el OOM killer y cerrar uno de los procesos que más memoria consumen; aparece en los logs como ‘Out of memory: Killed process’."
+    ],
+    "codigo": "ls -l /etc/app/secret.env\n-rw-r----- 1 app appgrp 312 dic 21 10:02 /etc/app/secret.env\n# dueño app: lectura/escritura; grupo appgrp: lectura; otros: nada (modo 640)"
+   },
+   {
+    "titulo": "systemd y registros",
+    "parrafos": [
+     "systemd inicia y supervisa los servicios mediante unidades. Una unidad .service declara el comando, el usuario, el reinicio automático y las dependencias. Con systemctl se opera (start, stop, restart, enable para arrancar al encender, status) y con journalctl se leen los registros: journalctl -u app -n 100 --since '1 hour ago'. Es el primer lugar donde mirar cuando un servicio ‘no levanta’.",
+     "Ejemplo de diagnóstico: systemctl status app muestra ‘failed’ y journalctl revela ‘Address already in use’ en el puerto 8080. Con ss -tlnp se descubre otro proceso ocupándolo; la solución es detenerlo o cambiar el puerto, no reiniciar el servidor completo. Seguir una secuencia ordenada (estado, registros, puerto, permisos, configuración) ahorra horas."
+    ],
+    "codigo": "[Service]\nUser=app\nExecStart=/opt/app/bin/server --port 8080\nRestart=on-failure\nRestartSec=5\n# Restart reinicia tras fallo; RestartSec evita un bucle de arranques instantáneos"
+   },
+   {
+    "titulo": "Red, DNS y TLS",
+    "parrafos": [
+     "Para ver qué escucha un servidor se usa ss -tlnp (puertos TCP en escucha y proceso asociado); ip a muestra interfaces y direcciones, ip r las rutas. Un puerto abierto en el proceso pero inalcanzable desde fuera apunta casi siempre a un firewall, un grupo de seguridad o la dirección de enlace (127.0.0.1 en lugar de 0.0.0.0).",
+     "DNS traduce nombres a direcciones: un registro A apunta a una IPv4, AAAA a una IPv6, CNAME a otro nombre, MX al correo. El TTL indica cuántos segundos se puede cachear la respuesta: con TTL de 3 600, un cambio puede tardar hasta una hora en verse; antes de una migración se baja a 300. dig nombre +short permite comprobar.",
+     "TLS cifra y autentica la conexión. El servidor presenta un certificado firmado por una autoridad; el cliente valida la cadena, el nombre (SAN) y la fecha de vencimiento. Un certificado vencido o con cadena incompleta es una causa clásica de caída. Con SNI un mismo servidor sirve varios nombres con certificados distintos.",
+     "Secuencia práctica ante ‘el sitio no abre’: resolver el nombre con dig, probar la conexión al puerto 443, inspeccionar el certificado con openssl s_client y recién después mirar la aplicación. Cada paso descarta una capa distinta del modelo de red."
+    ]
+   },
+   {
+    "titulo": "Proxy inverso",
+    "parrafos": [
+     "Un proxy inverso (por ejemplo Nginx o HAProxy) recibe las peticiones de los clientes y las reenvía a servidores internos. Concentra la terminación TLS, reparte carga, aplica límites de tasa, comprime, cachea contenido estático y oculta la topología interna. No lo confundas con un proxy directo, que representa a los clientes hacia Internet. Ejemplo: el proxy escucha en 443 con el certificado y envía a tres instancias en el puerto 8080; si una falla su verificación de salud, deja de recibir tráfico. Para que la aplicación conozca la IP real del cliente, el proxy agrega la cabecera X-Forwarded-For, que solo debe confiarse si proviene de un proxy propio."
+    ],
+    "diagrama": {
+     "titulo": "Proxy inverso",
+     "nodos": [
+      {
+       "id": "u",
+       "label": "Usuario",
+       "tipo": "cliente",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "p",
+       "label": "Proxy inverso TLS",
+       "tipo": "seguridad",
+       "col": 1,
+       "fila": 1
+      },
+      {
+       "id": "a1",
+       "label": "App 1",
+       "tipo": "servicio",
+       "col": 3,
+       "fila": 0
+      },
+      {
+       "id": "a2",
+       "label": "App 2",
+       "tipo": "servicio",
+       "col": 3,
+       "fila": 1
+      },
+      {
+       "id": "a3",
+       "label": "App 3",
+       "tipo": "servicio",
+       "col": 3,
+       "fila": 2
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "u",
+       "a": "p",
+       "label": "HTTPS 443"
+      },
+      {
+       "de": "p",
+       "a": "a1",
+       "label": "HTTP 8080"
+      },
+      {
+       "de": "p",
+       "a": "a2",
+       "label": "HTTP 8080"
+      },
+      {
+       "de": "p",
+       "a": "a3",
+       "label": "HTTP 8080"
+      }
+     ]
+    }
+   }
+  ],
+  "claves": [
+   "Permisos en octal: 4 lectura, 2 escritura, 1 ejecución.",
+   "Servicios con usuario propio y mínimo privilegio.",
+   "SIGTERM antes que SIGKILL; el OOM killer deja rastro en los logs.",
+   "systemctl opera servicios y journalctl muestra sus registros.",
+   "ss revisa puertos; escuchar en 127.0.0.1 no es accesible desde fuera.",
+   "El TTL de DNS determina cuánto tarda en propagarse un cambio.",
+   "Certificados: cadena, nombre y vencimiento son las tres verificaciones."
+  ],
+  "trampas": [
+   "Resolver un permiso denegado con chmod 777.",
+   "Matar con SIGKILL como primera opción.",
+   "Cambiar un DNS sin bajar antes el TTL.",
+   "Olvidar que el proxy oculta la IP real del cliente."
+  ],
+  "enExamen": [
+   "Interpretar un listado ls -l o un modo octal.",
+   "Servicio que no levanta: journalctl, permisos, puerto ocupado, variable faltante.",
+   "Error de certificado: vencimiento, cadena o nombre que no coincide."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué significa chmod 640?",
+    "r": "Dueño lee y escribe, grupo lee, otros nada."
+   },
+   {
+    "p": "¿Diferencia entre SIGTERM y SIGKILL?",
+    "r": "SIGTERM pide cierre ordenado; SIGKILL fuerza el cierre sin limpieza."
+   },
+   {
+    "p": "¿Qué comando ve los puertos en escucha?",
+    "r": "ss -tlnp."
+   },
+   {
+    "p": "¿Por qué bajar el TTL antes de migrar?",
+    "r": "Para que el cambio de IP se propague en minutos y no en horas."
+   },
+   {
+    "p": "Funciones de un proxy inverso",
+    "r": "Terminar TLS, balancear, limitar tasa, cachear y ocultar la topología interna."
+   }
+  ],
+  "etiquetas": [
+   "linux",
+   "permisos",
+   "systemd",
+   "red",
+   "dns",
+   "tls",
+   "proxy",
+   "log"
+  ],
+  "fuentes": [
+   "linux",
+   "rfc9110"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A06-2",
+  "area": "A06",
+  "titulo": "Infraestructura: virtualización, modelos de nube, IaaS/PaaS/SaaS, IaC y FinOps",
+  "minutos": 28,
+  "competencia": "C06",
+  "objetivo": "Comparar virtualización y contenedores, elegir modelo de despliegue y de servicio, describir infraestructura como código con Terraform y razonar sobre costos con FinOps.",
+  "prerrequisitos": [
+   "Linux esencial",
+   "Conceptos de red y almacenamiento"
+  ],
+  "secciones": [
+   {
+    "titulo": "Virtualización y contenedores",
+    "parrafos": [
+     "Un hipervisor divide un servidor físico en varias máquinas virtuales, cada una con su sistema operativo completo y aislamiento fuerte. Los de tipo 1 corren directamente sobre el hardware (productivos) y los de tipo 2 sobre un sistema operativo anfitrión (estaciones de trabajo). Un contenedor comparte el kernel del anfitrión y aísla procesos, por lo que arranca en segundos y ocupa megabytes, a costa de un aislamiento menor. Se usan juntos: contenedores dentro de máquinas virtuales.",
+     "Ejemplo: un servidor de 64 GB de RAM puede alojar unas 7 máquinas virtuales de 8 GB (dejando memoria al hipervisor) o decenas de contenedores de 500 MB, con distinta separación entre ellos. Para cargas con requisitos estrictos de aislamiento entre instituciones se prefiere la máquina virtual.",
+     "Cuándo no usar contenedores: sistemas heredados con dependencias del kernel o licencias atadas a una máquina completa, o cargas con estado crítico donde el equipo aún no domina el almacenamiento persistente. Cuándo sí: servicios sin estado que se reproducen y escalan muchas veces al día."
+    ]
+   },
+   {
+    "titulo": "On-premise, nube e híbrida; IaaS, PaaS y SaaS",
+    "tabla": {
+     "cabeceras": [
+      "Modelo",
+      "Qué administras tú",
+      "Ejemplo",
+      "Cuándo conviene"
+     ],
+     "filas": [
+      [
+       "On-premise",
+       "Todo, desde el edificio hasta la aplicación",
+       "Centro de datos propio",
+       "Datos con restricciones, cargas estables y predecibles"
+      ],
+      [
+       "IaaS",
+       "Sistema operativo hacia arriba",
+       "Máquinas virtuales en la nube",
+       "Migrar rápido con poco cambio"
+      ],
+      [
+       "PaaS",
+       "Tu código y tus datos",
+       "Base de datos o plataforma de aplicaciones gestionada",
+       "Menos operación, equipo pequeño"
+      ],
+      [
+       "SaaS",
+       "Solo configuración y uso",
+       "Correo, ofimática, gestión documental",
+       "Funciones estándar sin desarrollo"
+      ]
+     ]
+    },
+    "parrafos": [
+     "La nube híbrida combina un entorno propio con nube pública, por ejemplo datos sensibles en el centro de datos y portales públicos en la nube con escalado en picos. La responsabilidad es compartida: el proveedor protege la infraestructura, pero la configuración, las identidades y los datos siguen siendo del cliente; muchas filtraciones en nube nacen de configuraciones erróneas, como un almacenamiento abierto por error. Antes de mover datos hay que revisar normativa, localización y salida del proveedor (portabilidad)."
+    ],
+    "diagrama": {
+     "titulo": "Nube híbrida",
+     "nodos": [
+      {
+       "id": "c",
+       "label": "Ciudadanos",
+       "tipo": "cliente",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "p",
+       "label": "Portal en nube",
+       "tipo": "servicio",
+       "col": 2,
+       "fila": 0
+      },
+      {
+       "id": "vpn",
+       "label": "Enlace privado",
+       "tipo": "seguridad",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "d",
+       "label": "Datos en sitio",
+       "tipo": "datos",
+       "col": 4,
+       "fila": 1
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "c",
+       "a": "p",
+       "label": "HTTPS"
+      },
+      {
+       "de": "p",
+       "a": "vpn",
+       "label": "consulta"
+      },
+      {
+       "de": "vpn",
+       "a": "d",
+       "label": "VPN o enlace"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Infraestructura como código y Terraform",
+    "parrafos": [
+     "Infraestructura como código (IaC) describe servidores, redes y permisos en archivos versionados en Git, revisados por pares y aplicados automáticamente. Evita el ‘servidor copo de nieve’ configurado a mano e irrepetible, permite recrear un entorno completo y deja trazabilidad. Terraform es declarativo: describes el estado deseado y la herramienta calcula las diferencias. El flujo es terraform init, terraform plan (muestra qué se creará, cambiará o destruirá) y terraform apply. El archivo de estado registra lo desplegado; debe guardarse en un backend remoto con bloqueo y acceso restringido, porque puede contener datos sensibles, y jamás subirse a Git junto con secretos.",
+     "Buenas prácticas: módulos reutilizables, ambientes separados (desarrollo, pruebas, producción), revisar siempre el plan antes de aplicar, detectar deriva (cambios manuales) y ejecutar el apply desde el pipeline de CI/CD."
+    ],
+    "codigo": "resource \"aws_s3_bucket\" \"datos\" {\n  bucket = \"inst-datos-prod\"\n}\n# terraform plan: + aws_s3_bucket.datos will be created\n# 1 to add, 0 to change, 0 to destroy"
+   },
+   {
+    "titulo": "FinOps: gobernar el costo",
+    "parrafos": [
+     "FinOps es la práctica de gestionar el gasto en nube con colaboración entre finanzas, tecnología y negocio. Sus pilares: visibilidad (etiquetar cada recurso con proyecto y responsable), optimización (ajustar tamaños, apagar ambientes fuera de horario, usar compromisos de uso para cargas estables) y operación continua con presupuestos y alertas. Ejemplo: un ambiente de pruebas de 10 máquinas que corre 24 horas pero se usa 10 horas por día en días hábiles desperdicia cerca del 70 % de su costo si no se programa su apagado. El ahorro no debe sacrificar disponibilidad: lo barato que cae en el peor momento sale caro.",
+     "Un indicador útil es el costo por transacción o por ciudadano atendido, porque relaciona el gasto con el valor entregado y permite comparar alternativas, por ejemplo dos tamaños de instancia, con una métrica común."
+    ]
+   }
+  ],
+  "claves": [
+   "La máquina virtual aísla más; el contenedor es más liviano.",
+   "IaaS, PaaS y SaaS se distinguen por quién administra cada capa.",
+   "La nube tiene responsabilidad compartida: configuración y datos son del cliente.",
+   "Híbrida es combinar sitio propio y nube con enlace seguro.",
+   "IaC versiona, revisa y repite la infraestructura.",
+   "Terraform: plan antes de apply; estado protegido y remoto.",
+   "FinOps parte de etiquetar y medir."
+  ],
+  "trampas": [
+   "Creer que migrar a la nube traslada la responsabilidad de seguridad al proveedor.",
+   "Aplicar Terraform sin revisar el plan o guardar el estado en un repositorio público.",
+   "Elegir SaaS donde hay requisitos de datos que impiden salir del país.",
+   "Reducir costos apagando recursos que sostienen la disponibilidad."
+  ],
+  "enExamen": [
+   "Piden elegir IaaS, PaaS o SaaS: razona por capacidad del equipo, control y plazo.",
+   "Interpretar una salida de terraform plan.",
+   "Caso de sobrecosto: etiquetado, dimensionamiento, apagado y compromisos."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué comparte un contenedor con el anfitrión?",
+    "r": "El kernel del sistema operativo."
+   },
+   {
+    "p": "¿Qué administra el cliente en PaaS?",
+    "r": "Su código y sus datos."
+   },
+   {
+    "p": "¿Para qué sirve terraform plan?",
+    "r": "Para ver qué cambiará antes de aplicarlo."
+   },
+   {
+    "p": "¿Por qué proteger el archivo de estado?",
+    "r": "Puede contener datos sensibles y representa lo desplegado."
+   },
+   {
+    "p": "¿Primer paso de FinOps?",
+    "r": "Etiquetar y medir el gasto para saber quién lo origina."
+   }
+  ],
+  "etiquetas": [
+   "terraform",
+   "nube",
+   "finops",
+   "costos",
+   "iac",
+   "virtualizacion"
+  ],
+  "fuentes": [
+   "terraform",
+   "docker",
+   "cncf",
+   "linux"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A06-3",
+  "area": "A06",
+  "titulo": "Dimensionamiento de capacidad: IOPS, ancho de banda, almacenamiento y concurrencia",
+  "minutos": 30,
+  "competencia": "C06",
+  "objetivo": "Estimar con fórmulas explícitas la concurrencia, el ancho de banda, el almacenamiento y las IOPS requeridas, y declarar los supuestos y márgenes.",
+  "prerrequisitos": [
+   "Aritmética básica",
+   "Infraestructura y nube"
+  ],
+  "secciones": [
+   {
+    "titulo": "Método y ley de Little",
+    "parrafos": [
+     "Dimensionar es convertir requisitos de negocio en recursos. El método: 1) estimar la carga (peticiones por segundo, usuarios, datos por día), 2) calcular el recurso con una fórmula, 3) agregar un margen para picos y crecimiento, 4) validar con una prueba de carga. Todo cálculo declara sus supuestos, porque cambia con ellos.",
+     "La ley de Little dice que el número medio de elementos en el sistema es igual a la tasa de llegada por el tiempo medio de permanencia: L = λ × W. Aplicada a un servicio, la concurrencia es la tasa de peticiones por segundo multiplicada por el tiempo de respuesta en segundos. Ejemplo resuelto: λ = 200 peticiones/s y W = 0,25 s dan L = 200 × 0,25 = 50 peticiones simultáneas. Si cada trabajador atiende una a la vez y se desea no superar 70 % de uso, se necesitan 50 / 0,70 = 71,4, es decir 72 trabajadores. Si W sube a 1 s por una base lenta, L pasa a 200: la latencia del componente más lento determina la capacidad."
+    ],
+    "codigo": "L = lambda * W\n200 req/s * 0.25 s = 50 simultaneas\nTrabajadores = 50 / 0.70 = 71.4 -> 72"
+   },
+   {
+    "titulo": "Ancho de banda",
+    "parrafos": [
+     "Ancho de banda = peticiones por segundo × tamaño de la respuesta × 8 bits por byte. Ejemplo resuelto: un portal atiende 500 peticiones/s con respuestas promedio de 200 KB. Tráfico = 500 × 200 KB = 100 000 KB/s ≈ 100 MB/s; en bits, 100 × 8 = 800 Mbps. Con un margen de 30 % para picos: 800 × 1,3 = 1 040 Mbps. Un enlace de 1 Gbps queda sin holgura, así que se justifican compresión, caché o una red CDN, o un enlace mayor. Observa que reducir la respuesta de 200 KB a 80 KB con compresión baja el requisito a 320 Mbps, antes del margen."
+    ]
+   },
+   {
+    "titulo": "Almacenamiento",
+    "parrafos": [
+     "Almacenamiento = registros por día × tamaño del registro × días de retención, y luego se multiplica por factores de índices, réplicas y holgura. Ejemplo resuelto: 2 millones de registros diarios de 1,5 KB generan 3 GB por día, es decir 1 095 GB (cerca de 1,1 TB) por año. Con índices que añaden 30 %: 1,1 × 1,3 = 1,43 TB. Con dos copias (primaria y réplica): 2,86 TB. Con 20 % de holgura para no operar al límite: 2,86 × 1,2 ≈ 3,4 TB. Falta sumar respaldos, que se calculan aparte según su política de retención. Si los datos crecen 25 % anual, se proyecta el tercer año y se decide cuándo ampliar."
+    ],
+    "diagrama": {
+     "titulo": "Cadena de cálculo",
+     "nodos": [
+      {
+       "id": "c",
+       "label": "Carga diaria",
+       "tipo": "proceso",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "t",
+       "label": "Tamaño por registro",
+       "tipo": "datos",
+       "col": 1,
+       "fila": 0
+      },
+      {
+       "id": "r",
+       "label": "Retención",
+       "tipo": "datos",
+       "col": 1,
+       "fila": 2
+      },
+      {
+       "id": "m",
+       "label": "Volumen bruto",
+       "tipo": "datos",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "h",
+       "label": "Índices, réplicas y holgura",
+       "tipo": "seguridad",
+       "col": 3,
+       "fila": 1
+      },
+      {
+       "id": "tot",
+       "label": "Capacidad total",
+       "tipo": "externo",
+       "col": 4,
+       "fila": 1
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "c",
+       "a": "m",
+       "label": "volumen"
+      },
+      {
+       "de": "t",
+       "a": "m",
+       "label": "bytes"
+      },
+      {
+       "de": "r",
+       "a": "m",
+       "label": "días"
+      },
+      {
+       "de": "m",
+       "a": "h",
+       "label": "x factor"
+      },
+      {
+       "de": "h",
+       "a": "tot",
+       "label": "resultado"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "IOPS y almacenamiento de baja latencia",
+    "parrafos": [
+     "IOPS son operaciones de entrada y salida por segundo del disco. Fórmula: IOPS de la aplicación = transacciones por segundo × operaciones de disco por transacción. Ejemplo resuelto: 1 000 transacciones/s con 3 lecturas y 2 escrituras cada una. Lecturas = 3 000/s y escrituras = 2 000/s. Si la caché absorbe 80 % de las lecturas, llegan al disco 3 000 × 0,2 = 600. Con un arreglo de espejo cuya penalización de escritura es 2, el respaldo ve 2 000 × 2 = 4 000 escrituras. Total = 600 + 4 000 = 4 600 IOPS. Con 30 % de margen: 4 600 × 1,3 ≈ 6 000 IOPS.",
+     "El rendimiento en MB/s = IOPS × tamaño del bloque: 6 000 × 8 KB = 48 000 KB/s ≈ 48 MB/s, muy por debajo del límite de un disco de estado sólido, pero el límite que manda es el de IOPS, no el de MB/s. Conviene separar el disco de registros de transacciones del disco de datos, porque su patrón es secuencial. Verifica las cifras con la prueba de carga y con las especificaciones del proveedor."
+    ]
+   }
+  ],
+  "claves": [
+   "Little: concurrencia = tasa × tiempo de respuesta.",
+   "Dimensiona con margen: para uso de 70 % divide por 0,7.",
+   "Ancho de banda: peticiones/s × tamaño × 8.",
+   "Almacenamiento: registros × tamaño × retención, luego índices, réplicas y holgura.",
+   "IOPS: transacciones/s × operaciones de disco, con caché y penalización de escritura.",
+   "Todo cálculo declara supuestos y se valida con prueba de carga."
+  ],
+  "trampas": [
+   "Olvidar los 8 bits por byte al pasar de MB a Mb.",
+   "Calcular sin índices, réplicas ni respaldos.",
+   "Dimensionar para el promedio y no para el pico.",
+   "Confundir IOPS con rendimiento en MB/s."
+  ],
+  "enExamen": [
+   "Resolver con fórmulas: muestra datos, operación y unidad en cada paso.",
+   "Cambios de supuesto: si el tiempo de respuesta se duplica, la concurrencia se duplica.",
+   "Justifica el margen y propone una prueba de carga."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "200 req/s con 0,5 s de respuesta: ¿concurrencia?",
+    "r": "100 peticiones simultáneas."
+   },
+   {
+    "p": "¿Cuántos Mbps son 50 MB/s?",
+    "r": "400 Mbps, multiplicando por 8."
+   },
+   {
+    "p": "1 millón de registros/día de 2 KB durante 30 días: ¿tamaño bruto?",
+    "r": "60 GB."
+   },
+   {
+    "p": "¿Qué es la penalización de escritura en un arreglo espejo?",
+    "r": "Cada escritura lógica se escribe dos veces en el respaldo."
+   },
+   {
+    "p": "¿Por qué agregar margen?",
+    "r": "Para absorber picos y crecimiento sin operar al límite."
+   }
+  ],
+  "etiquetas": [
+   "capacidad",
+   "iops",
+   "ancho-banda",
+   "little",
+   "almacenamiento",
+   "formula",
+   "costos"
+  ],
+  "fuentes": [
+   "linux",
+   "sre"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ }
+]

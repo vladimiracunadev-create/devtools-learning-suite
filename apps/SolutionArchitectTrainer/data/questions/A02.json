@@ -1,0 +1,3874 @@
+[
+ {
+  "id": "A02-001",
+  "area": "A02",
+  "subarea": "Monolito",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué caracteriza principalmente a una aplicación monolítica?",
+  "codigo": "",
+  "alternativas": [
+   "Se construye y despliega como una sola unidad, aunque internamente pueda estar organizada en capas o módulos",
+   "Obliga a usar una sola tabla o esquema para todo el dominio",
+   "Carece necesariamente de estructura interna y mezcla presentación, lógica de negocio y acceso a datos en los mismos archivos",
+   "Solo puede ejecutarse en una única instancia en un único servidor"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El rasgo definitorio es la unidad de despliegue.",
+  "justificacion": "Estilo arquitectónico y calidad interna son dimensiones independientes.",
+  "porQueNo": {
+   "1": "El modelo de datos no determina el estilo de despliegue",
+   "2": "Un monolito puede estar bien estructurado; la falta de estructura es un defecto de diseño, no la definición",
+   "3": "Un monolito sin estado puede replicarse detrás de un balanceador"
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-002",
+  "area": "A02",
+  "subarea": "Monolito modular",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un equipo de 6 personas construirá un sistema de gestión de solicitudes con dominio aún poco conocido, carga moderada y sin operación especializada. ¿Qué punto de partida es más razonable?",
+  "codigo": "",
+  "alternativas": [
+   "Funciones serverless independientes para cada operación de alta, baja, consulta y cambio",
+   "Monolito sin separación interna para entregar más rápido",
+   "Microservicios, uno por cada entidad del modelo de datos",
+   "Monolito modular con límites de módulo explícitos e interfaces internas"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Con dominio incierto conviene mantener barato el cambio de límites.",
+  "justificacion": "El monolito modular permite refactorizar fronteras sin contratos de red y extraer servicios más adelante.",
+  "porQueNo": {
+   "0": "Multiplica unidades desplegables y puntos de integración sin una necesidad que lo justifique",
+   "1": "Ahorra al inicio, pero dificulta evolucionar y extraer componentes",
+   "2": "Fragmentar por entidad genera acoplamiento distribuido y exige capacidad operativa que no existe"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "caso",
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-003",
+  "area": "A02",
+  "subarea": "Microservicios",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es la razón más sólida para separar un módulo como microservicio?",
+  "codigo": "",
+  "alternativas": [
+   "Se quiere que siga compartiendo tablas y transacciones con los demás módulos, pero accediendo a ellas a través de la red",
+   "Se busca reducir la latencia de las llamadas internas",
+   "Su código supera cierto número de líneas",
+   "Necesita ciclo de despliegue y escalamiento propios, con un equipo que pueda operarlo de extremo a extremo"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La autonomía de despliegue, escala y equipo es el beneficio que compensa el costo.",
+  "justificacion": "Sin esos motivos, se paga complejidad distribuida sin retorno.",
+  "porQueNo": {
+   "0": "Compartir base de datos entre servicios anula la autonomía",
+   "1": "Una llamada de red es más lenta que una llamada en proceso",
+   "2": "El tamaño del código por sí solo no justifica asumir complejidad distribuida"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-004",
+  "area": "A02",
+  "subarea": "Microservicios",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "Seleccione los costos que introducen típicamente los microservicios respecto de un monolito.",
+  "codigo": "",
+  "alternativas": [
+   "Fallos parciales de red que deben manejarse explícitamente",
+   "Mayor necesidad de observabilidad y trazas distribuidas",
+   "Obligación de desplegar todo el sistema ante cualquier cambio",
+   "Consistencia de datos entre servicios sin transacciones ACID locales",
+   "Imposibilidad de usar más de un lenguaje de programación"
+  ],
+  "correctas": [
+   0,
+   1,
+   3
+  ],
+  "explicacion": "Distribuir un sistema convierte llamadas locales en comunicación remota.",
+  "justificacion": "Cada frontera de red añade latencia, fallos parciales y coordinación de datos.",
+  "porQueNo": {
+   "2": "Eso es propio del monolito",
+   "4": "Al contrario: permiten heterogeneidad tecnológica"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-005",
+  "area": "A02",
+  "subarea": "Microservicios",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Según el diagrama, ¿cuál es el principal problema de diseño?",
+  "codigo": "Gateway -> [Solicitudes]  \\\nGateway -> [Pagos]         > [BD única: todas las tablas]\nGateway -> [Notificaciones]/",
+  "alternativas": [
+   "Falta un bus ESB entre cada servicio y la base",
+   "El gateway impide escalar los servicios",
+   "Los servicios comparten la base de datos, lo que acopla sus despliegues y esquemas",
+   "Todos los servicios deberían estar escritos en el mismo lenguaje y compartir las mismas versiones de librerías"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Un monolito distribuido combina los costos de ambos estilos.",
+  "justificacion": "La propiedad exclusiva de datos es condición para la independencia de cada servicio.",
+  "porQueNo": {
+   "0": "Un ESB no elimina el acoplamiento por esquema compartido",
+   "1": "Un gateway redundante no impide escalar los servicios que hay detrás",
+   "3": "El lenguaje no es la causa del acoplamiento mostrado"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "errores",
+   "diagrama"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-006",
+  "area": "A02",
+  "subarea": "SOA",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué diferencia suele distinguir una SOA tradicional de una arquitectura de microservicios?",
+  "codigo": "",
+  "alternativas": [
+   "SOA enfatiza la reutilización corporativa de servicios, a menudo con mediación central; los microservicios priorizan autonomía y lógica en los extremos",
+   "SOA prescinde de interfaces y contratos formales, mientras los microservicios obligan a definirlos y versionarlos para cada operación expuesta entre equipos",
+   "SOA exige contenedores y los microservicios servidores físicos",
+   "SOA es siempre síncrona y los microservicios siempre asíncronos"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Comparten la orientación a servicios, pero difieren en gobierno y granularidad.",
+  "justificacion": "La mediación central (ESB) contrasta con el principio de extremos inteligentes y canales simples.",
+  "porQueNo": {
+   "1": "Los contratos son centrales en SOA",
+   "2": "Ningún estilo impone esa infraestructura",
+   "3": "Ambos admiten los dos modos de comunicación"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-007",
+  "area": "A02",
+  "subarea": "Hexagonal",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "En arquitectura hexagonal (puertos y adaptadores), ¿qué es un adaptador de salida?",
+  "codigo": "",
+  "alternativas": [
+   "El controlador HTTP que recibe la petición del usuario, la valida e invoca al caso de uso correspondiente del núcleo",
+   "La interfaz abstracta definida por el dominio",
+   "La regla de negocio que valida una solicitud",
+   "La implementación concreta que conecta un puerto del núcleo con una tecnología externa, como una base de datos"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El núcleo declara lo que necesita y el adaptador lo cumple.",
+  "justificacion": "Así se puede sustituir la tecnología sin tocar el dominio.",
+  "porQueNo": {
+   "0": "Ese es un adaptador de entrada",
+   "1": "Esa interfaz es el puerto, no el adaptador",
+   "2": "Las reglas viven en el núcleo, no en adaptadores"
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "patrones"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-008",
+  "area": "A02",
+  "subarea": "Clean Architecture",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "El siguiente fragmento pertenece a la capa de dominio. ¿Qué principio de Clean Architecture vulnera?",
+  "codigo": "# dominio/solicitud.py\nimport psycopg2\n\nclass Solicitud:\n    def aprobar(self):\n        con = psycopg2.connect(\"dbname=app\")\n        ...",
+  "alternativas": [
+   "La segregación de interfaces, porque la clase de dominio expone un solo método público",
+   "La consistencia eventual, porque guarda de inmediato",
+   "La sustitución de Liskov, porque no hay herencia",
+   "La regla de dependencia: el dominio depende de un detalle de infraestructura"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Las dependencias deben apuntar hacia las reglas de negocio.",
+  "justificacion": "El dominio debería depender de una abstracción de repositorio implementada afuera.",
+  "porQueNo": {
+   "0": "Tener un método no viola ese principio",
+   "1": "Es una propiedad de datos distribuidos, ajena a la dependencia entre capas",
+   "2": "No existe una jerarquía de tipos que analizar"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "codigo",
+   "errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-009",
+  "area": "A02",
+  "subarea": "Serverless",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué carga se adapta mejor a funciones serverless?",
+  "codigo": "",
+  "alternativas": [
+   "Un cálculo continuo de 10 horas con estado en memoria",
+   "Procesamiento de archivos que llegan de forma esporádica, cada uno breve e independiente",
+   "Un servicio interactivo de latencia muy estricta que no puede tolerar ninguna demora por arranques en frío",
+   "Un sistema que exige controlar el kernel del servidor"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El modelo conviene cuando la demanda es irregular y el trabajo es corto.",
+  "justificacion": "Se paga por ejecución y la plataforma escala por evento.",
+  "porQueNo": {
+   "0": "Choca con los límites de duración y la naturaleza efímera de las funciones",
+   "2": "El arranque en frío puede incumplir el requisito",
+   "3": "La plataforma abstrae el sistema operativo"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "caso",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-010",
+  "area": "A02",
+  "subarea": "Event-driven",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En una arquitectura orientada a eventos, ¿qué distingue a un evento de un comando?",
+  "codigo": "",
+  "alternativas": [
+   "El comando admite cualquier número de consumidores independientes y el evento exige que exista exactamente uno",
+   "El evento siempre espera respuesta y el comando nunca",
+   "El evento se envía por HTTP y el comando por colas",
+   "El evento informa un hecho ya ocurrido; el comando solicita que se realice una acción"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Por eso los eventos se nombran en pasado, por ejemplo SolicitudAprobada.",
+  "justificacion": "El productor de un evento no sabe ni decide quién reacciona.",
+  "porQueNo": {
+   "0": "Ocurre normalmente lo contrario",
+   "1": "Los comandos suelen esperar resultado y los eventos no",
+   "2": "El transporte no define la semántica"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "patrones"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-011",
+  "area": "A02",
+  "subarea": "Event-driven",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Una arquitectura orientada a eventos elimina todo acoplamiento entre productores y consumidores.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Reduce el acoplamiento temporal y de ubicación, no el semántico.",
+  "justificacion": "Cambiar el contrato del evento puede romper consumidores.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "compromisos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige la opción correcta",
+    "puntos": 1
+   },
+   {
+    "criterio": "Explica que persiste el acoplamiento al esquema y al significado del evento",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A02-012",
+  "area": "A02",
+  "subarea": "Event sourcing",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es una consecuencia propia de adoptar event sourcing?",
+  "codigo": "",
+  "alternativas": [
+   "Deja de ser necesario cualquier modelo de lectura",
+   "Se garantiza consistencia inmediata en todas las vistas",
+   "El estado actual se reconstruye desde la secuencia de eventos y hay que versionar eventos antiguos",
+   "Los eventos almacenados deben sobrescribirse ante cada corrección para que el historial quede siempre consistente"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Da historial completo a cambio de complejidad de consulta y evolución.",
+  "justificacion": "El registro de eventos es la fuente de verdad y es de solo anexado.",
+  "porQueNo": {
+   "0": "Normalmente se requieren proyecciones para consultar con eficiencia",
+   "1": "Las proyecciones suelen actualizarse de forma asíncrona",
+   "3": "Los eventos son inmutables; se corrige con eventos compensatorios"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "patrones",
+   "compromisos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-013",
+  "area": "A02",
+  "subarea": "CQRS",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿En qué situación aporta más valor CQRS?",
+  "codigo": "",
+  "alternativas": [
+   "Cuando lectura y escritura tienen modelos y exigencias de escala muy distintos",
+   "Cuando solo existe una consulta por día",
+   "En cualquier formulario CRUD sencillo",
+   "Cuando se necesita eliminar la base de datos y conservar todo el estado solo en memoria del proceso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Separar modelos permite optimizar cada lado.",
+  "justificacion": "Si el lado de lectura se actualiza asíncronamente, hay que aceptar rezago.",
+  "porQueNo": {
+   "1": "No hay presión que justifique separar modelos",
+   "2": "Añade complejidad sin beneficio",
+   "3": "CQRS no elimina persistencia"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "patrones"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-014",
+  "area": "A02",
+  "subarea": "DDD",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "En DDD, ¿qué es un bounded context?",
+  "codigo": "",
+  "alternativas": [
+   "El máximo de usuarios que admite un módulo",
+   "Una subred aislada por un firewall",
+   "El conjunto de todas las tablas de la organización",
+   "Un límite dentro del cual un modelo y su lenguaje tienen un significado consistente"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El mismo término puede significar cosas distintas en contextos distintos.",
+  "justificacion": "Los límites explícitos evitan modelos ambiguos y guían la descomposición.",
+  "porQueNo": {
+   "0": "No es un concepto de capacidad",
+   "1": "Es un límite de modelo, no de red",
+   "2": "Un modelo corporativo único es justo lo que se evita"
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "ddd"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-015",
+  "area": "A02",
+  "subarea": "DDD",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un sistema nuevo debe consumir un legado cuyo modelo es confuso, sin contaminar el dominio nuevo. ¿Qué patrón corresponde?",
+  "codigo": "",
+  "alternativas": [
+   "Base de datos compartida entre el sistema nuevo y el legado para evitar escribir traducciones",
+   "Conformista, adoptando el modelo del legado",
+   "Núcleo compartido con el legado",
+   "Capa anticorrupción que traduzca entre ambos modelos"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La traducción queda concentrada en un punto.",
+  "justificacion": "La capa anticorrupción protege la integridad del modelo del contexto consumidor.",
+  "porQueNo": {
+   "0": "Acopla ambos sistemas al esquema",
+   "1": "Importa la confusión al dominio nuevo",
+   "2": "Compartiría precisamente el modelo que se quiere aislar"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "ddd",
+   "patrones"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-016",
+  "area": "A02",
+  "subarea": "DDD",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "¿Qué criterio es correcto para delimitar un agregado?",
+  "codigo": "",
+  "alternativas": [
+   "Agrupar lo que debe mantener invariantes en una misma transacción, procurando que sea pequeño",
+   "Crear un agregado por cada pantalla",
+   "Incluir toda entidad relacionada por una clave foránea",
+   "Permitir que otros agregados modifiquen directamente sus entidades internas para ahorrar llamadas a la raíz"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El agregado es una frontera de consistencia.",
+  "justificacion": "Entre agregados suele usarse consistencia eventual.",
+  "porQueNo": {
+   "1": "La interfaz no determina las invariantes",
+   "2": "Produce agregados enormes con contención",
+   "3": "El acceso debe pasar por la raíz del agregado"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "ddd"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-017",
+  "area": "A02",
+  "subarea": "DDD",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué es el lenguaje ubicuo en DDD?",
+  "codigo": "",
+  "alternativas": [
+   "Un formato de intercambio como XML",
+   "El lenguaje de programación oficial de la institución",
+   "El idioma inglés aplicado a todo identificador",
+   "Un vocabulario común entre expertos del dominio y desarrolladores, usado en conversaciones y código"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Reduce errores de traducción entre negocio y software.",
+  "justificacion": "El vocabulario se valida por bounded context.",
+  "porQueNo": {
+   "0": "Es vocabulario del dominio, no serialización",
+   "1": "No se refiere a lenguajes de programación",
+   "2": "La clave es el significado compartido, no el idioma"
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "ddd"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-018",
+  "area": "A02",
+  "subarea": "Patrones",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "Se necesita intercambiar en tiempo de ejecución distintos algoritmos de validación sin modificar al cliente. ¿Qué patrón encaja?",
+  "codigo": "",
+  "alternativas": [
+   "Memento",
+   "Singleton",
+   "Facade",
+   "Strategy"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Strategy encapsula cada algoritmo tras una interfaz común.",
+  "justificacion": "El cliente depende de la abstracción y recibe la implementación.",
+  "porQueNo": {
+   "0": "Guarda estados para restaurarlos",
+   "1": "Controla la cantidad de instancias, no la variación de algoritmos",
+   "2": "Simplifica un subsistema, no intercambia algoritmos"
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "patrones"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-019",
+  "area": "A02",
+  "subarea": "Patrones",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué patrón implementa el siguiente código?",
+  "codigo": "class ClienteRegistro:\n    def __init__(self, legado):\n        self.legado = legado\n    def obtener(self, rut):\n        xml = self.legado.consultar_xml(rut)\n        return xml_a_dict(xml)",
+  "alternativas": [
+   "Factory Method",
+   "Adapter",
+   "Proxy",
+   "Observer"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Convierte una interfaz existente en la que el cliente espera.",
+  "justificacion": "La clase envuelve el método consultar_xml y expone obtener devolviendo otro formato.",
+  "porQueNo": {
+   "0": "No decide qué clase instanciar",
+   "2": "Un proxy conserva la interfaz del objeto real; aquí se cambia la interfaz",
+   "3": "No hay suscriptores ni notificaciones"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "patrones",
+   "codigo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-020",
+  "area": "A02",
+  "subarea": "Patrones",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué busca el patrón bulkhead?",
+  "codigo": "",
+  "alternativas": [
+   "Reunir todas las conexiones en un único pool",
+   "Reintentar indefinidamente y sin esperas cada operación fallida hasta obtener una respuesta exitosa",
+   "Cifrar el tráfico entre componentes",
+   "Aislar recursos para que el fallo o saturación de una parte no agote los de las demás"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Como los compartimentos de un barco, contiene el daño.",
+  "justificacion": "Pools o cuotas separados limitan la propagación de fallos.",
+  "porQueNo": {
+   "0": "Es lo contrario del aislamiento",
+   "1": "Agrava la saturación",
+   "2": "No es un control de resiliencia de este patrón"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "patrones",
+   "resiliencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-021",
+  "area": "A02",
+  "subarea": "Patrones",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Para qué sirve el patrón Backend for Frontend?",
+  "codigo": "",
+  "alternativas": [
+   "Ofrecer un backend ajustado a las necesidades de cada tipo de interfaz, como móvil y web",
+   "Reemplazar la autenticación de los usuarios",
+   "Permitir que cada navegador o aplicación móvil consulte directamente la base de datos con su propio usuario",
+   "Replicar la base de datos por cada pantalla"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Evita una API genérica sobrecargada de casos particulares.",
+  "justificacion": "Cada interfaz recibe agregaciones y formatos propios, con riesgo de duplicar lógica.",
+  "porQueNo": {
+   "1": "No sustituye controles de identidad",
+   "2": "Expondría los datos y es lo contrario de una capa intermedia",
+   "3": "No trata de replicación de datos"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "patrones"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-022",
+  "area": "A02",
+  "subarea": "SOLID",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué plantea el principio de responsabilidad única?",
+  "codigo": "",
+  "alternativas": [
+   "Cada sistema debe cumplir una sola función de negocio",
+   "Solo un desarrollador puede modificar cada archivo",
+   "Cada clase debe tener un único método",
+   "Un módulo debería tener un solo motivo de cambio, ligado a un actor o responsabilidad"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Separar motivos de cambio reduce efectos colaterales.",
+  "justificacion": "Es un criterio de cohesión.",
+  "porQueNo": {
+   "0": "Se aplica a módulos, no a sistemas completos",
+   "1": "No es una regla de asignación de personas",
+   "2": "No limita la cantidad de métodos"
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "solid"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-023",
+  "area": "A02",
+  "subarea": "SOLID",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué principio se viola principalmente en este código?",
+  "codigo": "def exportar(datos, formato):\n    if formato == \"csv\": ...\n    elif formato == \"json\": ...\n    elif formato == \"xml\": ...\n    # se edita por cada formato nuevo",
+  "alternativas": [
+   "Sustitución de Liskov: una subclase altera el contrato",
+   "Segregación de interfaces: se fuerzan métodos no usados",
+   "Inversión de dependencias: la función recibe datos primitivos en lugar de recibir una interfaz",
+   "Abierto/cerrado: cada formato nuevo obliga a modificar la función existente"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El comportamiento debería extenderse agregando implementaciones.",
+  "justificacion": "Un registro de exportadores o polimorfismo evita la cadena de condicionales.",
+  "porQueNo": {
+   "0": "No hay subclases",
+   "1": "No hay interfaces amplias",
+   "2": "La función sí recibe parámetros y no es ese el problema central"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "solid",
+   "codigo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-024",
+  "area": "A02",
+  "subarea": "SOLID",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "vf",
+  "enunciado": "Si una subclase lanza una excepción en una operación que el contrato del tipo base promete soportar, se vulnera el principio de sustitución de Liskov.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Una subclase debe respetar el contrato observable.",
+  "justificacion": "Debilitar garantías del tipo base rompe la sustituibilidad.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 150,
+  "puntaje": 2,
+  "etiquetas": [
+   "solid"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige la opción correcta",
+    "puntos": 1
+   },
+   {
+    "criterio": "Explica que el cliente del tipo base deja de poder usar la subclase sin cambiar su comportamiento",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A02-025",
+  "area": "A02",
+  "subarea": "Acoplamiento",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "El servicio A llama síncronamente a B, B a C y C a D. Cada uno tiene 99,9 % de disponibilidad independiente. ¿Qué disponibilidad aproximada tiene la operación completa?",
+  "codigo": "",
+  "alternativas": [
+   "97,0 %",
+   "99,99 %",
+   "99,9 %",
+   "99,6 %"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Cada dependencia síncrona obligatoria reduce la disponibilidad total.",
+  "justificacion": "0,999^4 ≈ 0,996, suponiendo fallos independientes.",
+  "porQueNo": {
+   "0": "Sobrestima la pérdida: 0,999 elevado a 4 es cerca de 0,996",
+   "1": "Encadenar no mejora la disponibilidad",
+   "2": "Las dependencias en serie se multiplican; no se conserva la de uno"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-026",
+  "area": "A02",
+  "subarea": "12-factor",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "Según Twelve-Factor, ¿dónde debe ubicarse la configuración que varía entre ambientes?",
+  "codigo": "",
+  "alternativas": [
+   "En una rama de Git por cada ambiente",
+   "En constantes dentro del código fuente",
+   "En variables de entorno, separada del código",
+   "En la imagen, reconstruida para cada ambiente"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El mismo build debe poder desplegarse en cualquier ambiente.",
+  "justificacion": "El factor III separa estrictamente configuración y código.",
+  "porQueNo": {
+   "0": "Provoca divergencia del código",
+   "1": "Obliga a cambiar código por ambiente",
+   "3": "Rompe la promoción del mismo artefacto"
+  },
+  "fuente": "12factor",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "12factor",
+   "configuracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-027",
+  "area": "A02",
+  "subarea": "12-factor",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué hallazgo es el más grave en esta configuración?",
+  "codigo": "# config/prod.yaml (en el repositorio)\nserver:\n  port: 8080\nlog_level: INFO\ndb:\n  user: app\n  password: \"EjemploFicticio123\"",
+  "alternativas": [
+   "El nivel de log es INFO",
+   "Hay una credencial escrita en un archivo versionado",
+   "El puerto se define mediante configuración",
+   "Se usa el puerto 8080"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Los secretos no deben vivir en el repositorio.",
+  "justificacion": "Debe retirarse, rotarse e inyectarse desde un gestor de secretos o el entorno.",
+  "porQueNo": {
+   "0": "No representa un riesgo relevante por sí mismo",
+   "2": "Es una práctica aceptable",
+   "3": "Es un puerto habitual de aplicación"
+  },
+  "fuente": "12factor",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "12factor",
+   "configuracion",
+   "errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-028",
+  "area": "A02",
+  "subarea": "12-factor",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Una aplicación guarda la sesión en la memoria de cada instancia. ¿Qué cambio facilita el escalamiento horizontal?",
+  "codigo": "",
+  "alternativas": [
+   "Asignar mucha más memoria a una única instancia para que conserve allí todas las sesiones",
+   "Agregar más instancias sin cambiar nada",
+   "Externalizar la sesión a un almacén compartido o usar un token verificable sin estado",
+   "Desactivar el balanceador"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Los procesos sin estado son intercambiables.",
+  "justificacion": "El factor VI recomienda procesos stateless con estado en servicios de respaldo.",
+  "porQueNo": {
+   "0": "Es escalamiento vertical y mantiene el estado local",
+   "1": "Los usuarios perderían sesión al cambiar de instancia",
+   "3": "Impide distribuir la carga"
+  },
+  "fuente": "12factor",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "12factor",
+   "escalabilidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-029",
+  "area": "A02",
+  "subarea": "12-factor",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cómo trata Twelve-Factor los logs de la aplicación?",
+  "codigo": "",
+  "alternativas": [
+   "Como datos que deben guardarse en la base transaccional",
+   "Como archivos locales que la propia aplicación rota, comprime y archiva en cada servidor",
+   "Como un flujo de eventos escrito a la salida estándar, que el entorno recolecta",
+   "Como información que se descarta en producción"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La aplicación no gestiona el destino de sus logs.",
+  "justificacion": "El factor XI separa emisión de recolección y almacenamiento.",
+  "porQueNo": {
+   "0": "Carga la base de negocio sin necesidad",
+   "1": "Delega mal una función del entorno de ejecución",
+   "3": "Se perdería capacidad de diagnóstico"
+  },
+  "fuente": "12factor",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "12factor"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-030",
+  "area": "A02",
+  "subarea": "12-factor",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "Twelve-Factor recomienda mantener los ambientes de desarrollo y producción lo más similares posible.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "La paridad reduce fallos que solo aparecen en producción.",
+  "justificacion": "Es el factor X.",
+  "porQueNo": {},
+  "fuente": "12factor",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "12factor"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige la opción correcta",
+    "puntos": 1
+   },
+   {
+    "criterio": "Menciona la reducción de brechas de tiempo, personas o herramientas",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A02-031",
+  "area": "A02",
+  "subarea": "RNF",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es un requisito no funcional correctamente formulado?",
+  "codigo": "",
+  "alternativas": [
+   "El 95 % de las consultas responde en menos de 2 segundos con 500 usuarios concurrentes",
+   "La solución debe usar la mejor tecnología",
+   "El sistema debe ser muy rápido",
+   "El usuario puede registrar una solicitud"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Un RNF útil incluye métrica, umbral y condición.",
+  "justificacion": "Solo así puede probarse y negociarse.",
+  "porQueNo": {
+   "1": "No define un atributo ni un criterio de aceptación",
+   "2": "No es medible ni verificable",
+   "3": "Es un requisito funcional"
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "rnf"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-032",
+  "area": "A02",
+  "subarea": "RNF",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Negocio pide que el sistema esté «siempre disponible». ¿Cuál es la mejor respuesta del arquitecto?",
+  "codigo": "",
+  "alternativas": [
+   "Acordar un objetivo medible según impacto y costo, con ventana de medición y exclusiones",
+   "Comprometer el valor más alto que publique cualquier proveedor de nube para alguno de sus servicios",
+   "Ignorar el requisito por ser ambiguo",
+   "Comprometer 100 % de disponibilidad"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El arquitecto traduce deseos en objetivos verificables.",
+  "justificacion": "Cada nueve adicional eleva costo y complejidad.",
+  "porQueNo": {
+   "1": "Puede encarecer sin necesidad y no considera la cadena completa",
+   "2": "Debe precisarse, no descartarse",
+   "3": "No es alcanzable de forma realista"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "rnf",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-033",
+  "area": "A02",
+  "subarea": "RNF",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cuánto tiempo de indisponibilidad permite aproximadamente un objetivo de 99,9 % en un mes de 30 días?",
+  "codigo": "",
+  "alternativas": [
+   "Unos 4 minutos",
+   "Unas 7 horas",
+   "Unos 43 minutos",
+   "Unos 26 segundos"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El presupuesto de error es 0,1 % del periodo.",
+  "justificacion": "30×24×60 = 43 200 minutos; 0,1 % son 43,2.",
+  "porQueNo": {
+   "0": "Corresponde aproximadamente a 99,99 %",
+   "1": "Corresponde aproximadamente a 99 %",
+   "3": "Corresponde aproximadamente a 99,999 %"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "rnf"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-034",
+  "area": "A02",
+  "subarea": "RNF",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "Seleccione los atributos que corresponden a mantenibilidad o evolución del software.",
+  "codigo": "",
+  "alternativas": [
+   "Cifrado de datos en tránsito",
+   "Modularidad que limite el impacto de los cambios",
+   "Facilidad para probar componentes de forma aislada",
+   "Tiempo de respuesta bajo carga pico",
+   "Cumplimiento del RPO tras un desastre"
+  ],
+  "correctas": [
+   1,
+   2
+  ],
+  "explicacion": "La mantenibilidad mide el costo de cambiar.",
+  "justificacion": "Modularidad y capacidad de prueba son subcaracterísticas reconocidas.",
+  "porQueNo": {
+   "0": "Es un atributo de seguridad",
+   "3": "Es rendimiento",
+   "4": "Es recuperabilidad"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "rnf"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-035",
+  "area": "A02",
+  "subarea": "RNF",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Un portal público recibirá postulaciones con un pico concentrado las últimas 48 horas. Proponga tres requisitos no funcionales medibles y cómo verificaría cada uno.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "La calidad se especifica antes de diseñar.",
+  "justificacion": "Los picos previsibles exigen pruebas de capacidad previas.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 360,
+  "puntaje": 5,
+  "etiquetas": [
+   "rnf",
+   "diseno",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Formula tres atributos distintos y pertinentes al caso",
+    "puntos": 2
+   },
+   {
+    "criterio": "Cada uno tiene métrica, umbral y condición",
+    "puntos": 2
+   },
+   {
+    "criterio": "Indica un método de verificación realista",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Ejemplo: capacidad (p95 de envío bajo 3 s con 3 veces el pico estimado, verificado con prueba de carga); disponibilidad (99,9 % durante la ventana, medida con monitoreo sintético); integridad y recuperación (ninguna postulación confirmada se pierde, RPO cercano a 0, verificado con simulacro de falla y conciliación). Los valores se acuerdan con negocio."
+ },
+ {
+  "id": "A02-036",
+  "area": "A02",
+  "subarea": "Escalabilidad",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué es el escalamiento horizontal?",
+  "codigo": "",
+  "alternativas": [
+   "Agregar más instancias o nodos que se reparten el trabajo",
+   "Separar el código en más archivos",
+   "Agregar CPU y memoria al mismo servidor",
+   "Aumentar el plazo máximo de respuesta que se permite a las peticiones en cola"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Se crece en cantidad, no en tamaño.",
+  "justificacion": "Requiere componentes replicables y distribución de carga.",
+  "porQueNo": {
+   "1": "No modifica la capacidad de ejecución",
+   "2": "Eso es escalamiento vertical",
+   "3": "No aumenta capacidad"
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "escalabilidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-037",
+  "area": "A02",
+  "subarea": "Escalabilidad",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Al duplicar instancias de la aplicación, el rendimiento no mejora y la base de datos opera al 100 % de CPU. ¿Qué debe hacerse primero?",
+  "codigo": "",
+  "alternativas": [
+   "Seguir agregando instancias de la aplicación hasta que el tiempo de respuesta vuelva a bajar",
+   "Analizar consultas, índices y carga de la base, que es el cuello de botella",
+   "Migrar de inmediato a microservicios",
+   "Aumentar el tamaño del balanceador"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Escalar lo que no está saturado no sirve.",
+  "justificacion": "La medición identifica la restricción antes de rediseñar.",
+  "porQueNo": {
+   "0": "Aumentaría la presión sobre la base",
+   "2": "No resuelve consultas ineficientes",
+   "3": "El balanceador no es el recurso saturado"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "escalabilidad",
+   "errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-038",
+  "area": "A02",
+  "subarea": "Escalabilidad",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué problema atienden principalmente las réplicas de lectura?",
+  "codigo": "",
+  "alternativas": [
+   "Distribuir consultas de lectura, aceptando posible rezago de replicación",
+   "Multiplicar la capacidad de escritura",
+   "Sustituir los respaldos",
+   "Garantizar lecturas siempre actualizadas con replicación asíncrona"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Alivian el primario en cargas dominadas por lectura.",
+  "justificacion": "La aplicación debe decidir qué lecturas toleran rezago.",
+  "porQueNo": {
+   "1": "Todas las escrituras siguen llegando al primario y se replican",
+   "2": "Un borrado erróneo también se replica",
+   "3": "Con replicación asíncrona puede haber datos atrasados"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "escalabilidad",
+   "datos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-039",
+  "area": "A02",
+  "subarea": "Escalabilidad",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Al particionar (sharding) por fecha una tabla que recibe inserciones siempre del día actual, ¿qué riesgo es más probable?",
+  "codigo": "",
+  "alternativas": [
+   "Que se pierda el soporte de índices",
+   "Que desaparezca la necesidad de respaldos",
+   "Que las consultas por fecha sean imposibles",
+   "Que un solo shard concentre casi todas las escrituras"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Una clave monotónica genera puntos calientes.",
+  "justificacion": "La clave de partición debe considerar la distribución de escrituras y los patrones de consulta.",
+  "porQueNo": {
+   "0": "El sharding no elimina los índices locales",
+   "1": "Cada shard sigue requiriendo respaldo",
+   "2": "Las consultas por rango de fecha suelen favorecerse"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "datos",
+   "compromisos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-040",
+  "area": "A02",
+  "subarea": "Caché",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Se quiere cachear consultas de un catálogo que cambia pocas veces al día. Describa la estrategia, cómo invalidaría y qué riesgos controlaría.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "La caché cambia consistencia por latencia.",
+  "justificacion": "La antigüedad aceptable debe ser una decisión explícita.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 360,
+  "puntaje": 5,
+  "etiquetas": [
+   "escalabilidad",
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Propone un patrón de caché y justifica el TTL",
+    "puntos": 2
+   },
+   {
+    "criterio": "Explica la invalidación ante cambios",
+    "puntos": 2
+   },
+   {
+    "criterio": "Identifica al menos un riesgo y su control",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Cache-aside con TTL acorde a la antigüedad tolerable e invalidación explícita al publicar cambios; claves versionadas; protección ante estampida (bloqueo por clave o jitter en TTL); degradación a la base si la caché falla; métricas de tasa de aciertos; no cachear datos personales en cachés compartidas."
+ },
+ {
+  "id": "A02-041",
+  "area": "A02",
+  "subarea": "Balanceo",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Para qué sirven las verificaciones de salud en un balanceador?",
+  "codigo": "",
+  "alternativas": [
+   "Para garantizar que no existan errores de software",
+   "Para respaldar las instancias",
+   "Para cifrar los datos almacenados",
+   "Para dejar de enviar tráfico a instancias que no pueden atenderlo"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El balanceador necesita saber qué destinos están aptos.",
+  "justificacion": "La verificación debe reflejar capacidad real sin ser tan profunda que propague fallos.",
+  "porQueNo": {
+   "0": "Solo detectan las condiciones que verifican",
+   "1": "No generan copias de datos",
+   "2": "No es su función"
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "balanceo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-042",
+  "area": "A02",
+  "subarea": "Balanceo",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué capacidad distingue a un balanceador de capa 7 de uno de capa 4?",
+  "codigo": "",
+  "alternativas": [
+   "No puede terminar TLS",
+   "Elimina la necesidad de contar con varias instancias de la aplicación detrás de él",
+   "Es el único que reparte conexiones TCP",
+   "Puede enrutar según elementos de la petición HTTP, como ruta o cabeceras"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La capa 7 entiende el protocolo de aplicación.",
+  "justificacion": "La capa 4 decide con direcciones y puertos.",
+  "porQueNo": {
+   "0": "Los de capa 7 suelen terminar TLS",
+   "1": "Balancear presupone destinos a los que repartir",
+   "2": "El de capa 4 reparte conexiones TCP"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "balanceo",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-043",
+  "area": "A02",
+  "subarea": "Balanceo",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Con esta configuración, algunos usuarios pierden la sesión intermitentemente. ¿Cuál es la causa más probable?",
+  "codigo": "upstream app {            # round-robin\n  server app1:8000;\n  server app2:8000;\n  server app3:8000;\n}\n# la aplicación usa sesiones en memoria local",
+  "alternativas": [
+   "El balanceador escucha en el puerto 443 y por eso descarta las cookies de sesión de los usuarios",
+   "La sesión se guarda localmente y round-robin envía peticiones a instancias distintas",
+   "Round-robin impide usar HTTPS",
+   "Hay más de dos servidores"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El síntoma intermitente delata estado local.",
+  "justificacion": "Se corrige externalizando la sesión; la afinidad es un paliativo con menor tolerancia a fallos.",
+  "porQueNo": {
+   "0": "El puerto no causa pérdida de sesión",
+   "2": "El algoritmo no afecta el cifrado",
+   "3": "La cantidad no es el problema si no hay estado local"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "balanceo",
+   "errores",
+   "configuracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-044",
+  "area": "A02",
+  "subarea": "Alta disponibilidad",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué es un punto único de falla?",
+  "codigo": "",
+  "alternativas": [
+   "El primer elemento que aparece en el diagrama",
+   "El componente con más líneas de código",
+   "Cualquier componente con redundancia activa",
+   "Un componente cuya caída detiene el servicio porque no tiene alternativa"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La alta disponibilidad busca eliminar esos puntos.",
+  "justificacion": "Deben revisarse también balanceador, DNS, almacenamiento y red.",
+  "porQueNo": {
+   "0": "La posición en el dibujo no es relevante",
+   "1": "No depende del tamaño",
+   "2": "La redundancia es precisamente su remedio"
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "ha"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-045",
+  "area": "A02",
+  "subarea": "Alta disponibilidad",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Se requiere que el servicio sobreviva a la caída de una zona. ¿Qué punto único de falla queda en el diagrama?",
+  "codigo": "LB (redundante, zonas 1 y 2)\n |- app-a (zona 1) --+\n |- app-b (zona 2) --+--> BD única (zona 1)",
+  "alternativas": [
+   "El balanceador, descrito como redundante entre zonas",
+   "Ninguno, porque hay dos aplicaciones",
+   "Las instancias de aplicación, por estar en dos zonas",
+   "La base de datos, con una sola instancia en la zona 1"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La disponibilidad la limita el eslabón sin redundancia.",
+  "justificacion": "Se necesita una réplica en otra zona y conmutación probada.",
+  "porQueNo": {
+   "0": "El diagrama indica que es redundante",
+   "1": "La redundancia de aplicación no protege los datos",
+   "2": "Están redundadas entre zonas"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "ha",
+   "diagrama"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-046",
+  "area": "A02",
+  "subarea": "Alta disponibilidad",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Tener replicación síncrona entre dos nodos hace innecesarios los respaldos.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Replicación y respaldo responden a riesgos distintos.",
+  "justificacion": "Los respaldos permiten volver a un punto anterior.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "ha",
+   "continuidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige la opción correcta",
+    "puntos": 1
+   },
+   {
+    "criterio": "Explica que errores lógicos, borrados o corrupción también se replican",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A02-047",
+  "area": "A02",
+  "subarea": "Alta disponibilidad",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "En un clúster con consenso por mayoría de 5 nodos, ¿cuántas caídas puede tolerar y seguir confirmando escrituras?",
+  "codigo": "",
+  "alternativas": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Se necesitan 3 de 5 para decidir.",
+  "justificacion": "Un sistema de mayoría con 2f+1 nodos tolera f fallos.",
+  "porQueNo": {
+   "0": "Con 4 nodos vivos aún hay mayoría; se toleran más",
+   "2": "Quedarían 2 de 5, sin mayoría",
+   "3": "Un solo nodo no forma quorum"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "ha",
+   "consistencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-048",
+  "area": "A02",
+  "subarea": "CAP",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "En el teorema CAP, ¿qué significa la tolerancia a particiones?",
+  "codigo": "",
+  "alternativas": [
+   "La base admite tablas particionadas",
+   "El sistema sigue operando aunque la red pierda o retrase mensajes entre nodos",
+   "Cada usuario ve solo sus datos",
+   "El almacenamiento puede dividirse en varios volúmenes sin detener el servicio de base de datos"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Partición es una ruptura de comunicación.",
+  "justificacion": "En un sistema distribuido real no puede descartarse.",
+  "porQueNo": {
+   "0": "CAP no trata de particionado de tablas",
+   "2": "Eso es control de acceso",
+   "3": "No es un concepto de almacenamiento local"
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "cap"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-049",
+  "area": "A02",
+  "subarea": "CAP",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Durante una partición, un sistema rechaza escrituras en el lado minoritario para no divergir. ¿Qué está priorizando?",
+  "codigo": "",
+  "alternativas": [
+   "Disponibilidad sobre consistencia",
+   "Escalabilidad sobre seguridad",
+   "Consistencia sobre disponibilidad",
+   "Latencia sobre consistencia, sin fallos"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Ante partición debe elegirse entre C y A.",
+  "justificacion": "Rechazar solicitudes evita estados contradictorios.",
+  "porQueNo": {
+   "0": "Aceptaría escrituras en ambos lados",
+   "1": "No es el compromiso descrito por CAP",
+   "3": "El escenario sí tiene una partición"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "cap",
+   "compromisos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-050",
+  "area": "A02",
+  "subarea": "PACELC",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué agrega PACELC respecto de CAP?",
+  "codigo": "",
+  "alternativas": [
+   "Que las particiones de red nunca ocurren",
+   "Que se pueden tener las tres propiedades de CAP durante una partición",
+   "Que la seguridad reemplaza a la disponibilidad",
+   "Que aun sin particiones existe un compromiso entre latencia y consistencia"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "PAC: en partición, A o C; ELC: si no, L o C.",
+  "justificacion": "Coordinar réplicas cuesta latencia en operación normal.",
+  "porQueNo": {
+   "0": "PACELC parte de que pueden ocurrir",
+   "1": "No levanta la restricción de CAP",
+   "2": "No trata de seguridad"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "pacelc"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-051",
+  "area": "A02",
+  "subarea": "Consistencia",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué promete la consistencia eventual?",
+  "codigo": "",
+  "alternativas": [
+   "Que las réplicas convergerán si dejan de producirse nuevas actualizaciones",
+   "Que las escrituras se descartan bajo carga",
+   "Que los datos pueden divergir para siempre",
+   "Que toda lectura en cualquier réplica refleja de inmediato la última escritura confirmada"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Permite lecturas temporalmente atrasadas.",
+  "justificacion": "Se debe diseñar la experiencia para tolerar ese rezago.",
+  "porQueNo": {
+   "1": "No implica pérdida de datos",
+   "2": "Se exige convergencia",
+   "3": "Eso es consistencia fuerte o linealizable"
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "consistencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-052",
+  "area": "A02",
+  "subarea": "Consistencia",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un usuario actualiza su correo y, al recargar, ve el anterior porque se lee una réplica atrasada. ¿Qué garantía resolvería el síntoma sin exigir consistencia fuerte para todos?",
+  "codigo": "",
+  "alternativas": [
+   "Escrituras monotónicas",
+   "Aislamiento de lectura no confirmada",
+   "Leer las propias escrituras (read-your-writes)",
+   "Aumentar el TTL de la caché"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Basta una garantía de sesión.",
+  "justificacion": "Puede lograrse leyendo del primario tras escribir o exigiendo una versión mínima.",
+  "porQueNo": {
+   "0": "Ordena las escrituras de un cliente, pero no asegura que su lectura las vea",
+   "1": "Es un nivel transaccional que no resuelve el rezago de réplicas",
+   "3": "Prolongaría la vista antigua"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "consistencia",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-053",
+  "area": "A02",
+  "subarea": "CAP",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "vf",
+  "enunciado": "Según CAP, un sistema distribuido debe sacrificar permanentemente consistencia o disponibilidad aunque no haya particiones.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La lectura «elija dos de tres» simplifica en exceso.",
+  "justificacion": "Sin partición pueden ofrecerse ambas; el compromiso restante es de latencia (PACELC).",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 150,
+  "puntaje": 2,
+  "etiquetas": [
+   "cap"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige la opción correcta",
+    "puntos": 1
+   },
+   {
+    "criterio": "Explica que el compromiso de CAP se refiere al periodo de partición",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A02-054",
+  "area": "A02",
+  "subarea": "Consistencia",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Con N=3 réplicas y quórum estricto, ¿qué configuración asegura que los conjuntos de lectura y escritura se solapen?",
+  "codigo": "",
+  "alternativas": [
+   "W=1 y R=2",
+   "W=2 y R=1",
+   "W=1 y R=1",
+   "W=2 y R=2"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La condición es R+W>N.",
+  "justificacion": "El solapamiento es necesario, aunque por sí solo no asegura linealizabilidad en presencia de escrituras concurrentes.",
+  "porQueNo": {
+   "0": "1+2 es igual a 3, sin solapamiento garantizado",
+   "1": "2+1 es igual a 3, sin solapamiento garantizado",
+   "2": "1+1 no supera 3; puede leerse una réplica sin el dato"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "consistencia",
+   "datos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-055",
+  "area": "A02",
+  "subarea": "Strangler",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿En qué consiste el patrón strangler fig?",
+  "codigo": "",
+  "alternativas": [
+   "Duplicar el legado en otro servidor",
+   "Reemplazar funcionalidades gradualmente, desviando tráfico desde el legado hacia componentes nuevos",
+   "Congelar el legado sin reemplazarlo",
+   "Reescribir todo el sistema en paralelo y cambiar a todos los usuarios de una sola vez en una fecha"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El sistema nuevo crece alrededor del antiguo hasta sustituirlo.",
+  "justificacion": "Cada incremento entrega valor y limita el riesgo.",
+  "porQueNo": {
+   "0": "Solo replica el problema",
+   "2": "No moderniza",
+   "3": "Es una migración big bang"
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "strangler",
+   "legacy"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-056",
+  "area": "A02",
+  "subarea": "Strangler",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En el diagrama de migración, ¿qué función cumple la fachada?",
+  "codigo": "Clientes -> Fachada -> /solicitudes  -> Servicio nuevo\n                    -> /reportes     -> Sistema legado\n                    -> /usuarios     -> Sistema legado",
+  "alternativas": [
+   "Almacenar de forma definitiva todos los datos de ambos sistemas y sustituir a sus bases de datos",
+   "Sustituir las pruebas de equivalencia",
+   "Enrutar cada solicitud al sistema nuevo o al legado según lo ya migrado",
+   "Compilar el código legado"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La fachada oculta a los clientes el avance de la migración.",
+  "justificacion": "Permite mover rutas y revertirlas sin cambiar consumidores.",
+  "porQueNo": {
+   "0": "Es un punto de enrutamiento, no la persistencia",
+   "1": "La validación sigue siendo necesaria",
+   "3": "No interviene en la construcción"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "strangler",
+   "diagrama"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-057",
+  "area": "A02",
+  "subarea": "Migración",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué significa replatforming en una migración?",
+  "codigo": "",
+  "alternativas": [
+   "Moverla sin ningún cambio",
+   "Darla de baja",
+   "Trasladar la aplicación haciendo ajustes acotados para aprovechar la plataforma, sin rediseñarla",
+   "Reescribirla por completo con otra arquitectura"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Es un punto intermedio entre rehost y refactor.",
+  "justificacion": "Por ejemplo, cambiar a una base gestionada compatible.",
+  "porQueNo": {
+   "0": "Eso es rehosting",
+   "1": "Eso es retiro",
+   "3": "Eso es rearquitectura o reconstrucción"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "migracion",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-058",
+  "area": "A02",
+  "subarea": "Migración",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es el mayor riesgo de la doble escritura directa desde la aplicación hacia base antigua y nueva?",
+  "codigo": "",
+  "alternativas": [
+   "Que una escritura tenga éxito y la otra falle, dejando divergencia",
+   "Que sea imposible leer cualquiera de las dos",
+   "Que obligue a apagar la aplicación",
+   "Que se duplique necesariamente la clave primaria en la antigua"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "No hay atomicidad entre dos sistemas independientes.",
+  "justificacion": "Se prefiere CDC u outbox, con conciliación.",
+  "porQueNo": {
+   "1": "Ambas siguen siendo legibles",
+   "2": "Se usa justamente en operación",
+   "3": "La doble escritura no implica eso"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "migracion",
+   "datos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-059",
+  "area": "A02",
+  "subarea": "Migración",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Debe migrarse una base crítica con ventana de corte de pocos minutos y posibilidad de retorno. ¿Qué plan es más adecuado?",
+  "codigo": "",
+  "alternativas": [
+   "Cambiar la cadena de conexión hacia el destino vacío y copiar los datos históricos después, mientras los usuarios ya operan",
+   "Apagar el origen y eliminarlo antes de validar",
+   "Carga inicial, replicación de cambios, conciliación, ensayo del corte y criterio explícito de rollback",
+   "Exportar e importar todo durante la ventana, sin ensayo"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El corte breve exige que casi todo ocurra antes.",
+  "justificacion": "El rollback debe contemplar las escrituras ocurridas en el destino.",
+  "porQueNo": {
+   "0": "La aplicación operaría con datos incompletos",
+   "1": "Destruye la posibilidad de retorno",
+   "3": "El volumen puede exceder la ventana y no hay validación"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "migracion",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-060",
+  "area": "A02",
+  "subarea": "Legacy",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un sistema legado crítico no tiene pruebas ni documentación. ¿Qué primer paso reduce más el riesgo antes de modificarlo?",
+  "codigo": "",
+  "alternativas": [
+   "Dividirlo en microservicios de inmediato",
+   "Reescribirlo completo desde cero a partir de lo que el equipo recuerda sobre sus reglas de negocio",
+   "Actualizar todas sus librerías a la vez",
+   "Inventariar dependencias y capturar su comportamiento actual con pruebas de caracterización"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Primero se entiende y se protege el comportamiento.",
+  "justificacion": "Las pruebas de caracterización documentan lo que el sistema hace hoy.",
+  "porQueNo": {
+   "0": "Sin conocer dependencias, los límites serían arbitrarios",
+   "1": "Se perderían reglas implícitas",
+   "2": "Introduce muchos cambios sin red de seguridad"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "legacy",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-061",
+  "area": "A02",
+  "subarea": "Legacy",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Escenario hipotético: un sistema de 15 años procesa trámites críticos, con lógica en procedimientos almacenados y despliegues manuales. Diseñe la estrategia de modernización.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "La modernización es una secuencia de decisiones reversibles.",
+  "justificacion": "El big bang concentra el riesgo en un solo momento.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 480,
+  "puntaje": 7,
+  "etiquetas": [
+   "legacy",
+   "strangler",
+   "diseno",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Diagnostica antes de proponer tecnología",
+    "puntos": 2
+   },
+   {
+    "criterio": "Plantea migración incremental con fases",
+    "puntos": 2
+   },
+   {
+    "criterio": "Trata datos, convivencia y rollback",
+    "puntos": 2
+   },
+   {
+    "criterio": "Define métricas y criterios de retiro",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Evaluar valor y riesgo; inventariar dependencias; automatizar build, despliegue y pruebas de caracterización; introducir una fachada; extraer capacidades por bounded context comenzando por una de bajo riesgo y valor visible; capa anticorrupción; migrar datos con CDC y conciliación; criterios de rollback y de retiro; métricas de avance. No imponer microservicios ni nube."
+ },
+ {
+  "id": "A02-062",
+  "area": "A02",
+  "subarea": "Trade-offs",
+  "competencia": "C01",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "En una evaluación de arquitectura al estilo ATAM, exigir que más réplicas confirmen cada escritura de forma síncrona reduce el riesgo de perder datos, pero aumenta la latencia. ¿Cómo se clasifica esa decisión?",
+  "codigo": "",
+  "alternativas": [
+   "Requisito funcional, porque cambia lo que el usuario puede hacer",
+   "Punto de compromiso (trade-off point): afecta a varios atributos de calidad en sentidos opuestos",
+   "Punto de sensibilidad que incide en un único atributo de calidad",
+   "No riesgo, porque mejora la durabilidad y eso basta para aprobarla"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Una misma decisión favorece un atributo y perjudica otro, por lo que debe decidirse según las prioridades acordadas.",
+  "justificacion": "ATAM distingue el punto de sensibilidad, crítico para la respuesta de un atributo, del punto de compromiso, que es sensibilidad para más de un atributo a la vez.",
+  "porQueNo": {
+   "0": "No agrega ni cambia funciones; condiciona atributos de calidad",
+   "2": "Aquí se afectan al menos dos atributos: durabilidad y rendimiento",
+   "3": "Ignora el costo en latencia, que puede incumplir un objetivo acordado"
+  },
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion",
+   "atam"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-063",
+  "area": "A02",
+  "subarea": "Trade-offs",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Dos alternativas cumplen los requisitos funcionales. ¿Cómo debería decidir el arquitecto?",
+  "codigo": "",
+  "alternativas": [
+   "Elegir la tecnología más reciente",
+   "Elegir siempre la de menor costo de licencia",
+   "Compararlas contra atributos de calidad priorizados, restricciones, costo total y riesgos",
+   "Elegir la tecnología que el equipo nunca ha usado, para que adquiera experiencia durante el proyecto"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La decisión es explícitamente un compromiso.",
+  "justificacion": "Los escenarios de calidad permiten evaluar, como en ATAM.",
+  "porQueNo": {
+   "0": "La novedad no es un criterio suficiente",
+   "1": "Ignora operación, soporte y riesgo",
+   "3": "Agrega riesgo de entrega sin justificación"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-064",
+  "area": "A02",
+  "subarea": "Trade-offs",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "Al introducir comunicación asíncrona mediante un broker entre dos servicios, seleccione las consecuencias esperables.",
+  "codigo": "",
+  "alternativas": [
+   "Se obtiene una transacción atómica entre ambos servicios",
+   "Se debe tratar la posible entrega duplicada",
+   "Aparece un componente más que debe operarse y monitorearse",
+   "El resultado del consumidor queda disponible de inmediato en la misma llamada",
+   "El productor puede continuar aunque el consumidor esté caído temporalmente"
+  ],
+  "correctas": [
+   1,
+   2,
+   4
+  ],
+  "explicacion": "Se gana desacoplamiento temporal y se paga complejidad.",
+  "justificacion": "La entrega al menos una vez es habitual y exige consumidores idempotentes.",
+  "porQueNo": {
+   "0": "El broker no crea atomicidad distribuida",
+   "3": "La asincronía rompe la respuesta inmediata"
+  },
+  "fuente": "mslearn",
+  "segundos": 150,
+  "puntaje": 2,
+  "etiquetas": [
+   "comparacion",
+   "compromisos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-065",
+  "area": "A02",
+  "subarea": "Patrones",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "Una dependencia externa responde cada vez más lento y agota los hilos de su servicio. Seleccione las medidas apropiadas.",
+  "codigo": "",
+  "alternativas": [
+   "Aplicar circuit breaker con una respuesta degradada",
+   "Aislar el pool de recursos de esa dependencia",
+   "Reintentar de inmediato y sin límite",
+   "Definir timeouts acotados",
+   "Eliminar los timeouts para no perder peticiones"
+  ],
+  "correctas": [
+   0,
+   1,
+   3
+  ],
+  "explicacion": "Hay que limitar la espera y contener la propagación.",
+  "justificacion": "Timeout, breaker y bulkhead actúan de forma complementaria.",
+  "porQueNo": {
+   "2": "Multiplica la carga sobre la dependencia degradada",
+   "4": "Retiene recursos indefinidamente"
+  },
+  "fuente": "mslearn",
+  "segundos": 150,
+  "puntaje": 2,
+  "etiquetas": [
+   "resiliencia",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-066",
+  "area": "A02",
+  "subarea": "Capas",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "multiple",
+  "enunciado": "Seleccione responsabilidades propias de la capa de lógica de negocio.",
+  "codigo": "",
+  "alternativas": [
+   "Definir los colores de un botón",
+   "Coordinar los pasos de un caso de uso",
+   "Ejecutar la reorganización física de índices",
+   "Aplicar la regla que determina si una solicitud puede aprobarse"
+  ],
+  "correctas": [
+   1,
+   3
+  ],
+  "explicacion": "Las reglas del dominio no dependen de la pantalla ni del motor de datos.",
+  "justificacion": "Separar responsabilidades facilita pruebas y cambios.",
+  "porQueNo": {
+   "0": "Es presentación",
+   "2": "Es administración de datos"
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "capas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-067",
+  "area": "A02",
+  "subarea": "Serverless",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "Seleccione aspectos que deben evaluarse antes de elegir serverless.",
+  "codigo": "",
+  "alternativas": [
+   "Dependencia del proveedor en disparadores y servicios",
+   "Impacto del arranque en frío en la latencia",
+   "Límites de duración y concurrencia de la plataforma",
+   "Cantidad de discos físicos que instalará el equipo"
+  ],
+  "correctas": [
+   0,
+   1,
+   2
+  ],
+  "explicacion": "No tener servidores que administrar no elimina restricciones.",
+  "justificacion": "Costo, límites y portabilidad dependen del patrón de carga.",
+  "porQueNo": {
+   "3": "El proveedor gestiona la infraestructura física"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "serverless"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-068",
+  "area": "A02",
+  "subarea": "Clean Architecture",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "Seleccione beneficios esperables de aislar el dominio mediante puertos.",
+  "codigo": "",
+  "alternativas": [
+   "Probar reglas de negocio con dobles sin base de datos real",
+   "Cambiar un adaptador sin reescribir las reglas",
+   "Reducir siempre la cantidad de código",
+   "Eliminar la necesidad de pruebas de integración"
+  ],
+  "correctas": [
+   0,
+   1
+  ],
+  "explicacion": "El aislamiento mejora la capacidad de prueba y sustitución.",
+  "justificacion": "Tiene un costo de indirección que debe justificarse.",
+  "porQueNo": {
+   "2": "Suele añadir interfaces y mapeos",
+   "3": "Los adaptadores reales igual deben probarse"
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "hexagonal"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A02-069",
+  "area": "A02",
+  "subarea": "Monolito",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "Un monolito puede escalar horizontalmente si sus instancias no guardan estado local.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Escalar no es exclusivo de microservicios.",
+  "justificacion": "Se replica la aplicación completa; la base puede seguir siendo el límite.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "escalabilidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige la opción correcta",
+    "puntos": 1
+   },
+   {
+    "criterio": "Menciona el balanceador y el estado externalizado, o el límite de los componentes compartidos",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A02-070",
+  "area": "A02",
+  "subarea": "Microservicios",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Migrar de un monolito a microservicios mejora automáticamente el rendimiento.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La distribución puede incluso empeorar la latencia.",
+  "justificacion": "El beneficio depende de la causa del problema de rendimiento.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige la opción correcta",
+    "puntos": 1
+   },
+   {
+    "criterio": "Menciona la latencia de red o la necesidad de identificar el cuello de botella",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A02-071",
+  "area": "A02",
+  "subarea": "Balanceo",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "Poner dos instancias detrás de un único balanceador sin redundancia elimina todos los puntos únicos de falla.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El balanceador pasa a ser crítico.",
+  "justificacion": "La redundancia debe cubrir toda la ruta.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 2,
+  "etiquetas": [
+   "ha"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige la opción correcta",
+    "puntos": 1
+   },
+   {
+    "criterio": "Identifica el balanceador u otra dependencia compartida",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A02-072",
+  "area": "A02",
+  "subarea": "Monolito modular",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "La jefatura exige microservicios «porque son modernos» para un sistema interno pequeño. Redacte su recomendación.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Recomendar es explicar compromisos, no seguir modas.",
+  "justificacion": "Un ADR con criterios de revisión mantiene abierta la evolución.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 360,
+  "puntaje": 5,
+  "etiquetas": [
+   "comparacion",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Parte de necesidades y atributos de calidad",
+    "puntos": 1
+   },
+   {
+    "criterio": "Compara ventajas y costos de ambas opciones",
+    "puntos": 2
+   },
+   {
+    "criterio": "Recomienda con criterios de revisión futuros",
+    "puntos": 2
+   }
+  ],
+  "respuestaModelo": "Preguntar por los problemas y atributos de calidad; comparar monolito modular y microservicios según equipo, carga, dominio y operación; recomendar monolito modular si no hay necesidad de autonomía; definir límites y criterios medibles que justificarían extraer un servicio; registrar en un ADR."
+ },
+ {
+  "id": "A02-073",
+  "area": "A02",
+  "subarea": "Hexagonal",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Refactorice conceptualmente este caso de uso aplicando puertos y adaptadores e indique cómo lo probaría.",
+  "codigo": "def aprobar(id):\n    db = sqlserver.connect(CADENA)\n    s = db.query(\"SELECT ... WHERE id=?\", id)\n    s.estado = \"APROBADA\"\n    db.save(s)\n    smtplib.SMTP(\"correo\").sendmail(...)",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "El caso de uso debe expresar negocio y no tecnología.",
+  "justificacion": "Las dependencias se inyectan desde la composición de la aplicación.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 360,
+  "puntaje": 5,
+  "etiquetas": [
+   "hexagonal",
+   "codigo",
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Identifica los puertos necesarios",
+    "puntos": 2
+   },
+   {
+    "criterio": "Ubica los adaptadores fuera del dominio",
+    "puntos": 1
+   },
+   {
+    "criterio": "Explica pruebas unitarias y de integración",
+    "puntos": 2
+   }
+  ],
+  "respuestaModelo": "Definir puertos como RepositorioSolicitudes y Notificador; el caso de uso recibe sus implementaciones; adaptadores para SQL y SMTP fuera del núcleo; pruebas unitarias con dobles en memoria y pruebas de integración para los adaptadores; considerar el fallo del correo de forma separada de la persistencia."
+ },
+ {
+  "id": "A02-074",
+  "area": "A02",
+  "subarea": "Event-driven",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Varias unidades deben reaccionar cuando se cierra un levantamiento de datos. Diseñe la comunicación por eventos y sus resguardos.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "El diseño debe suponer duplicados y fallos.",
+  "justificacion": "Cada consumidor evoluciona de forma independiente si el contrato es compatible.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 480,
+  "puntaje": 6,
+  "etiquetas": [
+   "eda",
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Define el evento y su contrato",
+    "puntos": 2
+   },
+   {
+    "criterio": "Garantiza publicación y consumo confiables",
+    "puntos": 2
+   },
+   {
+    "criterio": "Aborda errores y observabilidad",
+    "puntos": 2
+   }
+  ],
+  "respuestaModelo": "Evento en pasado (LevantamientoCerrado) con id, versión de esquema, fecha y correlación; publicación confiable con outbox; tópico con una suscripción por consumidor; consumidores idempotentes; reintentos con backoff y DLQ; compatibilidad de esquema; monitoreo de rezago; sin datos sensibles innecesarios."
+ },
+ {
+  "id": "A02-075",
+  "area": "A02",
+  "subarea": "CAP",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Para un sistema de asignación de folios únicos y otro de contador de visitas, analice qué consistencia requiere cada uno y por qué.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "La consistencia se elige por invariante de negocio.",
+  "justificacion": "No todo el sistema necesita el mismo nivel.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 480,
+  "puntaje": 5,
+  "etiquetas": [
+   "cap",
+   "pacelc",
+   "compromisos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Analiza correctamente el caso de folios",
+    "puntos": 2
+   },
+   {
+    "criterio": "Analiza correctamente el contador",
+    "puntos": 1
+   },
+   {
+    "criterio": "Relaciona con CAP y latencia en PACELC",
+    "puntos": 2
+   }
+  ],
+  "respuestaModelo": "Folios: unicidad exige coordinación (consistencia fuerte en la asignación, o rangos exclusivos preasignados), aceptando rechazar o esperar durante particiones. Visitas: tolera consistencia eventual, agregación asíncrona y prioriza disponibilidad y latencia. Relacionar con CAP y PACELC."
+ },
+ {
+  "id": "A02-076",
+  "area": "A02",
+  "subarea": "DDD",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "En una institución, «persona» significa cosas distintas para encuestas, recursos humanos y atención ciudadana. ¿Cómo lo modelaría?",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Un modelo por contexto evita ambigüedades.",
+  "justificacion": "La integración se hace por contratos, no compartiendo tablas.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 360,
+  "puntaje": 5,
+  "etiquetas": [
+   "ddd",
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Identifica contextos separados",
+    "puntos": 2
+   },
+   {
+    "criterio": "Explica la integración entre ellos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Considera minimización o protección de datos",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Separar bounded contexts con su propio modelo; lenguaje ubicuo por contexto; relaciones mediante contratos e identificadores de correlación cuando exista base legal; mapa de contextos; capa anticorrupción donde haya legado; evitar un modelo canónico gigante."
+ },
+ {
+  "id": "A02-077",
+  "area": "A02",
+  "subarea": "Patrones",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "abierta",
+  "enunciado": "Explique con un ejemplo qué es la degradación controlada y por qué conviene.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Permite seguir prestando el servicio principal ante fallos parciales.",
+  "justificacion": "Requiere identificar de antemano las funciones críticas.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 240,
+  "puntaje": 4,
+  "etiquetas": [
+   "resiliencia"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Define el concepto",
+    "puntos": 2
+   },
+   {
+    "criterio": "Da un ejemplo que distingue lo esencial de lo accesorio",
+    "puntos": 2
+   }
+  ],
+  "respuestaModelo": "Cuando falla una función no esencial (por ejemplo, recomendaciones o estadísticas en línea), el sistema mantiene lo esencial (registrar el trámite) mostrando datos en caché o un aviso, en lugar de fallar por completo."
+ },
+ {
+  "id": "A02-078",
+  "area": "A02",
+  "subarea": "Capas",
+  "competencia": "C02",
+  "dificultad": 1,
+  "tipo": "abierta",
+  "enunciado": "Explique la diferencia entre capas lógicas (layers) y niveles físicos (tiers), con un ejemplo.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Separar lógicamente no obliga a distribuir.",
+  "justificacion": "Cada nivel físico adicional añade comunicación de red.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 240,
+  "puntaje": 4,
+  "etiquetas": [
+   "capas",
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Distingue lógico de físico",
+    "puntos": 2
+   },
+   {
+    "criterio": "Entrega un ejemplo correcto",
+    "puntos": 2
+   }
+  ],
+  "respuestaModelo": "Layers son separaciones lógicas de responsabilidad en el código (presentación, negocio, datos); tiers son unidades de despliegue separadas. Tres capas pueden ejecutarse en un solo proceso, o distribuirse en navegador, servidor de aplicación y base de datos."
+ },
+ {
+  "id": "A02-079",
+  "area": "A02",
+  "subarea": "Compromisos arquitectónicos",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Redacte un ADR breve para decidir si incorporar una caché en la consulta pública del estado de trámites, cuya base de datos se satura en horas punta.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Un ADR registra contexto, alternativas, decisión y consecuencias; una caché se justifica con medición y exige definir cuánto desfase se tolera.",
+  "justificacion": "La caché reduce lecturas repetidas a cambio de coherencia y complejidad operacional.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 480,
+  "puntaje": 5,
+  "etiquetas": [
+   "diseño",
+   "adr",
+   "cache"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Describe el contexto y las métricas que justificarían la caché",
+    "puntos": 1
+   },
+   {
+    "criterio": "Compara caché con alternativas reales (índices, réplica de lectura, ampliar recursos)",
+    "puntos": 2
+   },
+   {
+    "criterio": "Declara la decisión, la política de expiración o invalidación y sus consecuencias",
+    "puntos": 2
+   }
+  ],
+  "respuestaModelo": "Estado: propuesta. Contexto (supuesto): lecturas repetidas en horas punta y se tolera un desfase de hasta un minuto. Alternativas: optimizar consultas e índices, réplica de lectura, caché con expiración. Decisión: optimizar primero y, si la medición lo confirma, caché cache-aside con TTL de 60 s e invalidación al cambiar el estado. Consecuencias: menor carga y latencia; datos posiblemente desfasados, un componente más que operar y riesgo de estampida al expirar."
+ },
+ {
+  "id": "A02-080",
+  "area": "A02",
+  "subarea": "Alta disponibilidad",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Un servicio web con una sola instancia de aplicación y una sola base de datos debe tolerar la caída de un servidor. Proponga el diseño y cómo lo validaría.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "La redundancia solo vale si la conmutación funciona.",
+  "justificacion": "Debe probarse periódicamente y medirse contra los objetivos acordados.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 480,
+  "puntaje": 5,
+  "etiquetas": [
+   "ha",
+   "diseno",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Identifica los puntos únicos de falla",
+    "puntos": 1
+   },
+   {
+    "criterio": "Diseña redundancia de aplicación y datos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Considera split-brain y respaldos",
+    "puntos": 1
+   },
+   {
+    "criterio": "Propone una prueba de conmutación",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "Identificar puntos únicos de falla; al menos dos instancias sin estado en servidores distintos; balanceador redundante; base con réplica y conmutación que evite split-brain (quórum o árbitro); respaldos aparte; monitoreo; prueba de conmutación midiendo tiempo y pérdida de datos."
+ },
+ {
+  "id": "A02-081",
+  "area": "A02",
+  "subarea": "Event-driven",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un servicio publica el evento «SolicitudAprobada» con solo el identificador. Cada uno de los siete consumidores responde llamando a la API del emisor para obtener los datos, y el emisor cae bajo carga. ¿Qué ajuste de diseño reduce ese acoplamiento sin perder la desacoplada publicación?",
+  "codigo": "",
+  "alternativas": [
+   "Convertir el evento en un comando enviado a cada consumidor de forma síncrona",
+   "Reemplazar el identificador por una URL pública que los consumidores consulten sin autenticación",
+   "Usar event-carried state transfer: incluir en el evento los datos que los consumidores necesitan",
+   "Aumentar el tamaño del pool de hilos del emisor para absorber las consultas de retorno"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Con eventos delgados, cada consumidor vuelve al emisor y se recrea el acoplamiento temporal.",
+  "justificacion": "El event-carried state transfer entrega el estado necesario en el evento; a cambio, hay que gobernar el contrato y el tamaño del mensaje.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "eventos",
+   "acoplamiento",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Un comando dirigido y síncrono aumenta el acoplamiento temporal en vez de reducirlo.",
+   "1": "Mantiene el viaje de retorno y además debilita el control de acceso a los datos.",
+   "3": "Trata el síntoma con más capacidad, pero cada evento seguirá generando siete consultas al emisor."
+  }
+ },
+ {
+  "id": "A02-082",
+  "area": "A02",
+  "subarea": "Event-driven",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un flujo coreografiado de 12 servicios con eventos en cadena ya nadie logra entenderse: no se sabe qué paso sigue ni dónde falló una solicitud. ¿Qué cambio de diseño es más razonable?",
+  "codigo": "",
+  "alternativas": [
+   "Eliminar los eventos y encadenar llamadas síncronas directas entre los doce servicios",
+   "Consolidar los doce servicios en uno solo para evitar toda comunicación entre ellos",
+   "Introducir un process manager para el flujo largo y mantener eventos en el resto",
+   "Agregar más eventos intermedios para que cada servicio publique su estado interno al final"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La coreografía escala bien en flujos cortos; en procesos largos conviene un punto que mantenga el estado.",
+  "justificacion": "Un orquestador o process manager da visibilidad, manejo de compensaciones y estado explícito sin renunciar a los eventos de dominio.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "eventos",
+   "orquestacion",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Añade acoplamiento temporal y cascada de fallos sin resolver la visibilidad del flujo.",
+   "1": "Es una reversión drástica; basta con orquestar el flujo problemático y no abandonar los servicios.",
+   "3": "Aumenta el ruido y la dificultad para razonar sobre el flujo completo."
+  }
+ },
+ {
+  "id": "A02-083",
+  "area": "A02",
+  "subarea": "Event sourcing",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En un sistema con event sourcing, reconstruir el estado de un agregado con 300 000 eventos tarda varios segundos en cada comando. ¿Qué técnica reduce ese costo sin perder la historia?",
+  "codigo": "",
+  "alternativas": [
+   "Guardar snapshots periódicos del estado y reproducir solo los eventos posteriores al último",
+   "Eliminar los eventos antiguos una vez calculado el estado vigente para dejar solo el último",
+   "Mover el agregado a una tabla relacional y dejar de guardar eventos nuevos",
+   "Reproducir los eventos en paralelo en varios hilos para acelerar la reconstrucción"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El snapshot es una optimización de lectura: el log completo se conserva.",
+  "justificacion": "Con un snapshot el sistema carga el último estado y aplica solo los eventos posteriores, manteniendo la historia íntegra.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "event-sourcing",
+   "rendimiento"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Destruye la historia, que es la fuente de verdad en event sourcing.",
+   "2": "Abandona el modelo de eventos y pierde auditoría y capacidad de reproducción.",
+   "3": "Los eventos de un agregado son ordenados y dependen unos de otros; no se pueden aplicar en paralelo."
+  }
+ },
+ {
+  "id": "A02-084",
+  "area": "A02",
+  "subarea": "CQRS",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Tras corregir un error en la proyección de un modelo de lectura construido a partir de eventos, los datos históricos del tablero siguen mal calculados. ¿Cuál es la forma coherente de repararlos?",
+  "codigo": "",
+  "alternativas": [
+   "Corregir los eventos originales del log para que coincidan con el resultado esperado",
+   "Dejar la tabla como está y aplicar la lógica nueva únicamente a los eventos futuros",
+   "Reconstruir la proyección reproduciendo los eventos desde el log con la lógica corregida",
+   "Editar manualmente las filas incorrectas de la tabla de lectura una a una en producción"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "El modelo de lectura es derivado: puede regenerarse desde su fuente.",
+  "justificacion": "Si los eventos son la fuente de verdad, una proyección se puede descartar y reconstruir con la lógica corregida.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "cqrs",
+   "proyecciones"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Los eventos son hechos inmutables; se corrige la proyección, no la historia.",
+   "1": "El histórico seguiría erróneo y los tableros mezclarían criterios distintos.",
+   "3": "No es reproducible, es propenso a errores y deja la lógica corregida sin aplicar al histórico."
+  }
+ },
+ {
+  "id": "A02-085",
+  "area": "A02",
+  "subarea": "Event sourcing",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "El esquema del evento «DireccionActualizada» cambió: antes tenía un campo de texto y ahora tiene calle, número y comuna. El log contiene años de eventos con el esquema antiguo. ¿Cómo se maneja de forma compatible?",
+  "codigo": "",
+  "alternativas": [
+   "Aplicar upcasting al leer los eventos antiguos para transformarlos al esquema nuevo, sin reescribir el log",
+   "Descartar los eventos antiguos y reiniciar el agregado con el último estado conocido",
+   "Mantener solo el esquema antiguo y ocultar los campos nuevos a los consumidores",
+   "Reescribir todos los eventos históricos al esquema nuevo con una migración masiva"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Los eventos antiguos no se tocan: se interpretan con la versión correcta al leerlos.",
+  "justificacion": "El upcasting convierte versiones antiguas del evento a la actual en el momento de lectura, preservando la inmutabilidad del log.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "eventos",
+   "versionamiento"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Pierde auditoría y la capacidad de reconstruir el pasado.",
+   "2": "Impide la evolución del dominio y deja de satisfacer las nuevas necesidades.",
+   "3": "Modifica la historia y arriesga pérdida de información; el log debe ser inmutable."
+  }
+ },
+ {
+  "id": "A02-086",
+  "area": "A02",
+  "subarea": "ATAM",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En una evaluación ATAM se concluye que el tamaño del pool de conexiones a la base de datos determina el p95 de la consulta pública, y que un valor inadecuado pondría en riesgo el objetivo de 2 s. ¿Cómo se clasifica este hallazgo?",
+  "codigo": "",
+  "alternativas": [
+   "Punto de sensibilidad, porque una propiedad de un componente es clave para lograr el atributo de calidad",
+   "Punto de compromiso, porque mejora un atributo a costa de otro de forma explícita",
+   "Escenario de uso, porque describe una interacción típica del sistema con el usuario",
+   "No riesgo, porque la decisión ya fue tomada y está documentada en un ADR"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Sensibilidad es dependencia crítica de un parámetro respecto de un atributo de calidad.",
+  "justificacion": "Los puntos de sensibilidad señalan dónde pequeños cambios afectan notablemente un atributo; los de compromiso afectan a varios en conflicto.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "atam",
+   "calidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "El compromiso implica que un mismo parámetro afecta a dos o más atributos en sentidos opuestos.",
+   "2": "Un escenario describe el estímulo y la respuesta; el hallazgo describe una propiedad crítica de un componente.",
+   "3": "Un no riesgo es una decisión que se juzga adecuada; aquí hay un parámetro crítico aún por validar."
+  }
+ },
+ {
+  "id": "A02-087",
+  "area": "A02",
+  "subarea": "Evolución arquitectónica",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Para impedir que la capa de dominio importe clases de infraestructura, el equipo agrega una prueba automática en la integración continua que falla si detecta esa dependencia. ¿Cómo se llama este mecanismo?",
+  "codigo": "",
+  "alternativas": [
+   "Revisión de cumplimiento, una evaluación manual periódica ante el Architecture Board",
+   "Fitness function, una verificación automatizada de una característica arquitectónica",
+   "Dispensación, una autorización excepcional para incumplir una norma de arquitectura",
+   "Prueba de contrato, una verificación de compatibilidad entre consumidor y proveedor"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Las fitness functions convierten reglas de arquitectura en pruebas ejecutables.",
+  "justificacion": "En arquitectura evolutiva, una fitness function mide objetivamente una característica y falla cuando la arquitectura se desvía.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "fitness",
+   "evolutiva"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Es una revisión humana puntual, mientras que aquí el control es automático y continuo.",
+   "2": "Es una excepción formal, lo contrario de un control que impide el incumplimiento.",
+   "3": "Verifica interfaces entre componentes distintos, no reglas de dependencia internas."
+  }
+ },
+ {
+  "id": "A02-088",
+  "area": "A02",
+  "subarea": "Conway",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Con equipos organizados por capa técnica (interfaz, servicios, datos), casi toda funcionalidad nueva exige coordinar a tres equipos y las entregas se demoran. ¿Qué acción de arquitectura ataca el origen del problema?",
+  "codigo": "",
+  "alternativas": [
+   "Alinear equipos y módulos a capacidades de negocio con cortes verticales completos",
+   "Exigir que todo cambio pase por un comité central de arquitectura antes de comenzar",
+   "Añadir una reunión semanal de coordinación entre los tres equipos de capa",
+   "Dividir cada capa en subcapas más finas con interfaces entre las subcapas"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "La estructura del software tiende a reflejar la de la organización.",
+  "justificacion": "La maniobra Conway inversa reorganiza equipos para obtener la arquitectura deseada, reduciendo la coordinación por cambio.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "conway",
+   "equipos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Agrega un cuello de botella adicional y no cambia el origen de las dependencias.",
+   "2": "Mitiga la fricción pero conserva la estructura que la genera.",
+   "3": "Multiplica los puntos de coordinación en vez de reducirlos."
+  }
+ },
+ {
+  "id": "A02-089",
+  "area": "A02",
+  "subarea": "Monolito modular",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "En un monolito modular, el módulo de Reportes consulta directamente las tablas del módulo de Solicitudes y ya ocurrieron dos roturas por cambios de esquema. ¿Qué medida refuerza la modularidad?",
+  "codigo": "",
+  "alternativas": [
+   "Unir ambos módulos en uno solo para que compartan libremente sus tablas",
+   "Duplicar las tablas de Solicitudes dentro de Reportes y sincronizarlas con un proceso nocturno",
+   "Prohibir los cambios de esquema en Solicitudes para evitar roturas futuras",
+   "Exponer una API pública por módulo y restringir cada esquema a su dueño"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Un módulo se define por sus límites: solo se accede por su interfaz.",
+  "justificacion": "La propiedad exclusiva de los datos y la API pública permiten evolucionar internamente cada módulo y facilitan una futura extracción.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "monolito-modular",
+   "limites"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Elimina el límite en vez de hacerlo respetar.",
+   "1": "Genera redundancia y desfases sin resolver el acceso indebido.",
+   "2": "Congela el módulo y no resuelve el acoplamiento a su estructura interna."
+  }
+ },
+ {
+  "id": "A02-090",
+  "area": "A02",
+  "subarea": "Estilos",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "El 85 % de las solicitudes pasa por controlador, servicio y repositorio sin que el servicio agregue lógica, solo delega. ¿Qué antipatrón de la arquitectura en capas se manifiesta?",
+  "codigo": "",
+  "alternativas": [
+   "God object: una clase concentra demasiadas responsabilidades",
+   "Spaghetti: el flujo de control no tiene estructura reconocible",
+   "Sinkhole: las peticiones atraviesan capas que no aportan procesamiento",
+   "Lava flow: código muerto que se conserva por temor a eliminarlo"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Un porcentaje alto de paso sin lógica es señal de capas cerradas innecesarias.",
+  "justificacion": "Si el patrón es mayoritario, se evalúa abrir capas o simplificar el estilo; el porcentaje de referencia suele ser 80/20.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "capas",
+   "antipatrones"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Describe una clase, no la forma en que las peticiones cruzan las capas.",
+   "1": "Aquí el flujo sí es estructurado; el problema es que algunas capas no agregan valor.",
+   "3": "Se trata de código en desuso, no de capas que solo delegan."
+  }
+ },
+ {
+  "id": "A02-091",
+  "area": "A02",
+  "subarea": "Estilos",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Una plataforma de reglas de validación debe permitir que cada región agregue variantes sin tocar ni redesplegar el núcleo. ¿Qué estilo arquitectónico se ajusta mejor?",
+  "codigo": "",
+  "alternativas": [
+   "Pipeline de filtros, donde cada paso transforma los datos y los pasa al siguiente",
+   "Capas cerradas, donde cada capa solo se comunica con la inmediatamente inferior",
+   "Arquitectura basada en espacio, con datos replicados en memoria entre nodos de procesamiento",
+   "Microkernel (plug-in): un núcleo mínimo y extensiones independientes cargables"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Cuando la extensibilidad es el atributo clave, el núcleo se mantiene pequeño y estable.",
+  "justificacion": "El microkernel separa un núcleo con reglas mínimas de plug-ins, de modo que las variantes se agregan sin modificar el núcleo.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "estilos",
+   "extensibilidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Es adecuado para transformaciones secuenciales, no para variantes regionales intercambiables.",
+   "1": "No ofrece un mecanismo de extensión por terceros sin tocar el núcleo.",
+   "2": "Responde a escalabilidad extrema, no a extensibilidad mediante complementos."
+  }
+ },
+ {
+  "id": "A02-092",
+  "area": "A02",
+  "subarea": "Estilos",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un proceso de carga debe aplicar seis validaciones y transformaciones independientes en orden, reordenables y probables por separado. ¿Qué estilo organiza mejor ese trabajo?",
+  "codigo": "",
+  "alternativas": [
+   "Blackboard, con especialistas que escriben hipótesis en una pizarra compartida",
+   "Pipe-and-filter, con cada paso como filtro independiente conectado por tuberías",
+   "Peer-to-peer, con nodos que intercambian recursos sin un coordinador central",
+   "Cliente-servidor, con un servidor central que resuelve todas las peticiones"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Cuando los pasos son independientes y componibles, se modelan como filtros.",
+  "justificacion": "Pipe-and-filter favorece la reutilización, el reordenamiento y las pruebas de cada paso por separado.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "estilos",
+   "pipeline"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Sirve a problemas sin algoritmo determinista; aquí el orden de pasos es conocido.",
+   "2": "Orientado a distribuir recursos, no a encadenar etapas de procesamiento.",
+   "3": "Describe el reparto de roles, no la composición de pasos de transformación."
+  }
+ },
+ {
+  "id": "A02-093",
+  "area": "A02",
+  "subarea": "Compromisos",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Para un servicio crítico se fija RPO de 15 minutos y RTO de 4 horas, con un presupuesto limitado. ¿Qué estrategia de recuperación ante desastres equilibra mejor requisito y costo?",
+  "codigo": "",
+  "alternativas": [
+   "Copias de seguridad semanales almacenadas fuera de sitio y restauradas desde cero",
+   "Entorno secundario apagado, con copia diaria de la base y despliegue manual desde cero",
+   "Réplica casi continua con un entorno secundario reducido (warm standby) que se escala",
+   "Activo-activo en dos regiones con replicación síncrona y capacidad completa permanente"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "La estrategia se elige por el par RPO/RTO y por costo, no por la opción más robusta.",
+  "justificacion": "El warm standby con replicación continua cumple un RPO corto y un RTO de horas a un costo razonable.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "dr",
+   "compromisos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Un RPO de una semana incumple los 15 minutos.",
+   "1": "Un RPO de un día no cumple los 15 minutos exigidos.",
+   "3": "Cumple con holgura, pero su costo supera lo que el RTO y el RPO exigen."
+  }
+ },
+ {
+  "id": "A02-094",
+  "area": "A02",
+  "subarea": "Versionamiento",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Se debe dividir la columna «nombre_completo» en «nombres» y «apellidos» sin detener el servicio ni romper la versión anterior de la aplicación durante el despliegue gradual. ¿Qué secuencia sigue el patrón expand/contract?",
+  "codigo": "",
+  "alternativas": [
+   "Agregar columnas nuevas, escribir en ambas, migrar datos, cambiar lecturas y al final retirar la antigua",
+   "Eliminar la columna antigua y crear las nuevas, restaurando los datos desde la copia nocturna",
+   "Renombrar la columna y desplegar la aplicación nueva en una sola ventana coordinada",
+   "Crear las columnas nuevas y retirar la antigua en la misma migración para minimizar el tiempo"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Expandir, migrar y contraer permite que dos versiones coexistan.",
+  "justificacion": "Cada paso es compatible con la versión anterior y con la nueva; la contracción se hace cuando ya nadie usa lo antiguo.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 1,
+  "etiquetas": [
+   "versionamiento",
+   "migracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Pierde datos y rompe la versión anterior de inmediato.",
+   "2": "Rompe las instancias antiguas aún en ejecución durante el despliegue.",
+   "3": "El retiro inmediato elimina la compatibilidad con instancias que aún leen la columna antigua."
+  }
+ },
+ {
+  "id": "A02-095",
+  "area": "A02",
+  "subarea": "Contratos",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un cliente falla en producción porque la API agregó un campo nuevo a la respuesta y el cliente rechaza propiedades desconocidas. ¿Qué principio de diseño del consumidor habría evitado la falla?",
+  "codigo": "",
+  "alternativas": [
+   "Tolerant reader: leer solo lo que necesita e ignorar los campos desconocidos",
+   "Single source of truth: exigir un único repositorio para todos los esquemas",
+   "Chatty interface: realizar varias llamadas pequeñas en lugar de una respuesta grande",
+   "Fail fast: validar de forma estricta toda la respuesta y rechazar cualquier diferencia"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Agregar campos opcionales debería ser compatible si el consumidor es tolerante.",
+  "justificacion": "El tolerant reader reduce el acoplamiento al formato y permite evolucionar el proveedor sin romper a los clientes.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "contratos",
+   "compatibilidad"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "1": "Se refiere a la gobernanza de definiciones, no a cómo leer una respuesta.",
+   "2": "Describe el patrón de conversación con la API, no la tolerancia a campos nuevos.",
+   "3": "Es justamente la conducta que causó la falla."
+  }
+ },
+ {
+  "id": "A02-096",
+  "area": "A02",
+  "subarea": "Versionamiento",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Se quiere desplegar a producción una funcionalidad incompleta sin exponerla a los usuarios, y activarla gradualmente cuando esté lista. ¿Qué práctica separa el despliegue de la liberación?",
+  "codigo": "",
+  "alternativas": [
+   "Entornos permanentes por funcionalidad: cada una se prueba en su propio entorno",
+   "Feature flags: el código se despliega apagado y se activa por segmentos de usuarios",
+   "Ramas de larga vida: la funcionalidad vive aislada hasta que pueda integrarse completa",
+   "Despliegues nocturnos únicos: toda la funcionalidad se publica de una vez fuera del horario"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Despliegue es instalar; liberación es exponer.",
+  "justificacion": "Los feature flags permiten integrar de forma continua y habilitar o revertir de forma gradual sin nuevo despliegue.",
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "despliegue",
+   "flags"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "No controla la exposición en producción, solo la fase de pruebas.",
+   "2": "Retrasa la integración y aumenta el riesgo de conflictos.",
+   "3": "Es una ventana de despliegue; no permite activar o revertir por segmentos."
+  }
+ },
+ {
+  "id": "A02-097",
+  "area": "A02",
+  "subarea": "Event-driven",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "¿Qué riesgos de una arquitectura de eventos deben abordarse en el diseño? Seleccione todos los correctos.",
+  "codigo": "",
+  "alternativas": [
+   "Pérdida de orden entre eventos de una misma entidad, mitigable con claves de partición",
+   "Evolución del esquema del evento, que requiere compatibilidad y registro de versiones",
+   "Entrega duplicada de mensajes, que exige consumidores idempotentes",
+   "Los brokers garantizan por sí solos exactamente una vez de extremo a extremo en cualquier caso",
+   "Todos los consumidores deben desplegarse en la misma ventana que el productor"
+  ],
+  "correctas": [
+   0,
+   1,
+   2
+  ],
+  "explicacion": "El desacoplamiento temporal tiene un costo: duplicados, orden y evolución.",
+  "justificacion": "Idempotencia, claves de partición y compatibilidad de esquemas son medidas comunes ante los riesgos propios del modelo de eventos.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "eventos",
+   "riesgos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "3": "Los efectos externos y los reintentos del consumidor requieren diseño idempotente.",
+   "4": "Un objetivo de los eventos es evitar esa dependencia mediante contratos compatibles."
+  }
+ },
+ {
+  "id": "A02-098",
+  "area": "A02",
+  "subarea": "Versionamiento",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué estrategias permiten publicar un cambio incompatible sin interrumpir el servicio? Seleccione todas.",
+  "codigo": "",
+  "alternativas": [
+   "Modificar el contrato en el lugar y avisar a los clientes después del despliegue",
+   "Liberar de forma gradual con feature flags o canary y capacidad de revertir",
+   "Detener el servicio en horario hábil mientras todos actualizan sus clientes",
+   "Mantener versiones coexistentes del contrato durante un periodo de transición",
+   "Aplicar el patrón expand/contract en etapas compatibles"
+  ],
+  "correctas": [
+   1,
+   3,
+   4
+  ],
+  "explicacion": "Compatibilidad en transición, no cortes bruscos.",
+  "justificacion": "La coexistencia de versiones, el expand/contract y la liberación gradual permiten migrar sin interrupción.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "versionamiento",
+   "cambio"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "0": "Rompe a quienes aún usan el contrato anterior.",
+   "2": "Provoca la interrupción que se busca evitar."
+  }
+ },
+ {
+  "id": "A02-099",
+  "area": "A02",
+  "subarea": "ATAM",
+  "competencia": "C01",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué resultados produce una evaluación de arquitectura al estilo ATAM? Seleccione todos.",
+  "codigo": "",
+  "alternativas": [
+   "Riesgos y no riesgos arquitectónicos identificados",
+   "Árbol de utilidad con escenarios priorizados",
+   "Puntos de sensibilidad y de compromiso entre atributos de calidad",
+   "Revisión línea por línea del código fuente del sistema",
+   "Aprobación del presupuesto anual del proyecto evaluado"
+  ],
+  "correctas": [
+   0,
+   1,
+   2
+  ],
+  "explicacion": "ATAM identifica dónde las decisiones ayudan o ponen en riesgo los atributos de calidad.",
+  "justificacion": "Sus productos incluyen árbol de utilidad, riesgos y no riesgos, puntos de sensibilidad y de compromiso.",
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "atam",
+   "evaluacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "porQueNo": {
+   "3": "ATAM evalúa decisiones de arquitectura, no el código.",
+   "4": "No es un resultado de la evaluación."
+  }
+ },
+ {
+  "id": "A02-100",
+  "area": "A02",
+  "subarea": "CQRS",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Usar un modelo de lectura separado en CQRS obliga a adoptar event sourcing.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "CQRS y event sourcing son independientes.",
+  "justificacion": "CQRS separa modelos de escritura y lectura; el modelo de lectura puede alimentarse desde la misma base o desde eventos, sin exigir event sourcing.",
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "cqrs",
+   "event-sourcing"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Falso)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Aclara que ambos patrones se pueden usar por separado",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A02-101",
+  "area": "A02",
+  "subarea": "Event-driven",
+  "competencia": "C02",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Un sistema compuesto por servicios fuertemente consistentes internamente puede ofrecer consistencia eventual entre ellos al comunicarse por eventos.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "La consistencia se define por frontera de servicio.",
+  "justificacion": "Cada servicio mantiene sus invariantes con transacciones locales y propaga los cambios de forma asíncrona, por lo que entre servicios existe una ventana de consistencia eventual.",
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "consistencia",
+   "eventos"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Marca la opción correcta (Verdadero)",
+    "puntos": 1
+   },
+   {
+    "criterio": "Distingue consistencia local de consistencia entre servicios",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A02-102",
+  "area": "A02",
+  "subarea": "ATAM",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Escriba dos escenarios de calidad completos (fuente, estímulo, entorno, artefacto, respuesta y medida) para un portal de postulaciones, uno de disponibilidad y otro de rendimiento, y explique cómo los priorizaría en un árbol de utilidad.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa la capacidad de formular escenarios medibles y priorizarlos.",
+  "justificacion": "El árbol de utilidad ordena los escenarios por importancia para el negocio y dificultad arquitectónica.",
+  "fuente": "mslearn",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "atam",
+   "escenarios",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Disponibilidad: fuente, el equipo de operaciones; estímulo, falla de la zona primaria; entorno, operación normal con pico de postulaciones; artefacto, el servicio de postulación; respuesta, el tráfico pasa a la zona secundaria; medida, recuperación en menos de 5 minutos sin pérdida de postulaciones confirmadas. Rendimiento: fuente, postulantes; estímulo, 3 000 envíos por minuto; entorno, últimas 48 horas del plazo; artefacto, API de recepción; respuesta, confirma y encola la solicitud; medida, p95 menor a 2 s. Priorización: se cruzan importancia para el negocio (alta para ambos) y dificultad técnica (alta en disponibilidad por su costo), y se tratan primero los de importancia y dificultad altas.",
+  "rubrica": [
+   {
+    "criterio": "Completa las seis partes del escenario con medidas verificables en ambos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Elige escenarios distintos y relevantes para el contexto del portal",
+    "puntos": 2
+   },
+   {
+    "criterio": "Prioriza con criterios explícitos de importancia y dificultad",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A02-103",
+  "area": "A02",
+  "subarea": "Fitness functions",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Proponga tres fitness functions automatizadas para proteger un monolito modular: una de dependencias, una de rendimiento y una de seguridad. Indique umbral, herramienta o técnica y qué ocurre cuando fallan.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa la traducción de reglas de arquitectura a verificaciones continuas.",
+  "justificacion": "Una fitness function es útil cuando es objetiva, automática y tiene consecuencia definida.",
+  "fuente": "mslearn",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "fitness",
+   "ci",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Dependencias: una prueba de arquitectura que falla si un módulo importa clases internas de otro; umbral cero violaciones, ejecutada en cada pull request; el fallo bloquea la integración. Rendimiento: una prueba de carga corta en la integración continua con p95 menor a 300 ms para la consulta pública; si se excede, se marca el pipeline y se analiza el cambio responsable. Seguridad: un análisis de dependencias y de configuración que falla ante vulnerabilidades críticas conocidas; el pipeline se detiene hasta corregir o justificar con una excepción registrada. Las tres se versionan junto al código y sus resultados se revisan en las revisiones de arquitectura.",
+  "rubrica": [
+   {
+    "criterio": "Propone tres controles distintos y automatizables con umbral medible",
+    "puntos": 2
+   },
+   {
+    "criterio": "Indica herramienta o técnica y momento de ejecución en el pipeline",
+    "puntos": 2
+   },
+   {
+    "criterio": "Define la consecuencia del fallo y cómo se gestiona una excepción",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A02-104",
+  "area": "A02",
+  "subarea": "Versionamiento",
+  "competencia": "C02",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Describa paso a paso cómo migraría sin tiempo de inactividad el cambio del identificador de solicitud de entero a texto con prefijo en una base de datos y dos servicios consumidores. Incluya el plan de reversión.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa el dominio del patrón de cambios compatibles en datos y servicios.",
+  "justificacion": "Cambiar tipos de claves requiere coexistencia temporal; el retiro se hace cuando la evidencia muestra que nadie depende del formato antiguo.",
+  "fuente": "mslearn",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "versionamiento",
+   "migracion",
+   "diseño"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "1) Expandir: agregar la columna de texto y poblarla con un proceso por lotes mientras se escribe en ambas columnas. 2) Hacer que los servicios acepten ambos formatos y lean la columna nueva con respaldo en la antigua. 3) Verificar equivalencia con comparaciones automáticas y monitorear errores. 4) Cambiar las escrituras para usar la columna nueva y mantener la antigua en solo lectura. 5) Contraer: tras un periodo sin lecturas de la columna antigua, retirarla. Reversión: en cada paso se puede volver al anterior porque la columna antigua se conserva hasta el final y los servicios aceptan ambos formatos.",
+  "rubrica": [
+   {
+    "criterio": "Secuencia compatible (expandir, migrar, cambiar lecturas y escrituras, contraer)",
+    "puntos": 2
+   },
+   {
+    "criterio": "Considera la coexistencia de versiones de los dos servicios consumidores",
+    "puntos": 2
+   },
+   {
+    "criterio": "Incluye verificación y plan de reversión por etapa",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A02-105",
+  "area": "A02",
+  "subarea": "Compromisos",
+  "competencia": "C01",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Para un servicio de consulta pública se debe decidir entre tres estrategias de recuperación (copias, warm standby, activo-activo). Compare costo, RPO, RTO y complejidad, y recomiende una con un criterio de decisión explícito.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se evalúa la elección fundamentada entre alternativas de continuidad.",
+  "justificacion": "La elección de DR es un compromiso entre requisitos de recuperación y costo, validado con el negocio.",
+  "fuente": "mslearn",
+  "segundos": 360,
+  "puntaje": 6,
+  "etiquetas": [
+   "dr",
+   "compromisos",
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Copias: costo bajo, RPO de horas a un día, RTO de horas a un día, complejidad baja. Warm standby: costo medio, RPO de minutos con replicación continua, RTO de decenas de minutos a pocas horas, complejidad media por la sincronización y los ensayos. Activo-activo: costo alto, RPO cercano a cero, RTO de segundos o minutos, complejidad alta por consistencia y conflictos. Para una consulta pública con tolerancia de una hora, se recomienda warm standby, porque cumple el RTO con un costo proporcional. El criterio es elegir la opción más barata que cumpla el RPO y RTO acordados con el negocio y revisar si la criticidad cambia.",
+  "rubrica": [
+   {
+    "criterio": "Compara las tres opciones con costo, RPO, RTO y complejidad",
+    "puntos": 2
+   },
+   {
+    "criterio": "Recomienda una opción coherente con el contexto",
+    "puntos": 2
+   },
+   {
+    "criterio": "Declara un criterio de decisión y condiciones de revisión",
+    "puntos": 2
+   }
+  ]
+ }
+]

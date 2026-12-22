@@ -1,0 +1,1071 @@
+[
+ {
+  "id": "CASO-25",
+  "titulo": "Sistema PHP legacy sin soporte",
+  "dificultad": 1,
+  "areas": [
+   "A02",
+   "A08",
+   "A09"
+  ],
+  "contexto": "Escenario hipotético: un sistema de solicitudes internas corre en PHP 5.6 en un servidor antiguo, con consultas SQL concatenadas.",
+  "problema": "Reducir el riesgo y llevarlo a una versión con soporte.",
+  "restricciones": [
+   "Un desarrollador a medio tiempo",
+   "Sin pruebas",
+   "El sistema sigue en uso diario"
+  ],
+  "funcionales": [
+   "Mantener funciones",
+   "Corregir vulnerabilidades",
+   "Actualizar la plataforma",
+   "Respaldar y volver atrás"
+  ],
+  "noFuncionales": [
+   "Sin inyección SQL en rutas de entrada",
+   "Despliegue reproducible",
+   "Corte máximo de 2 horas"
+  ],
+  "cifras": [
+   "45.000 líneas y 60 pantallas",
+   "120 consultas concatenadas",
+   "A 6 consultas al día: 20 días de trabajo efectivo",
+   "A medio tiempo: unas 8 semanas"
+  ],
+  "preguntas": [
+   "¿Qué hace la primera semana?",
+   "¿Cómo corrige la inyección?",
+   "¿Actualiza de golpe?",
+   "¿Cuándo conviene reemplazar?"
+  ],
+  "diagrama": {
+   "titulo": "Transición controlada",
+   "nodos": [
+    {
+     "id": "usr",
+     "label": "Usuarios",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "waf",
+     "label": "Proxy con filtro",
+     "tipo": "seguridad",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "old",
+     "label": "PHP antiguo",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 0
+    },
+    {
+     "id": "new",
+     "label": "PHP con soporte",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 2
+    },
+    {
+     "id": "bd",
+     "label": "Base de datos",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "ci",
+     "label": "Pruebas y deploy",
+     "tipo": "proceso",
+     "col": 2,
+     "fila": 3
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "usr",
+     "a": "waf",
+     "label": "HTTPS"
+    },
+    {
+     "de": "waf",
+     "a": "old",
+     "label": "producción actual"
+    },
+    {
+     "de": "waf",
+     "a": "new",
+     "label": "piloto y corte"
+    },
+    {
+     "de": "old",
+     "a": "bd",
+     "label": "SQL"
+    },
+    {
+     "de": "new",
+     "a": "bd",
+     "label": "consultas preparadas"
+    },
+    {
+     "de": "ci",
+     "a": "new",
+     "label": "despliega"
+    }
+   ]
+  },
+  "solucion": [
+   "Primero contención: respaldo probado, restricción de acceso a la red institucional, mínimo privilegio en la base y código en Git. Un filtro delante reduce exposición pero no corrige el defecto.",
+   "La inyección se corrige con consultas preparadas con PDO, empezando por autenticación y entradas expuestas; los nombres de columnas dinámicos se validan con lista permitida. También se revisan contraseñas con password_hash, CSRF y escape de salida.",
+   "Se crea un entorno con contenedor de la versión actual y otro de la versión con soporte, pruebas de los flujos principales y análisis de compatibilidad. Se avanza por etapas, probando antes del corte y conservando la imagen anterior.",
+   "Se reemplaza si hay una solución institucional que cubra la necesidad con menor costo total; el volumen no justifica microservicios."
+  ],
+  "alternativas": [
+   "Reescribir en un framework: código ordenado, meses sin mejorar seguridad",
+   "Producto de mesa de solicitudes: menos mantención, migrar procesos",
+   "Solo aislar en red: rápido, deja deuda y defectos"
+  ],
+  "compromisos": [
+   "Contener ya frente a corregir a fondo",
+   "Poco esfuerzo disponible frente a alcance",
+   "Base compartida en transición limita cambios de esquema"
+  ],
+  "riesgos": [
+   "Diferencias de codificación y tipos",
+   "Extensiones eliminadas como mysql_",
+   "Dependencia de una sola persona"
+  ],
+  "implementacion": [
+   "Fase 1: contención y respaldo",
+   "Fase 2: corregir consultas críticas",
+   "Fase 3: pruebas y compatibilidad",
+   "Fase 4: corte y retiro"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Contención inmediata",
+    "puntos": 20,
+    "evidencia": "Respaldo y exposición"
+   },
+   {
+    "criterio": "Corrección de seguridad",
+    "puntos": 30,
+    "evidencia": "Consultas preparadas"
+   },
+   {
+    "criterio": "Actualización incremental",
+    "puntos": 25,
+    "evidencia": "Pruebas y retorno"
+   },
+   {
+    "criterio": "Estimación realista",
+    "puntos": 15,
+    "evidencia": "Plazo con capacidad"
+   },
+   {
+    "criterio": "Decisión de reemplazo",
+    "puntos": 10,
+    "evidencia": "Costo total"
+   }
+  ]
+ },
+ {
+  "id": "CASO-26",
+  "titulo": "Gestión de deuda técnica",
+  "dificultad": 2,
+  "areas": [
+   "A01",
+   "A02",
+   "A08"
+  ],
+  "contexto": "Escenario hipotético: una cartera de sistemas acumula librerías vencidas, falta de pruebas y conocimiento concentrado; la dirección pide solo funciones nuevas.",
+  "problema": "Priorizar y financiar la reducción de deuda con argumentos verificables.",
+  "restricciones": [
+   "Capacidad fija de 6 desarrolladores",
+   "Compromisos de publicación inamovibles",
+   "Sin presupuesto adicional"
+  ],
+  "funcionales": [
+   "Inventariar deuda",
+   "Valorar riesgo y esfuerzo",
+   "Planificar capacidad",
+   "Informar avance"
+  ],
+  "noFuncionales": [
+   "Criterios transparentes",
+   "Revisión trimestral",
+   "Sin degradar entregas comprometidas"
+  ],
+  "cifras": [
+   "6 personas x 20 días = 120 días-persona al mes",
+   "20 % para deuda: 24 días",
+   "Ítem A: probabilidad 0,4 al año, impacto 100 días: 40 días de exposición; cuesta 20",
+   "Ítem B: probabilidad 0,8, impacto 10: 8 días; cuesta 16",
+   "Razón exposición/costo: A 2,0 y B 0,5"
+  ],
+  "preguntas": [
+   "¿Cómo prioriza A y B?",
+   "¿Cómo lo explica a la dirección?",
+   "¿Qué deuda no pagaría?",
+   "¿Cómo evita crear más?"
+  ],
+  "diagrama": {
+   "titulo": "Ciclo de gestión de deuda",
+   "nodos": [
+    {
+     "id": "inv",
+     "label": "Inventario",
+     "tipo": "datos",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "val",
+     "label": "Valoración riesgo",
+     "tipo": "proceso",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "dir",
+     "label": "Dirección",
+     "tipo": "cliente",
+     "col": 2,
+     "fila": 0
+    },
+    {
+     "id": "plan",
+     "label": "Plan trimestral",
+     "tipo": "proceso",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "eq",
+     "label": "Equipo",
+     "tipo": "servicio",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "med",
+     "label": "Indicadores",
+     "tipo": "datos",
+     "col": 4,
+     "fila": 1
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "inv",
+     "a": "val",
+     "label": "evalúa"
+    },
+    {
+     "de": "val",
+     "a": "plan",
+     "label": "ordena"
+    },
+    {
+     "de": "dir",
+     "a": "plan",
+     "label": "decide capacidad"
+    },
+    {
+     "de": "plan",
+     "a": "eq",
+     "label": "asigna 20 %"
+    },
+    {
+     "de": "eq",
+     "a": "med",
+     "label": "mide"
+    },
+    {
+     "de": "med",
+     "a": "dir",
+     "label": "informa"
+    }
+   ]
+  },
+  "solucion": [
+   "Cada ítem se registra con sistema, consecuencia, probabilidad, impacto, esfuerzo y dueño. A va antes que B: reduce 40 días de exposición anual con 20 de trabajo, frente a 8 con 16. Las cifras son estimaciones y se declaran como tales.",
+   "A la dirección se habla de riesgo de no publicar, incidentes y plazo de cambios, no de estética del código. Se propone reservar 24 días al mes, ajustables en períodos críticos, con revisión trimestral.",
+   "La deuda de un sistema por retirar puede aceptarse de forma explícita con fecha de revisión, salvo riesgos de seguridad que requieren mitigación.",
+   "Para no crear más: definición de terminado, revisión de código, actualización de dependencias automatizada y registros de decisión."
+  ],
+  "alternativas": [
+   "Capacidad fija por iteración: predecible, puede ignorar urgencias",
+   "Proyecto de saneamiento dedicado: foco, difícil de financiar",
+   "Arreglar al tocar cada módulo: eficiente, descuida zonas críticas"
+  ],
+  "compromisos": [
+   "Menos funciones ahora frente a menos interrupciones después",
+   "Estimaciones imperfectas frente a decidir a ciegas",
+   "Aceptar deuda libera capacidad y mantiene riesgo"
+  ],
+  "riesgos": [
+   "Inventario que nadie actualiza",
+   "Capacidad absorbida por urgencias",
+   "Métricas de código sin relación con el negocio"
+  ],
+  "implementacion": [
+   "Fase 1: inventario de sistemas críticos",
+   "Fase 2: valoración y acuerdo",
+   "Fase 3: primer trimestre",
+   "Fase 4: revisar resultados"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Priorización cuantitativa",
+    "puntos": 30,
+    "evidencia": "Cálculo y orden correctos"
+   },
+   {
+    "criterio": "Comunicación al negocio",
+    "puntos": 20,
+    "evidencia": "Riesgo y resultados"
+   },
+   {
+    "criterio": "Plan de capacidad",
+    "puntos": 20,
+    "evidencia": "Compatible con compromisos"
+   },
+   {
+    "criterio": "Aceptación de deuda",
+    "puntos": 15,
+    "evidencia": "Explícita y revisable"
+   },
+   {
+    "criterio": "Prevención",
+    "puntos": 15,
+    "evidencia": "Prácticas concretas"
+   }
+  ]
+ },
+ {
+  "id": "CASO-27",
+  "titulo": "Arquitectura de referencia institucional",
+  "dificultad": 3,
+  "areas": [
+   "A01",
+   "A02",
+   "A03"
+  ],
+  "contexto": "Escenario hipotético: cada proyecto elige tecnologías, patrones y controles por su cuenta, con costos de soporte crecientes.",
+  "problema": "Crear una arquitectura de referencia que oriente sin paralizar.",
+  "restricciones": [
+   "Sistemas heterogéneos existentes",
+   "Equipo de arquitectura de 2 personas",
+   "Compras públicas con sus plazos"
+  ],
+  "funcionales": [
+   "Definir principios y capas",
+   "Publicar patrones y estándares",
+   "Gestionar excepciones",
+   "Actualizar según experiencia"
+  ],
+  "noFuncionales": [
+   "Documentación breve y versionada",
+   "Excepciones resueltas en 10 días",
+   "Trazabilidad a requisitos"
+  ],
+  "cifras": [
+   "25 sistemas",
+   "3 lenguajes y 4 motores de base de datos",
+   "Meta a 2 años: 2 motores preferidos",
+   "20 proyectos al año x 4 horas de revisión = 80 horas"
+  ],
+  "preguntas": [
+   "¿Qué contiene?",
+   "¿Cómo se relaciona con TOGAF y vistas C4 o ArchiMate?",
+   "¿Cómo maneja excepciones?",
+   "¿Cómo mide adopción?"
+  ],
+  "diagrama": {
+   "titulo": "Capas de referencia",
+   "nodos": [
+    {
+     "id": "can",
+     "label": "Canales",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 2
+    },
+    {
+     "id": "sec",
+     "label": "Identidad",
+     "tipo": "seguridad",
+     "col": 1,
+     "fila": 0
+    },
+    {
+     "id": "api",
+     "label": "Integración",
+     "tipo": "servicio",
+     "col": 1,
+     "fila": 2
+    },
+    {
+     "id": "app",
+     "label": "Aplicaciones",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 2
+    },
+    {
+     "id": "dat",
+     "label": "Datos",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 2
+    },
+    {
+     "id": "obs",
+     "label": "Observabilidad",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 4
+    },
+    {
+     "id": "gob",
+     "label": "Comité y ADR",
+     "tipo": "proceso",
+     "col": 3,
+     "fila": 0
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "can",
+     "a": "api",
+     "label": "HTTPS"
+    },
+    {
+     "de": "api",
+     "a": "sec",
+     "label": "autoriza"
+    },
+    {
+     "de": "api",
+     "a": "app",
+     "label": "enruta"
+    },
+    {
+     "de": "app",
+     "a": "dat",
+     "label": "persiste"
+    },
+    {
+     "de": "app",
+     "a": "obs",
+     "label": "telemetría"
+    },
+    {
+     "de": "gob",
+     "a": "app",
+     "label": "orienta"
+    }
+   ]
+  },
+  "solucion": [
+   "Contiene principios con su razón, vista de capas, patrones probados con ejemplo funcionando, estándares de tecnología (adoptar, mantener, retirar) y requisitos no funcionales mínimos.",
+   "TOGAF aporta el método y gobierno; ArchiMate modela la vista empresarial y C4 comunica el detalle de software. Se usa lo necesario, no todos los artefactos.",
+   "Las desviaciones se registran en ADR con motivo, riesgo, responsable y fecha de revisión, con respuesta en 10 días. Una excepción repetida indica que la referencia debe cambiar.",
+   "No se migra todo: los motores existentes se retiran por ciclo de vida. Se mide el porcentaje de proyectos nuevos conformes, excepciones y costo de soporte. La carga de 80 horas anuales es viable para dos personas, además de acompañar."
+  ],
+  "alternativas": [
+   "Catálogo mínimo de estándares: rápido, poca guía de diseño",
+   "Referencia detallada con plataforma obligatoria: uniforme, rígida",
+   "Comunidad de práctica sin comité: adopción voluntaria, coherencia débil"
+  ],
+  "compromisos": [
+   "Uniformidad frente a ajuste por caso",
+   "Gobierno liviano frente a control",
+   "Patrones actualizados requieren tiempo"
+  ],
+  "riesgos": [
+   "Documento sin usuarios",
+   "Comité como cuello de botella",
+   "Estándares obsoletos"
+  ],
+  "implementacion": [
+   "Fase 1: diagnóstico y principios",
+   "Fase 2: dos patrones con proyecto piloto",
+   "Fase 3: gobierno y ADR",
+   "Fase 4: revisión anual"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Contenido de la referencia",
+    "puntos": 25,
+    "evidencia": "Principios, patrones y estándares"
+   },
+   {
+    "criterio": "Marcos y vistas",
+    "puntos": 20,
+    "evidencia": "Uso correcto y selectivo"
+   },
+   {
+    "criterio": "Gobierno de excepciones",
+    "puntos": 25,
+    "evidencia": "ADR con plazo"
+   },
+   {
+    "criterio": "Adopción y medición",
+    "puntos": 20,
+    "evidencia": "Indicadores"
+   },
+   {
+    "criterio": "Viabilidad",
+    "puntos": 10,
+    "evidencia": "Considera capacidad"
+   }
+  ]
+ },
+ {
+  "id": "CASO-28",
+  "titulo": "Evaluación de alternativas de software",
+  "dificultad": 2,
+  "areas": [
+   "A01",
+   "A02"
+  ],
+  "contexto": "Escenario hipotético: se debe elegir entre comprar un producto, adoptar uno de código abierto o desarrollar un sistema de gestión documental.",
+  "problema": "Construir una evaluación objetiva y defendible.",
+  "restricciones": [
+   "Proceso de compra pública",
+   "Datos que deben poder exportarse",
+   "Integración con la autenticación actual"
+  ],
+  "funcionales": [
+   "Definir requisitos excluyentes",
+   "Ponderar criterios",
+   "Probar finalistas",
+   "Calcular costo a 5 años"
+  ],
+  "noFuncionales": [
+   "Reproducibilidad de la evaluación",
+   "Criterios definidos antes de puntuar",
+   "Sin conflictos de interés"
+  ],
+  "cifras": [
+   "Pesos: funcionalidad 40, costo 25, integración 20, sostenibilidad 15",
+   "Notas 1 a 5 comercial 5,2,4,4; abierto 4,4,4,3; desarrollo 4,2,5,3",
+   "Puntaje: comercial (200+50+80+60)/100 = 3,90; abierto 3,85; desarrollo 3,55",
+   "Costo 5 años en millones: comercial 60+5x30=210; abierto 80+5x18=170; desarrollo 220+5x25=345"
+  ],
+  "preguntas": [
+   "¿Los excluyentes se ponderan?",
+   "¿Es significativa la diferencia de 0,05?",
+   "¿Qué sensibilidad probaría?",
+   "¿Qué incluye el costo total?"
+  ],
+  "diagrama": {
+   "titulo": "Proceso de evaluación",
+   "nodos": [
+    {
+     "id": "req",
+     "label": "Requisitos",
+     "tipo": "proceso",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "filt",
+     "label": "Filtro excluyente",
+     "tipo": "seguridad",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "poc",
+     "label": "Prueba de concepto",
+     "tipo": "proceso",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "mat",
+     "label": "Matriz ponderada",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "tco",
+     "label": "Costo a 5 años",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 2
+    },
+    {
+     "id": "dec",
+     "label": "Decisión y ADR",
+     "tipo": "proceso",
+     "col": 4,
+     "fila": 1
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "req",
+     "a": "filt",
+     "label": "aplica"
+    },
+    {
+     "de": "filt",
+     "a": "poc",
+     "label": "finalistas"
+    },
+    {
+     "de": "poc",
+     "a": "mat",
+     "label": "evidencia"
+    },
+    {
+     "de": "tco",
+     "a": "mat",
+     "label": "aporta"
+    },
+    {
+     "de": "mat",
+     "a": "dec",
+     "label": "recomienda"
+    }
+   ]
+  },
+  "solucion": [
+   "Primero se aplican excluyentes como exportación y autenticación: no se compensan con puntaje. Los pesos se fijan antes de ver ofertas y cada nota se apoya en evidencia.",
+   "Con las notas dadas el comercial obtiene 3,90, el abierto 3,85 y el desarrollo 3,55. Una diferencia de 0,05 no es concluyente: con costo al 35 % y funcionalidad al 30 % el comercial queda 3,60 y el abierto 3,85, por lo que la recomendación depende del peso.",
+   "El costo total incluye licencias, implementación, migración, soporte, personas, capacitación y salida: a cinco años, 210, 170 y 345 millones.",
+   "La recomendación razonable es validar el producto abierto y el comercial con una prueba de concepto con casos reales y documentar la decisión; desarrollar solo si los procesos son diferenciadores."
+  ],
+  "alternativas": [
+   "Comprar: soporte y rapidez, licencia y dependencia",
+   "Código abierto: control y costo menor, requiere capacidad interna o soporte contratado",
+   "Desarrollar: ajuste máximo, mayor costo y mantención"
+  ],
+  "compromisos": [
+   "Adaptar procesos al producto frente a personalizar",
+   "Costo menor frente a soporte garantizado",
+   "Más pruebas frente a plazo de compra"
+  ],
+  "riesgos": [
+   "Pesos ajustados para un favorito",
+   "Costos de salida omitidos",
+   "Demostración que no refleja datos reales"
+  ],
+  "implementacion": [
+   "Fase 1: requisitos y pesos",
+   "Fase 2: filtro y mercado",
+   "Fase 3: prueba de concepto",
+   "Fase 4: decisión, contrato e implantación"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Excluyentes y pesos",
+    "puntos": 25,
+    "evidencia": "Definidos antes"
+   },
+   {
+    "criterio": "Cálculos",
+    "puntos": 25,
+    "evidencia": "Matriz y costo correctos"
+   },
+   {
+    "criterio": "Sensibilidad",
+    "puntos": 20,
+    "evidencia": "No sobreinterpreta"
+   },
+   {
+    "criterio": "Evidencia y transparencia",
+    "puntos": 20,
+    "evidencia": "Pruebas y conflictos"
+   },
+   {
+    "criterio": "Salida",
+    "puntos": 10,
+    "evidencia": "Portabilidad"
+   }
+  ]
+ },
+ {
+  "id": "CASO-29",
+  "titulo": "Validación arquitectónica de un proyecto",
+  "dificultad": 2,
+  "areas": [
+   "A01",
+   "A03",
+   "A09"
+  ],
+  "contexto": "Escenario hipotético: un proveedor presenta el diseño de un portal de trámites cuatro semanas antes de construir; el documento es un diagrama de cajas y una lista de tecnologías.",
+  "problema": "Revisar la arquitectura y decidir si puede avanzar.",
+  "restricciones": [
+   "El contrato fija alcance y plazo",
+   "Los estándares institucionales aplican",
+   "La revisión dura 5 días"
+  ],
+  "funcionales": [
+   "Verificar requisitos",
+   "Evaluar riesgos",
+   "Emitir observaciones priorizadas",
+   "Seguir su cierre"
+  ],
+  "noFuncionales": [
+   "Disponibilidad exigida 99,9 %",
+   "Usuarios concurrentes 1.000",
+   "Respuesta p95 bajo 3 s"
+  ],
+  "cifras": [
+   "1.000 usuarios concurrentes con una solicitud cada 10 s: 100 por segundo",
+   "Cada instancia probada por el proveedor: 60 por segundo",
+   "Con N+1 se requieren 2 instancias para carga y 1 de reserva: 3",
+   "Base única sin réplica: punto único de falla"
+  ],
+  "preguntas": [
+   "¿Qué pide que falta?",
+   "¿Cuál es el veredicto?",
+   "¿Cómo clasifica hallazgos?",
+   "¿Qué prueba exige?"
+  ],
+  "diagrama": {
+   "titulo": "Diseño revisado",
+   "nodos": [
+    {
+     "id": "usr",
+     "label": "Ciudadanos",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "lb",
+     "label": "Balanceador doble",
+     "tipo": "seguridad",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "app",
+     "label": "3 instancias web",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "bd",
+     "label": "Base primaria",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "rep",
+     "label": "Réplica",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 2
+    },
+    {
+     "id": "ext",
+     "label": "Servicio externo",
+     "tipo": "externo",
+     "col": 4,
+     "fila": 0
+    },
+    {
+     "id": "cola",
+     "label": "Cola de envíos",
+     "tipo": "mensajeria",
+     "col": 3,
+     "fila": 0
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "usr",
+     "a": "lb",
+     "label": "HTTPS"
+    },
+    {
+     "de": "lb",
+     "a": "app",
+     "label": "reparte"
+    },
+    {
+     "de": "app",
+     "a": "bd",
+     "label": "SQL"
+    },
+    {
+     "de": "bd",
+     "a": "rep",
+     "label": "replica"
+    },
+    {
+     "de": "app",
+     "a": "cola",
+     "label": "encola"
+    },
+    {
+     "de": "cola",
+     "a": "ext",
+     "label": "reintenta"
+    }
+   ]
+  },
+  "solucion": [
+   "Faltan requisitos no funcionales trazados, vistas de contexto y despliegue, flujos de datos personales, integraciones con sus fallas, estimación de capacidad, respaldo, seguridad y operación.",
+   "La carga es 100 solicitudes por segundo: una instancia de 60 no basta; dos dan 120 y con una de reserva son tres. La base única incumple el objetivo sin un plan de redundancia.",
+   "Veredicto: aprobado con condiciones solo si los hallazgos críticos tienen responsable y fecha antes de construir lo afectado; si no, se rechaza esa parte. Se clasifican en bloqueante, mayor y menor, con evidencia y recomendación.",
+   "Se exigen prueba de carga, de falla de un nodo y de restauración como criterios de aceptación. La institución observa resultados y no dicta productos si el requisito se cumple por otra vía."
+  ],
+  "alternativas": [
+   "Revisión ATAM completa: analiza escenarios y compromisos, demasiado larga aquí",
+   "Lista de chequeo: rápida y repetible, puede omitir riesgos del contexto",
+   "Taller de escenarios de calidad de un día: equilibrio razonable"
+  ],
+  "compromisos": [
+   "Frenar la construcción frente a corregir después",
+   "Exigir detalle frente a plazo del contrato",
+   "Redundancia frente a costo"
+  ],
+  "riesgos": [
+   "Cambios que alteran el contrato",
+   "Observaciones sin seguimiento",
+   "Capacidad basada en pruebas no representativas"
+  ],
+  "implementacion": [
+   "Fase 1: pedir antecedentes",
+   "Fase 2: taller de escenarios",
+   "Fase 3: informe y condiciones",
+   "Fase 4: verificación en hitos"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Vacíos detectados",
+    "puntos": 25,
+    "evidencia": "Requisitos, vistas y operación"
+   },
+   {
+    "criterio": "Cálculo de capacidad",
+    "puntos": 20,
+    "evidencia": "Incluye reserva"
+   },
+   {
+    "criterio": "Priorización de hallazgos",
+    "puntos": 25,
+    "evidencia": "Evidencia y severidad"
+   },
+   {
+    "criterio": "Veredicto y seguimiento",
+    "puntos": 20,
+    "evidencia": "Condiciones claras"
+   },
+   {
+    "criterio": "Pruebas de aceptación",
+    "puntos": 10,
+    "evidencia": "Carga, falla y restauración"
+   }
+  ]
+ },
+ {
+  "id": "CASO-30",
+  "titulo": "Automatización de la producción estadística",
+  "dificultad": 3,
+  "areas": [
+   "A12",
+   "A02",
+   "A05",
+   "A08"
+  ],
+  "contexto": "Escenario hipotético: un indicador mensual se produce con pasos manuales en planillas, correos y scripts en el equipo de un analista.",
+  "problema": "Automatizar el flujo de extremo a extremo sin perder el juicio experto ni la trazabilidad.",
+  "restricciones": [
+   "Los métodos deben permanecer",
+   "Calendario público de publicación",
+   "Equipo con conocimientos de R y SQL",
+   "Implantación sin detener la producción mensual"
+  ],
+  "funcionales": [
+   "Ingestar y validar",
+   "Calcular y revisar",
+   "Aprobar y publicar",
+   "Reejecutar un período pasado"
+  ],
+  "noFuncionales": [
+   "Reproducibilidad completa",
+   "Separación entre quien prepara y quien aprueba",
+   "Evidencia de controles"
+  ],
+  "cifras": [
+   "25 pasos manuales y 6 días hábiles",
+   "Se automatizan 18 pasos: 72 %",
+   "Tiempo por paso estimado: automatizables 4,5 días, revisión 1,5",
+   "Con los automatizables reducidos a 0,5 días, el total pasa a 2 días, 67 % menos",
+   "Ahorro anual: 4 días x 12 = 48 días"
+  ],
+  "preguntas": [
+   "¿Qué no automatiza?",
+   "¿Cómo ubica el flujo en GSBPM?",
+   "¿Cómo reproduce una cifra publicada?",
+   "¿Cómo implanta?"
+  ],
+  "diagrama": {
+   "titulo": "Flujo de producción",
+   "nodos": [
+    {
+     "id": "src",
+     "label": "Fuentes",
+     "tipo": "externo",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "val",
+     "label": "Validación",
+     "tipo": "proceso",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "calc",
+     "label": "Cálculo versionado",
+     "tipo": "proceso",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "rev",
+     "label": "Revisión experta",
+     "tipo": "cliente",
+     "col": 3,
+     "fila": 0
+    },
+    {
+     "id": "apr",
+     "label": "Aprobación",
+     "tipo": "seguridad",
+     "col": 3,
+     "fila": 2
+    },
+    {
+     "id": "pub",
+     "label": "Publicación",
+     "tipo": "servicio",
+     "col": 4,
+     "fila": 2
+    },
+    {
+     "id": "orq",
+     "label": "Orquestador",
+     "tipo": "servicio",
+     "col": 1,
+     "fila": 0
+    },
+    {
+     "id": "rep",
+     "label": "Versiones y log",
+     "tipo": "datos",
+     "col": 2,
+     "fila": 3
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "src",
+     "a": "val",
+     "label": "recibe"
+    },
+    {
+     "de": "orq",
+     "a": "val",
+     "label": "programa"
+    },
+    {
+     "de": "val",
+     "a": "calc",
+     "label": "datos aprobados"
+    },
+    {
+     "de": "calc",
+     "a": "rev",
+     "label": "alertas"
+    },
+    {
+     "de": "rev",
+     "a": "apr",
+     "label": "propone"
+    },
+    {
+     "de": "apr",
+     "a": "pub",
+     "label": "libera"
+    },
+    {
+     "de": "calc",
+     "a": "rep",
+     "label": "registra"
+    }
+   ]
+  },
+  "solucion": [
+   "Se modela el proceso actual y se relaciona con las fases de GSBPM: recolectar, procesar, analizar y difundir. Se eliminan pasos inútiles antes de automatizar.",
+   "El código pasa a Git con pruebas y ambiente fijado; los datos de entrada se guardan como cortes inmutables y cada corrida registra versiones, parámetros y resultados. Un orquestador o el programador existente ejecuta y alerta.",
+   "La revisión de atípicos, las decisiones de imputación excepcionales y la aprobación siguen siendo humanas, con justificación registrada.",
+   "Se implanta en paralelo dos o tres ciclos comparando con el proceso manual y explicando diferencias. El ahorro estimado es de 4 días por mes, 48 al año, que debe medirse."
+  ],
+  "alternativas": [
+   "Scripts programados con Git: simple, control limitado de dependencias",
+   "Orquestador tipo Airflow: reintentos y visibilidad, operación adicional",
+   "Plataforma comercial de flujos: interfaz accesible, dependencia y licencias"
+  ],
+  "compromisos": [
+   "Rigidez del flujo frente a ajustes de último minuto",
+   "Paralelo exige doble trabajo temporal",
+   "Estandarizar frente a particularidades de cada indicador"
+  ],
+  "riesgos": [
+   "Automatizar un error y propagarlo",
+   "Cambio de fuente sin aviso",
+   "Conocimiento solo en el autor de los scripts"
+  ],
+  "implementacion": [
+   "Fase 1: mapear y versionar",
+   "Fase 2: validación y cálculo automáticos",
+   "Fase 3: orquestación y aprobación",
+   "Fase 4: paralelo y extensión a otros indicadores"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Modelado del proceso",
+    "puntos": 20,
+    "evidencia": "Relación con GSBPM"
+   },
+   {
+    "criterio": "Reproducibilidad",
+    "puntos": 25,
+    "evidencia": "Código, datos y ambiente"
+   },
+   {
+    "criterio": "Control humano",
+    "puntos": 20,
+    "evidencia": "Aprobación separada"
+   },
+   {
+    "criterio": "Cifras",
+    "puntos": 15,
+    "evidencia": "Porcentajes correctos"
+   },
+   {
+    "criterio": "Implantación",
+    "puntos": 20,
+    "evidencia": "Paralelo y medición"
+   }
+  ]
+ }
+]

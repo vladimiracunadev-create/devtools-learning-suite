@@ -47,7 +47,7 @@ Incluye **3 estrategias** de despliegue, comparativas de costos, diagramas de ar
 
 ## 🎯 Resumen ejecutivo
 
-**DevTools Learning Suite** es un monolito modular PHP 8.6.0 + MySQL 8.4 servido por Apache, con 13 microapps independientes,
+**DevTools Learning Suite** es un monolito modular PHP 8.6.0 + MySQL 8.4 servido por Apache, con 15 microapps independientes,
 landing estática, servidor MCP local y un stack Docker reproducible. La arquitectura *12-Factor* y la separación
 limpia entre `apps/`, `src/Core` y assets estáticos lo hacen **altamente portable a la nube**.
 
@@ -376,7 +376,7 @@ graph LR
 
 - **Refactor importante:** sesiones PHP, archivos temporales, `.htaccess`, MCP local.
 - Cold starts (mitigables con Provisioned Concurrency).
-- 13 microapps → 13 Lambdas → más complejidad operativa.
+- 15 microapps → 15 Lambdas → más complejidad operativa.
 - Algunas apps con assets pesados (PythonEval3000, KatasMultiLang) requieren EFS o S3.
 
 > ⚠️ **Recomendación honesta:** Estrategia C **no es la mejor opción inicial** para DevTools Learning Suite porque el proyecto está pensado como suite local/Docker. Considérala si en el futuro algunas apps tienen tráfico esporádico y quieres bajar el costo idle a casi cero.

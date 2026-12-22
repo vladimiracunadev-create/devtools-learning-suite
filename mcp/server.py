@@ -8,7 +8,7 @@ from mcp.config import REPO_ROOT
 from mcp.resources import resource_map
 
 # Importar tools
-from mcp.tools import docs_tools, hub_tools, manifest_tools, skill_tools
+from mcp.tools import docs_tools, hub_tools, manifest_tools, skill_tools, trainer_tools
 
 # Inicializar FastMCP Server
 mcp = FastMCP("DevTools Learning Suite Hub MCP", dependencies=["pydantic"])
@@ -29,6 +29,15 @@ mcp.tool()(manifest_tools.read_manifest)
 
 # Skill Tools
 mcp.tool()(skill_tools.read_skill)
+
+
+# Solution Architect Trainer (solo lectura, sin respuestas)
+mcp.tool()(trainer_tools.sat_temario)
+mcp.tool()(trainer_tools.sat_competencias)
+mcp.tool()(trainer_tools.sat_buscar_concepto)
+mcp.tool()(trainer_tools.sat_caso)
+mcp.tool()(trainer_tools.sat_referencias)
+mcp.tool()(trainer_tools.sat_esquema_evaluaciones)
 
 
 # --- REGISTRO DE RESOURCES ---

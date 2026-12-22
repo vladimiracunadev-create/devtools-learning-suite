@@ -288,6 +288,17 @@
             </div>
             <a href="apps/SystemArchitectStudio/" class="btn">Abrir Plataforma</a>
         </div>
+
+        <!-- Tarjeta 12: Evaluaciones profesionales -->
+        <div class="card">
+            <div>
+                <span class="badge js">Evaluaciones</span>
+                <h2>Solution Architect Trainer</h2>
+                <p>Preparación de pruebas de Arquitectura de Soluciones TI: banco de preguntas, simulacros de 120
+                    minutos, casos, laboratorios y plan de estudio.</p>
+            </div>
+            <a href="apps/SolutionArchitectTrainer/" class="btn">Abrir Entrenador</a>
+        </div>
     </div>
 
 </body>

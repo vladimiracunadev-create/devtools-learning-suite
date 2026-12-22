@@ -1,0 +1,617 @@
+[
+ {
+  "id": "LEC-A05-1",
+  "area": "A05",
+  "titulo": "Modelamiento relacional y SQL: normalización, índices, planes y transacciones",
+  "minutos": 30,
+  "competencia": "C05",
+  "objetivo": "Diseñar un esquema normalizado, elegir índices con apoyo del plan de ejecución y razonar sobre aislamiento y deadlocks en SQL Server, PostgreSQL y MariaDB.",
+  "prerrequisitos": [
+   "SELECT, JOIN y GROUP BY",
+   "Concepto de clave primaria y foránea"
+  ],
+  "secciones": [
+   {
+    "titulo": "Normalización: cuándo y hasta dónde",
+    "parrafos": [
+     "Normalizar es organizar los datos para que cada hecho se guarde una sola vez y no se contradiga. La primera forma normal exige valores atómicos (sin listas dentro de una celda). La segunda exige que cada atributo dependa de toda la clave, y la tercera que dependa solo de la clave y no de otro atributo no clave. Ejemplo: una tabla de inscripciones que repite nombre y región del estudiante en cada fila obliga a corregir el dato en cientos de filas; se separa en estudiante, región e inscripción, y el cambio se hace en un solo lugar.",
+     "La desnormalización deliberada es legítima cuando el caso es de lectura masiva, por ejemplo una tabla de reporte que precalcula totales. Se documenta como decisión y se acepta el costo de mantener la copia. En sistemas transaccionales (OLTP) se parte de la tercera forma normal; en analítica se usan modelos en estrella con hechos y dimensiones."
+    ],
+    "diagrama": {
+     "titulo": "Esquema normalizado",
+     "nodos": [
+      {
+       "id": "est",
+       "label": "Estudiante",
+       "tipo": "datos",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "ins",
+       "label": "Inscripción",
+       "tipo": "datos",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "cur",
+       "label": "Curso",
+       "tipo": "datos",
+       "col": 4,
+       "fila": 1
+      },
+      {
+       "id": "reg",
+       "label": "Región",
+       "tipo": "datos",
+       "col": 0,
+       "fila": 3
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "ins",
+       "a": "est",
+       "label": "FK estudiante"
+      },
+      {
+       "de": "ins",
+       "a": "cur",
+       "label": "FK curso"
+      },
+      {
+       "de": "est",
+       "a": "reg",
+       "label": "FK región"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "Índices y planes de ejecución",
+    "parrafos": [
+     "Un índice es una estructura ordenada (normalmente un árbol B) que permite encontrar filas sin recorrer toda la tabla. Acelera lecturas, pero cada inserción y actualización también debe mantenerlo, de modo que un exceso de índices daña la escritura y ocupa disco. Un índice compuesto (apellido, nombre) sirve para filtrar por apellido o por ambos, pero normalmente no solo por nombre: importa el orden de columnas. Un índice cubriente incluye las columnas consultadas y evita volver a la tabla.",
+     "El plan de ejecución muestra cómo el motor resolverá la consulta: lectura completa (scan) o por índice (seek), tipo de unión y estimación de filas. Se obtiene con EXPLAIN en PostgreSQL y MariaDB y con el plan gráfico o SET SHOWPLAN en SQL Server. Señales de alerta: scan sobre tabla grande, estimaciones muy distintas de las filas reales (estadísticas desactualizadas) y funciones sobre la columna filtrada, como WHERE YEAR(fecha) = 2026, que impiden usar el índice; se reescribe como rango de fechas."
+    ],
+    "codigo": "-- PostgreSQL\nEXPLAIN ANALYZE\nSELECT * FROM inscripcion\nWHERE fecha >= '2026-01-01' AND fecha < '2027-01-01';\n-- Seq Scan (cost=0.00..18334.00 rows=12000)\n-- Tras CREATE INDEX ON inscripcion(fecha): Index Scan"
+   },
+   {
+    "titulo": "ACID, aislamiento y deadlocks",
+    "parrafos": [
+     "ACID significa atomicidad (todo o nada), consistencia (se respetan las reglas), aislamiento (transacciones concurrentes no se pisan) y durabilidad (lo confirmado sobrevive a una caída). El nivel de aislamiento define qué anomalías se toleran: lectura sucia, lectura no repetible y fantasma. READ COMMITTED evita lecturas sucias; REPEATABLE READ evita además la no repetible; SERIALIZABLE evita todas, con más costo. Es el modelo del estándar SQL; cada motor lo implementa a su manera (por ejemplo, PostgreSQL ya evita los fantasmas en REPEATABLE READ).",
+     "Un deadlock ocurre cuando la transacción A bloquea la fila 1 y espera la 2, mientras B bloquea la 2 y espera la 1. El motor detecta el ciclo y aborta a una víctima, que la aplicación debe reintentar. Se previene accediendo siempre a los recursos en el mismo orden, con transacciones cortas y sin interacción de usuario dentro de ellas.",
+     "Ejemplo: dos transacciones transfieren saldo entre las cuentas 10 y 20 en sentido contrario; si ambas ordenan primero por número de cuenta, nunca se cruzan."
+    ]
+   },
+   {
+    "titulo": "Diferencias entre motores",
+    "tabla": {
+     "cabeceras": [
+      "Tema",
+      "SQL Server",
+      "PostgreSQL",
+      "MariaDB"
+     ],
+     "filas": [
+      [
+       "Aislamiento por defecto",
+       "READ COMMITTED con bloqueos (RCSI opcional)",
+       "READ COMMITTED con MVCC",
+       "REPEATABLE READ (InnoDB)"
+      ],
+      [
+       "Lenguaje procedural",
+       "T-SQL",
+       "PL/pgSQL y otros",
+       "SQL/PSM propio"
+      ],
+      [
+       "Paginar",
+       "OFFSET ... FETCH o TOP",
+       "LIMIT / OFFSET",
+       "LIMIT / OFFSET"
+      ],
+      [
+       "Identificadores",
+       "IDENTITY",
+       "IDENTITY o secuencias",
+       "AUTO_INCREMENT"
+      ],
+      [
+       "Licenciamiento",
+       "Comercial",
+       "Código abierto",
+       "Código abierto"
+      ]
+     ]
+    },
+    "parrafos": [
+     "PostgreSQL y MariaDB (con InnoDB) usan MVCC: los lectores no bloquean a los escritores porque ven una versión consistente. En SQL Server, por defecto los lectores toman bloqueos compartidos, y habilitar el aislamiento por versiones de fila reduce esa contención. Verifica siempre la versión exacta contra la documentación oficial antes de afirmar una característica. En un examen, la decisión entre motores se justifica con licencia, ecosistema de herramientas, habilidades del equipo y costo, no con preferencias."
+    ]
+   }
+  ],
+  "claves": [
+   "Cada hecho se guarda una vez: tercera forma normal para OLTP.",
+   "Desnormalizar solo con motivo medido y documentado.",
+   "El orden de columnas de un índice compuesto importa.",
+   "Un índice acelera lecturas y cuesta en escrituras y disco.",
+   "Leer el plan de ejecución antes de crear índices.",
+   "Los deadlocks se previenen con orden consistente y transacciones cortas, y se reintentan."
+  ],
+  "trampas": [
+   "Indexar todas las columnas ‘por si acaso’.",
+   "Aplicar funciones a la columna filtrada y anular el índice.",
+   "Creer que SERIALIZABLE es gratis.",
+   "Asumir que todos los motores se comportan igual en aislamiento."
+  ],
+  "enExamen": [
+   "Dado un EXPLAIN, identifica el scan y propone el índice o la reescritura.",
+   "Dos sesiones se esperan mutuamente: es un deadlock; solución, orden uniforme y reintento.",
+   "Comparar motores: menciona MVCC y licenciamiento sin exagerar."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué exige la tercera forma normal?",
+    "r": "Que cada atributo no clave dependa solo de la clave."
+   },
+   {
+    "p": "¿Por qué WHERE YEAR(fecha)=2026 es lento?",
+    "r": "La función sobre la columna impide usar el índice; se usa un rango de fechas."
+   },
+   {
+    "p": "¿Qué es un deadlock y cómo se resuelve?",
+    "r": "Espera circular entre transacciones; el motor aborta una y la aplicación reintenta."
+   },
+   {
+    "p": "¿Qué anomalía evita REPEATABLE READ además de la lectura sucia?",
+    "r": "La lectura no repetible."
+   },
+   {
+    "p": "¿Qué es un índice cubriente?",
+    "r": "Uno que contiene todas las columnas de la consulta y evita leer la tabla."
+   }
+  ],
+  "etiquetas": [
+   "normalizacion",
+   "indices",
+   "planes",
+   "acid",
+   "aislamiento",
+   "deadlock",
+   "modelamiento",
+   "SQLServer",
+   "PostgreSQL"
+  ],
+  "fuentes": [
+   "sqlserver",
+   "postgresql",
+   "mariadb"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A05-2",
+  "area": "A05",
+  "titulo": "Plataformas de datos: OLTP/OLAP, Lake, Warehouse y Lakehouse, ETL, CDC y escala",
+  "minutos": 30,
+  "competencia": "C05",
+  "objetivo": "Elegir entre almacén, lago y lakehouse, diseñar flujos ETL/ELT y CDC, y decidir particionamiento y replicación según el patrón de uso.",
+  "prerrequisitos": [
+   "Modelamiento relacional",
+   "Concepto de pipeline de datos"
+  ],
+  "secciones": [
+   {
+    "titulo": "OLTP frente a OLAP",
+    "parrafos": [
+     "OLTP (procesamiento transaccional en línea) atiende operaciones cortas y concurrentes: registrar una inscripción, actualizar un domicilio. Prioriza latencia de milisegundos, integridad y escritura de filas. OLAP (procesamiento analítico) responde preguntas que recorren millones de filas: ingreso por región y mes en cinco años. Prioriza el escaneo de pocas columnas con agregaciones, por lo que usa almacenamiento columnar y modelos en estrella.",
+     "Ejecutar reportes pesados sobre la base transaccional degrada la atención en línea. Por eso se separan: los datos se replican o extraen hacia una plataforma analítica con su propio ritmo de actualización.",
+     "Ejemplo con cifras: una consulta anual sobre 120 millones de filas en la base transaccional tarda 9 minutos y bloquea recursos en horario laboral. En un almacén columnar, que lee solo las tres columnas necesarias y las comprime, la misma pregunta puede resolverse en segundos, sin tocar la operación diaria."
+    ]
+   },
+   {
+    "titulo": "Data Warehouse, Data Lake y Lakehouse",
+    "tabla": {
+     "cabeceras": [
+      "Enfoque",
+      "Datos",
+      "Esquema",
+      "Fortaleza",
+      "Riesgo"
+     ],
+     "filas": [
+      [
+       "Data Warehouse",
+       "Estructurados y depurados",
+       "Al escribir (schema-on-write)",
+       "Consultas confiables y rápidas",
+       "Rígido ante fuentes nuevas"
+      ],
+      [
+       "Data Lake",
+       "Cualquier formato en bruto",
+       "Al leer (schema-on-read)",
+       "Barato y flexible",
+       "Pantano sin catálogo ni calidad"
+      ],
+      [
+       "Lakehouse",
+       "Archivos abiertos con capa transaccional",
+       "Ambos, con tablas gobernadas",
+       "Un solo almacenamiento para BI y ciencia de datos",
+       "Madurez y complejidad operativa"
+      ]
+     ]
+    },
+    "parrafos": [
+     "Un esquema habitual organiza el lago en zonas: bruta (los datos tal como llegaron), depurada (tipos corregidos, duplicados eliminados) y curada (modelos listos para consumo). Cada paso se registra con su origen para poder reproducir. No hay un ganador universal: una institución con pocas fuentes estructuradas puede resolver todo con un warehouse relacional; una con encuestas, registros administrativos, archivos y textos se beneficia de un lago o lakehouse.",
+     "Antes de elegir, responde: ¿quiénes consumen los datos (analistas, científicos, ciudadanos), con qué latencia, y quién mantiene la plataforma? La respuesta pesa más que la moda tecnológica."
+    ],
+    "diagrama": {
+     "titulo": "Flujo hacia analítica",
+     "nodos": [
+      {
+       "id": "src",
+       "label": "Fuentes OLTP",
+       "tipo": "datos",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "cdc",
+       "label": "Captura de cambios",
+       "tipo": "proceso",
+       "col": 1,
+       "fila": 1
+      },
+      {
+       "id": "raw",
+       "label": "Zona bruta",
+       "tipo": "datos",
+       "col": 2,
+       "fila": 0
+      },
+      {
+       "id": "cur",
+       "label": "Zona curada",
+       "tipo": "datos",
+       "col": 3,
+       "fila": 1
+      },
+      {
+       "id": "bi",
+       "label": "Paneles BI",
+       "tipo": "cliente",
+       "col": 4,
+       "fila": 1
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "src",
+       "a": "cdc",
+       "label": "log de cambios"
+      },
+      {
+       "de": "cdc",
+       "a": "raw",
+       "label": "eventos"
+      },
+      {
+       "de": "raw",
+       "a": "cur",
+       "label": "depuración"
+      },
+      {
+       "de": "cur",
+       "a": "bi",
+       "label": "consultas"
+      }
+     ]
+    }
+   },
+   {
+    "titulo": "ETL, ELT y CDC",
+    "parrafos": [
+     "ETL extrae, transforma en un servidor intermedio y luego carga. ELT carga primero los datos crudos en la plataforma analítica y transforma allí aprovechando su capacidad de cómputo; es habitual con lagos y almacenes modernos porque conserva el dato original. Elige ETL cuando hay que filtrar o proteger datos sensibles antes de que lleguen al destino, y ELT cuando se quiere flexibilidad y reproceso.",
+     "CDC (captura de datos de cambio) lee el registro de transacciones de la base de origen y emite solo lo que cambió. Frente a una extracción completa nocturna de 200 millones de filas, CDC mueve unos miles de cambios por minuto, reduce la carga sobre el origen y baja la latencia a segundos. Debe manejar borrados y cambios de esquema, y entrega al menos una vez, así que el destino aplica los cambios de forma idempotente (upsert por clave)."
+    ]
+   },
+   {
+    "titulo": "Particionamiento y replicación",
+    "parrafos": [
+     "Particionar divide una tabla grande por un criterio, normalmente fecha: una partición por mes. Las consultas del último mes tocan una sola partición y archivar o borrar datos antiguos es quitar una partición completa en vez de borrar millones de filas. Sharding es distribuir datos entre servidores distintos por una clave; escala escrituras, pero complica uniones y transacciones entre fragmentos, así que se deja para cuando un solo servidor ya no alcanza.",
+     "La replicación copia datos a otros nodos. Una réplica de lectura descarga consultas y sirve de respaldo caliente; la replicación síncrona evita perder datos pero añade latencia a cada escritura, y la asíncrona es más rápida pero puede perder los últimos segundos al conmutar. Las réplicas no sustituyen a los respaldos: un borrado accidental se replica también.",
+     "Ejemplo: una tabla de eventos con 36 meses de historia se particiona por mes; al cumplirse el plazo de retención, se desprende la partición más antigua en segundos y se archiva en almacenamiento barato, en lugar de ejecutar un DELETE que bloquearía la tabla durante horas."
+    ]
+   }
+  ],
+  "claves": [
+   "OLTP escribe poco y rápido; OLAP lee mucho y agrega.",
+   "Separar la analítica protege la operación transaccional.",
+   "El lago guarda en bruto; el warehouse entrega modelos confiables; el lakehouse une ambos.",
+   "ELT conserva el dato original; ETL permite filtrar antes de cargar.",
+   "CDC mueve solo los cambios y exige destinos idempotentes.",
+   "Particionar facilita consultas y archivado; replicar no reemplaza el respaldo."
+  ],
+  "trampas": [
+   "Llamar lago de datos a un depósito sin catálogo ni dueños.",
+   "Hacer sharding sin haber agotado índices, particiones y réplicas.",
+   "Creer que una réplica protege de un DELETE equivocado.",
+   "Cargar datos personales en bruto sin controlar acceso."
+  ],
+  "enExamen": [
+   "Escenario de reportes lentos sobre el sistema transaccional: separar OLAP y proponer CDC o extracción programada.",
+   "Elección de plataforma: justifica por tipos de datos, usuarios y madurez del equipo.",
+   "Piden diferenciar partición de sharding: una es dentro del servidor, la otra entre servidores."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué diferencia hay entre schema-on-write y schema-on-read?",
+    "r": "El primero valida la estructura al guardar; el segundo la aplica al consultar."
+   },
+   {
+    "p": "¿Cuándo prefieres ETL a ELT?",
+    "r": "Cuando hay que filtrar o proteger datos sensibles antes de cargarlos."
+   },
+   {
+    "p": "¿Qué ventaja tiene CDC sobre una carga completa?",
+    "r": "Mueve solo los cambios, con menor carga y latencia."
+   },
+   {
+    "p": "¿Qué aporta particionar por mes?",
+    "r": "Consultas que tocan menos datos y archivado barato quitando particiones."
+   },
+   {
+    "p": "¿Por qué una réplica no es un respaldo?",
+    "r": "Replica también los errores, como borrados accidentales."
+   }
+  ],
+  "etiquetas": [
+   "etl",
+   "olap",
+   "datalake",
+   "cdc",
+   "replicacion",
+   "sharding",
+   "calidad",
+   "diagrama"
+  ],
+  "fuentes": [
+   "postgresql",
+   "sqlserver",
+   "mariadb",
+   "dama"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ },
+ {
+  "id": "LEC-A05-3",
+  "area": "A05",
+  "titulo": "Gobierno de datos y guía de migración de SQL Server a PostgreSQL",
+  "minutos": 30,
+  "competencia": "C04",
+  "objetivo": "Aplicar prácticas de gobierno de datos (roles, catálogo, linaje, calidad, retención) y planificar una migración de SQL Server a PostgreSQL con validación.",
+  "prerrequisitos": [
+   "Plataformas de datos",
+   "Nociones de protección de datos personales"
+  ],
+  "secciones": [
+   {
+    "titulo": "Gobierno de datos con el marco DAMA",
+    "parrafos": [
+     "El gobierno de datos define quién decide qué sobre los datos y bajo qué reglas. El marco DAMA-DMBOK ordena la gestión de datos en áreas como arquitectura, modelado, calidad, metadatos, seguridad, datos maestros e integración. El gobierno no es una herramienta: es un conjunto de roles, políticas y procesos con apoyo de herramientas.",
+     "El owner (dueño del dato) es quien responde por él desde el negocio y decide quién accede y para qué. El steward (custodio o administrador funcional) vela por la definición, la calidad y el cumplimiento día a día. El custodio técnico opera la plataforma. Ejemplo: el dato ‘comuna de residencia’ tiene como owner a la unidad de registro, un steward que mantiene el catálogo de valores y un equipo de TI que lo almacena."
+    ]
+   },
+   {
+    "titulo": "Catálogo, linaje, calidad y maestros",
+    "puntos": [
+     "Catálogo de datos: inventario con definición, dueño, clasificación de sensibilidad, formato y ubicación de cada conjunto; sin él nadie sabe qué existe.",
+     "Linaje: ruta del dato desde su origen, transformaciones y destino; permite evaluar el impacto de un cambio y justificar una cifra en una auditoría.",
+     "Calidad: dimensiones como exactitud, completitud, unicidad, consistencia, oportunidad y validez, medidas con reglas e indicadores (por ejemplo, 99,5 % de RUT válidos).",
+     "Datos maestros: la versión única de entidades compartidas (persona, comuna, institución) con un sistema de referencia y reglas de resolución de duplicados.",
+     "Retención: cuánto se conserva cada dato según su base legal y su valor, y cómo se elimina o archiva al vencer."
+    ],
+    "diagrama": {
+     "titulo": "Linaje de un indicador",
+     "nodos": [
+      {
+       "id": "o",
+       "label": "Registro origen",
+       "tipo": "datos",
+       "col": 0,
+       "fila": 1
+      },
+      {
+       "id": "l",
+       "label": "Limpieza y reglas",
+       "tipo": "proceso",
+       "col": 1,
+       "fila": 1
+      },
+      {
+       "id": "m",
+       "label": "Maestro de comunas",
+       "tipo": "datos",
+       "col": 1,
+       "fila": 3
+      },
+      {
+       "id": "c",
+       "label": "Tabla curada",
+       "tipo": "datos",
+       "col": 2,
+       "fila": 1
+      },
+      {
+       "id": "i",
+       "label": "Indicador publicado",
+       "tipo": "externo",
+       "col": 3,
+       "fila": 1
+      },
+      {
+       "id": "k",
+       "label": "Catálogo",
+       "tipo": "seguridad",
+       "col": 3,
+       "fila": 3
+      }
+     ],
+     "enlaces": [
+      {
+       "de": "o",
+       "a": "l",
+       "label": "extrae"
+      },
+      {
+       "de": "m",
+       "a": "l",
+       "label": "valida contra"
+      },
+      {
+       "de": "l",
+       "a": "c",
+       "label": "carga"
+      },
+      {
+       "de": "c",
+       "a": "i",
+       "label": "calcula"
+      },
+      {
+       "de": "c",
+       "a": "k",
+       "label": "registra linaje"
+      }
+     ]
+    },
+    "parrafos": [
+     "La seudonimización reemplaza identificadores directos por seudónimos (por ejemplo un hash con clave secreta) y guarda la tabla de correspondencia aparte con acceso restringido; sigue siendo dato personal porque es reversible. La anonimización busca que no sea posible reidentificar y es mucho más exigente. Ante secreto estadístico, publica solo agregados con tamaños de celda mínimos.",
+     "Regla de oro: cada dato crítico debe tener un dueño nombrado, una definición escrita y una regla de calidad medible; si falta alguno de los tres, no está gobernado."
+    ]
+   },
+   {
+    "titulo": "Guía de migración de SQL Server a PostgreSQL",
+    "parrafos": [
+     "Una migración no es solo mover tablas: es inventariar, convertir, probar y conmutar con plan de retorno. Fases recomendadas: 1) inventario de objetos, dependencias y volúmenes; 2) conversión del esquema; 3) carga inicial de datos; 4) conversión de código (procedimientos, vistas, funciones); 5) pruebas funcionales y de rendimiento con datos reales; 6) ensayo de conmutación con CDC para minimizar la ventana; 7) corte y vigilancia.",
+     "Herramientas de carga como pgloader automatizan gran parte del traslado, pero el código procedural casi siempre exige reescritura manual.",
+     "Ejemplo de ensayo: se migra una base de 400 GB. El primer ensayo detecta 37 procedimientos con sintaxis T-SQL y 12 consultas con pistas propietarias; con esa lista se estima el esfuerzo real y se decide si conviene una ventana de corte de 4 horas o una sincronización continua con CDC."
+    ],
+    "tabla": {
+     "cabeceras": [
+      "SQL Server",
+      "PostgreSQL",
+      "Nota"
+     ],
+     "filas": [
+      [
+       "NVARCHAR, VARCHAR",
+       "text o varchar",
+       "Crear la base en UTF-8, que es lo habitual en PostgreSQL"
+      ],
+      [
+       "BIT",
+       "boolean",
+       "Cambian los literales"
+      ],
+      [
+       "DATETIME2",
+       "timestamp (con o sin zona)",
+       "Definir criterio de zona horaria"
+      ],
+      [
+       "IDENTITY",
+       "GENERATED AS IDENTITY",
+       "Reajustar la secuencia tras cargar"
+      ],
+      [
+       "TOP 10, ISNULL",
+       "LIMIT 10, COALESCE",
+       "Sintaxis distinta"
+      ],
+      [
+       "[Nombre]",
+       "\"nombre\" en minúsculas",
+       "Los nombres sin comillas se pliegan a minúsculas"
+      ],
+      [
+       "T-SQL",
+       "PL/pgSQL",
+       "Reescribir procedimientos y manejo de errores"
+      ]
+     ]
+    }
+   },
+   {
+    "titulo": "Validación de la migración",
+    "parrafos": [
+     "Antes de cortar, valida: conteo de filas por tabla, sumas de control de columnas críticas, muestreo de registros, consultas clave comparadas lado a lado y revisión de planes de ejecución en PostgreSQL (las estadísticas se actualizan con ANALYZE). Mide el rendimiento con carga representativa; una consulta que usaba una pista (hint) de SQL Server puede requerir otro índice. Define criterios de éxito y un plan de retorno: mantener el origen en solo lectura unos días permite volver atrás si aparece un problema grave."
+    ]
+   }
+  ],
+  "claves": [
+   "Gobierno es roles, políticas y procesos; DAMA es el marco de referencia.",
+   "Owner decide, steward cuida la calidad cotidiana, TI opera.",
+   "Catálogo y linaje hacen visible y auditable el dato.",
+   "La calidad se mide con reglas e indicadores concretos.",
+   "Seudonimizar es reversible y sigue siendo dato personal.",
+   "Migrar es inventariar, convertir, probar y conmutar con plan de retorno."
+  ],
+  "trampas": [
+   "Confundir seudonimización con anonimización.",
+   "Migrar el esquema y olvidar el código procedural.",
+   "No reajustar secuencias tras cargar datos y chocar en inserciones.",
+   "Cortar sin ensayo ni plan de retorno."
+  ],
+  "enExamen": [
+   "Pregunta de roles: quién es owner y quién steward de un dato.",
+   "Caso de migración: etapas, riesgos y validación con conteos y sumas de control.",
+   "Dato personal en analítica: seudonimizar, restringir acceso y definir retención."
+  ],
+  "autoevaluacion": [
+   {
+    "p": "¿Qué hace un steward?",
+    "r": "Mantiene la definición y la calidad del dato en el día a día."
+   },
+   {
+    "p": "¿Qué muestra el linaje?",
+    "r": "El camino del dato desde su origen, sus transformaciones y su destino."
+   },
+   {
+    "p": "¿Seudonimizar equivale a anonimizar?",
+    "r": "No; la seudonimización es reversible con información adicional."
+   },
+   {
+    "p": "Equivalentes de TOP y ISNULL en PostgreSQL",
+    "r": "LIMIT y COALESCE."
+   },
+   {
+    "p": "¿Qué se valida antes del corte?",
+    "r": "Conteos, sumas de control, consultas clave, planes y rendimiento, más el plan de retorno."
+   }
+  ],
+  "etiquetas": [
+   "migracion",
+   "SQLServer",
+   "PostgreSQL",
+   "calidad",
+   "retencion",
+   "anonimizacion",
+   "gobierno",
+   "linaje"
+  ],
+  "fuentes": [
+   "dama",
+   "sqlserver",
+   "postgresql",
+   "ine-secreto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21"
+ }
+]

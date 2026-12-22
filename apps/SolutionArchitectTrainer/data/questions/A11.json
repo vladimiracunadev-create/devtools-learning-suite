@@ -1,0 +1,1419 @@
+[
+ {
+  "id": "A11-001",
+  "area": "A11",
+  "subarea": "RTO/RPO",
+  "competencia": "C10",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué define el RPO?",
+  "codigo": "",
+  "alternativas": [
+   "El tiempo que demora en detectarse una falla desde que se produce",
+   "El porcentaje anual de disponibilidad comprometido con los usuarios",
+   "La cantidad máxima de datos, medida en tiempo, que se tolera perder",
+   "El tiempo máximo que puede estar detenido un servicio antes de recuperarlo"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "RPO mira hacia atrás desde el incidente.",
+  "justificacion": "Determina la frecuencia de copia o replicación.",
+  "porQueNo": {
+   "0": "Es el tiempo de detección.",
+   "1": "Es un objetivo de disponibilidad.",
+   "3": "Eso es el RTO."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-002",
+  "area": "A11",
+  "subarea": "RTO/RPO",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un sistema tiene respaldo cada 24 horas a las 02:00 y falla a las 22:00. Sin otras copias, ¿cuántas horas de datos se pierden?",
+  "codigo": "",
+  "alternativas": [
+   "4 horas",
+   "24 horas",
+   "22 horas",
+   "20 horas"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Se pierde lo posterior al último respaldo válido.",
+  "justificacion": "De 02:00 a 22:00 hay 20 horas.",
+  "porQueNo": {
+   "0": "Sería el tiempo hasta el siguiente respaldo.",
+   "1": "Es el peor caso teórico, no este.",
+   "2": "Cuenta desde medianoche y no desde el respaldo."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-003",
+  "area": "A11",
+  "subarea": "RTO/RPO",
+  "competencia": "C10",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "Se exige RPO de 15 minutos y RTO de 4 horas. ¿Qué diseño es suficiente y proporcionado?",
+  "codigo": "",
+  "alternativas": [
+   "Respaldo completo diario en el mismo servidor con verificación manual mensual de los archivos",
+   "Disco en RAID dentro del servidor, sin copias adicionales de la base de datos",
+   "Instantánea semanal de la máquina virtual copiada a otra sala del edificio",
+   "Respaldo base más archivado continuo de logs y restauración ensayada dentro de 4 horas"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El archivado continuo permite recuperación a un punto en el tiempo.",
+  "justificacion": "El intervalo de envío de logs debe ser menor o igual a 15 minutos.",
+  "porQueNo": {
+   "0": "Incumple RPO y comparte dominio de falla.",
+   "1": "RAID no protege de borrado ni pérdida del servidor.",
+   "2": "Incumple el RPO por días."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-004",
+  "area": "A11",
+  "subarea": "BIA",
+  "competencia": "C10",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es el propósito del análisis de impacto en el negocio (BIA)?",
+  "codigo": "",
+  "alternativas": [
+   "Medir el rendimiento de la red antes de migrar aplicaciones a la nube",
+   "Auditar las licencias de software que se usan en los equipos de trabajo",
+   "Instalar las herramientas de respaldo en todos los servidores de la institución antes de cualquier incidente",
+   "Identificar procesos críticos, impactos de su interrupción y prioridades y plazos de recuperación"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "El BIA fundamenta RTO y RPO.",
+  "justificacion": "Las prioridades nacen del negocio.",
+  "porQueNo": {
+   "0": "Es otro tipo de estudio.",
+   "1": "No corresponde.",
+   "2": "El BIA es análisis previo."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-005",
+  "area": "A11",
+  "subarea": "BCP/DRP",
+  "competencia": "C10",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Qué diferencia hay entre BCP y DRP?",
+  "codigo": "",
+  "alternativas": [
+   "El BCP y el DRP son el mismo documento con distinto nombre comercial",
+   "El BCP mantiene las funciones del negocio; el DRP recupera la tecnología tras un desastre",
+   "El BCP aplica solo a incendios; el DRP aplica solo a ataques informáticos, nunca a fallas físicas",
+   "El BCP respalda bases de datos; el DRP planifica los turnos del personal"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El DRP apoya a la continuidad.",
+  "justificacion": "La continuidad incluye personas, lugares y procedimientos alternos.",
+  "porQueNo": {
+   "0": "Tienen alcances distintos.",
+   "2": "No se distinguen por causa.",
+   "3": "Confunde los alcances."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-006",
+  "area": "A11",
+  "subarea": "Backup",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Por qué la replicación no reemplaza al respaldo?",
+  "codigo": "",
+  "alternativas": [
+   "Porque las réplicas solo pueden ubicarse dentro del mismo servidor físico",
+   "Porque los borrados o corrupciones lógicas también se replican a las copias",
+   "Porque un respaldo siempre permite recuperar en menos tiempo que una réplica",
+   "Porque la replicación duplica los datos solo una vez al mes por diseño"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "La réplica refleja el estado actual, incluso erróneo.",
+  "justificacion": "Se requieren puntos históricos de recuperación.",
+  "porQueNo": {
+   "0": "Pueden estar en otros sitios.",
+   "2": "Normalmente es al revés.",
+   "3": "Es continua."
+  },
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-007",
+  "area": "A11",
+  "subarea": "Backup",
+  "competencia": "C10",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "Hay respaldo completo el domingo e incrementales diarios. Si el fallo es el jueves y los incrementales de lunes a miércoles están bien, ¿qué se restaura?",
+  "codigo": "",
+  "alternativas": [
+   "El completo del domingo y solo el incremental del miércoles",
+   "Solo los tres incrementales, aplicados sobre la base dañada",
+   "El completo del domingo y los incrementales de lunes, martes y miércoles en orden",
+   "Únicamente el incremental del miércoles por ser el más reciente de toda la semana laboral"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Cada incremental depende de la cadena anterior.",
+  "justificacion": "El diferencial acumula desde el último completo, el incremental desde la última copia.",
+  "porQueNo": {
+   "0": "Eso bastaría con diferenciales, no con incrementales.",
+   "1": "Se necesita la base completa válida.",
+   "3": "Contiene solo los cambios desde el martes."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-008",
+  "area": "A11",
+  "subarea": "Backup",
+  "competencia": "C10",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un ransomware cifró producción y también los respaldos accesibles desde la red. ¿Qué medida lo habría prevenido mejor?",
+  "codigo": "",
+  "alternativas": [
+   "Aumentar la frecuencia de los respaldos hacia la misma carpeta compartida de la red institucional",
+   "Copias inmutables o fuera de línea, con credenciales separadas y restauración probada",
+   "Agregar una réplica síncrona de la base de datos en el mismo dominio",
+   "Comprimir los respaldos para reducir el espacio ocupado en el servidor"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "El atacante no debe poder alterar la copia.",
+  "justificacion": "Aislamiento e inmutabilidad preservan la recuperación.",
+  "porQueNo": {
+   "0": "También serían cifrados.",
+   "2": "Replica el daño.",
+   "3": "No protege de cifrado."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-009",
+  "area": "A11",
+  "subarea": "Pruebas",
+  "competencia": "C10",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuál es la mejor evidencia de que un respaldo sirve?",
+  "codigo": "",
+  "alternativas": [
+   "El tamaño del archivo comparado con el respaldo del día anterior",
+   "La existencia de una política firmada que exige respaldar a diario",
+   "El mensaje de finalización exitosa que entrega la herramienta de respaldo",
+   "Una restauración probada y medida contra los objetivos de RPO y RTO"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Solo restaurar confirma integridad y tiempos.",
+  "justificacion": "Las pruebas deben ser periódicas.",
+  "porQueNo": {
+   "0": "Es un indicio débil.",
+   "1": "Es intención, no evidencia.",
+   "2": "No demuestra que sea restaurable."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-010",
+  "area": "A11",
+  "subarea": "Failover",
+  "competencia": "C10",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Tras un corte de red entre sitios, dos bases aceptan escrituras como primarias. ¿Cómo se denomina y previene?",
+  "codigo": "",
+  "alternativas": [
+   "Replication lag; con un intervalo de latidos más corto entre ambas",
+   "Thrashing; con mayor memoria en ambos servidores de base",
+   "Deadlock; con índices adicionales en las tablas más usadas",
+   "Split-brain; con quórum o testigo y fencing del nodo aislado"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La partición impide saber si el otro vive.",
+  "justificacion": "El quórum y el fencing garantizan un solo escritor.",
+  "porQueNo": {
+   "0": "El lag es retraso, no doble primario.",
+   "1": "Es un problema de paginación.",
+   "2": "Es bloqueo entre transacciones."
+  },
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "resolucion-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-011",
+  "area": "A11",
+  "subarea": "Replicación",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué compromiso implica la replicación síncrona frente a la asíncrona?",
+  "codigo": "",
+  "alternativas": [
+   "Menor pérdida potencial de datos a cambio de mayor latencia de escritura y dependencia de la réplica",
+   "Elimina la necesidad de respaldos y permite cualquier distancia sin costo de latencia",
+   "Menor latencia de escritura a cambio de una mayor pérdida potencial de datos confirmados ante la caída del sitio principal",
+   "Permite escribir en todos los nodos a la vez sin conflictos ni coordinación previa"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El commit espera confirmación de la réplica.",
+  "justificacion": "La distancia aumenta la latencia.",
+  "porQueNo": {
+   "1": "Ninguna de las dos cosas es cierta.",
+   "2": "Describe la asíncrona.",
+   "3": "No implica multiprimario."
+  },
+  "fuente": "postgresql",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-012",
+  "area": "A11",
+  "subarea": "Topologías",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Qué caracteriza a una topología activo-pasivo?",
+  "codigo": "",
+  "alternativas": [
+   "Un sitio atiende y otro queda en espera para asumir ante una falla",
+   "Dos sitios independientes con datos distintos sin replicación alguna",
+   "Ambos sitios atienden tráfico y comparten la carga todo el tiempo",
+   "Un solo sitio con respaldos en cinta guardados en la misma sala"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "La espera puede ser caliente, tibia o fría.",
+  "justificacion": "A mayor preparación, menor RTO y mayor costo.",
+  "porQueNo": {
+   "1": "No podría asumir el servicio.",
+   "2": "Eso es activo-activo.",
+   "3": "No hay sitio en espera."
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "comparacion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-013",
+  "area": "A11",
+  "subarea": "Topologías",
+  "competencia": "C10",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "¿Qué desafío es propio de un diseño activo-activo con escrituras en ambos sitios?",
+  "codigo": "",
+  "alternativas": [
+   "Restaurar desde cinta antes de que el segundo sitio pueda atender usuarios",
+   "Gestionar conflictos y consistencia entre escrituras concurrentes",
+   "Mantener inactivo el segundo sitio sin consumir recursos en operación normal",
+   "Evitar el balanceo de tráfico, ya que solo un sitio puede recibir peticiones"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Las escrituras simultáneas pueden divergir.",
+  "justificacion": "Se usan particionamiento o reglas de resolución.",
+  "porQueNo": {
+   "0": "No ocurre en activo-activo.",
+   "2": "Describe un sitio pasivo frío.",
+   "3": "Ambos reciben."
+  },
+  "fuente": "mslearn",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-014",
+  "area": "A11",
+  "subarea": "Disponibilidad",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿Cuánto tiempo de indisponibilidad anual permite aproximadamente un 99,95 %? Considere un año de 365 días.",
+  "codigo": "",
+  "alternativas": [
+   "52,6 minutos",
+   "4,38 horas",
+   "43,8 minutos",
+   "8,76 horas"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Un año tiene 8.760 horas.",
+  "justificacion": "8.760 × 0,0005 = 4,38 horas.",
+  "porQueNo": {
+   "0": "Corresponde a 99,99 %.",
+   "2": "No corresponde a 0,05 % de un año.",
+   "3": "Corresponde a 99,9 %."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-015",
+  "area": "A11",
+  "subarea": "Disponibilidad",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Tres componentes en serie tienen disponibilidad 99,9 %, 99,5 % y 99,0 %. ¿Cuál es aproximadamente la del conjunto?",
+  "codigo": "",
+  "alternativas": [
+   "98,41 %",
+   "99,47 %",
+   "99,00 %",
+   "99,99 %"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "En serie se multiplican.",
+  "justificacion": "0,999 × 0,995 × 0,99 = 0,98406, es decir 98,41 %.",
+  "porQueNo": {
+   "1": "Es el promedio simple.",
+   "2": "Toma solo el menor.",
+   "3": "Trata los componentes como redundantes."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-016",
+  "area": "A11",
+  "subarea": "Disponibilidad",
+  "competencia": "C10",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Dos nodos independientes en paralelo tienen 99 % cada uno y basta uno para operar. ¿Cuál es la disponibilidad teórica?",
+  "codigo": "",
+  "alternativas": [
+   "99,00 %",
+   "99,90 %",
+   "98,01 %",
+   "99,99 %"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "A = 1 − (1 − a)².",
+  "justificacion": "1 − 0,01² = 0,9999, suponiendo fallas independientes y conmutación perfecta.",
+  "porQueNo": {
+   "0": "Ignora la redundancia.",
+   "1": "No resulta de la fórmula.",
+   "2": "Es la multiplicación en serie."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-017",
+  "area": "A11",
+  "subarea": "Disponibilidad",
+  "competencia": "C10",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un balanceador (99,99 %) precede a dos servidores redundantes e independientes de 99 % cada uno, seguidos de una base de 99,9 %. ¿Disponibilidad aproximada?",
+  "codigo": "",
+  "alternativas": [
+   "99,88 %",
+   "99,99 %",
+   "98,89 %",
+   "97,90 %"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Primero se resuelve el paralelo y luego se multiplica en serie.",
+  "justificacion": "0,9999 × 0,9999 × 0,999 = 0,9988.",
+  "porQueNo": {
+   "1": "Considera solo el balanceador.",
+   "2": "Trata como si hubiera un solo servidor.",
+   "3": "Trata los dos servidores en serie."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-018",
+  "area": "A11",
+  "subarea": "Disponibilidad",
+  "competencia": "C10",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un componente tiene MTBF de 999 horas y MTTR de 1 hora. ¿Cuál es su disponibilidad?",
+  "codigo": "",
+  "alternativas": [
+   "99,0 %",
+   "99,9 %",
+   "99,99 %",
+   "0,1 %"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "A = MTBF / (MTBF + MTTR).",
+  "justificacion": "999/1000 = 0,999.",
+  "porQueNo": {
+   "0": "Requeriría MTTR de cerca de 10 horas.",
+   "2": "Requeriría MTTR de cerca de 0,1 horas.",
+   "3": "Es la indisponibilidad."
+  },
+  "fuente": "sre",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-019",
+  "area": "A11",
+  "subarea": "Chaos",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "¿En qué consiste la ingeniería del caos?",
+  "codigo": "",
+  "alternativas": [
+   "Experimentos controlados con hipótesis e impacto acotado para descubrir debilidades",
+   "Desplegar cambios sin pruebas para observar cómo reaccionan los usuarios",
+   "Apagar servidores al azar en producción sin aviso ni criterios para detener",
+   "Generar fallas en los respaldos para comprobar que el equipo los reconstruye"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Se parte de un estado estable medible.",
+  "justificacion": "Debe tener radio de impacto limitado y reversión.",
+  "porQueNo": {
+   "1": "No es una práctica de resiliencia.",
+   "2": "No hay control ni hipótesis.",
+   "3": "Puede destruir la red de seguridad."
+  },
+  "fuente": "cncf",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-020",
+  "area": "A11",
+  "subarea": "RTO/RPO",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué acciones reducen el RTO?",
+  "codigo": "",
+  "alternativas": [
+   "Mantener un sitio en espera preparado",
+   "Automatizar el aprovisionamiento y la restauración",
+   "Documentar solo en la memoria del administrador",
+   "Reducir la frecuencia de pruebas"
+  ],
+  "correctas": [
+   0,
+   1
+  ],
+  "explicacion": "El RTO depende de preparación y automatización.",
+  "justificacion": "Ambas acortan la recuperación.",
+  "porQueNo": {
+   "2": "Depende de una persona.",
+   "3": "Aumenta incertidumbre y tiempo."
+  },
+  "fuente": "nist-cont",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-021",
+  "area": "A11",
+  "subarea": "BCP/DRP",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "¿Qué debe contener un DRP?",
+  "codigo": "",
+  "alternativas": [
+   "El código fuente completo impreso",
+   "Roles y criterios de activación",
+   "Las contraseñas en texto claro dentro del documento",
+   "Contactos y plan de comunicación",
+   "Procedimientos de recuperación por orden de dependencias"
+  ],
+  "correctas": [
+   1,
+   3,
+   4
+  ],
+  "explicacion": "Debe poder ejecutarse bajo presión.",
+  "justificacion": "Las credenciales se custodian aparte.",
+  "porQueNo": {
+   "0": "No es parte útil del plan.",
+   "2": "Es un riesgo grave."
+  },
+  "fuente": "nist-cont",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-022",
+  "area": "A11",
+  "subarea": "Disponibilidad",
+  "competencia": "C10",
+  "dificultad": 3,
+  "tipo": "multiple",
+  "enunciado": "¿Qué puntos únicos de falla hay en esta arquitectura?",
+  "codigo": "DNS redundante -> LB único -> 3 servidores web -> BD única",
+  "alternativas": [
+   "El DNS redundante",
+   "El balanceador único",
+   "Los tres servidores web en conjunto",
+   "La base de datos única"
+  ],
+  "correctas": [
+   1,
+   3
+  ],
+  "explicacion": "Un SPOF es un componente sin alternativa.",
+  "justificacion": "Ambos detendrían el servicio.",
+  "porQueNo": {
+   "0": "Se declara redundante.",
+   "2": "Son redundantes entre sí (suponiendo independencia)."
+  },
+  "fuente": "mslearn",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "interpretacion-diagrama"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-023",
+  "area": "A11",
+  "subarea": "RTO/RPO",
+  "competencia": "C10",
+  "dificultad": 1,
+  "tipo": "vf",
+  "enunciado": "Un RPO de cero implica que no se admite perder datos confirmados ante el incidente.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Exige garantías de escritura en más de un lugar antes de confirmar.",
+  "justificacion": "Aumenta costo y latencia.",
+  "porQueNo": {},
+  "fuente": "nist-cont",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige el valor de verdad correcto",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: RPO cero significa cero pérdida de datos confirmados, por lo que cada escritura debe quedar asegurada en otro lugar antes de confirmarse.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A11-024",
+  "area": "A11",
+  "subarea": "Topologías",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Una arquitectura activo-activo elimina la necesidad de respaldos.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "No protege de borrado o corrupción replicada.",
+  "justificacion": "Se requieren copias históricas.",
+  "porQueNo": {},
+  "fuente": "mslearn",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "concepto"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige el valor de verdad correcto",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: Se requieren copias históricas.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A11-025",
+  "area": "A11",
+  "subarea": "Disponibilidad",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Agregar un componente obligatorio en serie nunca aumenta la disponibilidad teórica del conjunto.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Se multiplica por un valor menor o igual a 1.",
+  "justificacion": "El producto no puede crecer.",
+  "porQueNo": {},
+  "fuente": "sre",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Elige el valor de verdad correcto",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: El producto no puede crecer.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A11-026",
+  "area": "A11",
+  "subarea": "Diseño de continuidad",
+  "competencia": "C10",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Diseñe la continuidad de un sistema de recolección con RPO 5 minutos y RTO 1 hora.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Cada objetivo se traduce en mecanismos verificables.",
+  "justificacion": "Replicación cubre disponibilidad y respaldo cubre corrupción.",
+  "porQueNo": {},
+  "fuente": "nist-cont",
+  "segundos": 300,
+  "puntaje": 6,
+  "etiquetas": [
+   "diseno"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Replicación a un segundo sitio, archivado continuo de logs, copias inmutables, infraestructura como código, conmutación ensayada con fencing, captura fuera de línea o cola, runbooks, monitoreo y pruebas.",
+  "rubrica": [
+   {
+    "criterio": "Mecanismos coherentes con RPO 5 min",
+    "puntos": 2
+   },
+   {
+    "criterio": "Mecanismos coherentes con RTO 1 h",
+    "puntos": 2
+   },
+   {
+    "criterio": "Respaldo aislado y pruebas",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A11-027",
+  "area": "A11",
+  "subarea": "BIA",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "abierta",
+  "enunciado": "Explique cómo realizaría un BIA para priorizar la recuperación de tres sistemas.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Las prioridades vienen del impacto y su evolución.",
+  "justificacion": "Las dependencias pueden elevar la criticidad.",
+  "porQueNo": {},
+  "fuente": "nist-cont",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Entrevistar dueños, identificar procesos, plazos legales y estacionales, impactos en el tiempo, dependencias, definir MTD, RTO y RPO, priorizar y validar con la dirección.",
+  "rubrica": [
+   {
+    "criterio": "Recoge impactos con dueños",
+    "puntos": 2
+   },
+   {
+    "criterio": "Analiza dependencias y temporalidad",
+    "puntos": 2
+   },
+   {
+    "criterio": "Fija RTO y RPO validados",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A11-028",
+  "area": "A11",
+  "subarea": "Disponibilidad",
+  "competencia": "C10",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Un servicio tiene web 99,9 % y base 99,5 % en serie. Calcule la disponibilidad, la indisponibilidad en 30 días y el efecto de duplicar la base de forma independiente.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Mejora el componente más débil.",
+  "justificacion": "Supone independencia y conmutación perfecta.",
+  "porQueNo": {},
+  "fuente": "sre",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Serie: 0,999 × 0,995 = 0,994005 (99,40 %); en 30 días (720 h) unas 4,32 h. Base duplicada: 1 − 0,005² = 0,999975; total 0,999 × 0,999975 = 0,998975 (99,90 %), unos 44 min.",
+  "rubrica": [
+   {
+    "criterio": "Calcula el conjunto en serie y los minutos",
+    "puntos": 2
+   },
+   {
+    "criterio": "Calcula el paralelo y el nuevo total",
+    "puntos": 2
+   },
+   {
+    "criterio": "Declara los supuestos",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A11-029",
+  "area": "A11",
+  "subarea": "Incidentes",
+  "competencia": "C10",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Un script borró registros hace 40 minutos y la réplica ya refleja el borrado. Describa la recuperación.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "La recuperación puntual evita retroceder todo el sistema.",
+  "justificacion": "Requiere respaldo base y WAL archivado.",
+  "porQueNo": {},
+  "fuente": "postgresql",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "resolucion-errores"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "respuestaModelo": "Detener el script y evaluar escrituras, preservar; restaurar en entorno aparte a un punto en el tiempo previo al borrado; extraer los registros y reconciliar sin perder escrituras posteriores; verificar y prevenir con permisos y revisiones.",
+  "rubrica": [
+   {
+    "criterio": "Contiene y preserva",
+    "puntos": 1
+   },
+   {
+    "criterio": "Usa recuperación a un punto en el tiempo aparte",
+    "puntos": 2
+   },
+   {
+    "criterio": "Reconcilia y verifica",
+    "puntos": 2
+   }
+  ]
+ },
+ {
+  "id": "A11-030",
+  "area": "A11",
+  "subarea": "Pruebas",
+  "competencia": "C10",
+  "dificultad": 1,
+  "tipo": "unica",
+  "enunciado": "¿Cuándo conviene revisar y volver a probar un plan de recuperación?",
+  "codigo": "",
+  "alternativas": [
+   "Una única vez, al momento de aprobar el documento ante la dirección",
+   "Cuando la herramienta de respaldo publique una versión mayor nueva",
+   "Solo después de que ocurra un desastre real que obligue a activarlo por primera vez",
+   "Periódicamente y tras cambios relevantes de arquitectura, personal o proveedores"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "Un plan desactualizado falla al usarse.",
+  "justificacion": "Los cambios alteran dependencias y procedimientos.",
+  "porQueNo": {
+   "0": "El entorno cambia.",
+   "1": "Es un disparador insuficiente.",
+   "2": "Sería descubrir fallas demasiado tarde."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "caso"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-031",
+  "area": "A11",
+  "subarea": "Disponibilidad",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un servicio tiene un objetivo de disponibilidad de 99,99 % en un mes de 30 días. ¿Cuánta indisponibilidad admite aproximadamente?",
+  "codigo": "",
+  "alternativas": [
+   "432 minutos",
+   "4,32 minutos",
+   "0,43 minutos",
+   "43,2 minutos"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Indisponibilidad = tiempo total x (1 - disponibilidad).",
+  "justificacion": "30 x 24 x 60 = 43.200 min; 43.200 x 0,0001 = 4,32 min.",
+  "porQueNo": {
+   "0": "Corresponde a 99 %.",
+   "2": "Corresponde a 99,999 %.",
+   "3": "Corresponde a 99,9 %."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "disponibilidad",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-032",
+  "area": "A11",
+  "subarea": "Disponibilidad",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Tres nodos independientes en paralelo tienen 99 % de disponibilidad cada uno y basta con uno para atender. ¿Cuál es la disponibilidad del conjunto?",
+  "codigo": "",
+  "alternativas": [
+   "97 %",
+   "99,9999 %",
+   "99,99 %",
+   "99,9 %"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Con redundancia total solo falla el conjunto si fallan todos.",
+  "justificacion": "1 - (0,01)^3 = 1 - 0,000001 = 99,9999 %.",
+  "porQueNo": {
+   "0": "Es una resta incorrecta; la redundancia mejora, no empeora.",
+   "2": "Corresponde a dos nodos en paralelo.",
+   "3": "Corresponde a un 0,1 % de falla, no a 0,0001 %."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "disponibilidad",
+   "paralelo",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-033",
+  "area": "A11",
+  "subarea": "Disponibilidad",
+  "competencia": "C10",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Un servidor web (99,9 %) está en serie con un par de bases independientes en paralelo de 98 % cada una. ¿Cuál es la disponibilidad total aproximada?",
+  "codigo": "",
+  "alternativas": [
+   "97,9 %",
+   "99,96 %",
+   "99,86 %",
+   "98,9 %"
+  ],
+  "correctas": [
+   2
+  ],
+  "explicacion": "Primero se resuelve el paralelo y luego la serie.",
+  "justificacion": "Par: 1 - 0,02^2 = 0,9996; total: 0,999 x 0,9996 = 0,9986, es decir 99,86 %.",
+  "porQueNo": {
+   "0": "Resulta de multiplicar por 98 % una sola base, sin considerar el par.",
+   "1": "Es solo la disponibilidad del par de bases; falta multiplicar por la web.",
+   "3": "Es un promedio simple, no la combinación de serie y paralelo."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "disponibilidad",
+   "serie-paralelo",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-034",
+  "area": "A11",
+  "subarea": "RTO",
+  "competencia": "C10",
+  "dificultad": 3,
+  "tipo": "unica",
+  "enunciado": "Se debe restaurar una base de 600 GB a 200 GB/h, luego reproducir logs (30 min) y validar (30 min). Si el RTO objetivo es 3 horas, ¿qué se concluye?",
+  "codigo": "",
+  "alternativas": [
+   "No se cumple: el tiempo estimado es de 4 horas",
+   "Se cumple exactamente, porque la copia se paraleliza sola",
+   "El RTO es irrelevante, pues lo determina el RPO",
+   "Se cumple con holgura de 1 hora"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "El RTO se compara con la suma de los pasos reales de recuperación.",
+  "justificacion": "3 h de restauración + 0,5 h de logs + 0,5 h de validación = 4 h, que supera las 3 h.",
+  "porQueNo": {
+   "1": "No hay dato de paralelización que lo permita.",
+   "2": "Son objetivos distintos: tiempo de recuperación y pérdida de datos.",
+   "3": "Sin errores, el tiempo es 4 h, superior al objetivo."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "rto",
+   "calculo",
+   "restauracion"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-035",
+  "area": "A11",
+  "subarea": "Respaldo",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "La regla 3-2-1 exige tres copias, en dos medios distintos, con una fuera del sitio. Producción tiene un snapshot en el mismo almacenamiento y una copia en el mismo centro de datos. ¿Qué incumple?",
+  "codigo": "",
+  "alternativas": [
+   "Solo el cifrado de las copias",
+   "Solo la cantidad de copias",
+   "Nada: un snapshot cuenta como medio distinto",
+   "La diversidad de medio y la copia fuera del sitio"
+  ],
+  "correctas": [
+   3
+  ],
+  "explicacion": "La regla busca sobrevivir a fallas de equipo y de sitio.",
+  "justificacion": "Todo reside en el mismo almacenamiento o centro de datos, por lo que un desastre del sitio lo destruiría todo.",
+  "porQueNo": {
+   "0": "La regla 3-2-1 no trata el cifrado.",
+   "1": "Hay tres copias contando producción, pero falla otro aspecto.",
+   "2": "El snapshot reside en el mismo almacenamiento."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "respaldo",
+   "3-2-1"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-036",
+  "area": "A11",
+  "subarea": "Disponibilidad",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "unica",
+  "enunciado": "Un componente tiene MTBF de 2.000 horas. Si se reduce el MTTR de 4 a 1 hora, ¿qué disponibilidad alcanza aproximadamente?",
+  "codigo": "",
+  "alternativas": [
+   "99,95 %",
+   "99,99 %",
+   "99,80 %",
+   "99,00 %"
+  ],
+  "correctas": [
+   0
+  ],
+  "explicacion": "Disponibilidad = MTBF / (MTBF + MTTR).",
+  "justificacion": "2.000 / 2.001 = 0,9995, es decir 99,95 %.",
+  "porQueNo": {
+   "1": "Requeriría un MTTR de unos 12 minutos.",
+   "2": "Es la disponibilidad con MTTR de 4 horas.",
+   "3": "No corresponde a ninguna combinación de los datos."
+  },
+  "fuente": "nist-cont",
+  "segundos": 90,
+  "puntaje": 1,
+  "etiquetas": [
+   "mtbf",
+   "mttr",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-037",
+  "area": "A11",
+  "subarea": "Pruebas de DR",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "multiple",
+  "enunciado": "Antes de un ejercicio de recuperación ante desastres, ¿qué elementos debería definirse?",
+  "codigo": "",
+  "alternativas": [
+   "Registro de hallazgos y acciones correctivas con responsables",
+   "Alcance, criterios de éxito y medición del RTO y RPO reales",
+   "Ejecutarlo sin aviso en producción y sin plan de reversión",
+   "No documentar nada para evitar sesgos"
+  ],
+  "correctas": [
+   0,
+   1
+  ],
+  "explicacion": "Un ejercicio sin medición ni seguimiento no mejora la recuperación.",
+  "justificacion": "Se prueba para medir y mejorar el plan.",
+  "porQueNo": {
+   "2": "Es riesgoso e irresponsable.",
+   "3": "Sin evidencia no hay aprendizaje ni mejora."
+  },
+  "fuente": "nist-cont",
+  "segundos": 120,
+  "puntaje": 2,
+  "etiquetas": [
+   "dr",
+   "ejercicio",
+   "pruebas"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original"
+ },
+ {
+  "id": "A11-038",
+  "area": "A11",
+  "subarea": "RTO y RPO",
+  "competencia": "C10",
+  "dificultad": 2,
+  "tipo": "vf",
+  "enunciado": "Un RTO de 4 horas significa que se pueden perder hasta 4 horas de datos.",
+  "codigo": "",
+  "alternativas": [
+   "Verdadero",
+   "Falso"
+  ],
+  "correctas": [
+   1
+  ],
+  "explicacion": "Son objetivos distintos.",
+  "justificacion": "El RTO es el tiempo máximo de recuperación del servicio; la pérdida de datos tolerable la define el RPO.",
+  "fuente": "nist-cont",
+  "segundos": 60,
+  "puntaje": 2,
+  "etiquetas": [
+   "rto",
+   "rpo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Selecciona Falso",
+    "puntos": 1
+   },
+   {
+    "criterio": "Justifica: el RTO mide tiempo de recuperación y el RPO mide pérdida de datos.",
+    "puntos": 1
+   }
+  ]
+ },
+ {
+  "id": "A11-039",
+  "area": "A11",
+  "subarea": "Failover",
+  "competencia": "C10",
+  "dificultad": 3,
+  "tipo": "abierta",
+  "enunciado": "Un failover a un sitio secundario toma: detección 10 min, decisión 20 min, promoción de la base 15 min, cambio de DNS con TTL de 5 min y validación 30 min. El RTO objetivo es 60 minutos. Calcula y propón mejoras.",
+  "codigo": "",
+  "alternativas": [],
+  "correctas": [],
+  "explicacion": "Se espera suma correcta y mejoras con impacto medible.",
+  "justificacion": "Medir cada paso permite recortar el RTO donde más pesa.",
+  "porQueNo": {},
+  "fuente": "nist-cont",
+  "segundos": 300,
+  "puntaje": 5,
+  "etiquetas": [
+   "rto",
+   "failover",
+   "calculo"
+  ],
+  "version": "1.0",
+  "revisado": "2026-12-21",
+  "clasificacion": "simulada-original",
+  "rubrica": [
+   {
+    "criterio": "Suma 80 minutos y concluye que excede el RTO por 20",
+    "puntos": 2
+   },
+   {
+    "criterio": "Identifica pasos a reducir (decisión, validación, DNS)",
+    "puntos": 2
+   },
+   {
+    "criterio": "Propone automatización y pruebas periódicas",
+    "puntos": 1
+   }
+  ],
+  "respuestaModelo": "10 + 20 + 15 + 5 + 30 = 80 min, 20 más que el objetivo. Mejoras: monitoreo y alerta automáticos para detección, decisión pre-autorizada con criterios claros (de 20 a 5 min), conmutación automatizada de base y DNS o balanceo global con TTL bajo, validación con pruebas automáticas (de 30 a 10 min). Así quedaría cerca de 45 min. Probar en ejercicios y medir de nuevo."
+ }
+]

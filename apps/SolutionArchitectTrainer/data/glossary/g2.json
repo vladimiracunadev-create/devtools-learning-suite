@@ -1,0 +1,1228 @@
+[
+ {
+  "id": "modelo-conceptual",
+  "area": "A05",
+  "es": "Modelo conceptual de datos",
+  "en": "Conceptual data model",
+  "sigla": "",
+  "simple": "Mapa de las cosas importantes del negocio y cómo se relacionan.",
+  "formal": "Representación independiente de la tecnología de las entidades de negocio, sus relaciones y reglas principales.",
+  "proposito": "Acordar el vocabulario con las áreas usuarias antes de diseñar tablas.",
+  "funcionamiento": "Se identifican entidades, se nombran sus relaciones con cardinalidad y se validan con los dueños del proceso.",
+  "componentes": [
+   "Entidades",
+   "Relaciones",
+   "Cardinalidades",
+   "Definiciones de negocio"
+  ],
+  "ventajas": [
+   "Lenguaje común",
+   "Estable ante cambios de motor"
+  ],
+  "limitaciones": [
+   "No define tipos ni índices",
+   "Envejece si nadie lo mantiene"
+  ],
+  "comparacion": "El modelo lógico agrega atributos y claves; el conceptual solo expresa significado.",
+  "usar": "Al iniciar un dominio o integrar áreas con términos distintos.",
+  "evitar": "Como único insumo para crear la base de datos.",
+  "ejemploSimple": "Una Persona responde una o varias Encuestas.",
+  "ejemploProfesional": "Modelo de Vivienda, Hogar, Persona y Levantamiento acordado entre metodólogos e informática.",
+  "pregunta": "¿Qué diferencia un modelo conceptual de uno lógico y uno físico?",
+  "refs": [
+   "dama"
+  ]
+ },
+ {
+  "id": "modelo-logico",
+  "area": "A05",
+  "es": "Modelo lógico de datos",
+  "en": "Logical data model",
+  "sigla": "",
+  "simple": "Detalle de tablas, atributos y claves sin elegir todavía el motor.",
+  "formal": "Estructura normalizada de entidades, atributos, claves e integridad, independiente del producto de base de datos.",
+  "proposito": "Traducir el modelo conceptual a una estructura verificable.",
+  "funcionamiento": "Se asignan atributos, claves primarias y foráneas, se resuelven relaciones muchos a muchos y se normaliza.",
+  "componentes": [
+   "Atributos",
+   "Claves primarias",
+   "Claves foráneas",
+   "Restricciones"
+  ],
+  "ventajas": [
+   "Portable entre motores",
+   "Permite revisar integridad antes de construir"
+  ],
+  "limitaciones": [
+   "No considera volumen ni rendimiento",
+   "Requiere disciplina de actualización"
+  ],
+  "comparacion": "A diferencia del físico, no decide particiones, índices ni tipos propios de un producto.",
+  "usar": "Para revisar el diseño con analistas antes de implementar.",
+  "evitar": "Para prototipos desechables de pocas tablas.",
+  "ejemploSimple": "La relación entre Persona y Curso se resuelve con la tabla Inscripción.",
+  "ejemploProfesional": "Diseño de Unidad Muestral, Asignación y Respuesta con claves que impiden respuestas sin unidad.",
+  "pregunta": "¿Cómo resolvería una relación muchos a muchos en el modelo lógico?",
+  "refs": [
+   "dama"
+  ]
+ },
+ {
+  "id": "modelo-fisico",
+  "area": "A05",
+  "es": "Modelo físico de datos",
+  "en": "Physical data model",
+  "sigla": "",
+  "simple": "El diseño real en un motor concreto.",
+  "formal": "Implementación del modelo lógico con tipos, índices, particiones, almacenamiento y parámetros de un DBMS específico. Siglas: DBMS: Database Management System, gestor de bases de datos; DDL: Data Definition Language, lenguaje de definición de datos; DATE: tipo de dato SQL de fecha.",
+  "proposito": "Cumplir requisitos de rendimiento, capacidad y operación.",
+  "funcionamiento": "Se eligen tipos, índices y particiones según las consultas y el volumen, y se genera el DDL.",
+  "componentes": [
+   "Tablas",
+   "Índices",
+   "Particiones",
+   "Espacios de almacenamiento"
+  ],
+  "ventajas": [
+   "Optimizado para la carga real",
+   "Base para automatizar despliegues"
+  ],
+  "limitaciones": [
+   "Acoplado al producto",
+   "Cambiarlo con datos en producción tiene costo"
+  ],
+  "comparacion": "El lógico describe qué se guarda; el físico, cómo se guarda y accede.",
+  "usar": "Al construir o ajustar una base de datos productiva.",
+  "evitar": "Durante el levantamiento inicial de conceptos.",
+  "ejemploSimple": "La fecha se declara como DATE y se indexa.",
+  "ejemploProfesional": "Tabla de respuestas en PostgreSQL particionada por periodo, con índice compuesto por región y fecha.",
+  "pregunta": "¿Qué información necesita antes de definir índices y particiones?",
+  "refs": [
+   "postgresql",
+   "sqlserver"
+  ]
+ },
+ {
+  "id": "normalizacion",
+  "area": "A05",
+  "es": "Normalización",
+  "en": "Normalization",
+  "sigla": "",
+  "simple": "Ordenar los datos para que cada hecho se guarde una sola vez.",
+  "formal": "Proceso de descomposición de relaciones según formas normales para eliminar redundancia y anomalías de actualización. Siglas: OLTP: Online Transaction Processing, procesamiento transaccional.",
+  "proposito": "Preservar la integridad en sistemas transaccionales.",
+  "funcionamiento": "La 1FN exige valores atómicos; la 2FN elimina dependencias parciales de la clave; la 3FN elimina dependencias transitivas.",
+  "componentes": [
+   "Dependencias funcionales",
+   "Claves",
+   "Formas normales"
+  ],
+  "ventajas": [
+   "Menos inconsistencias",
+   "Actualizaciones simples"
+  ],
+  "limitaciones": [
+   "Más uniones en consultas",
+   "Exceso de descomposición complica el diseño"
+  ],
+  "comparacion": "La desnormalización duplica datos a propósito para leer más rápido.",
+  "usar": "En bases OLTP con escrituras frecuentes.",
+  "evitar": "En modelos analíticos de lectura masiva donde conviene una estrella.",
+  "ejemploSimple": "El nombre de la comuna vive en la tabla Comuna, no en cada persona.",
+  "ejemploProfesional": "Separar encuestador, carga de trabajo y vivienda para que un cambio de supervisor no modifique miles de filas.",
+  "pregunta": "¿Qué anomalía evita la tercera forma normal?",
+  "refs": [
+   "dama"
+  ]
+ },
+ {
+  "id": "desnormalizacion",
+  "area": "A05",
+  "es": "Desnormalización",
+  "en": "Denormalization",
+  "sigla": "",
+  "simple": "Repetir datos deliberadamente para consultar más rápido.",
+  "formal": "Introducción controlada de redundancia o agregados precalculados para optimizar patrones de lectura.",
+  "proposito": "Reducir uniones y cómputo en consultas críticas.",
+  "funcionamiento": "Se copian columnas o totales y se define quién y cuándo los actualiza.",
+  "componentes": [
+   "Columnas redundantes",
+   "Tablas resumen",
+   "Proceso de refresco"
+  ],
+  "ventajas": [
+   "Lecturas rápidas",
+   "Consultas más simples"
+  ],
+  "limitaciones": [
+   "Riesgo de inconsistencia",
+   "Más almacenamiento y escrituras"
+  ],
+  "comparacion": "Es lo opuesto a la normalización y conviene aplicarla después de medir.",
+  "usar": "Cuando un plan de ejecución demuestra que las uniones son el cuello de botella.",
+  "evitar": "Como sustituto de índices bien diseñados.",
+  "ejemploSimple": "Guardar el total de una boleta además de sus líneas.",
+  "ejemploProfesional": "Tabla de avance diario por región refrescada cada hora para el tablero de levantamiento.",
+  "pregunta": "¿Cómo garantiza la consistencia de un dato duplicado?",
+  "refs": [
+   "postgresql"
+  ]
+ },
+ {
+  "id": "clave-primaria",
+  "area": "A05",
+  "es": "Clave primaria",
+  "en": "Primary key",
+  "sigla": "PK",
+  "simple": "La identificación única de cada fila.",
+  "formal": "Restricción que identifica de forma única y no nula cada tupla de una relación. Siglas: PK: Primary Key, clave primaria; NOT: en NOT NULL, prohíbe valores nulos; NULL: valor nulo o desconocido en SQL; UNIQUE: restricción SQL de unicidad.",
+  "proposito": "Referenciar registros sin ambigüedad.",
+  "funcionamiento": "El motor crea un índice único y rechaza duplicados o nulos.",
+  "componentes": [
+   "Una o más columnas",
+   "Índice único",
+   "Restricción NOT NULL"
+  ],
+  "ventajas": [
+   "Integridad garantizada por el motor",
+   "Base de las relaciones"
+  ],
+  "limitaciones": [
+   "Una clave natural puede cambiar",
+   "Claves aleatorias anchas fragmentan índices"
+  ],
+  "comparacion": "Una restricción UNIQUE también evita duplicados pero puede haber varias y, según el motor, admitir nulos.",
+  "usar": "En toda tabla persistente de negocio.",
+  "evitar": "Usar datos personales como identificador técnico.",
+  "ejemploSimple": "El número de folio identifica cada solicitud.",
+  "ejemploProfesional": "Identificador sustituto para cada unidad muestral y restricción única sobre código de levantamiento más folio.",
+  "pregunta": "¿Clave natural o sustituta: qué criterios usa?",
+  "refs": [
+   "postgresql",
+   "sqlserver"
+  ]
+ },
+ {
+  "id": "clave-foranea",
+  "area": "A05",
+  "es": "Clave foránea",
+  "en": "Foreign key",
+  "sigla": "FK",
+  "simple": "Un dato que apunta a una fila de otra tabla.",
+  "formal": "Restricción de integridad referencial que exige que un valor exista en una clave candidata de la relación referenciada. Siglas: FK: Foreign Key, clave foránea; RESTRICT: palabra SQL que impide la acción si hay filas relacionadas; CASCADE: palabra SQL que propaga la acción a las filas relacionadas; ON: en ON DELETE, cláusula que define la acción al borrar; DELETE: orden SQL de borrado.",
+  "proposito": "Impedir registros huérfanos.",
+  "funcionamiento": "Al insertar, actualizar o borrar, el motor valida la referencia y aplica la acción definida, como RESTRICT o CASCADE.",
+  "componentes": [
+   "Columnas hijas",
+   "Clave referenciada",
+   "Acciones referenciales"
+  ],
+  "ventajas": [
+   "Consistencia sin depender de la aplicación",
+   "Documenta relaciones"
+  ],
+  "limitaciones": [
+   "Agrega validación en cargas masivas",
+   "No cruza bases distintas"
+  ],
+  "comparacion": "Frente a validar en el código, la restricción protege también ante cargas directas.",
+  "usar": "En relaciones dentro de una misma base.",
+  "evitar": "Entre datos de servicios que poseen bases separadas.",
+  "ejemploSimple": "Cada respuesta apunta a una encuesta existente.",
+  "ejemploProfesional": "Carga de respuestas a una zona intermedia y luego inserción validada contra la maestra de unidades.",
+  "pregunta": "¿Qué riesgo tiene ON DELETE CASCADE en datos históricos?",
+  "refs": [
+   "postgresql"
+  ]
+ },
+ {
+  "id": "indice-base-datos",
+  "area": "A05",
+  "es": "Índice de base de datos",
+  "en": "Database index",
+  "sigla": "",
+  "simple": "Un atajo para encontrar filas sin revisar toda la tabla.",
+  "formal": "Estructura auxiliar, habitualmente árbol B, que ordena claves y referencia las filas para acelerar búsquedas. Siglas: EXPLAIN: orden SQL que muestra el plan de ejecución; ANALYZE: opción de SQL que ejecuta la consulta y mide.",
+  "proposito": "Reducir lecturas en filtros, uniones y ordenamientos.",
+  "funcionamiento": "El optimizador decide usarlo según selectividad y estadísticas; cada escritura debe mantenerlo.",
+  "componentes": [
+   "Columnas clave",
+   "Columnas incluidas",
+   "Estadísticas"
+  ],
+  "ventajas": [
+   "Consultas selectivas mucho más rápidas",
+   "Apoya restricciones únicas"
+  ],
+  "limitaciones": [
+   "Ocupa espacio",
+   "Encarece inserciones y actualizaciones"
+  ],
+  "comparacion": "Una partición descarta bloques grandes; un índice localiza filas dentro de ellos.",
+  "usar": "Cuando una consulta frecuente filtra una fracción pequeña de la tabla.",
+  "evitar": "En columnas poco selectivas sin evidencia de beneficio.",
+  "ejemploSimple": "Como el índice alfabético de un libro.",
+  "ejemploProfesional": "Índice sobre (region, fecha_visita) para el reporte de visitas pendientes, verificado con EXPLAIN ANALYZE.",
+  "pregunta": "¿Por qué importa el orden de columnas en un índice compuesto?",
+  "refs": [
+   "postgresql",
+   "sqlserver"
+  ]
+ },
+ {
+  "id": "transaccion-acid",
+  "area": "A05",
+  "es": "Transacción ACID",
+  "en": "ACID transaction",
+  "sigla": "ACID",
+  "simple": "Un grupo de cambios que se hace completo o no se hace.",
+  "formal": "Unidad de trabajo con atomicidad, consistencia, aislamiento y durabilidad. Siglas: ACID: Atomicity, Consistency, Isolation, Durability (atomicidad, consistencia, aislamiento, durabilidad); COMMIT: orden SQL que confirma la transacción; ROLLBACK: orden SQL que deshace la transacción; BASE: Basically Available, Soft state, Eventual consistency.",
+  "proposito": "Mantener datos correctos ante fallas y concurrencia.",
+  "funcionamiento": "Se registra en un log anticipado, se aplica COMMIT o ROLLBACK y el aislamiento controla lo visible entre sesiones.",
+  "componentes": [
+   "Atomicidad",
+   "Consistencia",
+   "Aislamiento",
+   "Durabilidad"
+  ],
+  "ventajas": [
+   "Garantías claras",
+   "Recuperación confiable"
+  ],
+  "limitaciones": [
+   "Transacciones largas generan bloqueos",
+   "No abarca fácilmente varios servicios"
+  ],
+  "comparacion": "El modelo BASE acepta consistencia eventual a cambio de disponibilidad y escala.",
+  "usar": "En operaciones donde un resultado parcial es inaceptable.",
+  "evitar": "Para procesos de horas que mantienen bloqueos.",
+  "ejemploSimple": "Transferir un saldo descuenta y abona juntos.",
+  "ejemploProfesional": "Cierre de una carga de levantamiento que mueve registros y actualiza el control en la misma transacción.",
+  "pregunta": "¿Qué ocurre si el servidor cae después del COMMIT?",
+  "refs": [
+   "postgresql"
+  ]
+ },
+ {
+  "id": "nivel-aislamiento",
+  "area": "A05",
+  "es": "Nivel de aislamiento",
+  "en": "Transaction isolation level",
+  "sigla": "",
+  "simple": "Cuánto ve una transacción de lo que otras están haciendo.",
+  "formal": "Grado en que se permiten fenómenos como lectura sucia, no repetible o fantasma entre transacciones concurrentes. Siglas: MVCC: Multiversion Concurrency Control, control de concurrencia multiversión; SELECT: orden SQL de consulta; FOR: parte de la cláusula SQL SELECT FOR UPDATE; UPDATE: en SELECT FOR UPDATE, bloquea las filas para modificarlas; SKIP: en SKIP LOCKED, salta filas bloqueadas; LOCKED: en SKIP LOCKED, omite las filas bloqueadas.",
+  "proposito": "Equilibrar exactitud y concurrencia.",
+  "funcionamiento": "Read Committed lee solo lo confirmado; Repeatable Read estabiliza las lecturas; Serializable equivale a ejecutar en serie y puede abortar.",
+  "componentes": [
+   "Bloqueos",
+   "Versiones de filas",
+   "Fenómenos de concurrencia"
+  ],
+  "ventajas": [
+   "Control explícito del riesgo",
+   "MVCC evita que lectores bloqueen escritores"
+  ],
+  "limitaciones": [
+   "Niveles altos generan reintentos o esperas",
+   "El comportamiento varía entre motores"
+  ],
+  "comparacion": "No es lo mismo que replicación: actúa sobre concurrencia dentro de la base.",
+  "usar": "Al diseñar procesos concurrentes sobre los mismos registros.",
+  "evitar": "Subir a Serializable sin lógica de reintento.",
+  "ejemploSimple": "Dos personas intentan tomar el último cupo.",
+  "ejemploProfesional": "Asignación de viviendas a encuestadores con SELECT FOR UPDATE SKIP LOCKED para evitar doble asignación.",
+  "pregunta": "¿Qué fenómeno permite Read Committed y cómo lo mitigaría?",
+  "refs": [
+   "postgresql",
+   "sqlserver"
+  ]
+ },
+ {
+  "id": "particionamiento",
+  "area": "A05",
+  "es": "Particionamiento de tablas",
+  "en": "Table partitioning",
+  "sigla": "",
+  "simple": "Dividir una tabla grande en trozos manejables.",
+  "formal": "Separación física de una tabla lógica por rango, lista o hash de una clave.",
+  "proposito": "Acelerar consultas acotadas y facilitar mantenimiento y retención.",
+  "funcionamiento": "El planificador omite particiones que no cumplen el filtro y permite archivar una completa.",
+  "componentes": [
+   "Clave de partición",
+   "Particiones",
+   "Índices locales"
+  ],
+  "ventajas": [
+   "Purgado barato",
+   "Menos datos leídos"
+  ],
+  "limitaciones": [
+   "Mala clave anula el beneficio",
+   "Más objetos que administrar"
+  ],
+  "comparacion": "El sharding reparte entre servidores; el particionamiento suele permanecer en una instancia.",
+  "usar": "En tablas muy grandes con filtros estables, como el periodo.",
+  "evitar": "En tablas pequeñas.",
+  "ejemploSimple": "Una carpeta por año.",
+  "ejemploProfesional": "Respuestas particionadas por trimestre; los periodos cerrados se desacoplan hacia almacenamiento de menor costo.",
+  "pregunta": "¿Cómo elige la clave de partición?",
+  "refs": [
+   "postgresql",
+   "sqlserver"
+  ]
+ },
+ {
+  "id": "sharding",
+  "area": "A05",
+  "es": "Fragmentación horizontal",
+  "en": "Sharding",
+  "sigla": "",
+  "simple": "Repartir filas entre varios servidores.",
+  "formal": "Distribución horizontal de datos en nodos independientes según una clave de fragmentación.",
+  "proposito": "Escalar escritura y volumen más allá de un solo servidor.",
+  "funcionamiento": "Un enrutador calcula el fragmento desde la clave y envía la operación al nodo correspondiente.",
+  "componentes": [
+   "Clave de fragmentación",
+   "Enrutador",
+   "Fragmentos",
+   "Rebalanceo"
+  ],
+  "ventajas": [
+   "Escala horizontal",
+   "Aísla fallas parciales"
+  ],
+  "limitaciones": [
+   "Consultas y transacciones entre fragmentos complejas",
+   "Rebalanceo delicado"
+  ],
+  "comparacion": "La replicación copia los mismos datos; el sharding reparte datos distintos.",
+  "usar": "Cuando réplicas, índices y escalado vertical ya no bastan.",
+  "evitar": "Como decisión temprana sin cifras de carga.",
+  "ejemploSimple": "Apellidos A-M en un servidor y N-Z en otro.",
+  "ejemploProfesional": "Distribución por identificador de organización informante para una plataforma de recepción masiva.",
+  "pregunta": "¿Qué es un punto caliente y cómo lo evita?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "replicacion",
+  "area": "A05",
+  "es": "Replicación de datos",
+  "en": "Data replication",
+  "sigla": "",
+  "simple": "Mantener copias de la base en otros servidores.",
+  "formal": "Propagación de cambios desde un nodo a otros, de forma síncrona o asíncrona. Siglas: DELETE: orden SQL de borrado; RPO: Recovery Point Objective, pérdida de datos máxima en tiempo.",
+  "proposito": "Aumentar disponibilidad y descargar lecturas.",
+  "funcionamiento": "El primario envía su registro de cambios; las réplicas lo aplican y pueden promoverse ante una falla.",
+  "componentes": [
+   "Nodo primario",
+   "Réplicas",
+   "Flujo de log",
+   "Mecanismo de promoción"
+  ],
+  "ventajas": [
+   "Conmutación más rápida",
+   "Lecturas escaladas"
+  ],
+  "limitaciones": [
+   "Retraso en modo asíncrono",
+   "Replica también errores y borrados"
+  ],
+  "comparacion": "No reemplaza el respaldo: un DELETE erróneo se copia a las réplicas.",
+  "usar": "Para alta disponibilidad o reportes de solo lectura.",
+  "evitar": "Como única protección contra pérdida lógica.",
+  "ejemploSimple": "Una copia al día en otra sala.",
+  "ejemploProfesional": "PostgreSQL con réplica síncrona local y asíncrona en sitio alterno, alertando por retraso.",
+  "pregunta": "¿Cómo afecta la replicación síncrona al RPO y a la latencia?",
+  "refs": [
+   "postgresql",
+   "mariadb"
+  ]
+ },
+ {
+  "id": "teorema-cap",
+  "area": "A05",
+  "es": "Teorema CAP",
+  "en": "CAP theorem",
+  "sigla": "CAP",
+  "simple": "Ante un corte de red, un sistema distribuido debe elegir entre responder siempre o responder lo último.",
+  "formal": "En presencia de una partición de red no se pueden garantizar a la vez consistencia linealizable y disponibilidad total. Siglas: CAP: Consistency, Availability, Partition tolerance; PACELC: ante partición (P), disponibilidad (A) o consistencia (C); si no (Else), latencia (L) o consistencia (C).",
+  "proposito": "Razonar compromisos en datos distribuidos.",
+  "funcionamiento": "Con partición, el sistema rechaza operaciones para no divergir o las acepta y reconcilia después.",
+  "componentes": [
+   "Consistencia",
+   "Disponibilidad",
+   "Tolerancia a particiones"
+  ],
+  "ventajas": [
+   "Hace explícito el compromiso",
+   "Orienta la elección de almacenamiento"
+  ],
+  "limitaciones": [
+   "Simplifica demasiado",
+   "No describe latencia en operación normal"
+  ],
+  "comparacion": "PACELC añade que sin partición existe el compromiso entre latencia y consistencia.",
+  "usar": "Al evaluar bases distribuidas o varias regiones.",
+  "evitar": "Para etiquetar un producto entero sin mirar su configuración.",
+  "ejemploSimple": "Dos sucursales sin enlace: vender igual o esperar.",
+  "ejemploProfesional": "El registro oficial de identificadores prioriza consistencia; el tablero de avance admite datos atrasados.",
+  "pregunta": "¿Qué parte del sistema puede tolerar consistencia eventual?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "consistencia-eventual",
+  "area": "A05",
+  "es": "Consistencia eventual",
+  "en": "Eventual consistency",
+  "sigla": "",
+  "simple": "Las copias difieren un rato y luego coinciden.",
+  "formal": "Garantía de que, si cesan las actualizaciones, todas las réplicas convergen al mismo valor.",
+  "proposito": "Ganar disponibilidad y desacoplamiento.",
+  "funcionamiento": "Los cambios viajan de forma asíncrona y los conflictos se resuelven con reglas como versión o marca de tiempo.",
+  "componentes": [
+   "Propagación asíncrona",
+   "Resolución de conflictos",
+   "Idempotencia"
+  ],
+  "ventajas": [
+   "Tolera caídas temporales",
+   "Menor latencia de escritura"
+  ],
+  "limitaciones": [
+   "Lecturas obsoletas",
+   "Complejidad para el usuario"
+  ],
+  "comparacion": "La consistencia fuerte muestra de inmediato la última escritura confirmada.",
+  "usar": "Para proyecciones, búsquedas y reportes no críticos.",
+  "evitar": "Para saldos o asignaciones que no admiten duplicidad.",
+  "ejemploSimple": "Un contador de visitas que tarda en actualizarse.",
+  "ejemploProfesional": "El tablero regional recibe eventos de avance y muestra la hora de la última actualización.",
+  "pregunta": "¿Cómo informa al usuario que un dato puede estar desfasado?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "oltp",
+  "area": "A05",
+  "es": "Procesamiento transaccional en línea",
+  "en": "Online Transaction Processing",
+  "sigla": "OLTP",
+  "simple": "Sistemas que registran las operaciones del día.",
+  "formal": "Cargas de muchas transacciones cortas, concurrentes, con lecturas y escrituras puntuales. Siglas: OLTP: Online Transaction Processing, procesamiento transaccional; ACID: Atomicity, Consistency, Isolation, Durability (atomicidad, consistencia, aislamiento, durabilidad); OLAP: Online Analytical Processing, procesamiento analítico.",
+  "proposito": "Soportar la operación con integridad y baja latencia.",
+  "funcionamiento": "Usa esquemas normalizados, índices selectivos y transacciones ACID.",
+  "componentes": [
+   "Base transaccional",
+   "Índices",
+   "Gestor de concurrencia"
+  ],
+  "ventajas": [
+   "Respuesta rápida",
+   "Integridad"
+  ],
+  "limitaciones": [
+   "Poco eficiente para agregaciones masivas",
+   "Sensible a consultas pesadas"
+  ],
+  "comparacion": "OLAP analiza grandes historias; OLTP registra hechos individuales.",
+  "usar": "En captura, registro y gestión de casos.",
+  "evitar": "Como plataforma de análisis histórico masivo.",
+  "ejemploSimple": "Registrar una venta.",
+  "ejemploProfesional": "Captura de respuestas en terreno con confirmación inmediata de cada cuestionario.",
+  "pregunta": "¿Por qué separar la carga analítica de la transaccional?",
+  "refs": [
+   "dama"
+  ]
+ },
+ {
+  "id": "olap",
+  "area": "A05",
+  "es": "Procesamiento analítico en línea",
+  "en": "Online Analytical Processing",
+  "sigla": "OLAP",
+  "simple": "Consultar y resumir grandes volúmenes para analizar.",
+  "formal": "Cargas de lectura intensiva con agregaciones multidimensionales sobre datos históricos. Siglas: OLAP: Online Analytical Processing, procesamiento analítico; OLTP: Online Transaction Processing, procesamiento transaccional.",
+  "proposito": "Apoyar análisis y decisiones.",
+  "funcionamiento": "Organiza medidas por dimensiones, a menudo en almacenamiento columnar, y permite perforar y resumir.",
+  "componentes": [
+   "Medidas",
+   "Dimensiones",
+   "Cubos o tablas columnares"
+  ],
+  "ventajas": [
+   "Agregaciones rápidas",
+   "Exploración por el usuario"
+  ],
+  "limitaciones": [
+   "Datos con latencia de carga",
+   "Cubos requieren mantenimiento"
+  ],
+  "comparacion": "Frente a OLTP prioriza barrido y agregación, no escritura puntual.",
+  "usar": "En tableros y análisis histórico.",
+  "evitar": "Para actualizar registros individuales en tiempo real.",
+  "ejemploSimple": "Ventas por mes y región.",
+  "ejemploProfesional": "Análisis de tasas de respuesta por periodo, región y modo de recolección.",
+  "pregunta": "¿Qué ventaja ofrece el almacenamiento columnar?",
+  "refs": [
+   "dama",
+   "sqlserver"
+  ]
+ },
+ {
+  "id": "data-warehouse",
+  "area": "A05",
+  "es": "Almacén de datos",
+  "en": "Data warehouse",
+  "sigla": "DWH",
+  "simple": "Un repositorio ordenado para análisis con datos de varias fuentes.",
+  "formal": "Repositorio integrado, temático, histórico y no volátil de datos estructurados para análisis. Siglas: DWH: Data Warehouse, almacén de datos.",
+  "proposito": "Entregar cifras consistentes a la organización.",
+  "funcionamiento": "Los datos se extraen, depuran y conforman con un esquema definido antes de la consulta.",
+  "componentes": [
+   "Zona intermedia",
+   "Modelo dimensional",
+   "Procesos de carga",
+   "Capa semántica"
+  ],
+  "ventajas": [
+   "Calidad y definiciones comunes",
+   "Buen rendimiento analítico"
+  ],
+  "limitaciones": [
+   "Rigidez ante fuentes nuevas",
+   "Costo de modelado"
+  ],
+  "comparacion": "El Data Lake guarda datos crudos y aplica esquema al leer; el warehouse lo exige al escribir.",
+  "usar": "Para indicadores repetibles y auditables.",
+  "evitar": "Para archivos no estructurados sin uso definido.",
+  "ejemploSimple": "Una biblioteca catalogada.",
+  "ejemploProfesional": "Almacén de indicadores de gestión de operativos con dimensiones conformadas de territorio y periodo.",
+  "pregunta": "¿Cuándo preferiría un warehouse a un Data Lake?",
+  "refs": [
+   "dama"
+  ]
+ },
+ {
+  "id": "data-lake",
+  "area": "A05",
+  "es": "Lago de datos",
+  "en": "Data lake",
+  "sigla": "",
+  "simple": "Un depósito grande donde se guardan datos en su forma original.",
+  "formal": "Repositorio escalable de datos estructurados, semiestructurados y no estructurados con esquema aplicado en lectura.",
+  "proposito": "Conservar fuentes para múltiples análisis futuros.",
+  "funcionamiento": "Ingesta en zonas cruda, depurada y publicada, con catálogo, permisos y formatos abiertos.",
+  "componentes": [
+   "Almacenamiento de objetos",
+   "Zonas",
+   "Catálogo",
+   "Motor de consulta"
+  ],
+  "ventajas": [
+   "Flexible y económico",
+   "Reproduce transformaciones desde el original"
+  ],
+  "limitaciones": [
+   "Sin gobierno se vuelve un pantano",
+   "Rendimiento depende de formato y particiones"
+  ],
+  "comparacion": "El warehouse entrega datos conformados; el lake preserva variedad y origen.",
+  "usar": "Cuando hay fuentes diversas y volumen alto.",
+  "evitar": "Sin responsables, catálogo ni control de acceso.",
+  "ejemploSimple": "Guardar todos los originales en una bodega etiquetada.",
+  "ejemploProfesional": "Zona cruda de registros administrativos, inmutable, y zona depurada en Parquet con acceso restringido.",
+  "pregunta": "¿Qué controles impiden que un lago se degrade?",
+  "refs": [
+   "dama",
+   "mslearn"
+  ]
+ },
+ {
+  "id": "data-lakehouse",
+  "area": "A05",
+  "es": "Arquitectura lakehouse",
+  "en": "Data lakehouse",
+  "sigla": "",
+  "simple": "Un lago con las garantías de un almacén.",
+  "formal": "Arquitectura que agrega transacciones, esquemas y gobierno sobre almacenamiento de objetos mediante formatos de tabla abiertos. Siglas: ACID: Atomicity, Consistency, Isolation, Durability (atomicidad, consistencia, aislamiento, durabilidad).",
+  "proposito": "Unificar ciencia de datos y reportes sin duplicar copias.",
+  "funcionamiento": "Una capa de metadatos registra archivos y versiones, permitiendo ACID y viaje en el tiempo.",
+  "componentes": [
+   "Almacenamiento de objetos",
+   "Formato de tabla",
+   "Catálogo",
+   "Motores de cómputo"
+  ],
+  "ventajas": [
+   "Menos copias",
+   "Versionado de datos"
+  ],
+  "limitaciones": [
+   "Ecosistema más complejo",
+   "Requiere compactación y operación"
+  ],
+  "comparacion": "Combina costo del lake con controles del warehouse, sin eliminar la necesidad de modelado.",
+  "usar": "Con gran volumen y varios motores de consumo.",
+  "evitar": "Si una base relacional cubre el volumen.",
+  "ejemploSimple": "Archivos con un historial de cambios confiable.",
+  "ejemploProfesional": "Reprocesar una estimación usando la versión exacta de los datos publicada meses antes.",
+  "pregunta": "¿Qué aporta un formato de tabla frente a archivos sueltos?",
+  "refs": [
+   "mslearn"
+  ]
+ },
+ {
+  "id": "modelo-estrella",
+  "area": "A05",
+  "es": "Modelo estrella",
+  "en": "Star schema",
+  "sigla": "",
+  "simple": "Una tabla de hechos al centro rodeada de dimensiones.",
+  "formal": "Diseño dimensional con hechos a un grano definido y dimensiones desnormalizadas unidas por claves sustitutas.",
+  "proposito": "Consultas analíticas simples y rápidas.",
+  "funcionamiento": "Se declara el grano, se eligen dimensiones y luego las medidas.",
+  "componentes": [
+   "Tabla de hechos",
+   "Dimensiones",
+   "Claves sustitutas"
+  ],
+  "ventajas": [
+   "Fácil de entender",
+   "Buen rendimiento de agregación"
+  ],
+  "limitaciones": [
+   "Redundancia en dimensiones",
+   "Exige disciplina de grano"
+  ],
+  "comparacion": "El copo de nieve normaliza las dimensiones y añade uniones.",
+  "usar": "En data marts y tableros.",
+  "evitar": "En captura transaccional.",
+  "ejemploSimple": "Ventas al centro; producto, fecha y tienda alrededor.",
+  "ejemploProfesional": "Hecho de visitas con grano una visita, y dimensiones encuestador, territorio, fecha y resultado.",
+  "pregunta": "¿Qué es el grano y por qué se define primero?",
+  "refs": [
+   "dama"
+  ]
+ },
+ {
+  "id": "dimension-lenta",
+  "area": "A05",
+  "es": "Dimensión de cambio lento",
+  "en": "Slowly Changing Dimension",
+  "sigla": "SCD",
+  "simple": "Cómo recordar que un atributo de referencia cambió.",
+  "formal": "Técnica dimensional para gestionar cambios históricos en atributos de dimensión. Siglas: SCD: Slowly Changing Dimension, dimensión de cambio lento.",
+  "proposito": "Analizar cada hecho con el valor vigente en su momento.",
+  "funcionamiento": "El tipo 1 sobrescribe; el tipo 2 crea una fila con vigencia desde y hasta; el tipo 3 guarda el valor anterior en una columna.",
+  "componentes": [
+   "Clave sustituta",
+   "Fechas de vigencia",
+   "Indicador de actual"
+  ],
+  "ventajas": [
+   "Historia reproducible",
+   "Comparabilidad controlada"
+  ],
+  "limitaciones": [
+   "El tipo 2 multiplica filas",
+   "Complica las cargas"
+  ],
+  "comparacion": "La tabla temporal registra historia automáticamente; la SCD es una decisión de modelado analítico.",
+  "usar": "Cuando clasificaciones o territorios cambian.",
+  "evitar": "Si solo interesa el valor actual y no hay auditoría.",
+  "ejemploSimple": "Una persona cambia de dirección y se conserva la anterior.",
+  "ejemploProfesional": "Una localidad cambia de comuna y las cifras antiguas mantienen su asignación original.",
+  "pregunta": "¿Cuándo usaría tipo 1 y cuándo tipo 2?",
+  "refs": [
+   "dama"
+  ]
+ },
+ {
+  "id": "etl",
+  "area": "A05",
+  "es": "Extraer, transformar y cargar",
+  "en": "Extract, Transform, Load",
+  "sigla": "ETL",
+  "simple": "Sacar datos, limpiarlos y después guardarlos en destino.",
+  "formal": "Patrón de integración que transforma datos en un motor intermedio antes de cargarlos. Siglas: ETL: Extract, Transform, Load (extraer, transformar, cargar); ELT: Extract, Load, Transform (extraer, cargar, transformar).",
+  "proposito": "Entregar datos conformes al destino.",
+  "funcionamiento": "Extrae de fuentes, valida y transforma, registra rechazos y carga de forma repetible.",
+  "componentes": [
+   "Conectores",
+   "Reglas de transformación",
+   "Zona intermedia",
+   "Orquestador"
+  ],
+  "ventajas": [
+   "Controla datos sensibles antes de cargar",
+   "Destino limpio"
+  ],
+  "limitaciones": [
+   "Cambios de reglas obligan a reextraer si no se guarda el original",
+   "Puede ser cuello de botella"
+  ],
+  "comparacion": "ELT carga primero y transforma dentro del destino.",
+  "usar": "Cuando hay que filtrar o anonimizar antes de almacenar.",
+  "evitar": "Para consultas en tiempo casi real sin ventana de lote.",
+  "ejemploSimple": "Limpiar una planilla y luego importarla.",
+  "ejemploProfesional": "Carga nocturna de registros administrativos con validaciones y reporte de rechazos por regla.",
+  "pregunta": "¿Cómo hace idempotente un proceso ETL?",
+  "refs": [
+   "dama"
+  ]
+ },
+ {
+  "id": "elt",
+  "area": "A05",
+  "es": "Extraer, cargar y transformar",
+  "en": "Extract, Load, Transform",
+  "sigla": "ELT",
+  "simple": "Guardar primero y transformar después en la plataforma destino.",
+  "formal": "Patrón que carga datos crudos y ejecuta transformaciones con el cómputo del destino. Siglas: ELT: Extract, Load, Transform (extraer, cargar, transformar); ETL: Extract, Transform, Load (extraer, transformar, cargar).",
+  "proposito": "Aprovechar motores escalables y conservar el origen.",
+  "funcionamiento": "Ingesta sin alterar, luego modelos versionados crean capas depuradas.",
+  "componentes": [
+   "Ingesta",
+   "Zona cruda",
+   "Transformaciones",
+   "Catálogo"
+  ],
+  "ventajas": [
+   "Reprocesamiento sencillo",
+   "Ingesta rápida"
+  ],
+  "limitaciones": [
+   "Datos sensibles quedan crudos",
+   "Consumo de cómputo en destino"
+  ],
+  "comparacion": "Frente a ETL mueve la transformación al destino.",
+  "usar": "Con lake o warehouse de cómputo elástico.",
+  "evitar": "Si la norma impide almacenar el dato sin tratar.",
+  "ejemploSimple": "Subir el archivo y ordenarlo dentro de la base.",
+  "ejemploProfesional": "Carga cruda a PostgreSQL y vistas versionadas en Git que generan las tablas validadas.",
+  "pregunta": "¿Qué controles de acceso requiere la zona cruda?",
+  "refs": [
+   "dama",
+   "mslearn"
+  ]
+ },
+ {
+  "id": "captura-cambios",
+  "area": "A05",
+  "es": "Captura de cambios de datos",
+  "en": "Change Data Capture",
+  "sigla": "CDC",
+  "simple": "Detectar y transmitir solo lo que cambió.",
+  "formal": "Técnica que identifica inserciones, actualizaciones y borrados, idealmente leyendo el log transaccional. Siglas: CDC: Change Data Capture, captura de cambios.",
+  "proposito": "Sincronizar sistemas con baja latencia y poco impacto.",
+  "funcionamiento": "Un conector lee el log, emite eventos ordenados por clave y guarda su posición.",
+  "componentes": [
+   "Log transaccional",
+   "Conector",
+   "Posición de lectura",
+   "Consumidor idempotente"
+  ],
+  "ventajas": [
+   "Evita barridos completos",
+   "Captura borrados"
+  ],
+  "limitaciones": [
+   "Sensible a cambios de esquema",
+   "El log retenido puede llenar el disco"
+  ],
+  "comparacion": "Consultar por fecha de modificación omite borrados y cambios intermedios.",
+  "usar": "Para alimentar analítica casi en tiempo real.",
+  "evitar": "Como contrato público que expone el esquema interno.",
+  "ejemploSimple": "Avisar cada vez que cambia una ficha.",
+  "ejemploProfesional": "Replicar cambios de la base de captura hacia el tablero mediante eventos, vigilando el retraso del conector.",
+  "pregunta": "¿Qué ocurre si el consumidor de CDC se detiene varios días?",
+  "refs": [
+   "postgresql",
+   "kafka"
+  ]
+ },
+ {
+  "id": "calidad-datos",
+  "area": "A05",
+  "es": "Calidad de datos",
+  "en": "Data quality",
+  "sigla": "",
+  "simple": "Qué tan aptos son los datos para su uso.",
+  "formal": "Grado en que los datos cumplen dimensiones como exactitud, completitud, consistencia, oportunidad, validez y unicidad.",
+  "proposito": "Evitar decisiones y publicaciones erróneas.",
+  "funcionamiento": "Se definen reglas y umbrales, se miden, se corrige en origen y se asignan responsables.",
+  "componentes": [
+   "Reglas",
+   "Métricas",
+   "Umbrales",
+   "Responsables"
+  ],
+  "ventajas": [
+   "Confianza medible",
+   "Detección temprana"
+  ],
+  "limitaciones": [
+   "Las reglas no prueban exactitud por sí solas",
+   "Requiere gobierno continuo"
+  ],
+  "comparacion": "La validez cumple formato; la exactitud refleja la realidad.",
+  "usar": "En toda ingesta crítica.",
+  "evitar": "Corregir en silencio sin trazabilidad.",
+  "ejemploSimple": "Una edad de 250 años es inválida.",
+  "ejemploProfesional": "Tablero de completitud y duplicados por lote que bloquea la publicación si supera el umbral.",
+  "pregunta": "¿Cómo distingue validez de exactitud?",
+  "refs": [
+   "dama"
+  ]
+ },
+ {
+  "id": "gobierno-datos",
+  "area": "A05",
+  "es": "Gobierno de datos",
+  "en": "Data governance",
+  "sigla": "",
+  "simple": "Las reglas y responsables para manejar los datos.",
+  "formal": "Ejercicio de autoridad, políticas, roles y control sobre los activos de datos.",
+  "proposito": "Asegurar calidad, seguridad, uso ético y cumplimiento.",
+  "funcionamiento": "Un comité define políticas; dueños y custodios las aplican y se miden indicadores.",
+  "componentes": [
+   "Políticas",
+   "Roles",
+   "Procesos",
+   "Indicadores"
+  ],
+  "ventajas": [
+   "Responsabilidades claras",
+   "Decisiones consistentes"
+  ],
+  "limitaciones": [
+   "Burocracia si no se prioriza",
+   "Requiere respaldo directivo"
+  ],
+  "comparacion": "La gestión de datos ejecuta; el gobierno decide y supervisa.",
+  "usar": "Cuando varias áreas comparten datos.",
+  "evitar": "Como proyecto puramente tecnológico.",
+  "ejemploSimple": "Definir quién autoriza el acceso a una base.",
+  "ejemploProfesional": "Dueño de cada dominio estadístico que aprueba accesos, clasificación y retención.",
+  "pregunta": "¿Qué diferencia hay entre dueño y custodio del dato?",
+  "refs": [
+   "dama"
+  ]
+ },
+ {
+  "id": "custodio-dato",
+  "area": "A05",
+  "es": "Dueño, administrador y custodio de datos",
+  "en": "Data owner, data steward and data custodian",
+  "sigla": "",
+  "simple": "Quién decide, quién cuida el significado y quién opera la tecnología.",
+  "formal": "Roles de gobierno: el dueño responde por el activo, el steward por definiciones y calidad, el custodio por resguardo técnico. Siglas: TI: Tecnologías de la Información.",
+  "proposito": "Evitar que la responsabilidad quede difusa.",
+  "funcionamiento": "El dueño aprueba accesos, el steward mantiene metadatos y reglas, el custodio aplica respaldos y permisos.",
+  "componentes": [
+   "Dueño",
+   "Steward",
+   "Custodio",
+   "Matriz de responsabilidades"
+  ],
+  "ventajas": [
+   "Escalamiento claro",
+   "Segregación de funciones"
+  ],
+  "limitaciones": [
+   "Roles sin tiempo asignado no funcionan",
+   "Posibles solapes"
+  ],
+  "comparacion": "El área informática suele ser custodia, no dueña del dato de negocio.",
+  "usar": "Al clasificar activos y definir accesos.",
+  "evitar": "Como cargos nominales sin atribuciones.",
+  "ejemploSimple": "Uno autoriza, otro documenta y otro respalda.",
+  "ejemploProfesional": "El jefe de una operación estadística es dueño; la unidad TI custodia la base.",
+  "pregunta": "¿Quién debe aprobar un nuevo consumidor de un dato?",
+  "refs": [
+   "dama"
+  ]
+ },
+ {
+  "id": "metadatos",
+  "area": "A05",
+  "es": "Metadatos",
+  "en": "Metadata",
+  "sigla": "",
+  "simple": "Datos que describen otros datos.",
+  "formal": "Información de negocio, técnica y operacional sobre significado, estructura, origen y uso de un activo. Siglas: DDI: Data Documentation Initiative.",
+  "proposito": "Permitir encontrar, entender y reutilizar datos.",
+  "funcionamiento": "Se capturan automáticamente de los sistemas y se completan con definiciones de los responsables.",
+  "componentes": [
+   "Glosario",
+   "Esquemas",
+   "Linaje",
+   "Registros de ejecución"
+  ],
+  "ventajas": [
+   "Reutilización",
+   "Auditoría"
+  ],
+  "limitaciones": [
+   "Se desactualizan si son manuales",
+   "Pueden revelar información sensible"
+  ],
+  "comparacion": "El dato es el valor; el metadato explica su variable, unidad y método.",
+  "usar": "En todo conjunto publicado o compartido.",
+  "evitar": "Como documento suelto no vinculado al dato.",
+  "ejemploSimple": "La etiqueta de un archivo con autor y fecha.",
+  "ejemploProfesional": "Variable con definición, universo, periodo de referencia y clasificación documentada con DDI.",
+  "pregunta": "¿Qué metadatos mínimos exige antes de publicar?",
+  "refs": [
+   "dama",
+   "ddi"
+  ]
+ },
+ {
+  "id": "catalogo-datos",
+  "area": "A05",
+  "es": "Catálogo de datos",
+  "en": "Data catalog",
+  "sigla": "",
+  "simple": "Un buscador de los datos disponibles.",
+  "formal": "Inventario gobernado de activos con metadatos, responsables, clasificación y linaje.",
+  "proposito": "Descubrir datos y saber cómo pedir acceso.",
+  "funcionamiento": "Rastrea fuentes, registra esquemas y permite anotar y certificar conjuntos.",
+  "componentes": [
+   "Conectores",
+   "Glosario de negocio",
+   "Búsqueda",
+   "Flujo de acceso"
+  ],
+  "ventajas": [
+   "Menos duplicación",
+   "Transparencia interna"
+  ],
+  "limitaciones": [
+   "Sin curaduría pierde confianza",
+   "Cobertura inicial limitada"
+  ],
+  "comparacion": "El diccionario detalla campos de una base; el catálogo cubre toda la organización.",
+  "usar": "Cuando los equipos no saben qué existe o quién responde.",
+  "evitar": "Para unas pocas tablas de un solo equipo.",
+  "ejemploSimple": "El catálogo de una biblioteca.",
+  "ejemploProfesional": "Buscar población por comuna y ver fuente certificada, responsable y restricciones de uso.",
+  "pregunta": "¿Cómo mantendría actualizado el catálogo?",
+  "refs": [
+   "dama"
+  ]
+ },
+ {
+  "id": "linaje-datos",
+  "area": "A05",
+  "es": "Linaje de datos",
+  "en": "Data lineage",
+  "sigla": "",
+  "simple": "De dónde viene un dato y qué le pasó.",
+  "formal": "Trazabilidad de origen, transformaciones y consumos de un activo a nivel de tabla o columna.",
+  "proposito": "Auditar resultados y analizar impacto de cambios.",
+  "funcionamiento": "Los procesos registran entradas, salidas, versión de código y ejecución.",
+  "componentes": [
+   "Fuentes",
+   "Transformaciones",
+   "Destinos",
+   "Versiones"
+  ],
+  "ventajas": [
+   "Reproducibilidad",
+   "Análisis de impacto"
+  ],
+  "limitaciones": [
+   "Difícil con procesos manuales",
+   "Costoso a nivel de columna"
+  ],
+  "comparacion": "El catálogo dice qué hay; el linaje, cómo llegó allí.",
+  "usar": "En cifras oficiales y procesos regulados.",
+  "evitar": "No justifica detalle extremo en datos temporales.",
+  "ejemploSimple": "La receta y los ingredientes de un plato.",
+  "ejemploProfesional": "Trazar un indicador publicado hasta los archivos crudos y la versión del script que lo calculó.",
+  "pregunta": "¿Cómo usaría el linaje ante un error publicado?",
+  "refs": [
+   "dama"
+  ]
+ },
+ {
+  "id": "datos-maestros",
+  "area": "A05",
+  "es": "Gestión de datos maestros",
+  "en": "Master Data Management",
+  "sigla": "MDM",
+  "simple": "Una sola versión confiable de las entidades compartidas.",
+  "formal": "Disciplina y plataforma para identificar, unificar y distribuir registros de entidades centrales. Siglas: MDM: Master Data Management, gestión de datos maestros.",
+  "proposito": "Eliminar versiones contradictorias.",
+  "funcionamiento": "Se emparejan registros, se aplican reglas de supervivencia y se publica el registro consolidado.",
+  "componentes": [
+   "Registro maestro",
+   "Reglas de emparejamiento",
+   "Supervivencia",
+   "Distribución"
+  ],
+  "ventajas": [
+   "Consistencia entre sistemas",
+   "Menos duplicados"
+  ],
+  "limitaciones": [
+   "Emparejamiento imperfecto",
+   "Requiere acuerdo organizacional"
+  ],
+  "comparacion": "Los datos de referencia son listas de códigos; los maestros son entidades como empresas o personas.",
+  "usar": "Cuando varios sistemas mantienen la misma entidad.",
+  "evitar": "Con una sola fuente autoritativa ya definida.",
+  "ejemploSimple": "Unificar tres fichas del mismo cliente.",
+  "ejemploProfesional": "Directorio de empresas consolidado desde distintas fuentes administrativas con identificador persistente.",
+  "pregunta": "¿Qué hace ante un emparejamiento dudoso?",
+  "refs": [
+   "dama"
+  ]
+ },
+ {
+  "id": "datos-referencia",
+  "area": "A05",
+  "es": "Datos de referencia",
+  "en": "Reference data",
+  "sigla": "",
+  "simple": "Listas de códigos comunes.",
+  "formal": "Conjuntos controlados de valores que clasifican otros datos.",
+  "proposito": "Asegurar comparabilidad.",
+  "funcionamiento": "Se versionan con vigencia y se publican para todos los sistemas, con tablas de correspondencia.",
+  "componentes": [
+   "Códigos",
+   "Etiquetas",
+   "Vigencia",
+   "Correspondencias"
+  ],
+  "ventajas": [
+   "Integración más simple",
+   "Comparabilidad"
+  ],
+  "limitaciones": [
+   "Cambios de versión rompen series",
+   "Copias locales divergen"
+  ],
+  "comparacion": "Cambian poco comparados con los transaccionales.",
+  "usar": "En clasificaciones de territorio, actividad u ocupación.",
+  "evitar": "Para valores libres del usuario.",
+  "ejemploSimple": "La lista de regiones.",
+  "ejemploProfesional": "Servicio de clasificadores versionado que entrega código de actividad vigente a la fecha de referencia.",
+  "pregunta": "¿Cómo maneja un cambio de clasificador?",
+  "refs": [
+   "dama",
+   "sdmx"
+  ]
+ },
+ {
+  "id": "diccionario-datos",
+  "area": "A05",
+  "es": "Diccionario de datos",
+  "en": "Data dictionary",
+  "sigla": "",
+  "simple": "La ficha de cada campo.",
+  "formal": "Descripción estructurada de tablas, campos, tipos, dominios y reglas.",
+  "proposito": "Evitar interpretaciones distintas.",
+  "funcionamiento": "Se genera desde el esquema y se enriquece con definiciones, manteniéndose versionado.",
+  "componentes": [
+   "Nombre",
+   "Tipo",
+   "Dominio",
+   "Definición",
+   "Obligatoriedad"
+  ],
+  "ventajas": [
+   "Facilita integración",
+   "Apoya pruebas"
+  ],
+  "limitaciones": [
+   "Se desfasa del esquema",
+   "No explica linaje completo"
+  ],
+  "comparacion": "El glosario define términos de negocio; el diccionario describe campos concretos.",
+  "usar": "En cada base y archivo intercambiado.",
+  "evitar": "Mantenerlo a mano sin control de cambios.",
+  "ejemploSimple": "La columna edad: entero entre 0 y 120.",
+  "ejemploProfesional": "Diccionario de un archivo de entrega con códigos de no respuesta diferenciados de valores nulos.",
+  "pregunta": "¿Qué diferencia hay con un glosario de negocio?",
+  "refs": [
+   "dama"
+  ]
+ },
+ {
+  "id": "anonimizacion",
+  "area": "A05",
+  "es": "Anonimización y seudonimización",
+  "en": "Anonymization and pseudonymization",
+  "sigla": "",
+  "simple": "Quitar o reemplazar la identidad de las personas en los datos.",
+  "formal": "La anonimización impide reidentificar con medios razonables; la seudonimización sustituye identificadores y permite revertir con información separada. Siglas: RUT: Rol Único Tributario.",
+  "proposito": "Usar datos protegiendo a los informantes y el secreto estadístico.",
+  "funcionamiento": "Se suprimen, generalizan, perturban o tokenizan atributos y se evalúa el riesgo residual.",
+  "componentes": [
+   "Identificadores directos",
+   "Cuasi identificadores",
+   "Clave separada",
+   "Evaluación de riesgo"
+  ],
+  "ventajas": [
+   "Reduce exposición",
+   "Permite analizar"
+  ],
+  "limitaciones": [
+   "Cruces pueden reidentificar",
+   "Pierde utilidad"
+  ],
+  "comparacion": "El cifrado se revierte con la clave y protege el acceso, no anonimiza el contenido.",
+  "usar": "Antes de entregar microdatos o usar datos en pruebas.",
+  "evitar": "Creer que borrar nombre y RUT (Rol Único Tributario) basta.",
+  "ejemploSimple": "Reemplazar un nombre por un código aleatorio.",
+  "ejemploProfesional": "Microdatos con geografía agregada, edades en tramos y supresión de celdas pequeñas.",
+  "pregunta": "¿Por qué un dato seudonimizado sigue siendo sensible?",
+  "refs": [
+   "ine-secreto",
+   "dama"
+  ]
+ },
+ {
+  "id": "retencion-datos",
+  "area": "A05",
+  "es": "Retención y ciclo de vida del dato",
+  "en": "Data retention and lifecycle",
+  "sigla": "",
+  "simple": "Cuánto tiempo se guarda cada dato y qué pasa después.",
+  "formal": "Política que define creación, uso, archivo y eliminación segura según valor y obligaciones.",
+  "proposito": "Cumplir normas y controlar costo y riesgo.",
+  "funcionamiento": "Se clasifica, se asigna plazo y se automatiza el archivo o borrado verificable, incluidas copias.",
+  "componentes": [
+   "Clasificación",
+   "Plazos",
+   "Archivo",
+   "Eliminación segura"
+  ],
+  "ventajas": [
+   "Menor exposición",
+   "Costo predecible"
+  ],
+  "limitaciones": [
+   "Plazos legales variables",
+   "Respaldos complican el borrado"
+  ],
+  "comparacion": "El archivo conserva para consulta; el respaldo sirve para recuperar.",
+  "usar": "Para toda categoría de datos.",
+  "evitar": "Conservar todo indefinidamente por defecto.",
+  "ejemploSimple": "Destruir papeles vencidos.",
+  "ejemploProfesional": "Imágenes de cuestionarios movidas a almacenamiento frío al cierre y eliminadas según la política aprobada.",
+  "pregunta": "¿Cómo aplica la retención a los respaldos?",
+  "refs": [
+   "dama",
+   "bcn"
+  ]
+ }
+]

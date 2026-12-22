@@ -1,0 +1,517 @@
+[
+ {
+  "id": "observabilidad",
+  "area": "A10",
+  "es": "Observabilidad",
+  "en": "Observability",
+  "sigla": "",
+  "simple": "Entender qué pasa dentro de un sistema mirando sus señales.",
+  "formal": "Capacidad de inferir el estado interno a partir de salidas como métricas, registros y trazas. Siglas: SQL: Structured Query Language, lenguaje de consulta.",
+  "proposito": "Diagnosticar problemas no previstos.",
+  "funcionamiento": "Se instrumenta el código, se correlaciona por identificadores y se consulta.",
+  "componentes": [
+   "Métricas",
+   "Logs",
+   "Trazas",
+   "Contexto"
+  ],
+  "ventajas": [
+   "Diagnóstico rápido"
+  ],
+  "limitaciones": [
+   "Costo de datos",
+   "Instrumentación requerida"
+  ],
+  "comparacion": "El monitoreo vigila condiciones conocidas; la observabilidad permite preguntar nuevas.",
+  "usar": "En sistemas distribuidos o críticos.",
+  "evitar": "Recolectar todo sin preguntas ni retención.",
+  "ejemploSimple": "Tablero y sensores de un auto.",
+  "ejemploProfesional": "Seguir una solicitud lenta desde el portal hasta la consulta SQL.",
+  "pregunta": "¿Qué diferencia tiene con el monitoreo?",
+  "refs": [
+   "opentelemetry",
+   "sre"
+  ]
+ },
+ {
+  "id": "metricas",
+  "area": "A10",
+  "es": "Métricas",
+  "en": "Metrics",
+  "sigla": "",
+  "simple": "Números medidos en el tiempo.",
+  "formal": "Series temporales agregadas como contadores, gauges e histogramas con etiquetas.",
+  "proposito": "Alertar y ver tendencias con poco costo.",
+  "funcionamiento": "La aplicación expone valores que un sistema recoge y almacena.",
+  "componentes": [
+   "Contadores",
+   "Gauges",
+   "Histogramas",
+   "Etiquetas"
+  ],
+  "ventajas": [
+   "Baratas",
+   "Rápidas de consultar"
+  ],
+  "limitaciones": [
+   "Sin detalle individual",
+   "Alta cardinalidad dispara costo"
+  ],
+  "comparacion": "Los logs cuentan eventos; las métricas resumen.",
+  "usar": "Para alertas y capacidad.",
+  "evitar": "Usar identificadores de usuario como etiqueta.",
+  "ejemploSimple": "El velocímetro.",
+  "ejemploProfesional": "Histograma de latencia por endpoint para calcular el percentil 95.",
+  "pregunta": "¿Qué es la cardinalidad?",
+  "refs": [
+   "opentelemetry"
+  ]
+ },
+ {
+  "id": "registros-estructurados",
+  "area": "A10",
+  "es": "Registros estructurados",
+  "en": "Structured logging",
+  "sigla": "",
+  "simple": "Mensajes del sistema con campos ordenados.",
+  "formal": "Eventos en formato legible por máquina, como JSON, con hora, severidad y contexto. Siglas: JSON: JavaScript Object Notation; ID: identificador.",
+  "proposito": "Buscar y correlacionar.",
+  "funcionamiento": "Cada servicio emite a salida estándar y un recolector centraliza.",
+  "componentes": [
+   "Marca de tiempo",
+   "Nivel",
+   "Mensaje",
+   "ID de correlación"
+  ],
+  "ventajas": [
+   "Consultas precisas"
+  ],
+  "limitaciones": [
+   "Volumen",
+   "Riesgo de datos personales"
+  ],
+  "comparacion": "El log de texto libre es difícil de filtrar.",
+  "usar": "En todo servicio.",
+  "evitar": "Registrar tokens o datos sensibles.",
+  "ejemploSimple": "Una bitácora con columnas.",
+  "ejemploProfesional": "Todos los servicios incluyen trace_id y código de error.",
+  "pregunta": "¿Qué no debe aparecer en un log?",
+  "refs": [
+   "opentelemetry",
+   "12factor"
+  ]
+ },
+ {
+  "id": "traza-distribuida",
+  "area": "A10",
+  "es": "Traza distribuida",
+  "en": "Distributed tracing",
+  "sigla": "",
+  "simple": "El recorrido de una solicitud por varios servicios.",
+  "formal": "Conjunto de spans relacionados por un identificador de traza y propagados por contexto.",
+  "proposito": "Localizar latencia y fallas.",
+  "funcionamiento": "Cada salto crea un span con duración y propaga traceparent.",
+  "componentes": [
+   "Trace",
+   "Span",
+   "Contexto",
+   "Muestreo"
+  ],
+  "ventajas": [
+   "Ve dependencias"
+  ],
+  "limitaciones": [
+   "Instrumentar todo",
+   "Muestreo puede perder casos"
+  ],
+  "comparacion": "La métrica dice que va lento; la traza dice dónde.",
+  "usar": "En cadenas de llamadas.",
+  "evitar": "En una aplicación mínima sin dependencias.",
+  "ejemploSimple": "El seguimiento de un paquete.",
+  "ejemploProfesional": "Detectar que 80 % del tiempo se va en un servicio de validación.",
+  "pregunta": "¿Cómo se propaga el contexto en colas?",
+  "refs": [
+   "opentelemetry"
+  ]
+ },
+ {
+  "id": "opentelemetry",
+  "area": "A10",
+  "es": "Estándar de telemetría OpenTelemetry",
+  "en": "OpenTelemetry",
+  "sigla": "OTel",
+  "simple": "Una forma común de generar señales.",
+  "formal": "Proyecto de la CNCF con APIs, SDK y protocolo OTLP para métricas, trazas y logs. Siglas: OTel: abreviatura de OpenTelemetry; CNCF: Cloud Native Computing Foundation; APIs: Application Programming Interfaces, interfaces de programación; SDK: Software Development Kit, kit de desarrollo; OTLP: OpenTelemetry Protocol.",
+  "proposito": "Instrumentar sin atarse a un proveedor.",
+  "funcionamiento": "La aplicación exporta a un colector que procesa y envía a destinos.",
+  "componentes": [
+   "SDK",
+   "Colector",
+   "Protocolo OTLP",
+   "Exportadores"
+  ],
+  "ventajas": [
+   "Portabilidad",
+   "Ecosistema amplio"
+  ],
+  "limitaciones": [
+   "No almacena ni visualiza",
+   "Madurez varía por lenguaje"
+  ],
+  "comparacion": "Prometheus almacena métricas; OpenTelemetry las transporta.",
+  "usar": "En plataformas nuevas o multiproveedor.",
+  "evitar": "Sin definir retención ni muestreo.",
+  "ejemploSimple": "Un enchufe universal para sensores.",
+  "ejemploProfesional": "Colector que elimina atributos sensibles antes de enviar.",
+  "pregunta": "¿Qué función cumple el colector?",
+  "refs": [
+   "opentelemetry",
+   "cncf"
+  ]
+ },
+ {
+  "id": "sli",
+  "area": "A10",
+  "es": "Indicador de nivel de servicio",
+  "en": "Service Level Indicator",
+  "sigla": "SLI",
+  "simple": "La medida de cómo va el servicio.",
+  "formal": "Proporción o medida cuantitativa de un aspecto del servicio desde la experiencia del usuario. Siglas: SLI: Service Level Indicator, indicador de nivel de servicio; SLO: Service Level Objective, objetivo de nivel de servicio; SLA: Service Level Agreement, acuerdo de nivel de servicio; CPU: Central Processing Unit, procesador.",
+  "proposito": "Fundar objetivos.",
+  "funcionamiento": "Se define numerador, denominador, fuente y ventana.",
+  "componentes": [
+   "Eventos buenos",
+   "Eventos totales",
+   "Ventana",
+   "Fuente"
+  ],
+  "ventajas": [
+   "Objetivo y comparable"
+  ],
+  "limitaciones": [
+   "Mal elegido engaña",
+   "Requiere medir en el punto correcto"
+  ],
+  "comparacion": "SLI mide; SLO fija la meta; SLA la compromete.",
+  "usar": "En servicios con usuarios.",
+  "evitar": "Usar CPU como experiencia del usuario.",
+  "ejemploSimple": "Porcentaje de llamadas respondidas.",
+  "ejemploProfesional": "Proporción de envíos aceptados en menos de 2 segundos.",
+  "pregunta": "¿Qué SLI usaría para una carga por lotes?",
+  "refs": [
+   "sre"
+  ],
+  "formula": {
+   "expresion": "SLI = eventos_buenos / eventos_válidos x 100",
+   "variables": "eventos_buenos: que cumplen el criterio; eventos_válidos: total considerado",
+   "unidades": "porcentaje; eventos en unidades",
+   "ejemplo": "998.500 buenos de 1.000.000 válidos = 99,85 %"
+  }
+ },
+ {
+  "id": "slo",
+  "area": "A10",
+  "es": "Objetivo de nivel de servicio",
+  "en": "Service Level Objective",
+  "sigla": "SLO",
+  "simple": "La meta del indicador.",
+  "formal": "Valor objetivo de un SLI en una ventana determinada. Siglas: SLO: Service Level Objective, objetivo de nivel de servicio; SLI: Service Level Indicator, indicador de nivel de servicio; SLA: Service Level Agreement, acuerdo de nivel de servicio.",
+  "proposito": "Equilibrar confiabilidad y velocidad de cambio.",
+  "funcionamiento": "Se acuerda con el negocio, se mide y gobierna decisiones.",
+  "componentes": [
+   "SLI",
+   "Meta",
+   "Ventana",
+   "Política"
+  ],
+  "ventajas": [
+   "Prioridades claras"
+  ],
+  "limitaciones": [
+   "Metas de 100 % son irreales",
+   "Demasiados objetivos diluyen"
+  ],
+  "comparacion": "El SLA tiene consecuencias contractuales y suele ser menos exigente.",
+  "usar": "En servicios relevantes.",
+  "evitar": "Fijarlo sin datos ni usuarios.",
+  "ejemploSimple": "Responder bien 99 de cada 100 veces.",
+  "ejemploProfesional": "99,5 % de envíos exitosos en 30 días para el portal de informantes.",
+  "pregunta": "¿Cómo elige la meta?",
+  "refs": [
+   "sre"
+  ]
+ },
+ {
+  "id": "sla",
+  "area": "A10",
+  "es": "Acuerdo de nivel de servicio",
+  "en": "Service Level Agreement",
+  "sigla": "SLA",
+  "simple": "El compromiso formal con consecuencias.",
+  "formal": "Acuerdo que fija niveles de servicio, medición, exclusiones y remedios. Siglas: SLA: Service Level Agreement, acuerdo de nivel de servicio; SLO: Service Level Objective, objetivo de nivel de servicio.",
+  "proposito": "Establecer expectativas exigibles.",
+  "funcionamiento": "El proveedor mide, reporta y aplica compensaciones si incumple.",
+  "componentes": [
+   "Niveles",
+   "Medición",
+   "Exclusiones",
+   "Penalidades"
+  ],
+  "ventajas": [
+   "Claridad contractual"
+  ],
+  "limitaciones": [
+   "No evita caídas",
+   "Exclusiones pueden vaciarlo"
+  ],
+  "comparacion": "El SLO es interno y más estricto que el SLA.",
+  "usar": "Con proveedores y clientes.",
+  "evitar": "Prometer más que las dependencias.",
+  "ejemploSimple": "Garantía de reparación en plazo.",
+  "ejemploProfesional": "Contrato de enlace con 99,9 % mensual y tiempo de respuesta por severidad.",
+  "pregunta": "¿Qué disponibilidad compuesta dan dos dependencias en serie?",
+  "refs": [
+   "sre",
+   "mslearn"
+  ]
+ },
+ {
+  "id": "error-budget",
+  "area": "A10",
+  "es": "Presupuesto de error",
+  "en": "Error budget",
+  "sigla": "",
+  "simple": "Cuánto puede fallar un servicio sin romper la meta.",
+  "formal": "Complemento del SLO: cantidad de fallas tolerada en la ventana. Siglas: SLO: Service Level Objective, objetivo de nivel de servicio; SLI: Service Level Indicator, indicador de nivel de servicio.",
+  "proposito": "Decidir cuándo priorizar estabilidad sobre cambios.",
+  "funcionamiento": "Se descuenta con cada evento malo; al agotarse se frenan lanzamientos según una política.",
+  "componentes": [
+   "SLO",
+   "Consumo",
+   "Tasa de quema",
+   "Política"
+  ],
+  "ventajas": [
+   "Decisión objetiva"
+  ],
+  "limitaciones": [
+   "Requiere acuerdo",
+   "Depende de un SLI correcto"
+  ],
+  "comparacion": "La tasa de quema indica la velocidad de consumo, útil para alertar.",
+  "usar": "Con SLO establecidos.",
+  "evitar": "Tratarlo como cuota que hay que gastar.",
+  "ejemploSimple": "Un número limitado de atrasos permitidos al mes.",
+  "ejemploProfesional": "Con 99,9 % en 30 días quedan 43,2 minutos; un incidente de 30 minutos consume 69 %.",
+  "pregunta": "¿Qué hace si el presupuesto se agota?",
+  "refs": [
+   "sre"
+  ],
+  "formula": {
+   "expresion": "E = (1 - SLO) x T ; consumo = malos / (E_eventos) ; quema = tasa_error_observada / (1 - SLO)",
+   "variables": "E: presupuesto; SLO: objetivo; T: ventana; E_eventos: (1 - SLO) x eventos totales; quema: múltiplo del ritmo permitido",
+   "unidades": "E en minutos o eventos; SLO en fracción; T en minutos; consumo y quema adimensionales",
+   "ejemplo": "SLO=0,999, T=43.200 min: E=43,2 min. Con 1.000.000 de solicitudes admite 1.000 fallas; 400 fallas = 40 % consumido. Error observado 0,5 %: quema = 5"
+  }
+ },
+ {
+  "id": "senales-doradas",
+  "area": "A10",
+  "es": "Señales doradas, RED y USE",
+  "en": "Golden signals, RED and USE methods",
+  "sigla": "RED/USE",
+  "simple": "Qué mirar primero para saber si algo anda mal.",
+  "formal": "Latencia, tráfico, errores y saturación; RED aplica a servicios y USE a recursos. Siglas: RED: Rate, Errors, Duration (tasa, errores, duración); USE: Utilization, Saturation, Errors (utilización, saturación, errores); API: Application Programming Interface, interfaz de programación.",
+  "proposito": "Cubrir lo esencial sin exceso.",
+  "funcionamiento": "Para cada servicio se grafican tasa, errores y duración; para cada recurso, uso, saturación y errores.",
+  "componentes": [
+   "Latencia",
+   "Tráfico",
+   "Errores",
+   "Saturación"
+  ],
+  "ventajas": [
+   "Guía simple"
+  ],
+  "limitaciones": [
+   "No cubre lógica de negocio",
+   "Promedios ocultan colas"
+  ],
+  "comparacion": "RED mira solicitudes; USE, infraestructura.",
+  "usar": "Al diseñar tableros iniciales.",
+  "evitar": "Poner decenas de gráficos sin jerarquía.",
+  "ejemploSimple": "Revisar pulso, temperatura y presión.",
+  "ejemploProfesional": "Tablero por API con percentiles y saturación del pool de conexiones.",
+  "pregunta": "¿Por qué separar latencia de errores y de éxitos?",
+  "refs": [
+   "sre"
+  ]
+ },
+ {
+  "id": "percentil-latencia",
+  "area": "A10",
+  "es": "Percentil de latencia",
+  "en": "Latency percentile",
+  "sigla": "p95/p99",
+  "simple": "El tiempo bajo el cual responde la mayoría.",
+  "formal": "Valor que no es superado por un porcentaje dado de las observaciones. Siglas: p95: percentil 95; p99: percentil 99; SLO: Service Level Objective, objetivo de nivel de servicio.",
+  "proposito": "Describir la experiencia incluyendo la cola.",
+  "funcionamiento": "Se ordenan tiempos o se estiman con histogramas.",
+  "componentes": [
+   "Muestras",
+   "Histogramas",
+   "Ventana"
+  ],
+  "ventajas": [
+   "Revela casos lentos"
+  ],
+  "limitaciones": [
+   "No se promedian percentiles",
+   "Necesita muestras suficientes"
+  ],
+  "comparacion": "El promedio se distorsiona y oculta la cola.",
+  "usar": "Para SLO de latencia.",
+  "evitar": "Promediar p99 de varios servidores.",
+  "ejemploSimple": "El 95 de cada 100 pedidos llega antes de cierto tiempo.",
+  "ejemploProfesional": "p95 de 800 ms significa que 5 % de las solicitudes tarda más.",
+  "pregunta": "¿Por qué no promediar percentiles?",
+  "refs": [
+   "sre",
+   "opentelemetry"
+  ]
+ },
+ {
+  "id": "alertamiento",
+  "area": "A10",
+  "es": "Alertamiento accionable",
+  "en": "Actionable alerting",
+  "sigla": "",
+  "simple": "Avisar solo cuando alguien debe actuar.",
+  "formal": "Notificaciones basadas en síntomas o consumo de presupuesto, con severidad y guía. Siglas: CPU: Central Processing Unit, procesador.",
+  "proposito": "Responder antes de afectar más.",
+  "funcionamiento": "Reglas evalúan señales, agrupan y enrutan al turno.",
+  "componentes": [
+   "Umbrales",
+   "Severidad",
+   "Turno",
+   "Runbook"
+  ],
+  "ventajas": [
+   "Atención oportuna"
+  ],
+  "limitaciones": [
+   "Fatiga por ruido",
+   "Umbrales mal calibrados"
+  ],
+  "comparacion": "Una alerta pide acción; un tablero informa.",
+  "usar": "Para condiciones que requieren intervención.",
+  "evitar": "Alertar por cada pico de CPU.",
+  "ejemploSimple": "Alarma de humo, no de cualquier vapor.",
+  "ejemploProfesional": "Alerta de quema rápida del presupuesto con enlace al runbook.",
+  "pregunta": "¿Cómo reduce la fatiga de alertas?",
+  "refs": [
+   "sre"
+  ]
+ },
+ {
+  "id": "runbook",
+  "area": "A10",
+  "es": "Guía operativa",
+  "en": "Runbook",
+  "sigla": "",
+  "simple": "Pasos escritos para resolver una situación.",
+  "formal": "Procedimiento versionado de diagnóstico, mitigación y escalamiento. Siglas: MTTR: Mean Time To Recovery, tiempo medio de recuperación.",
+  "proposito": "Actuar de forma consistente bajo presión.",
+  "funcionamiento": "La alerta enlaza la guía; se ejecuta y se mejora tras cada uso.",
+  "componentes": [
+   "Síntoma",
+   "Verificaciones",
+   "Acciones",
+   "Escalamiento"
+  ],
+  "ventajas": [
+   "Menor MTTR",
+   "Menos dependencia de personas"
+  ],
+  "limitaciones": [
+   "Se desactualiza",
+   "No cubre lo imprevisto"
+  ],
+  "comparacion": "El plan de continuidad define la estrategia; el runbook la tarea concreta.",
+  "usar": "En alertas recurrentes.",
+  "evitar": "Guías sin probar ni dueño.",
+  "ejemploSimple": "Una receta de emergencia.",
+  "ejemploProfesional": "Pasos para promover la réplica con verificaciones previas y posteriores.",
+  "pregunta": "¿Qué contiene un buen runbook?",
+  "refs": [
+   "sre"
+  ]
+ },
+ {
+  "id": "postmortem",
+  "area": "A10",
+  "es": "Análisis posterior sin culpa",
+  "en": "Blameless postmortem",
+  "sigla": "",
+  "simple": "Revisar un incidente para aprender.",
+  "formal": "Documento de cronología, impacto, causas contribuyentes y acciones con responsables.",
+  "proposito": "Evitar repetición.",
+  "funcionamiento": "Se reconstruyen hechos, se analizan condiciones del sistema y se siguen acciones.",
+  "componentes": [
+   "Cronología",
+   "Impacto",
+   "Causas",
+   "Acciones"
+  ],
+  "ventajas": [
+   "Aprendizaje",
+   "Transparencia"
+  ],
+  "limitaciones": [
+   "Sin seguimiento no sirve",
+   "Sesgo retrospectivo"
+  ],
+  "comparacion": "Buscar culpables reduce el reporte honesto.",
+  "usar": "Tras incidentes relevantes.",
+  "evitar": "Cerrar con error humano como causa única.",
+  "ejemploSimple": "Revisar la jugada sin insultar al jugador.",
+  "ejemploProfesional": "Incidente por certificado vencido con acción de renovación automática y alerta.",
+  "pregunta": "¿Qué diferencia causa raíz y factor contribuyente?",
+  "refs": [
+   "sre"
+  ]
+ },
+ {
+  "id": "toil",
+  "area": "A10",
+  "es": "Trabajo operativo repetitivo",
+  "en": "Toil",
+  "sigla": "",
+  "simple": "Tareas manuales que se repiten y no dejan mejora.",
+  "formal": "Trabajo manual, repetitivo, automatizable, reactivo y que crece con el servicio.",
+  "proposito": "Liberar tiempo para ingeniería.",
+  "funcionamiento": "Se mide, se prioriza por frecuencia y riesgo y se automatiza o elimina.",
+  "componentes": [
+   "Inventario",
+   "Medición",
+   "Automatización"
+  ],
+  "ventajas": [
+   "Menos errores",
+   "Escalabilidad"
+  ],
+  "limitaciones": [
+   "Automatizar mal amplifica fallas",
+   "Cuesta invertir"
+  ],
+  "comparacion": "No todo trabajo operativo es toil: el diseño y el aprendizaje no lo son.",
+  "usar": "Para planificar mejoras.",
+  "evitar": "Automatizar un proceso que debería eliminarse.",
+  "ejemploSimple": "Regar a mano cada día en vez de poner riego.",
+  "ejemploProfesional": "Automatizar la creación manual de cuentas que ocupa horas semanales.",
+  "pregunta": "¿Cómo decide qué automatizar primero?",
+  "refs": [
+   "sre"
+  ]
+ }
+]

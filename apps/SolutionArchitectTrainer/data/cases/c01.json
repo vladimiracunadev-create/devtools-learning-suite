@@ -1,0 +1,1088 @@
+[
+ {
+  "id": "CASO-01",
+  "titulo": "Plataforma para un censo de población",
+  "dificultad": 3,
+  "areas": [
+   "A01",
+   "A02",
+   "A05",
+   "A11"
+  ],
+  "contexto": "Escenario hipotético: un instituto de estadística prepara un censo con captura en dispositivos móviles y un operativo de 30 días. No existe hoy una plataforma común para planificar, capturar, supervisar y consolidar.",
+  "problema": "Diseñar la arquitectura de la plataforma censal, asegurando que ninguna entrevista se pierda y que el avance sea visible cada día.",
+  "restricciones": [
+   "Operativo de 30 días sin posibilidad de repetirse",
+   "Conectividad irregular en zonas rurales",
+   "Equipo de TI de 8 personas que no opera hoy clústeres de contenedores",
+   "Datos personales protegidos por secreto estadístico"
+  ],
+  "funcionales": [
+   "Cargar cartografía y asignaciones por censista",
+   "Capturar cuestionarios sin conexión",
+   "Sincronizar y validar en el centro",
+   "Mostrar avance por comuna",
+   "Entregar base consolidada a procesamiento"
+  ],
+  "noFuncionales": [
+   "Cero pérdida de entrevistas confirmadas por el servidor",
+   "Disponibilidad de la recepción de 99,9 % durante el operativo",
+   "Cifrado en dispositivo y en tránsito",
+   "Capacidad para tres veces la carga media"
+  ],
+  "cifras": [
+   "6.000.000 de viviendas a censar",
+   "40.000 censistas",
+   "30 días: media de 200.000 cuestionarios por día",
+   "Cuestionario comprimido de 40 KB: 240 GB en total",
+   "Ventana crítica: 60 % del volumen diario en 3 horas, es decir 120.000 envíos en 10.800 s (11,1 por segundo)"
+  ],
+  "preguntas": [
+   "Calcule la tasa de diseño y el volumen de almacenamiento",
+   "¿Cómo garantiza que un reintento no duplique entrevistas?",
+   "¿Qué se degrada primero si el centro se satura?",
+   "¿Qué probaría antes del operativo?"
+  ],
+  "diagrama": {
+   "titulo": "Captura, recepción y consolidación censal",
+   "nodos": [
+    {
+     "id": "movil",
+     "label": "App del censista",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "api",
+     "label": "Recepción",
+     "tipo": "servicio",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "cola",
+     "label": "Cola durable",
+     "tipo": "mensajeria",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "proc",
+     "label": "Validación",
+     "tipo": "proceso",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "bd",
+     "label": "Base censal",
+     "tipo": "datos",
+     "col": 4,
+     "fila": 1
+    },
+    {
+     "id": "idp",
+     "label": "Identidad",
+     "tipo": "seguridad",
+     "col": 1,
+     "fila": 0
+    },
+    {
+     "id": "tab",
+     "label": "Tablero de avance",
+     "tipo": "servicio",
+     "col": 4,
+     "fila": 3
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "movil",
+     "a": "api",
+     "label": "HTTPS con lote"
+    },
+    {
+     "de": "api",
+     "a": "idp",
+     "label": "valida token"
+    },
+    {
+     "de": "api",
+     "a": "cola",
+     "label": "persiste"
+    },
+    {
+     "de": "cola",
+     "a": "proc",
+     "label": "consume"
+    },
+    {
+     "de": "proc",
+     "a": "bd",
+     "label": "inserta o ignora"
+    },
+    {
+     "de": "bd",
+     "a": "tab",
+     "label": "réplica de lectura"
+    }
+   ]
+  },
+  "solucion": [
+   "La separación clave es entre recibir y procesar. La recepción solo autentica, verifica esquema y firma, persiste en una cola durable y responde con acuse; la validación y consolidación consumen a su ritmo. El dispositivo conserva cada entrevista hasta recibir el acuse.",
+   "Dimensionamiento: 11,1 envíos por segundo en hora punta; con factor tres se diseña para unos 34 por segundo, o 1,34 MB/s (33,3 por 40 KB). Es una carga modesta: bastan dos o tres instancias sin estado detrás de un balanceador. El riesgo principal es operativo, no de escala.",
+   "Almacenamiento: 240 GB de carga útil; con índices y versiones (factor 3) 720 GB, y con una réplica 1,44 TB, más respaldos aparte.",
+   "La idempotencia se logra con un identificador único generado en el dispositivo (UUID) más número de versión, con restricción única en la base. Ante saturación se suspende primero el tablero y la validación diferida, nunca la recepción.",
+   "Antes del operativo: prueba de carga al triple, ensayo de restauración, piloto en terreno con dispositivos reales y simulacro de caída del sitio principal."
+  ],
+  "alternativas": [
+   "Monolito modular con cola en base de datos: menos piezas, suficiente para 34 envíos por segundo, compite por recursos con la base",
+   "Plataforma comercial de encuestas: rápida de desplegar, exige revisar residencia de datos y dependencia del proveedor",
+   "Nube para la recepción y centro propio para consolidar: elástica, agrega red y acuerdos de tratamiento de datos"
+  ],
+  "compromisos": [
+   "La cola agrega un componente que operar a cambio de absorber picos",
+   "El avance en el tablero es eventual, con minutos de retraso",
+   "Congelar versiones durante el operativo reduce riesgo y también capacidad de corregir"
+  ],
+  "riesgos": [
+   "Pérdida o robo de dispositivos",
+   "Error en reglas de validación detectado a mitad del operativo",
+   "Saturación por sincronización simultánea al final de la jornada",
+   "Credenciales compartidas entre censistas"
+  ],
+  "implementacion": [
+   "Fase 1: requisitos, cuestionario y prototipo offline",
+   "Fase 2: recepción, consolidación y tablero",
+   "Fase 3: piloto territorial y pruebas de carga",
+   "Fase 4: congelamiento, operativo con turnos y cierre con conciliación"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Separación entre recepción y procesamiento",
+    "puntos": 25,
+    "evidencia": "Cola durable y acuse después de persistir"
+   },
+   {
+    "criterio": "Cálculo de capacidad",
+    "puntos": 20,
+    "evidencia": "Tasa punta, factor de diseño y almacenamiento correctos"
+   },
+   {
+    "criterio": "Integridad e idempotencia",
+    "puntos": 20,
+    "evidencia": "Identificador de origen y restricción única"
+   },
+   {
+    "criterio": "Seguridad y secreto estadístico",
+    "puntos": 15,
+    "evidencia": "Cifrado, identidad individual y borrado remoto"
+   },
+   {
+    "criterio": "Operación y pruebas",
+    "puntos": 20,
+    "evidencia": "Degradación, piloto y restauración ensayada"
+   }
+  ]
+ },
+ {
+  "id": "CASO-02",
+  "titulo": "Recolección de datos con conectividad intermitente",
+  "dificultad": 2,
+  "areas": [
+   "A02",
+   "A04",
+   "A09"
+  ],
+  "contexto": "Escenario hipotético: una encuesta trimestral de precios se levanta en terreno, incluidas localidades donde los encuestadores pasan hasta tres días sin señal.",
+  "problema": "Los envíos fallan a medias y aparecen registros repetidos o sobrescritos. Se requiere un protocolo de sincronización confiable.",
+  "restricciones": [
+   "Se mantienen los dispositivos Android actuales",
+   "No se puede exigir conexión para trabajar",
+   "Enlaces móviles de baja velocidad",
+   "El sistema central expone HTTP"
+  ],
+  "funcionales": [
+   "Trabajar sin conexión con la muestra asignada",
+   "Sincronizar de forma reanudable",
+   "Detectar y resolver ediciones concurrentes",
+   "Informar el estado de cada registro"
+  ],
+  "noFuncionales": [
+   "Ningún registro confirmado se pierde",
+   "Reanudar una carga interrumpida sin reiniciar",
+   "Base local cifrada",
+   "Sesión offline con vencimiento"
+  ],
+  "cifras": [
+   "800 encuestadores",
+   "60 formularios por persona en 3 días: 48.000 formularios como máximo pendientes",
+   "Formulario de 8 KB y 2 fotos de 300 KB: 608 KB",
+   "Carga acumulada por persona: 36,48 MB",
+   "A 1 Mbps (0,125 MB/s): 292 s, unos 4,9 minutos"
+  ],
+  "preguntas": [
+   "¿Qué estados tiene un registro local?",
+   "¿Cómo resuelve que supervisor y encuestador editen lo mismo?",
+   "¿Qué envía primero y por qué?",
+   "¿Cuándo borra datos del dispositivo?"
+  ],
+  "diagrama": {
+   "titulo": "Sincronización reanudable",
+   "nodos": [
+    {
+     "id": "app",
+     "label": "App offline",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "local",
+     "label": "Base local cifrada",
+     "tipo": "datos",
+     "col": 0,
+     "fila": 2
+    },
+    {
+     "id": "sync",
+     "label": "API de sincronía",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "obj",
+     "label": "Almacén de fotos",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 0
+    },
+    {
+     "id": "bd",
+     "label": "Base de encuesta",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 2
+    },
+    {
+     "id": "sup",
+     "label": "Supervisor",
+     "tipo": "cliente",
+     "col": 4,
+     "fila": 2
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "app",
+     "a": "local",
+     "label": "guarda"
+    },
+    {
+     "de": "app",
+     "a": "sync",
+     "label": "lotes con UUID"
+    },
+    {
+     "de": "sync",
+     "a": "obj",
+     "label": "trozos de foto"
+    },
+    {
+     "de": "sync",
+     "a": "bd",
+     "label": "upsert versionado"
+    },
+    {
+     "de": "sup",
+     "a": "bd",
+     "label": "revisa"
+    }
+   ]
+  },
+  "solucion": [
+   "Cada registro tiene UUID creado en el dispositivo, versión base y estado: borrador, listo, enviado, confirmado o en conflicto. Se envía en lotes pequeños y el servidor responde por elemento, de modo que un fallo parcial no invalida el lote.",
+   "La operación es idempotente: repetir el mismo UUID y versión devuelve el mismo resultado. Si la versión base no coincide con la vigente, el servidor no sobrescribe; marca conflicto y conserva ambas. Los campos independientes pueden fusionarse, los valores medidos en terreno requieren decisión humana.",
+   "Primero se envían los datos (60 x 8 KB = 480 KB, unos 3,8 s a 1 Mbps) y después las fotos (36 MB, 288 s) en trozos reanudables con verificación de hash.",
+   "El dato local se elimina solo tras el acuse de datos y adjuntos y pasado un período de retención definido. Las fotos comprimidas a 100 KB reducirían la carga a 12,48 MB, siempre que la calidad siga siendo útil."
+  ],
+  "alternativas": [
+   "Aplicación PWA con IndexedDB: un solo código, sincronización en segundo plano limitada según navegador",
+   "Base móvil con replicación integrada: menos código propio, modelo de conflictos impuesto",
+   "Exportación manual de archivos: simple, propensa a pérdidas y versiones repetidas"
+  ],
+  "compromisos": [
+   "Conservar ambas versiones exige trabajo de revisión",
+   "Separar fotos acelera la visibilidad y deja registros temporalmente incompletos",
+   "La sesión offline larga mejora la operación y amplía el riesgo ante robo"
+  ],
+  "riesgos": [
+   "Reloj del dispositivo desajustado usado para decidir conflictos",
+   "Almacenamiento lleno",
+   "Cambio de formulario con datos pendientes de la versión anterior"
+  ],
+  "implementacion": [
+   "Fase 1: modelo de estados e idempotencia",
+   "Fase 2: carga reanudable y conflictos",
+   "Fase 3: piloto en zona sin cobertura",
+   "Fase 4: despliegue por regiones"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Protocolo idempotente y reanudable",
+    "puntos": 30,
+    "evidencia": "UUID, versiones y acuse por elemento"
+   },
+   {
+    "criterio": "Gestión de conflictos",
+    "puntos": 25,
+    "evidencia": "No usa solo la última escritura"
+   },
+   {
+    "criterio": "Priorización y cálculos",
+    "puntos": 15,
+    "evidencia": "Tiempos de transferencia correctos"
+   },
+   {
+    "criterio": "Seguridad en dispositivo",
+    "puntos": 15,
+    "evidencia": "Cifrado, expiración y borrado"
+   },
+   {
+    "criterio": "Compatibilidad y operación",
+    "puntos": 15,
+    "evidencia": "Versiones de formulario y monitoreo de pendientes"
+   }
+  ]
+ },
+ {
+  "id": "CASO-03",
+  "titulo": "Integración de registros administrativos",
+  "dificultad": 2,
+  "areas": [
+   "A04",
+   "A05",
+   "A12"
+  ],
+  "contexto": "Escenario hipotético: el instituto recibe archivos mensuales de tres organismos para complementar un directorio de empresas. Cada uno usa formatos, claves y calendarios distintos.",
+  "problema": "La carga es manual, tarda días y no se puede saber de qué archivo provino un valor publicado.",
+  "restricciones": [
+   "Los proveedores no modificarán sus sistemas este año",
+   "Transferencia por SFTP ya acordada",
+   "Convenios que limitan el uso a fines estadísticos",
+   "Presupuesto sin licencias nuevas"
+  ],
+  "funcionales": [
+   "Recibir y verificar archivos",
+   "Validar y homologar códigos",
+   "Cruzar por identificador de empresa",
+   "Registrar linaje y rechazos",
+   "Reprocesar un período"
+  ],
+  "noFuncionales": [
+   "Reproceso sin duplicar",
+   "Trazabilidad por archivo y fila",
+   "Acceso restringido a identificadores",
+   "Carga completa en menos de 4 horas"
+  ],
+  "cifras": [
+   "3 proveedores",
+   "Archivos de 2.000.000, 500.000 y 300.000 filas: 2.800.000 al mes",
+   "Ventana de 4 h: 195 filas por segundo en promedio",
+   "Rechazo observado de 1,5 %: 42.000 filas"
+  ],
+  "preguntas": [
+   "¿Qué capas de datos definiría?",
+   "¿Qué hace si un archivo llega truncado?",
+   "¿Cómo decide qué fuente prevalece?",
+   "¿Cómo informa los rechazos?"
+  ],
+  "diagrama": {
+   "titulo": "Flujo por capas de registros",
+   "nodos": [
+    {
+     "id": "sftp",
+     "label": "Entrega SFTP",
+     "tipo": "externo",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "raw",
+     "label": "Zona cruda",
+     "tipo": "datos",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "val",
+     "label": "Validación",
+     "tipo": "proceso",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "rech",
+     "label": "Cuarentena",
+     "tipo": "datos",
+     "col": 2,
+     "fila": 3
+    },
+    {
+     "id": "integ",
+     "label": "Directorio integrado",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "cat",
+     "label": "Catálogo y linaje",
+     "tipo": "servicio",
+     "col": 3,
+     "fila": 0
+    },
+    {
+     "id": "uso",
+     "label": "Uso estadístico",
+     "tipo": "cliente",
+     "col": 4,
+     "fila": 1
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "sftp",
+     "a": "raw",
+     "label": "copia con hash"
+    },
+    {
+     "de": "raw",
+     "a": "val",
+     "label": "lee"
+    },
+    {
+     "de": "val",
+     "a": "rech",
+     "label": "errores"
+    },
+    {
+     "de": "val",
+     "a": "integ",
+     "label": "carga válida"
+    },
+    {
+     "de": "val",
+     "a": "cat",
+     "label": "linaje"
+    },
+    {
+     "de": "integ",
+     "a": "uso",
+     "label": "vista sin RUT"
+    }
+   ]
+  },
+  "solucion": [
+   "Cada entrega se guarda inmutable con su hash, fecha y período en una zona cruda. Un manifiesto con número de filas y suma de control permite rechazar el archivo completo si llega truncado.",
+   "La validación aplica reglas declarativas versionadas; las filas inválidas van a cuarentena con el motivo, sin detener las válidas, salvo que el rechazo supere un umbral acordado (por ejemplo 5 %), que detiene la publicación.",
+   "La prevalencia se define por atributo y no por fuente completa, con un responsable de datos, y se conserva el valor de origen. La carga es idempotente por proveedor, período y versión de archivo.",
+   "195 filas por segundo es holgado para cargas masivas en PostgreSQL o SQL Server; no se justifica un clúster distribuido. Se necesita un orquestador de tareas, aunque sea el programador existente."
+  ],
+  "alternativas": [
+   "ETL en la base relacional con SQL: simple y suficiente, menos cómodo para probar",
+   "Herramienta ETL de código abierto: trae reintentos y linaje parcial, requiere operarla",
+   "API en el proveedor: datos más frescos, inviable por la restricción actual"
+  ],
+  "compromisos": [
+   "Guardar todas las versiones consume espacio y facilita auditoría",
+   "El umbral de rechazo evita publicar basura y puede atrasar la entrega",
+   "La homologación central exige mantener tablas de códigos"
+  ],
+  "riesgos": [
+   "Cambio de formato sin aviso",
+   "Reidentificación al combinar fuentes",
+   "Dependencia de una sola persona que conoce las reglas"
+  ],
+  "implementacion": [
+   "Fase 1: contrato de datos por proveedor",
+   "Fase 2: carga cruda y validación",
+   "Fase 3: integración y linaje",
+   "Fase 4: automatización y alertas"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Arquitectura por capas e inmutabilidad",
+    "puntos": 25,
+    "evidencia": "Original conservado con hash"
+   },
+   {
+    "criterio": "Calidad y rechazos",
+    "puntos": 25,
+    "evidencia": "Reglas, cuarentena y umbral"
+   },
+   {
+    "criterio": "Linaje y gobierno",
+    "puntos": 25,
+    "evidencia": "Responsable, prevalencia por atributo y trazabilidad"
+   },
+   {
+    "criterio": "Idempotencia y reproceso",
+    "puntos": 15,
+    "evidencia": "Clave de carga definida"
+   },
+   {
+    "criterio": "Proporcionalidad",
+    "puntos": 10,
+    "evidencia": "No sobredimensiona"
+   }
+  ]
+ },
+ {
+  "id": "CASO-04",
+  "titulo": "Migración gradual de un monolito legacy",
+  "dificultad": 3,
+  "areas": [
+   "A01",
+   "A02",
+   "A08"
+  ],
+  "contexto": "Escenario hipotético: un sistema de administración de encuestas de doce años concentra muestra, asignación, captura y reportes en una sola aplicación con una base compartida por otros dos sistemas.",
+  "problema": "Cada cambio tarda semanas y rompe funciones no relacionadas. Se pide un plan de modernización sin detener el servicio.",
+  "restricciones": [
+   "El sistema se usa todos los meses",
+   "No hay pruebas automatizadas",
+   "Solo dos personas conocen el código",
+   "No se acepta una reescritura con corte único"
+  ],
+  "funcionales": [
+   "Mantener las funciones actuales",
+   "Extraer capacidades por etapas",
+   "Permitir volver atrás",
+   "Compartir datos durante la transición"
+  ],
+  "noFuncionales": [
+   "Sin interrupciones de más de 1 hora",
+   "Reducir el tiempo de entrega de cambios",
+   "Trazabilidad de decisiones"
+  ],
+  "cifras": [
+   "420.000 líneas de código",
+   "1 despliegue cada 2 meses",
+   "Plazo medio de un cambio: 25 días",
+   "30 % de los despliegues requiere corrección",
+   "3 sistemas leen la misma base"
+  ],
+  "preguntas": [
+   "¿Qué extrae primero?",
+   "¿Cómo evita la doble escritura inconsistente?",
+   "¿Qué métricas muestran avance?",
+   "¿Cuándo detendría la modernización?"
+  ],
+  "diagrama": {
+   "titulo": "Estrangulamiento progresivo",
+   "nodos": [
+    {
+     "id": "usr",
+     "label": "Usuarios",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "fach",
+     "label": "Fachada de rutas",
+     "tipo": "servicio",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "mono",
+     "label": "Monolito",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "mod",
+     "label": "Módulo de reportes",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 3
+    },
+    {
+     "id": "bd",
+     "label": "Base actual",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "rep",
+     "label": "Base de reportes",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 3
+    },
+    {
+     "id": "otros",
+     "label": "Otros sistemas",
+     "tipo": "externo",
+     "col": 4,
+     "fila": 1
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "usr",
+     "a": "fach",
+     "label": "HTTPS"
+    },
+    {
+     "de": "fach",
+     "a": "mono",
+     "label": "rutas antiguas"
+    },
+    {
+     "de": "fach",
+     "a": "mod",
+     "label": "rutas nuevas"
+    },
+    {
+     "de": "mono",
+     "a": "bd",
+     "label": "escribe"
+    },
+    {
+     "de": "bd",
+     "a": "rep",
+     "label": "CDC"
+    },
+    {
+     "de": "mod",
+     "a": "rep",
+     "label": "lee"
+    },
+    {
+     "de": "otros",
+     "a": "bd",
+     "label": "lectura actual"
+    }
+   ]
+  },
+  "solucion": [
+   "Primero se crea la red de seguridad: control de versiones, construcción reproducible, pruebas de caracterización de los flujos críticos y mapa de dependencias de la base. Sin eso cualquier extracción es a ciegas.",
+   "Luego se aplica el patrón strangler fig con una fachada. El primer candidato es reportes: es de lectura, consume muchos recursos y su falla no detiene la captura. Se alimenta por captura de cambios, con un único escritor por dato.",
+   "Los otros dos sistemas dejan de leer tablas directamente y pasan a vistas o una API con contrato. Solo después se extrae un módulo que escribe.",
+   "El destino puede ser un monolito modular; separar en servicios solo se justifica por ritmo de cambio, escala o equipos distintos. Métricas: plazo de entrega, frecuencia de despliegue, tasa de fallos y tiempo de recuperación. Se detiene si tras dos incrementos no mejoran."
+  ],
+  "alternativas": [
+   "Monolito modular en el mismo despliegue: menor riesgo operativo, acopla el ciclo de entrega",
+   "Reescritura completa: diseño limpio, alto riesgo y dos sistemas en paralelo por años",
+   "Reemplazo por producto de mercado: descarga mantención, exige adaptar procesos y migrar datos"
+  ],
+  "compromisos": [
+   "La convivencia duplica complejidad temporalmente",
+   "El CDC introduce retraso en reportes",
+   "Invertir en pruebas no entrega funciones visibles al inicio"
+  ],
+  "riesgos": [
+   "Reglas de negocio ocultas en procedimientos almacenados",
+   "Salida de una de las dos personas clave",
+   "Fachada convertida en punto único de falla"
+  ],
+  "implementacion": [
+   "Fase 1: pruebas y observabilidad",
+   "Fase 2: fachada y reportes",
+   "Fase 3: contratos para sistemas vecinos",
+   "Fase 4: extracción de asignación y retiro de código"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Plan incremental reversible",
+    "puntos": 30,
+    "evidencia": "Fachada, etapas y vuelta atrás"
+   },
+   {
+    "criterio": "Propiedad de datos",
+    "puntos": 25,
+    "evidencia": "Un escritor y contratos para terceros"
+   },
+   {
+    "criterio": "Red de seguridad previa",
+    "puntos": 20,
+    "evidencia": "Pruebas y dependencias"
+   },
+   {
+    "criterio": "Métricas y criterios",
+    "puntos": 15,
+    "evidencia": "Medibles con línea base"
+   },
+   {
+    "criterio": "Destino justificado",
+    "puntos": 10,
+    "evidencia": "No impone microservicios"
+   }
+  ]
+ },
+ {
+  "id": "CASO-05",
+  "titulo": "Migración de SQL Server a PostgreSQL",
+  "dificultad": 3,
+  "areas": [
+   "A05",
+   "A11",
+   "A02"
+  ],
+  "contexto": "Escenario hipotético: un sistema de gestión de muestras usa SQL Server y la institución quiere migrarlo a PostgreSQL al vencer el soporte de la versión instalada.",
+  "problema": "La base contiene lógica en procedimientos y el sistema tiene una ventana de corte limitada.",
+  "restricciones": [
+   "Ventana máxima de corte de 6 horas",
+   "La aplicación puede modificarse",
+   "No se permite pérdida de datos",
+   "Debe existir plan de retorno"
+  ],
+  "funcionales": [
+   "Convertir esquema y procedimientos",
+   "Migrar datos e historial",
+   "Verificar equivalencia",
+   "Cortar y, si es necesario, volver"
+  ],
+  "noFuncionales": [
+   "Tiempos de consultas críticas no peores en más de 20 %",
+   "Integridad verificada por conteos y sumas",
+   "Cifrado y roles equivalentes"
+  ],
+  "cifras": [
+   "Base de 600 GB",
+   "180 procedimientos almacenados",
+   "Copia medida de 200 MB/s: 600.000 MB en 3.000 s (50 min)",
+   "Índices y restricciones: 2 h",
+   "Validación: 1,5 h",
+   "Total estimado 4 h 20 min, margen 1 h 40 min"
+  ],
+  "preguntas": [
+   "¿Qué diferencias de comportamiento revisaría?",
+   "¿Migración en frío o con replicación?",
+   "¿Cómo se decide el retorno?",
+   "¿Qué ensaya?"
+  ],
+  "diagrama": {
+   "titulo": "Migración con validación",
+   "nodos": [
+    {
+     "id": "app",
+     "label": "Aplicación",
+     "tipo": "cliente",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "mss",
+     "label": "SQL Server",
+     "tipo": "datos",
+     "col": 1,
+     "fila": 0
+    },
+    {
+     "id": "conv",
+     "label": "Conversión esquema",
+     "tipo": "proceso",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "carga",
+     "label": "Carga de datos",
+     "tipo": "proceso",
+     "col": 2,
+     "fila": 0
+    },
+    {
+     "id": "pg",
+     "label": "PostgreSQL",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "val",
+     "label": "Conciliación",
+     "tipo": "proceso",
+     "col": 4,
+     "fila": 1
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "app",
+     "a": "mss",
+     "label": "hoy"
+    },
+    {
+     "de": "mss",
+     "a": "carga",
+     "label": "extrae"
+    },
+    {
+     "de": "carga",
+     "a": "pg",
+     "label": "carga masiva"
+    },
+    {
+     "de": "conv",
+     "a": "pg",
+     "label": "DDL"
+    },
+    {
+     "de": "pg",
+     "a": "val",
+     "label": "compara"
+    },
+    {
+     "de": "app",
+     "a": "conv",
+     "label": "adapta SQL"
+    }
+   ]
+  },
+  "solucion": [
+   "Comienza con un inventario: tipos, procedimientos T-SQL, trabajos programados, vistas y consumidores externos. Revisar colación y sensibilidad a mayúsculas, datetime frente a timestamptz, bit frente a boolean, identidad y secuencias, TOP frente a LIMIT, manejo de transacciones y bloqueos.",
+   "Las herramientas convierten parte del esquema; los 180 procedimientos se clasifican y se prueban con los mismos datos de entrada en ambas bases.",
+   "Con 4 h 20 min estimadas la migración en frío cabe en la ventana y es más simple que replicar. Debe ensayarse al menos dos veces con volumen real, porque la estimación no incluye imprevistos.",
+   "El punto de no retorno se fija a la hora 5 como máximo: si la conciliación falla se vuelve a SQL Server, que queda intacto y en solo lectura. Tras abrir escrituras en PostgreSQL, volver exige exportar los cambios, por lo que se define ese procedimiento o se asume avanzar con corrección."
+  ],
+  "alternativas": [
+   "Replicación por CDC con corte corto: minimiza indisponibilidad, agrega herramientas y conciliación",
+   "Actualizar SQL Server: menor esfuerzo, mantiene licencias",
+   "Capa de compatibilidad T-SQL sobre PostgreSQL: reduce reescritura, compatibilidad parcial"
+  ],
+  "compromisos": [
+   "Simplicidad del corte en frío frente a horas sin servicio",
+   "Reescribir procedimientos en la aplicación mejora pruebas y alarga el proyecto",
+   "Ahorro de licencias frente a costo de capacitación"
+  ],
+  "riesgos": [
+   "Diferencias silenciosas de colación o redondeo",
+   "Secuencias sin ajustar tras la carga",
+   "Planes de consulta degradados",
+   "Integraciones no inventariadas"
+  ],
+  "implementacion": [
+   "Fase 1: inventario y prueba de concepto",
+   "Fase 2: conversión y pruebas comparadas",
+   "Fase 3: ensayos de corte",
+   "Fase 4: corte, observación y retiro"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Inventario y diferencias de motor",
+    "puntos": 25,
+    "evidencia": "Ejemplos concretos y correctos"
+   },
+   {
+    "criterio": "Estrategia y ventana",
+    "puntos": 25,
+    "evidencia": "Cálculo y elección justificada"
+   },
+   {
+    "criterio": "Verificación",
+    "puntos": 20,
+    "evidencia": "Conciliación y rendimiento"
+   },
+   {
+    "criterio": "Retorno",
+    "puntos": 20,
+    "evidencia": "Punto de no retorno explícito"
+   },
+   {
+    "criterio": "Operación posterior",
+    "puntos": 10,
+    "evidencia": "Respaldo, monitoreo y capacitación"
+   }
+  ]
+ },
+ {
+  "id": "CASO-06",
+  "titulo": "Data Lake institucional",
+  "dificultad": 2,
+  "areas": [
+   "A05",
+   "A01",
+   "A09"
+  ],
+  "contexto": "Escenario hipotético: varias áreas guardan copias propias de microdatos en carpetas compartidas y hojas de cálculo. Se propone un Data Lake.",
+  "problema": "Definir una arquitectura que ordene el almacenamiento analítico sin crear un depósito sin control.",
+  "restricciones": [
+   "Centro de datos propio",
+   "Microdatos confidenciales",
+   "Equipo analítico que usa R, Python y SQL",
+   "Crecimiento de almacenamiento presupuestado a 3 años"
+  ],
+  "funcionales": [
+   "Ingestar fuentes internas",
+   "Organizar por capas",
+   "Catalogar y versionar conjuntos",
+   "Controlar acceso por proyecto"
+  ],
+  "noFuncionales": [
+   "Linaje de cada conjunto publicado",
+   "Retención definida",
+   "Auditoría de acceso"
+  ],
+  "cifras": [
+   "Datos actuales: 20 TB",
+   "Crecimiento de 30 % anual: 43,9 TB al año 3 (20 x 1,3^3)",
+   "Tres copias físicas: 131,8 TB",
+   "40 analistas"
+  ],
+  "preguntas": [
+   "¿Qué diferencia habría con un Data Warehouse?",
+   "¿Qué capas define y quién escribe en cada una?",
+   "¿Cómo evita el pantano de datos?",
+   "¿Es necesario un clúster de procesamiento?"
+  ],
+  "diagrama": {
+   "titulo": "Capas del lago de datos",
+   "nodos": [
+    {
+     "id": "src",
+     "label": "Fuentes",
+     "tipo": "externo",
+     "col": 0,
+     "fila": 1
+    },
+    {
+     "id": "raw",
+     "label": "Crudo",
+     "tipo": "datos",
+     "col": 1,
+     "fila": 1
+    },
+    {
+     "id": "cur",
+     "label": "Depurado",
+     "tipo": "datos",
+     "col": 2,
+     "fila": 1
+    },
+    {
+     "id": "pub",
+     "label": "Consumo",
+     "tipo": "datos",
+     "col": 3,
+     "fila": 1
+    },
+    {
+     "id": "cat",
+     "label": "Catálogo",
+     "tipo": "servicio",
+     "col": 2,
+     "fila": 0
+    },
+    {
+     "id": "acc",
+     "label": "Control de acceso",
+     "tipo": "seguridad",
+     "col": 3,
+     "fila": 0
+    },
+    {
+     "id": "an",
+     "label": "Analistas",
+     "tipo": "cliente",
+     "col": 4,
+     "fila": 1
+    }
+   ],
+   "enlaces": [
+    {
+     "de": "src",
+     "a": "raw",
+     "label": "ingesta"
+    },
+    {
+     "de": "raw",
+     "a": "cur",
+     "label": "valida"
+    },
+    {
+     "de": "cur",
+     "a": "pub",
+     "label": "agrega"
+    },
+    {
+     "de": "cur",
+     "a": "cat",
+     "label": "registra"
+    },
+    {
+     "de": "an",
+     "a": "acc",
+     "label": "solicita"
+    },
+    {
+     "de": "an",
+     "a": "pub",
+     "label": "consulta"
+    }
+   ]
+  },
+  "solucion": [
+   "Se definen tres capas: cruda inmutable, depurada con esquema y calidad verificada, y de consumo orientada a preguntas concretas. Se usan formatos columnares como Parquet y almacenamiento de objetos o de archivos según la capacidad de operación.",
+   "Ningún conjunto entra sin dueño, clasificación, descripción, origen y retención en el catálogo. Los identificadores directos se separan y se sustituyen por seudónimos.",
+   "El almacén de datos responde consultas estructuradas y gobernadas; el lago conserva formatos diversos e historia cruda. Pueden convivir, y una base PostgreSQL puede servir la capa de consumo.",
+   "Con decenas de TB y 40 analistas, se parte con procesamiento en servidores potentes y se mide antes de introducir un motor distribuido. La capacidad física considera 43,9 TB lógicos por tres copias, unos 132 TB, sin contar temporales."
+  ],
+  "alternativas": [
+   "Data Warehouse relacional solamente: gobierno maduro, rígido para archivos diversos",
+   "Lakehouse con formato de tabla abierto: transacciones y versiones, mayor complejidad",
+   "Carpetas organizadas con catálogo: primer paso barato, controles débiles"
+  ],
+  "compromisos": [
+   "Conservar crudo facilita reprocesar y aumenta costo y exposición",
+   "Más controles de ingreso reducen velocidad de experimentación",
+   "Seudonimizar limita cruces sin autorización"
+  ],
+  "riesgos": [
+   "Catálogo abandonado",
+   "Copias locales fuera de control",
+   "Reidentificación en la capa de consumo"
+  ],
+  "implementacion": [
+   "Fase 1: un dominio piloto con dueño",
+   "Fase 2: catálogo y accesos",
+   "Fase 3: más fuentes y retención automatizada",
+   "Fase 4: medir adopción y retirar copias"
+  ],
+  "rubrica": [
+   {
+    "criterio": "Capas y responsabilidades",
+    "puntos": 25,
+    "evidencia": "Escritura y uso definidos"
+   },
+   {
+    "criterio": "Gobierno y catálogo",
+    "puntos": 25,
+    "evidencia": "Metadatos obligatorios y dueño"
+   },
+   {
+    "criterio": "Protección",
+    "puntos": 20,
+    "evidencia": "Seudónimos y auditoría"
+   },
+   {
+    "criterio": "Capacidad",
+    "puntos": 15,
+    "evidencia": "Cálculo de crecimiento y copias"
+   },
+   {
+    "criterio": "Proporcionalidad",
+    "puntos": 15,
+    "evidencia": "Piloto antes de tecnología distribuida"
+   }
+  ]
+ }
+]

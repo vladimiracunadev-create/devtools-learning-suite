@@ -1,0 +1,1069 @@
+[
+ {
+  "id": "gsbpm",
+  "area": "A12",
+  "es": "Modelo genérico de procesos estadísticos",
+  "en": "Generic Statistical Business Process Model",
+  "sigla": "GSBPM",
+  "simple": "El mapa estándar de las etapas para producir estadísticas.",
+  "formal": "GSBPM (Generic Statistical Business Process Model): modelo promovido por UNECE (Comisión Económica de las Naciones Unidas para Europa) con fases como especificar necesidades, diseñar, construir, recolectar, procesar, analizar, difundir y evaluar.",
+  "proposito": "Dar lenguaje común para organizar y mejorar la producción.",
+  "funcionamiento": "Las fases se descomponen en subprocesos que pueden iterar y no exigen orden estricto, con gestión de calidad y metadatos transversal.",
+  "componentes": [
+   "Necesidades",
+   "Diseño",
+   "Construcción",
+   "Recolección",
+   "Procesamiento",
+   "Análisis",
+   "Difusión",
+   "Evaluación"
+  ],
+  "ventajas": [
+   "Comparabilidad",
+   "Identifica reutilización"
+  ],
+  "limitaciones": [
+   "Es un modelo de referencia, no un flujo ejecutable"
+  ],
+  "comparacion": "TOGAF desarrolla arquitectura; GSBPM describe el negocio estadístico.",
+  "usar": "Para mapear sistemas y capacidades a la producción.",
+  "evitar": "Como secuencia rígida obligatoria.",
+  "ejemploSimple": "Primero se define qué medir y al final se evalúa cómo salió.",
+  "ejemploProfesional": "Se cruzan aplicaciones con fases y se detecta que varias encuestas duplican herramientas de codificación.",
+  "pregunta": "¿En qué fase ubicaría la imputación?",
+  "refs": [
+   "unece-gsbpm"
+  ]
+ },
+ {
+  "id": "gsim",
+  "area": "A12",
+  "es": "Modelo genérico de información estadística",
+  "en": "Generic Statistical Information Model",
+  "sigla": "GSIM",
+  "simple": "El vocabulario de las cosas de información que se usan al producir estadísticas.",
+  "formal": "GSIM (Generic Statistical Information Model): marco conceptual de objetos de información estadística, complementario a GSBPM.",
+  "proposito": "Compartir significado entre procesos y sistemas.",
+  "funcionamiento": "Define objetos como variable, población, conjunto de datos o cuestionario, que entran y salen de los subprocesos.",
+  "componentes": [
+   "Objetos de negocio",
+   "Conceptos",
+   "Estructuras",
+   "Intercambio"
+  ],
+  "ventajas": [
+   "Interoperabilidad semántica"
+  ],
+  "limitaciones": [
+   "Abstracto",
+   "Requiere mapeo local"
+  ],
+  "comparacion": "GSBPM dice qué se hace; GSIM, con qué información.",
+  "usar": "Al diseñar repositorios de metadatos.",
+  "evitar": "Como esquema físico directo.",
+  "ejemploSimple": "Distinguir el concepto edad de la variable recogida.",
+  "ejemploProfesional": "Se modelan cuestionarios y variables reutilizables entre levantamientos.",
+  "pregunta": "¿Cómo se complementa con GSBPM?",
+  "refs": [
+   "unece-gsbpm"
+  ]
+ },
+ {
+  "id": "cspa",
+  "area": "A12",
+  "es": "Arquitectura común para la producción estadística",
+  "en": "Common Statistical Production Architecture",
+  "sigla": "CSPA",
+  "simple": "Una guía para construir servicios estadísticos reutilizables entre instituciones.",
+  "formal": "CSPA (Common Statistical Production Architecture): arquitectura de referencia basada en servicios para compartir y componer funciones de producción estadística.",
+  "proposito": "Reducir sistemas aislados y facilitar colaboración.",
+  "funcionamiento": "Define servicios con interfaces y relación con GSBPM y GSIM para integrarlos en plataformas distintas.",
+  "componentes": [
+   "Servicios estadísticos",
+   "Especificaciones",
+   "Plataforma de comunicación"
+  ],
+  "ventajas": [
+   "Reutilización internacional"
+  ],
+  "limitaciones": [
+   "Adopción gradual",
+   "Requiere gobierno de servicios"
+  ],
+  "comparacion": "Es arquitectura de referencia; GSBPM es modelo de procesos.",
+  "usar": "Al diseñar servicios compartibles.",
+  "evitar": "Como producto instalable.",
+  "ejemploSimple": "Un servicio de codificación que varias oficinas usan.",
+  "ejemploProfesional": "Se encapsula la imputación como servicio con entradas y parámetros declarados.",
+  "pregunta": "¿Qué hace reutilizable un servicio estadístico?",
+  "refs": [
+   "unece-gsbpm"
+  ]
+ },
+ {
+  "id": "sdmx-estandar",
+  "area": "A12",
+  "es": "Intercambio de datos y metadatos estadísticos",
+  "en": "Statistical Data and Metadata eXchange",
+  "sigla": "SDMX",
+  "simple": "El estándar internacional para intercambiar estadísticas agregadas.",
+  "formal": "SDMX (Statistical Data and Metadata eXchange): estándar con modelo de información, estructuras de datos, listas de códigos, formatos y API.",
+  "proposito": "Publicar e intercambiar datos comparables automáticamente.",
+  "funcionamiento": "Una estructura de datos (DSD, Data Structure Definition) define dimensiones, medidas y atributos; los consumidores consultan por ellos.",
+  "componentes": [
+   "DSD",
+   "Conceptos",
+   "Listas de códigos",
+   "Dataflows",
+   "Registro"
+  ],
+  "ventajas": [
+   "Comparabilidad",
+   "Automatización"
+  ],
+  "limitaciones": [
+   "Modelado inicial exigente"
+  ],
+  "comparacion": "SDMX se orienta a agregados; DDI, a documentar microdatos y su ciclo de vida.",
+  "usar": "En entregas a organismos internacionales y difusión.",
+  "evitar": "Para capturar formularios.",
+  "ejemploSimple": "Una serie con dimensiones país, periodo e indicador.",
+  "ejemploProfesional": "La institución expone indicadores de precios mediante API SDMX.",
+  "pregunta": "¿Qué es una DSD?",
+  "refs": [
+   "sdmx"
+  ]
+ },
+ {
+  "id": "ddi-estandar",
+  "area": "A12",
+  "es": "Iniciativa de documentación de datos",
+  "en": "Data Documentation Initiative",
+  "sigla": "DDI",
+  "simple": "Un estándar para describir encuestas y sus variables.",
+  "formal": "DDI (Data Documentation Initiative): estándares de metadatos para documentar estudios, cuestionarios, variables y ciclo de vida de datos.",
+  "proposito": "Hacer los datos comprensibles y reutilizables.",
+  "funcionamiento": "Se registran estudio, población, preguntas y variables en XML u otras representaciones.",
+  "componentes": [
+   "Estudio",
+   "Variables",
+   "Cuestionario",
+   "Codificación"
+  ],
+  "ventajas": [
+   "Documentación interoperable"
+  ],
+  "limitaciones": [
+   "Requiere disciplina de captura"
+  ],
+  "comparacion": "Se centra en microdatos y documentación; SDMX en intercambio de agregados.",
+  "usar": "En archivos de microdatos y repositorios.",
+  "evitar": "Como formato de transporte de series agregadas.",
+  "ejemploSimple": "Saber qué pregunta originó cada columna.",
+  "ejemploProfesional": "El catálogo publica microdatos anonimizados con su documentación de variables.",
+  "pregunta": "¿Cuándo usaría DDI y cuándo SDMX?",
+  "refs": [
+   "ddi"
+  ]
+ },
+ {
+  "id": "metadatos-estadisticos",
+  "area": "A12",
+  "es": "Metadatos estadísticos",
+  "en": "Statistical Metadata",
+  "sigla": "",
+  "simple": "Información que explica qué significa un dato y cómo se produjo.",
+  "formal": "Datos estructurales, de referencia y de proceso que describen definiciones, métodos, calidad y origen.",
+  "proposito": "Interpretar, reproducir y automatizar.",
+  "funcionamiento": "Se capturan en cada fase, se versionan y gobiernan en un repositorio.",
+  "componentes": [
+   "Estructurales",
+   "Referencia",
+   "Proceso",
+   "Calidad"
+  ],
+  "ventajas": [
+   "Transparencia",
+   "Reutilización"
+  ],
+  "limitaciones": [
+   "Se desactualizan si se llenan al final"
+  ],
+  "comparacion": "Los estructurales identifican dimensiones; los de referencia explican métodos y calidad.",
+  "usar": "Desde el diseño del producto.",
+  "evitar": "Como documento posterior a la publicación.",
+  "ejemploSimple": "La unidad de una columna es pesos.",
+  "ejemploProfesional": "Las reglas de validación se generan desde el repositorio de variables.",
+  "pregunta": "¿Cómo evitaría metadatos desactualizados?",
+  "refs": [
+   "sdmx",
+   "ddi"
+  ]
+ },
+ {
+  "id": "microdatos",
+  "area": "A12",
+  "es": "Microdatos",
+  "en": "Microdata",
+  "sigla": "",
+  "simple": "Los registros individuales de personas, hogares o empresas.",
+  "formal": "Datos a nivel de unidad de observación obtenidos de encuestas, censos o registros administrativos.",
+  "proposito": "Permitir análisis detallados bajo resguardo de confidencialidad.",
+  "funcionamiento": "Se validan, se seudonimizan internamente y se anonimizan antes de cualquier difusión.",
+  "componentes": [
+   "Registros",
+   "Variables",
+   "Identificadores",
+   "Ponderadores"
+  ],
+  "ventajas": [
+   "Riqueza analítica"
+  ],
+  "limitaciones": [
+   "Riesgo de reidentificación",
+   "Exige controles de acceso"
+  ],
+  "comparacion": "Los agregados resumen; los microdatos conservan cada unidad.",
+  "usar": "Para producción e investigación autorizada.",
+  "evitar": "Publicándolos con identificadores.",
+  "ejemploSimple": "Una fila por persona encuestada.",
+  "ejemploProfesional": "El archivo público elimina identificadores, agrupa categorías raras y documenta los pesos.",
+  "pregunta": "¿Basta con quitar el nombre para anonimizar?",
+  "refs": [
+   "ine-secreto"
+  ]
+ },
+ {
+  "id": "secreto-estadistico",
+  "area": "A12",
+  "es": "Secreto estadístico",
+  "en": "Statistical Confidentiality",
+  "sigla": "",
+  "simple": "La obligación de no revelar información que identifique a quien la entregó.",
+  "formal": "Principio y obligación legal de proteger datos individuales usados con fines estadísticos, regido en Chile por la normativa del sistema estadístico nacional.",
+  "proposito": "Mantener la confianza de informantes y cumplir la ley.",
+  "funcionamiento": "Se restringe acceso, se separan identificadores, se aplica control de revelación y se audita.",
+  "componentes": [
+   "Acceso mínimo",
+   "Anonimización",
+   "Compromisos",
+   "Auditoría"
+  ],
+  "ventajas": [
+   "Protege derechos",
+   "Favorece la respuesta"
+  ],
+  "limitaciones": [
+   "Reduce el detalle publicable"
+  ],
+  "comparacion": "La ciberseguridad protege el sistema; el control de revelación protege además lo que se publica.",
+  "usar": "En todo el ciclo de producción.",
+  "evitar": "No existe etapa en que sea opcional.",
+  "ejemploSimple": "No publicar un total que corresponde a una sola empresa.",
+  "ejemploProfesional": "Una celda con muy pocas unidades se suprime y se aplican supresiones complementarias.",
+  "pregunta": "¿Cómo puede un agregado revelar un dato individual?",
+  "refs": [
+   "ine-secreto",
+   "bcn"
+  ]
+ },
+ {
+  "id": "control-revelacion",
+  "area": "A12",
+  "es": "Control de revelación estadística",
+  "en": "Statistical Disclosure Control",
+  "sigla": "SDC",
+  "simple": "Técnicas para publicar resultados sin que se identifique a nadie.",
+  "formal": "SDC (Statistical Disclosure Control): métodos como supresión, recodificación, redondeo, perturbación y k-anonimato.",
+  "proposito": "Equilibrar utilidad y confidencialidad.",
+  "funcionamiento": "Se evalúa riesgo, se aplica la técnica y se mide pérdida de información.",
+  "componentes": [
+   "Reglas de umbral",
+   "Supresión",
+   "Recodificación",
+   "Perturbación",
+   "Evaluación de riesgo"
+  ],
+  "ventajas": [
+   "Permite difundir con resguardo"
+  ],
+  "limitaciones": [
+   "Pérdida de detalle",
+   "Ningún método elimina todo riesgo"
+  ],
+  "comparacion": "La seudonimización es reversible con la llave; la anonimización busca impedir la reidentificación.",
+  "usar": "Antes de difundir tablas o microdatos.",
+  "evitar": "Como sustituto del control de acceso interno.",
+  "ejemploSimple": "Agrupar edades en tramos.",
+  "ejemploProfesional": "La regla interna de mínimo de casos se aplica automáticamente antes de publicar tabulados.",
+  "pregunta": "¿Qué es la diferenciación entre tablas?",
+  "refs": [
+   "ine-secreto"
+  ]
+ },
+ {
+  "id": "seudonimizacion",
+  "area": "A12",
+  "es": "Seudonimización",
+  "en": "Pseudonymisation",
+  "sigla": "",
+  "simple": "Cambiar identificadores por códigos y guardar la llave aparte.",
+  "formal": "Tratamiento que sustituye identificadores directos por seudónimos, permitiendo vincular registros con información adicional protegida.",
+  "proposito": "Trabajar y enlazar datos reduciendo exposición.",
+  "funcionamiento": "Un servicio genera seudónimos con clave secreta o tabla de correspondencia separada.",
+  "componentes": [
+   "Servicio de seudónimos",
+   "Llave",
+   "Separación de funciones"
+  ],
+  "ventajas": [
+   "Permite enlace longitudinal"
+  ],
+  "limitaciones": [
+   "El dato sigue siendo personal",
+   "Riesgo si se filtra la llave"
+  ],
+  "comparacion": "La anonimización no debería permitir revertir; la seudonimización sí.",
+  "usar": "En procesamiento interno y enlace de fuentes.",
+  "evitar": "Como garantía suficiente para publicar.",
+  "ejemploSimple": "El RUT (Rol Único Tributario) se reemplaza por un código.",
+  "ejemploProfesional": "Se usa HMAC (código de autenticación basado en hash) con clave custodiada, no un hash simple adivinable.",
+  "pregunta": "¿Por qué un hash sin clave es débil para un RUT?",
+  "refs": [
+   "ine-secreto",
+   "nist-csf"
+  ]
+ },
+ {
+  "id": "captura-multimodo",
+  "area": "A12",
+  "es": "Recolección multimodo",
+  "en": "Mixed-mode Data Collection",
+  "sigla": "",
+  "simple": "Encuestar por varias vías: web, teléfono o presencial.",
+  "formal": "Diseño de recolección que combina modos con instrumentos equivalentes y gestión integrada de casos.",
+  "proposito": "Mejorar cobertura y costo.",
+  "funcionamiento": "Cada unidad se gestiona en un sistema de casos que asigna modo, registra contactos y evita duplicados.",
+  "componentes": [
+   "CAWI (Computer Assisted Web Interviewing)",
+   "CATI (Computer Assisted Telephone Interviewing)",
+   "CAPI (Computer Assisted Personal Interviewing)",
+   "Gestión de casos"
+  ],
+  "ventajas": [
+   "Mayor respuesta",
+   "Flexibilidad"
+  ],
+  "limitaciones": [
+   "Efecto de modo",
+   "Sincronización compleja"
+  ],
+  "comparacion": "El monomodo simplifica comparabilidad; el multimodo mejora alcance.",
+  "usar": "En encuestas con poblaciones diversas.",
+  "evitar": "Sin evaluar efectos de medición.",
+  "ejemploSimple": "Responder por web y, si no, recibir visita.",
+  "ejemploProfesional": "La plataforma cierra automáticamente la tarea presencial cuando llega la respuesta web.",
+  "pregunta": "¿Qué es el efecto de modo?",
+  "refs": [
+   "unece-gsbpm"
+  ]
+ },
+ {
+  "id": "capi",
+  "area": "A12",
+  "es": "Entrevista presencial asistida por computador",
+  "en": "Computer Assisted Personal Interviewing",
+  "sigla": "CAPI",
+  "simple": "El encuestador registra las respuestas en un dispositivo durante la visita.",
+  "formal": "CAPI (Computer Assisted Personal Interviewing): modo presencial con cuestionario electrónico, saltos y validaciones en terreno.",
+  "proposito": "Mejorar calidad y oportunidad del dato.",
+  "funcionamiento": "El dispositivo descarga la carga de trabajo, opera sin conexión y sincroniza cifrado.",
+  "componentes": [
+   "Aplicación móvil",
+   "Almacenamiento cifrado",
+   "Sincronización",
+   "Gestión de dispositivos"
+  ],
+  "ventajas": [
+   "Validación inmediata",
+   "Sin digitación posterior"
+  ],
+  "limitaciones": [
+   "Pérdida o robo de equipos",
+   "Gestión de versiones"
+  ],
+  "comparacion": "En CAWI responde el propio informante por web.",
+  "usar": "En levantamientos en hogares.",
+  "evitar": "Sin plan para fallas de dispositivo o conectividad.",
+  "ejemploSimple": "Una tableta que salta preguntas no aplicables.",
+  "ejemploProfesional": "Los equipos se gestionan con MDM (Mobile Device Management) y borrado remoto.",
+  "pregunta": "¿Cómo desplegaría una corrección de cuestionario en terreno?",
+  "refs": [
+   "unece-gsbpm"
+  ]
+ },
+ {
+  "id": "marco-muestral",
+  "area": "A12",
+  "es": "Marco muestral",
+  "en": "Sampling Frame",
+  "sigla": "",
+  "simple": "La lista desde donde se escoge a quién encuestar.",
+  "formal": "Conjunto de unidades identificables de la población objetivo, con información para seleccionar y contactar.",
+  "proposito": "Permitir muestras probabilísticas representativas.",
+  "funcionamiento": "Se construye desde censos y registros, se actualiza y depura de duplicados y bajas.",
+  "componentes": [
+   "Unidades",
+   "Identificadores",
+   "Variables de estratificación",
+   "Actualización"
+  ],
+  "ventajas": [
+   "Base de inferencia"
+  ],
+  "limitaciones": [
+   "Subcobertura, sobrecobertura y desactualización"
+  ],
+  "comparacion": "La población objetivo es la que se quiere estudiar; el marco es la lista disponible.",
+  "usar": "En diseño y selección de muestras.",
+  "evitar": "Sin evaluar cobertura.",
+  "ejemploSimple": "Un directorio de viviendas.",
+  "ejemploProfesional": "Un registro maestro de empresas alimenta las muestras de varias encuestas y controla la carga al informante.",
+  "pregunta": "¿Qué efecto tiene la subcobertura?",
+  "refs": [
+   "unece-gsbpm"
+  ]
+ },
+ {
+  "id": "factor-expansion",
+  "area": "A12",
+  "es": "Factor de expansión",
+  "en": "Sampling Weight",
+  "sigla": "",
+  "simple": "Cuántas unidades de la población representa cada encuestado.",
+  "formal": "Ponderador basado en el inverso de la probabilidad de selección, ajustado por no respuesta y calibración.",
+  "proposito": "Estimar totales y proporciones de la población.",
+  "funcionamiento": "Se calcula el peso de diseño y se ajusta; las estimaciones suman valores ponderados.",
+  "componentes": [
+   "Probabilidad de selección",
+   "Ajuste por no respuesta",
+   "Calibración"
+  ],
+  "ventajas": [
+   "Estimaciones representativas"
+  ],
+  "limitaciones": [
+   "Pesos extremos elevan la varianza"
+  ],
+  "comparacion": "El peso de diseño es previo a ajustes; el final los incorpora.",
+  "usar": "En toda encuesta probabilística.",
+  "evitar": "Promediando sin ponderar cuando las probabilidades difieren.",
+  "ejemploSimple": "Un encuestado representa a 500 personas.",
+  "ejemploProfesional": "La plataforma versiona los ponderadores usados en cada publicación.",
+  "pregunta": "¿Cómo se calcula el peso de diseño?",
+  "refs": [
+   "unece-gsbpm"
+  ],
+  "formula": {
+   "expresion": "w = 1 / π",
+   "variables": "w: factor de diseño; π: probabilidad de inclusión de la unidad",
+   "unidades": "adimensional, unidades representadas",
+   "ejemplo": "π = 0,002 da w = 500"
+  }
+ },
+ {
+  "id": "error-muestral",
+  "area": "A12",
+  "es": "Error muestral",
+  "en": "Sampling Error",
+  "sigla": "",
+  "simple": "La incertidumbre por observar una muestra y no toda la población.",
+  "formal": "Variabilidad de un estimador debida al muestreo, medida con error estándar, coeficiente de variación o intervalos de confianza.",
+  "proposito": "Informar precisión y decidir si publicar.",
+  "funcionamiento": "Se estima la varianza según el diseño complejo, con estratos y conglomerados.",
+  "componentes": [
+   "Error estándar",
+   "Coeficiente de variación",
+   "Intervalo",
+   "Efecto de diseño"
+  ],
+  "ventajas": [
+   "Transparencia sobre precisión"
+  ],
+  "limitaciones": [
+   "No incluye errores de medición ni de cobertura"
+  ],
+  "comparacion": "El error no muestral existe incluso en un censo.",
+  "usar": "Al publicar estimaciones y dominios pequeños.",
+  "evitar": "Calculándolo como si fuera muestreo aleatorio simple en diseños complejos.",
+  "ejemploSimple": "Un 40 % con margen de 3 puntos.",
+  "ejemploProfesional": "El sistema marca las celdas con coeficiente de variación sobre el umbral definido.",
+  "pregunta": "¿Un censo tiene error muestral?",
+  "refs": [
+   "unece-gsbpm"
+  ],
+  "formula": {
+   "expresion": "CV = EE / estimación × 100",
+   "variables": "CV: coeficiente de variación; EE: error estándar",
+   "unidades": "porcentaje",
+   "ejemplo": "EE 2 sobre estimación 40 da CV 5 %"
+  }
+ },
+ {
+  "id": "imputacion",
+  "area": "A12",
+  "es": "Imputación",
+  "en": "Imputation",
+  "sigla": "",
+  "simple": "Completar datos faltantes o inválidos con valores plausibles.",
+  "formal": "Sustitución de valores mediante métodos deductivos, de donante, de modelo o longitudinales, dejando marca.",
+  "proposito": "Obtener datos completos y coherentes reduciendo sesgo.",
+  "funcionamiento": "Se detecta el faltante, se aplica el método y se conserva el original y un indicador.",
+  "componentes": [
+   "Reglas",
+   "Método",
+   "Bandera de imputación",
+   "Valor original"
+  ],
+  "ventajas": [
+   "Conjunto utilizable"
+  ],
+  "limitaciones": [
+   "Puede distorsionar distribuciones y subestimar varianza"
+  ],
+  "comparacion": "La edición detecta errores; la imputación los reemplaza.",
+  "usar": "Con no respuesta parcial y reglas justificadas.",
+  "evitar": "Sin registrar qué se imputó.",
+  "ejemploSimple": "Usar el valor de una unidad similar.",
+  "ejemploProfesional": "El proceso es reproducible con semilla y versión de reglas registradas.",
+  "pregunta": "¿Por qué conservar el valor original?",
+  "refs": [
+   "unece-gsbpm"
+  ]
+ },
+ {
+  "id": "validacion-edicion",
+  "area": "A12",
+  "es": "Validación y edición de datos",
+  "en": "Data Validation and Editing",
+  "sigla": "",
+  "simple": "Revisar que los datos sean posibles y coherentes.",
+  "formal": "Aplicación de reglas de rango, consistencia e integridad para detectar y tratar errores.",
+  "proposito": "Asegurar calidad antes del análisis.",
+  "funcionamiento": "Se validan en captura y en procesamiento; los rechazos pasan a revisión con trazabilidad.",
+  "componentes": [
+   "Reglas",
+   "Severidad",
+   "Bandeja de revisión",
+   "Registro de cambios"
+  ],
+  "ventajas": [
+   "Errores detectados temprano"
+  ],
+  "limitaciones": [
+   "Reglas demasiado estrictas sesgan o molestan"
+  ],
+  "comparacion": "La edición selectiva prioriza revisar lo que más impacta las estimaciones.",
+  "usar": "En captura y procesamiento.",
+  "evitar": "Corrigiendo a mano sin registro.",
+  "ejemploSimple": "Un menor de 10 años no puede declarar empleo formal en ese cuestionario.",
+  "ejemploProfesional": "Las reglas se mantienen como metadatos versionados y se prueban antes de cada periodo.",
+  "pregunta": "¿Qué regla dura y qué regla blanda definiría?",
+  "refs": [
+   "unece-gsbpm"
+  ]
+ },
+ {
+  "id": "codificacion-clasificadores",
+  "area": "A12",
+  "es": "Codificación con clasificadores",
+  "en": "Coding with Classifications",
+  "sigla": "",
+  "simple": "Convertir respuestas en texto a códigos de una lista oficial.",
+  "formal": "Asignación de categorías según clasificaciones estadísticas como CIIU (Clasificación Industrial Internacional Uniforme) o CIUO (Clasificación Internacional Uniforme de Ocupaciones).",
+  "proposito": "Hacer comparables y tabulables las respuestas.",
+  "funcionamiento": "Se normaliza el texto, se propone código automático con puntaje y lo dudoso va a revisión.",
+  "componentes": [
+   "Clasificador versionado",
+   "Diccionario",
+   "Motor de codificación",
+   "Revisión"
+  ],
+  "ventajas": [
+   "Consistencia",
+   "Ahorro"
+  ],
+  "limitaciones": [
+   "Errores sistemáticos",
+   "Cambios de versión rompen series"
+  ],
+  "comparacion": "Las nomenclaturas cambian con el tiempo y requieren tablas de correspondencia.",
+  "usar": "En ocupaciones, actividades y gastos.",
+  "evitar": "Automatizando sin medir exactitud.",
+  "ejemploSimple": "Maestra de escuela se asigna a un código de docencia.",
+  "ejemploProfesional": "Se aceptan automáticamente códigos sobre un umbral y se muestrea el resto para control.",
+  "pregunta": "¿Cómo manejaría un cambio de versión del clasificador?",
+  "refs": [
+   "unece-gsbpm"
+  ]
+ },
+ {
+  "id": "registros-administrativos",
+  "area": "A12",
+  "es": "Registros administrativos",
+  "en": "Administrative Data",
+  "sigla": "",
+  "simple": "Datos que instituciones ya recogen al hacer su trabajo y sirven para estadísticas.",
+  "formal": "Datos generados por procesos administrativos y reutilizados con fines estadísticos bajo acuerdos.",
+  "proposito": "Reducir carga y costo y aumentar frecuencia.",
+  "funcionamiento": "Se reciben por convenio, se evalúa calidad, se enlazan y transforman a conceptos estadísticos.",
+  "componentes": [
+   "Convenio",
+   "Ingestión",
+   "Evaluación de calidad",
+   "Enlace"
+  ],
+  "ventajas": [
+   "Cobertura amplia"
+  ],
+  "limitaciones": [
+   "Definiciones ajenas",
+   "Cambios sin aviso"
+  ],
+  "comparacion": "La encuesta diseña la medición; el registro se adapta desde otro fin.",
+  "usar": "Cuando cubre bien la población y el concepto.",
+  "evitar": "Sin evaluar calidad ni estabilidad.",
+  "ejemploSimple": "Usar registros de nacimientos.",
+  "ejemploProfesional": "El contrato de ingestión alerta cambios de esquema o volumen anómalo en la entrega mensual.",
+  "pregunta": "¿Qué dimensiones de calidad evaluaría?",
+  "refs": [
+   "worldbank",
+   "ocde"
+  ]
+ },
+ {
+  "id": "enlace-registros",
+  "area": "A12",
+  "es": "Enlace de registros",
+  "en": "Record Linkage",
+  "sigla": "",
+  "simple": "Unir datos de distintas fuentes que hablan de la misma unidad.",
+  "formal": "Vinculación determinística por identificadores o probabilística por similitud de atributos.",
+  "proposito": "Crear información nueva sin encuestar de nuevo.",
+  "funcionamiento": "Se normaliza, se bloquea para reducir comparaciones, se puntúan pares y se decide por umbrales.",
+  "componentes": [
+   "Normalización",
+   "Bloqueo",
+   "Comparación",
+   "Umbrales",
+   "Revisión"
+  ],
+  "ventajas": [
+   "Enriquece datos"
+  ],
+  "limitaciones": [
+   "Falsos positivos y negativos",
+   "Aumenta riesgo de identificación"
+  ],
+  "comparacion": "El determinístico exige coincidencia; el probabilístico tolera errores.",
+  "usar": "Con base legal y finalidad definida.",
+  "evitar": "Sin controles de confidencialidad.",
+  "ejemploSimple": "Cruzar por identificador y fecha de nacimiento.",
+  "ejemploProfesional": "El enlace se hace sobre seudónimos en un entorno restringido y se mide la tasa de vinculación.",
+  "pregunta": "¿Qué es el bloqueo?",
+  "refs": [
+   "worldbank"
+  ]
+ },
+ {
+  "id": "calidad-estadistica",
+  "area": "A12",
+  "es": "Calidad estadística",
+  "en": "Statistical Quality",
+  "sigla": "",
+  "simple": "Qué tan útiles y confiables son las estadísticas para su uso.",
+  "formal": "Conjunto de dimensiones como relevancia, exactitud, oportunidad, puntualidad, accesibilidad, coherencia y comparabilidad.",
+  "proposito": "Gestionar y comunicar la aptitud de los resultados.",
+  "funcionamiento": "Se definen indicadores por fase, se monitorean y documentan en informes de calidad.",
+  "componentes": [
+   "Dimensiones",
+   "Indicadores",
+   "Informes",
+   "Mejora continua"
+  ],
+  "ventajas": [
+   "Confianza",
+   "Transparencia"
+  ],
+  "limitaciones": [
+   "Dimensiones en tensión, como oportunidad y exactitud"
+  ],
+  "comparacion": "Calidad de software mide el sistema; la estadística, el producto y su proceso.",
+  "usar": "En diseño y evaluación.",
+  "evitar": "Reducida a ausencia de errores.",
+  "ejemploSimple": "Publicar pronto puede implicar revisar después.",
+  "ejemploProfesional": "El pipeline registra tasa de respuesta, imputación y rechazos por periodo.",
+  "pregunta": "¿Cómo equilibraría oportunidad y exactitud?",
+  "refs": [
+   "unece-gsbpm",
+   "ine-gsbpm"
+  ],
+  "formula": {
+   "expresion": "TR = respuestas válidas / unidades elegibles × 100",
+   "variables": "TR: tasa de respuesta simple; el detalle de elegibilidad se declara según la norma usada",
+   "unidades": "porcentaje",
+   "ejemplo": "850 de 1000 elegibles da 85 %"
+  }
+ },
+ {
+  "id": "difusion-estadistica",
+  "area": "A12",
+  "es": "Difusión estadística",
+  "en": "Dissemination",
+  "sigla": "",
+  "simple": "Poner los resultados a disposición de los usuarios.",
+  "formal": "Fase de GSBPM que prepara productos, publica según calendario, gestiona la comunicación y apoya a los usuarios.",
+  "proposito": "Entregar información oportuna, accesible y equitativa.",
+  "funcionamiento": "Los productos aprobados se cargan, se embargan hasta la hora fijada y se publican simultáneamente en todos los canales.",
+  "componentes": [
+   "Calendario",
+   "Portal",
+   "API",
+   "Metadatos",
+   "Embargo"
+  ],
+  "ventajas": [
+   "Acceso amplio"
+  ],
+  "limitaciones": [
+   "Picos de demanda",
+   "Riesgo de publicación anticipada"
+  ],
+  "comparacion": "El procesamiento produce; la difusión comunica y distribuye.",
+  "usar": "Para productos aprobados.",
+  "evitar": "Con pasos manuales sin verificación.",
+  "ejemploSimple": "Un boletín mensual a las 9 horas.",
+  "ejemploProfesional": "Los archivos se generan antes en área privada y un cambio atómico los publica a la hora, con contenido en caché.",
+  "pregunta": "¿Cómo evitaría que se filtre una cifra antes de hora?",
+  "refs": [
+   "unece-gsbpm",
+   "sdmx"
+  ]
+ },
+ {
+  "id": "calendario-publicacion",
+  "area": "A12",
+  "es": "Calendario de publicaciones y embargo",
+  "en": "Release Calendar and Embargo",
+  "sigla": "",
+  "simple": "La fecha anunciada de cada resultado y la prohibición de difundirlo antes.",
+  "formal": "Programa público anticipado de difusiones y regla de restricción de acceso hasta la hora oficial.",
+  "proposito": "Asegurar imparcialidad y previsibilidad.",
+  "funcionamiento": "Las fechas se anuncian, se controla el acceso previo y la publicación se automatiza.",
+  "componentes": [
+   "Calendario",
+   "Permisos",
+   "Publicación programada",
+   "Registro de acceso"
+  ],
+  "ventajas": [
+   "Confianza y equidad"
+  ],
+  "limitaciones": [
+   "Rigidez ante retrasos",
+   "Exige controles técnicos"
+  ],
+  "comparacion": "El embargo controla el tiempo; la confidencialidad controla el contenido identificable.",
+  "usar": "En indicadores oficiales.",
+  "evitar": "Ocultar enlaces sin proteger el recurso.",
+  "ejemploSimple": "Nadie ve la cifra antes de la hora.",
+  "ejemploProfesional": "La API responde no disponible hasta la hora aun conociendo la ruta, con reloj sincronizado.",
+  "pregunta": "¿Por qué no basta ocultar el enlace?",
+  "refs": [
+   "ine"
+  ]
+ },
+ {
+  "id": "desestacionalizacion",
+  "area": "A12",
+  "es": "Ajuste estacional",
+  "en": "Seasonal Adjustment",
+  "sigla": "",
+  "simple": "Quitar efectos que se repiten cada año para ver la tendencia.",
+  "formal": "Estimación y remoción de componentes estacionales y de calendario de una serie temporal, con métodos como X-13ARIMA-SEATS o TRAMO-SEATS.",
+  "proposito": "Comparar periodos consecutivos.",
+  "funcionamiento": "Se modela la serie, se separan componentes y se revisa al llegar datos nuevos.",
+  "componentes": [
+   "Tendencia-ciclo",
+   "Estacionalidad",
+   "Irregular",
+   "Calendario"
+  ],
+  "ventajas": [
+   "Lectura de coyuntura"
+  ],
+  "limitaciones": [
+   "Revisiones",
+   "Depende del modelo"
+  ],
+  "comparacion": "La serie original conserva lo observado; la ajustada es una estimación.",
+  "usar": "En series mensuales o trimestrales con patrón estable.",
+  "evitar": "Con series muy cortas.",
+  "ejemploSimple": "Las ventas de diciembre suben todos los años.",
+  "ejemploProfesional": "El sistema guarda especificación y versión del método para reproducir cada ajuste.",
+  "pregunta": "¿Por qué cambian datos ya publicados?",
+  "refs": [
+   "ocde"
+  ]
+ },
+ {
+  "id": "indice-precios",
+  "area": "A12",
+  "es": "Índice de precios al consumidor",
+  "en": "Consumer Price Index",
+  "sigla": "IPC",
+  "simple": "Mide cuánto cambian los precios de una canasta de consumo.",
+  "formal": "IPC (Índice de Precios al Consumidor): indicador de la variación de precios de bienes y servicios representativos del consumo de los hogares, ponderados según su gasto.",
+  "proposito": "Medir inflación al consumidor.",
+  "funcionamiento": "Se recogen precios, se calculan índices elementales y se agregan con ponderaciones.",
+  "componentes": [
+   "Canasta",
+   "Ponderadores",
+   "Precios",
+   "Fórmula de índice"
+  ],
+  "ventajas": [
+   "Indicador oportuno y comparable en el tiempo"
+  ],
+  "limitaciones": [
+   "Sesgos de sustitución y calidad",
+   "No refleja cada hogar"
+  ],
+  "comparacion": "La variación mensual compara con el mes anterior; la anual con el mismo mes del año previo.",
+  "usar": "Como referencia de inflación.",
+  "evitar": "Como medida del costo de vida individual.",
+  "ejemploSimple": "Si la canasta pasa de 100 a 103, los precios subieron 3 %.",
+  "ejemploProfesional": "La arquitectura versiona canasta y ponderadores y permite recalcular cada periodo.",
+  "pregunta": "¿Cómo calcula la variación entre dos índices?",
+  "refs": [
+   "ine"
+  ],
+  "formula": {
+   "expresion": "variación = (I_t / I_anterior − 1) × 100",
+   "variables": "I_t: índice del periodo; I_anterior: índice de comparación",
+   "unidades": "porcentaje",
+   "ejemplo": "(103 / 100 − 1) × 100 = 3 %"
+  }
+ },
+ {
+  "id": "reproducibilidad",
+  "area": "A12",
+  "es": "Reproducibilidad de la producción",
+  "en": "Reproducibility",
+  "sigla": "",
+  "simple": "Poder obtener de nuevo el mismo resultado.",
+  "formal": "Capacidad de regenerar salidas a partir de las mismas entradas, código, parámetros y entorno identificados.",
+  "proposito": "Auditar y corregir con seguridad.",
+  "funcionamiento": "Se versiona código y reglas, se conservan entradas inmutables y se registra cada ejecución.",
+  "componentes": [
+   "Datos inmutables",
+   "Código versionado",
+   "Entorno",
+   "Parámetros",
+   "Bitácora"
+  ],
+  "ventajas": [
+   "Trazabilidad"
+  ],
+  "limitaciones": [
+   "Costo de almacenamiento y disciplina"
+  ],
+  "comparacion": "Repetir en la misma máquina no garantiza reproducir meses después.",
+  "usar": "En toda cifra oficial.",
+  "evitar": "Con ediciones manuales en planillas sin registro.",
+  "ejemploSimple": "Guardar la receta y los ingredientes.",
+  "ejemploProfesional": "Cada publicación referencia commit, imagen, lote y semilla.",
+  "pregunta": "¿Qué registraría por ejecución?",
+  "refs": [
+   "git",
+   "unece-gsbpm"
+  ]
+ },
+ {
+  "id": "rap",
+  "area": "A12",
+  "es": "Pipeline analítico reproducible",
+  "en": "Reproducible Analytical Pipeline",
+  "sigla": "RAP",
+  "simple": "Producir informes con código probado en lugar de pasos manuales.",
+  "formal": "RAP (Reproducible Analytical Pipeline): práctica que automatiza la producción estadística con control de versiones, pruebas, revisión y documentación.",
+  "proposito": "Reducir errores y tiempos.",
+  "funcionamiento": "El código lee datos, valida, calcula y genera salidas, ejecutado por un orquestador.",
+  "componentes": [
+   "Repositorio",
+   "Pruebas",
+   "Orquestación",
+   "Revisión por pares",
+   "Entorno"
+  ],
+  "ventajas": [
+   "Calidad y repetibilidad"
+  ],
+  "limitaciones": [
+   "Requiere competencias de programación"
+  ],
+  "comparacion": "No es solo automatizar macros: exige prácticas de ingeniería.",
+  "usar": "En productos periódicos.",
+  "evitar": "En exploraciones de una sola vez.",
+  "ejemploSimple": "Un comando genera el boletín.",
+  "ejemploProfesional": "La integración continua compara resultados con un periodo de referencia antes de aprobar.",
+  "pregunta": "¿Qué pruebas añadiría a un cálculo estadístico?",
+  "refs": [
+   "git",
+   "unece-gsbpm"
+  ]
+ },
+ {
+  "id": "bodega-lago",
+  "area": "A12",
+  "es": "Zonas de datos en un lago",
+  "en": "Data Lake Zones",
+  "sigla": "",
+  "simple": "Separar datos crudos, limpios y listos para usar.",
+  "formal": "Organización en capas (crudo, validado, curado) con permisos, formatos y ciclos de vida distintos.",
+  "proposito": "Preservar el original y controlar calidad y acceso.",
+  "funcionamiento": "La ingestión escribe inmutable en crudo; procesos versionados promueven a las siguientes zonas.",
+  "componentes": [
+   "Zona cruda",
+   "Zona validada",
+   "Zona curada",
+   "Catálogo"
+  ],
+  "ventajas": [
+   "Reproceso posible",
+   "Gobierno claro"
+  ],
+  "limitaciones": [
+   "Sin catálogo se vuelve un pantano de datos"
+  ],
+  "comparacion": "Una bodega modela datos estructurados para consulta; el lago admite formatos diversos.",
+  "usar": "Con múltiples fuentes y reprocesos.",
+  "evitar": "Para una base pequeña y simple.",
+  "ejemploSimple": "Guardar el archivo recibido sin tocarlo.",
+  "ejemploProfesional": "Los datos identificables solo existen en zonas restringidas y la curada usa seudónimos.",
+  "pregunta": "¿Qué permisos tendría cada zona?",
+  "refs": [
+   "dama",
+   "mslearn"
+  ]
+ },
+ {
+  "id": "carga-informante",
+  "area": "A12",
+  "es": "Carga del informante",
+  "en": "Response Burden",
+  "sigla": "",
+  "simple": "El esfuerzo que se pide a quien responde.",
+  "formal": "Tiempo, costo y molestia que implica proporcionar datos estadísticos.",
+  "proposito": "Cuidar respuesta y calidad.",
+  "funcionamiento": "Se mide duración, se coordinan muestras y se reutilizan datos disponibles.",
+  "componentes": [
+   "Duración",
+   "Frecuencia",
+   "Coordinación",
+   "Precarga"
+  ],
+  "ventajas": [
+   "Mejor respuesta"
+  ],
+  "limitaciones": [
+   "Reducirla puede limitar información"
+  ],
+  "comparacion": "La carga es percibida y objetiva: minutos medidos no lo dicen todo.",
+  "usar": "Al diseñar cuestionarios y muestras.",
+  "evitar": "Pidiendo datos que ya se tienen con derecho de uso.",
+  "ejemploSimple": "Un formulario precargado con la dirección.",
+  "ejemploProfesional": "El registro de muestras evita seleccionar la misma empresa en demasiadas encuestas.",
+  "pregunta": "¿Qué arquitectura ayuda a reducir la carga?",
+  "refs": [
+   "unece-gsbpm"
+  ]
+ },
+ {
+  "id": "capacidad-campana",
+  "area": "A12",
+  "es": "Dimensionamiento de campañas de recolección",
+  "en": "Collection Campaign Capacity Planning",
+  "sigla": "",
+  "simple": "Calcular cuánta capacidad se necesita cuando todos responden a la vez.",
+  "formal": "Estimación de demanda punta, concurrencia y almacenamiento de un operativo, con margen y pruebas de carga.",
+  "proposito": "Evitar caídas en el periodo crítico.",
+  "funcionamiento": "Se estima volumen, se aplica factor de punta, se calcula concurrencia y se prueba.",
+  "componentes": [
+   "Volumen",
+   "Factor de punta",
+   "Duración de sesión",
+   "Margen"
+  ],
+  "ventajas": [
+   "Inversión ajustada"
+  ],
+  "limitaciones": [
+   "Supuestos inciertos",
+   "El comportamiento humano genera picos"
+  ],
+  "comparacion": "El promedio diario subestima la hora punta.",
+  "usar": "Antes de operativos masivos.",
+  "evitar": "Con solo el promedio.",
+  "ejemploSimple": "Si 36.000 envíos llegan en una hora, son 10 por segundo.",
+  "ejemploProfesional": "Se diseña cola de ingestión para absorber picos por sobre la tasa de validación.",
+  "pregunta": "¿Qué supuestos verificaría con una prueba de carga?",
+  "refs": [
+   "sre",
+   "unece-gsbpm"
+  ],
+  "formula": {
+   "expresion": "R = (N × p) / 3600",
+   "variables": "R: envíos por segundo en la hora punta; N: envíos diarios; p: fracción que llega en la hora punta",
+   "unidades": "solicitudes por segundo",
+   "ejemplo": "N 100000 y p 0,18 dan 5 por segundo"
+  }
+ },
+ {
+  "id": "transmision-segura",
+  "area": "A12",
+  "es": "Recepción segura de datos de informantes",
+  "en": "Secure Data Submission",
+  "sigla": "",
+  "simple": "Que los datos lleguen cifrados, íntegros y solo de quien corresponde.",
+  "formal": "Conjunto de controles de autenticación, cifrado en tránsito, validación de entrada y acuse para recibir información estadística.",
+  "proposito": "Proteger confidencialidad e integridad desde el origen.",
+  "funcionamiento": "El informante se autentica, envía por TLS (Transport Layer Security), el servidor valida, aísla archivos y emite comprobante.",
+  "componentes": [
+   "Autenticación",
+   "TLS",
+   "Validación",
+   "Antimalware",
+   "Acuse"
+  ],
+  "ventajas": [
+   "Confianza",
+   "Trazabilidad"
+  ],
+  "limitaciones": [
+   "Fricción para el usuario",
+   "Operación de credenciales"
+  ],
+  "comparacion": "TLS protege el trayecto, no el dato una vez almacenado.",
+  "usar": "En portales de declaración y entregas institucionales.",
+  "evitar": "Recibiendo microdatos por correo sin protección.",
+  "ejemploSimple": "Un comprobante con folio tras enviar.",
+  "ejemploProfesional": "Los archivos van a cuarentena, se calcula su hash y solo tras validarse pasan a la zona restringida.",
+  "pregunta": "¿Qué protege TLS y qué no?",
+  "refs": [
+   "owasp",
+   "ine-secreto"
+  ]
+ }
+]
