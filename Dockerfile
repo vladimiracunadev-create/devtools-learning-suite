@@ -1,5 +1,5 @@
 # Use a specific version for supply chain security
-FROM php:8.6.0-apache-trixie
+FROM php:8.6.1-apache-trixie
 
 # Security: Set working directory
 WORKDIR /var/www/html
