@@ -101,7 +101,7 @@ jobs:
           mkdir -p out
           cp packaging/android/app/build/outputs/apk/release/app-release.apk "out/SolutionArchitectTrainer-${TAG#v}-android.apk"
           ls -l out
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: android
           path: out/*.apk
@@ -135,7 +135,7 @@ jobs:
             adb shell pidof cl.microsistemas.trainer
             adb exec-out screencap -p > shot.png
             adb logcat -d -s chromium:I | grep -i "Console" | head -20 || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: android-captura
           path: shot.png
@@ -181,7 +181,7 @@ jobs:
           npm install --no-audit --no-fund
           npx electron-builder ${{ matrix.args }} --publish never
           ls -l dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: desktop-${{ matrix.label }}
           path: |
